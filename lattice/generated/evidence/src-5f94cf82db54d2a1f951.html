@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0097-registryhub-architectural-role.md — Ratified.">
+<title>ADR-0097-registryhub-architectural-role.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-5f94cf82db54d2a1f951","title":"ADR-0097-registryhub-architectural-role.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-5f94cf82db54d2a1f951"],"source_passages":[{"source_id":"src-5f94cf82db54d2a1f951","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-5f94cf82db54d2a1f951","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0097-registryhub-architectural-role.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified — AD-ECOS-C-R3, 2026-10-21. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>24a01d768f4a15fb82e0a39a37e07c5f833cf710ccb4f43f63b4627cf040dd6e</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0097: RegistryHub Architectural Role</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Status:** Ratified — AD-ECOS-C-R3, 2026-10-21</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Date:** 2026-10-20</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Anchor:** DECOR-ECOS.3 (ECOS-C Tranche Activation)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Tranche:** ECOS-C — Registry Unification &amp; Semantic Resolution (ECOS-ecosystem-expansion)</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Directive candidate:** ADR-ECOS-C-03 (ECOS-C:6 — Semantic Resolution Foundation Architecture &amp; ADR Formation)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Consumes:** ECOS-C:1, ECOS-C:1:A, ECOS-C:1:B, ECOS-C:2, ECOS-C:3, ECOS-C:4 work-unit records · AD-ECOS-C-5 (primary evidence: ECOS-C:4 §4.1–4.2 responsibility and non-responsibility matrices; ECOS-C:1:B RC-5/RC-7; ECOS-C:5 §4.4 O3-R4)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Related:** [ADR-0095 Semantic Resolution Domains](./ADR-0095-semantic-resolution-domains.md) · [ADR-0098 Semantic Resolution Participation Model](./ADR-0098-semantic-resolution-participation-model.md) · [ADR-0099 Common Resolution Vocabulary](./ADR-0099-common-resolution-vocabulary.md) · [RegistryHub Participation Model](../design/registry/registryhub-participation-model.md)</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ---</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ## Context</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> The ECOS-C charter names RegistryHub in O3 (&quot;RegistryHub as the definitive local registry entrypoint for a singular chorais instance&quot;). Before that framing can be evaluated, the estate needs a ratified record of what RegistryHub already is. ECOS-C:4 censused every responsibility evidenced at the hub (thirteen families, H1–H13) and every responsibility explicitly not evidenced (nine families, F1–F9); ECOS-C:1:B classified the hub&#39;s convergence behaviour (RC-5/RC-7); ECOS-C:5 assessed O3-R4 as Partially Satisfied; AD-ECOS-C-5 ratified that posture and recorded RegistryHub&#39;s convergence role as Proven while its definitive status remains Not Yet Proven. This ADR formalises the evidenced role — no designation, no promotion.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ## Evidence basis (VT-6)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> **Evidenced responsibilities (ECOS-C:4 §4.1 H1–H13, key locators):**</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | # | Responsibility | Key evidence |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> |---|---|---|</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | H1 | Category-registry composition layer — one registry per category, immutable after construction; plugin-injected categories via `extra_registries` | `execution/hub.py` L191–195, L314–318; builder `discovery.py` L854–856; `categories()` L2406–2410 |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | H2 | Identity-keyed access surface — canonicalize → get_registry → `get_entry` → validation | `execution/hub.py` L377–417; identity-then-validate substrate `registry/base_registry.py` L192–246 |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | H3 | Metadata/contract carriage — X.6/X.7 canonical entry and metadata contracts across the family | `canonical_registry_contract.py` L1–200 head (8-value `RegistryCategory` L39–49; `canonical_hash()` L136–183) |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | H4 | Evaluator-pipeline hosting — X.8.2 evaluators in fixed order | `execution/evaluators/pipeline.py` L54–61 (governance → security → precedence → federation → compatibility → replay_sealing) |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | H5 | X.9 enforcement choke point — last rejection-capable gate before return | `execution/hub.py` L419–463 |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | H6 | Precedence participation — six-layer contract enforced at entry return | `registry_precedence_overlay_contract.py` L17–63; `_enforce_entry_precedence` `hub.py` L516–526; X.8.6.5 `precedence_engine.py` L159–169 |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | H7 | Pipe execution routing family | `execution/hub.py` L1847–2253; chain semantics L2080–2149; `_pipe_caps` L1625–1629 |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | H8 | Provenance host (in-memory chains) | ECOS-C:4 §4.1 |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | H9 | Snapshot host (in-memory) | ECOS-C:4 §4.1 |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | H10 | Cache/trace coordination | ECOS-C:4 §4.1 |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | H11 | Diagnostics surface | ECOS-C:4 §4.1 |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | H12 | Convergence target for independently-entered resolution paths | ECOS-C:1:B RC-7 (convergence = combination: hub pipeline C1, governed coercion C2, CLI extraction C3, chord handoff C4) |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | H13 | Typed termination surface — typed errors, blocked-evaluator errors, unwrap | `execution/hub.py` L360–375, L337–358, L1767–1847 |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> **Evidenced non-responsibilities (ECOS-C:4 §4.2 F1–F9):** no trait selection; no capability ranking; no persona-capability resolution; no provider selection; no dependency arbitration; no requirement matching; no trait-expression evaluation; no selection freeze; no registration hosting (zero `register`/`unregister`/`add_entry`/`ingest` definitions on `execution/hub.py`; corroborated by the ECOS-C:3 100-definition hub census finding no traits→identity verb).</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> **Convergence classification** (ECOS-C:1:B §RC-5): RegistryHub is a composite responsibility — category-registry composition + resolution-enforcement pipeline host + X.9 choke point + termination/unwrap + convergence target — and is explicitly **not** a registry-of-registries and **not** a discovery surface.</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> **Entry-surface context** (ECOS-C:1:A §RA-6): the hub mediates accessor resolution, but four surfaces resolve outside hub accessors — the legacy deprecated-by-contract path (`execution/factory.py` L37–43, live-wired), the chord stdlib domain (`chord/stdlib/loader.py` L645–649), the CLI RegistryLoader primary path (`cli/registry_loader.py` L161–189), and `_CliScenaRegistry` (`cli/runtime_cli.py` L230–234). RA-7 found no competing authoritative resolution model among them (C-R5-tested: governed handoff, deprecation, and shim patterns).</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> **Authority posture** (AD-ECOS-C-5): RegistryHub&#39;s convergence role is Proven; its definitive-local-entrypoint status is Not Yet Proven; O3-R4 stands Partially Satisfied; criterion (c) determination is reserved to authority.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ## Interpretation (VT-6)</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> Read through the Single Resolution lens (C-R3, interpretive only), the evidence describes a hub whose significance is neither size nor centrality but the fact that the estate&#39;s independently-entered resolution paths compose into, and are enforced through, one substrate. The hub hosts evaluation and enforcement, carries metadata and identity access, converges entry surfaces, and terminates typed — while resolution, trust, precedence, and identity authority live in contracts, evaluators, registration guards, and freeze domains (ECOS-C:4 RH-7). The definitive-entrypoint framing of O3 remains partially evidenced: de-facto composition is evidenced; &quot;confirmed definitive entrypoint&quot; status is not (four outside-accessor surfaces; usage share unknown, U-C1-1).</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ## Decision (VT-6)</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> 1. **RegistryHub is classified as a composite resolution substrate**, comprising: category-registry composition layer (one registry per category, immutable after construction); identity-keyed access surface; metadata/contract carriage; evaluator-pipeline host; X.9 final rejection-capable choke point; precedence-participation surface; pipe execution router; in-memory provenance/snapshot/cache/trace host; diagnostics surface; convergence target; typed-termination surface.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> 2. **RegistryHub is not:** a registry of registries; a discovery surface; a trait selector, ranker, or arbitrator; a persona or provider selector; a dependency arbiter; a requirement matcher; a registration host; a selection-freeze owner. Absence of these is recorded evidence (F1–F9), not a deficiency finding.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> 3. **Authority location is preserved per C-R6:** resolution, trust, precedence, and identity authority are not evidenced at the hub; they reside in the contract layer, evaluators, registration guards, and freeze domains. This ADR records that distribution and changes nothing.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> 4. **Definitive-entrypoint status is not settled by this ADR.** O3-R4 stands Partially Satisfied per AD-ECOS-C-5; the four outside-accessor surfaces remain classified estate facts; criterion (c) determination is reserved to authority. This ADR neither designates nor precludes any future designation.</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 5. **Convergence behaviour is recorded as the combination model** (RC-7): independently-entered paths participate in shared contracts, shared trust, shared precedence, and a shared enforcement pipeline with deterministic typed outcomes.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> ## Boundaries and non-goals</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> - No promotion, demotion, designation, or renaming of RegistryHub is made or proposed.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> - No consolidation, refactoring, enhancement, or runtime modification is authorised or proposed.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> - No new entry surfaces, contracts, or plugin architecture are defined (ECOS-D boundary).</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> - Cognition estate untouched (VT-5); no cognition-hub migration proposed in either direction.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> ## Consequences</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> - **Positive:** the charter&#39;s RegistryHub framing can now be evaluated against a ratified, evidence-derived role record rather than narrative history; ECOS-D–ECOS-H consume a stable responsibility/non-responsibility baseline.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> - **Costs/risks:** none at runtime — documentation only. The non-responsibility record is binding context for future design: proposals that would move selection, ranking, arbitration, freeze, or registration into the hub are changes to this baseline and are authority acts with their own ADRs.</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> - **Open bounds carried, unchanged:** legacy-vs-hub usage share (U-C1-1); plugin-injected registries on the `get_entry` fallback path (U-C4-2); runtime enforcement site of the documented hub→stdlib actor fallback (U-C1A-2).</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ## Alternatives considered</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> - **Registry-of-registries classification:** rejected by evidence — the hub holds registries and enforces resolution; it provides no discovery or resolution service over the registries themselves (RC-5).</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> - **Discovery-surface classification:** rejected — discovery is registry-side and CLI-side (E1–E12 census; `registry query` filters), while the hub&#39;s accessors require committed identity.</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> - **Recording only the responsibilities without the absences:** rejected — the F1–F9 absences are load-bearing boundary evidence; omitting them would leave the role record over-specified.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> ## Conformance</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 1. Every responsibility and non-responsibility claim traces to ECOS-C:4 §4.1–4.2 and the underlying locators (VT-1).</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 2. Owner/host/consumer/authority remain separate classifications throughout (C-R6, VT-3 pattern).</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> 3. No recommendation, designation, or O3 posture language appears in this record beyond the ratified AD-ECOS-C-5 posture restatement.</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ---</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> **Filed:** ECOS-C:6 (ECOS-C — Registry Unification &amp; Semantic Resolution), 2026-10-20; entered as Proposed. Status Ratified — AD-ECOS-C-R3, 2026-10-21. Ratified without amendments; added to the ECOS-C architectural baseline; ADR-0095–0100 now fully ratified.</span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-5f94cf82db54d2a1f951.html#L1">chorais/docs/adr/ADR-0097-registryhub-architectural-role.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-5f94cf82db54d2a1f951&quot;,
+  &quot;title&quot;: &quot;ADR-0097-registryhub-architectural-role.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-5f94cf82db54d2a1f951&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5f94cf82db54d2a1f951&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5f94cf82db54d2a1f951&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

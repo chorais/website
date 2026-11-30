@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0092-ownership-boundaries-and-cognition-delegation.md — Ratified.">
+<title>ADR-0092-ownership-boundaries-and-cognition-delegation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-e56237d4eee4fbc6b659","title":"ADR-0092-ownership-boundaries-and-cognition-delegation.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-e56237d4eee4fbc6b659"],"source_passages":[{"source_id":"src-e56237d4eee4fbc6b659","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-e56237d4eee4fbc6b659","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0092-ownership-boundaries-and-cognition-delegation.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified — HITL-3 Batch M, M.3.3 directive (Authority: fig, tech lead), 2026-09-29. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>6ea9651da8ebea09e3d9a5bda72dea832a5f815febc15c37ba6e7b8ec43df477</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0092: Ownership Boundaries and Cognition Delegation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Status:** Ratified — HITL-3 Batch M, M.3.3 directive (Authority: fig, tech lead), 2026-09-29</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Date:** 2026-09-29</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Anchor:** Batch M M.3 evidence phase (M.3.0 → M.3.1 → M.3.1a → M.3.2)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Tranche:** HITL-3 / Batch M — M.3 Cognition Integration, Runtime Attachment &amp; Capability Ownership</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Related:** [ADR-0078: Effective IR v2](./0078-effective-ir-v2.md) (proposed; pipeline_v2 disposition remains open)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ---</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## Context</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Batch M.3 conducted an evidence-first investigation of cognition&#39;s place in the architecture across</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> four phases: **M.3.0** (cognition state-of-the-union refresh), **M.3.1** (cognitive-materialisation</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> reinterpretation), **M.3.1a** (lineage resolution across the blueprint and runtime lineages), and</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> **M.3.2** (adversarial feasibility validation of the Hybrid Lineage and the execution-boundary model).</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> The evidence phase concluded with the following ratified findings:</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 1. **No fatal contradiction exists.** The M.3.2 adversarial stress test of the Hybrid Lineage</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>    (`docs/design/cognition/m3-hybrid-lineage-feasibility.md`) found 3 of 9 clauses supported,</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>    5 partially supported, and 0 fatal contradictions. Every partial verdict degrades on the</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>    *cognition-executes* boundary, not on the ownership boundaries themselves.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 2. **Ownership boundaries survive.** Workflow execution, memory persistence, execution flow,</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>    governance/admissibility, determinism and replay sealing are implemented and exercised on the</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>    Chorais side (`docs/design/cognition/m3-execution-boundary-map.md`, §I.1). Cognitive</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>    materialisation (persona/cluster resolution → adapter → prompt builder) is real on the cognition</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>    side (`cognition/registry/resolve.py:277-286` → `cognition/registry/chord_adapter.py:40-76` →</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>    `cognition/prompt_builder/persona.py:59-100`).</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 3. **The primary architectural deficiency is the absence of a formal Chorais ↔ Cognition</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>    delegation boundary.** No production delegation exists: cognition imports inside the runtime</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>    occur only in dead host modules (`chorais/chorais/cli/cognition_commands.py:14-19`;</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>    `chorais/chorais/cli/cognition_integration.py:35-41,:49-55`), and persona/scena/assembly/cluster</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    execution paths synthesize `cognition={}`. Contradiction C-1 (major).</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 4. **Five envelope families exist and none is a delegation contract.** The runtime</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>    `ExecutionEnvelope` is scena-shaped — it embeds a `RuntimeScena` and carries no query, context,</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    memory references, execution namespace, or actor fields</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    (`chorais/chorais/runtime/envelope.py:80-201`). EE-1.0 defines a second, unrelated</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>    `ExecutionEnvelope` (a cognition-provenance wrapper around CRC-1.0;</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    `docs/design/cognition/execution-envelope-contract.md:21-22,:57-87`). Contradiction C-2 (major).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 5. **The cognition engine does not execute.** The engine loop invokes no provider; Stage 5</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>    fabricates payloads (`cognition/engine/orchestrator.py:200-204,:230-237`). Provider call sites</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    exist only in the cognition CLI and simulation tooling. Contradiction C-3 (major).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 6. **Arbitration terminology is overloaded.** &quot;Arbiter&quot; has carried three historical referents and</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>    four de-facto owners; the authored schema is capability-shaped</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>    (`standard_library/clusters/arbiter/1.0.0/arbiter.chord:82-95,:149-152,:207-255`) while</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>    execution is identity-bound to a single asset (`docs/design/cognition/m3-arbitration-capability-analysis.md`).</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> The lineage question (Blueprint Lineage vs Runtime Lineage vs Hybrid Lineage vs Specialised</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> Lineage) was adjudicated in `docs/design/cognition/m3-superseding-decision-draft.md`. **This ADR</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> supersedes that decision space.** It does not select a lineage label; it ratifies the ownership and</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> delegation architecture that the evidence phase demonstrated survives, and defines the delegation</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> boundary the architecture is missing.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> Standing rules in force for everything this ADR touches: **M-S8** (no rename without ownership</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> proof), **M-S9** (no silent semantic degradation), **M-S10** (extension beats creation), **C-Q1/AF-6**</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> (no CognitionIR / ProvenanceIR / ProviderIR / RuntimeIR — map and extend), **C-Q6** (round-trip</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> contract authority withheld), and the **M-S7 mutation gate** (closed for code; this ADR establishes</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> architecture, not implementation).</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ## Decision</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> Ratify the six-authority ownership model and the Chorais → Cognition delegation model defined</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> below. The contracts defined here are **conceptual boundary contracts**: they specify semantics and</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ownership, deliberately not wire formats, transports, or IR types.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ### 1. Authoritative Ownership Model</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> | Authority | Owns | Evidence anchors |</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> |---|---|---|</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> | **Chord** — *Definition Authority* | Language; parsing; validation; lowering; EffectiveIR creation | `chord/ir/types.py` (AF-1 authoritative IR); `chord/grammar/Chord.g4`; `chord/effective_builder.py` (AF-2) |</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> | **Chorais** — *Workflow Execution Authority* | Orchestration; workflow execution; scheduling; routing; retries; runtime governance; execution state; persistence; memory coordination; execution lifecycle | `chorais/chorais/execution/engine.py:29-39`; evaluator pipeline `chorais/chorais/execution/evaluators/pipeline.py:32-40,:54-60`; `chorais/chorais/runtime/runtime_loop_v2.py:20-28`; memory registry `chorais/chorais/memory/registry.py:41-51`; replay sealing `chorais/chorais/scena/execution_envelope.py:127-137` |</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> | **Cognition** — *Cognitive Execution Authority* | Actor resolution; materialisation; persona construction; cluster construction; prompt generation; cognitive execution; cognitive consensus; cognitive adjudication; cognitive governance | Facade `cognition/engine/runtime.py:36-96`; orchestrator `cognition/engine/orchestrator.py:35`; materialisation `cognition/registry/resolve.py:277-286` → `cognition/registry/chord_adapter.py:40-76`; prompt builder `cognition/prompt_builder/persona.py:59-100` |</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | **Memory** — *Memory Authority* | Memory persistence; memory retrieval; memory policy | `chorais/chorais/memory/registry.py:41-51`; `chorais/chorais/execution/memory/runtime.py:89-99,:169,:226`; backends `chorais/chorais/memory/backends/*`; persona namespaces `chorais/chorais/memory/adapter.py:121-127` |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> | **Tools** — *Tool Execution Authority* | External execution; MCP integration; tool invocation | `chorais/chorais/runtime/__init__.py:45-58,:232-240,:350-356`; `chorais/chorais/runtime/intrinsic_tools.py:69-79`; MCP `chorais/chorais/runtime/mcp/client.py:12-16`, `chorais/chorais/runtime/mcp/provider.py:31-35` |</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | **Governance** — *Governance Authority* | Execution constraints; admissibility; policy enforcement | `chorais/chorais/runtime/admissibility.py:43-157` (RuntimeGovernanceEnvelope); precedence engine `chorais/chorais/execution/precedence_engine.py:25-32`; evaluator governance/security phases `chorais/chorais/execution/evaluators/pipeline.py:32-40` |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> Two ownership notes recorded with the model:</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> - **Memory authority is exercised inside the Chorais tree today.** Chorais owns *memory</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>   coordination* (which memories an execution touches, when); the Memory authority owns the</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   *substrate* semantics (persistence, retrieval, policy). Cognition&#39;s own memory substrate writes</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   nothing (`cognition/memory/manager.py:119-147`) and holds no memory authority.</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> - **Tools authority is declared here as the target state.** The runtime tool family is fully</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   implemented and determinism-accounted but has zero production construction sites (C-5). The</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   authority assignment is ratified; liveness is follow-on work (§ Follow-on Work Required).</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ### 2. Critical Architectural Decision</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> **Chorais does not perform cognition. Cognition does not own workflow execution.**</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> **Chorais orchestrates. Cognition executes cognition.**</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> These are separate responsibilities, and the distinction is normative:</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> - A provider call occurring inside Cognition does **not** transfer execution ownership to Cognition.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>   Execution ownership (workflow flow, state, persistence, lifecycle) remains Chorais-owned regardless</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   of where a provider socket happens to open (M.3.2 execution-model realignment).</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> - Conversely, workflow orchestration (scheduling, routing, retries, evaluator phases, sealing) never</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   becomes a cognitive activity.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> - Today this separation exists only accidentally — because the two sides are entirely disconnected</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   (zero attachment). This ADR makes the separation **formal**: the delegation boundary is the sole</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   sanctioned seam between workflow execution and cognitive execution.</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ### 3. Delegation Model</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> The delegation lifecycle ratified as the target architecture:</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> </span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> ```</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> Stage Reached</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>       ↓</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> Actor Required</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>       ↓</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> Build Delegation Request</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>       ↓</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> Delegate To Cognition</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>       ↓</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> Receive Cognitive Result</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>       ↓</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> Persist Result</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>       ↓</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> Continue Workflow</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> ```</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> Refinements grounded in the envelope evidence:</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> - **The Delegation Request is a distinct conceptual contract created at the delegation point.** It is</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   *not* the scena-shaped runtime `ExecutionEnvelope`, which keeps its existing scope unchanged</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>   (RuntimeScena carrier, new/replay modes, determinism hashes; `chorais/chorais/runtime/envelope.py:80-201`).</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>   Reusing any existing envelope family as the delegation carrier is prohibited (C-2 class).</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> - **No production delegation exists today** (C-1). This model is the ratified target that follow-on</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>   tranches implement; nothing in this ADR authorises code mutation.</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> - **Persist Result remains Chorais-owned.** Cognition returns results; Chorais persists them and</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>   advances the workflow. The response contract must therefore carry enough metadata for Chorais to</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>   persist results under its own scoping (the current absence of an execution namespace — C-7 — is</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   recorded as follow-on work; the scoping mechanism is an implementation decision).</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> ### 4. Cognition Request Contract (semantics only)</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> Sent from Chorais to Cognition when a stage requires a cognitive actor. Conceptual fields:</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> | Field | Semantics |</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> |---|---|</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> | `execution id` | Ties the delegation to the governing Chorais execution |</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> | `stage id` | Workflow position at which the actor is required |</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> | `actor reference` | Authored reference to the required actor (e.g. `name@version`) |</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> | `actor type` | Class of actor: persona, cluster, arbiter, reviewer, or other cognitive actor class |</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> | `query` | The cognitive task posed to the actor |</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> | `context` | Execution context payload the actor may consume |</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> | `runtime metadata` | Determinism/runtime data Chorais attaches to the delegation |</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> | `governance metadata` | Chorais-owned governance posture, requirements and forbids travelling with the request |</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> | `memory references` | Pointers into memory the actor is authorised to read |</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> | `execution parameters` | Constraints on the delegation (e.g. expected io schema, multiplicity, limits) |</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> </span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> Explicit constraints, per the directive:</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> - **No implementation format is chosen.** No serialisation, no schema language, no wire format.</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> - **No NATOS decision is made.** Evidence shows NATOS is dormant and unwired for cognition as built:</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>   cognition imports nothing from natos, produces and consumes no `NatosEnvelope`</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>   (`cognition/execution_integration.py:247-275` is a plain dict despite its &quot;Wrap in NatosEnvelope&quot;</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>   docstring `:248`; `docs/design/cognition/m3-execution-boundary-map.md` §5). Whether NATOS carries</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>   the delegation contract is a future, evidence-led decision.</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> - **These are not new IR types** (C-Q1/AF-6; M-S10). This is a boundary contract; materialising it</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>   as concrete types is deferred implementation work requiring its own governance review.</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> </span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> ### 5. Cognition Response Contract (semantics only)</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> Returned by Cognition to Chorais. Semantic groups:</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> </span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> | Group | Semantics |</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> |---|---|</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> | `execution id` | Echo of the governing execution identity |</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> | `actor reference` | Echo of the actor that executed |</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> | `outputs` | The cognitive results produced by the actor |</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> | `traces` | Cognition trace references (the cognition trace engine is hash-chained: `cognition/trace/engine.py:74-108`) |</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> | `metadata` | Cognition metadata accompanying the results |</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> | `governance outcomes` | Cognitive governance decisions reached during execution |</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> | `adjudication outcomes` | Adjudication results where the delegation involved arbitration |</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> | `memory outputs` | Memory effects the delegation produced, for Chorais-coordinated persistence |</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Implementation notes recorded, not decided: a typed `CognitionExecutionResult` exists</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> (`cognition/engine/contracts.py:167-177`) but no producing pipeline returns it today (F9); whether it</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> becomes the implementation carrier is an implementation decision. The producing pipeline currently</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> emits an untyped pseudo-envelope dict (`cognition/execution_integration.py:247-275`).</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> ### 6. Arbitration Decision</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 1. **Arbitration is a capability** — the act of adjudicating between competing cognitive outputs or</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>    proposals.</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 2. **Arbiters are cognitive actors** — specialised adjudicative actors (personas or clusters) that</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>    exercise the capability.</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 3. **`Arbiter@1.0` is one implementation** of the capability — the stdlib adjudicative cluster —</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>    not the mechanism itself.</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 4. **Arbitration is not equivalent to the runtime.**</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> Two distinct concerns are formalised:</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> </span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> - **Runtime arbitration** — execution *selection* within workflow execution: which candidate result</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>   or path is taken. Chorais-owned (first-success cluster selection</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>   `chorais/chorais/runtime/cluster_executor.py:233-244`; X.8 precedence/escalation</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>   `chorais/chorais/execution/precedence_engine.py:25-32`). CIET-2.10.3&#39;s ratification of</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>   arbiter-free first-success as the runtime default is unaffected.</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> - **Cognitive arbitration** — adjudication and *judgement* over cognitive content: weighing outputs,</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>   dissent, authority-model dials. Cognition-owned (cognitive adjudication is in Cognition&#39;s</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>   ownership list, §1), expressed by authored arbiters as cognitive actors.</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> Grounding: the authored schema is already capability-shaped — the arbiter cluster&#39;s</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> `authority_model` is a four-value dial (adjudication / pass_through / filtering / threshold;</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> `standard_library/clusters/arbiter/1.0.0/arbiter.chord:149-152`), its io_schema consumes a</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> `persona_output_list` and emits an `adjudication` (`:207-255`), the Mediator shares the adjudication</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> output type, and `safety_officer` alone holds `can_escalate_to_arbiter: true` — while execution is</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> identity-bound to the single asset and no LLM-driven or authored-weight adjudication is implemented</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> anywhere (`docs/design/cognition/m3-arbitration-capability-analysis.md`, C1–C6). The capability</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> model resolves the naming overload without renaming anything (M-S8 respected: no rename is made).</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> </span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> ## Cognition Deficiencies Register</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> </span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> Recorded, **not solved**. Resolving each requires the delegation boundary to exist first.</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> | # | Deficiency | Evidence anchor |</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> |---|---|---|</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> | 1 | Fabricated orchestration outputs — Stage 5 fabricates payloads (confidence 0.5, score None, dissent False); no LLM in the engine loop | `cognition/engine/orchestrator.py:200-204,:230-237` |</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> | 2 | Absent provider execution in the engine — provider call sites exist only in CLI/simulation tooling | `cognition/cli/main.py:141`; `cognition/simulation/persona_scoring.py:43` |</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> | 3 | Inert consensus — consensus stages produce no model-mediated consensus | `orchestrator.py` fabrication class; WS F (`docs/design/cognition/m3-cognitive-topology-report.md`) |</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> | 4 | Inert arbitration — the cognition arbiter&#39;s persona-output path is never called | `cognition/governance/arbiter.py:18-129,:28-51` |</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> | 5 | Unwired tools — complete runtime tool family, zero production construction sites; CTC 1.0 / ELEC Gate 4 describe tool use cognition does not perform | `chorais/chorais/runtime/__init__.py:45-58`; `docs/design/cognition/cognitive-tooluse-contract.md:4-23`; `docs/design/cognition/execution-layer-enforcement-contract.md:100-104` |</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> | 6 | Inert authored semantics — weights and hooks hardcoded at materialisation; dynamic_rules have zero consumers | `cognition/registry/chord_adapter.py:49,:54-57,:125,:142` |</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> | 7 | Hydration loss — production hydration drops authored persona cognition, so the authoritative cognition field does not survive into hydrated runtime surfaces (MP-6) | `chorais/chorais/cli/runtime_cli.py:318-320`; `chorais/chorais/runtime/hydration.py:900-958,:929-941` |</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> ## Envelope Decision</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> </span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> Five envelope families exist today:</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> </span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> | Family | Location / definition | Scope (unchanged) |</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> |---|---|---|</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> | Runtime `ExecutionEnvelope` | `chorais/chorais/runtime/envelope.py:80-201` | Scena-run wrapper: embedded RuntimeScena, new/replay modes, 7 determinism hashes, lineage, governance metadata |</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> | `ScenaExecutionEnvelope` + `ExecutionEnvelopeSeal` | `chorais/chorais/scena/execution_envelope.py:813-817`; seal `:127-137` (X.8.1.N §7) | Scena sealing/attestation |</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> | EE-1.0 `ExecutionEnvelope` (contract) | `docs/design/cognition/execution-envelope-contract.md:21-22,:57-87` (Status &quot;Final (Locked)&quot;) | Cognition-provenance wrapper around CRC-1.0; &quot;not part of the cognitive output&quot; |</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> | NATOS `NatosEnvelope` | `chorais/chorais/natos/*`; dormant on live output paths (`docs/design/cognition/m3-execution-boundary-map.md` Part II) | Notation/interchange schema at output boundaries |</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> | Cognition pseudo-envelope | `cognition/execution_integration.py:247-275` (plain dict, `cognition_version: &quot;8b9&quot;`) | Isolated cognition CLI/simulation output |</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> Decisions:</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> </span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> **(a) Which boundary owns delegation contracts?** The **Chorais ↔ Cognition boundary owns the</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> delegation contracts.** Neither Chorais&#39; runtime envelope families nor Cognition&#39;s pseudo-envelope</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> may own or absorb them. No existing family carries actor references, query, context, memory</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> references, or delegation semantics — the evidence (F5/C-2) establishes that a delegation-shaped</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> contract does not exist and cannot be borrowed.</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> </span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> **(b) Is a distinct delegation contract required?** **Yes.** A distinct delegation contract family</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> (request + response, per §4 and §5) is required. All five existing families keep their scopes</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> unchanged. No final shape (serialisation, transport, NATOS carriage) is decided here.</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> </span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> **EE-1.0 name collision** (a second, unrelated `ExecutionEnvelope` defined by a locked contract) is</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> recorded. Renaming is **deferred per M-S8** — it requires the ownership proof this ADR partially</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> supplies plus a separate governance ruling; it is listed in Follow-on Work Required, not solved here.</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> </span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> ## Out of Scope</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> </span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> This ADR does **not**:</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> - redesign cognition, arbitration, tools, memory, NATOS, provider, or governance internals;</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> - choose implementation details (formats, transports, serialisations, type definitions);</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> - open new investigations or speculative archaeology;</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> - create IR types (C-Q1/AF-6; M-S10 — the delegation contracts are conceptual, not IR);</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> - ratify ADR-0078 or decide pipeline_v2 disposition (AF-7 remains open);</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> - enforce or ratify the round-trip contract (C-Q6 authority withheld);</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> - rename anything (M-S8 — including EE-1.0);</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> - authorise any code mutation (M-S7 gate remains closed).</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> </span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> ## Alternatives Considered</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> </span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 1. **Ratify one of BL / RL / HL / SL outright.** Rejected: the evidence phase established no fatal</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>    contradiction and surviving ownership boundaries; selecting a lineage label would re-litigate</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>    settled evidence and add nothing actionable. This ADR supersedes the lineage decision space</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>    instead.</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> 2. **Reuse the runtime `ExecutionEnvelope` as the delegation carrier.** Rejected: it is scena-shaped</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>    and carries none of the delegation fields (query, context, memory references, actor references —</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>    C-2); conflating scena execution with cognition delegation would recreate exactly the drift Batch</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>    M exists to eliminate.</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 3. **Defer the delegation decision until cognition internals are repaired** (fabrication, inert</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>    consensus, unwired tools). Rejected: the deficiencies are consequences of the missing boundary;</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>    the directive ordering — boundary first, deficiencies after — reflects the dependency, not a</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>    preference.</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> 4. **Treat arbitration as a single asset (`Arbiter@1.0`) owned by one subsystem.** Rejected: the</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>    authored schema is capability-shaped across multiple clusters/personas (Mediator, safety_officer,</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>    authority_model dials); single-asset ownership would contradict the language surface and freeze</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>    the capability to one implementation.</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> </span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> ## Final Ownership Model</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> </span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> Chord = Definition Authority. Chorais = Workflow Execution Authority. Cognition = Cognitive</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> Execution Authority. Memory = Memory Authority. Tools = Tool Execution Authority. Governance =</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> Governance Authority. (Full lists: §1.)</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> Chorais does not perform cognition. Cognition does not own workflow execution. Chorais</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> orchestrates; Cognition executes cognition.</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> </span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> ## Final Delegation Model</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> </span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> Stage Reached → Actor Required → Build Delegation Request → Delegate To Cognition → Receive</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> Cognitive Result → Persist Result → Continue Workflow.</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> </span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> The delegation request is a distinct contract created at the delegation point — never a reuse of an</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> existing envelope family. Persistence of results is Chorais-owned. No production delegation exists</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> yet; this model is the ratified target for follow-on tranches.</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> ## Final Chorais↔Cognition Boundary</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> The boundary owns a distinct two-sided delegation contract family:</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> </span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> - **Request** (Chorais → Cognition): execution id, stage id, actor reference, actor type, query,</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a>   context, runtime metadata, governance metadata, memory references, execution parameters.</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> - **Response** (Cognition → Chorais): execution id, actor reference, outputs, traces, metadata,</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a>   governance outcomes, adjudication outcomes, memory outputs.</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> </span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> Semantics only. No implementation format, no NATOS carriage decision, no IR types. All five existing</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> envelope families keep their scopes; the EE-1.0 collision is recorded with renaming deferred (M-S8).</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> </span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> ## Final Arbitration Position</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> </span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> Arbitration is a capability. Arbiters are cognitive actors. `Arbiter@1.0` is one implementation.</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> Runtime arbitration (execution selection) is Chorais-owned and remains governed by CIET-2.10.3.</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> Cognitive arbitration (adjudication and judgement) is Cognition-owned and is expressed by authored</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> adjudicative actors.</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> ## Follow-on Work Required</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> </span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> In dependency order; each requires its own governance review and tranche authority:</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> </span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 1. **Implement the delegation seam** — the first production Chorais → Cognition attachment point</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>    (C-1). The delegation model of §3 is the specification target.</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 2. **Materialise the request/response contracts** — choose the implementation format under</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a>    governance; decide whether NATOS carries the contract (evidence-led); decide whether</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a>    `CognitionExecutionResult` becomes the response carrier.</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> 3. **Resolve the deficiencies register** (items 1–7) — each depends on the boundary existing:</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a>    real provider execution in the engine, real consensus, wired cognitive arbitration, wired tools,</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a>    authored-semantics survival through materialisation and hydration.</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> 4. **EE-1.0 rename decision** (M-S8-gated) — resolve the `ExecutionEnvelope` name collision.</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> 5. **Execution-namespace persistence decision** (C-7) — whether delegation results need</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>    execution-scoped persistence beyond run_id/persona namespaces.</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> 6. **Tool wiring** (C-5) — connect the implemented, determinism-accounted runtime tool family to a</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>    live path; reconcile CTC 1.0 / ELEC Gate 4 with the delegation boundary.</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> 7. **Cognitive-arbitration wiring** — make authored arbiters executable as cognitive actors under</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a>    the capability model (§6), including authority-model dials and escalation semantics.</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> </span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> None of the above is authorised by this ADR. The M-S7 mutation gate remains closed.</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> </span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> ## Consequences</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> </span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> **Positive**</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> </span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> - A single ratified ownership vocabulary replaces the lineage ambiguity: six authorities, each with</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>   an explicit list, each grounded in verified evidence.</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> - The missing delegation seam becomes explicit, named, and governable rather than an undocumented</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>   gap; the Chorais → Cognition bridge now has a defined target.</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> - Arbitration ambiguity (three referents, four de-facto owners) is resolved into a capability model</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>   without renaming anything.</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> - The five-family envelope landscape is disambiguated with a boundary-owned contract family, ending</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>   the risk of delegation semantics being silently absorbed into the scena envelope.</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> - The deficiencies are registered with a dependency order (boundary first), giving future tranches a</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a>   prepared work programme rather than a discovery problem.</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> **Negative**</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> - The ADR ratifies a target architecture whose central feature (the delegation seam) has no</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>   production implementation today; until follow-on work lands, the architecture is formal but not</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>   realised.</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> - It creates an obligation set (seven follow-on items) that future tranches must schedule.</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> - The EE-1.0 name collision persists until the M-S8-gated rename decision.</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> </span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> **Risk**</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> </span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> - Implementation tranches may be tempted to reuse existing envelope families as delegation carriers;</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>   this is explicitly prohibited (C-2 class) and must be enforced in review.</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> - Drift between this ADR and future implementations if contracts are materialised without the</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>   governance review each follow-on item requires.</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> - All standing rules remain in force for every consequence above: M-S7 (mutation gate), M-S8 (no</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a>   rename without ownership proof), M-S9 (no silent semantic degradation), M-S10 (extension beats</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a>   creation), C-Q1/AF-6 (no new IR families), C-Q6 (round-trip authority withheld).</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> </span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> ## References</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> </span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> ### M.3 evidence base (primary)</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> </span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> - `docs/design/cognition/m3-hybrid-lineage-feasibility.md` — HL stress test, flow validation, contradiction register</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> - `docs/design/cognition/m3-arbitration-capability-analysis.md` — arbitration capability evidence (C1–C6)</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> - `docs/design/cognition/m3-execution-boundary-map.md` — ownership matrix (B1–B6) and NATOS boundary evidence (E1–E7)</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> - `docs/design/cognition/m3-cognition-cli-alignment.md` — CLI role reassessment</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> - `docs/design/cognition/m3-cognitive-topology-report.md` — single-agent vs multi-actor topology evidence</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> - `docs/design/cognition/m3-superseding-decision-draft.md` — lineage decision space superseded by this ADR</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> </span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> ### M.2 architectural findings</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> </span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> - `docs/design/ir/state-of-the-union.md` — AF-1 (authoritative IR), AF-2 (EffectiveIR), AF-3 (Chain A/B), AF-5 (provider fragmentation), AF-6 (cognition owns no IR), AF-7 (pipeline_v2 shadow)</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> - [ADR-0078: Effective IR v2](./0078-effective-ir-v2.md) — proposed, not ratified by this ADR</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> </span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> ### Contracts and blueprint</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> </span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> - `docs/design/cognition/execution-envelope-contract.md` — EE-1.0 (Final (Locked); name collision recorded)</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> - `docs/design/cognition/cognitive-tooluse-contract.md` — CTC 1.0</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> - `docs/design/cognition/execution-layer-enforcement-contract.md` — ELEC Gate 4</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> - `docs/design/chorais/persona-cognition-engine.md` — blueprint lineage (consensus default, arbiter policy-triggered)</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> </span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> ### Governance</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> </span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> - `.fugue/history/HITL-3/Batch-M/session-log.md` — standing rules M-S7…M-S10, C-Q1, C-Q6, rulings R-A…R-H, and the M.3.3 directive record (§15.5)</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> </span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> ### Code anchors (verified this session)</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> </span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> - `chorais/chorais/runtime/envelope.py:80-201` — runtime `ExecutionEnvelope` (scena-shaped)</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> - `chorais/chorais/scena/execution_envelope.py:127-137,:813-817` — seal + `ScenaExecutionEnvelope`</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> - `chorais/chorais/runtime/runtime_loop_v2.py:20-28` — workflow states</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> - `chorais/chorais/execution/engine.py:29-39`; `chorais/chorais/execution/evaluators/pipeline.py:32-40,:54-60`; `chorais/chorais/execution/precedence_engine.py:25-32`</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> - `chorais/chorais/runtime/admissibility.py:43-157,:290-300`; `chorais/chorais/runtime/cluster_executor.py:233-244`; `chorais/chorais/runtime/hydration.py:900-958,:929-941`</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> - `chorais/chorais/memory/registry.py:41-51`; `chorais/chorais/execution/memory/runtime.py:89-99,:169,:226`; `chorais/chorais/memory/adapter.py:121-127`; `chorais/chorais/memory/backends/in_memory.py:15-25`</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> - `chorais/chorais/runtime/__init__.py:45-58,:232-240,:350-356`; `chorais/chorais/runtime/intrinsic_tools.py:69-79`; `chorais/chorais/runtime/mcp/client.py:12-16`; `chorais/chorais/runtime/mcp/provider.py:31-35`; `chorais/chorais/runtime/determinism_contract.py:181-186,:222-229`</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> - `cognition/engine/runtime.py:36-96`; `cognition/engine/orchestrator.py:35,:200-204,:230-237`; `cognition/engine/contracts.py:167-177`</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> - `cognition/registry/resolve.py:277-286`; `cognition/registry/chord_adapter.py:40-76,:49,:54-57,:115-128,:125,:142`; `cognition/prompt_builder/persona.py:59-100`</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> - `cognition/execution_integration.py:247-275`; `cognition/governance/arbiter.py:18-129,:28-51`; `cognition/trace/engine.py:74-108`; `cognition/memory/manager.py:119-147`</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> - `chorais/chorais/cli/cognition_commands.py:14-19`; `chorais/chorais/cli/cognition_integration.py:35-41,:49-55`; `chorais/chorais/cli/runtime_cli.py:318-320`</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> - `standard_library/clusters/arbiter/1.0.0/arbiter.chord:82-95,:149-152,:154-175,:207-255`</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-e56237d4eee4fbc6b659.html#L1">chorais/docs/adr/ADR-0092-ownership-boundaries-and-cognition-delegation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-e56237d4eee4fbc6b659&quot;,
+  &quot;title&quot;: &quot;ADR-0092-ownership-boundaries-and-cognition-delegation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-e56237d4eee4fbc6b659&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e56237d4eee4fbc6b659&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e56237d4eee4fbc6b659&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

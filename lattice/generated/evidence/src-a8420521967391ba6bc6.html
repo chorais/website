@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0153-registry-resolution-model.md — Draft.">
+<title>ADR-0153-registry-resolution-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-a8420521967391ba6bc6","title":"ADR-0153-registry-resolution-model.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-a8420521967391ba6bc6"],"source_passages":[{"source_id":"src-a8420521967391ba6bc6","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-a8420521967391ba6bc6","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0153-registry-resolution-model.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Accepted — AD-ADR-RES-01-SUBMISSION-01 (2026-11-25; AC-RES-1..10 all SATISFIED; O-RES-1 Authority Consultation Under Canonical Regimes ADOPTED; RC-04 RESOLVED; RC-05 RESOLVED — Silent Fallback ELIMINATED; RG-2 Clarification ADOPTED; Failure Ownership Clarification ADOPTED; Resolution Model ESTABLISHED). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>3f2a507999eae84d6365a0ae39a3c4e39a43a045cbe4fab3012af00c625250c0</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0153: Registry Resolution Model</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Status:** Accepted — AD-ADR-RES-01-SUBMISSION-01 (2026-11-25; AC-RES-1..10 all SATISFIED; O-RES-1 Authority Consultation Under Canonical Regimes ADOPTED; RC-04 RESOLVED; RC-05 RESOLVED — Silent Fallback ELIMINATED; RG-2 Clarification ADOPTED; Failure Ownership Clarification ADOPTED; Resolution Model ESTABLISHED)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Date:** 2026-11-25</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Category:** Registry Architecture — Resolution</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Depends On:** ADR-0151 Registry Identity Model · ADR-0152 Registry Addressability Model · ADR-0099 Common Resolution Vocabulary · ADR-0104 Candidate Lifecycle · ADR-0126 Discovery Model · ADR-0096 Freeze/Replay Doctrine · ADR-0144 Preservation Doctrine</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Blocks:** None</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Supersedes:** None (closes RR-03, RC-04, RC-05 and the ED-30 RIA-08/09 resolution residue, without amending settled doctrine; ADR-0099 and ADR-0104 are layered, not amended)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Origin:** REGISTRY-ARCHITECTURE — Architecture Adoption — ADR-RES-01-COMMISSION-01 (Authority: Tech Lead)</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> **Ratification:** AD-ADR-RES-01-SUBMISSION-01 — Authority Determination &quot;Registry Resolution Model Submission Review&quot; (Tech Lead, 2026-11-25): disposition ACCEPTED; promoted from candidate CAND-0153. O-RES-1 adopted as standing architecture; RC-04 RESOLVED (canonical regime taxonomy RG-1..RG-5); RC-05 RESOLVED (silent fallback ELIMINATED); RG-2 Clarification adopted (Recorded Rule ≠ Recorded Outcome; incorporated at D-3); Failure Ownership Clarification adopted (earliest-applicable-layer precedence, single classification; incorporated at D-6).</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> **Provenance:**</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> - Origin: REGISTRY-ARCHITECTURE — Architecture Adoption — ADR-RES-01-COMMISSION-01 (Authority: Tech Lead)</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> - Source Refs:</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>   - Context Package: `.fugue/work/adr-candidates/CAND-0153-registry-resolution-model-discovery-package.md` (D-RES-1)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   - Analysis Package: `.fugue/work/adr-candidates/CAND-0153-registry-resolution-model-analysis-package.md` (D-RES-2)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>   - Fixed inputs: `docs/adr/ADR-0151-registry-identity-model.md` (identity = `{namespace, name, version}`); `docs/adr/ADR-0152-registry-addressability-model.md` (authority designation; locator failure classification; discovery boundary)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   - Ratified doctrine: ADR-0099 (resolution/selection vocabulary); ADR-0104 (NR-2/NR-3 consumption ordering; §11.5 synthesis prohibition); ADR-0126 (candidate construction); ADR-0096 (freeze/replay recordability); ADR-0144 (AF-09 — layered, not amended)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   - Programme doctrine (RA-API:4 / RA-FED:5 closure): INV-2, INV-3, INV-4, DIS-3, DIS-5, DIS-8, FED-1, FED-4, CON-2, TR-LAYER-1, TR-1..TR-4, CMP-2</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   - Failure posture: FR-CAN-1 Canonical Failure Registry (FF-1..FF-10); OC-01B (fail closed)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>   - Routed residuals: RR-03 (five observed regimes); RC-04 (regime consistency); RC-05 (silent fallback); ED-30 RIA-08/09 contextual-resolution residue — routed by AD-PRR-01-01</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   - Disposition: AD-ADR-RES-01-SUBMISSION-01 (`.fugue/history/REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-AD-ADR-RES-01-SUBMISSION-01.md`)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> - Disposition Authority: external</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> **Evidence classes used in this ADR:**</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> ```text</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> E-1  implementation evidence (conformance posture, never justification)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> E-2  measured evidence</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> E-3  ratified doctrine (docs/adr/ and adopted programme determinations)</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> E-4  experienced judgement (declared where used)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> E-5  authority determinations</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> E-6  informative/illustrative material (never evidence)</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ```</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ---</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ## Status</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> Accepted (Ratified) — AD-ADR-RES-01-SUBMISSION-01, 2026-11-25.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> This ADR was produced by the commissioned sequence</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> Discover → Analyse → Draft (ADR-RES-01-COMMISSION-01 §6/§12),</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> submitted as D-RES-1/D-RES-2/D-RES-3, reviewed and ACCEPTED by</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> AD-ADR-RES-01-SUBMISSION-01. All ten acceptance criteria</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> (AC-RES-1..AC-RES-10) were determined SATISFIED. The Authority</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> adopted O-RES-1 Authority Consultation Under Canonical Regimes as</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> standing architecture, RESOLVED RC-04 by adopting the canonical</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> regime taxonomy RG-1..RG-5 (observed implementation variants are</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> projections against it), and RESOLVED RC-05 by adopting the</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> recommended determination that silent fallback is ELIMINATED.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> Two clarifications were adopted by the ratifying act and are</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> incorporated at their determinations: the RG-2 Clarification</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> (Recorded Rule ≠ Recorded Outcome — the rule is authoritative,</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> the outcome is derived; incorporated at D-3) and the Failure</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> Ownership Clarification (failures classify at the earliest</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> applicable layer — Discovery precedes Resolution precedes Trust</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> precedes Compatibility — and the same condition is never</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> classified across multiple ownership layers; incorporated at</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> D-6). Resolution is ESTABLISHED. Identity, addressability and</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> discovery doctrine are untouched; no implementation is</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> authorised and no silent migration of RegistryHub overlay</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> mechanics (ED-33, ADR-RES-02 scope) is authorised by this ADR.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ---</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> # 1. Title</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> ```text</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ADR-0153 — Registry Resolution Model</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> Resolution is authority consultation under a canonical</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> regime, producing a committed, validated,</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> enforcement-cleared result — or a loud, typed,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> fail-closed failure.</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> ```</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ---</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> # 2. Status</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ```text</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> Accepted (Ratified) — AD-ADR-RES-01-SUBMISSION-01,</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 2026-11-25.</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> Produced by the commissioned sequence</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> Discover → Analyse → Draft (D-RES-1, D-RES-2,</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> D-RES-3); reviewed and ACCEPTED; O-RES-1 ADOPTED;</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> RC-04 RESOLVED; RC-05 RESOLVED (silent fallback</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> ELIMINATED); RG-2 Clarification ADOPTED; Failure</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> Ownership Clarification ADOPTED.</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> Resolution ESTABLISHED. No implementation</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> authorised. No doctrine reopened. No silent</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> migration authorised (ADR-RES-02 scope).</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> ```</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> </span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> ---</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> # 3. Context</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> ## 3.1 The Doctrine Position</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> Adopted doctrine fixes what a registry declaration is and how it is</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> referenced, located and discovered:</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> ```text</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ADR-0151  Identity = {namespace, name, version};</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>           canonical namespace/name@version;</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>           declared-tuple stability; loud typed</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>           failure on dangling references [E-3]</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> ADR-0152  Four-layer addressability; authority</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>           designation as locator anchor; identity-first</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>           URI resolution; locator failures FF-classified,</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>           typed, fail-closed; Discovery Expression ≠</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>           Locator [E-3]</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ADR-0126  Discovery = Candidate Knowledge Construction;</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>           results are reference-based candidate sets;</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>           fail-closed [E-3]</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> ```</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> What no ratified doctrine fixes is how an identity or locator</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> becomes a **committed, usable resolution result** — the question this</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> ADR answers.</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> </span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> ## 3.2 The Estate Position</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> The Chorais estate exhibits five coexisting resolution regimes</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> (R1 hub, R2 cognition resolver, R3 plugin shorthand, R4 abyss,</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> R5 envelope) with three distinct &quot;latest&quot; semantics, two negotiation</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> polarities, and both loud and silent failure postures [E-1/E-3;</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> RR-03; D-RES-1 §6]. The sharpest instance: the abyss resolves a</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> never-registered identity by silently fabricating version 1 [E-1;</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> RR-03 R4].</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> ## 3.3 The Routed Questions</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> Three questions arrive at this ADR routed and unresolved [E-3/E-5]:</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> ```text</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> RC-04  Regime consistency — five regimes, three</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>        &quot;latest&quot; semantics, two polarities (routed by</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>        registry-reconciliation-06 L80-93)</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> RC-05  Silent fallback vs loud failure — posture</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>        undetermined at recording; PRR-01 Stream A</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>        subsequently recorded that the conflict &quot;must</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>        resolve in INV-2&#39;s favour&quot; (prr-01-findings-v1</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>        L354-362)</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> ED-30  RIA-08/09 residue — the formal boundary/handoff</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>        between resolution layers, and contextual-</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>        resolution scope (routed by AD-PRR-01-01 §5)</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> ```</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> ## 3.4 The Settled Constraint Frame</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> The model must hold inside constraints already ratified: identity</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> tuple fixed; authority designation designates but never grants;</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> discovery widens candidate sources while resolution cannot widen</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> authority scope; failures are conditions not records, fail-closed,</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> typed through the canonical failure registry; trust is layered with</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> Authority Trust upstream of the exercise chain; compatibility is a</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> separate declared-policy gate; conformance is semantic, never</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> syntactic; regime outcomes must be recordable for replay [E-3;</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> D-RES-2 §2, C-1..C-15].</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> </span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> The RegistryHub precedence-overlay mechanics (ED-33) are explicitly</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> out of scope: AD-PRR-01-01 §8 requires an explicit authority</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> reconciliation with no silent migration, commissioned separately as</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> ADR-RES-02. This ADR sets the model that reconciliation will work</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> against [E-5].</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> </span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> ---</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> # 4. Problem Statement</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> ```text</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> What transforms an identity or locator into a committed,</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> usable resolution result?</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> </span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> Bounded by:</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>   (a) identity, addressability and discovery are fixed</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>       doctrine (ADR-0151/0152; ADR-0126);</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>   (b) resolution is an authority consultation, never an</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>       authority grant (DIS-3; CRI-1; ADR-0152);</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>   (c) the five observed regimes must reconcile into one</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>       canonical taxonomy without inventing new semantics</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>       (RC-04);</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>   (d) one doctrine-consistent negotiation polarity must be</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>       derived, not merely selected (commission RQ-4);</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>   (e) silent fallback must receive an explicit</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>       determination posture consistent with INV-2, OC-01B</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>       and FR-CAN-1 (RC-05; commission RQ-5);</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>   (f) the ADR-0152 locator failure classification is</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>       preserved — FF-classified, typed, fail-closed, no</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>       new classes;</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>   (g) the AP-M / INV-2 overlay mechanics belong to</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>       ADR-RES-02, not here.</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> ```</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> </span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> The problem is bounded; every axis has ratified constraints on at</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> least one side. The one axis bounded only by routing is</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> contextual-resolution scope; an &quot;implementation-class only&quot; outcome</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> was carried as a genuine option and evaluated [E-3/E-5; D-RES-2 §1].</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> ---</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> # 5. Decision Drivers</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> ```text</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> DD-1  Determinism. Version is identity; any selection</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>       among identities is recorded, deterministic policy</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>       — never ambient behaviour (ADR-0151 declared-tuple</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>       stability) [E-3].</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> DD-2  Authority consultation. Resolution consults</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>       authority at source; authority remains local</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>       (DIS-3; CRI-1) [E-3/E-5].</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> DD-3  Failure integrity. Failures are conditions, not</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>       records; fail-closed; typed through FR-CAN-1</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>       (INV-2; OC-01B) [E-3/E-5].</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> DD-4  Equivalent understanding. Conformance is semantic:</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>       two implementations must reach equivalent</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>       resolution and failure outcomes (CON-2) [E-3].</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> DD-5  Replay recordability. Outcomes must be recordable;</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>       replay equality consumes what resolution freezes</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>       (ADR-0096) [E-3].</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> DD-6  Layered trust. Authority Trust is established</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>       upstream of the exercise chain; resolution must</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a>       leave room for it (TR-LAYER-1; TR-4) [E-3/E-5].</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> DD-7  Separate gates. Regime mechanics never substitute</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>       for the CMP-2 compatibility gate (CMP-2; CMP-3&#39;s</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>       ADR-0006 semver reaffirmation) [E-3/E-5].</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> DD-8  Recorded routing direction. PRR-01 and the adopted</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>       catalogue both signal silent-fallback elimination</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>       in INV-2&#39;s favour — a direction to honour, not a</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>       disposition to self-grant (K-17; K-10) [E-5].</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> ```</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> </span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> ---</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> </span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> # 6. Options Considered</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> Full evaluation with trade-offs is in D-RES-2; the option set is</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> restated here as the decision basis [E-3, traceability per item].</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> </span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> ## 6.1 Regime Model</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> </span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> ```text</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> O-PT  Per-implementation regimes legitimate (status quo)</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> O-SR  Single canonical regime (exact only)</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> O-CR  Canonical regime set with implementation</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>       projections  ← carried to decision</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> ```</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> </span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> ## 6.2 Resolution Responsibility</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> ```text</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> O-RL  A distinct Resolution Layer performs resolution;</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>       authority domains, discovery, registry entrypoints</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>       and selection surfaces contribute  ← carried</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> O-RD  Authority domain performs resolution</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> O-RH  Registry entrypoint performs resolution</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> O-RS  Selection surface performs resolution</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> ```</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> </span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> ## 6.3 Silent Fallback Posture</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> </span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> ```text</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> O-QO  Status quo — posture stays undetermined</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> O-PC  Silent fallback permitted as declared policy</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       carve-out</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> O-EF  Silent fallback eliminated; loud typed failure;</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>       degradation availability-only  ← carried</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> ```</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> </span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> ## 6.4 Resolution Context</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> </span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> ```text</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> O-NC  No architectural resolution context</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> O-AC  Minimal architectural resolution context  ← carried</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> ```</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> </span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> ## 6.5 &quot;Latest&quot; Semantics And Polarity</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> </span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> ```text</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> L-1 consumer-side ordering / L-2 registered-max /</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> L-3 max-of-available  → superseded by the</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>     authority-anchored preferred-version semantics</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> P-min min-based unvalidated negotiation /</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> P-max max-based semver with major-match failure</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>       → P-max derived from ratified doctrine</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> ```</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> </span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> ---</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> </span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> # 7. Decision</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> </span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> The recommended model, offered for Authority disposition. Each</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> determination below is a recommendation; the submission review</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> disposes.</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> </span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> ## D-1 Resolution Responsibility (RQ-1)</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> </span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> ```text</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> A distinct Resolution Layer performs resolution.</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> </span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> Resolution = authority consultation producing a</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> committed, validated, enforcement-cleared result —</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> or a loud, typed, fail-closed failure.</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> What contributes, and what does not:</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>   Authority Domain     contributes authoritative</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>                        declared state and the recorded</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a>                        regime rule; it is consulted,</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a>                        it does not resolve (CRI-1)</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a>   Discovery Layer      contributes candidate sets;</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>                        never resolves (ADR-0126)</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a>   Registry Entrypoint  contributes lookup and</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>                        validation mechanics; is a</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a>                        conforming access surface, not</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a>                        the resolver (estate evidence:</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>                        the hub performs no expansion)</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>   Selection Surface    contributes the chosen candidate;</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>                        resolution consumes selection</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>                        outcomes (NR-3)</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> ```</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> [E-3/E-4; D-RES-2 §3.3. Basis: identity-first consultation</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> (ADR-0152 §10); consumption ordering NR-2/NR-3 (ADR-0104); the</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> estate&#39;s own evidence that expansion lives resolver-side.]</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> </span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> ## D-2 Vocabulary Layering (RQ-1, explicit determination posture)</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> </span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> ```text</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> ADR-0099&#39;s process-sense Resolution (identity-then-</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> validate + enforcement) and ADR-0104&#39;s stage-sense</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> Resolution (lifecycle stage consuming selection</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> outcomes) are layers of one concept, not rivals:</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> </span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>   Stage-sense Resolution is the lifecycle stage that</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a>   applies process-sense Resolution to the selected</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>   outcome, within the resolution context (D-5), under</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>   the governing regime (D-3), producing the committed</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>   result or a typed failure.</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> </span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> Neither ADR is reopened, amended or superseded.</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> ```</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> </span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> [E-3; D-RES-2 §8.]</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> </span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> ## D-3 Canonical Regime Taxonomy (RQ-3; RC-04 determination posture)</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> </span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> ```text</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> Five canonical regimes are architectural doctrine:</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> </span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>   RG-1  Exact (version-specific)</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>         resolution to the identity&#39;s declared version;</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>         no expansion; no selection freedom.</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> </span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>   RG-2  Preferred (latest)</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>         resolution to the authority&#39;s currently-</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>         preferred version under a recorded, deterministic</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a>         rule. Where the authority holds no recorded rule,</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a>         RG-2 fails closed — it never guesses.</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> </span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a>         RG-2 Clarification (AD-ADR-RES-01-SUBMISSION-01</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a>         §11, adopted): Recorded Rule ≠ Recorded Outcome.</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>         RG-2 requires a recorded RULE that determines how</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>         the authority-preferred version is selected; an</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>         authority may not satisfy RG-2 solely by</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>         publishing a current preferred outcome. The rule</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>         is authoritative; the outcome is derived. Replay,</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a>         determinism and equivalent-understanding</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a>         conformance depend upon the recorded rule rather</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>         than a transient outcome.</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> </span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>   RG-3  Bounded</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>         resolution constrained to a declared range or</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>         constraint set; deterministic under the bound;</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a>         empty satisfaction → typed failure.</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> </span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a>   RG-4  Policy-Constrained</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>         selection among candidates governed by declared</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>         policy (CMP-2 vocabulary); policy absence →</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a>         UNKNOWN, fail-closed; this regime never</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a>         substitutes for the compatibility gate.</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> </span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>   RG-5  Federated</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a>         resolution whose authority designation crosses a</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a>         federation boundary; proceeds only after</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a>         Authority Trust (TR-4); cannot widen authority</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>         scope; outcome must satisfy equivalent</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a>         understanding.</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> </span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> The five observed estate regimes are projections:</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a>   R1 hub          → RG-1, conforming</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a>   R2 cognition    → RG-1 + RG-2, conformance of the</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>                     ordering to the recorded rule is an</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>                     implementation conformance question</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>   R3 plugin       → RG-1 with loud posture, conforming</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>   R4 abyss        → non-conforming as observed</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a>                     (D-6, D-7)</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>   R5 envelope     → partially conforming (polarity</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>                     conforming; fallback chain not)</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> ```</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> </span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> [E-3/E-1; D-RES-2 §3.2 O-CR. This is the recommended RC-04</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> determination: one taxonomy, three &quot;latest&quot; semantics collapsed,</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> both polarities reconciled to one posture (D-4).]</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> </span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> ## D-4 Version Selection, Polarity, Ambiguity, Absence (RQ-4)</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> </span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> ```text</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> Valid selection:</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>   V-1  selects an identity in canonical form;</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>   V-2  applies a recorded, deterministic regime rule;</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>   V-3  validates the selected candidate against</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>        authoritative declared state;</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>   V-4  records the outcome for replay.</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> </span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> &quot;Latest&quot; semantics (one, canonical):</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>   The authority&#39;s recorded-preference outcome,</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>   evaluated against authoritative declared state.</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a>   Consumer-side availability may constrain whether the</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a>   selected version is exerciseable (availability-only</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>   degradation, INV-3); it never determines identity.</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> </span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> Negotiation polarity (one, derived):</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>   Max-based within a compatible major — newer is</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>   preferred under the recorded regime rule.</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>   Across majors — loud typed failure.</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>   Derivation: ADR-0006 semver major-match semantics,</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a>   reaffirmed by CMP-3, already encode that differing</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a>   majors are not silently interchangeable; unvalidated</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>   min-based negotiation double-tracks the CMP-2 gate</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a>   and defeats equivalent failure outcomes.</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>   Placement rule: polarity places a candidate into the</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a>   chain; CMP-2 still evaluates compatibility as its own</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>   gate. Polarity never absorbs compatibility.</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> </span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> Ambiguity:</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>   If the regime rule leaves more than one candidate,</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a>   the resolution fails — typed, fail-closed. An</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a>   implicit pick is unrecorded selection freedom.</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>   Failure class: FF-4 where the ambiguity is</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>   consultation-mechanical; FF-3 where it traces to</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a>   contradicting authority claims.</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> </span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> Version absence:</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>   RG-1 with version absent   → typed failure (the</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>                              identity tuple is incomplete)</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>   RG-2/RG-3 version absent   → valid; the recorded rule</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a>                              is the regime&#39;s purpose</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a>   RG-4 version absent        → policy absence → UNKNOWN,</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>                              fail-closed (CMP-2)</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>   RG-5                       → inherits the governing</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a>                              local regime plus federation</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a>                              constraints (D-6)</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> ```</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> </span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> [E-3/E-4; D-RES-2 §4. Basis: declared-tuple determinism;</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> CMP-3/ADR-0006; CMP-2 gate separation; CON-2 equivalent failure</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> outcomes.]</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> </span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> ## D-5 Resolution Context (RQ-2; ED-30 residue determination posture)</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> </span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> ```text</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> A minimal architectural resolution context is adopted</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> as doctrine. A resolution context comprises exactly:</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> </span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a>   RC-a  authority designation (designates, never</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a>         grants — ADR-0152)</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>   RC-b  the governing regime and a reference to its</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>         recorded rule</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a>   RC-c  declared policy inputs where RG-4 applies</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> </span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> Everything else about context — representation, threading,</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> storage, ambient defaults — is implementation-class.</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> </span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> Boundary/handoff (the ED-30 residue, owned):</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a>   Discovery hands a reference-based candidate set.</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a>   Selection hands a chosen candidate.</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a>   Resolution hands a context-bound consultation</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>   outcome — committed and validated, or typed failure.</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> </span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> Local vs federated:</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>   Local: designation names a local authority domain;</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a>   consultation is local.</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>   Federated (RG-5): the designation crosses a federation</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a>   boundary (FED-4); order of operations follows the</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>   adopted integrated flow — Verify Provenance →</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a>   Authority Trust → regime evaluation → committed</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>   result. Resolution cannot widen authority scope;</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a>   federation changes which authority is consulted,</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a>   never how much authority the consumer holds.</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> ```</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> </span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> [E-3; D-RES-2 §7. Basis: ADR-0152 designation semantics; TR-4</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> upstream placement; FED-4/DIS-5; ED-30 RIA-08/09 residue routing.]</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> </span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> ## D-6 Failure Semantics (RQ-7)</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> </span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> ```text</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> Failure ownership (no new classes; ADR-0152 locator</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> failure classification preserved untouched):</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> </span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   Discovery layer   FF-2  required candidates cannot</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>                           be obtained</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>   Resolution layer  FF-4  authority consultation cannot</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a>                           complete — no authoritative</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a>                           state, regime rule yields no</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a>                           candidate, unresolved</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a>                           ambiguity, unreachable</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a>                           consultation</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>                     FF-3  authority cannot be verified</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a>                           or authority claims contradict</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a>   Trust layer       FF-9  required provenance cannot be</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a>                           obtained (RG-5)</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a>                     FF-10 trust evaluation returns refusal</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a>   Downstream        FF-6  compatibility evaluation</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a>    (not                   returns incompatible (CMP-2)</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a>    resolution&#39;s)    FF-7  declared policy refuses</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a>                           federation</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a>                     access / use-trust / governance</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>                     failures remain INV-2/INV-3 concerns</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> </span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> Discipline: exactly one FF class per failure; typed;</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> fail-closed; conditions, not records.</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> </span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> Failure Ownership Precedence (AD-ADR-RES-01-</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> SUBMISSION-01 §15, adopted): Discovery Failure</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> precedes Resolution Failure, which precedes Trust</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> Failure, which precedes Compatibility Failure. A</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> failure SHALL be classified at the earliest</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> applicable layer, and the same condition SHALL NOT</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> be classified multiple times across multiple</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> ownership layers — preserving equivalent failure</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> outcomes, single failure ownership and cross-</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> implementation consistency.</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> </span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> Decision rule for ambiguity class:</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a>   trace the cause — consultation-mechanical ambiguity</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a>   is FF-4; authority-contradiction ambiguity is FF-3.</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> ```</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> </span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> [E-3; D-RES-2 §6. Basis: FR-CAN-1; ADR-0152 determination §12;</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> TR-LAYER-1; CMP-2.]</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> </span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> ## D-7 Silent Fallback — RC-05 Determination Posture (RQ-5)</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> </span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> ```text</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> Silent fallback is ELIMINATED from resolution.</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> </span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> Resolution failure is loud, typed, FF-classified,</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> fail-closed. Degradation is availability-only and</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> never re-resolves to a different identity.</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> </span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> Per-instance disposition:</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>   SF-1  abyss default-to-1 for never-registered</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a>         identities      → loud FF-4. Fabricating a</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>         version for an identity with no registered</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a>         state is synthesis (ADR-0104 §11.5).</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>   SF-2  supplied version used as-is, unvalidated</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a>                         → validation is mandatory;</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a>         unvalidated resolution is a conformance</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a>         violation.</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a>   SF-3  unvalidated min-based negotiation</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a>                         → D-4 polarity posture; loud</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a>         on major mismatch.</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a>   SF-4  envelope unavailable→default fallback</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a>                         → loud typed failure.</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a>         Substituting another identity&#39;s version</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a>         silently is identity replacement without the</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a>         loud tuple-change event that declared-tuple</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a>         stability requires.</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a>   SF-5  envelope default→max-of-available</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a>                         → loud typed failure.</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a>         Availability constrains exercise (INV-3),</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a>         never identity selection.</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>   SF-6  semver None-vs-max ambient behaviour</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a>                         → D-4 regime-governed absence;</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>         no ambient convention.</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> </span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> ADR-0144 AF-09 tension, resolved by layering:</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>   degrade-or-suspend governs availability of preserved</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>   knowledge at the preservation layer. Resolution</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a>   semantics govern identity consultation. An unavailable</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>   resolved identity is an availability condition on a</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a>   committed resolution — not a license to re-resolve</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a>   silently to a different identity. The doctrines</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a>   operate on different layers and do not conflict.</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> </span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> Consistency chain: INV-2 (conditions, not records;</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> fail-closed), OC-01B, FR-CAN-1 typing, ADR-0151 D-4</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> (loud typed failure, no silent repair), ADR-0104 §11.5</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> (no synthesis), CON-2 (equivalent failure outcomes).</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> Every ratified constraint points the same way; no</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> ratified doctrine points the other way.</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> ```</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> </span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> [E-3/E-1; D-RES-2 §5.2 O-EF. This is the recommended RC-05</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> determination, honouring the recorded PRR-01 direction</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> (&quot;must resolve in INV-2&#39;s favour&quot;) without self-adopting it —</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> the disposition is the Authority&#39;s.]</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> </span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> ## D-8 Federated Resolution (RQ-8)</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> </span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> ```text</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> RG-5 semantics:</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a>   The authority designation crossing a federation</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a>   boundary is a federation boundary crossing (FED-4).</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a>   Order of operations: Verify Provenance → Authority</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a>   Trust → regime evaluation → committed result</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a>   (the adopted integrated flow, INV-2 preserved).</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a>   Resolution cannot widen authority scope (ADR-0152</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a>   D-D): federation changes which authority is</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a>   consulted, never how much authority the consumer</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a>   holds.</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a>   Outcome requirement: equivalent understanding —</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a>   equivalent regime-rule reading and equivalent</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a>   failure outcomes across implementations (CON-2).</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a>   Failures: FF-9 / FF-10 at the trust layer; FF-3 /</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a>   FF-4 at consultation; per D-6.</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> ```</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> </span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> [E-3; D-RES-2 §7.2.]</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> </span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> ## D-9 What This ADR Does Not Decide</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> </span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> ```text</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> - RegistryHub precedence-overlay mechanics (ED-33):</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a>   owned by ADR-RES-02 under AD-PRR-01-01 §8; no silent</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a>   migration. This ADR supplies the model, not the</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a>   reconciliation.</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> - Discovery evaluation mechanics and query grammar:</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a>   ADR-0126 / ADR-DISC-01.</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> - Locator grammar and locator failure classification:</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a>   ADR-0152, preserved untouched.</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> - Any implementation, storage layout or transport:</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a>   none authorised by this ADR.</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> ```</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> </span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> ---</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> </span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> # 8. Consequences</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> </span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> ## 8.1 Gains</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> </span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> ```text</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> G-1  RC-04 terminates: one canonical regime taxonomy;</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a>      three &quot;latest&quot; semantics collapse to one</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a>      authority-anchored semantics.</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> G-2  RC-05 terminates with an explicit determination</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a>      posture: silent fallback eliminated; loud typed</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a>      failure; degradation availability-only.</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> G-3  One negotiation polarity, derived from ratified</span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a>      doctrine rather than preference.</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> G-4  Contextual resolution is owned doctrine; the ED-30</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a>      RIA-08/09 residue closes.</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> G-5  Equivalent understanding becomes evidenceable across</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a>      Python and Go implementations — every regime</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a>      outcome is a recorded rule application with typed</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a>      failures (CRI-LT-1 SC-4/SC-6 readiness).</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> G-6  Replay integrity is principled: the resolution</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a>      context is exactly the recordable rule inputs.</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> G-7  ADR-RES-02 receives a stable model to reconcile the</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a>      RegistryHub overlay against.</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> ```</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> </span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a> ## 8.2 Costs And Trade-Offs</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a> </span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> ```text</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> C-1  Every silent convenience path in the estate becomes</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a>      a migration item; short-term ergonomics regress</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a>      where silent fallback masked missing registrations.</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> C-2  Authority domains gain a recorded-rule obligation</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a>      for RG-2; absence of a rule is now a typed failure</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a>      — stricter than today&#39;s behaviour.</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> C-3  The canonical regime set is new permanence surface:</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a>      Wave 2 ADRs must stay consistent with it.</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> C-4  Contextual-resolution doctrine constrains</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a>      implementation context plumbing; ambient defaults</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a>      become non-conforming.</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> C-5  R4/R5 behaviour change is required for conformance;</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a>      this ADR authorises none of it — the change is</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a>      future implementation work, and the overlay</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a>      mechanics specifically route through ADR-RES-02.</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> ```</span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a> </span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a> ## 8.3 Effects On The Wider Architecture</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a> </span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a> ```text</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a> E-1  Preserved: identity, addressability, discovery,</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a>      selection, candidate lifecycle, failure registry,</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a>      trust layering — all untouched.</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> E-2  Made possible: cross-implementation resolution</span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a>      conformance evidence; federated resolution with a</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a>      specifiable cross-boundary payload; principled</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a>      replay records.</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> E-3  Foreclosed: silent fallback in any resolution slot;</span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a>      consumer-availability-determined identity;</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a>      unvalidated negotiation; regime mechanics absorbing</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a>      the compatibility gate.</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a> ```</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a> </span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a> ---</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a> </span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a> # 9. Risks</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a> </span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a> ```text</span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a> R-1  Migration pressure. R4/R5 silent paths require</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a>      behaviour change; RegistryHub overlay tests are</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a>      expected to require rework (catalogue inference).</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a>      Mitigation: overlay mechanics belong to ADR-RES-02;</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a>      this ADR authorises no implementation.</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a> R-2  Polarity migration impact on min-based and</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a>      None-vs-max reliance. Envelope major-mismatch</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a>      behaviour is already conforming; the abyss and</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a>      ambient behaviours are not.</span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> R-3  Ambiguity classification drift. The FF-4/FF-3</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a>      decision rule must be drafted precisely or</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a>      classification divergence recurs.</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a> R-4  RG-2 authority obligation. Authorities without a</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a>      recorded preference rule will fail closed where they</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a>      previously silently succeeded — operationally visible</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a>      and intended, but a behaviour change to socialise.</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a> R-5  Gate-erosion misreading. Polarity could be misread</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a>      as absorbing CMP-2; the draft states placement, not</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a>      absorption (D-4).</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a> R-6  Vocabulary-layering misreading. D-2 could be read as</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a>      amending ADR-0099/ADR-0104; it amends neither.</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a> R-7  Evidence residue. No measured (E-2) evidence exists;</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a>      the R2 conformance verdict is analytical, not</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a>      measured — flagged for quality review.</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a> ```</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> </span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> ---</span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> </span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a> # 10. Alternatives Rejected</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a> </span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a> Each rejection is architectural, not preferential; full evaluation</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> with gains and surrenders is in D-RES-2 [E-3].</span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> </span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> ```text</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> O-PT  Per-implementation regimes legitimate (status quo)</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a>       Why not: three &quot;latest&quot; semantics and two polarities</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a>       make equivalent resolution and failure outcomes</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a>       unreachable (CON-2); RC-04 would remain open</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a>       forever; abandons the routing that commissioned</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a>       this ADR.</span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> </span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a> O-SR  Single canonical regime (exact only)</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a>       Why not: latest/bounded/policy-constrained</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a>       selection is observed, load-bearing estate</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a>       behaviour; forcing it out of doctrine recreates</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a>       RC-04 one layer down as undocumented divergence.</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> </span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> O-RD  Authority domain performs resolution</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a>       Why not: collapses &quot;resolution consults authority&quot;</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a>       into &quot;resolution executes at authority&quot; —</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a>       contradicts the adopted CRI-1 locality position</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a>       and makes resolution a distributed authority</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a>       function against FED-4.</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a> </span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a> O-RH  Registry entrypoint performs resolution</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a>       Why not: the estate&#39;s own evidence locates</span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a>       expansion resolver-side, not hub-side; embedding</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a>       regime semantics in an implementation surface</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a>       violates semantic conformance.</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a> </span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a> O-RS  Selection surface performs resolution</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a>       Why not: violates the ratified consumption</span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a>       ordering (selection consumes candidate sets;</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a>       resolution consumes selection outcomes) and the</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a>       ADR-0099 resolution/selection boundary.</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a> </span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a> O-QO  Silent fallback tolerated; posture undetermined</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a>       Why not: every silent path skips gates or</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a>       fabricates outcomes against INV-2, OC-01B and</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a>       FR-CAN-1; unclassified failures; synthesis in the</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a>       never-registered case; leaves RC-05 open forever.</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a> </span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a> O-PC  Silent fallback as declared policy carve-out</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a>       Why not: re-imports every rejected behaviour</span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a>       behind a policy veneer; gate violations persist at</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a>       exercise time regardless of who declared the skip;</span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a>       collides with the synthesis prohibition.</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> </span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> O-NC  No architectural resolution context</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a>       Why not: leaves the ED-30 residue unowned and</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a>       leaves federated resolution unspecifiable — the</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a>       cross-boundary payload (designation, regime rule,</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a>       policy inputs) is already required by the model.</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a> </span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a> L-1/L-3 consumer-side &quot;latest&quot; semantics</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a>       Why not: outcomes would depend on what the caller</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a>       observes rather than authoritative declared state —</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a>       breaking authority consultation and replay</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a>       recordability, and making equivalent understanding</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a>       unreachable.</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> </span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> P-min min-based unvalidated negotiation</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a>       Why not: contradicts the ratified semver</span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a>       major-match vocabulary; double-tracks the CMP-2</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a>       compatibility gate; defeats equivalent failure</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a>       outcomes.</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a> ```</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a> </span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a> ---</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a> </span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a> # 11. Follow-On Considerations</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a> </span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a> ## 11.1 Immediate</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a> </span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a> ```text</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a> F-1  ADR-RES-02 (AP-M / INV-2 reconciliation, ED-33)</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a>      reconciles the RegistryHub precedence-overlay</span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a>      against this model. Explicit authority act required;</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a>      no silent migration (AD-PRR-01-01 §8).</span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a> F-2  Wave 2 ADRs (ADR-FED-01, ADR-DISC-01,</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a>      ADR-TRUST-01) inherit RG-5, D-5 and D-6 as</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a>      fixed interfaces.</span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> F-3  CRI-LT-1 Stages 1-3 consume resolution conformance</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a>      evidence defined by this model (identity,</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a>      addressability, resolution, trust).</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a> ```</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a> </span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a> ## 11.2 Deferred</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a> </span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a> ```text</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a> F-4  Recorded-rule authoring for RG-2 at authority</span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a>      domains — implementation-era concern; no rule</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a>      content is adopted here.</span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a> F-5  Regime-conformance evidence for R2&#39;s ordering</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a>      against the RG-2 rule — implementation conformance</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a>      activity.</span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a> F-6  Migration sequencing for SF-1..SF-6 — owned by</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a>      future implementation/alignment activities, gated</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a>      by ADR-RES-02 for overlay mechanics.</span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a> ```</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a> </span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a> ## 11.3 Acceptance Criteria Self-Assessment</span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a> </span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a> Per ADR-RES-01-COMMISSION-01 §9; final disposition rests with the</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a> Authority.</span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a> </span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a> ```text</span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a> AC-RES-1   Resolution responsibility defined</span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a>            → D-1 (layer performs; surfaces contribute)</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a>            SATISFIED</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a> </span>
+<span id="L851"><a href="#L851" aria-label="Line 851">851</a> AC-RES-2   Resolution context defined</span>
+<span id="L852"><a href="#L852" aria-label="Line 852">852</a>            → D-5 (RC-a/RC-b/RC-c; handoff owned)</span>
+<span id="L853"><a href="#L853" aria-label="Line 853">853</a>            SATISFIED</span>
+<span id="L854"><a href="#L854" aria-label="Line 854">854</a> </span>
+<span id="L855"><a href="#L855" aria-label="Line 855">855</a> AC-RES-3   Resolution regimes defined</span>
+<span id="L856"><a href="#L856" aria-label="Line 856">856</a>            → D-3 (RG-1..RG-5; projections mapped)</span>
+<span id="L857"><a href="#L857" aria-label="Line 857">857</a>            SATISFIED</span>
+<span id="L858"><a href="#L858" aria-label="Line 858">858</a> </span>
+<span id="L859"><a href="#L859" aria-label="Line 859">859</a> AC-RES-4   Version-selection doctrine defined</span>
+<span id="L860"><a href="#L860" aria-label="Line 860">860</a>            → D-4 (V-1..V-4; latest; polarity;</span>
+<span id="L861"><a href="#L861" aria-label="Line 861">861</a>              ambiguity; absence)</span>
+<span id="L862"><a href="#L862" aria-label="Line 862">862</a>            SATISFIED</span>
+<span id="L863"><a href="#L863" aria-label="Line 863">863</a> </span>
+<span id="L864"><a href="#L864" aria-label="Line 864">864</a> AC-RES-5   RC-04 dispositioned</span>
+<span id="L865"><a href="#L865" aria-label="Line 865">865</a>            → D-3 + D-4 (explicit determination</span>
+<span id="L866"><a href="#L866" aria-label="Line 866">866</a>              posture: one taxonomy; one latest</span>
+<span id="L867"><a href="#L867" aria-label="Line 867">867</a>              semantics; one derived polarity)</span>
+<span id="L868"><a href="#L868" aria-label="Line 868">868</a>            SATISFIED (posture offered; Authority</span>
+<span id="L869"><a href="#L869" aria-label="Line 869">869</a>            disposes)</span>
+<span id="L870"><a href="#L870" aria-label="Line 870">870</a> </span>
+<span id="L871"><a href="#L871" aria-label="Line 871">871</a> AC-RES-6   RC-05 dispositioned</span>
+<span id="L872"><a href="#L872" aria-label="Line 872">872</a>            → D-7 (explicit determination posture:</span>
+<span id="L873"><a href="#L873" aria-label="Line 873">873</a>              silent fallback ELIMINATED; per-instance</span>
+<span id="L874"><a href="#L874" aria-label="Line 874">874</a>              dispositions; AF-09 layering)</span>
+<span id="L875"><a href="#L875" aria-label="Line 875">875</a>            SATISFIED (posture offered; Authority</span>
+<span id="L876"><a href="#L876" aria-label="Line 876">876</a>            disposes)</span>
+<span id="L877"><a href="#L877" aria-label="Line 877">877</a> </span>
+<span id="L878"><a href="#L878" aria-label="Line 878">878</a> AC-RES-7   Discovery / Resolution boundary defined</span>
+<span id="L879"><a href="#L879" aria-label="Line 879">879</a>            → D-5 handoff + D-2 layering; discovery</span>
+<span id="L880"><a href="#L880" aria-label="Line 880">880</a>              ends at the candidate set; determinism</span>
+<span id="L881"><a href="#L881" aria-label="Line 881">881</a>              of intent boundary preserved (ADR-0152)</span>
+<span id="L882"><a href="#L882" aria-label="Line 882">882</a>            SATISFIED</span>
+<span id="L883"><a href="#L883" aria-label="Line 883">883</a> </span>
+<span id="L884"><a href="#L884" aria-label="Line 884">884</a> AC-RES-8   Federated-resolution model defined</span>
+<span id="L885"><a href="#L885" aria-label="Line 885">885</a>            → D-8 (FED-4 crossing; TR-4 order;</span>
+<span id="L886"><a href="#L886" aria-label="Line 886">886</a>              scope never widens; CON-2 outcome)</span>
+<span id="L887"><a href="#L887" aria-label="Line 887">887</a>            SATISFIED</span>
+<span id="L888"><a href="#L888" aria-label="Line 888">888</a> </span>
+<span id="L889"><a href="#L889" aria-label="Line 889">889</a> AC-RES-9   Failure semantics defined</span>
+<span id="L890"><a href="#L890" aria-label="Line 890">890</a>            → D-6 (FF ownership map; no new classes;</span>
+<span id="L891"><a href="#L891" aria-label="Line 891">891</a>              ADR-0152 classification preserved;</span>
+<span id="L892"><a href="#L892" aria-label="Line 892">892</a>              ambiguity decision rule)</span>
+<span id="L893"><a href="#L893" aria-label="Line 893">893</a>            SATISFIED</span>
+<span id="L894"><a href="#L894" aria-label="Line 894">894</a> </span>
+<span id="L895"><a href="#L895" aria-label="Line 895">895</a> AC-RES-10  Cross-language neutrality preserved</span>
+<span id="L896"><a href="#L896" aria-label="Line 896">896</a>            → conformance is semantic (D-3 regimes are</span>
+<span id="L897"><a href="#L897" aria-label="Line 897">897</a>              behavioural; D-1 responsibility is</span>
+<span id="L898"><a href="#L898" aria-label="Line 898">898</a>              structural); no language, runtime,</span>
+<span id="L899"><a href="#L899" aria-label="Line 899">899</a>              storage or transport binding anywhere</span>
+<span id="L900"><a href="#L900" aria-label="Line 900">900</a>              in the model</span>
+<span id="L901"><a href="#L901" aria-label="Line 901">901</a>            SATISFIED</span>
+<span id="L902"><a href="#L902" aria-label="Line 902">902</a> </span>
+<span id="L903"><a href="#L903" aria-label="Line 903">903</a> Commission §8 constraints honoured:</span>
+<span id="L904"><a href="#L904" aria-label="Line 904">904</a>   identity not redefined (ADR-0151 untouched)</span>
+<span id="L905"><a href="#L905" aria-label="Line 905">905</a>   addressability not redefined (ADR-0152 untouched;</span>
+<span id="L906"><a href="#L906" aria-label="Line 906">906</a>     locator failure classification preserved, D-6)</span>
+<span id="L907"><a href="#L907" aria-label="Line 907">907</a>   discovery not redefined (ADR-0126 untouched)</span>
+<span id="L908"><a href="#L908" aria-label="Line 908">908</a>   no implementation authorised (D-9)</span>
+<span id="L909"><a href="#L909" aria-label="Line 909">909</a> ```</span>
+<span id="L910"><a href="#L910" aria-label="Line 910">910</a> </span>
+<span id="L911"><a href="#L911" aria-label="Line 911">911</a> ---</span>
+<span id="L912"><a href="#L912" aria-label="Line 912">912</a> </span>
+<span id="L913"><a href="#L913" aria-label="Line 913">913</a> # 12. Governance Independence Note</span>
+<span id="L914"><a href="#L914" aria-label="Line 914">914</a> </span>
+<span id="L915"><a href="#L915" aria-label="Line 915">915</a> This ADR&#39;s reasoning stands without Fugue: the problem, options,</span>
+<span id="L916"><a href="#L916" aria-label="Line 916">916</a> derivation and consequences are stated in registry-architecture</span>
+<span id="L917"><a href="#L917" aria-label="Line 917">917</a> terms against ratified ADR doctrine and observed estate behaviour.</span>
+<span id="L918"><a href="#L918" aria-label="Line 918">918</a> Provenance references identify origin only; no argument in §3-§11</span>
+<span id="L919"><a href="#L919" aria-label="Line 919">919</a> depends on them.</span>
+<span id="L920"><a href="#L920" aria-label="Line 920">920</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-a8420521967391ba6bc6.html#L1">chorais/docs/adr/ADR-0153-registry-resolution-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-a8420521967391ba6bc6&quot;,
+  &quot;title&quot;: &quot;ADR-0153-registry-resolution-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-a8420521967391ba6bc6&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a8420521967391ba6bc6&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a8420521967391ba6bc6&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

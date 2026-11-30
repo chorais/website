@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {fileURLToPath} from 'node:url';
+import {acquire, compile, build, validateGraph, validateRendered, validateLinks, render, extractGaps, publicationStatus, originalStatus, atPointer} from './generate.mjs';
+import {escapeHTML, relativeLink} from './templates.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const schema = JSON.parse(await fs.readFile(path.join(here, 'page-metadata.schema.json'), 'utf8'));
+
+test('only explicit ratification maps to Ratified; accepted Draft and hold wording do not', () => {
+  assert.equal(publicationStatus(originalStatus('## Status\n\n**Ratified** — acceptance act')), 'Ratified');
+  assert.equal(publicationStatus(originalStatus('**Status:** Accepted')), 'Draft');
+  assert.equal(publicationStatus(originalStatus('Status: Draft\nSource: Ratified ADR')), 'Draft');
+  assert.equal(publicationStatus(originalStatus('Status: Active Hold')), 'Draft');
+});
+
+test('uncertainty extractor retains structured nested gaps, source pointers and qualified mentions', () => {
+  const source = {id: 's', path: 'lattice/design-concerns/example.json', format: '.json',
+    content: JSON.stringify({missing_evidence: ['Diagram'], questions: [{state: 'Unresolved'}], warning: 'No unresolved decisions implied'})};
+  const gaps = extractGaps(source);
+  assert.deepEqual(gaps.map(g => g.ref.pointer), ['/missing_evidence/0', '/questions/0/state', '/warning']);
+  assert.equal(gaps[2].kind, 'Uncertainty context reference; not automatically an open issue');
+  assert.equal(atPointer(JSON.parse(source.content), gaps[0].ref.pointer), 'Diagram');
+});
+
+test('source text is escaped and relative URLs remain deployment-prefix independent', () => {
+  assert.equal(escapeHTML('<script>x</script>'), '&lt;script&gt;x&lt;/script&gt;');
+  assert.equal(relativeLink('concepts/signal.html', 'evidence/source.html#L10'), '../evidence/source.html#L10');
+});
+
+test('render-only fails explicitly when its graph is absent', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'lattice-missing-graph-'));
+  try { await assert.rejects(build({renderOnly: true, graphDir: dir}), {code: 'ENOENT'}); }
+  finally { await fs.rmdir(dir); }
+});
+
+test('V1 projection preserves source state, gaps, claim provenance and deterministic rendering', async () => {
+  const acquired = await acquire();
+  const graph = compile(acquired);
+  validateGraph(graph, schema);
+  const files = render(graph);
+  const results = validateRendered(graph, files);
+  assert.deepEqual(results.map(r => r.id), Array.from({length: 15}, (_, i) => `AT-${String(i + 1).padStart(2, '0')}`));
+  assert.equal(graph.nodes.filter(n => n.type === 'Concept').length, 38);
+  assert.equal(graph.relationships.length, 9);
+  assert.ok(graph.graph_health.orphan_nodes.length > 0);
+  const signal = graph.pages.find(p => p.path === 'concepts/signal.html');
+  assert.equal(signal.metadata.status, 'Draft');
+  assert.equal(signal.metadata.lifecycle_state, 'Active');
+  assert.deepEqual(signal.sections.slice(0, 4).map(s => s.title),
+    ['Evidenced observations', 'Candidate interpretations', 'Comparative investigations', 'Outstanding questions']);
+  const ten = graph.pages.find(p => p.path === 'concepts/tension.html');
+  assert.equal(ten.metadata.status, 'WorkingPosition');
+  assert.equal(ten.metadata.lifecycle_state, 'Closed');
+  assert.equal(graph.interviews.find(i => i.id === 'AUTH').lifecycle, 'Held');
+  const sigGaps = graph.gaps.filter(g => g.ref.line && graph.sources.find(s => s.id === g.source_id)?.path.endsWith('sig-01/gap-register.md'));
+  for (let i = 1; i <= 16; i++) assert.ok(sigGaps.some(g => g.text.startsWith(`| G-${String(i).padStart(2, '0')} |`)));
+  const tenSource = graph.sources.find(s => s.path.endsWith('interview-sessions/INTERVIEW-CLOSURE-TEN-01.md'));
+  const tenGaps = graph.gaps.filter(g => g.source_id === tenSource.id);
+  const tenLines = tenSource.content.split('\n');
+  for (let i = 1; i <= 13; i++) {
+    const id = `TEN-${String(i).padStart(2, '0')}`;
+    const heading = tenLines.findIndex(line => line.startsWith(`### ${id}`));
+    const status = tenLines.findIndex((line, index) => index > heading && line.startsWith('Status:'));
+    const expected = i === 3 ? 'Status: Deferred' : [1, 2, 4, 6].includes(i) ? 'Status: Closed with Unknown' : 'Status: Closed with Missing Evidence';
+    assert.ok(ten.metadata.question_ids.includes(id));
+    assert.ok(tenGaps.some(g => g.ref.line === status + 1 && g.text === expected));
+  }
+  const authHold = graph.sources.find(s => s.path.endsWith('auth-01/interview-sessions/AUTH-HOLD-01.md'));
+  const authGaps = graph.gaps.filter(g => g.source_id === authHold.id);
+  for (const text of ['- Reviewer appointments.', '- Semantic approval authority.', '- Corpus-wide semantic ownership mapping.']) {
+    assert.ok(authGaps.some(g => g.text === text));
+  }
+  const originalSources = graph.sources;
+  graph.sources = originalSources.filter(s => !s.path.endsWith('design-concerns/lattice-theme.md'));
+  assert.throws(() => validateGraph(graph, schema), /Missing theme/);
+  graph.sources = originalSources;
+  const saved = signal.sections[0].claims[0];
+  const originalHTML = files.get(signal.path);
+  files.set(signal.path, originalHTML.replace('</main>', '<a href="missing-source.html">Missing</a></main>'));
+  assert.throws(() => validateLinks(graph, files), /Broken local link/);
+  files.set(signal.path, originalHTML);
+  signal.metadata.status = 'Ratified';
+  assert.throws(() => validateGraph(graph, schema), /matching page\/state|Page publication-state escalation/);
+  signal.metadata.status = 'Draft';
+  signal.sections[0].claims[0] = {...saved, sources: []};
+  assert.throws(() => validateGraph(graph, schema), /Unattributed claim/);
+  signal.sections[0].claims[0] = {...saved, value: 'A generated definition'};
+  assert.throws(() => validateGraph(graph, schema), /Claim differs from source/);
+  signal.sections[0].claims[0] = {...saved, state: 'Ratified'};
+  assert.throws(() => validateGraph(graph, schema), /Claim authority escalation/);
+  signal.sections[0].claims[0] = saved;
+  signal.metadata.draft_notice = false;
+  assert.throws(() => validateGraph(graph, schema), /Draft warning missing/);
+  signal.metadata.draft_notice = true;
+  signal.metadata.owner = 'Generated owner';
+  assert.throws(() => validateGraph(graph, schema), /Unproven authority assignment/);
+  signal.metadata.owner = null;
+  delete signal.metadata.lifecycle_state;
+  assert.throws(() => validateGraph(graph, schema), /missing lifecycle_state/);
+});

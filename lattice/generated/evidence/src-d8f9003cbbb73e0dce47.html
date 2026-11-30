@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. register.yaml — Draft.">
+<title>register.yaml · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-d8f9003cbbb73e0dce47","title":"register.yaml","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d8f9003cbbb73e0dce47"],"source_passages":[{"source_id":"src-d8f9003cbbb73e0dce47","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d8f9003cbbb73e0dce47","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>register.yaml</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>dadd5ba297fbad5295256aef24ac3a67e27aa2309dc90588ea19b476c5cbdfba</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # Canonical Contract Register — Lattice Implementation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> #</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> # Authority:      ADR-0140 Canonical Lattice Object Schema (sole contract</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> #                 authority). This Register is a derived artefact with no</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> #                 authority beyond the contracts; a divergence between</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> #                 Register and record resolves to the record</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> #                 (ADR-0140 Determination 11; risk R-3 discipline).</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> # Obligation:     ADR-0140 Follow-On F-4; ECOS-F Tranche A condition CC-2.</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> # Derivation:     field-level contracts derive mechanically from the ratified</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> #                 responsibility tables of the owning ADRs (D2-1); where an</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> #                 owning record leaves a structure grade unstated, the entry</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> #                 records the grade available and the residual derivation is</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> #                 owed to register production, never elaborated (D2-2).</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> # Edited by:      register maintenance only (WP-04 directive A-1). Generated</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> #                 artefacts are never edited by hand.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> # Revision model: contract version = this register revision + the set of</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> #                 owning determinations each entry derives from</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> #                 (WP-02 §6.1 V-1). Contract change enters only via owning-</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> #                 record amendment, then register amendment, then</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> #                 regeneration (S-4; D2-5; WP-02 §6.1 V-2).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> register:</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>   id: CCR</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>   title: Canonical Contract Register (Lattice Implementation)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>   authority: ADR-0140 Canonical Lattice Object Schema</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>   subordination: &gt;-</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     Derived artefact; no authority beyond the contracts; divergence resolves</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>     to the record (ADR-0140 Determination 11).</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>   revision: 14</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>   revised: &quot;2026-11-26&quot;</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>   obligation: ADR-0140 Follow-On F-4; ECOS-F Tranche A CC-2</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>   generator: lattice-registergen</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>   generator_version: &quot;1.0.0&quot;</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>   document_envelope:</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>     revision_field: revision</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>     type_field: type</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>     object_field: object</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>     unknown_envelope_keys: rejected</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>     note: &gt;-</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>       Interchange documents declare the register revision and class they were</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>       produced under; unknown revisions are structural non-conformance, never</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>       silently interpreted (WP-02 §6.1 V-3; ADR-0140 D-7 Y-5).</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   # Revision 14: REGISTRY-ARCHITECTURE realisation (AUTHORITY-REAL-LAT-04,</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>   # PL-5 registry-seam activation; ADR-0153). Machinery-level declaration</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>   # only — no field or class contract change, no source record amended: the</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>   # Registry Seam (M-L3) is declared below (registry_seam) as the</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>   # architectural resolution point between identity, addressability,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   # admission, trust and runtime resolution. The seam is LOCAL resolution</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   # machinery: it consults this pinned Register as the only locally realised</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>   # registry authority (chorais://); no remote registry consultation, no</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   # federation runtime, no discovery runtime and no registry consultation</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>   # subsystem is introduced. Resolution is authority consultation under the</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>   # exact regime RG-1 (ADR-0153 D-3): a registry-mode designation resolves</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>   # if and only if it exactly names a register-declared class identity;</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>   # wildcards, paths and case folding never resolve (exactness, no selection</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>   # freedom); plugins:// designates no locally realised registry authority.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   # Failures are loud, typed and FF-classified (FF-4; ADR-0153 D-6/D-7):</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   # silent fallback is eliminated; authority scope never widens; resolution</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   # never grants authority, capability or trust; capability advertisement is</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>   # unchanged (IA-04 §18.3 — a registry-mode outcome advertises exactly the</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   # resolved class&#39;s register-declared fields). Grammar-level structural</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   # failures keep their E-* classification; the seam classifies only</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   # consultation outcomes (earliest-applicable-layer precedence). The</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   # previously implicit knowledge-scheme and exact-class resolution paths</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   # become explicit seam outcomes with unchanged results (no behavioural</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   # delta); the previously blanket-refused registry-mode targets become</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   # governed resolution verdicts (typed FF-4 refusals preserved; exact</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   # designations resolve). Revisions 1-13 remain supported — persisted</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   # records stay conformant (certified restart behaviour preserved).</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   # Revision 13: REGISTRY-ARCHITECTURE realisation (AUTHORITY-REAL-LAT-03,</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   # PL-4 trust layer A and provenance chain; ADR-0157). Machinery-level</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   # declarations only — no field or class contract change, no source record</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>   # amended (ADR-0157 D-4): (1) the canonical six-element provenance chain</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>   # PR-1..PR-6 is declared below (provenance_chain) with its register-declared</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>   # answering surfaces and generated into the contract layer as explicit</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>   # implementation structures; (2) the Layer A authority-trust admission gate</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>   # is declared below (authority_trust) — &quot;may this authority claim be</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>   # accepted?&quot; — gating admission of authority-claim records (the classes</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>   # carrying the declared Authority structured surface: FA-ASSERTION,</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>   # FA-RELATIONSHIP, FA-ENGRAM) above the canonical ADR-0154 admission</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>   # pipeline. Additive and tightening only (CR-2): the gate refuses,</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   # fail-closed (FF-3/FF-9), what was previously accepted unexamined; the</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   # Layer B use-posture layer (L-21) is unchanged. Provenance may travel;</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   # trust remains local — no trust verdict is propagated and no trust decision</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   # is a record type. (3) The LD-6 determination (PL-0 D-L1, CLOSED) is</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   # recorded below (declared_trust_context): FB-TRUST-POSTURE-RECORD persists</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   # Trust Level as Declared Trust Context — declared state only, never a</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>   # trust verdict, never bypassing local evaluation, consumption subject to</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   # ADR-0157 local trust posture requirements. Revisions 1-12 remain</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   # supported — persisted records stay conformant (certified restart behaviour</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   # preserved).</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>   # Revision 12: REGISTRY-ARCHITECTURE realisation (AUTHORITY-REAL-LAT-01,</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>   # PL-1 identity schema and PL-2 addressability layers). Machinery-level</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   # derivation, no field or class contract change: the ADR-0151 canonical</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   # identity triple (namespace/name@version) is generated per class from the</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   # register (family prefix = namespace, L-27; class name = name; version =</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>   # the record&#39;s declared document revision — the record&#39;s version contract);</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   # RecordReference gains optional additive locator and authority-designation</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   # layers (ADR-0152), the designation layer validated against the new</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   # register-declared closed set &quot;authority-designation&quot; below (V-L1</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>   # substrate verdict; designation references authority and never confers</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   # it). Nothing existing narrows; records remain keyed by contract class +</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   # ULID. Revisions 1-11 remain supported — persisted records stay</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   # conformant (certified restart behaviour preserved).</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   # Revision 11: ECOS-F:4:5 realisation of CCR-STAGE-33..39 (F-F evolution,</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   # maturity &amp; dissonance cohort) — status/generation advancement, no</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   # derivation content change. CCR-STAGE-40 (FABRIC-FF-A) remains</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   # determined-no-derivation and generation-prohibited. Revisions 1-10</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   # remain supported — persisted records stay conformant (certified restart</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   # behaviour preserved).</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   # Revision 10: ECOS-F:4:4 realisation of CCR-STAGE-24..29 (F-D discovery</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   # &amp; exchange cohort) and CCR-STAGE-30..32 (F-E observation &amp; health</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   # cohort) — status/generation advancement, no derivation content change.</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>   # Revisions 1-9 remain supported — persisted records stay conformant</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   # (certified restart behaviour preserved).</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>   # Revision 9: ECOS-F:4:3 realisation of CCR-STAGE-8..14 (F-B governance,</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>   # trust &amp; bridge cohort) and CCR-STAGE-41..42 (FABRIC FF-B capability</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>   # advertisement; FF-C membership) — status/generation advancement, no</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>   # derivation content change. CCR-STAGE-40 (FABRIC-FF-A) remains</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>   # determined-no-derivation and generation-prohibited. Revisions 1-8 remain</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>   # supported — persisted records stay conformant (certified restart</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>   # behaviour preserved).</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>   # Revision 8: ECOS-F:4:2 realisation of CCR-STAGE-15..23 (F-C lifecycle</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   # &amp; preservation cohort) — status/generation advancement, no derivation</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>   # content change. Revisions 1-7 remain supported — persisted records stay</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>   # conformant (certified restart behaviour preserved).</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>   # Revision 7: ECOS-F:4:1 realisation of CCR-STAGE-1..7 (F-A knowledge</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   # cohort) — status/generation advancement, no derivation content change.</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>   # Revision 6: ECOS-F:3:6 field-level promotion of CCR-STAGE-33..39 (F-F</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>   # evolution, maturity &amp; dissonance cohort, clarification resolved).</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>   # Revisions 1-5 remain supported — persisted revision-1 through revision-5</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>   # records stay conformant (certified restart behaviour preserved).</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>   # Revision 5: ECOS-F:3:5 field-level promotion of CCR-STAGE-24..29 (F-D</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>   # discovery &amp; exchange cohort) and CCR-STAGE-30..32 (F-E observation &amp;</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>   # health cohort). Revisions 1-4 remain supported — persisted revision-1,</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   # revision-2, revision-3 and revision-4 records stay conformant</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>   # (certified restart behaviour preserved).</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>   # Revision 4: ECOS-F:3:4 field-level promotion of CCR-STAGE-8..14 (F-B</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>   # governance, trust &amp; bridge cohort) and CCR-STAGE-41..42 (FF-B capability</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>   # advertisement; FF-C membership), plus the explicit No-Derivation-Owed</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>   # determination for CCR-STAGE-40 (FF-A, ADR-0142 D-8). Revisions 1-3</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>   # remain supported — persisted revision-1, revision-2 and revision-3</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>   # records stay conformant (certified restart behaviour preserved).</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>   # Revision 3: ECOS-F:3:3 field-level promotion of CCR-STAGE-15..23 (F-C</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>   # lifecycle &amp; preservation cohort). Revisions 1-2 remain supported —</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>   # persisted revision-1 and revision-2 records stay conformant (certified</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>   # restart behaviour preserved).</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>   # Revision 2: ECOS-F:3:2 field-level promotion of CCR-STAGE-1..7 (F-A</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   # knowledge cohort). Revision 1 remains supported — persisted revision-1</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>   # records stay conformant (certified restart behaviour preserved).</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>   supported_revisions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> provenance_model:</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>   header_fields:</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>     - generator</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>     - generator_version</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>     - register_revision</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>     - register_revised</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>     - source_register</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>     - owning_records</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>   determinism: &gt;-</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>     Provenance carries no wall-clock timestamp: generation is byte-stable so</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>     the regeneration gate diffs empty on unchanged registers (WP-02 §4;</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>     WP-04 A-9). Deviation from the WP-02 §4.2 generated-at field is recorded</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>     at WP-04 as a determinism-over-timestamp decision.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> type_vocabulary:</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>   authority: ADR-0140 Determination 3</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>   note: &gt;-</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>     Abstract, semantic-neutral type vocabulary — carries structure only,</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>     defines no meaning. Go mappings are implementation-layer (D-3 layer</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>     allocation) and carry no contract authority.</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>   types:</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a>     - Identifier</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>     - RecordReference</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>     - RecordReferenceSet</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>     - Text</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>     - TemporalInstant</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>     - TemporalInterval</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>     - Magnitude</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>     - ConfidenceValue</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>     - LadderPosition</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>     - ClosedEnumValue</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>     - VocabularyReference</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>     - ClassificationMarker</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>     - StructuredRecord</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>     - Sequence</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>     - ProvenanceRecord</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>     - Metadata</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>     - Boolean</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> enumeration_authority:</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>   note: &gt;-</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>     Enumerations divide by authority (ADR-0140 Determination 6). Closed sets</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>     are carried value-carrying (ratified set inline, divergence resolves to</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>     the owning record) or reference-carrying (owning determination named as</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>     value source); open vocabularies are registry references. The precedence</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>     rule is absolute: Registry Owns Meaning.</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>   # Register-level closed sets are machinery-level value vocabularies</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>   # consumed by generated constructs that are not class fields. Declared</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>   # here so every value they admit traces to the Register (RLQ-3); each is</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>   # separately amendment-gated. Per-field closed sets remain declared in</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>   # class entries.</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>   closed_sets:</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>     - set: authority-designation</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>       values: [Acceptance, Review, Approval, Escalation, Replay, Evolution]</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>       authority: &gt;-</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>         Initial authority-designation vocabulary (ADR-0152 addressability</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>         model; REGISTRY-ARCHITECTURE PL-2). Substrate per the accepted V-L1</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>         verdict: the ADR-0124 closed authority-class set (F:7.9) transcribed</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>         verbatim as the initial designation vocabulary, consumed through the</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>         same closed-set machinery and validation pattern (E-ENUM-MEMBERSHIP).</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>         This is a distinct, separately amendment-gated declaration: the</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>         FB-GOVERNANCE-RECORDS &quot;Authority Class&quot; field and its ratified set</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>         are unchanged, and new designation values enter only via register</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>         amendment of THIS vocabulary (C1/C2). Designation values reference</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>         authority classification; they confer no authority and are never an</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>         enforcement surface (C4/C5; ADR-0152: designation references</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>         authority; it never confers it).</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>   open_sets: []     # declared per-field in class entries</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> </span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> provenance_chain:</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>   note: &gt;-</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>     Machinery-level declaration of the canonical six-element provenance chain</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>     (ADR-0157 D-4; PL-4). Each element is the register-declared answer</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>     surface for one chain question; the element questions are transcribed</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>     verbatim from the owning determination. Provenance is evaluated</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a>     read-only and never becomes trust (ADR-0157 D-6); PR-6 is a</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a>     change-detectability requirement, never a mechanism — no integrity</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>     mechanism, cryptographic or otherwise, is adopted (ADR-0157 D-11). No</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>     source record is amended: the chain is declared over surfaces that</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>     already exist in class contracts.</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>   carriage_model:</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>     must_answer: &gt;-</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>       At every domain receiving an authority-claim document, each chain</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>       element&#39;s question must be answerable from the declared surfaces of</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>       the document as received; an unanswerable required element is failure</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>       class FF-9 (ADR-0157 D-5 carriage floor; FF-3 where the element is</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>       Authority Origin and the origin is unestablishable or claims</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>       contradict).</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>     may_travel: &gt;-</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>       Provenance answers may travel with the document. Trust verdicts must</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>       never travel as provenance (ADR-0157 D-5); remote trust evaluation</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>       never satisfies local trust evaluation.</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>     must_not: &gt;-</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>       Must not carry a trust verdict; must not create trust propagation;</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>       must not adopt a serialization or transport format (ADR-0157 D-11);</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>       must not amend a source record.</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   elements:</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>     - id: PR-1</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>       name: Authority Origin</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>       question: Who asserts this?</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>       carriage: must-answer</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>       surfaces: [Authority]</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a>       surface_note: &gt;-</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>         The Authority structured surface carried by authority-claim classes</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>         (FA-ASSERTION, FA-RELATIONSHIP, FA-ENGRAM); the asserting authority</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>         is read from this surface as the document states it.</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>     - id: PR-2</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a>       name: Authority Domain</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a>       question: Which Domain stands behind the claim?</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>       carriage: must-answer</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a>       surfaces: [Authority]</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a>       surface_note: &gt;-</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>         Same single surface as PR-1 (disclosed substrate choice: the</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a>         structured Authority surface carries both who asserts and which</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>         domain stands behind the assertion). Separately amendment-gated.</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>     - id: PR-3</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a>       name: Lineage</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       question: How did the declaration reach its present state?</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>       carriage: must-answer</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>       surfaces: [Provenance, Lineage, Derived From, Evolved From]</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>       surface_note: &gt;-</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>         Lineage surfaces exist across the authority-claim classes as</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>         provenance/lineage structured surfaces and lineage reference</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>         surfaces; any one determinate surface answers the element.</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>     - id: PR-4</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>       name: Evidence</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>       question: What supports the claim?</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>       carriage: must-answer</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>       surfaces: [Evidence, Source Knowledge]</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>       surface_note: &gt;-</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>         Evidence reference surfaces and source-knowledge surfaces; any one</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>         determinate surface answers the element.</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>     - id: PR-5</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>       name: Delegation</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>       question: Is authority direct or delegated?</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>       carriage: must-answer</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>       surfaces: [Authority, Governing Instrument]</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>       surface_note: &gt;-</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>         The Authority structured surface (its instrument/delegation content)</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a>         and governing-instrument surfaces. Direct authority is a valid</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a>         answer: the element asks the question, it does not require a</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>         delegation chain.</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a>     - id: PR-6</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>       name: Integrity Context</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>       question: Can participants determine whether the declaration has changed?</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>       carriage: must-answer</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>       surfaces: []</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>       answered_by_envelope: true</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>       surface_note: &gt;-</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>         Answered by the canonical document envelope itself (register</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a>         revision, class, identity, byte-stable canonical form): a receiving</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a>         domain can always determine whether a declaration changed by</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>         comparing canonical envelopes and identities (PL-1 identity triple).</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a>         This is the change-detectability requirement answered structurally;</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a>         no integrity mechanism, cryptographic or otherwise, is adopted.</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> </span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> authority_trust:</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a>   note: &gt;-</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>     Machinery-level declaration of the Layer A authority-trust admission</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>     gate (ADR-0157 D-2; PL-4 M-L5). Layer A asks &quot;may this authority claim</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a>     be accepted?&quot; — an ADMISSION concern, layered above the canonical</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a>     ADR-0154 admission pipeline and distinct from the Layer B use-posture</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a>     layer (L-21, ADR-0157 D-3). Additive and tightening only (CR-2): the</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>     gate refuses, fail-closed, authority claims that were previously</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a>     accepted unexamined. It is not authorisation, execution permission,</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>     capability grant, or federation, and never grants or denies use.</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a>   purpose: &gt;-</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a>     Gate the admission of authority-claim documents: refuse claims whose</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>     declared provenance chain cannot be answered from the document as</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>     received, or whose origin is unestablishable or self-contradictory.</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>   inputs: canonical-provenance-chain</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>   outputs: conditions-never-records</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>   outputs_note: &gt;-</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>     The gate produces admission conditions (accept/refuse with a typed</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>     failure class), never records. No trust decision, verdict, or state is</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>     persisted or propagated (ADR-0157 D-2, D-6).</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>   claim_surface:</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>     field: Authority</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>     field_type: StructuredRecord</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>   claim_surface_note: &gt;-</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a>     Authority-claim classes are identified mechanically as the contract</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a>     classes whose contracts carry a field named Authority of type</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a>     StructuredRecord (resolved against the class registry at generation</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a>     time). Classes carrying an &quot;Authority Class&quot; enum but no such surface</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a>     (e.g. FB-GOVERNANCE-RECORDS) record acts of authority and never</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a>     exercise authority; they are outside claim scope.</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>   failure_classes: [FF-3, FF-9]</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a>   failure_classes_note: &gt;-</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>     FF-3 (origin unestablishable or claims contradict) for an unanswerable</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>     PR-1; FF-9 (required provenance unanswerable) for an unanswerable</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>     PR-2..PR-6. No new failure classes are created (ADR-0157 D-8).</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>   bounds:</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a>     - &gt;-</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>       Admission concern only: not authorisation, execution permission,</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>       capability grant, or federation.</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a>     - &gt;-</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a>       Use-posture (Layer B, L-21) behaviour is unchanged: the gate never</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>       evaluates use, never consults trust postures, never produces a use</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a>       outcome.</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a>     - &gt;-</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a>       Provenance may travel; trust remains local: no trust verdict is</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>       propagated and no trust decision is a record type (ADR-0157 D-5).</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>     - &gt;-</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>       The gate is stateless: no caching, no records, no persistence; every</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>       admission is evaluated against the document as received.</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> </span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> declared_trust_context:</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>   note: &gt;-</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>     Machinery-level declaration of the LD-6 determination (PL-0 D-L1,</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a>     CLOSED; PL-4 M-L6). FB-TRUST-POSTURE-RECORD persists a Trust Level as</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a>     Declared Trust Context — declared state, structurally distinct from a</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a>     Trust Decision.</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a>   subject_class: FB-TRUST-POSTURE-RECORD</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a>   disposition:</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>     - &gt;-</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>       (a) The persisted Trust Level represents declared state only — what</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>       some authority has declared — never evaluated state.</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>     - &gt;-</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>       (b) It does not constitute a trust verdict: nothing in the record is</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a>       a determination that any party is or is not trusted.</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a>     - &gt;-</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>       (c) It does not bypass local evaluation: no consumer may treat the</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>       declared level as a decision.</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>     - &gt;-</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>       (d) Consumption remains subject to ADR-0157 local trust posture</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>       requirements: local evaluation against declared context is the only</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a>       path to a trust decision.</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a>   discipline: &gt;-</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a>     Declared Trust Context is distinct from Trust Decision. A trust decision</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>     is always the outcome of local evaluation (ADR-0157 §16); declared</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>     context is an input to that evaluation. No trust decision is a record</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a>     type and no trust verdict is propagated (ADR-0157 D-5).</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> </span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> registry_seam:</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>   note: &gt;-</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a>     Machinery-level declaration of the Registry Seam (ADR-0153;</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a>     REGISTRY-ARCHITECTURE PL-5 M-L3, register revision 14). The seam is the</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a>     architectural resolution point between identity, addressability,</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>     admission, trust and runtime resolution: FROM-target designations resolve</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a>     through the seam, which arbitrates the exact-class, knowledge-scheme and</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a>     registry-mode paths and emits explicit, typed resolution outcomes. The</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a>     seam is local resolution machinery: it consults this pinned Register as</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a>     the only locally realised registry authority. Remote registry</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a>     consultation, federation runtime, discovery runtime, cross-domain</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>     resolution and any registry consultation subsystem are out of scope and</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>     not introduced.</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>   purpose: &gt;-</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>     Resolve FROM-target designations into register-class resolution outcomes</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a>     under the pinned register revision; arbitrate competing resolution paths</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>     deterministically; refuse fail-closed, typed and FF-classified wherever</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>     authority consultation cannot complete.</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>   inputs: pinned-canonical-register</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>   outputs: resolution-outcomes-conditions-never-records</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>   outputs_note: &gt;-</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>     The seam produces resolution outcomes (conditions: resolved class</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>     identity, governing regime, pinned revision), never records. An outcome</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>     grants no authority, no capability and no trust (ADR-0152 designation</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>     semantics; ADR-0153 D-5); trust and visibility remain at-use and</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>     at-access concerns (ADR-0133 D-3, ADR-0134 D-4).</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a>   regime: RG-1</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>   regime_note: &gt;-</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>     Exact (version-specific; ADR-0153 D-3): resolution to the identity&#39;s</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>     declared version under the pinned register revision; no expansion; no</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>     selection freedom. The pinned register revision IS the declared version</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>     of the consulted authority. No other regime (RG-2..RG-5) is realised:</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>     RG-5 federation is out of scope; no recorded latest-rule exists, so RG-2</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>     would fail closed by doctrine and is not declared.</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a>   designation_rule: &gt;-</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>     A registry-mode designation resolves if and only if it exactly names a</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>     register-declared class identity under the pinned revision. Wildcards,</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a>     nested paths and case folding never resolve (exactness; scope never</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a>     widens). A designation is a name: it references authority and never</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>     confers it (ADR-0152; INV-5 generalised).</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>   modes:</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>     - mode: chorais</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>       authority: canonical-contract-register</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>       authority_note: &gt;-</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>         The Chorais registry authority is locally realised as this Canonical</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>         Contract Register (id CCR): the seam consults its declared class</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a>         identities under the pinned revision. Consultation, never copy</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a>         (ADR-0153 P-1/P-9).</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>     - mode: plugins</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a>       authority: none-realised-locally</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>       authority_note: &gt;-</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a>         No plugin registry authority exists anywhere in the estate (no plugin</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>         machinery, no family constructs, no federation). Every plugins://</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a>         designation fails FF-4: the consultation cannot complete because no</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a>         authoritative state exists to consult.</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>   failure_classes: [FF-4]</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a>   failure_classes_note: &gt;-</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a>     FF-4 (authority consultation cannot complete — no authoritative state,</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>     regime rule yields no candidate; ADR-0153 D-6) is the only resolution-</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>     layer failure class reachable in the local seam: the only consulted</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a>     authority is the pinned Register itself, verified at construction, so</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a>     the FF-3 condition (authority cannot be verified) surfaces as a</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a>     construction-time fail-closed refusal, never as a resolution verdict.</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>     Grammar-level structural failures of FROM targets keep their E-*</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>     classification unchanged (earliest-applicable-layer precedence; ADR-0152</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>     locator classification preserved untouched).</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a>   bounds:</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a>     - &gt;-</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>       Local resolution machinery only: no remote registry consultation, no</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>       registry consultation subsystem, no federation runtime, no discovery</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a>       runtime, no cross-domain resolution.</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a>     - &gt;-</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a>       Authority scope never widens: resolution consults the pinned register</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a>       authority and never grants authority, capability or trust (designation</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a>       ≠ grant, ADR-0152; ADR-0153 D-5/D-8).</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>     - &gt;-</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a>       Register pinning: every consultation occurs against the pinned</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a>       register revision; the seam refuses construction against a register</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>       whose revision is not the pinned revision (fail-closed).</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a>     - &gt;-</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>       No silent fallback (ADR-0153 D-7): failure is loud, typed and</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a>       FF-classified; the seam never re-resolves to a different identity and</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a>       never synthesises an outcome (ADR-0104 §11.5).</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a>     - &gt;-</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a>       Capability advertisement unchanged (IA-04 §18.3): a registry-mode</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a>       outcome advertises exactly the resolved class&#39;s register-declared</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>       fields — no registry metadata capability is invented.</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>     - &gt;-</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a>       Arbitration is deterministic and construction-guaranteed: reserved</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>       registry-mode schemes never alias knowledge schemes, duplicate class</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>       schemes are refused at construction, and the consulted authority is a</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>       uniquely keyed registry — ambiguity between candidates is</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>       structurally eliminated rather than resolved silently (ADR-0153 D-4).</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> </span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> families_dir: families</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d8f9003cbbb73e0dce47.html#L1">lattice/contracts/register.yaml:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-d8f9003cbbb73e0dce47&quot;,
+  &quot;title&quot;: &quot;register.yaml&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-d8f9003cbbb73e0dce47&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d8f9003cbbb73e0dce47&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d8f9003cbbb73e0dce47&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

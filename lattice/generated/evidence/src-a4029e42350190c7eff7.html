@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-5-3-d4-behaviour-integration-report.md — Draft.">
+<title>ECOS-F-5-3-d4-behaviour-integration-report.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-a4029e42350190c7eff7","title":"ECOS-F-5-3-d4-behaviour-integration-report.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-a4029e42350190c7eff7"],"source_passages":[{"source_id":"src-a4029e42350190c7eff7","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-a4029e42350190c7eff7","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-5-3-d4-behaviour-integration-report.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>3ddc670658447b1fb71264877f9d354957a07b99cea48809a48980f12545b5c9</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:5:3 D-4 — Behaviour Integration Report</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Work unit ECOS-F:5:3 Trust &amp; Visibility Behaviours; scope S-4 (Layer-2</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Behaviour Integration). Deliverable D-4 per the commission. Status:</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Submitted for Authority Disposition Review (no self-acceptance).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Integration Surface</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> The B-6, B-7 and X-12 behaviours execute through the single Layer-2</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> substrate established by ECOS-F:5:1 and extended by ECOS-F:5:2:</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> - **Same corpus** — `Runtime.corpus` is the semantic engine&#39;s realised</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a>   corpus (Register Revision 11; 43 classes / 42 implemented / 1</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>   determined; 259 invariants). No parallel corpus exists.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - **Same gate chain** — every evaluation passes through</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   `Runtime.Evaluate`: envelope gate → layer-1 conformance gate</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>   (`gen.ValidateLatticeDocument`; the runtime never weakens, substitutes</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   or re-runs layer-1) → known-class gate → supported-action gate →</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   class-scope gate → behaviour surface.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> - **Same evidence machinery** — outcomes, proposals and summaries are</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>   the `Evaluation` structures of ECOS-F:5:1/5:2; evidence renders</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   byte-identically for identical inputs.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> No isolated, disconnected or dead execution surface was created: the</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> `handlers` registry is the sole dispatch path, and every new binding was</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> exercised through it.</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ## 2. Integration Tests</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | Test | Verification |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> |---|---|</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | `TestIntegrationFiveThreeBehaviourContinuity` (new) | ASSESS over FB-TRUST-POSTURE-RECORD, ESTATE-POLICY over FE-HEALTH-RECORDS, ACCESS over FA-ASSERTION and FA-COLLECTION across the whole accepted fixture population: all evaluations held, zero violations over positive fixtures, every access produced a governance proposal, second pass byte-identical (T-13) |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | `TestIntegrationWholeCorpus` (extended) | `behaviourAction` now charts FB-TRUST-POSTURE-RECORD → ASSESS and FE-HEALTH-RECORDS → ESTATE-POLICY in addition to the unchanged ECOS-F:5:2 mappings; the class-presence assertion now covers six classes; zero violations over the accepted population |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | `TestIntegrationFiveOneRuntimeContinuity` (unchanged) | 5:1 substrate continuity: corpus stats, shared corpus instance, revision agreement, classification provenance |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ## 3. Behaviour Reality Continuity (5:2 Commission Addendum Posture)</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> The ECOS-F:5:2 commission&#39;s runtime-verification posture (behaviour</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> surfaces exist as executable code, not solely framework definitions) was</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> applied to the 5:3 substrate: the invariant-evaluation foundation</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> delivered by ECOS-F:5:1 is the same code path the trust, visibility and</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> estate behaviours dispatch through (`Runtime.Evaluate` → `handlers` →</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> surface functions). Continuity between Invariant Evaluation and Family</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> Behaviour Evaluation, and now Trust/Visibility/Estate evaluation, is</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> structural, not narrative. **No discrepancy was reported.** No</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> self-remediation authority was exercised.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ## 4. Dead-Code Posture</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> The commission refuses dead code and unused execution paths. Every rule</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> branch of the new surfaces is reachable or disclosed:</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> - Directly tested branches: 24 of 26 rule ids (crosswalk D-6 §4).</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> - Defence-in-depth branches (unreachable over layer-1-valid payloads,</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>   disclosed rather than silently present): TR-LEVEL non-enum,</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>   VIS-CLASS-PRESENCE missing-marker, VIS-COLLECTION-LIFECYCLE non-enum —</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   each is shielded by a layer-1 gate (enum membership / exactly-one</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   cardinality) whose rejection is itself tested in the layer-1 fixture</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   battery.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> - No stub, placeholder or unused path exists in `trust.go`,</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   `visibility.go` or `estate.go` (`go vet` clean; every declared</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   function is bound in `handlers` or is a helper invoked by a bound</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   function).</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ## 5. Authority Boundaries at the Integration Seam</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> The integration preserves the layer architecture: layer-1 conformance is</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> a precondition gate only; behaviour outcomes never alter schema,</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> generated contracts, validator generation or register content; governance</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> remains decision (all governance-bound outputs are proposals).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-a4029e42350190c7eff7.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-5-Behaviour-Invariants/ECOS-F-5-3-d4-behaviour-integration-report.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-a4029e42350190c7eff7&quot;,
+  &quot;title&quot;: &quot;ECOS-F-5-3-d4-behaviour-integration-report.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-a4029e42350190c7eff7&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a4029e42350190c7eff7&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a4029e42350190c7eff7&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

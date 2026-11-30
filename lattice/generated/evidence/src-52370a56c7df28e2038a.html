@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. persona-cognition-engine.md — Draft.">
+<title>persona-cognition-engine.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-52370a56c7df28e2038a","title":"persona-cognition-engine.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-52370a56c7df28e2038a"],"source_passages":[{"source_id":"src-52370a56c7df28e2038a","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-52370a56c7df28e2038a","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>persona-cognition-engine.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>d14fa045d33a8a02ce7199812bd4aa3b50988193d4be29bde18962386e3415f9</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # Chorais Persona Cognition Engine (CCE) Architecture</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> ## Runtime Implementation Status</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> - CCE is not yet implemented in runtime code.</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> - This document and its linked design set are the authoritative implementation blueprint for CCE.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## Overview and Purpose</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> The Chorais Cognition Engine (CCE) is the runtime execution layer that converts declarative cognition contracts (persona and cluster cognition/config blocks) into deterministic, governable reasoning behavior. CCE is responsible for:</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> - prompt shaping for personas and clusters,</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> - epistemic operation enforcement,</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> - weighted scoring and consensus,</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> - lifecycle hooks and signals,</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> - metadata propagation,</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> - ephemeral memory handling,</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - governance and authority enforcement,</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> - deterministic trace generation for replay and audits.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> CCE consumes model contracts derived from .chord assets and emits execution envelopes and metadata that integrate with Sutarti execution, Chord pipelines, and Chorais governance gates.</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ## High-Level Architecture Summary</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> CCE is organized into contract loading, deterministic execution stages, and post-execution finalization:</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> 1. Contract ingestion and schema validation.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> 2. Context binding (intent, risk, cluster type, governance context).</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 3. Persona reasoning execution with hooks, behavior modes, epistemic operations, and transformations.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> 4. Persona-level consensus (MVP: persona-only; future: richer coalition models).</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> 5. Cluster execution with metadata propagation and output normalization.</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> 6. Governance finalization and authority checks.</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> 7. Output finalization into Sutarti-compatible envelopes with deterministic traces.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> ## Core Runtime Data Structures</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> These structures are canonical across all subsystems.</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> ### Contract Models</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> - `PersonaModel`</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>   - `persona_id: str`</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>   - `version: str`</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>   - `cognition: PersonaCognitionSpec`</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>   - `config: PersonaConfigSpec`</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> - `ClusterModel`</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>   - `cluster_id: str`</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>   - `version: str`</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>   - `cognition: ClusterCognitionSpec`</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   - `config: ClusterConfigSpec`</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - `ContractRegistry`</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>   - `personas: dict[str, PersonaModel]`</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>   - `clusters: dict[str, ClusterModel]`</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>   - `schema_version: str`</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ### Execution Models</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - `ExecutionContext`</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   - `execution_id: str`</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>   - `request_id: str`</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>   - `user_intent: str`</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>   - `risk_level: str`</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>   - `cluster_type: str | None`</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>   - `governance_context: GovernanceContext`</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   - `input_payload: dict`</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   - `routing_metadata: dict[str, str]`</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   - `determinism_seed: str`</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> - `PersonaExecutionResult`</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   - `persona_id: str`</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   - `output_payload: dict`</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   - `confidence: float | None`</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   - `dissent: bool | None`</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   - `metadata: dict`</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   - `trace_refs: list[str]`</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> - `ClusterExecutionResult`</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   - `cluster_id: str`</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   - `output_type: str`</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   - `output_payload: dict`</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   - `metadata: dict`</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   - `trace_refs: list[str]`</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ### Deterministic Trace Models</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> - `TraceEvent`</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>   - `event_index: int`</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>   - `stage: str`</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>   - `subsystem: str`</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>   - `event_type: str`</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>   - `payload: dict`</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>   - `determinism_hash: str`</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> - `Trace`</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   - `execution_id: str`</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   - `events: list[TraceEvent]`</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   - `canonical_hash: str`</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> ## Subsystems</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> Each subsystem section defines purpose, IO, structures, determinism, errors, integration points, and MVP/future boundaries.</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> ### 1) IO Constraint Validator</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> - Purpose:</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>   - Validate `io_multiplicity`, `io_schema`, required fields, optional fields, type contracts, and min/max constraints.</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> - Inputs:</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   - `ExecutionContext.input_payload`</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   - `PersonaConfigSpec` or `ClusterConfigSpec`</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> - Outputs:</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>   - `ValidatedInputPayload`</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   - `ValidationDiagnostics`</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> - Data structures:</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   - `IOConstraintSpec`, `SchemaFieldSpec`, `ValidationIssue`</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> - Determinism rules:</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   - Validate fields in stable lexicographic order.</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   - Emit diagnostics sorted by `(path, issue_code)`.</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> - Error conditions:</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   - `IOConstraintViolation`, `SchemaViolation`, `MultiplicityViolation`</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> - Integration points:</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   - Stage 1 input binding, Stage 4 cluster input checks, Chord pipeline adapters.</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> - MVP vs future:</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   - MVP: strict schema/multiplicity checks.</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   - Future: schema version negotiation and coercion policies.</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> </span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> ### 2) Intent &amp; Risk Binding Layer</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> - Purpose:</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>   - Bind `user_intent` and compute `risk_level` for dynamic rules and behavior triggers.</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> - Inputs:</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>   - request payload, prior governance tags, input metadata, optional external risk signals.</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> - Outputs:</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>   - `IntentRiskContext` with normalized `user_intent`, `risk_level`, and confidence scores.</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> - Data structures:</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>   - `IntentRiskContext`, `RiskEvidence`, `IntentBindingRule`</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> - Determinism rules:</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>   - Ordered classifier/rule execution with first-match or weighted-max policy fixed by contract.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> - Error conditions:</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   - `IntentBindingError`, `RiskComputationError`</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> - Integration points:</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>   - Weight Composition Engine, Behaviour Mode Trigger Engine, Governance Arbiter.</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> - MVP vs future:</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   - MVP: rule-based intent/risk mapping.</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>   - Future: pluggable statistical classifiers with deterministic fallback.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> ### 3) Weight Composition Engine</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> - Purpose:</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>   - Compose `weights.base` with `weights.dynamic_rules` (`user_intent`, `cluster_type`, `risk_level`).</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> - Inputs:</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>   - `PersonaModel.cognition.weights` or `ClusterModel.cognition.weights`</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   - `IntentRiskContext`</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>   - cluster context</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> - Outputs:</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>   - `EffectiveWeightSet` and `WeightAuditTrail`</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> - Data structures:</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>   - `WeightRuleMatch`, `WeightDelta`, `EffectiveWeightSet`, `WeightAuditEntry`</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> - Determinism rules:</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>   - Stable rule matching order: `user_intent`, `cluster_type`, `risk_level`, then lexical key order.</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>   - Composition policy fixed: additive deltas over base (MVP contract).</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> - Error conditions:</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>   - `WeightCompositionError`, `UnknownWeightKeyError`</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> - Integration points:</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>   - Persona execution scoring, consensus weighting, cluster routing score.</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> - MVP vs future:</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>   - MVP: additive composition only.</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>   - Future: additive/multiplicative mode as explicit contract field.</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> ### 4) Behaviour Mode Trigger Engine</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> - Purpose:</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>   - Evaluate `behaviour_modes.*.triggers`, apply `actions.on_trigger`, enforce `output_requirements`.</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> - Inputs:</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>   - `ExecutionContext`, `EffectiveWeightSet`, intermediate reasoning state.</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> - Outputs:</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>   - `ActivatedBehaviourModes`, `ActionPlan`, augmented output requirements.</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> - Data structures:</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>   - `BehaviourModeState`, `TriggerEvaluation`, `ActionDirective`</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> - Determinism rules:</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>   - Evaluate modes in sorted mode-name order.</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>   - Execute actions in declared list order.</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>   - Prevent re-entry loops using deterministic idempotence token `(mode, trigger_hash)`.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> - Error conditions:</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>   - `BehaviourTriggerError`, `BehaviourActionError`, `OutputRequirementViolation`</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> - Integration points:</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>   - Persona Prompt Builder, Epistemic Operation Engine, metadata requirements.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> - MVP vs future:</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>   - MVP: synchronous trigger/action execution.</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>   - Future: conditional multi-pass trigger graphs.</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> ### 5) Epistemic Operation Engine</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> - Purpose:</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>   - Enforce `epistemic_operations.allowed` and constraints for reasoning operations.</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> - Inputs:</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>   - `PersonaModel.cognition.epistemic_operations`</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>   - operation plan requested by prompt builder or behavior mode actions.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> - Outputs:</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>   - operation execution results and constraint diagnostics.</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> - Data structures:</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>   - `EpistemicOperation`, `OperationConstraintSet`, `OperationResult`</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> - Determinism rules:</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>   - Operation queue sorted by plan index then operation name.</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>   - Constraint checks before execution in fixed order.</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> - Error conditions:</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>   - `UnsupportedEpistemicOperationError`, `OperationConstraintViolation`</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> - Integration points:</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>   - Persona execution stage, deterministic trace, governance boundary checks.</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> - MVP vs future:</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>   - MVP: contract-listed operations with static constraints.</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>   - Future: provider/tool-bound epistemic plugins.</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> ### 6) Governance &amp; Authority Arbiter</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> - Purpose:</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>   - Enforce `governance_boundaries`, `interaction_rights`, `authority_model`, and conditional veto/escalation.</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> - Inputs:</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>   - persona/cluster output candidates, governance context, role metadata.</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> - Outputs:</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>   - `GovernanceDecision`, accepted/rejected outputs, escalation directives.</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> - Data structures:</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>   - `GovernanceBoundarySpec`, `InteractionRightsSpec`, `AuthorityDecision`, `EscalationEvent`</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> - Determinism rules:</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>   - Evaluate checks in strict order: boundaries -&gt; rights -&gt; authority -&gt; conditional veto/escalation.</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> - Error conditions:</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>   - `GovernanceViolation`, `AuthorityViolation`, `EscalationRequired`</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> - Integration points:</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>   - Chorais governor, Sutarti envelope metadata, Stage 5 finalization.</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> - MVP vs future:</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>   - MVP: static policy checks with deterministic outcomes.</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>   - Future: policy DSL and dynamic governance profiles.</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> </span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> ### 7) Consensus Engine</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> - Purpose:</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>   - Execute persona weighted voting and dissent thresholds; respect cluster vote disablement.</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> - Inputs:</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>   - `PersonaExecutionResult[]`, consensus behavior contracts, aggregation mode.</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> - Outputs:</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>   - `ConsensusResult` with ranked candidates, veto/dissent state, rationale map.</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> - Data structures:</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>   - `VoteRecord`, `VoteWeightFactors`, `ConsensusResult`, `ThresholdOutcome`</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> - Determinism rules:</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>   - Candidate ordering key: `(score desc, dissent asc, persona_id asc)`.</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>   - Tie-break with stable persona order from contract registry.</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> - Error conditions:</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>   - `ConsensusComputationError`, `ThresholdRuleViolation`</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> - Integration points:</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a>   - Stage 3 persona consensus, Stage 4 cluster input selection.</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> - MVP vs future:</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>   - MVP: persona-only weighted consensus; clusters keep `vote_type=none` semantics.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>   - Future: coalition consensus, adaptive thresholds, inter-cluster voting.</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> </span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> ### 8) Metadata Propagation Engine</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> - Purpose:</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>   - Apply cluster `metadata_propagation` preserve/drop/merge strategy rules.</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> - Inputs:</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>   - persona outputs with metadata, cluster propagation contract.</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> - Outputs:</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>   - merged cluster metadata, propagation diff summary.</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> - Data structures:</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>   - `MetadataPropagationSpec`, `MetadataDiff`, `MergeStrategyResult`</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> - Determinism rules:</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>   - Preserve/drop lists normalized and applied in sorted key order.</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>   - Merge strategies use canonical ordering over source persona IDs.</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> - Error conditions:</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>   - `MetadataPropagationError`, `MetadataViolation`</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> - Integration points:</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   - Cluster Prompt Builder, integration envelopes, trace engine.</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> - MVP vs future:</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>   - MVP: `none`, `quality_matrix`, `conflict_matrix`, `decision_matrix`, `compatibility_map`.</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>   - Future: custom merge plugins.</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> </span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> ### 9) Hook Orchestration Runtime</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> - Purpose:</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>   - Execute hooks around persona and cluster reasoning lifecycle.</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> - Inputs:</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>   - hook declarations (`before_reasoning`, `after_reasoning`, `before_cluster`, `after_cluster`) and runtime context.</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> - Outputs:</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a>   - `HookExecutionReport`, mutated context/memory payload.</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> - Data structures:</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>   - `HookCall`, `HookResult`, `HookExecutionReport`</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> - Determinism rules:</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a>   - Run hooks exactly in declaration order.</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>   - Hook side effects serialized and recorded with monotonic event index.</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> - Error conditions:</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>   - `HookExecutionError`, `HookContractViolation`</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> - Integration points:</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a>   - Memory manager, signal bus, trace engine.</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> - MVP vs future:</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>   - MVP: in-process hooks.</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>   - Future: isolated sandbox hooks with resource limits.</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> </span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> ### 10) Ephemeral Memory Manager</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> - Purpose:</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>   - Allocate, validate, and clear `memory` fields for persona `scope=node` and cluster `scope=cluster` with `retention=ephemeral`.</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> - Inputs:</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>   - declared memory specs, execution context, hook/operation updates.</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> - Outputs:</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>   - scoped memory handles and cleanup reports.</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> - Data structures:</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>   - `MemoryScopeHandle`, `MemoryFieldSpec`, `MemoryStateSnapshot`</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> - Determinism rules:</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>   - Allocate fields in declared order.</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>   - Cleanup guaranteed at Stage 6 with deterministic final snapshot hash.</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> - Error conditions:</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>   - `MemoryAllocationError`, `MemoryShapeViolation`, `MemoryCleanupError`</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> - Integration points:</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>   - Persona and cluster executors, hooks, trace engine.</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> - MVP vs future:</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>   - MVP: ephemeral in-memory storage only.</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a>   - Future: optional replayable transient snapshots.</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> </span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> ### 11) Signal Bus</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> - Purpose:</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>   - Route cognition lifecycle signals and publish to observability sinks.</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> - Inputs:</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>   - declared `signals.emits`, optional listeners, execution state events.</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> - Outputs:</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>   - `SignalEvent[]`, sink dispatch results.</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> - Data structures:</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>   - `SignalEvent`, `SignalSubscription`, `SignalDispatchResult`</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> - Determinism rules:</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a>   - Emit in stage-local deterministic order.</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>   - Canonical payload key ordering for hash stability.</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> - Error conditions:</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a>   - `SignalDispatchError`, `SignalContractViolation`</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> - Integration points:</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a>   - Trace engine, Sutarti telemetry adapters.</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> - MVP vs future:</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>   - MVP: emit-only support (`listens_to` may be empty).</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>   - Future: active subscriptions and feedback-driven control loops.</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> </span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> ### 12) Dynamic Cluster Assembly Engine (Future)</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> - Purpose:</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>   - Select and sequence clusters dynamically by intent/risk/contradiction/output needs.</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> - Inputs:</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>   - consensus result, governance posture, contradiction density, output contract target.</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> - Outputs:</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a>   - `ClusterExecutionPlan`</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> - Data structures:</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>   - `ClusterSelectionRule`, `ClusterExecutionPlan`, `ClusterRoutingDecision`</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> - Determinism rules:</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>   - Fixed deterministic routing matrix and stable tie-break.</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> - Error conditions:</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>   - `ClusterAssemblyError`, `ClusterSelectionAmbiguityError`</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> - Integration points:</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>   - Stage 4 cluster execution planner, Chord orchestration.</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> - MVP vs future:</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>   - MVP: static configured cluster pipeline.</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>   - Future: dynamic assembly engine enabled.</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> </span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> ### 13) Persona Prompt Builder</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> - Purpose:</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a>   - Build provider-ready prompts from persona contracts, weights, behavior mode state, and context.</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> - Inputs:</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a>   - `PersonaModel`, `ExecutionContext`, `EffectiveWeightSet`, memory snapshot, governance constraints.</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> - Outputs:</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>   - `PromptPackage` (system/user/context parts + prompt metadata).</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> - Data structures:</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>   - `PromptPackage`, `PromptSection`, `PromptConstraintBlock`</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> - Determinism rules:</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>   - Section rendering order fixed by template contract.</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>   - Stable interpolation for map/list values.</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> - Error conditions:</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>   - `PromptBuildError`, `PromptConstraintViolation`</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> - Integration points:</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a>   - LLM provider adapter, trace engine.</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> - MVP vs future:</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>   - MVP: template-based prompt generation.</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a>   - Future: policy-aware adaptive prompt synthesis.</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> </span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> ### 14) Cluster Prompt Builder</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> - Purpose:</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>   - Build cluster-level prompts from persona candidate sets and propagated metadata.</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> - Inputs:</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>   - `ClusterModel`, selected persona outputs, propagated metadata, governance directives.</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> - Outputs:</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>   - cluster `PromptPackage`.</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> - Data structures:</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>   - `ClusterPromptPackage`, `CandidateProjection`, `ClusterPromptConstraintBlock`</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> - Determinism rules:</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a>   - Candidate list sorted by consensus rank before rendering.</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> - Error conditions:</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a>   - `ClusterPromptBuildError`</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> - Integration points:</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>   - Cluster executor, metadata propagation engine, Sutarti envelope metadata.</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> - MVP vs future:</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>   - MVP: static templates by cluster type.</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>   - Future: dynamic template specialization by contradiction topology.</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> </span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> ### 15) Deterministic Trace Engine</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> - Purpose:</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>   - Capture canonical execution events and produce replay/audit trace envelope.</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> - Inputs:</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>   - subsystem events, payload projections, stage transitions.</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> - Outputs:</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>   - `Trace` + trace hash + envelope embedding payload.</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> - Data structures:</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a>   - `TraceEvent`, `Trace`, `TraceProjection`</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> - Determinism rules:</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>   - Monotonic event index.</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>   - Canonical JSON serialization.</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a>   - SHA-256 hash over canonical event stream.</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> - Error conditions:</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>   - `TraceIntegrityError`, `DeterminismViolation`</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> - Integration points:</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a>   - Sutarti envelopes, Chorais observability/audit reports.</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> - MVP vs future:</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a>   - MVP: full event capture and hash.</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>   - Future: compressed trace segments and selective trace levels.</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> </span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> ## End-to-End Execution Pipeline</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> </span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> ### Stage 0: Load Contracts</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> - Load persona cognition/config and cluster cognition/config.</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> - Validate schema coverage and required fields.</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> - Build `ContractRegistry` and deterministic contract index.</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> </span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> ### Stage 1: Input Binding</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> - Normalize input payload to required schema.</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> - Resolve `user_intent`, compute `risk_level`.</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> - Bind governance context and routing metadata.</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> - Validate incoming IO constraints.</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> </span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> ### Stage 2: Persona Execution</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> For each selected persona (deterministic persona order):</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> 1. Allocate node memory scope.</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> 2. Run `before_reasoning` hooks.</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> 3. Compose effective weights.</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> 4. Evaluate behaviour mode triggers and actions.</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> 5. Execute epistemic operations with constraint checks.</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> 6. Apply transformation rules.</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> 7. Enforce metadata requirements and authority boundaries.</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> 8. Build prompt and invoke LLM/provider adapter.</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> 9. Emit persona signals.</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> 10. Run `after_reasoning` hooks.</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> 11. Validate persona output schema and collect result.</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> </span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> ### Stage 3: Persona Consensus</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> - Include only personas where `can_cast_vote=true` and `vote_type != none`.</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> - Compute weighted votes and thresholds (veto/dissent).</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> - Produce ranked persona candidate set and consensus metadata.</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> </span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> ### Stage 4: Cluster Execution</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> For each cluster in deterministic pipeline order:</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> 1. Allocate cluster memory scope.</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> 2. Run `before_cluster` hooks.</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> 3. Validate cluster input multiplicity/schema.</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> 4. Apply metadata propagation preserve/drop/merge.</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> 5. Build cluster prompt and execute cluster reasoning model.</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> 6. Emit cluster signals.</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> 7. Run `after_cluster` hooks.</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> 8. Validate and emit configured cluster output type.</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> </span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> ### Stage 5: Governance Finalisation</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> - Apply governance boundaries and interaction rights checks on final candidates.</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> - Execute conditional veto and escalation semantics.</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> - Route unresolved conflicts to arbiter path when policy requires.</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> </span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> ### Stage 6: Output Finalisation</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> - Normalize final output contract.</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> - Attach metadata requirements, governance outcomes, and deterministic trace envelope.</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> - Clear all ephemeral memory scopes and finalize trace hash.</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> </span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> ## Integration Model</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> </span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> ### Sutarti Execution Engine Integration</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> - CCE input is a Sutarti execution envelope projection plus route metadata.</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> - CCE output is returned as envelope-compatible payload:</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>   - `payload`: final argument/adjudication/unified result.</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a>   - `metadata.cognition`: weights, consensus, governance, and propagation summaries.</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a>   - `metadata.trace_ref`: deterministic trace hash/id.</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>   - `routing`: pipeline and cluster path used.</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> - Envelope determinism:</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a>   - metadata keys and trace refs serialized canonically.</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> ### Chord Pipeline Integration</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> - Chord pipeline nodes can invoke CCE via persona-aware stage adapters.</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> - CCE supports:</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>   - persona invocation mode,</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a>   - persona-ensemble mode,</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a>   - cluster-mode post-processing.</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> - Pipeline contracts:</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a>   - CCE receives already validated input artifacts or runs validation if requested.</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>   - Returns structured outputs that satisfy node-level schema declarations.</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> </span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> ### Chorais Governance Integration</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> - Governance components consume `metadata.cognition.governance` with:</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a>   - boundary checks performed,</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a>   - authority decision,</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>   - veto/escalation status,</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>   - policy identifiers used.</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> - Governance veto can terminate output finalization before envelope emission.</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> </span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> ## Determinism Guarantees</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> CCE guarantees deterministic behavior for identical contracts, context, and provider response projections:</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> - fixed stage ordering (0 through 6),</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> - stable persona and cluster iteration order,</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> - stable rule evaluation order,</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> - canonical metadata merge ordering,</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> - canonical trace serialization and hashing,</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> - deterministic error code taxonomy.</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> </span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> Determinism boundary:</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> - Provider raw token streams may be non-deterministic unless provider deterministic mode is enabled.</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> - CCE enforces deterministic projection of provider outputs into canonical output contracts.</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> </span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> ## Observability Guarantees</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> CCE emits a complete deterministic audit trail including:</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> - input binding decisions (intent/risk),</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> - weight deltas and effective weights,</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> - activated behavior modes,</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> - operation checks and violations,</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> - hook and signal execution events,</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> - consensus vote vectors and thresholds,</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> - metadata propagation diffs,</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> - governance decisions and escalation outcomes,</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> - output normalization and cleanup events.</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> </span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> ## Explicit Persona/Cluster Field-to-Behavior Mapping (Summary)</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> This section provides an explicit summary; full mapping table is maintained in `docs/design/chorais/persona-cluster-runtime-mapping.md`.</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> - `reasoning_modality`: prompt builder mode directives.</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> - `cognitive_priorities`: scoring/ranking priority vector.</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> - `weighting_preferences`: conflict and trade-off bias modifiers in Weight Composition Engine.</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> - `temperament`: style and assertiveness constraints in prompt build and output policy.</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> - `signature_hierarchy`: vote weighting and signature multiplier application.</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> - `composability`: persona/cluster compatibility and role assignment.</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> - `weights`: base + dynamic rule composition.</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> - `inheritance_rules`: contract inheritance resolution at load stage.</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> - `governance_boundaries`: rights and authority enforcement.</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> - `interaction_rights`: challenge/escalation/clarification permissions.</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> - `epistemic_operations`: operation allowlist and constraints.</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> - `consensus_behaviour`: voting eligibility and threshold semantics.</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> - `aggregation_modes`: consensus and result aggregation method controls.</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> - `quantitative_capabilities`: scoring/metric operation enablement.</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> - `transformation_rules`: allowed transforms and preservation constraints.</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> - `authority_model`: adjudication and pass-through authority semantics.</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> - `behaviour_modes`: trigger-driven execution profile adaptations.</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> - `signals`: emitted cognition lifecycle events.</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> - `hooks`: before/after lifecycle callbacks.</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> - `memory`: scope/retention/allocation policy.</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> - `io_multiplicity`: min/max input and output counts.</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> - `metadata_requirements`: required metadata inclusion policy.</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> - `io_schema`: required/optional field and type constraints.</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> - `metadata_propagation` (clusters): preserve/drop/merge strategy.</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> </span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> ## Requirements Coverage Matrix</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> Every requirement in `docs/personas/cognition-requirements-specification.md` maps to at least one subsystem:</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> - R1: IO Constraint Validator, Contract Loader.</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> - R2: Contract Loader.</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> - R3: Weight Composition Engine.</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> - R4: Behaviour Mode Trigger Engine.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> - R5: Epistemic Operation Engine.</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> - R6: Consensus Engine.</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> - R7: Governance &amp; Authority Arbiter.</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> - R8: Governance &amp; Authority Arbiter.</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> - R9: Epistemic Operation Engine + transformation enforcement in persona/cluster executors.</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> - R10: Hook Orchestration Runtime.</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> - R11: Signal Bus.</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> - R12: Ephemeral Memory Manager.</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> - R13: IO Constraint Validator + Metadata Propagation Engine.</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> - C1: IO Constraint Validator + cluster member inference in cluster executor.</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> - C2: Intent &amp; Risk Binding Layer + Weight Composition Engine.</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> - C3: Cluster executor output adapters + IO Constraint Validator.</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> </span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> ## Missing Subsystem Coverage</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> All critical missing subsystems from `docs/personas/missing-runtime-subsystems.md` are represented:</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> - Dynamic Cluster Assembly Engine (future subsystem).</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> - Intent &amp; Risk Binding Layer.</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> - Weight Composition Engine.</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> - Consensus Engine.</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> - Governance &amp; Authority Arbiter.</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> - Metadata Propagation Engine.</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> - Signal Bus.</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> - Hook Orchestration Runtime.</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> - Ephemeral Memory Manager.</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> - Behaviour Mode Trigger Engine.</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> - IO Constraint Validator.</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> </span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> ## Pipeline Stage Coverage Check</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> All stages from `docs/personas/proposed-runtime-behaviour-model.md` are preserved exactly:</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> - Stage 0 Load Contracts</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> - Stage 1 Input Binding</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> - Stage 2 Persona Execution</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> - Stage 3 Persona Consensus</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> - Stage 4 Cluster Execution</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> - Stage 5 Governance Finalisation</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> - Stage 6 Output Finalisation</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> </span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> ## Linked Design Documents</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> - Architecture diagram: `docs/design/chorais/diagrams/persona-cognition-engine.mmd`</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> - Folder structure: `docs/design/chorais/cognition-engine-folder-structure.md`</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> - API surface: `docs/design/chorais/cognition-engine-api.md`</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> - Integration contracts: `docs/design/chorais/cognition-engine-integration.md`</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> - Field mapping: `docs/design/chorais/persona-cluster-runtime-mapping.md`</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> - MVP plan: `docs/design/chorais/cognition-engine-mvp-plan.md`</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-52370a56c7df28e2038a.html#L1">chorais/docs/design/chorais/persona-cognition-engine.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-52370a56c7df28e2038a&quot;,
+  &quot;title&quot;: &quot;persona-cognition-engine.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-52370a56c7df28e2038a&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-52370a56c7df28e2038a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-52370a56c7df28e2038a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

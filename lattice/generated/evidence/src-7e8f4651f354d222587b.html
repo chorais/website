@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-8-10-d3-replay-certification-package.md — Draft.">
+<title>ECOS-F-8-10-d3-replay-certification-package.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-7e8f4651f354d222587b","title":"ECOS-F-8-10-d3-replay-certification-package.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-7e8f4651f354d222587b"],"source_passages":[{"source_id":"src-7e8f4651f354d222587b","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-7e8f4651f354d222587b","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-8-10-d3-replay-certification-package.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>890f2b4a672a901b960ff65e780611c39a3796ad9b19cd86b003e7a889143a3f</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:8:10 D-3 — Replay Certification Package</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:8:10** — Certification Evidence Assembly</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; (AUTHORITY-ECOS-F-8-10-COMMISSION-01 §5 D-3; acceptance criteria</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; **AC-8-10-1**, **AC-8-10-8**, and the replay half of AC-8-10-3 /</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; AC-8-10-12). Date: 2026-11-27.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Status: **ASSEMBLED — E-1..E-5 replay-half evidence packaged with</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; evidence references, implementation references, reproducibility</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; verification and repository proofs.**</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt;</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; **ASSEMBLY record** — this deliverable consumes and packages ACCEPTED</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; evidence only. It creates no new evidence, performs no implementation,</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; and amends no doctrine, no ADR, no D-CON register and no B-1..B-5 rule</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; (commission §7). Regenerating evidence to TEMP directories is</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; verification, not evidence production; nothing was written inside the</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; lattice project. No Independent Validation is performed (§8</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> &gt; Non-Claims).</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> ---</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ## 1. Purpose</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> Commission §5 D-3 requires assembly of the **replay-half evidence</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> corpus E-1..E-5** including: (a) evidence references, (b) implementation</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> references, (c) reproducibility verification, and (d) repository</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> proofs. This package assembles the accepted evidence model (:8:5 D-7),</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> the realised corpus (:8:9 D-8) and fresh repository-truth verification</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> into one validation-ready record for ECOS-F:8:V-01.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> The boundary half (EB-1..EB-8) is assembled separately as D-4; the two</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> corpora are distinct obligations assembled separately, and M6-10</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> completes only when both halves exist and are assembled (:8:5 D-7 §6,</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> consumed).</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ## 2. Sources consumed</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | Source | Consumed content | Locator |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> |---|---|---|</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | **:8:5 D-7 M6-10 Evidence Model (accepted)** | E-1..E-5 definitions (DP-5-5-a..e realised), production requirements, completion model | `ECOS-F-8-5-d7-m6-10-evidence-model.md` §3–§6 |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | **:8:5 D-1/D-2/D-6 (accepted)** | Replay specification (RP-1..RP-6), fourfold replay identity and byte-identity surface, typed failure catalogue FM-1..FM-5 | `ECOS-F-8-5-d1-deterministic-replay-specification.md`; `ECOS-F-8-5-d2-replay-identity-equivalence-model.md`; `ECOS-F-8-6-…/ECOS-F-8-5-d6-replay-failure-catalogue.md` |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | **:8:9 D-8 Evidence Production Package (accepted)** | Realised corpus: builders, CLI mechanics, 13-item package, verified reproducibility (SHA-256 `c853e692…df8a26`) | `ECOS-F-8-9-d8-evidence-production-package.md` §3, §5, §6 |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | **:8:9 D-5 Replay Realisation (accepted)** | Replay implementation realisation record | `ECOS-F-8-9-d5-replay-realisation.md` |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> | **AUTHORITY-ECOS-F-8-9-REVIEW-01** | RF-5 replay realisation accepted; RF-8 E-1..E-5 and EB-1..EB-8 accepted; M-6 ACHIEVED | `AUTHORITY-ECOS-F-8-9-REVIEW-01.md` §2 |</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> | **:8:9 CR-9 Delta Register** | Carried observations: ΔR-8 (fixture-count discrepancy 13 vs 12, verified count governing) | `ECOS-F-8-9-cr9-delta-register.md` §3 ΔR-8 |</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | **Implementation truth (lattice)** | `internal/understanding/evidence.go` E-builders; `cmd/understanding/main.go` CLI; test suite; Revision 14 register | §4, §5 |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ## 3. The assembled replay corpus (E-1..E-5)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> Each row gives: the consumed evidence definition (a), the realised</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> implementation (b), and the executable builder that produces the item.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> All five items are produced by executable behaviour from a live</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> demonstration run — nothing is hand-authored (:8:9 D-8 §7 REAL-2).</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | ID | Evidence element witnessed (consumed definition, :8:5 D-7 §3) | Builder + observation payload | Implementation reference | Fail-closed precondition |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> |---|---|---|---|---|</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | **E-1** | Deterministic replay demonstration — re-execution with pinned inputs producing a byte-identical artefact (INV-8-22; DP-5-5-a; M6-2/M6-10 continuity) | `ReplayEvidenceE1` — `carried_digest` = `recomputed_digest` (`e38956da…93e238`), `digest_match: true`, phases P-1..P-4 completed, canonical-digest equivalence over the digest-input surface | `evidence.go` L56–73; `replay.go` (`Replay` P-1..P-4); pins at `cmd/understanding/main.go` L171–215 | A divergent run produces **no valid evidence** — typed FM-2 |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | **E-2** | Resolution-bearing trace corpus — replay paths exercise resolution-bearing references resolved at the pinned revision 14 through the Registry Seam; evidence-of-exercise, nothing persisted (INV-8-20; DP-5-5-b; M6-7 continuity) | `ResolutionEvidenceE2` — `trace_count: 2`, regime RG-1, resolved classes ECOS-UNDERSTANDING and FA-ASSERTION, `outcome_persisted: false` throughout, `pinned_revision: 14` | `evidence.go` L79–113; `resolve.go` (RG-1 at Revision 14, FF-4-only) | Requires ≥1 trace, else typed ET-1 |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | **E-3** | Trust-at-replay-use-point corpus — trust evaluated at the replay-time use point, verdict discarded at post-use, zero trust state across the run; verdicts never replayed (INV-8-25/8-26/8-27; DP-5-5-c; M6-8 continuity) | `TrustEvidenceE3` — `use_points`, `verdict_discarded: true`, `zero_trust_state: true` | `evidence.go` L120–139; `trust.go` L56–94 (`EvaluateAtUse`) | Requires ≥1 use point; a surviving verdict is typed FM-4 |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | **E-4** | Failure-path evidence — the typed fail-closed paths as observations, each `fail_closed: true`, `nothing_persisted: true`, `condition_not_record: true` (INV-8-23; DP-5-5-d) | `FailureEvidenceE4` — exactly the five required paths: unpinable-input → **FM-1**; resolution-miss → **FF-4**; layer-b-refusal → **FF-10**; unanswerable-provenance → **FF-9**; replay-mismatch → **FM-2** | `evidence.go` L145–173; instantiated at `main.go` L277–284 and `understanding_test.go` L621–624 | Requires ≥1 observation, else typed ET-1 |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> | **E-5** | Provider-independence evidence — replay outcomes independent of which provider persistence rides on (INV-8-24; DP-5-5-e; M6-9 continuity) | `ProviderEvidenceE5` — per-provider ride digests compared in sorted key order; identical digests across provider rides | `evidence.go` L179–202 | Requires ≥2 provider rides, else typed ET-1 |</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> The E-4 failure-path vocabulary realises exactly the five classes</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> required by the consumed model (:8:5 D-6 FM-1..FM-5 plus the FF-4/FF-9/</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> FF-10 seam/trust/provenance classes) with **no new failure class**.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> ## 4. Repository proofs</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> Repository truth verified 2026-11-27 against the lattice root</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> `/Users/calum.shaw-mackay/dev/lattice`:</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> </span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> | Proof | Command / check | Result |</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> |---|---|---|</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> | Build integrity | `go build ./...` | **PASS** (exit 0) |</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | Static analysis | `go vet ./...` | **PASS** (exit 0) |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> | Test suite | `go test ./internal/understanding/...` | **PASS** — `ok … 0.328s`; verbose: **40 PASS / 0 FAIL** (`internal/understanding/understanding_test.go`, 40 tests) |</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | Corpus completeness in-test | `TestEvidenceCorpusComplete` renders the package twice, refuses any byte divergence, asserts all 13 IDs present | PASS (within suite) |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> | Builder refusal discipline | `TestEvidenceBuildersRefuseInvalidInputs` — invalid inputs produce no evidence item | PASS (within suite) |</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | Register pinning | `contracts/register.yaml` `revision: 14`; package sources revision via `registryseam.RegisterRevision` (`main.go` L63), never invents one (`artefact.go` L74–82 refuses unsourced revisions) | **Revision 14 confirmed** |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | Failure posture | FF-4 is the only reachable seam resolution failure class; FF-3 remains structurally unreachable (consumed determination, AUTHORITY-ECOS-F-8-9-REVIEW-01 RF-4; `resolve.go` FF-4-only surface) | Confirmed by consumed record + code surface |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | E-builders present | `ReplayEvidenceE1`, `ResolutionEvidenceE2`, `TrustEvidenceE3`, `FailureEvidenceE4`, `ProviderEvidenceE5` at `evidence.go` L56/79/120/145/179; EB-builders at L212–367 | Verified by read |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ## 5. Reproducibility verification (performed 2026-11-27)</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> Two consecutive evidence-package generations were executed exactly as</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> the commission prescribes (`-evidence-out` names a directory into which</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> `evidence-package.yaml` is written — `main.go` L157–166):</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ```</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> go run ./cmd/understanding -evidence-out /tmp/d3-ev1.yaml   → exit 0, UNDERSTANDING: PASS, 13 items</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> go run ./cmd/understanding -evidence-out /tmp/d3-ev2.yaml   → exit 0, UNDERSTANDING: PASS, 13 items</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> diff -r /tmp/d3-ev1.yaml /tmp/d3-ev2.yaml                    → empty (no differences)</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ```</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> - Both runs reported `UNDERSTANDING: PASS` with the full lifecycle</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   transcript (admit → inspect → resolve RG-1 at revision 14 → trust</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   evaluate/discard → replay digest match=true → use with zero authority</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>   conferred) and `EVIDENCE: 13 items (E-1..E-5, EB-1..EB-8)`.</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> - **Byte-identity: PASS.** The two runs are byte-identical;</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   SHA-256 of both outputs:</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   `c853e69250984a1469df5ef2d691cf150b8d649bbca3e0ce59fd363164df8a26`</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>   — matching the SHA-256 recorded at acceptance (:8:9 D-8 §6).</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> - The regenerated packages were written to TEMP directories only; no</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   evidence was written into the lattice repository, and no existing</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   file was modified.</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> ## 6. Carried observations (unresolved, disclosed)</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> - **ΔR-8 fixture-count discrepancy (carried, unresolved).** The :8:9</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   commission brief and :8:9 D-1 §3 described &quot;12&quot; generated validator</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   fixtures; direct enumeration verified **13** fixture files and 13</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   index rows. The verified count (13) was recorded as governing in the</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   CR-9 delta register (ΔR-8, `ECOS-F-8-9-cr9-delta-register.md` §3,</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   &quot;Provenance — Discrepancy recorded&quot;), classified conformant</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>   (generated, verify-clean). The discrepancy is **not** about the</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   evidence corpus: the evidence package is 13 items *by design*</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>   (E-1..E-5 + EB-1..EB-8 = 5 + 8). This assembly discloses the carried</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>   observation rather than absorbing it silently, per CR-9 discipline;</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>   its disposition remains with the Authority.</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> - No other gap was found in the replay-half corpus: every E item is</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>   defined, realised, produced by executable behaviour, reproducible and</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>   repository-verified.</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> ## 7. Conclusions vs acceptance criteria</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | Criterion | Disposition | Evidence |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> |---|---|---|</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> | AC-8-10-1 All E-1..E-5 evidence assembled | **PASS** | §3 — all five items with definitions, builders, payloads and preconditions |</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> | AC-8-10-8 Repository-truth references are verified | **PASS** | §4 — build/vet/test PASS 2026-11-27; Revision 14 confirmed; reproducibility SHA-256 matches the accepted record |</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> | AC-8-10-3 (E half) Milestone claims supported by traceable evidence | **PASS (E half)** | §3 — every item traces DP-5-5-a..e → :8:5 D-7 → :8:9 D-8 builder → verified package |</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> | AC-8-10-12 (replay half) Package exists as a complete reviewable artefact | **PASS (this deliverable&#39;s half)** | §3–§6 |</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> | AC-8-10-9 / AC-8-10-10 No implementation, no doctrine change | **PASS** | §4–§5 — verification only; no lattice file modified |</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> ## 8. Non-Claims</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> </span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> - **No certification is claimed.** The assembled corpus is behavioural</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   demonstration grade feeding this assembly; certification finality</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>   remains reserved to ECOS-F:8:V-01 Independent Validation and</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>   Authority acceptance (commission §7; :8:5 D-7 §5; :8:9 D-8 §8). This</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>   package performs no Independent Validation; the thirteen standing</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>   pauses remain UNLIFTED.</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> - **No new evidence was created.** Regenerated TEMP outputs are</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>   verification artefacts, not evidence production; the accepted corpus</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>   was consumed closed and governing, unchanged.</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> - **No trust content exists in any evidence item**: no verdict, no</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>   grant, no interpretation, no acceptance decision; verdicts are</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>   discarded at post-use and replay re-executes trust evaluation rather</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>   than reproducing trust (INV-8-8/8-26; DP-5-3).</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> - **Evidence is not trust, not governance and not a record**; if</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   persisted it enters through admission itself (IP-5) — no self-admission</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>   path exists.</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> - **No replay-evidence item is construed as boundary evidence**: the</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>   E-set witnesses replay invariants (I-E); the boundary corpus</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>   (D-4) witnesses boundary invariants (I-D/I-F). M6-10 completes only</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>   when both halves are assembled (:8:5 D-7 §6).</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> - **FF-3 remains structurally unreachable**; FF-4-only resolution</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>   failure posture is consumed, not re-determined here.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> *End of D-3.*</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-7e8f4651f354d222587b.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-Understanding-Services/ECOS-F-8-10-d3-replay-certification-package.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-7e8f4651f354d222587b&quot;,
+  &quot;title&quot;: &quot;ECOS-F-8-10-d3-replay-certification-package.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-7e8f4651f354d222587b&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-7e8f4651f354d222587b&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-7e8f4651f354d222587b&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

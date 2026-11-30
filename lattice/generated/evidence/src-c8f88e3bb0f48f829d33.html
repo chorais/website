@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0120-relationship-storage-representation.md — Ratified.">
+<title>ADR-0120-relationship-storage-representation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-c8f88e3bb0f48f829d33","title":"ADR-0120-relationship-storage-representation.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-c8f88e3bb0f48f829d33"],"source_passages":[{"source_id":"src-c8f88e3bb0f48f829d33","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-c8f88e3bb0f48f829d33","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0120-relationship-storage-representation.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>5f8117eec83277b65344622d33c28712f18f4007ac27a9e05d4a4029f86b8875</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> ADR-0120</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> Relationship Storage Representation</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Status: Ratified</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a>  Date: 2026-11-11</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Category: Knowledge Fabric Architecture — Relationship Storage Representation</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Depends On: ADR-0115 (Knowledge Ontology and Stewardship Foundations); ADR-0116 (Knowledge Assertion Model); ADR-0118 (Relationship Model); ADR-0119 (Relationship Vocabulary)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Blocks: None (authorises CAND-0122, CAND-0126, CAND-0128, CAND-0130, CAND-0137; concept-grade consumption by CAND-0143/0144)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Source Candidate: .fugue/work/adr-candidates/CAND-0121-relationship-storage-representation.md</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Ratification: ECOS-F Architecture Authority Disposition — ACCEPTED (2026-11-11)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Numbering: Promoted as ADR-0120 under ratification-order corpus numbering; candidate/corpus offset accepted (see Numbering Note)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Evidence basis (by reference):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>     - ECOS-F ADR-0120 Promotion Record (ECOS-F Architecture Authority, 2026-11-11) — ratifying act; disposition ACCEPTED; ADR Status RATIFIED; promotion authorised as ADR-0120; numbering policy reaffirmed (CAND-0121 → ADR-0120 accepted and intentional); optional-track candidate CAND-0116 retains no reserved corpus identifier</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - `.fugue/work/adr-candidates/CAND-0121-relationship-storage-representation-quality-review.md` (quality assessment: 48/50 PASS; DR-01 PASS; no anti-pattern instances AP-01…AP-10; no Critical/Major findings; Minor findings F-1/F-2 remediated during authoring before review close; Observations O-1…O-4 recorded)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - `.fugue/work/adr-candidates/CAND-0121-relationship-storage-representation-readiness-determination.md` (readiness determination: Path A; Category C; all determination questions D-01…D-12 satisfied; disposition recommendation Recommend Ratification; CAND-0123 storage-consumption obligation explicitly recorded)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - `docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md` (ratified root; refined, not redefined — RegistryHub canonical-definition ownership grounds the registry&#39;s Tier-1 persistence classification; Lattice-owned knowledge persistence and the Governance-determines-acceptance boundary consumed)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - `docs/adr/ADR-0116-knowledge-assertion-model.md` (ratified; refined, not redefined — referenced-not-embedded participants and evidence-as-Relationship preserved by Determinations 1–2)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - `docs/adr/ADR-0118-relationship-model.md` (ratified; refined, not redefined — Determination 8&#39;s sixteen-field responsibility table is the normative record structure, including its ratified &quot;Fact Status&quot; → Relationship Acceptance State naming correction; Determination 10&#39;s persistence bounding of A.6 and its Non-Goals routing of storage representation, aggregates, materialisation strategy and persistence technology fully consumed)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `docs/adr/ADR-0119-relationship-vocabulary.md` (ratified; refined, not redefined — one canonical entry per meaning, the alias model, deprecation retention and the registry-owns-meaning/lenses-own-preference boundary translated into enforceable storage structure)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `.fugue/work/adr-candidates/CAND-0120-relationship-vocabulary-readiness-determination.md` (Output 6 Successor Guidance to CAND-0121: Registry Storage Boundaries; Alias Representation; Vocabulary Reference Model; Canonical Entry Preservation — all four consumed in Determinations 3–5)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `.fugue/work/adr-extraction/ECOS-F-01-adr-candidate-register.md` … `ECOS-F-05-architectural-understanding-review.md` (reviewed extraction package; F3-OQ10/F12-OQ2 aggregate materialisation resolved here at architectural grade; CAND-0121 optional-track sequencing per ECOS-F-04 note 1 — operational persistence treatment consumed at concept grade)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/synaptic-model.md` (F:3 §2 ownership split incl. Lattice-owned Persistence/Archival for knowledge; §13 fabric-spanning relationship identity; Addendum B Relationship Data Model — working model consumed at working-model grade with ratified-semantics naming corrections; Relationship Aggregates incl. the Last Rebuilt marker; F:3.13, F:3.14, F3-D5, F3-D7, F3-D8, F3-OQ10; A.6 persistence open questions bounded by ADR-0118 Determination 10)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/operational-model.md` (F:12 — §4 persistence tiers and the F:12.3 consequence-of-loss principle; §6 Snapshot Model Relationship layer; §9 F:12.8 hierarchical restoration sequence; §10 F:12.9 aggregate participation indexes)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md` (F:1 §10 — storage/retrieval as implementation concern; aggregates do not alter the conceptual model; Relationships remain first-class regardless of storage representation)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/distributed-fabric-model.md` (F:10 — relationships traverse node boundaries)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-foundations.md` (F:2.7 — Lattice/Synaptic ownership split)</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>     - ECOS-F ADR Authoring Commission — CAND-0121 Relationship Storage Representation (architect direction, 2026-11-11) — authorising commission; ten required outcomes, five immutable storage constraints, explicit Non-Goals and AC-01…AC-10</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> The listed references constitute the evidence basis.</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> Numbering Note (authority-recorded): the numbering policy established at</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ADR-0116 ratification is reaffirmed — corpus numbers follow ratification</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> order, not candidate-reservation order. CAND-0121 is promoted as ADR-0120,</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> accepting the continuing candidate/corpus offset. The optional-track</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> candidate CAND-0116 (Declaration, Storage and Execution Independence — not</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> yet drafted) retains no reserved corpus identifier and shall receive the next</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> available corpus identifier at the time of its ratification.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> ## Status</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> **Ratified** — Accepted by the ECOS-F Architecture Authority on 2026-11-11</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> (Disposition Outcome: ACCEPTED; ADR Status: RATIFIED; Promotion Status:</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> AUTHORISED as ADR-0120; Effective Date: 2026-11-11). Promoted from</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> `.fugue/work/adr-candidates/CAND-0121-relationship-storage-representation.md`</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> per the promotion authorisation. The two Minor quality-review findings</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> (F-1, F-2) were remediated during authoring before review close; no</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> promotion-time editorial applications of architectural substance were</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> outstanding.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> This ADR refines ADR-0115, ADR-0116, ADR-0118 and ADR-0119 and must not</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> redefine their ratified ontology, stewardship boundaries, relationship</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> semantics or vocabulary semantics. Successor ADRs (CAND-0122, CAND-0126,</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> CAND-0128, CAND-0130, CAND-0137; concept-grade consumers CAND-0143/0144)</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> refine this ADR&#39;s storage representation and must not redefine record</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> structure, registry invariants or the aggregate classification without an</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> explicit amendment to this record (Determination 8, position 7). Aggregate</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> materialisation (F3-OQ10, F12-OQ2) is resolved within this ADR at</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> architectural grade; operational persistence mechanics remain routed to</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> CAND-0143/0144.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ## Context</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> The Synaptic conceptual layer is ratified:</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ```text</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> ADR-0118   Relationship Model        — what Relationships are</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ADR-0119   Relationship Vocabulary   — what Relationships mean</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> ```</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ADR-0118 ratifies the relationship information structure at **responsibility</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> grade** — a sixteen-field table with per-field ownership — and explicitly</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> rules that &quot;no implementation representation is ratified. Field-level storage</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> and serialisation belong to CAND-0121 and implementation concerns&quot;</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> (Determination 8). ADR-0118&#39;s Determination 10 bounds open area A.6:</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> relationships must persist (F:12 Tier-1), while per-relationship persistence</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> strategy — materialisation, aggregation, caching — is reserved to this ADR.</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> ADR-0119 ratifies the vocabulary registry, the alias model and the invariant</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> that one canonical entry exists per meaning, and routes registry storage</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> boundaries, alias representation and canonical entry preservation here.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> The Shared Understanding supplies the storage substrate:</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> - **Independence of concerns (F:3.14, F:1 §10):** relationship stewardship and</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   relationship storage representation are independent concerns; the storage</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   and retrieval model is an implementation concern that does not alter the</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   conceptual model; Relationships remain first-class fabric artefacts</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   regardless of storage representation.</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> - **Relationship Aggregates (Addendum B, F:3.13, F:12.9):** per-artefact</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   participation structures (e.g. `ASSERT-01-REL` holding incoming and</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   outgoing relationships) may be maintained as operational optimisation</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   structures improving lookup, traversal, recovery and scale — and never</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>   replace Relationships as first-class artefacts.</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> - **Unresolved materialisation (F3-OQ10, F12-OQ2):** whether aggregates should</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   be persisted, rebuilt, cached, snapshotted or some combination was</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   explicitly deferred to ADR extraction — to this ADR.</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> - **Persistence tiers (F:12.3):** Relationships are Tier 1 Authoritative</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>   Knowledge — must persist; loss is knowledge loss. Regenerable artefacts are</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   Tier 3 — optional persistence.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> - **Snapshots and recovery (F:12 §6, §9):** a Relationship Snapshot layer</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   (Relationships + Relationship Metadata) participates in the Lattice</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>   Snapshot; restoration is hierarchical — Assertions, then Relationships,</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   then Collections, Engrams, Governance, Exchange, Operational.</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> - **Open persistence questions (A.6):** whether all relationships persist, some</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   are recomputed, can be archived, materialised on demand, or rebuilt from</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   source knowledge — bounded by ADR-0118 Determination 10 (relationships must</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   persist) and resolved here at storage grade.</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> What the fabric lacks is the storage contract: how relationship records</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> represent the ratified field structure, how they reference vocabulary</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> without embedding meaning, how aliases and deprecated entries survive, what</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> persistence and history must be preserved, and what status Relationship</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> Aggregates hold. Without this, every consumer — discovery, lens</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> interpretation, governance, mesh re-evaluation — must improvise</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> representation, and the ADR-0119 registry invariants have no enforced</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> storage form.</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ## Problem Statement</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> The ratified relationship model and vocabulary have no ratified storage</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> representation. Consequently:</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 1. The sixteen-field relationship structure ratified at responsibility grade</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>    (ADR-0118 Determination 8) has no storage form, so implementations cannot</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>    represent relationship records consistently.</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 2. The ADR-0119 registry invariants — one canonical entry per meaning,</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>    aliases ≠ canonical entries, deprecated entries retained — have no</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>    storage model and no reference discipline from relationship records.</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 3. The alias-candidate state introduced by ADR-0119 (pre-registry asserted</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>    verbs, synonym proposals) has no representation.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 4. Aggregate materialisation is unresolved (F3-OQ10, F12-OQ2): the fabric</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>    cannot state whether aggregates are authoritative, derived, persisted,</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>    rebuilt or cached, nor what invariants govern each choice.</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 5. Persistence and historical requirements are unbounded at storage grade:</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>    which history must survive, what deprecated vocabulary retention means in</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>    storage, and how snapshots and hierarchical recovery treat relationships</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>    and aggregates.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 6. Storage invariants needed by successors — independent addressability,</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>    participant reference integrity, content-independent traversal,</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>    fabric-wide spanning — are unrecorded, so CAND-0122, CAND-0126, CAND-0128,</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>    CAND-0130 and CAND-0137 cannot author against a stable contract.</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> The problem is therefore not how relationships are stewarded — ADR-0118 — or</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> what they mean — ADR-0119 — but **how ratified relationship semantics are</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> represented and persisted without storage redefining meaning**.</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> ## Decision Drivers</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> - **DD-1 — ADR-0118 immutable constraints.** Relationships are independent</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   first-class artefacts (storage must preserve independent addressability);</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>   relationships evolve while Assertions remain unchanged (storage must not</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>   create hidden coupling between relationship records and participant</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>   content); the ratified 16-field responsibility table is the normative</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>   field structure.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> - **DD-2 — ADR-0119 immutable invariants.** One canonical entry per meaning;</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>   aliases ≠ canonical entries; the registry owns meaning while lenses own</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>   preference; deprecated vocabulary is retained for historical interpretation.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> - **DD-3 — F:3.14 / F:1 §10.** Storage representation is independent of</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>   relationship stewardship and must not alter the conceptual model.</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> - **DD-4 — F:3.13 / F:12.9.** Aggregates are operational optimisation</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>   structures, never replacements for first-class Relationships; their</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>   materialisation strategy is reserved to this ADR (F3-OQ10, F12-OQ2).</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> - **DD-5 — F:12.3 tier discipline.** Relationships are Tier 1 — must persist;</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>   persistence requirements vary by consequence of loss.</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> - **DD-6 — F:12 §6/§9.** Snapshots include a Relationship Snapshot layer;</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>   recovery is hierarchical with relationships restored after Assertions and</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>   before later layers.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> - **DD-7 — Concept-grade consumption.** Per ECOS-F-04 sequencing note 1,</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>   operational persistence treatment (CAND-0143/0144) is consumed at concept</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>   grade only; this ADR fixes architectural storage invariants, not</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>   operational mechanisms.</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> - **DD-8 — Technology neutrality.** Storage engines, graph products and</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>   physical technologies remain out of scope; the ADR ratifies</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>   representation responsibilities and invariants, not implementations.</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> </span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> ## Options Considered</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> </span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> **OC-1 — Storage as semantic authority.** The stored record *is* the</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> relationship; storage-level definitions (field values, type strings) carry</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> the semantics directly, with the conceptual model treated as documentation.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> Rejected: collapses F:3.14&#39;s independence ruling; storage would redefine</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> meaning, violating the ADR-0119 boundary that the registry owns meaning and</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> making every storage migration a semantic amendment.</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> </span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> **OC-2 — Representation subordinated to ratified semantics (selected).**</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> Storage represents the ratified field structure through references and</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> records; semantics remain owned by ADR-0118/ADR-0119 and their registries;</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> storage carries invariants that *preserve* rather than define meaning.</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> **OC-3 — Aggregates as canonical store.** Per-artefact aggregate structures</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> are the primary storage; relationship records are derived views over them.</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> Rejected: inverts the ratified model — F:3.13 and F:1 §10 rule that</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> aggregates never replace first-class Relationships; it would also break</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> independent addressability of relationships and couple relationship</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> evolution to participant-side structures.</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> **OC-4 — No dedicated registry storage.** Vocabulary lives only in code or</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> configuration; relationships store type strings directly. Rejected:</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> eliminates the ADR-0119 registry invariants (one entry per meaning, alias</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> reconciliation, deprecated-entry retention) at storage level, invites</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> fragmentation, and makes vocabulary evolution unrecordable.</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> **OC-5 — Full recomputation regime.** Nothing persists except participant</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> artefacts; relationships and vocabulary are recomputed on demand from source</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> knowledge. Rejected: contradicts F:12.3 (Relationships are Tier 1 — must</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> persist; loss is knowledge loss) and F:12.4&#39;s A.6 bounding in ADR-0118</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> Determination 10; emergent relationship meaning is not derivable from source</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> content alone (F:1 §10 — emergent relationships &quot;may not be explicitly</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> stated anywhere&quot;).</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> </span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> ## Decision</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> </span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> Relationship storage is **representation subordinated to ratified semantics**.</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> Nine determinations follow.</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> ### Determination 1 — Storage Principles</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> </span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> Relationship storage distinguishes four classes of information:</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> </span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> ```text</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> Stored (canonical)     Relationship records and vocabulary</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>                        registry entries. The authoritative</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>                        representation of ratified semantics.</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>                        Loss is knowledge loss (Tier 1).</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> </span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> Referenced             Participants, vocabulary entries, evidence</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>                        and lineage targets. Held as references,</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>                        never embedded copies carrying semantics.</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> </span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> Derived                Relationship Aggregates, participation</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>                        indexes, caches. Reconstructible</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>                        optimisation structures. Never authoritative.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> Non-authoritative      Locally cached names, display forms and</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>                        presentation data. No semantic weight;</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>                        always resolvable to an authoritative</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>                        source.</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> ```</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> </span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> Ratified positions:</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> </span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 1. **Storage represents; it does not define.** Every stored value either</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>    represents ratified semantics (per ADR-0118&#39;s field responsibilities) or</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>    references an authoritative source. No storage construct introduces</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>    relationship meaning (F:3.14).</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 2. **References over embedding.** Participants, vocabulary entries, evidence</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>    and lineage are stored as references. This preserves ADR-0118</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>    Determination 2 (participants referenced, never embedded) and prevents</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>    hidden coupling between relationship records and participant content —</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>    the storage form of &quot;relationships evolve; Assertions remain unchanged&quot;.</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 3. **Canonical means addressable.** A relationship record is canonically</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>    stored exactly once and is independently addressable by its global</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>    identity (ADR-0118 Determination 1). Denormalised copies for performance</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>    are derived or non-authoritative by definition.</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 4. **What is derived is always rebuildable.** Any derived structure must be</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a>    reconstructible from canonical records (Determination 7).</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> </span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> ### Determination 2 — Relationship Record Representation</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> </span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> The relationship record represents the ADR-0118 Determination 8 field</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> structure at responsibility grade. Storage responsibilities, not technology:</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> | Field | Storage Responsibility |</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> | --- | --- |</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> | **Id** | Globally unique, independently addressable relationship identifier; stable for the life of the record |</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> | **Type** | A **vocabulary reference** to an ADR-0119 registry entry (Determination 3) — never a bare semantic string carrying meaning |</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> | **Participants** | Ordered participant references; each reference carries participant identity and participant class (Assertion / Relationship / Engram / future fabric structure); referenced, never embedded (ADR-0118 Determination 2) |</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> | **Relationship Acceptance State** | The relationship&#39;s standing per ADR-0118 Determination 8. The Addendum B field name &quot;Fact Status&quot; is **not** used as the storage field name; storage names follow ratified semantics, so a relationship record has no Fact Status field |</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> | **Confidence** | The relationship&#39;s epistemic state (ADR-0118 Determination 4); Relationship Confidence is relationship state, never Fact Status |</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> | **Strength** | Structural significance (ADR-0118 Determination 5); stored separately from Confidence |</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> | **Evidence** | References to supporting Assertions, Relationships or Engrams (F3-D5: relationship state, not Knowledge) |</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> | **Provenance** | Mandatory per ADR-0118 Determination 10: origin class (Content Derived / Understanding Derived / Synaptic Derived / User Created) and classification actor (Human Classified / AI Classified), plus free-form origin detail such as pre-registry asserted verbs (Determination 4 below) |</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> | **Authority** | The authority responsible for accepting the relationship (System / Governance / User / External Authority); recorded by Synaptic, accepted-by attribution is Governance&#39;s |</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> | **Behaviour** | The relationship&#39;s lifecycle discipline (Static / Governed / Adaptive / Experiential per the working model); distinct from ADR-0117 Assertion behaviour profiles |</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> | **Lifecycle** | Current lifecycle stage per ADR-0118 Determination 8, plus the event history that produced it (Determination 6) |</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> | **Classification** | Classification status: Automatic / Human Reviewed / Governed / Ratified (F:3 §10) |</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> | **Perspective Context** | References to Perspectives that influenced creation or classification (F3-D8: contributed, never owned); stored as context references, never as preference state |</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> | **Derived From** | Lineage references: the Assertions, Relationships or Engrams from which the relationship derives (ADR-0118 Determination 9) |</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> | **Contradictions** | References to contradicting relationships (ADR-0118 Determination 6); contradiction participants remain in the fabric — no deletion events |</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> | **Metadata** | Extension area; may not carry semantic authority or shadow any ratified field |</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> Ratified positions:</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> </span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> 1. **Field names follow ratified semantics.** Where the Addendum B working</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>    model and ratified semantics differ, ratified semantics govern storage</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>    naming and content. The working model&#39;s &quot;Fact Status&quot; field is stored as</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>    Relationship Acceptance State (ADR-0118 Determination 8&#39;s ratified</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>    correction).</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> 2. **No implementation representation is ratified beyond responsibilities.**</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>    Serialisation, physical layout and encoding remain implementation</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>    concerns (ADR-0118 Determination 8).</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> 3. **Polymorphic participant references are first-class.** A participant</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a>    reference must be self-describing as to artefact class, supporting</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a>    ADR-0118 Determination 2&#39;s polymorphic participation and future fabric</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>    structures without schema redesign.</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> 4. **Records are steward-complete.** Every Synaptic-owned concern ratified in</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>    ADR-0118 has a storage home in the record; nothing Synaptic owns is</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>    stored outside the relationship record&#39;s canonical form.</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> </span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> ### Determination 3 — Vocabulary Reference Model</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> </span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> Relationship records reference ADR-0119 registry entries; they do not carry</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> vocabulary semantics.</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> </span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> 1. **Canonical type references.** The record&#39;s Type field stores a reference</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>    to a registry entry identity — the stable identifier of the canonical</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a>    entry. The reference is to the entry, not to a spelling, a layer or a</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a>    designation; layer (Core/Extended/Emergent) and designation (Core/</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a>    Reserved) are registry metadata, never record metadata.</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 2. **Lookup discipline.** Interpretation of a relationship&#39;s meaning resolves</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a>    through the registry at interpretation time. Any locally cached name or</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>    display form on a relationship record is non-authoritative presentation</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>    data (Determination 1) and carries no semantic weight; two records</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a>    referencing the same entry are the same meaning regardless of any cached</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a>    spelling.</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> 3. **Reference integrity.** A stored relationship record must not reference a</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>    non-existent registry entry. A relationship whose asserted verb is not yet</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a>    a registry entry is never stored referencing an unadmitted value — it is</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>    stored under the `related_to` fallback with the asserted verb preserved in</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a>    provenance (ADR-0119 Determination 5, position 4).</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> 4. **Versioning expectations.** Registry entries are semantically stable:</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>    semantic evolution creates new entries or deprecates existing ones — it</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>    never mutates an entry&#39;s meaning in place (ADR-0119 Determination 6).</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>    Relationship records therefore need no per-record type versioning: the</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>    entry identity remains valid across deprecation because deprecated entries</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>    are retained. Where the fabric later reclassifies a relationship to a</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>    different type, that occurs through the relationship lifecycle as a new</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>    recorded state — not through silent reference mutation.</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> 5. **Registry resolution is authoritative.** Where a cached form and the</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>    registry disagree, the registry governs. Storage never arbitrates</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>    vocabulary disputes (ADR-0119 Determination 7).</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> </span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> ### Determination 4 — Alias Representation</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> Aliases are registry-internal structures and never relationship-record</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> values.</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> </span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> 1. **Alias storage.** An alias is stored as a registry record that maps an</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a>    alternate form to exactly one canonical entry. Aliases carry no semantic</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>    facets of their own; interpretation always resolves through the canonical</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a>    entry.</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> 2. **Canonical resolution.** Alias-to-canonical resolution must be</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>    deterministic and unambiguous: each alias maps to exactly one canonical</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>    entry (ADR-0119 Determination 4, position 6). An alias is never stored as</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>    — or resolvable to the effect of — a canonical entry, preserving ADR-0119&#39;s</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a>    &quot;aliases ≠ canonical entries&quot; invariant in storage.</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> 3. **Alias lifecycle.** An alias&#39;s lifecycle follows its canonical entry:</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>    deprecating a canonical entry retires its aliases for new use while</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a>    retaining them for historical interpretation. Aliases may be added,</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a>    reconciled or retired through the ADR-0119 governance pipeline; storage</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>    records alias state, never adjudicates it.</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> 4. **Alias candidates.** Pre-registry asserted verbs and synonym proposals</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a>    exist in **candidate state**: stored in the registry&#39;s candidate area —</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a>    not as entries, not as aliases, not as record type values. The asserted</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>    verb on an individual relationship is preserved in that record&#39;s</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>    provenance (Determination 2), so candidate rejection never loses the</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>    historical form.</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> 5. **No duplicate canonical entries.** Storage enforces the one-entry-per-</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>    meaning invariant structurally: the registry&#39;s canonical-entry space</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>    admits exactly one entry per accepted meaning, with all competing forms</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>    held as aliases or candidates (ADR-0119 Determination 4, position 5).</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> </span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> ### Determination 5 — Registry Representation</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> The vocabulary registry is persisted structure with its own storage model,</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> distinct from relationship records.</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> </span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> 1. **Registry contents.** Storage represents: canonical entries (with their</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>    five semantic facets — Definition, Purpose, Interpretation, Expected</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>    Usage, Governance Expectations); designations (Core / Reserved) and layer</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>    (Core / Extended / Emergent) as registry metadata; alias records;</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>    deprecated entries retained for historical interpretation; and candidate</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a>    entries (proposals, discovered candidates, alias candidates) not yet</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a>    admitted.</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> 2. **Registry persistence class.** The registry is **Tier 1**: it is the</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>    canonical definition of relationship meaning; registry loss is meaning</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>    loss for every dependent relationship record (F:12.3&#39;s consequence-of-loss</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>    principle applied to the registry&#39;s role per ADR-0115 — RegistryHub owns</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>    canonical definitions).</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> 3. **Ownership boundary preserved in storage.** Storage of the registry does</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a>    not transfer ADR-0119 ownership: RegistryHub stewards canonical</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a>    definitions, Governance determines acceptance, Synaptic stewards usage</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>    and classification (ADR-0119 Determination 4). Storage enforces the</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>    structure; it never performs governance.</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> 4. **Entry immutability discipline.** Accepted entries are semantically</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a>    immutable; changes are expressed as new entries, deprecation, or alias</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>    reconciliation — never as in-place semantic mutation. Registry change</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>    history is retained, consistent with the governance pipeline&#39;s</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a>    explainability requirements.</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> 5. **Reserved designations are storage-enforced.** A Reserved entry&#39;s</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a>    semantics may not be altered, competing entries may not be admitted</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>    against it, and aliases may not redirect its meaning — storage rejects</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a>    rather than silently permits (ADR-0119 Determination 2, position 2).</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> </span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> ### Determination 6 — Persistence and Historical Integrity</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> </span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> 1. **Relationships are Tier 1.** Every accepted relationship record must</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>    persist (F:12.3); loss is knowledge loss. This bounds A.6: relationships</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>    are not recomputed from source knowledge as a persistence strategy —</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>    emergent relationship meaning is not derivable from content alone</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>    (F:1 §10).</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> 2. **Relationship history is preserved.** The record retains the history</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>    that explains its present: lifecycle events, acceptance-state evolution</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>    (consistent with ADR-0117&#39;s status-history discipline as consumed by</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>    ADR-0118 Determination 8), confidence evolution (retained where it forms</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>    part of the lifecycle history; whether confidence changes are mandatory</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>    events is a relationship-semantics ruling under ADR-0118, not a storage</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>    ruling), supersession and lineage chains (ADR-0118 Determination 9), and</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>    classification changes. Current state alone is insufficient storage.</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> 3. **Deprecated vocabulary survives.** Deprecated registry entries and their</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>    aliases are retained indefinitely for historical interpretation</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>    (ADR-0119 Determination 6); storage provides no expiry path for entries</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a>    referenced by surviving relationship records.</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> 4. **Supersession chains are unbroken.** Supersession and Derived From</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>    lineage must remain traversable across the full retained history —</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>    ADR-0118 Determination 9&#39;s lineage semantics depend on storage not</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>    pruning chain members while successors exist.</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> 5. **Snapshots include relationships.** The Relationship Snapshot layer</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>    (Relationships + Relationship Metadata, F:12 §6) participates in the</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>    Lattice Snapshot. Snapshots are a persistence and recovery mechanism, not</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a>    a semantic authority; a snapshot&#39;s relationship content is canonical</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>    record content, unmodified.</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> 6. **Recovery is hierarchical.** Relationship records restore after</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a>    Assertions and before Collections, Engrams, Governance and Exchange state</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a>    (F:12.8). Storage must support this ordering: participant references</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>    resolve against already-restored knowledge where applicable, and</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>    references to not-yet-restored or remotely resident structures are</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>    validated after restoration completes, not during.</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> 7. **Archived relationships retain interpretability.** Where lifecycle moves</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>    a relationship to Archived, the record (with history) remains stored and</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>    interpretable; archival is a lifecycle state, not a deletion event.</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> </span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> ### Determination 7 — Relationship Aggregates (Resolution of F3-OQ10 / F12-OQ2)</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> </span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> Relationship Aggregates are **derived, non-authoritative, rebuildable</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> operational structures**.</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> </span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> 1. **Classification.** Aggregates are derived (Determination 1): operational</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>    optimisation structures maintained by Synaptic for lookup, traversal,</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a>    recovery and scale performance (F:3.13, F:12.9). They are never</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a>    canonical, never authoritative, and never a storage prerequisite for</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>    relationship correctness.</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> 2. **Ownership.** Synaptic owns aggregate stewardship as an operational</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a>    concern. Aggregates are attached to participant artefacts (e.g.</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>    `ASSERT-01-REL` for ASSERT-01) but grant no ownership over, and no</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>    semantic authority on, the participant or the relationships indexed.</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> 3. **The rebuildability invariant (resolves F3-OQ10).** An aggregate must be</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a>    fully reconstructible from canonical relationship records at any time.</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a>    This invariant governs all materialisation choices: an aggregate **may**</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>    be persisted, cached, snapshotted, rebuilt on demand, or any combination —</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>    the choice is operational and may vary by deployment — provided that:</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>    - the aggregate is never treated as authoritative or completeness-bearing;</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a>    - aggregate loss or staleness never loses knowledge and never blocks</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a>      canonical restoration;</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>    - staleness is detectable (e.g. the working model&#39;s Last Rebuilt marker)</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>      and repairable by rebuild from canonical records.</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> 4. **Snapshot posture.** Aggregates may be included in snapshots purely as</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a>    acceleration. In recovery, aggregates restore last — after the</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a>    Operational tier in F:12.8&#39;s sequence — or are rebuilt from restored</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a>    canonical records; they are never a restoration dependency of canonical</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a>    content.</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> 5. **No conceptual alteration.** Aggregate existence, structure or</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a>    maintenance never alters the conceptual relationship model, participation</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a>    semantics or vocabulary (F:3.13, F:1 §10). An aggregate inconsistency is</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>    an operational defect, never a semantic statement.</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> 6. **Update coupling is bounded.** Relationship creation and evolution may</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>    update source and destination aggregates (Addendum B operational</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a>    behaviour), but aggregate update failure never fails or rolls back</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a>    canonical relationship persistence: canonical writes succeed</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a>    independently; aggregates converge by rebuild.</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> </span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> ### Determination 8 — Storage Invariants and Successor Consumption</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> </span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> The storage contract successors consume:</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> </span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> 1. **Independent addressability.** Every relationship record is resolvable by</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>    its global identity alone, without resolving participants, collections or</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>    context (ADR-0118 Determination 1). Relationship identity is fabric-</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>    scoped, never collection- or node-scoped (F:3 §13 — relationships span</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a>    Collections, Domains and Mesh Nodes).</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> 2. **Participant reference integrity.** Participant references are globally</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a>    resolvable identities with self-describing artefact class. Residency or</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a>    local presence of a participant is an operational/hydration concern, not</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>    a structural validity condition — the fabric traverses relationships</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a>    independently of participant content (F3-D7).</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> 3. **Content-independent traversal support.** Storage must allow traversal</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>    over relationship records — identity, participants, type reference,</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a>    state — without resolving participant content (F3-D7). Traversal</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>    behaviour itself remains CAND-0130&#39;s.</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> 4. **Vocabulary reference integrity.** Type references resolve to registry</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>    entries; unadmitted values are unstorable as types (Determination 3).</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> 5. **Preference separation.** Perspective Context is stored as context</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>    references; preference and weighting state has no home in relationship</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a>    records or registry entries — lenses own preference (ADR-0119</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a>    Determination 7). CAND-0122 authors preference storage against this</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>    boundary without redefining it.</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> 6. **Consumption map.**</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>    - **CAND-0122 (Perspective &amp; Lens Registry):** consumes Perspective</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a>      Context references, non-authoritative cached names, and the</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>      registry/record separation; authors preference and lens-configuration</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a>      storage.</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a>    - **CAND-0126 (Governance Stewardship):** consumes acceptance-state</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>      history, Authority and Classification storage as the recording surface</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>      governance acts against; authors governance policy mechanics.</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>    - **CAND-0128 (Collection Model):** consumes fabric-scoped relationship</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>      identity (collection membership is never stored on relationship</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>      records); authors collection semantics.</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>    - **CAND-0130 (Discovery Model):** consumes Classification status, the</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>      `related_to` fallback discipline, and content-independent traversal</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a>      support; authors discovery and classification behaviour.</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a>    - **CAND-0137 (Mesh Re-Evaluation and Contradiction):** consumes</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a>      Contradictions references, fabric-scoped identity and traversal</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a>      invariants; authors re-evaluation and contradiction behaviour.</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> 7. **No successor redefinition.** Successors refine storage-facing surfaces</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>    named here; none may redefine record structure, registry invariants or</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a>    the aggregate classification without amendment to this ADR.</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> </span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> ### Determination 9 — Storage Boundaries</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> </span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> Representation is not semantics. The boundary is enforced in both directions:</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> </span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> 1. **Storage cannot redefine meaning.** No stored value, name, encoding or</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a>    structure constitutes relationship meaning; meaning is ratified by</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a>    ADR-0118 (semantics) and ADR-0119 (vocabulary) and only represented here.</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>    Where storage and ratified semantics appear to conflict, ratified</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a>    semantics govern and storage is defective.</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> 2. **Ratified semantics cannot be altered by storage evolution.** Migration,</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>    reindexing, re-aggregation and schema evolution are representation</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>    changes with no semantic effect; they never constitute relationship</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a>    lifecycle events, vocabulary changes or governance acts.</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> 3. **Boundary with ADR-0118.** ADR-0118 owns relationship semantics,</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a>    lifecycle, state and stewardship; this ADR owns their representation.</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>    Storage responsibilities in Determination 2 are derived from, and</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>    subordinate to, ADR-0118&#39;s field responsibility table.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> 4. **Boundary with ADR-0119.** ADR-0119 owns vocabulary semantics,</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a>    governance and evolution; this ADR owns registry and alias storage and</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a>    the reference model. Storage enforces ADR-0119&#39;s invariants structurally</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a>    (Determination 5) but performs none of its governance.</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> 5. **Boundary with the conceptual model.** Aggregates, indexes and caches</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>    are invisible to semantics by construction (Determination 7): their</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a>    presence, absence, staleness or failure has no semantic consequence.</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> </span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> ## Non-Goals</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> </span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> This ADR does not define:</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> </span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> - **Relationship meaning, vocabulary semantics, governance semantics,</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a>   acceptance-state semantics, confidence, strength or lifecycle** — owned by</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a>   ADR-0118 and ADR-0119; represented here, never redefined.</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> - **Perspective semantics, lens behaviour or preference behaviour** —</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a>   CAND-0122. Preference storage is explicitly excluded from relationship</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a>   records and registry entries (Determination 8, position 5).</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> - **Governance workflows, RBAC or acceptance mechanics** — CAND-0126.</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> - **Discovery, classification or correlation algorithms** — CAND-0130.</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> - **Collection membership, visibility or governance** — CAND-0128.</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> - **Mesh re-evaluation behaviour or contradiction resolution** — CAND-0137.</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> - **Database products, storage engines, graph products, serialisation</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>   formats or physical technologies** — implementation remains out of scope;</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>   aggregate materialisation mechanics (caching strategy, rebuild scheduling,</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a>   snapshot cadence) are operational concerns for CAND-0143/0144, bounded by</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>   the rebuildability invariant.</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> - **Operational persistence treatment** — backup cadence, retention</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>   scheduling and operational durability mechanisms are consumed at concept</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a>   grade from F:12 and detailed by CAND-0143/0144.</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> </span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> ## Consequences</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> </span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> ### Benefits</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> </span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> - **A stable storage contract.** Successors author against named invariants</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a>   (addressability, reference integrity, rebuildability) rather than</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a>   improvising representation.</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> - **Registry invariants become enforceable.** One-entry-per-meaning,</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a>   aliases ≠ canonical entries, deprecated-entry retention and Reserved</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a>   protection are structural properties, not conventions.</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> - **Performance without semantic risk.** Aggregates and caches accelerate</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a>   the fabric while being architecturally incapable of altering meaning.</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> - **Loss tolerance is explicit.** Tier classification distinguishes what</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a>   must survive (records, registry, history) from what may be rebuilt</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>   (aggregates), aligning persistence cost with consequence of loss</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a>   (F:12.3).</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> - **Historical interpretability.** Relationship history, supersession</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a>   chains and deprecated vocabulary remain interpretable indefinitely,</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>   preserving ADR-0118 lineage semantics and ADR-0117-aligned status</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>   history.</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> </span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> ### Costs</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> </span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> - **Reference indirection.** Every type interpretation resolves through the</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a>   registry; hot paths require registry availability or disciplined caching</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a>   of non-authoritative forms.</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> - **History retention burden.** Preserving relationship history, registry</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a>   change history and deprecated entries indefinitely grows storage beyond</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a>   current-state needs.</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> - **Aggregate consistency management.** Deriving aggregates permits</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a>   staleness, so deployments must detect and repair divergence — an</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a>   operational cost accepted in exchange for decoupled canonical writes.</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> - **Dual structure maintenance.** Records and registry are separate</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a>   persisted structures with separate integrity rules.</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> </span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> ### Trade-offs</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> </span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> - **Correctness over convenience.** Storing references rather than embedded</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a>   semantics costs resolution latency and buys semantic stability under</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a>   vocabulary evolution — the same trade ADR-0116 made for Assertions.</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> - **Derived optimism.** Permitting stale aggregates trades momentary</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a>   read accuracy for write decoupling and rebuildability; the invariant</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a>   makes staleness safe rather than preventing it.</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> </span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> ## Risks</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> </span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> | Risk | Likelihood | Impact | Mitigation |</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> | --- | --- | --- | --- |</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> | Registry unavailability degrades type interpretation at scale | Medium | Medium | Non-authoritative cached names are explicitly permitted for presentation (Determination 1); resolution semantics remain registry-governed; availability treatment is operational (CAND-0143/0144) |</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> | Aggregate divergence treated as truth by consumers | Medium | High | Non-authority and rebuildability are ratified invariants (Determination 7); staleness markers and restore-last ordering are mandated; consumers are contractually bound to canonical records |</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> | History retention growth | High | Medium | Retention scheduling is operational (CAND-0143/0144); the architectural requirement is interpretability, not uniform format — archival states retain history without requiring active-path storage |</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> | Storage migrations silently altering meaning | Low | High | Determination 9 position 2: representation changes are semantically inert by definition; migrations that would alter ratified field content are semantic amendments and out of storage&#39;s authority |</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> | Participant reference integrity across mesh partitions | Medium | Medium | Structural validity is decoupled from residency (Determination 8, position 2); post-restoration validation and F3-D7 content-independent traversal bound the exposure |</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> | Field-naming drift reintroducing &quot;Fact Status&quot; for relationships | Low | High | Determination 2, position 1 names the correction explicitly; review and implementation checklists carry it forward |</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> </span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> ## Alternatives Rejected</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> </span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> **AR-1 — Storage as semantic authority (OC-1).** Rejected because it</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> collapses F:3.14&#39;s independence ruling: storage definitions would carry</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> meaning, making storage migration a semantic act and every storage defect a</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> semantic defect. The ratified boundary — the registry owns meaning — requires</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> representation that cannot redefine it.</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> </span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> **AR-2 — Aggregates as canonical store (OC-3).** Rejected because it inverts</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> the ratified model: F:3.13 and F:1 §10 rule that aggregates never replace</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> first-class Relationships. Aggregate-canonical storage would break</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> independent addressability, couple relationship evolution to participant-side</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> structures (contradicting ADR-0118 Determination 3), and make aggregate loss</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> knowledge loss — contradicting F:12.3&#39;s tiering.</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> </span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> **AR-3 — No dedicated registry storage (OC-4).** Rejected because type</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> strings stored directly on records cannot preserve the ADR-0119 invariants:</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> one entry per meaning, alias reconciliation, deprecated-entry retention and</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> Reserved protection all require a persisted registry to exist as structure.</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> Configuration-resident vocabulary would also fragment across deployments —</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> the exact synonym fragmentation ADR-0119&#39;s alias model prevents.</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> </span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> **AR-4 — Full recomputation regime (OC-5).** Rejected because F:12.3 classes</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> Relationships as Tier 1 — must persist, with knowledge loss as the failure</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> impact — and because emergent relationships are not derivable from source</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> content (F:1 §10): recomputation cannot reconstruct meaning that was never</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> stated anywhere. ADR-0118 Determination 10 already bounded A.6 against this</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> outcome.</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> </span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> **AR-5 — Semantic versioning on relationship type references.** Considered</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> for per-record type version tracking and rejected: registry entries are</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> semantically immutable and deprecated entries are retained, so entry identity</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> alone preserves interpretability across evolution (Determination 3,</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> position 4). Per-record versioning would duplicate registry history onto</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> every record, adding write cost and drift risk for no interpretive gain.</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> </span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> ## Follow-On Considerations</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> </span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> - **CAND-0122 (Perspective and Lens Registry Model).** Authors preference and</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a>   lens-configuration storage against Determination 8&#39;s preference separation:</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a>   Perspective Context references on records, preference state held by lenses,</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a>   cached names non-authoritative. Vocabulary Conflict reconciliation remains</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a>   interpretation-layer.</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> - **CAND-0126 (Governance Stewardship Model).** Consumes acceptance-state</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a>   history, Authority and Classification storage as the recording surface;</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a>   authors per-type policy mechanics and acceptance workflows without</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a>   redefining the storage structure.</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> - **CAND-0128 (Collection Model).** Consumes fabric-scoped relationship</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a>   identity: collection membership is never stored on relationship records;</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a>   collection relationships (`contains`, `related_to` — F8-OQ4) are ordinary</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a>   records with ordinary vocabulary references.</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> - **CAND-0130 (Discovery Model).** Consumes Classification status, the</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a>   `related_to` fallback and content-independent traversal support; authors</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a>   discovery and classification behaviour, including curation-signal</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a>   surfacing for persistent `related_to` records.</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> - **CAND-0137 (Mesh Re-Evaluation and Contradiction).** Consumes</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a>   Contradictions references and traversal invariants; authors re-evaluation</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a>   and cross-mesh contradiction behaviour without redefining record</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a>   structure.</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> - **CAND-0143/0144 (Operations).** Consume the Tier 1 classification, the</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a>   rebuildability invariant and the restore-last aggregate posture; author</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a>   backup cadence, retention scheduling, aggregate rebuild mechanics and</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a>   operational durability. This ADR&#39;s invariants bind; their mechanisms are</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a>   operational.</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-c8f88e3bb0f48f829d33.html#L1">chorais/docs/adr/ADR-0120-relationship-storage-representation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-c8f88e3bb0f48f829d33&quot;,
+  &quot;title&quot;: &quot;ADR-0120-relationship-storage-representation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-c8f88e3bb0f48f829d33&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c8f88e3bb0f48f829d33&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c8f88e3bb0f48f829d33&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

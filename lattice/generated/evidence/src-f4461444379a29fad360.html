@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-7-V-01-dv6-cp4-certification-challenge-report.md — Draft.">
+<title>ECOS-F-7-V-01-dv6-cp4-certification-challenge-report.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-f4461444379a29fad360","title":"ECOS-F-7-V-01-dv6-cp4-certification-challenge-report.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-f4461444379a29fad360"],"source_passages":[{"source_id":"src-f4461444379a29fad360","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-f4461444379a29fad360","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-7-V-01-dv6-cp4-certification-challenge-report.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>45302e4acdd03744d40631712046de6f83edf504ee7fecd23753948e62c485c3</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # D-V6 — CP-4 Certification Challenge Report (ECOS-F:7:V-01)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Date:** 2026-11-22 · **Scope:** VS-1 · **Posture:** reproduction challenge; certification determinations treated as claims, not evidence</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## Component-by-component challenge</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> | Component | Independent challenge executed | Result |</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> |---|---|---|</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> | CP4-C1 Knowledge execution realised | Fresh battery; live CLI smokes through the production dispatch (`foundation` sqlite + filesystem; `assess` ×2) — real `cmd/lattice` processes, no test harness | REPRODUCED |</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> | CP4-C2 Determination correctness | Determination corpus legs in fresh battery (11.9s incl. provider legs); SD-1 determination-verify 5/5 candidates + 3/3 governance records across 4 runs; determination-compare PASS | REPRODUCED |</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> | CP4-C3 Trust consumption | Fresh greps (32 cache/memo hits — all comments); tri-phase no-cache tests green in both packages; live smoke trust fields identical fs/sqlite; restart-stable via 4-run chains | REPRODUCED |</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> | CP4-C4 Governance boundary | Zero-grant grep fresh (0 in assessment); live idempotence probe (no collision on assess re-run); single-implementation-point read of `cmd/lattice/main.go:83-118`; FD-only persistence in evolution confirmed | REPRODUCED |</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> | CP4-C5 CP-1/CP-2/CP-3 revalidation | Fresh battery: build/vet PASS, 21 packages ok, registergen empty diff, behaviourgen 0 orphans | REPRODUCED |</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> | CP4-C6 Provider &amp; restart | 4 × 11-phase chains; five compare phases across 4 runs all AGREE; foundation SHAs byte-identical cross-run and to :7:3/:7:5 | REPRODUCED (strengthened: 4 runs vs certification&#39;s 3) |</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> | CP4-C7 Evolution candidates | Foundation chain phases fresh; **live re-execution collision probe** — foundation re-run failed closed `ET-1 persist: record already exists` (exit 1), exactly the certified fail-closed posture | REPRODUCED |</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> | CP4-C8 Repository truth | Fresh bidirectional truth inspection (D-V2): shadow search 3 benign hits identical to certification; doc-only search none; file↔test pairing complete | REPRODUCED |</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ## Disproof attempts that failed to disprove</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 1. Shuffle-ordered test runs ×2 (ordering divergence) — no divergence.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> 2. Fourth SD-1 run (determinism beyond certification&#39;s evidence) — byte-identical.</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> 3. Live assess re-execution (seeking hidden persistence) — idempotent, nothing persisted.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> 4. Cache/memo sweep (seeking executable memoisation) — comments only.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 5. Collision re-probe (seeking lenient re-execution) — fail-closed, exit 1.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> 6. Cross-provider live smoke SHA comparison — byte-identical FD record.</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> ## Certification-report reconciliation</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> Where certification cited artefacts (e.g. `/tmp/lattice-cp4-cert-*` roots, `/tmp/lattice-cp4-cert-compare.yaml`), validation reproduced equivalents at fresh validation roots (`/tmp/lattice-v01-*`) with identical outcomes — certification evidence was never accepted on trust.</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ## Verdict</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> **NO MATERIAL CERTIFICATION ERROR FOUND.** All eight CP4 component claims REPRODUCED; two components (C6, C4) hold evidence beyond what certification recorded.</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-f4461444379a29fad360.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-7-Knowledge-Execution-Determinations/ECOS-F-7-V-01-dv6-cp4-certification-challenge-report.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-f4461444379a29fad360&quot;,
+  &quot;title&quot;: &quot;ECOS-F-7-V-01-dv6-cp4-certification-challenge-report.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-f4461444379a29fad360&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f4461444379a29fad360&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f4461444379a29fad360&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

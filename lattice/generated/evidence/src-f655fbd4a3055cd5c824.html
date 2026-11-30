@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. registry-reconciliation-06-recommendations.md — Draft.">
+<title>registry-reconciliation-06-recommendations.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-f655fbd4a3055cd5c824","title":"registry-reconciliation-06-recommendations.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-f655fbd4a3055cd5c824"],"source_passages":[{"source_id":"src-f655fbd4a3055cd5c824","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-f655fbd4a3055cd5c824","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>registry-reconciliation-06-recommendations.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Authority-Directed Reconciliation Review. Recommendations only — no doctrine created, no ADR drafted, no ownership assigned.. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>1689546496d32a25ab021830b12161f567b2f9a4ccb4eb3f1dd3d40430db6e19</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F Authority Reconciliation Act</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> ## Registry Ownership, Reference Semantics And Resolution Doctrine</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ### Deliverable 6 — Authority Reconciliation Recommendations</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Status: Authority-Directed Reconciliation Review. Recommendations only — no doctrine created, no ADR drafted, no ownership assigned.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ---</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> # Recommendation Index</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ```text</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> RC-01  RegistryHub three-role separation        Authority Clarification</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> RC-02  Reference content vs status layering     Authority Clarification</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> RC-03  Resolution locus under reference classes Authority Clarification</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> RC-04  Resolution-regime consistency divergence Open Question</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> RC-05  Silent-fallback posture vs degradation   Open Question</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> RC-06  Identity issuance deferral confirmed     No Action (record)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> RC-07  URI composition-readiness evidence       Open Question (ED-30/ED-29 input)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> RC-08  ED-30 scope confirmation                 No Action (record)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> RC-09  F11 addressing assumptions               SU Clarification</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> RC-10  PSU &quot;owns&quot; wording for Registry Store    SU Clarification (via PSU revision)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ```</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ---</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> # RC-01 — RegistryHub Three-Role Separation</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> ```text</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> Classification: Authority Clarification</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> Basis:          Deliverable 1</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> Recommendation: Record that CR-01 reconciles as three compatible</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>                 roles, none amended:</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>                   RegistryHub   — owns canonical definitions</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>                                   (ADR-0115 D-3/D-4, ADR-0140)</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>                   Lattice Core  — persists registry artefacts</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>                                   (PSU-006 Registry Store custody)</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>                   Runtime hub   — execution projection facade</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>                                   (implementation; ADR-0104 §11.5</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>                                   no-synthesis posture)</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>                 No ownership is reassigned; the PSU layer&#39;s</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>                 &quot;owns Contract Registry&quot; wording is re-read as</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>                 persistence custody.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ```</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> # RC-02 — Reference Content vs Status Layering</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ```text</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> Classification: Authority Clarification</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> Basis:          Deliverable 2</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> Recommendation: Record that CR-02 reconciles as layer separation:</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>                 PSU-002&#39;s &quot;References provide Identity only&quot;</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>                 constrains reference PAYLOAD; PSU-007&#39;s &quot;References</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>                 are knowledge artefacts&quot; constrains reference</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>                 STATUS. Both hold simultaneously. The formal</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>                 Identity/Locator/Discovery Expression boundary</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>                 remains with ED-30 (unchanged).</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> ```</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> # RC-03 — Resolution Locus Under Reference Classes</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ```text</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> Classification: Authority Clarification</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> Basis:          Deliverables 2 and 3</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Recommendation: Record that CR-03 (Core vs discovery resolution)</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>                 dissolves under PSU-007.1&#39;s reference-class</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>                 taxonomy, which the implementation already mirrors:</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>                   identity references  → deterministic lookup</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>                   (hub get_entry, exact key; abyss version</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>                   registries)</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>                   weak/discovery references → candidate</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>                   discovery and selection (PSU-007.2/.3/.4;</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>                   ADR-0126 candidate construction)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>                 Core resolution and Discovery candidate</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>                 construction are already separate concerns in</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>                 both doctrine and code; no re-routing is needed.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ```</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> # RC-04 — Resolution-Regime Consistency Divergence</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ```text</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> Classification: Open Question</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> Basis:          Deliverable 3 (observations O-1, O-2)</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> Recommendation: Record as an open implementation-consistency</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>                 question: five resolution regimes with three</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>                 &quot;latest&quot; semantics and two negotiation polarities</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>                 (min-based abyss/envelope vs max-based distributed</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>                 schema). Each regime is internally defensible; no</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>                 current doctrine governs their consistency. Route</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>                 to Part Two implementation planning; candidate</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>                 input to ED-30 RIA-08 (resolution responsibility).</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> ```</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> # RC-05 — Silent Fallbacks vs Degradation Doctrine</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> ```text</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> Classification: Open Question</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> Basis:          Deliverable 3 (observation O-3)</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> Recommendation: Record as an open question: the plugin contract</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>                 enforces loud shorthand failure (&quot;no silent</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>                 default&quot;, §6.6) while abyss (unversioned → default</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>                 1), envelope (unavailable → default) and lowering</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>                 (out-of-range → v1) paths fall back silently.</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>                 Whether silent fallbacks are compatible with</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>                 ratified degradation posture (ADR-0144 AF-09</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>                 &quot;degrade-or-suspend, never silent truncation&quot;;</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>                 PSU-006.16/17, PSU-007.15) is undetermined.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>                 Identification only — no posture is proposed.</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> ```</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> </span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> # RC-06 — Identity Issuance Deferral</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> </span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> ```text</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> Classification: No Action (record)</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> Basis:          Deliverable 4</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> Recommendation: Confirm, without disturbance, the existing deferral:</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>                 identity issuance mechanics for Fabric Ids and Node</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>                 Ids remain routed to F10-OQ1/F10-FC8 (RegistryHub</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>                 ownership territory) per ADR-0142 L686-690 and</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>                 ADR-0143 D-1. This act changes nothing; the deferral</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>                 is recorded as verified and intact.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> ```</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> # RC-07 — URI Composition-Readiness Evidence</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> ```text</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> Classification: Open Question (input to ED-30 / ED-29)</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> Basis:          Deliverable 4</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> Recommendation: Record as evidence for future concern investigation:</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>                 all observed candidate addressing forms decompose</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>                 into mechanisms that already exist (scheme routing,</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>                 ownership-prefixed hierarchy, type taxonomy,</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>                 name@version identity, shorthand expansion,</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>                 plugin-injected registry categories). Missing</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>                 pieces map one-to-one onto already-registered</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>                 concerns (identity issuance → F10-OQ1/F10-FC8;</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>                 discovery expressions → ED-30 RIA-07; cross-family</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>                 semantics → ED-29 FFM-06/.07, ED-30 RIA-06/.07).</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>                 No new concern is required.</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> ```</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> # RC-08 — ED-30 Scope Confirmation</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> ```text</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> Classification: No Action (record)</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> Basis:          Deliverable 5</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> Recommendation: Record that ED-30&#39;s registered scope (RIA-01..10,</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>                 KQ-01..05) is confirmed correct by this act&#39;s</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>                 evidence: the layered-model reading is supported by</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>                 all examined doctrine and implementation, and the</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>                 formal concept boundary is exactly the space ED-30</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>                 is registered to investigate. ED-29&#39;s non-scope</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>                 (addressability rules, canonical references) and</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>                 ED-30&#39;s non-scope (URI formats/schemes) are both</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>                 confirmed as correctly drawn. Neither concern is</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>                 scheduled, expanded or consolidated by this act.</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> ```</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> # RC-09 — F:11 Addressing Assumptions</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> ```text</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> Classification: SU Clarification</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> Basis:          Deliverables 2 and 5; prior AR-15</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> Recommendation: F:11&#39;s &quot;independently addressable&quot; (L392-394) and</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>                 &quot;Remote Resolution&quot; (L915-927) now have ratified</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>                 context that postdates them (ADR-0142 R-1</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>                 addressability; ADR-0140 IR-2 resolution-semantics</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>                 boundary). Recommend a light SU alignment note</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>                 anchoring F:11&#39;s usage to those ADR determinations</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>                 — through normal SU revision, not doctrine creation.</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>                 F11-OQ3 (Shared Reference Lifecycle) remains the</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>                 open owner of reference expiry/revocation/migration.</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> ```</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> # RC-10 — PSU &quot;Owns&quot; Wording for the Registry Store</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> ```text</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> Classification: SU Clarification (via PSU revision process)</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> Basis:          Deliverable 1</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Recommendation: The PSU layer&#39;s &quot;Lattice Core owns: Contract</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>                 Registry&quot; (PSU-002 L105-137) and &quot;Registry Store —</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>                 Responsible for: Contracts…&quot; (PSU-006 L186-202)</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>                 should be revised, through the normal PSU revision</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>                 process, to distinguish persistence custody from</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>                 definition ownership (per RC-01). PSU-006.6&#39;s own</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>                 &quot;Registry artefacts are persisted records. Runtime</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>                 registries are execution projections&quot; already</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>                 supplies the correct vocabulary.</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> ```</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> ---</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> </span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> # Summary</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> ```text</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> Authority Clarifications:  3  (RC-01, RC-02, RC-03)</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> ADR Clarifications:        0  — no ratified ADR requires amendment;</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>                                all ADR doctrine examined was found</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>                                internally consistent and sufficient</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> SU Clarifications:         2  (RC-09, RC-10)</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> Open Questions:            3  (RC-04, RC-05, RC-07)</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> No Action (records):       2  (RC-06, RC-08)</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> Future Concerns:           0  — no new concern space was found;</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>                                existing ED-29/ED-30/F10-OQ1/F10-FC8/</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>                                F11-OQ3 coverage is confirmed correct</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> ```</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> All recommendations are advisory until actioned through the normal</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> authority process. Nothing in this act closes, reopens, reassigns or</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> reschedules any concern.</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-f655fbd4a3055cd5c824.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/registry-reconciliation-06-recommendations.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-f655fbd4a3055cd5c824&quot;,
+  &quot;title&quot;: &quot;registry-reconciliation-06-recommendations.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-f655fbd4a3055cd5c824&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f655fbd4a3055cd5c824&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f655fbd4a3055cd5c824&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

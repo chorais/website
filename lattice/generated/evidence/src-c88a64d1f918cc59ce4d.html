@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-6-charter.md — Draft.">
+<title>ECOS-F-6-charter.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-c88a64d1f918cc59ce4d","title":"ECOS-F-6-charter.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-c88a64d1f918cc59ce4d"],"source_passages":[{"source_id":"src-c88a64d1f918cc59ce4d","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-c88a64d1f918cc59ce4d","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-6-charter.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: APPROVED — OPEN (ACTIVE TRANCHE).. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>7e158153de47c96a5f7f50755de1fb85e95ff713084374fde9c458f82cbd8cfe</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:6</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> # Discovery &amp; Query</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> # Charter (Redraft)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## Status</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **APPROVED — OPEN (ACTIVE TRANCHE).**</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> (Opening executed by the ECOS-F:6 Opening Determination authority act</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> (`ECOS-F-6-opening-determination-authority-act.md`) — see the</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> post-issuance annotations below.)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; Charter redraft produced under the ECOS-F:6:C-01 Charter Evaluation</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; commission (which expressly authorises &quot;evaluate and, where</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; required, redraft&quot;). This redraft implements the evaluation</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; resolutions recorded in `ECOS-F-6-charter-evaluation-d1..d8` and</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> &gt; supersedes the candidate draft</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> &gt; `Tranche-5-Behaviour-Invariants/SUCCESSOR_TRANCHE_CHARTER.md` for</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> &gt; approval consideration only. It does NOT create, open, approve or</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> &gt; authorise a tranche. It remains draft material until explicitly</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> &gt; approved by the Authority (ECOS-F:6 Charter Approval Determination),</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> &gt; which may amend or replace it entirely — in particular the two</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> &gt; scope dispositions proposed herein (Scoped Runtime Invocation</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> &gt; Surface; Scoped Read-Path Enumeration) are executor</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> &gt; recommendations reserved for Authority disposal, recorded here as</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> &gt; proposals, not grants. Note: ECOS-F:7 (Knowledge Execution) also</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> holds M-3 as an entry dependency; the choice of successor is the</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> Authority&#39;s alone.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> &gt; Post-issuance annotation (2026-11-20): this charter was APPROVED by</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> &gt; the ECOS-F:6 Charter Approval Determination authority act, which</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> &gt; adopted the two scope dispositions formerly proposed herein —</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> &gt; Condition C-2 (Scoped Runtime Invocation Surface) CLOSED BY</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> &gt; AUTHORITY DISPOSITION, scope INCLUDED within ECOS-F:6 authority;</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> &gt; Condition C-3 (Scoped Read-Path Enumeration) CLOSED BY AUTHORITY</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> &gt; DISPOSITION with the ownership boundary Read-Path Enumeration</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> &gt; Required For Query → ECOS-F:6 / General Enumeration Capability →</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> &gt; ECOS-F:11. M-4 and CP-3 (CP3-C1..C-8) APPROVED; C-4A..C-4E</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> &gt; ACCEPTED; all conditions-matrix entries CLOSED. The draft reservation</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> &gt; above is therefore discharged: the proposed dispositions are now</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> &gt; authority grants, not executor recommendations. ECOS-F:6 remains</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> &gt; NOT OPENED — approval does not open the tranche, grant execution</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> &gt; authority or commission work. Next authority activity: ECOS-F:6</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> &gt; Opening Determination.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> &gt;</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> &gt; Post-issuance annotation (opening, 2026-11-20): ECOS-F:6 was</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> &gt; OPENED by the ECOS-F:6 Opening Determination authority act —</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> &gt; findings O6-1..O6-6 (Charter APPROVED; Readiness SATISFIED; M-4</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> &gt; ESTABLISHED; CP-3 ESTABLISHED; Successor Inputs SATISFIED;</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> &gt; Governance Posture VERIFIED); programme state transitioned</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> &gt; ECOS-F OPEN · INTER-TRANCHE → ECOS-F OPEN · ACTIVE-TRANCHE with</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> &gt; ECOS-F:6 as the active tranche; inherited position Register</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> &gt; Revision 11, CP-1 ACHIEVED, CP-2 ACHIEVED, M-3 ACHIEVED,</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> &gt; Independent Validation PASSED, Provider/Restart Equivalence</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> &gt; VERIFIED; opening constraints C-1..C-10 binding; no work unit</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> &gt; commissioned by the act — planning and commissioning activity for</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> &gt; ECOS-F:6:0 authorised, with a separate ECOS-F:6:0 Commissioning</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> &gt; Authority Act required. Next authority activity: ECOS-F:6:0</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> &gt; Commissioning Authority Act.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ---</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> # Authority Basis</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ```text</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Ratified roadmap            ECOS-F:P-01 acceptance determination;</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>                             D-6 T3 (ECOS-F:6 Discovery &amp; Query Engine;</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>                             M-4 &quot;discoverable and queryable&quot; — IA-04</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>                             conformance, discovery pipeline on</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>                             realised records; CP-3 discovery/query</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>                             conformance suite)</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> Ratified tranche structure  P-01 D-5 ECOS-F:6 row (scope B-8, B-9,</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>                             P-9, O-11 partial; acceptance boundary</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>                             &quot;IA-04 contract conformance; discovery</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>                             records round-trip through realised</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>                             persistence; canonical ordering tests&quot;)</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> Readiness determination     ECOS-F:6:R-01 ACCEPTED &amp; CLOSED;</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>                             OUTCOME B (READY WITH CONDITIONS);</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>                             conditions C-1..C-3 ADOPTED as binding</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>                             charter-evaluation obligations; C-4</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>                             RECORDED as advisory</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> Charter evaluation          ECOS-F:6:C-01 (this redraft&#39;s producing</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>                             commission); resolutions in</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>                             ECOS-F-6-charter-evaluation-d1..d8</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> Entry state                 ECOS-F:5 CLOSED — CP-2 ACHIEVED,</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>                             M-3 ACHIEVED, Independent Validation</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>                             PASSED (V-01), Repository Truth VERIFIED</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ```</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> # Charter Classification</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | Item | Value |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> |---|---|</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> | Programme | ECOS-F |</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> | Tranche | ECOS-F:6 |</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> | Working Title | Discovery &amp; Query |</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> | Type | Behaviour realisation (discovery/query over realised records) |</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | Milestone | M-4 — Discoverable &amp; Queryable |</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> | Certification Boundary | CP-3 — Discovery &amp; Query Certification |</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | Depends On | ECOS-F:4, ECOS-F:5 (both closed) |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | Opens Tranche | No — opening requires a separate Opening Determination authority act |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | Status | DRAFT — NOT APPROVED — NOT OPENED |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> # Programme Alignment</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> ECOS-F:6 occupies the T3 position in the ratified roadmap, succeeding</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> ECOS-F:5 (T2, closed at M-3/CP-2). Its purpose is to convert the</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> executable semantics delivered by ECOS-F:5 into a discoverable and</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> queryable knowledge surface. It precedes M-5 (end ECOS-F:7) in the</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> milestone ladder. The parallel option for ECOS-F:11 (AM-3) is</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> untouched by this charter: ECOS-F:11 remains NOT OPENED and its</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> OP-1/OP-2/OP-4/OP-5 surfaces remain routed there.</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> </span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> # Layer Architecture (ADR-0140 D-5, as amended by G-7)</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> ```text</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> Layer-1  realised model — Register Revision 11 (43 classes,</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>          426 fields, 259 invariants), generated contracts, fixtures,</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>          CP-1 certification. UNCHANGED and untouchable input.</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> Layer-2  semantic evaluation — the ECOS-F:5 executable-semantics</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>          estate: layer-2 invariant engine (B-1), family behaviours</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>          (B-2..B-5), trust (B-6), visibility (B-7), non-mutation</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>          boundary (B-12), X-12 consumption. ECOS-F:6 adds discovery</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>          (B-8) and query (B-9) to this layer, consuming the existing</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>          behaviours at runtime.</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> Governance  remains wholly outside layer-2: Schema ≠ Governance;</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>          Engines Propose, Governance Decides. Discovery and query</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>          evaluate, propose and observe; they never grant.</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> ```</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> # Behaviour Surface (Discovery &amp; Query)</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> ```text</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> B-8  Discovery — pipeline execution over realised records: discovery</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>      record production, round-trip through realised persistence,</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>      visibility-gated discovery, deterministic canonical ordering.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> B-9  Query — the IA-04 query contract (§1–18) executed over realised</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>      records within the Scoped Read-Path Enumeration boundary:</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>      non-procedural query contract (§1–2); registry vs knowledge</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>      query semantics (§3, §16–17); evaluation context (§4); filter</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>      algebra (§5); operator set (§6); sorting and multi-level</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>      sorting (§13); result shapes (§15); query validation (§18).</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> ```</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> Executable-behaviour posture (ECOS-F:5 precedent, binding):</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> Behaviour = Executable Runtime Code + Executable Tests +</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> Repository-Truth Evidence. A behaviour description is not a</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> behaviour; a behaviour exists only when runtime code executes it.</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> # Purpose</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> Make the realised knowledge discoverable and queryable through</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> executing runtime behaviour — without regressing the realised model,</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> the CP-1 floor, the CP-2 estate, the behavioural corpus posture, any</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> governance boundary, or any standing pause.</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> # Objectives</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 1. Implement discovery behaviour (B-8) as executable runtime code</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>    over realised records.</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 2. Implement query behaviour (B-9) as executable runtime code</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>    conforming to the IA-04 query contract.</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> 3. Deliver the scoped runtime invocation surface through which B-8</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>    and B-9 execute at runtime (subject to Authority disposal of the</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>    C-2 disposition).</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 4. Deliver the scoped read-path enumeration surface query evaluation</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>    requires (subject to Authority disposal of the C-3 disposition).</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 5. Extend the behavioural corpus with discovery/query fixtures and</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>    hold the corpus posture (0 orphans, determinism, traceability).</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 6. Achieve M-4 and execute CP-3; preserve CP-1 and CP-2 floors.</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> </span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> # Scope</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> ## Included</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> ### Discovery Behaviour (B-8)</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> Discovery pipeline execution over realised records via the layer-2</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> substrate; discovery records round-trip through realised persistence;</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> visibility-gated discovery honouring B-7 at runtime (Visibility</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Evaluated At Access); deterministic canonical ordering.</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> ### Query Behaviour (B-9)</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> IA-04 §1–18 conformance as executable behaviour, including query</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> validation rejecting invalid queries (fail-closed); evaluation within</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> the Scoped Read-Path Enumeration boundary; result shapes and sorting</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> per the contract.</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> </span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> ### Scoped Runtime Invocation Surface (C-2 disposition proposal — subject to Authority disposal)</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> The discovery and query runtime invocation surface: the entry points</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> through which B-8 and B-9 execute at runtime, plus only those runtime</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> consumption paths M-4 requires (visibility-gated discovery, trust</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> posture, semantic evaluation over realised records). `cmd/lattice` is</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> the declared placeholder (SI-1); its discovery/query portion may be</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> realised under this scope. Explicitly NOT included: general invocation</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> wiring for behaviours beyond what discovery/query consumes (exclusions</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> E-2, E-3).</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> </span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> ### Scoped Read-Path Enumeration (C-3 disposition proposal — subject to Authority disposal)</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> </span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> The minimal, deterministic, ordered, read-only enumeration capability</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> over realised persisted records that query evaluation requires.</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> Read-only; no mutation semantics; canonical ordering satisfied within</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> query evaluation, not via store indexing. OP-1/OP-2/OP-4/OP-5 remain</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> excluded (E-4).</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> ### Behavioural Corpus Expansion</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> </span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> Discovery/query fixtures (positive, negative, boundary, dark-path,</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> fail-closed, ambiguity) added to the behavioural corpus; index</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> integrity; zero fixture orphans; Rule → Code → Test → Fixture →</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> Outcome traceability complete. Optional strengthening: kind-complete</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> corpus coverage (SI-2) is a recorded certification-quality opportunity</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> and may be executed if commissioned — it is not required for CP-3 and</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> its absence is not a deficiency.</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> </span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> ### Certification (CP-3)</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> </span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> Discovery &amp; Query Certification per the boundary below, executed once</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> at the tranche&#39;s certification work unit under discovery-only</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> authority.</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> </span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> ### Closing Truth Inspection</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> </span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> Closing repository-truth inspection per the ECOS-F:5:5 + V-01 pattern:</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> complete, non-sampled; every claim claim→repository verified;</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> documentation never counted as implementation.</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> </span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> ## Excluded</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> ```text</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> E-1  Any modification of the realised 43-class model, Register</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>      Revision 11 content, layer-1 contracts, fixtures or generated</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>      artefacts (layer-1 unchanged).</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> E-2  Production invocation wiring for B-2 residual (evolution-pipeline</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>      and mesh re-evaluation consumption) and B-11 → ECOS-F:7</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>      (G-6-gated, NOT OPENED).</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> E-3  Production invocation wiring for B-10 → ECOS-F:8 (G-4-gated,</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>      NOT OPENED); B-13 → ECOS-F:12 (G-8-gated).</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> E-4  OP-1 (update), OP-2 (delete), OP-4 (indexing), OP-5 (pagination)</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>      and any generalisation of enumeration beyond the query-evaluation</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>      requirement → ECOS-F:11 (O-1, NOT OPENED).</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> E-5  Distributed discovery execution → ECOS-F:9 (M-7). ECOS-F:6</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>      delivers local/single-node discovery only.</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> E-6  Synaptic graph-traversal services (IA-09-AC6–AC9: degrees of</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>      separation, impact analysis, limits, cycle detection) — no</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>      ECOS-F:6 routing recorded; relationship behaviour realised at</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>      ECOS-F:5.</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> E-7  Understanding/engram surfaces (B-10, IA-05) → ECOS-F:8.</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> E-8  Knowledge evolution, determinations, record-status grants →</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>      ECOS-F:7 (G-3). Discovery and query never grant.</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> E-9  External API/DSL packaging, platform shape, authentication</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a>      (PSU-004/PSU-001-gated), configuration and deployment forms →</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>      ECOS-F:10 and PSU-001-gated authority acts (P-9 packaging half).</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> E-10 Observation &amp; health surfaces (O-11, F-E + ADR-0138 metrics) →</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>      ECOS-F:9 (depends discovery AND lifecycle); the D-5 &quot;O-11</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>      partial&quot; reference is positioned as routed, subject to Authority</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a>      disposal.</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> E-11 Any migration of governance authority into layer-2 (Schema ≠</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>      Governance; Engines Propose, Governance Decides remain binding).</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> E-12 Any lift of the thirteen standing pauses.</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> ```</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> </span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> # Successor Inputs Incorporation (SI-1..SI-6)</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> </span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> ```text</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> SI-1  Invocation surface — owned by this charter (Scoped Runtime</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       Invocation Surface); remainder routed (E-2, E-3).</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> SI-2  Kind-complete corpus — positioned explicitly (Included:</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>       Behavioural Corpus Expansion — optional strengthening).</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> SI-3  Recorded operational behaviours — SD-1 BINDING with the R-1</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>       PostgreSQL-availability precondition carried (Governance Notes;</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>       CP3-C6); OBS-V01-C remains recorded behaviour.</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> SI-4  Design inputs DI-1..DI-4 / OBS-V-01-A/B/C/F — mandatory inputs</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>       at every commission (Design Inputs below).</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> SI-5  Excluded behaviour destinations — honoured and made explicit</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>       (exclusions E-2..E-3, E-7..E-8).</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> SI-6  Methodology — EBR/FBR posture, coverage-gap discipline, fresh-</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>       execution equivalence, discovery-only certification carried</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>       (Governance Notes).</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> ```</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> </span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> No successor input is silently dropped.</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> </span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> # Design Inputs (DI-1..DI-4)</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> </span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> Mandatory design inputs at every ECOS-F:6 commission (SI-4 carriage;</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> C-4D adopted):</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> </span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> ```text</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> DI-1  OBS-V-01-A graph-separation constraints — acknowledged,</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>       preserved, never altered or reclassified.</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> DI-2  OBS-V-01-B untyped-reference posture — preserved.</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> DI-3  OBS-V-01-C multiplicity posture — honoured.</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> DI-4  OBS-V-01-F generator/store direct-test rule — BINDING: if</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>       `internal/contract/gen` or `internal/store` are modified,</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>       direct tests become mandatory. Live possibility under the</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>       Scoped Read-Path Enumeration; the rule is carried, not</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>       presumed inapplicable.</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> ```</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> </span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> # Milestone M-4 — Discoverable &amp; Queryable</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> </span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> ### Ratified Core (adopted verbatim)</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> ```text</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> P-01 D-6 roadmap, T3:</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> Milestone M-4: &quot;discoverable and queryable&quot; — IA-04 conformance,</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> discovery pipeline on realised records.</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> ```</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> </span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> ### Definition</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> </span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> M-4 is achieved when realised records become discoverable and</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> queryable through executing runtime behaviour — a discovery pipeline</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> (B-8) and a query capability (B-9) operating over the layer-2</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> semantics substrate established by ECOS-F:5 — without any regression</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> of the realised model, its certification posture, or any governance</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> boundary.</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> </span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> ### Achievement Criteria</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> </span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> 1. **M4-1** Discovery behaviour (B-8) executes over realised records</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>    via the layer-2 substrate; discovery records round-trip through</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>    realised persistence.</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> 2. **M4-2** Query behaviour (B-9) executes within the Scoped</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>    Read-Path Enumeration boundary and conforms to the IA-04 query</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>    contract §1–18.</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 3. **M4-3** Discovery and query honour consumed behaviours at</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>    runtime: visibility-gated discovery, trust posture preserved;</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a>    Engines Propose, Governance Decides intact; Trust Never Cached and</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a>    Visibility Evaluated At Access hold on the consuming surface.</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> 4. **M4-4** Negative and fail-closed suites PASS for discovery and</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a>    query: invalid queries rejected per IA-04 §18; ambiguity handled</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a>    fail-closed (VIS-CLASS-AMBIGUITY posture); canonical ordering</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a>    deterministic.</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> 5. **M4-5** Floors held: CP-1 battery and CP-2 behaviour corpus</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a>    posture re-executed and PASS; Register Revision 11 unchanged;</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>    layer-1 unregressed.</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> </span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> ### Relationship to M-3</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> </span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> M-3 (Semantics Executable — ACHIEVED) is the entry state of ECOS-F:6,</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> inherited not re-executed. M-4 converts executing semantics into</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> discoverable and queryable knowledge.</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> </span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> # Acceptance Boundary — CP-3</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> </span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> **CP-3 — Discovery &amp; Query Certification.** Ratified seed (P-01 D-6</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> T3): &quot;discovery/query conformance suite&quot;. The boundary is defined</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> here; it shall not be implied.</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> </span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> | ID | Component | Acceptance Evidence |</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> |---|---|---|</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> | C-1 | Discovery &amp; query realisation completeness — B-8/B-9 implemented and evidenced; reconciliation to charter scope, IA-04 and the Scoped Read-Path Enumeration boundary | Per-surface realisation inventory; no behaviour accepted by assumption |</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> | C-2 | Semantic correctness — outcomes agree with the ratified models; invalid queries rejected per IA-04 §18; fail-closed per owning doctrine | Evaluation evidence; negative and dark-path suites PASS |</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> | C-3 | Behaviour corpus expansion — discovery/query fixtures; index integrity; zero orphans; full traceability | Fixture inventory reconciliation; index verification; traceability matrix |</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> | C-4 | Layer-boundary integrity — no governance or semantic authority in the schema layer; layer-1 unchanged; ADR-0140 D-5 preserved as amended by G-7 | Layer-1 byte-stability; boundary verification against the G-7 amendment act |</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> | C-5 | Structural floor revalidation — CP-1 battery re-executed PASS; CP-2 corpus posture preserved (0 orphans, determinism, prior families unregressed) | Fresh CP-1 battery PASS; corpus regression evidence |</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> | C-6 | Persistence, provider and restart stability — provider equivalence over discovery/query surfaces; SD-1 restart chain re-executed wherever store read semantics changed (mandatory, never assumed); R-1 precondition status recorded | Provider equivalence evidence; SD-1 restart per provider |</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> | C-7 | Runtime-governance evidence — no grant paths; Trust Never Cached; Visibility Evaluated At Access; visibility-gated discovery honoured; B-12 non-mutation preserved | Per-surface governance-boundary evidence |</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> | C-8 | Closing repository truth — complete non-sampled inspection; every claim supported by executable evidence; documentation never implementation; shadow-implementation search clean | Closing truth inspection report |</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> ### Certification Expectations</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> </span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> ```text</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> Executed once over the complete discovery/query population — no</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> sampling. Every component PASS; no abbreviation. CP-1 and CP-2 are</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> standing floors: any regression of either fails CP-3, no exception.</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> Certification under discovery-only authority (no implementation,</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> remediation or self-acceptance authority). Fresh execution only —</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> no prior result reused without re-verification. Evidence feeds the</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> ECOS-F:6 closure determination (CP-2 → 5:5 → V-01 pattern).</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> ```</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> </span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> # Strong Acceptance Criteria</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> </span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> ## Behaviour Realisation</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> </span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> ```text</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> AC-1   Executable runtime code exists for B-8.</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> AC-2   Executable runtime code exists for B-9.</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> AC-3   Runtime entry points and invocation paths identified</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>        (Scoped Runtime Invocation Surface).</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> AC-4   Scoped Read-Path Enumeration implemented read-only.</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> AC-5   No specification-only, test-only or contract-only</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a>        implementation accepted.</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> AC-6   Discovery records round-trip through realised persistence.</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> AC-7   Canonical ordering deterministic.</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> ```</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> </span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> ## Semantic Correctness</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> </span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> ```text</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> AC-8   IA-04 §1–18 conformance evidenced per clause.</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> AC-9   Invalid queries rejected (fail-closed).</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> AC-10  Ambiguity handled fail-closed (VIS-CLASS-AMBIGUITY posture).</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> AC-11  Visibility-gated discovery executed and evidenced.</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> ```</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> </span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> ## Integration</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> </span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> ```text</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> AC-12  Layer-2 substrate integration verified (B-1 evaluation engine,</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>        family behaviours consumed at runtime).</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> AC-13  Trust/visibility consumption verified against ECOS-F:5</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>        doctrines on the consuming surface.</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> AC-14  Cross-behaviour interaction verified.</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> ```</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> </span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> ## Corpus &amp; Traceability</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> </span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> ```text</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> AC-15  Positive, negative, boundary coverage exists for every</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>        chartered discovery/query surface.</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> AC-16  Dark-path and fail-closed coverage exists where applicable.</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> AC-17  Zero fixture orphans; index validated.</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> AC-18  Rule → Code → Test → Fixture → Outcome traceability complete.</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> AC-19  Coverage-gap discipline: Gap → Test → Re-run → Evidence</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>        Updated; no known uncovered branch certified.</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> ```</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> </span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> ## Floors &amp; Boundaries</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> </span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> ```text</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> AC-20  CP-1 battery re-executed PASS.</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> AC-21  CP-2 corpus posture preserved; prior behaviours unregressed.</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> AC-22  Register Revision 11 unchanged; layer-1 unchanged.</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> AC-23  ADR-0140 D-5 preserved as amended by G-7.</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> AC-24  No governance authority created (no grant paths).</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> AC-25  Trust Never Cached; Visibility Evaluated At Access.</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> AC-26  All thirteen standing pauses remain unlifted.</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> AC-27  Provider equivalence maintained; SD-1 re-executed on any</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>        store-semantics change; DI-4 direct tests where triggered.</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> ```</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> </span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> ## Certification &amp; Closure</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> </span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> ```text</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> AC-28  CP-3 executed in full (C-1..C-8 all PASS).</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> AC-29  M-4 achievement criteria M4-1..M4-5 dispositioned.</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> AC-30  Closing repository truth inspection completed, non-sampled.</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> AC-31  Repository truth: every behavioural claim maps to executable</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a>        code and tests.</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> AC-32  Completion statement demonstrably true.</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> ```</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> </span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> # Work-Unit Posture</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> </span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> Serial commissioning applies (SI-6; ECOS-F:5 precedent): this charter</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> binds no work units. Work units are designed, commissioned, executed</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> and accepted one at a time by separate authority acts after the</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> Opening Determination; no work unit self-accepts; recognition is not</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> commission. Expected posture (indicative only, non-binding): a</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> behavioural implementation unit or units, a corpus/conformance unit,</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> and a certification/closing-truth unit mirroring the ECOS-F:5:2..5:5</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> pattern.</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> </span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> # Completion Statement</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> </span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> ECOS-F:6 shall not be considered complete unless the following</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> statement is demonstrably true:</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> </span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> Discovery and query behaviours exist as executable runtime</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> implementations integrated with the ECOS-F:5 behavioural substrate and</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> execute through live runtime paths within the scoped invocation and</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> enumeration boundaries authorised by the Authority; discovery records</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> round-trip through realised persistence; query conforms to the IA-04</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> contract with invalid queries rejected and ambiguity fail-closed;</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> visibility gates discovery at access with no path caching and trust is</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> never cached; the behavioural corpus is extended, orphan-free,</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> deterministic and fully traceable; CP-1 and CP-2 floors are preserved</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> and CP-3 is executed in full; M-4 is achieved on evidence; repository</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> truth is established by non-sampled closing inspection; governance</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> authority remains separate from behavioural evaluation; and sufficient</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> evidence exists for the ECOS-F:6 closure determination.</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> </span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> # Constraints</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> </span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> ```text</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> C-1  Register Revision 11 remains authoritative and unchanged.</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> C-2  CP-1 remains the certification floor; CP-2 the behavioural floor.</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> C-3  CP-3 remains the certification target.</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> C-4  All thirteen standing pauses remain unlifted.</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> C-5  Schema ≠ Governance remains binding.</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> C-6  Engines Propose, Governance Decides remains binding.</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> C-7  Discovery and query shall never grant trust, visibility, status</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>      or any governance outcome.</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> C-8  Repository truth supersedes implementation narrative.</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> C-9  Coverage claims without executable evidence are not accepted.</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> ```</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> </span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> # Governance Notes</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> </span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> - **Serial commissioning.** Recognition is not commission; no work</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a>   unit self-accepts. EBR/FBR executable-behaviour posture applies to</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>   every behaviour claim.</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> - **Doctrine retention (C-4E).** Trust Never Cached and Visibility</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a>   Evaluated At Access are mandatory doctrines for any surface</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>   consuming trust or visibility behaviour (ECOS-F:5:3 precedent).</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> - **SD-1 / R-1 carriage (C-4C).** The SD-1 restart chain re-runs on</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>   every store-semantics change, never assumed (P-01 D-6 CP-n rule) —</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>   the Scoped Read-Path Enumeration may constitute such a change. The</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   R-1 PostgreSQL-availability precondition carries forward as a</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>   standing verification precondition (SI-3).</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> - **G-3 / G-4 disposition plan (C-4B).** G-3 (record-status grant;</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a>   gates ECOS-F:7/B-11) and G-4 (ADR-C01/C02 reconciliation; gates</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a>   ECOS-F:8/B-10) remain owning-authority acts under P-CON-04. ECOS-F:6</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a>   does not discharge them and presumes neither gate&#39;s outcome. Recorded</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a>   as an Authority-facing planning note: RK-2 records ECOS-F:6 execution</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a>   as the latest recorded window for G-3/G-4 discharge at latest.</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> - **Certified-surface authority (C-4A carriage / D-3).** CP-3</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a>   establishes a new certified surface; the AD-ECOS-D-5-CS-01</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a>   certified-surface authority requirement (P-01 D-6 gating table) is</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a>   engaged — discharged by the owning authority, not by the executor or</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a>   this charter.</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> - **Scope-disposal points.** Two scope dispositions in this charter are</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a>   executor proposals reserved for Authority disposal at the ECOS-F:6:C-01</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a>   Acceptance Determination and/or Charter Approval Determination:</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a>   the Scoped Runtime Invocation Surface (C-2) and the Scoped Read-Path</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a>   Enumeration (C-3). The O-11 routing (E-10) and the P-9 bounded</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>   positioning (E-9) are likewise subject to Authority amendment.</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> - **Lifecycle mode.** The ECOS-F:4/ECOS-F:5 direct-act precedents and</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a>   their recorded input-contract deviations remain available to a future</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>   authority choosing lifecycle mode; standard fugue-tranche-open /</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>   fugue-reconcile remains the default expectation.</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> </span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> # Expected Outcome</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> </span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> At ECOS-F:6 closure: realised knowledge is discoverable and queryable</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> through executing, certified runtime behaviour; M-4 is achieved; CP-3</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> is achieved with CP-1/CP-2 preserved; the behavioural corpus carries</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> discovery/query coverage with full traceability; provider and restart</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> equivalence hold over the new surfaces; governance boundaries are</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> intact; and the Authority holds a complete, independently validatable</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> evidence estate — the same closure-quality posture ECOS-F:4 and</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> ECOS-F:5 achieved.</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> </span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> ## End Of Charter (Redraft — DRAFT, NOT APPROVED, NOT OPENED)</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-c88a64d1f918cc59ce4d.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/ECOS-F-6-charter-revision-package/ECOS-F-6-charter.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-c88a64d1f918cc59ce4d&quot;,
+  &quot;title&quot;: &quot;ECOS-F-6-charter.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-c88a64d1f918cc59ce4d&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c88a64d1f918cc59ce4d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c88a64d1f918cc59ce4d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. 2026-03-27-task-6-execution-engine.md — Draft.">
+<title>2026-03-27-task-6-execution-engine.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-b246ea7a06d2d193eb03","title":"2026-03-27-task-6-execution-engine.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-b246ea7a06d2d193eb03"],"source_passages":[{"source_id":"src-b246ea7a06d2d193eb03","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-b246ea7a06d2d193eb03","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>2026-03-27-task-6-execution-engine.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Planning &amp; WIP. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>6faf638941afad81cca4b325cae54d8ab8b6fa453ba0ae94a3b9e45cd72536a5</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # 🎼 Task 6 — Execution Engine: Implementation Tracking</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Date Started**: March 27, 2026  </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Status**: Planning &amp; WIP  </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> ---</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ## Recent Task Log (6.12-6.16)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> - Task 6.12 - Cloud-Native Trace Context (completed)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> - Task 6.13 - ExecutionResult Contract (completed)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> - Task 6.14 - MockExecutionEngine + MockRegistry (completed)</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> - Task 6.15 - ExecutionEngineFactory (completed)</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> - Task 6.16 - End-to-End Execution Tests (completed)</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> ---</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ## 📋 Architectural Preamble </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> This document defines the conceptual model, boundaries, and responsibilities of the Chord Execution Engine.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ### **1. What the Execution Engine *is***</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> The Execution Engine is the **runtime orchestration layer** of Chorus.  </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> It consumes:</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> - `EffectiveAssemblyIR` (Task 4 output)  </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> - `NormalizedGraph` (Task 5 output)  </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> - persona/cluster effective payloads  </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> - a ProviderRegistry  </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> …and executes the assembly deterministically.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> **Core Responsibilities:**</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> - Executing nodes in deterministic order  </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> - Preparing node inputs  </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> - Invoking provider/model backends  </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> - Handling node outputs  </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> - Handling events and event routes  </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> - Handling errors and error routes  </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> - Managing execution memory  </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> - Managing signals  </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - Maintaining execution context  </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - Producing final assembly outputs  </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - Producing execution logs and metadata  </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> **Key Principle**: Execution Engine = Orchestrator, not Worker. It coordinates execution but does not perform the work itself.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ### **2. What the Execution Engine *is not***</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> The Execution Engine must **not**:</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> - perform LLM calls  </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> - perform HTTP requests  </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> - run functions  </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - run tools  </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> - manage concurrency primitives  </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> - manage distributed workers  </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> - perform IO  </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> - resolve IR  </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> - validate IR  </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> - normalize graphs  </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> - apply overrides  </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> - resolve references  </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> All of that is handled in Tasks 1–5. The Execution Engine is **pure orchestration logic**.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> ### **3. The Pivotal Role of the Provider Registry**</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> The Registry is the **only coupling point** between the Execution Engine and the outside world.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> **Core Pattern:**</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> ```python</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> backend = registry.get_backend(provider_name)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> result = backend.execute(model_name, args, context)</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> ```</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> **Registry Responsibilities:**</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> - map provider names → ProviderBackend instances  </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> - map model names → provider/model metadata  </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> - expose persona/cluster effective payloads  </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> - expose provider capabilities  </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> - expose model capabilities  </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> - allow mocking for tests  </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> The Registry is the runtime&#39;s authoritative source of providers, models, personas, clusters, tools, and capabilities.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ### **4. Personas and Clusters as First-Class Citizens in the Registry**</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> The Registry must support:</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ```python</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> registry.get_persona(name, version)</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> registry.get_cluster(name, version)</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> registry.get_persona_payload(name, version)</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> registry.get_cluster_payload(name, version)</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> ```</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> Because during execution, node inheritance, metadata propagation, memory defaults, provider/model defaults, and persona/cluster-level hooks all require access to persona/cluster effective definitions.</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> </span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> ### **5. Hot-Swappable Execution Engines**</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> Chorus must support multiple execution engines:</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> - synchronous  </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> - asynchronous  </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> - distributed  </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> - debug  </span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> - mock  </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> </span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> The Execution Engine must be **pluggable** and **selectable at runtime**.</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> **Engine Factory Pattern:**</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> ```python</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> engine = ExecutionEngineFactory.create(mode=&quot;sync&quot;)</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> result = engine.run(effective_ir)</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ```</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> This allows hot-swapping without touching the compiler pipeline because:</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> - Effective IR is immutable  </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> - NormalizedGraph is deterministic  </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> - Registry is the only external dependency  </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> ### **6. Execution Engine Architecture**</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> </span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> ```</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> ExecutionEngine (interface)</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>     ↓</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> ExecutionContext</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>     ↓</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> NodeExecutor</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>     ↓</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> ProviderRegistry</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>     ↓</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> ProviderBackend (LLM, HTTP, Function, Tool, etc.)</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> ```</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> **Component Responsibilities:**</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> - **ExecutionEngine**: orchestrates the graph, handles events/errors, manages context, produces final output  </span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> - **ExecutionContext**: node outputs, memory, signals, events, errors, metadata, logs  </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> - **NodeExecutor**: prepares node inputs, calls registry, invokes backend, returns output  </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> - **ProviderRegistry**: maps provider → backend, maps model → provider, exposes persona/cluster payloads, supports mocking  </span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> - **ProviderBackend**: executes the actual work, returns structured output  </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> ### **7. Testing the Execution Engine**</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> The engine must be testable without real backends via:</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> - **MockProviderBackend**: Returns canned responses  </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> - **MockProviderRegistry**: Always returns the mock backend  </span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> This enables full engine testing (graph traversal, event routing, error routing, memory semantics, signals, metadata propagation, final output contract) without touching external systems.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> </span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> ---</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> ## 📝 Suggested Task Order (Read-Only Reference)</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> This is the original suggested task decomposition. It will be reconciled with &quot;Actual WIP&quot; at the end.</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 1. **Task 6.1: ProviderRegistry Interface &amp; Base Types**</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>    - Define ProviderRegistry abstract base class</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>    - Define ProviderBackend interface</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>    - Define registry metadata types (ModelMetadata, ProviderMetadata, CapabilityMetadata)</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>    - Support provider/model/persona/cluster lookups</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>    - Support mocking via fixture interfaces</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 2. **Task 6.2: MockProviderBackend Implementation**</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>    - Implement MockProviderBackend for test fixtures</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>    - Support canned response injection</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>    - Support execution tracking (call history)</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>    - Integrate into MockProviderRegistry</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 3. **Task 6.3: ExecutionContext Data Structure**</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>    - Define ExecutionContext dataclass</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>    - Track node outputs (dict)</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>    - Track execution memory (dict)</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>    - Track signals (dict)</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>    - Track events (list)</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>    - Track errors (list/dict)</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>    - Track metadata &amp; logs</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> 4. **Task 6.4: NodeExecutor Helper**</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>    - Define NodeExecutor interface</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>    - Implement input preparation logic</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>    - Implement registry lookup</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>    - Implement backend invocation</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>    - Implement output handling</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>    - Error handling &amp; signal propagation</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> </span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 5. **Task 6.5: ExecutionEngine Interface**</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>    - Define ExecutionEngine abstract base class</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>    - Define run() contract</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>    - Define initialization contract</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>    - Define event/error handling contract</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 6. **Task 6.6: SyncExecutionEngine Implementation**</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>    - Implement synchronous execution engine</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>    - Implement graph traversal via NormalizedGraph</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>    - Implement deterministic node ordering</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>    - Implement event route handling</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>    - Implement error route handling</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>    - Implement memory state management</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 7. **Task 6.7: ExecutionEngineFactory**</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>    - Implement factory pattern for engine selection</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>    - Support mode selection (sync, async, debug, mock)</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>    - Support pluggable engine registration</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>    - Support configuration injection</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> </span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 8. **Task 6.8: Unit Test Suite for All Components**</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>    - Test ProviderRegistry lookups</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>    - Test MockProviderBackend</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>    - Test ExecutionContext state tracking</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>    - Test NodeExecutor input prep &amp; invocation</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>    - Test ExecutionEngine interface</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>    - Test SyncExecutionEngine graph traversal</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>    - Test event/error routing</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>    - Test factory mode selection</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> </span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 9. **Task 6.9: E2E Integration Tests**</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>    - Full execution end-to-end</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>    - Multi-node graphs</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>    - Event routing scenarios</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>    - Error routing scenarios</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>    - Memory state propagation</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>    - Signal handling</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> </span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 10. **Task 6.10: Optional—Async/Debug Engine Variants**</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>     - Consider AsyncExecutionEngine implementation</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>     - Consider DebugExecutionEngine with detailed logging</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>     - Consider framework for additional engines</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> </span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> ---</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> </span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> ## 📊 Actual WIP Ticket Log</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> </span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> This list will be populated as you provide specific tickets to implement. Format is:</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> </span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> ```</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> - [ ] Task 6.X: Ticket Title</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>   - **Description**: ...</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>   - **Requirements**: ...</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>   - **Dependencies**: Task 6.Y, ...</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> ```</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> </span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> - [x] Task 6.1: ExecutionEngine Interface</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>   - **Description**: Define the abstract interface that all execution engines must implement.</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   - **Requirements**: </span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>     - Define `ExecutionEngine` abstract base class</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>     - Implement `run(effective_ir: EffectiveAssemblyIR) -&gt; ExecutionResult` abstract method</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>   - **Notes**: Must not assume sync/async, local/distributed, or any backend implementation.</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>   - **Dependencies**: None (Task 6.1 is foundational)</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> </span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> - [x] Task 6.2: ExecutionContext</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>   - **Description**: Implement ExecutionContext runtime state container.</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>   - **Requirements**:</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>     - Define `ExecutionContext` dataclass with fields: node_outputs, node_errors, memory, signals, events, logs, metadata, start_time, end_time</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>     - Define `Event` dataclass for tracking execution events</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a>     - Define `ExecutionLogEntry` dataclass for tracking log entries</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a>     - Provide helper methods for state access and modification</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>   - **Dependencies**: Task 6.1</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> </span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> - [x] Task 6.3: ProviderRegistry Interface</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>   - **Description**: Define ProviderRegistry interface (only coupling point between engine and backends).</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a>   - **Requirements**:</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>     - Define `ProviderBackend` abstract base class with `execute(model: str, args: dict, context: ExecutionContext) -&gt; Any` method</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>     - Define `ProviderRegistry` abstract base class with methods:</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a>       - `get_backend(provider: str) -&gt; ProviderBackend`</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       - `get_persona_payload(name: str, version: str) -&gt; dict`</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>       - `get_cluster_payload(name: str, version: str) -&gt; dict`</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>     - Define metadata types: `ProviderMetadata`, `ModelMetadata`, `CapabilityMetadata`</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>     - Support mocking for tests</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>   - **Dependencies**: Task 6.2</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> </span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> - [x] Task 6.4: ProviderBackend Interface</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>   - **Description**: Define ProviderBackend interface (already implemented in Task 6.3).</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>   - **Requirements**:</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>     - Define `ProviderBackend` abstract base class</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>     - Implement `execute(model: str, args: dict, context: ExecutionContext) -&gt; dict` abstract method</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>   - **Status**: Completed as part of Task 6.3 implementation</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>   - **Dependencies**: Task 6.2</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> </span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> - [x] Task 6.5: NodeExecutor</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>   - **Description**: Implement NodeExecutor to execute a single node.</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>   - **Requirements**:</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>     - Define `NodeExecutor` class</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>     - Implement `execute_node(node_ir, context, registry) -&gt; dict` method</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>     - Prepare node arguments</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>     - Fetch backend from registry</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>     - Call backend.execute()</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a>     - Capture output and update context</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a>     - Handle errors gracefully</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>   - **Dependencies**: Task 6.2, 6.3</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> - [x] Task 6.6: SyncExecutionEngine</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>   - **Description**: Implement synchronous execution engine.</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>   - **Requirements**:</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>     - Implement `SyncExecutionEngine` class that extends `ExecutionEngine`</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>     - Iterate through nodes in topological order (from NormalizedGraph)</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>     - Execute each node via NodeExecutor</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>     - Handle events and error routes</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a>     - Update execution context</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a>     - Produce ExecutionResult with final outputs</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>     - Support strict_connectivity flag for validation</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a>   - **Dependencies**: Task 6.1, 6.2, 6.3, 6.5</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> - [x] Task 6.7: Event Routing</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a>   - **Description**: Implement event routing logic to process and route events.</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a>   - **Requirements**:</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>     - Maintain an event queue during execution</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>     - Process events after node execution</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a>     - Trigger downstream nodes when events occur</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a>     - Support multiple event routes from nodes</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a>     - Support event bubbling (propagation through graph)</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>     - Record routing decisions in context and logs</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a>   - **Dependencies**: Task 6.1, 6.2, 6.5, 6.6</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> </span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> - [x] Task 6.8: Error Routing</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a>   - **Description**: Implement error routing logic — capture node errors, route via error routes, trigger fallback nodes, fail-fast when no route exists.</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>   - **Requirements**:</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>     - Capture node errors</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>     - Check error routes</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>     - Trigger fallback nodes</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>     - Fail-fast if no route exists</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>   - **Dependencies**: Task 6.1, 6.2, 6.5, 6.6</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> </span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> - [x] Task 6.9: Memory Semantics</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>   - **Description**: Implement memory read/write/update/clear semantics for nodes via their memory block.</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>   - **Requirements**:</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>     - Support memory read</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>     - Support memory write</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a>     - Support memory update</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a>     - Support memory clear</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a>   - **Dependencies**: Task 6.1, 6.2, 6.5, 6.6</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> </span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> - [x] Task 6.10: Signal Semantics</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a>   - **Description**: Implement signal handling for node and assembly lifecycle plus custom signals, integrated with the event system.</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>   - **Requirements**:</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a>     - Support node-level signals</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>     - Support assembly-level signals</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>     - Support custom signals</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>     - Integrate with event system</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>   - **Dependencies**: Task 6.1, 6.2, 6.5, 6.6, 6.7</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> </span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> - [x] Task 6.11: Execution Logging</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>   - **Description**: Implement structured execution logging across node lifecycle, events, errors, memory updates, signals, and metadata.</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a>   - **Requirements**:</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a>     - Capture node start/end</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>     - Capture events</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a>     - Capture errors</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a>     - Capture memory updates</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a>     - Capture signals</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>     - Capture metadata</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>   - **Dependencies**: Task 6.1, 6.2, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> </span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> ---</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> </span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> ## 📝 Session Notes</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> </span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> *(Will be appended as work progresses with completion dates, implementation notes, and validation results.)*</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> </span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> ### Task 6.1 — ExecutionEngine Interface (Completed March 27, 2026)</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> </span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> **Implementation Summary:**</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> - Created `chord/execution/` directory structure</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> - Implemented `ExecutionEngine` abstract base class in `chord/execution/engine.py`</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>   - Abstract `run(effective_ir: EffectiveAssemblyIR) -&gt; ExecutionResult` method</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>   - Comprehensive docstring explaining responsibilities and constraints</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> - Implemented `ExecutionResult` dataclass in `chord/execution/types.py`</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>   - Tracks outputs, status, metadata, events, errors, logs</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a>   - Helper methods: `is_success()`, `is_failure()`, `is_error()`</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> - Created public API in `chord/execution/__init__.py`</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> </span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> **Test Coverage:**</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> - 11 unit tests in `tests/unit/test_execution_engine.py`</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>   - Abstract base class verification</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>   - Concrete implementation contract</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a>   - ExecutionResult status tracking</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a>   - Metadata and event tracking</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> - Result: **11/11 tests passing**</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> </span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> **Validation:**</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> ```</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> cd $PROJECT_ROOT &amp;&amp; python -m unittest tests.unit.test_execution_engine -v</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> Output: Ran 11 tests in 0.000s OK</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> ```</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> </span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> **Notes:**</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> - Interface is intentionally technology-agnostic (no sync/async, local/distributed assumptions)</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> - Pluggable by design to support future engine variants</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> - ExecutionResult provides comprehensive execution tracking for debugging and auditing</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> </span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> ### Task 6.2 — ExecutionContext (Completed March 27, 2026)</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> </span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> **Implementation Summary:**</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> - Implemented `Event` dataclass in `chord/execution/types.py`</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>   - Tracks event type, timestamp, associated node, and event-specific data</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>   - Immutable record of execution events (e.g., node_executed, route_selected)</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> - Implemented `ExecutionLogEntry` dataclass</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a>   - Tracks log level, timestamp, message, source, and metadata</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>   - Supports standard log levels (DEBUG, INFO, WARNING, ERROR, CRITICAL)</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> - Implemented `ExecutionContext` dataclass with comprehensive state tracking</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>   - node_outputs: dict[str, Any] — stores successful node execution results</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>   - node_errors: dict[str, Exception] — stores node execution errors</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>   - memory: dict[str, Any] — global execution memory accessible to all nodes</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>   - signals: dict[str, Any] — execution signals (e.g., ready, processing_complete)</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>   - events: list[Event] — chronological list of execution events</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>   - logs: list[ExecutionLogEntry] — chronological execution logs</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>   - metadata: dict[str, Any] — execution metadata (timing, counts, etc.)</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>   - start_time / end_time: datetime — execution timing</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> - Added 15 helper methods for state management</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>   - Node: record_node_output(), record_node_error(), get_node_output(), get_node_error(), has_node_output(), has_node_error()</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>   - Memory: set_memory(), get_memory()</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>   - Signals: set_signal(), get_signal()</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>   - Recording: record_event(), add_log()</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>   - Timing: is_executing(), mark_complete(), get_execution_duration()</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> - Updated public API in `chord/execution/__init__.py`</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> </span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> **Test Coverage:**</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> - 19 unit tests in `tests/unit/test_execution_context.py`</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>   - Event creation and usage (2 tests)</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a>   - ExecutionLogEntry creation and usage (2 tests)</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a>   - ExecutionContext creation and initialization (1 test)</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>   - Node output tracking (2 tests)</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>   - Node error tracking (2 tests)</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>   - Memory operations (1 test)</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>   - Signal operations (1 test)</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>   - Event recording (1 test)</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>   - Log recording (1 test)</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>   - Execution timing (3 tests)</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a>   - Metadata tracking (1 test)</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a>   - Complex scenario integration (1 test)</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>   - Independent state isolation (1 test)</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> - Result: **19/19 tests passing**</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> </span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> **Combined Validation (Tasks 6.1 + 6.2):**</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> ```</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> cd $PROJECT_ROOT &amp;&amp; python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context -v</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> Output: Ran 30 tests in 0.001s OK</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> ```</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> </span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> **Design Notes:**</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> - ExecutionContext is mutable by design (necessary for recording runtime state)</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> - Helper methods provide convenient access patterns without requiring direct dict manipulation</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> - Independent state instances ensure clean isolation between execution runs</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> - Timing tracking enables performance analysis and execution diagnostics</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> - Event/log tracking provides comprehensive audit trail for debugging</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> </span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> ### Task 6.3 — ProviderRegistry Interface (Completed March 27, 2026)</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> </span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> **Implementation Summary:**</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> - Implemented `CapabilityMetadata` dataclass in `chord/execution/registry.py`</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>   - Represents a single capability (e.g., &#39;streaming&#39;, &#39;tool_use&#39;, &#39;vision&#39;)</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>   - Fields: name, supported, details</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> - Implemented `ModelMetadata` dataclass</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a>   - Represents a model available in a provider</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a>   - Fields: provider, model_name, version, capabilities, metadata</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> - Implemented `ProviderMetadata` dataclass</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a>   - Represents a provider (e.g., OpenAI, Anthropic, HTTP endpoint)</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>   - Fields: name, provider_type, version, models, capabilities, metadata</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a>   - Flexible provider_type field (&#39;llm&#39;, &#39;http&#39;, &#39;function&#39;, etc.)</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> - Implemented `ProviderBackend` abstract base class</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>   - Abstract method: `execute(model: str, args: dict, context: ExecutionContext) -&gt; Any`</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a>   - Design: The only way ExecutionEngine invokes external work</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>   - Allows concrete implementations for different backends (LLM, HTTP, Function, Tool, etc.)</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> - Implemented `ProviderRegistry` abstract base class</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a>   - Three required abstract methods:</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a>     - `get_backend(provider: str) -&gt; ProviderBackend` — get backend for a provider</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a>     - `get_persona_payload(name: str, version: str) -&gt; dict` — get persona effective payload</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a>     - `get_cluster_payload(name: str, version: str) -&gt; dict` — get cluster effective payload</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>   - Personas and clusters are first-class runtime entities (not just IR constructs)</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>   - Registry is the **only coupling point** between ExecutionEngine and backends</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> - Updated public API in `chord/execution/__init__.py`</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> </span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> **Test Coverage:**</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> - 22 unit tests in `tests/unit/test_provider_registry.py`</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>   - Metadata types: CapabilityMetadata (3 tests), ModelMetadata (3 tests), ProviderMetadata (3 tests)</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a>   - ProviderBackend interface: abstract base class (5 tests), concrete implementations (1 test)</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a>   - ProviderRegistry interface: abstract base class (3 tests), concrete implementations (4 tests)</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a>   - Mock scenarios: backends, personas, clusters (5 tests)</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> - Result: **22/22 tests passing**</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> </span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> **Combined Validation (Tasks 6.1 + 6.2 + 6.3):**</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> ```</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> cd $PROJECT_ROOT &amp;&amp; python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry -v</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> Output: Ran 52 tests in 0.001s OK</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> ```</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> </span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> **Architectural Notes:**</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> - ProviderBackend represents the ONLY interface needed by ExecutionEngine to interact with external systems</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> - ExecutionEngine does NOT know: how providers work, how models are invoked, how backends are implemented</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> - ExecutionEngine ONLY knows: `backend.execute(model_name, args, context)`</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> - This separation preserves ExecutionEngine as pure orchestration logic</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> - Registry lookup pattern ensures Personas/Clusters are runtime entities with access to their effective payloads</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> - Mock implementations enable comprehensive testing without real backends</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> </span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> ### Task 6.4 — ProviderBackend Interface (Completed March 27, 2026)</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> </span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> **Implementation Summary:**</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> - `ProviderBackend` abstract base class fully implemented in Task 6.3 (`chord/execution/registry.py`)</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> - Abstract method: `execute(self, model: str, args: dict[str, Any], context: ExecutionContext) -&gt; Any`</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> - Design principle: The only interface ExecutionEngine uses to invoke external work</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> - Concrete implementations can handle any backend type: LLM, HTTP, Function, Tool, etc.</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> - Signature allows:</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   - `model`: Model identifier (e.g., &#39;gpt-4&#39;, &#39;claude-3-opus&#39;, &#39;local_function&#39;)</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>   - `args`: Provider-specific arguments</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>   - `context`: Access to execution state, memory, signals</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a>   - Returns: Any result (provider-specific format)</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> </span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> **Test Coverage:**</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> - 6 unit tests in `tests/unit/test_provider_registry.py`</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a>   - ProviderBackend abstract verification (3 tests)</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>   - Concrete backend implementation (2 tests)</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a>   - Context access in backend execution (1 test)</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> - Result: **all tests passing** (included in 52-test suite from Task 6.3)</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> </span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> **Relationship to Task 6.3:**</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> - ProviderBackend was designed and fully implemented as part of Task 6.3</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> - No additional implementation needed for Task 6.4</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> - All requirements met: abstract class, execute() method, signature matches specification</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> - All tests already passing</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> </span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> ### Task 6.5 — NodeExecutor (Completed March 27, 2026)</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> </span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> **Implementation Summary:**</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> - Implemented `NodeExecutor` class in `chord/execution/node_executor.py`</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>   - Core method: `execute_node(node_ir, context, registry) -&gt; dict`</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a>   - Bridges ExecutionEngine (orchestration) with ProviderRegistry (backends)</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> - Responsibilities implemented:</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a>   - Extract provider name from node.providers</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>   - Extract model name from node.models</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>   - Prepare node inputs from node.args, routing, and execution blocks</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a>   - Fetch backend from registry</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a>   - Invoke backend.execute(model, args, context)</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a>   - Capture output in execution context</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a>   - Record execution events (node_started, node_completed, node_failed)</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a>   - Record execution logs with metadata</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>   - Handle errors gracefully with error recording</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> - Helper methods:</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a>   - `_extract_provider_name()` — extract provider from node</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a>   - `_extract_model_name()` — extract model from node</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a>   - `_prepare_node_inputs()` — convert node args to backend-compatible format</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a>   - `_value_ir_to_python()` — convert ValueIR to native Python (stub for full IR resolution)</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a>   - `_capture_output()` — record output in context</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> - Updated public API in `chord/execution/__init__.py`</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> </span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> **Test Coverage:**</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> - 16 unit tests in `tests/unit/test_node_executor.py`</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a>   - Node execution success path (1 test)</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a>   - Output recording and context updates (2 tests)</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a>   - Event recording (node_started, node_completed, node_failed) (3 tests)</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a>   - Log recording with metadata (2 tests)</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a>   - Error handling and error recording (2 tests)</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a>   - Provider and model extraction (2 tests)</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a>   - Edge cases: missing provider, missing model (2 tests)</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>   - Integration: multiple nodes, different providers/models (2 tests)</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> - Result: **16/16 tests passing**</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> </span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> **Combined Validation (Tasks 6.1-6.5):**</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> ```</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> cd $PROJECT_ROOT &amp;&amp; python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor -v</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> Output: Ran 68 tests in 0.002s OK</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> ```</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> </span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> **Architectural Notes:**</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> - NodeExecutor encapsulates single-node execution complexity</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> - Bridges orchestration layer (ExecutionEngine) from backend interfaces</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> - Supports error recovery and audit trail via events/logs</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> - Extensible for future EnumI resolution (currently stub implementation)</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> - Mock test infrastructure enables testing without real providers/models</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> - Clean separation: orchestration (engine) ← node work (executor) ← backends (registry)</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> ### Task 6.6 — SyncExecutionEngine (Completed March 27, 2026)</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> </span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> **Implementation Summary:**</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> - Implemented `SyncExecutionEngine` class in `chord/execution/sync_engine.py`</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a>   - Extends `ExecutionEngine` abstract base class</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a>   - Core method: `run(effective_ir: EffectiveAssemblyIR) -&gt; ExecutionResult`</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>   - Constructor takes `registry: ProviderRegistry` for backend lookups</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> - Execution flow:</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>   1. Initialize ExecutionContext with start_time</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a>   2. Extract ordered node list from NormalizedGraph (topological sort)</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>   3. Iterate through nodes in deterministic order</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>   4. Execute each node via NodeExecutor</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>   5. Track failed nodes and skip dependent nodes</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a>   6. Handle error routes (recorded but not enforced in basic impl)</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>   7. Assemble final outputs from node outputs</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a>   8. Record completion event and final status</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a>   9. Return complete ExecutionResult</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> - Features:</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a>   - Deterministic execution order based on NormalizedGraph</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a>   - Comprehensive event recording (execution_started, execution_completed, node_started, node_completed, node_failed, error_route_taken)</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a>   - Detailed logging with metadata for debugging</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a>   - Error tracking and recovery (logs failed nodes, continues execution)</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a>   - Execution timing (start_time, end_time, duration calculation)</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a>   - Status determination: &quot;success&quot; (no failures), &quot;failure&quot; (node failures), &quot;error&quot; (engine failures)</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a>   - Output assembly from node outputs or assembly-level outputs</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> - Helper methods:</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a>   - `_handle_error_route()` — process error routing for failed nodes</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a>   - `_assemble_outputs()` — gather final assembly outputs</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> - Updated public API in `chord/execution/__init__.py`</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> </span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> **Test Coverage:**</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> - 16 unit tests in `tests/unit/test_sync_execution_engine.py`</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a>   - Interface compliance (1 test)</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a>   - Single and multiple node execution (2 tests)</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a>   - Output assembly and containment (2 tests)</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a>   - Event and log recording (2 tests)</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a>   - Status determination: success/failure/error (3 tests)</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a>   - Node failure handling (2 tests)</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a>   - Execution metadata tracking (2 tests)</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a>   - Multiple backends and providers (1 test)</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a>   - Empty assembly handling (1 test)</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> - Result: **16/16 tests passing**</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> </span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> **Combined Validation (Tasks 6.1-6.6):**</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> ```</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> cd $PROJECT_ROOT &amp;&amp; python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine -v</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> Output: Ran 84 tests in 0.003s OK</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> ```</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> </span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> **Design Decisions:**</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> - Synchronous execution: simple, deterministic, no concurrency complexity</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> - Error continuity: execution continues after failed nodes (vs. abort on first error)</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> - Status levels: success/failure/error allow client to distinguish type of outcome</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> - Event-based audit trail: every significant action recorded as event + log entry</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> - Output assembly: fallback to node outputs if no explicit assembly outputs defined</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> - Mock-friendly design: all dependencies injected (registry passed to constructor)</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> </span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> **Extensibility Points:**</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> - AsyncExecutionEngine could reuse same NodeExecutor with async/await</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> - DistributedExecutionEngine could use same NormalizedGraph + registry pattern</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> - DebugExecutionEngine could wrap with detailed tracing</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> - Each variant implements ExecutionEngine interface without modifying existing code</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> </span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> ### Task 6.7 — Event Routing (Completed March 27, 2026)</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> </span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> **Implementation Summary:**</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> - Created `chord/execution/event_router.py` with `EventRouter` class</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a>   - Core method: `process_events(context, effective_ir) -&gt; list[str]`</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a>   - Returns list of node IDs triggered by matched event routes</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a>   - Integrated into `SyncExecutionEngine`: called after each node execution, triggered nodes added to the work set</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> - **Bounded FIFO queue design** (safety controls):</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a>   - Cursor-based dispatch (`event_router_cursor` stored in context metadata) — only processes events added since the last call, preventing re-processing</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a>   - `max_events_per_cycle=256` — hard cap on events processed per `process_events()` call</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a>   - `max_event_backlog=10000` — if the total event list exceeds this, oldest events are trimmed with a WARNING log and dropped count recorded in `event_router_events_dropped` metadata key</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a>   - Feedback loop guard — `_is_routable_event()` filters out internal `event_route_*` events so the router can never trigger itself</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> - **Route matching logic** (`_route_matches_event`):</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a>   - Exact source node match (`route.source == event.node`)</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a>   - Wildcard source (`route.source == &quot;any&quot;` matches any node)</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a>   - Wildcard event type (`route.event == &quot;any&quot;` matches any event type)</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a>   - Specific event type match (`route.event == event.type`)</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> - **Order-preserving deduplication** — `_deduplicate_nodes()` removes duplicate triggered nodes while preserving first-seen order</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> - **Audit trail** — every routing decision emits both a log entry (`&quot;Event route triggered: nodeA -&gt; nodeB (event: complete)&quot;`) and an `event_route_triggered` event in context</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> - **Helper methods**:</span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a>   - `get_events_by_type(context, event_type)` — filter events by type</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a>   - `get_events_by_source(context, source_node)` — filter events by source node</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a>   - `_apply_queue_bounds(context)` — enforces backlog cap and returns cursor</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a>   - `_is_routable_event(event)` — guards against internal feedback events</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> - Updated `chord/execution/__init__.py` to export `EventRouter`</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a> </span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> **Bug Encountered &amp; Fixed:**</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> - Initial test for log routing used `&quot;event_route_triggered&quot;` (underscores) as search string but the actual log message uses `&quot;Event route triggered&quot;` (spaces, capital E) — fixed test to match actual output</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> - Initial `EventRouter.__init__` had no parameters; updated to accept `max_events_per_cycle` and `max_event_backlog` with validation</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> - WSL crash risk identified: the bubbling test was appending new routes mid-test to a context that already contained `event_route_triggered` events — fixed by the `_is_routable_event` guard and cursor advancement</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> </span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> **Test Coverage:**</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> - 18 unit tests in `tests/unit/test_event_router.py`</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a>   - Initialization and parameter validation (1 test)</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a>   - Route matching: exact source, wildcard source, wildcard event type (3 tests)</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a>   - Route non-matching: wrong source, wrong event type (2 tests)</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a>   - `process_events`: single route, multiple routes, duplicate targets, no routes (4 tests)</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a>   - Event bubbling across two hops (1 test)</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a>   - Log output verification (1 test)</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a>   - Helper filters: `get_events_by_type`, `get_events_by_source` (2 tests)</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a>   - Deduplication (1 test)</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a>   - Integration: empty routes, no matching routes, state persistence across calls (3 tests)</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> - Result: **18/18 tests passing**</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> </span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> **Combined Validation (Tasks 6.1-6.7):**</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> ```</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> .venv/bin/python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine tests.unit.test_event_router</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> Output: Ran 102 tests in 0.005s OK</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> ```</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> </span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a> **Design Decisions:**</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> - Bounded FIFO over unbounded iteration: without cursor + caps the router could loop indefinitely when routes emit events that match other routes</span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a> - Feedback loop guard is explicit (prefix check) rather than relying on callers to filter — makes the safety guarantee unconditional</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a> - `max_events_per_cycle` and `max_event_backlog` are constructor-injectable so tests and production can use different limits</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a> - Router is stateful (`events_processed`, `events_routed`) but context-agnostic — same router instance can process multiple execution runs</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a> - Deduplication is order-preserving so downstream execution order is deterministic</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a> </span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a> ### Task 6.8 — Error Routing (Completed March 27, 2026)</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a> </span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> **Implementation Summary:**</span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a> - Created `chord/execution/error_router.py` with two exports:</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a>   - `NodeExecutionError(Exception)` — raised when `fail_fast=True` and no route is found; carries `node_id` and `original` exception</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a>   - `ErrorRouter` — routes node errors to fallback nodes and enforces fail-fast policy</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> - `ErrorRouter.route_error(node_id, error, context, effective_ir, fail_fast=False) -&gt; list[str]`:</span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a>   - Matches `error_routes` in `NormalizedGraph` by exact `source` or wildcard `&quot;any&quot;`</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a>   - Returns list of fallback node IDs (order-preserving deduplication applied)</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a>   - When a route matches: emits an `error_route_taken` event + `WARNING` log with full error metadata</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a>   - When no route matches + `fail_fast=False`: emits `ERROR` log, returns `[]` (engine continues)</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a>   - When no route matches + `fail_fast=True`: emits `ERROR` log, raises `NodeExecutionError` (engine stops)</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a> - `ErrorRouter.get_errors_for_node(context, node_id)` — helper to retrieve all `error_route_taken` events for a node</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a> - Counters: `errors_handled`, `errors_routed`, `errors_fast_failed` for observability</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a> - **`SyncExecutionEngine` changes:**</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a>   - Added `fail_fast: bool = False` constructor parameter (default preserves existing behaviour)</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a>   - Removed stub `_handle_error_route()` method entirely</span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a>   - In the node failure `except` block, calls `self.error_router.route_error(...)` and adds returned fallback nodes to `nodes_to_execute`</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a>   - Catches `NodeExecutionError` separately: sets `fail_fast_triggered` metadata key and `break`s the node loop — execution returns `status=&quot;failure&quot;` (not `&quot;error&quot;`)</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a> - Updated `chord/execution/__init__.py` to export `ErrorRouter` and `NodeExecutionError`</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a> </span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a> **Test Coverage:**</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a> - 20 unit/integration tests in `tests/unit/test_error_router.py`</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a>   - Initialization counters (1 test)</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a>   - Route matching: exact source, wildcard source (2 tests)</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a>   - Non-matching source not triggered (1 test)</span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a>   - Multiple routes from same source (1 test)</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a>   - Duplicate target deduplication (1 test)</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a>   - No route + `fail_fast=False` returns `[]` (1 test)</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a>   - No route + `fail_fast=True` raises `NodeExecutionError` (1 test)</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a>   - `NodeExecutionError` carries `node_id` and `original` (1 test)</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a>   - Route present — `fail_fast=True` does NOT raise (1 test)</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a>   - `error_route_taken` event recorded in context (1 test)</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a>   - WARNING log on route taken (1 test)</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a>   - ERROR log when no route (1 test)</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a>   - `errors_handled` counter increments (1 test)</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a>   - `get_errors_for_node` filter (1 test)</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a>   - Integration: fallback node executed after error route (1 test)</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a>   - Integration: `fail_fast=False` continues past unrouted failure (1 test)</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a>   - Integration: `fail_fast=True` stops on unrouted failure, backend called once (1 test)</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a>   - Integration: `fail_fast=True` does not stop when route exists (1 test)</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a>   - Integration: `error_route_taken` event appears in `ExecutionResult.events` (1 test)</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> - Result: **20/20 tests passing**</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> </span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> **Combined Validation (Tasks 6.1-6.8):**</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a> ```</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a> .venv/bin/python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine tests.unit.test_event_router tests.unit.test_error_router</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a> Output: Ran 122 tests in 0.006s OK</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> ```</span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> </span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> **Design Decisions:**</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> - `fail_fast=False` default preserves all 84 prior tests unchanged — no regressions</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a> - `NodeExecutionError` is a distinct exception type so the engine can catch it specifically without swallowing unrelated engine errors</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a> - Breaking out of the node loop on fail-fast yields `status=&quot;failure&quot;` (node error) not `status=&quot;error&quot;` (engine crash) — correct semantics</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a> - Error router mirrors the EventRouter structure (counters, deduplication, audit trail) for consistency</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a> - `get_errors_for_node` helper enables targeted post-execution inspection of which nodes triggered routes</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> </span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> ### Task 6.9 — Memory Semantics (Completed March 27, 2026)</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a> </span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a> **Implementation Summary:**</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a> - Created `chord/execution/memory_store.py` with two exports:</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a>   - `MemoryOperationError(Exception)` — raised when a memory block entry is misconfigured (non-StringIR value or unrecognised op name); carries `node_id` and `slot` attributes</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a>   - `MemoryStore` — processes `&quot;read&quot;`, `&quot;write&quot;`, `&quot;update&quot;`, `&quot;clear&quot;` ops from `NodeIR.memory` blocks</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> - **Memory block format:** `NodeIR.memory` is `dict[str, ValueIR]`. Each key is a memory slot name; each value must be a `StringIR` naming the operation.</span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> - **`MemoryStore` primitives:**</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a>   - `read(context, key) -&gt; Any` — returns `context.memory.get(key)` (None if absent)</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a>   - `write(context, key, value) -&gt; None` — overwrites the slot unconditionally</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a>   - `update(context, key, value) -&gt; None` — merges when both existing and new value are dicts; overwrites otherwise</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a>   - `clear(context, key) -&gt; None` — removes key from `context.memory`; no-op if absent</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> - **`MemoryStore.apply_pre_execution(node_ir, context) -&gt; dict[str, Any]`** — called before node execution:</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a>   - Processes all `&quot;read&quot;` entries; returns `{slot: value}` mapping</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a>   - Stores the mapping in `context.metadata[&quot;memory_reads&quot;][node_id]`</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a>   - Records a `memory_read` event per slot (with `found: bool` in data)</span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a>   - Skips `&quot;write&quot;`, `&quot;update&quot;`, `&quot;clear&quot;` entries</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> - **`MemoryStore.apply_post_execution(node_ir, context, node_output) -&gt; None`** — called after successful node execution:</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a>   - `&quot;write&quot;` → calls `write(context, slot, node_output)`; records `memory_write` event</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a>   - `&quot;update&quot;` → calls `update(context, slot, node_output)`; records `memory_update` event</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a>   - `&quot;clear&quot;` → calls `clear(context, slot)`; records `memory_clear` event</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a>   - `&quot;read&quot;` entries skipped</span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a>   - **Not called on failure** — memory mutations only apply when the node succeeds</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a> - **`SyncExecutionEngine` changes:**</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a>   - Added `from chord.execution.memory_store import MemoryStore`</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a>   - Added `self.memory_store = MemoryStore()` in `__init__`</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a>   - In the node execution `try` block: `apply_pre_execution` called before `node_executor.execute_node()`, `apply_post_execution` called immediately after (before event routing)</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a>   - On exception path: neither pre- nor post-execution calls are retried (reads already done, writes/clears intentionally skipped)</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a> - Updated `chord/execution/__init__.py` to export `MemoryOperationError` and `MemoryStore`</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a> </span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a> **Test Coverage:**</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a> - 37 tests in `tests/unit/test_memory_store.py`:</span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a>   - 11 primitive unit tests (`TestMemoryStorePrimitives`): initial counters, read present/missing, write set/overwrite/counter, update merge/overwrite/counter, clear key/noop/counter</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a>   - 7 `apply_pre_execution` tests (`TestApplyPreExecution`): read values returned, missing key → None, counter increments, non-read ops skipped, metadata stored, event recorded, no metadata entry when no reads</span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a>   - 11 `apply_post_execution` tests (`TestApplyPostExecution`): write/update/clear each sets value and increments counter; read op skipped; write/update/clear events each recorded</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a>   - 3 `MemoryOperationError` tests (`TestMemoryOperationError`): invalid op name, non-StringIR, error message content</span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a>   - 5 integration tests (`TestMemoryStoreIntegration`): write emits event in result, read emits event, clear emits event, no post-execution events on failure, update emits event</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> - Result: **37/37 tests passing**</span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> </span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a> **Combined Validation (Tasks 6.1–6.9):**</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a> ```</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a> .venv/bin/python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine tests.unit.test_event_router tests.unit.test_error_router tests.unit.test_memory_store</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> Output: Ran 159 tests in 0.006s OK</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a> ```</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a> </span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a> **Design Decisions:**</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a> - Post-execution ops (`write`, `update`, `clear`) only fire on success — memory should not be mutated by a failed node (matches the principle of least surprise and prevents partial-write corruption)</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a> - `update` merges dicts to support accumulation patterns (e.g., building up a shared state dict across multiple nodes); scalar update falls back to overwrite to keep semantics predictable</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a> - `node_output` from `context.node_outputs.get(node_id)` is passed as the value for `write`/`update` — no extra config key required in the memory block for MVP</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> - `MemoryOperationError` is treated as a node failure (raised inside the engine&#39;s per-node `try` block) so the error router can handle it like any other node error</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> - `Memory reads_performed` counter increments only during `apply_pre_execution` (not the primitive `read()`), matching the node-lifecycle scope of the other counters</span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> </span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> ### Task 6.10 — Signal Semantics (Completed March 27, 2026)</span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a> </span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a> **Implementation Summary:**</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a> - Created `chord/execution/signal_manager.py` with `SignalManager`.</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a> - `SignalManager` responsibilities:</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a>   - Emit declared node-level signals (`NodeIR.signals`) and assembly-level signals (`EffectiveAssemblyIR.signals`)</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a>   - Treat `on_start`, `on_complete`, and `on_error` as built-in lifecycle signals</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a>   - Support custom node signals extracted from backend results under a `signals` field</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a>   - Integrate every signal with the event system by recording an `Event` whose `type` is the signal name</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a>   - Persist signal state in `ExecutionContext.signals` using qualified keys like `node:&lt;node_id&gt;:&lt;signal&gt;` and `assembly:&lt;assembly_name&gt;:&lt;signal&gt;`</span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a>   - Track signal history in `context.metadata[&quot;signals_emitted&quot;]`</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a> - **Custom signal payload formats supported:**</span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a>   - `{&quot;signals&quot;: &quot;ready&quot;}`</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a>   - `{&quot;signals&quot;: [&quot;ready&quot;, &quot;cache_warmed&quot;]}`</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a>   - `{&quot;signals&quot;: {&quot;ready&quot;: {&quot;phase&quot;: &quot;warm&quot;}}}`</span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a>   - `{&quot;signals&quot;: [{&quot;name&quot;: &quot;ready&quot;, &quot;data&quot;: {...}}]}`</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a> - Undeclared custom signals are ignored with a warning log rather than raising a hard failure.</span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a> </span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a> **`SyncExecutionEngine` changes:**</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a> - Added `self.signal_manager = SignalManager()` in `__init__`</span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> - **Assembly-level built-in signal emission:**</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a>   - `on_start` emitted once after execution setup and before node traversal begins</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a>   - `on_error` emitted once on the first node failure for assemblies that declare it</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a>   - `on_complete` emitted once before final output assembly</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a> - **Node-level built-in signal emission:**</span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a>   - `on_start` emitted immediately before node execution</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a>   - `on_complete` emitted immediately after successful node execution</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a>   - `on_error` emitted when node execution raises an exception</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a> - **Custom node signals:**</span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a>   - Extracted from backend output after a successful node run and emitted via `SignalManager.emit_custom_node_signals(...)`</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a> - **Event system integration:**</span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a>   - Signal events are fed through the existing `EventRouter`</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a>   - On failure path, signal events are processed before error routing so signal-triggered event routes can schedule fallback work in the same execution cycle</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a> </span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a> **Public surface changes:**</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a> - Updated `chord/execution/__init__.py` to export `SignalManager`</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a> </span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a> **Test Coverage:**</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a> - Added `tests/unit/test_signal_manager.py` with 15 tests:</span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a>   - `SignalManager` unit tests: counter initialization, node built-in emit, undeclared signal skip, assembly signal emit, custom signal extraction from string and mapping payloads, undeclared custom warning path, node/assembly event filtering helpers</span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a>   - Integration tests with `SyncExecutionEngine`: node `on_start`/`on_complete`, node `on_error`, assembly `on_start`/`on_complete`, assembly `on_error`, custom node signal emission from backend output, event-router integration for custom signals</span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a> - Result: **15/15 tests passing**</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a> </span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a> **Combined Validation (Tasks 6.1–6.10):**</span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a> ```</span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a> .venv/bin/python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine tests.unit.test_event_router tests.unit.test_error_router tests.unit.test_memory_store tests.unit.test_signal_manager</span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a> Output: Ran 174 tests in 0.009s OK</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a> ```</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a> </span>
+<span id="L851"><a href="#L851" aria-label="Line 851">851</a> **Design Decisions:**</span>
+<span id="L852"><a href="#L852" aria-label="Line 852">852</a> - Signals only emit when they are declared in the relevant `signals` block. This keeps runtime behavior aligned with `.chord` declarations instead of inventing implicit signals.</span>
+<span id="L853"><a href="#L853" aria-label="Line 853">853</a> - Signal events reuse the existing event bus by setting `Event.type` to the signal name itself. That avoids building a second routing system and lets event routes target lifecycle and custom signals directly.</span>
+<span id="L854"><a href="#L854" aria-label="Line 854">854</a> - Assembly `on_error` is emitted once per run to avoid duplicate assembly-wide error fanout when multiple nodes fail.</span>
+<span id="L855"><a href="#L855" aria-label="Line 855">855</a> - Undeclared custom signals are logged and ignored rather than failing execution; this keeps the runtime resilient to backend over-reporting while preserving observability.</span>
+<span id="L856"><a href="#L856" aria-label="Line 856">856</a> </span>
+<span id="L857"><a href="#L857" aria-label="Line 857">857</a> **Addendum — Hook Execution + Event Routing IR (Completed March 27, 2026):**</span>
+<span id="L858"><a href="#L858" aria-label="Line 858">858</a> - Created `chord/execution/hook_manager.py` with `HookManager`.</span>
+<span id="L859"><a href="#L859" aria-label="Line 859">859</a> - **Hook execution semantics:**</span>
+<span id="L860"><a href="#L860" aria-label="Line 860">860</a>   - Node hooks execute on matching lifecycle triggers: `on_start`, `on_complete`, `on_error`</span>
+<span id="L861"><a href="#L861" aria-label="Line 861">861</a>   - Assembly hooks execute on matching assembly lifecycle triggers: `on_start`, `on_complete`, `on_error`</span>
+<span id="L862"><a href="#L862" aria-label="Line 862">862</a>   - Custom node hooks execute when a matching custom signal is emitted successfully</span>
+<span id="L863"><a href="#L863" aria-label="Line 863">863</a>   - Each hook execution records a `hook_executed` event, an INFO log, and an audit entry in `context.metadata[&quot;hooks_executed&quot;]`</span>
+<span id="L864"><a href="#L864" aria-label="Line 864">864</a>   - Hook bodies are converted from `ValueIR` to plain Python values for runtime payloads</span>
+<span id="L865"><a href="#L865" aria-label="Line 865">865</a>   - Hook bodies can emit events via either `emit &lt;event_name&gt;` keys or an `emit` map containing an `event` field; emitted hook events flow through the same `EventRouter`</span>
+<span id="L866"><a href="#L866" aria-label="Line 866">866</a> - **`SyncExecutionEngine` hook integration:**</span>
+<span id="L867"><a href="#L867" aria-label="Line 867">867</a>   - Added `self.hook_manager = HookManager()` in `__init__`</span>
+<span id="L868"><a href="#L868" aria-label="Line 868">868</a>   - Hook execution now runs alongside signal emission at assembly start, node start, node completion, node failure, assembly failure, and assembly completion</span>
+<span id="L869"><a href="#L869" aria-label="Line 869">869</a>   - Hook-emitted events are visible to the normal event-routing pass for node success and failure paths</span>
+<span id="L870"><a href="#L870" aria-label="Line 870">870</a> - **Event routing IR fix:**</span>
+<span id="L871"><a href="#L871" aria-label="Line 871">871</a>   - `EventRouteIR` now has a real `source: str = &quot;any&quot;` field instead of relying on test-only mock objects</span>
+<span id="L872"><a href="#L872" aria-label="Line 872">872</a>   - `IRBuilder.build_event_route_ir(...)` now parses optional source keys (`source`, `from`, `node`, `emitter`) and defaults to `&quot;any&quot;`</span>
+<span id="L873"><a href="#L873" aria-label="Line 873">873</a>   - `GraphNormalizer.normalize_event_routes()` now validates event-route sources, canonicalizes names, deduplicates by `(source, event, target)`, and sorts deterministically using the same key</span>
+<span id="L874"><a href="#L874" aria-label="Line 874">874</a>   - `IRValidator` now validates `EventRouteIR.source` structure and reports unknown event-route sources as graph node issues</span>
+<span id="L875"><a href="#L875" aria-label="Line 875">875</a> - **Additional test coverage:**</span>
+<span id="L876"><a href="#L876" aria-label="Line 876">876</a>   - Added `tests/unit/test_hook_manager.py` with 8 tests covering direct hook execution, assembly scope, hook-emitted events, missing-hook behavior, lifecycle integration, failure integration, event-router integration, and assembly hook execution</span>
+<span id="L877"><a href="#L877" aria-label="Line 877">877</a>   - Updated IR tests to cover source-aware event-route building, normalization, and validation</span>
+<span id="L878"><a href="#L878" aria-label="Line 878">878</a> - **Updated validation:**</span>
+<span id="L879"><a href="#L879" aria-label="Line 879">879</a> ```</span>
+<span id="L880"><a href="#L880" aria-label="Line 880">880</a> .venv/bin/python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine tests.unit.test_event_router tests.unit.test_error_router tests.unit.test_memory_store tests.unit.test_signal_manager tests.unit.test_hook_manager tests.unit.test_ir_graph_builder tests.unit.test_ir_normalizer tests.unit.test_ir_validator</span>
+<span id="L881"><a href="#L881" aria-label="Line 881">881</a> Output: Ran 295 tests in 0.016s OK</span>
+<span id="L882"><a href="#L882" aria-label="Line 882">882</a> ```</span>
+<span id="L883"><a href="#L883" aria-label="Line 883">883</a> - **Additional design decisions:**</span>
+<span id="L884"><a href="#L884" aria-label="Line 884">884</a>   - Hooks execute independently of signal declaration for built-in lifecycle names, so a `.chord` file can define hooks-only behavior without duplicating lifecycle signals</span>
+<span id="L885"><a href="#L885" aria-label="Line 885">885</a>   - `EventRouteIR.source` defaults to `&quot;any&quot;` to preserve backward compatibility with existing fixtures and builder output that omitted a source</span>
+<span id="L886"><a href="#L886" aria-label="Line 886">886</a>   - Hook-driven events reuse the event bus instead of introducing a separate hook dispatcher, which keeps routing behavior uniform across node, signal, and hook-originated triggers</span>
+<span id="L887"><a href="#L887" aria-label="Line 887">887</a> </span>
+<span id="L888"><a href="#L888" aria-label="Line 888">888</a> ### Task 6.11 — Execution Logging (Completed March 27, 2026)</span>
+<span id="L889"><a href="#L889" aria-label="Line 889">889</a> </span>
+<span id="L890"><a href="#L890" aria-label="Line 890">890</a> **Implementation Summary:**</span>
+<span id="L891"><a href="#L891" aria-label="Line 891">891</a> - Extended `ExecutionLogEntry` in `chord/execution/types.py` with structured fields:</span>
+<span id="L892"><a href="#L892" aria-label="Line 892">892</a>   - `category: str | None`</span>
+<span id="L893"><a href="#L893" aria-label="Line 893">893</a>   - `action: str | None`</span>
+<span id="L894"><a href="#L894" aria-label="Line 894">894</a>   - `to_dict() -&gt; dict[str, Any]` serializer for result emission</span>
+<span id="L895"><a href="#L895" aria-label="Line 895">895</a> - Added `ExecutionContext.log(...)` helper for creating structured log entries consistently across runtime components.</span>
+<span id="L896"><a href="#L896" aria-label="Line 896">896</a> - Extended `ExecutionResult` with `structured_logs: list[dict[str, Any]]` while preserving the existing human-readable `logs: list[str]` field for backward compatibility.</span>
+<span id="L897"><a href="#L897" aria-label="Line 897">897</a> - `SyncExecutionEngine` now returns both:</span>
+<span id="L898"><a href="#L898" aria-label="Line 898">898</a>   - `logs`: flattened strings for existing callers/tests</span>
+<span id="L899"><a href="#L899" aria-label="Line 899">899</a>   - `structured_logs`: full structured log objects with timestamp, source, category, action, and metadata</span>
+<span id="L900"><a href="#L900" aria-label="Line 900">900</a> - Added `SyncExecutionEngine._assemble_structured_logs(...)` to combine:</span>
+<span id="L901"><a href="#L901" aria-label="Line 901">901</a>   - Explicit structured runtime logs (`context.logs`)</span>
+<span id="L902"><a href="#L902" aria-label="Line 902">902</a>   - Derived event log entries from `context.events` so events are captured in structured output without changing `ExecutionContext.logs` semantics</span>
+<span id="L903"><a href="#L903" aria-label="Line 903">903</a> </span>
+<span id="L904"><a href="#L904" aria-label="Line 904">904</a> **Runtime coverage added:**</span>
+<span id="L905"><a href="#L905" aria-label="Line 905">905</a> - **Node start/end:** `NodeExecutor` now emits structured logs with `category=&quot;node&quot;`, actions `start` and `complete`</span>
+<span id="L906"><a href="#L906" aria-label="Line 906">906</a> - **Errors:**</span>
+<span id="L907"><a href="#L907" aria-label="Line 907">907</a>   - `NodeExecutor`, `SyncExecutionEngine`, and `ErrorRouter` now emit structured error logs with category `error`</span>
+<span id="L908"><a href="#L908" aria-label="Line 908">908</a>   - Actions include `node_failed`, `route`, `unrouted`, `critical`, and `missing_node`</span>
+<span id="L909"><a href="#L909" aria-label="Line 909">909</a> - **Memory updates:** `MemoryStore` now logs `read`, `write`, `update`, and `clear` through `ExecutionContext.log(...)` with `category=&quot;memory&quot;` and slot/value metadata</span>
+<span id="L910"><a href="#L910" aria-label="Line 910">910</a> - **Signals:** `SignalManager` now emits structured signal logs with `category=&quot;signal&quot;` and actions `emit` / `ignored`</span>
+<span id="L911"><a href="#L911" aria-label="Line 911">911</a> - **Events:** every execution result now includes derived structured event log entries with `category=&quot;event&quot;`, action equal to the event type, and full event payload metadata</span>
+<span id="L912"><a href="#L912" aria-label="Line 912">912</a> - **Metadata:** execution logs now preserve structured metadata end to end; `execution_metadata` also includes `logs_total`</span>
+<span id="L913"><a href="#L913" aria-label="Line 913">913</a> - **Hooks/routes:** `HookManager` and `EventRouter` logs were updated to use explicit structured categories (`hook`, `event`)</span>
+<span id="L914"><a href="#L914" aria-label="Line 914">914</a> </span>
+<span id="L915"><a href="#L915" aria-label="Line 915">915</a> **Design adjustment during implementation:**</span>
+<span id="L916"><a href="#L916" aria-label="Line 916">916</a> - Initial implementation logged events directly into `ExecutionContext.logs`, but that changed pre-existing context semantics and broke tests that expect `logs` to contain only explicit log entries.</span>
+<span id="L917"><a href="#L917" aria-label="Line 917">917</a> - Final design keeps `ExecutionContext.logs` explicit-only and derives event log entries when building `ExecutionResult.structured_logs`. This satisfies the event-capture requirement without polluting low-level context behavior.</span>
+<span id="L918"><a href="#L918" aria-label="Line 918">918</a> </span>
+<span id="L919"><a href="#L919" aria-label="Line 919">919</a> **Test Coverage:**</span>
+<span id="L920"><a href="#L920" aria-label="Line 920">920</a> - Added `tests/unit/test_execution_logging.py` with focused checks for:</span>
+<span id="L921"><a href="#L921" aria-label="Line 921">921</a>   - `ExecutionLogEntry.to_dict()`</span>
+<span id="L922"><a href="#L922" aria-label="Line 922">922</a>   - Derived event entries in `structured_logs`</span>
+<span id="L923"><a href="#L923" aria-label="Line 923">923</a>   - Presence of `structured_logs` in execution results</span>
+<span id="L924"><a href="#L924" aria-label="Line 924">924</a>   - Structured node lifecycle logging</span>
+<span id="L925"><a href="#L925" aria-label="Line 925">925</a>   - Structured error logging</span>
+<span id="L926"><a href="#L926" aria-label="Line 926">926</a>   - Structured memory logging</span>
+<span id="L927"><a href="#L927" aria-label="Line 927">927</a>   - Structured signal logging</span>
+<span id="L928"><a href="#L928" aria-label="Line 928">928</a>   - Structured metadata capture in execution start logs</span>
+<span id="L929"><a href="#L929" aria-label="Line 929">929</a> - Existing suites for execution context, node executor, sync engine, memory, signals, hooks, event router, error router, and IR validation continued to pass unchanged after the final fix.</span>
+<span id="L930"><a href="#L930" aria-label="Line 930">930</a> </span>
+<span id="L931"><a href="#L931" aria-label="Line 931">931</a> **Combined Validation (Tasks 6.1–6.11):**</span>
+<span id="L932"><a href="#L932" aria-label="Line 932">932</a> ```</span>
+<span id="L933"><a href="#L933" aria-label="Line 933">933</a> .venv/bin/python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine tests.unit.test_event_router tests.unit.test_error_router tests.unit.test_memory_store tests.unit.test_signal_manager tests.unit.test_hook_manager tests.unit.test_execution_logging tests.unit.test_ir_graph_builder tests.unit.test_ir_normalizer tests.unit.test_ir_validator</span>
+<span id="L934"><a href="#L934" aria-label="Line 934">934</a> Output: Ran 303 tests in 0.016s OK</span>
+<span id="L935"><a href="#L935" aria-label="Line 935">935</a> ```</span>
+<span id="L936"><a href="#L936" aria-label="Line 936">936</a> </span>
+<span id="L937"><a href="#L937" aria-label="Line 937">937</a> **Design Decisions:**</span>
+<span id="L938"><a href="#L938" aria-label="Line 938">938</a> - The existing `logs` field remains human-readable and backward-compatible; the new structured stream lives alongside it instead of replacing it.</span>
+<span id="L939"><a href="#L939" aria-label="Line 939">939</a> - Event capture is part of `structured_logs`, not `ExecutionContext.logs`, to preserve prior context expectations and avoid hidden log inflation in low-level tests.</span>
+<span id="L940"><a href="#L940" aria-label="Line 940">940</a> - Structured log categories are intentionally aligned to runtime domains (`execution`, `node`, `event`, `error`, `memory`, `signal`, `hook`) so downstream consumers can filter deterministically without parsing message strings.</span>
+<span id="L941"><a href="#L941" aria-label="Line 941">941</a> </span>
+<span id="L942"><a href="#L942" aria-label="Line 942">942</a> ---</span>
+<span id="L943"><a href="#L943" aria-label="Line 943">943</a> </span>
+<span id="L944"><a href="#L944" aria-label="Line 944">944</a> ## Task 6.12 — Cloud-Native Trace Context</span>
+<span id="L945"><a href="#L945" aria-label="Line 945">945</a> </span>
+<span id="L946"><a href="#L946" aria-label="Line 946">946</a> **Status**: ✅ COMPLETED (Extra work, 314 tests passing)  </span>
+<span id="L947"><a href="#L947" aria-label="Line 947">947</a> **Date**: March 27, 2026 (Post-6.11)  </span>
+<span id="L948"><a href="#L948" aria-label="Line 948">948</a> </span>
+<span id="L949"><a href="#L949" aria-label="Line 949">949</a> **User Request**: &quot;I think if we add execution ID and trace context that gives us a general uplift to logging and we can deal with other deployment/DevOps posture based options later&quot;</span>
+<span id="L950"><a href="#L950" aria-label="Line 950">950</a> </span>
+<span id="L951"><a href="#L951" aria-label="Line 951">951</a> **Objective**: Enable log correlation in cloud deployments (AWS, GCP, Azure, Kubernetes) and external logging systems (Grafana, Datadog, OpenTelemetry).</span>
+<span id="L952"><a href="#L952" aria-label="Line 952">952</a> </span>
+<span id="L953"><a href="#L953" aria-label="Line 953">953</a> **Implementation Summary**:</span>
+<span id="L954"><a href="#L954" aria-label="Line 954">954</a> </span>
+<span id="L955"><a href="#L955" aria-label="Line 955">955</a> Updated `ExecutionContext`, `SyncExecutionEngine`, and structured logging to include distributed tracing headers:</span>
+<span id="L956"><a href="#L956" aria-label="Line 956">956</a> </span>
+<span id="L957"><a href="#L957" aria-label="Line 957">957</a> 1. **ExecutionContext (types.py)**</span>
+<span id="L958"><a href="#L958" aria-label="Line 958">958</a>    - Added `execution_id: str` field (auto-generated UUID4 from `uuid.uuid4()`)</span>
+<span id="L959"><a href="#L959" aria-label="Line 959">959</a>    - Added `trace_id: str` field (auto-generated UUID4, can be overridden via `SyncExecutionEngine.run()`)</span>
+<span id="L960"><a href="#L960" aria-label="Line 960">960</a>    - Updated `ExecutionContext.log()` helper to automatically inject `execution_id` and `trace_id` into every log entry&#39;s metadata</span>
+<span id="L961"><a href="#L961" aria-label="Line 961">961</a>    - Both fields are immutable after context creation; trace_id can be set before first log</span>
+<span id="L962"><a href="#L962" aria-label="Line 962">962</a> </span>
+<span id="L963"><a href="#L963" aria-label="Line 963">963</a> 2. **SyncExecutionEngine (sync_engine.py)**</span>
+<span id="L964"><a href="#L964" aria-label="Line 964">964</a>    - Updated `run(effective_ir, trace_id: str | None = None)` signature to accept optional trace ID for correlation across distributed calls</span>
+<span id="L965"><a href="#L965" aria-label="Line 965">965</a>    - Sets `context.trace_id = trace_id` if provided (preserving auto-generated value otherwise)</span>
+<span id="L966"><a href="#L966" aria-label="Line 966">966</a>   - Includes `execution_id` and `trace_id` in `ExecutionResult.metadata` for access by callers</span>
+<span id="L967"><a href="#L967" aria-label="Line 967">967</a>   - Updated event log assembly to inject trace context into derived event logs (not just explicit logs)</span>
+<span id="L968"><a href="#L968" aria-label="Line 968">968</a> </span>
+<span id="L969"><a href="#L969" aria-label="Line 969">969</a> 3. **Cloud Integration Points**:</span>
+<span id="L970"><a href="#L970" aria-label="Line 970">970</a>    - Every structured log entry now has `metadata.execution_id` and `metadata.trace_id`</span>
+<span id="L971"><a href="#L971" aria-label="Line 971">971</a>    - Logs can be exported as JSON Lines and fed to container logging drivers</span>
+<span id="L972"><a href="#L972" aria-label="Line 972">972</a>    - Trace ID can be passed from upstream service as `run(..., trace_id=request_header_trace_id)` for end-to-end tracing</span>
+<span id="L973"><a href="#L973" aria-label="Line 973">973</a>    - All log entries (node start/complete, events, errors, memory ops, signals, hooks) are automatically correlated via trace IDs</span>
+<span id="L974"><a href="#L974" aria-label="Line 974">974</a> </span>
+<span id="L975"><a href="#L975" aria-label="Line 975">975</a> **Test Coverage** (`tests/unit/test_trace_context.py`, 11 new tests):</span>
+<span id="L976"><a href="#L976" aria-label="Line 976">976</a> - Auto-generation of unique `execution_id` and `trace_id`</span>
+<span id="L977"><a href="#L977" aria-label="Line 977">977</a> - Automatic injection of both into all log entries (explicit and derived)</span>
+<span id="L978"><a href="#L978" aria-label="Line 978">978</a> - Override capability: `run(..., trace_id=&quot;custom-trace-id&quot;)` for distributed correlation</span>
+<span id="L979"><a href="#L979" aria-label="Line 979">979</a> - Consistency validation: all logs in one execution share same IDs</span>
+<span id="L980"><a href="#L980" aria-label="Line 980">980</a> - Error case preservation: trace context maintained even when nodes fail</span>
+<span id="L981"><a href="#L981" aria-label="Line 981">981</a> - Multi-execution correlation: different executions can share a trace ID for request-level grouping</span>
+<span id="L982"><a href="#L982" aria-label="Line 982">982</a> </span>
+<span id="L983"><a href="#L983" aria-label="Line 983">983</a> **Validation**:</span>
+<span id="L984"><a href="#L984" aria-label="Line 984">984</a> ```</span>
+<span id="L985"><a href="#L985" aria-label="Line 985">985</a> .venv/bin/python -m unittest tests.unit.test_execution_engine tests.unit.test_execution_context \</span>
+<span id="L986"><a href="#L986" aria-label="Line 986">986</a>   tests.unit.test_provider_registry tests.unit.test_node_executor tests.unit.test_sync_execution_engine \</span>
+<span id="L987"><a href="#L987" aria-label="Line 987">987</a>   tests.unit.test_event_router tests.unit.test_error_router tests.unit.test_memory_store \</span>
+<span id="L988"><a href="#L988" aria-label="Line 988">988</a>   tests.unit.test_signal_manager tests.unit.test_hook_manager tests.unit.test_execution_logging \</span>
+<span id="L989"><a href="#L989" aria-label="Line 989">989</a>   tests.unit.test_ir_graph_builder tests.unit.test_ir_normalizer tests.unit.test_ir_validator \</span>
+<span id="L990"><a href="#L990" aria-label="Line 990">990</a>   tests.unit.test_trace_context</span>
+<span id="L991"><a href="#L991" aria-label="Line 991">991</a> Output: Ran 314 tests in 0.019s OK</span>
+<span id="L992"><a href="#L992" aria-label="Line 992">992</a> ```</span>
+<span id="L993"><a href="#L993" aria-label="Line 993">993</a> </span>
+<span id="L994"><a href="#L994" aria-label="Line 994">994</a> **Cloud Deployment Readiness**:</span>
+<span id="L995"><a href="#L995" aria-label="Line 995">995</a> - ✅ Execution correlation (trace_id, execution_id in every log)</span>
+<span id="L996"><a href="#L996" aria-label="Line 996">996</a> - ✅ Timestamp precision (ISO 8601 isoformat)</span>
+<span id="L997"><a href="#L997" aria-label="Line 997">997</a> - ✅ Structured metadata (JSON-serializable dicts)</span>
+<span id="L998"><a href="#L998" aria-label="Line 998">998</a> - ✅ Upstream trace ID propagation (pass via run() parameter)</span>
+<span id="L999"><a href="#L999" aria-label="Line 999">999</a> - ⏭️  OpenTelemetry integration (future, optional)</span>
+<span id="L1000"><a href="#L1000" aria-label="Line 1000">1000</a> - ⏭️  Resource/deployment context injection (future, optional)</span>
+<span id="L1001"><a href="#L1001" aria-label="Line 1001">1001</a> - ⏭️  Logging exporters for specific backends (future, optional)</span>
+<span id="L1002"><a href="#L1002" aria-label="Line 1002">1002</a> </span>
+<span id="L1003"><a href="#L1003" aria-label="Line 1003">1003</a> **Design Decisions**:</span>
+<span id="L1004"><a href="#L1004" aria-label="Line 1004">1004</a> - `execution_id` is always generated; `trace_id` can be overridden to support request-level correlation across services</span>
+<span id="L1005"><a href="#L1005" aria-label="Line 1005">1005</a> - Trace context is injected automatically by `ExecutionContext.log()`, eliminating manual metadata passing</span>
+<span id="L1006"><a href="#L1006" aria-label="Line 1006">1006</a> - Event-derived logs also receive trace context so all logs are uniformly queryable</span>
+<span id="L1007"><a href="#L1007" aria-label="Line 1007">1007</a> - Both IDs are UUIDs (string format) for portability across logging systems (CloudWatch, Splunk, Datadog all prefer UUID strings)</span>
+<span id="L1008"><a href="#L1008" aria-label="Line 1008">1008</a> </span>
+<span id="L1009"><a href="#L1009" aria-label="Line 1009">1009</a> </span>
+<span id="L1010"><a href="#L1010" aria-label="Line 1010">1010</a> </span>
+<span id="L1011"><a href="#L1011" aria-label="Line 1011">1011</a> ---</span>
+<span id="L1012"><a href="#L1012" aria-label="Line 1012">1012</a> </span>
+<span id="L1013"><a href="#L1013" aria-label="Line 1013">1013</a> ## Task 6.13 — ExecutionResult Contract</span>
+<span id="L1014"><a href="#L1014" aria-label="Line 1014">1014</a> </span>
+<span id="L1015"><a href="#L1015" aria-label="Line 1015">1015</a> **Status**: ✅ COMPLETED (all follow-up test cleanups finished)  </span>
+<span id="L1016"><a href="#L1016" aria-label="Line 1016">1016</a> **Date**: March 27, 2026 (Post-6.12)  </span>
+<span id="L1017"><a href="#L1017" aria-label="Line 1017">1017</a> </span>
+<span id="L1018"><a href="#L1018" aria-label="Line 1018">1018</a> **Objective**: Formalize the ExecutionResult output contract as specified: `{ outputs, memory, logs, metadata, signals }`.</span>
+<span id="L1019"><a href="#L1019" aria-label="Line 1019">1019</a> </span>
+<span id="L1020"><a href="#L1020" aria-label="Line 1020">1020</a> **Implementation Summary**:</span>
+<span id="L1021"><a href="#L1021" aria-label="Line 1021">1021</a> </span>
+<span id="L1022"><a href="#L1022" aria-label="Line 1022">1022</a> Restructured `ExecutionResult` to enforce a clean, explicit contract with deterministic field semantics:</span>
+<span id="L1023"><a href="#L1023" aria-label="Line 1023">1023</a> </span>
+<span id="L1024"><a href="#L1024" aria-label="Line 1024">1024</a> ```python</span>
+<span id="L1025"><a href="#L1025" aria-label="Line 1025">1025</a> @dataclass</span>
+<span id="L1026"><a href="#L1026" aria-label="Line 1026">1026</a> class ExecutionResult:</span>
+<span id="L1027"><a href="#L1027" aria-label="Line 1027">1027</a>     outputs: dict[str, Any]           # Resolved assembly outputs</span>
+<span id="L1028"><a href="#L1028" aria-label="Line 1028">1028</a>     memory: dict[str, Any]            # Final execution memory state</span>
+<span id="L1029"><a href="#L1029" aria-label="Line 1029">1029</a>     logs: list[ExecutionLogEntry]     # Structured execution/event logs</span>
+<span id="L1030"><a href="#L1030" aria-label="Line 1030">1030</a>     metadata: dict[str, Any]          # Execution metadata (status, duration, counts)</span>
+<span id="L1031"><a href="#L1031" aria-label="Line 1031">1031</a>     signals: dict[str, Any]           # Final signal state</span>
+<span id="L1032"><a href="#L1032" aria-label="Line 1032">1032</a> ```</span>
+<span id="L1033"><a href="#L1033" aria-label="Line 1033">1033</a> </span>
+<span id="L1034"><a href="#L1034" aria-label="Line 1034">1034</a> 1. **ExecutionResult Type Transformation (types.py)**</span>
+<span id="L1035"><a href="#L1035" aria-label="Line 1035">1035</a>    - Removed fields: `status`, `execution_metadata`, `events`, `errors`, `structured_logs`</span>
+<span id="L1036"><a href="#L1036" aria-label="Line 1036">1036</a>    - New core fields: `outputs`, `memory`, `logs`, `metadata`, `signals` (all always present)</span>
+<span id="L1037"><a href="#L1037" aria-label="Line 1037">1037</a>    - `status` moved into metadata as `metadata[&#39;status&#39;]`, exposed via property for backward compatibility</span>
+<span id="L1038"><a href="#L1038" aria-label="Line 1038">1038</a>    - `logs` changed from `list[str]` to `list[ExecutionLogEntry]` (fully structured, no string logs)</span>
+<span id="L1039"><a href="#L1039" aria-label="Line 1039">1039</a>    - Added `@property status` allowing existing code to call `result.status`</span>
+<span id="L1040"><a href="#L1040" aria-label="Line 1040">1040</a> </span>
+<span id="L1041"><a href="#L1041" aria-label="Line 1041">1041</a> 2. **SyncExecutionEngine Result Assembly (sync_engine.py)**</span>
+<span id="L1042"><a href="#L1042" aria-label="Line 1042">1042</a>    - Both success and error execution paths now construct results using new contract</span>
+<span id="L1043"><a href="#L1043" aria-label="Line 1043">1043</a>    - `outputs`: dict from `_assemble_outputs()` (final assembly outputs)</span>
+<span id="L1044"><a href="#L1044" aria-label="Line 1044">1044</a>    - `memory`: deep copy of `context.memory` (final execution memory state)</span>
+<span id="L1045"><a href="#L1045" aria-label="Line 1045">1045</a>    - `logs`: list from `_assemble_execution_logs()` (all logs + event-derived entries)</span>
+<span id="L1046"><a href="#L1046" aria-label="Line 1046">1046</a>    - `metadata`: structured dict with `status`, `execution_id`, `trace_id`, duration, counts</span>
+<span id="L1047"><a href="#L1047" aria-label="Line 1047">1047</a>    - `signals`: deep copy of `context.signals` (final signal state)</span>
+<span id="L1048"><a href="#L1048" aria-label="Line 1048">1048</a> </span>
+<span id="L1049"><a href="#L1049" aria-label="Line 1049">1049</a> 3. **Test Coverage Updates**:</span>
+<span id="L1050"><a href="#L1050" aria-label="Line 1050">1050</a>    - **test_execution_engine.py** (11 tests, ✅ PASSING)</span>
+<span id="L1051"><a href="#L1051" aria-label="Line 1051">1051</a>    - **test_sync_execution_engine.py** (16 tests, ✅ PASSING)</span>
+<span id="L1052"><a href="#L1052" aria-label="Line 1052">1052</a>    - **test_trace_context.py** (11 tests, ✅ PASSING)</span>
+<span id="L1053"><a href="#L1053" aria-label="Line 1053">1053</a>    - **test_error_router.py** (20 tests, ✅ PASSING)</span>
+<span id="L1054"><a href="#L1054" aria-label="Line 1054">1054</a>    - **test_memory_store.py** (37 tests, ✅ PASSING)</span>
+<span id="L1055"><a href="#L1055" aria-label="Line 1055">1055</a>    - **test_execution_logging.py** (8 tests, ✅ PASSING)</span>
+<span id="L1056"><a href="#L1056" aria-label="Line 1056">1056</a>   - **test_signal_manager.py** (15 tests, ✅ PASSING after event-log accessor updates)</span>
+<span id="L1057"><a href="#L1057" aria-label="Line 1057">1057</a>   - **test_hook_manager.py** (8 tests, ✅ PASSING after event-log accessor updates)</span>
+<span id="L1058"><a href="#L1058" aria-label="Line 1058">1058</a> </span>
+<span id="L1059"><a href="#L1059" aria-label="Line 1059">1059</a> **Contract Guarantees**:</span>
+<span id="L1060"><a href="#L1060" aria-label="Line 1060">1060</a> - ✅ `outputs` contains resolved assembly outputs</span>
+<span id="L1061"><a href="#L1061" aria-label="Line 1061">1061</a> - ✅ `memory` contains final execution memory state</span>
+<span id="L1062"><a href="#L1062" aria-label="Line 1062">1062</a> - ✅ `logs` contains fully structured ExecutionLogEntry objects</span>
+<span id="L1063"><a href="#L1063" aria-label="Line 1063">1063</a> - ✅ `metadata` contains execution context (status, duration, counts, trace IDs)</span>
+<span id="L1064"><a href="#L1064" aria-label="Line 1064">1064</a> - ✅ `signals` contains final signal state</span>
+<span id="L1065"><a href="#L1065" aria-label="Line 1065">1065</a> - ✅ All 5 fields always present and populated</span>
+<span id="L1066"><a href="#L1066" aria-label="Line 1066">1066</a> </span>
+<span id="L1067"><a href="#L1067" aria-label="Line 1067">1067</a> **Test Validation**:</span>
+<span id="L1068"><a href="#L1068" aria-label="Line 1068">1068</a> - Contract migration cleanup completed across affected suites (including signal/hook integration)</span>
+<span id="L1069"><a href="#L1069" aria-label="Line 1069">1069</a> - Event assertions updated to read from `result.logs` (ExecutionLogEntry) and nested `metadata.event_data`</span>
+<span id="L1070"><a href="#L1070" aria-label="Line 1070">1070</a> - Execution-layer regression suite passing after cleanup refactor</span>
+<span id="L1071"><a href="#L1071" aria-label="Line 1071">1071</a> </span>
+<span id="L1072"><a href="#L1072" aria-label="Line 1072">1072</a> **Design Decisions**:</span>
+<span id="L1073"><a href="#L1073" aria-label="Line 1073">1073</a> - Status in metadata allows flexible future expansion without contract changes</span>
+<span id="L1074"><a href="#L1074" aria-label="Line 1074">1074</a> - ExecutionLogEntry objects (not dicts) preserve type safety</span>
+<span id="L1075"><a href="#L1075" aria-label="Line 1075">1075</a> - Memory and signals included as final state for immediate access</span>
+<span id="L1076"><a href="#L1076" aria-label="Line 1076">1076</a> - Events derived at result assembly, not during execution (preserves context behavior)</span>
+<span id="L1077"><a href="#L1077" aria-label="Line 1077">1077</a> - Property-based status access maintains backward compatibility</span>
+<span id="L1078"><a href="#L1078" aria-label="Line 1078">1078</a> </span>
+<span id="L1079"><a href="#L1079" aria-label="Line 1079">1079</a> ---</span>
+<span id="L1080"><a href="#L1080" aria-label="Line 1080">1080</a> </span>
+<span id="L1081"><a href="#L1081" aria-label="Line 1081">1081</a> ## Task 6.14 — MockExecutionEngine + MockRegistry</span>
+<span id="L1082"><a href="#L1082" aria-label="Line 1082">1082</a> </span>
+<span id="L1083"><a href="#L1083" aria-label="Line 1083">1083</a> **Status**: ✅ COMPLETED  </span>
+<span id="L1084"><a href="#L1084" aria-label="Line 1084">1084</a> **Date**: March 27, 2026 (Post-6.13)  </span>
+<span id="L1085"><a href="#L1085" aria-label="Line 1085">1085</a> </span>
+<span id="L1086"><a href="#L1086" aria-label="Line 1086">1086</a> **Objective**: Add reusable runtime test doubles so full engine tests run without real provider backends.</span>
+<span id="L1087"><a href="#L1087" aria-label="Line 1087">1087</a> </span>
+<span id="L1088"><a href="#L1088" aria-label="Line 1088">1088</a> **Implementation Summary**:</span>
+<span id="L1089"><a href="#L1089" aria-label="Line 1089">1089</a> </span>
+<span id="L1090"><a href="#L1090" aria-label="Line 1090">1090</a> 1. **New Runtime Mock Module** (`chord/execution/mock_engine.py`)</span>
+<span id="L1091"><a href="#L1091" aria-label="Line 1091">1091</a>   - Added `MockProviderBackend`</span>
+<span id="L1092"><a href="#L1092" aria-label="Line 1092">1092</a>   - Added `MockProviderRegistry`</span>
+<span id="L1093"><a href="#L1093" aria-label="Line 1093">1093</a>   - Added `MockExecutionEngine`</span>
+<span id="L1094"><a href="#L1094" aria-label="Line 1094">1094</a> </span>
+<span id="L1095"><a href="#L1095" aria-label="Line 1095">1095</a> 2. **MockProviderBackend Features**</span>
+<span id="L1096"><a href="#L1096" aria-label="Line 1096">1096</a>   - Configurable default response</span>
+<span id="L1097"><a href="#L1097" aria-label="Line 1097">1097</a>   - Model-specific response overrides</span>
+<span id="L1098"><a href="#L1098" aria-label="Line 1098">1098</a>   - Failure mode with configurable exceptions/messages</span>
+<span id="L1099"><a href="#L1099" aria-label="Line 1099">1099</a>   - Optional side-effect callback</span>
+<span id="L1100"><a href="#L1100" aria-label="Line 1100">1100</a>   - Call tracking (`call_count`, `execution_count`, `last_model`, `last_args`, `calls`)</span>
+<span id="L1101"><a href="#L1101" aria-label="Line 1101">1101</a> </span>
+<span id="L1102"><a href="#L1102" aria-label="Line 1102">1102</a> 3. **MockProviderRegistry Features**</span>
+<span id="L1103"><a href="#L1103" aria-label="Line 1103">1103</a>   - In-memory backend registration/retrieval</span>
+<span id="L1104"><a href="#L1104" aria-label="Line 1104">1104</a>   - In-memory persona payload registration/retrieval</span>
+<span id="L1105"><a href="#L1105" aria-label="Line 1105">1105</a>   - In-memory cluster payload registration/retrieval</span>
+<span id="L1106"><a href="#L1106" aria-label="Line 1106">1106</a>   - Compatibility alias: `register(...)` delegates to `register_backend(...)`</span>
+<span id="L1107"><a href="#L1107" aria-label="Line 1107">1107</a> </span>
+<span id="L1108"><a href="#L1108" aria-label="Line 1108">1108</a> 4. **MockExecutionEngine Features**</span>
+<span id="L1109"><a href="#L1109" aria-label="Line 1109">1109</a>   - Wraps `SyncExecutionEngine` behavior with a `MockProviderRegistry` by default</span>
+<span id="L1110"><a href="#L1110" aria-label="Line 1110">1110</a>   - Helper registration methods for quickly wiring mock backends in tests</span>
+<span id="L1111"><a href="#L1111" aria-label="Line 1111">1111</a> </span>
+<span id="L1112"><a href="#L1112" aria-label="Line 1112">1112</a> 5. **Public API Exports**</span>
+<span id="L1113"><a href="#L1113" aria-label="Line 1113">1113</a>   - Updated `chord/execution/__init__.py` exports:</span>
+<span id="L1114"><a href="#L1114" aria-label="Line 1114">1114</a>     - `MockProviderBackend`</span>
+<span id="L1115"><a href="#L1115" aria-label="Line 1115">1115</a>     - `MockProviderRegistry`</span>
+<span id="L1116"><a href="#L1116" aria-label="Line 1116">1116</a>     - `MockExecutionEngine`</span>
+<span id="L1117"><a href="#L1117" aria-label="Line 1117">1117</a> </span>
+<span id="L1118"><a href="#L1118" aria-label="Line 1118">1118</a> **Test Coverage**:</span>
+<span id="L1119"><a href="#L1119" aria-label="Line 1119">1119</a> - Added `tests/unit/test_mock_execution_engine.py` with 8 tests:</span>
+<span id="L1120"><a href="#L1120" aria-label="Line 1120">1120</a>   - backend behavior + failure modes + call tracking</span>
+<span id="L1121"><a href="#L1121" aria-label="Line 1121">1121</a>   - registry payload/backend lookups</span>
+<span id="L1122"><a href="#L1122" aria-label="Line 1122">1122</a>   - mock engine execution path and interface compliance</span>
+<span id="L1123"><a href="#L1123" aria-label="Line 1123">1123</a> </span>
+<span id="L1124"><a href="#L1124" aria-label="Line 1124">1124</a> **Validation**:</span>
+<span id="L1125"><a href="#L1125" aria-label="Line 1125">1125</a> ```</span>
+<span id="L1126"><a href="#L1126" aria-label="Line 1126">1126</a> .venv/bin/python -m unittest tests.unit.test_mock_execution_engine -v</span>
+<span id="L1127"><a href="#L1127" aria-label="Line 1127">1127</a> Output: Ran 8 tests ... OK</span>
+<span id="L1128"><a href="#L1128" aria-label="Line 1128">1128</a> ```</span>
+<span id="L1129"><a href="#L1129" aria-label="Line 1129">1129</a> </span>
+<span id="L1130"><a href="#L1130" aria-label="Line 1130">1130</a> ---</span>
+<span id="L1131"><a href="#L1131" aria-label="Line 1131">1131</a> </span>
+<span id="L1132"><a href="#L1132" aria-label="Line 1132">1132</a> ## Task 6.15 — ExecutionEngineFactory</span>
+<span id="L1133"><a href="#L1133" aria-label="Line 1133">1133</a> </span>
+<span id="L1134"><a href="#L1134" aria-label="Line 1134">1134</a> **Status**: ✅ COMPLETED  </span>
+<span id="L1135"><a href="#L1135" aria-label="Line 1135">1135</a> **Date**: March 27, 2026 (Post-6.14)  </span>
+<span id="L1136"><a href="#L1136" aria-label="Line 1136">1136</a> </span>
+<span id="L1137"><a href="#L1137" aria-label="Line 1137">1137</a> **Objective**: Provide a centralized factory for selecting execution engines by mode.</span>
+<span id="L1138"><a href="#L1138" aria-label="Line 1138">1138</a> </span>
+<span id="L1139"><a href="#L1139" aria-label="Line 1139">1139</a> **Implementation Summary**:</span>
+<span id="L1140"><a href="#L1140" aria-label="Line 1140">1140</a> </span>
+<span id="L1141"><a href="#L1141" aria-label="Line 1141">1141</a> 1. **New Factory Module** (`chord/execution/factory.py`)</span>
+<span id="L1142"><a href="#L1142" aria-label="Line 1142">1142</a>   - Added `ExecutionEngineFactory` with:</span>
+<span id="L1143"><a href="#L1143" aria-label="Line 1143">1143</a>   - `create(mode: str, *, registry: ProviderRegistry | None = None, fail_fast: bool = False) -&gt; ExecutionEngine`</span>
+<span id="L1144"><a href="#L1144" aria-label="Line 1144">1144</a> </span>
+<span id="L1145"><a href="#L1145" aria-label="Line 1145">1145</a> 2. **Mode Behavior**</span>
+<span id="L1146"><a href="#L1146" aria-label="Line 1146">1146</a>   - `sync`:</span>
+<span id="L1147"><a href="#L1147" aria-label="Line 1147">1147</a>     - returns `SyncExecutionEngine`</span>
+<span id="L1148"><a href="#L1148" aria-label="Line 1148">1148</a>     - requires `registry`</span>
+<span id="L1149"><a href="#L1149" aria-label="Line 1149">1149</a>   - `mock`:</span>
+<span id="L1150"><a href="#L1150" aria-label="Line 1150">1150</a>     - returns `MockExecutionEngine`</span>
+<span id="L1151"><a href="#L1151" aria-label="Line 1151">1151</a>     - accepts optional `MockProviderRegistry`</span>
+<span id="L1152"><a href="#L1152" aria-label="Line 1152">1152</a>   - `async`:</span>
+<span id="L1153"><a href="#L1153" aria-label="Line 1153">1153</a>     - reserved for future implementation (`NotImplementedError`)</span>
+<span id="L1154"><a href="#L1154" aria-label="Line 1154">1154</a>   - `distributed`:</span>
+<span id="L1155"><a href="#L1155" aria-label="Line 1155">1155</a>     - reserved for future implementation (`NotImplementedError`)</span>
+<span id="L1156"><a href="#L1156" aria-label="Line 1156">1156</a> </span>
+<span id="L1157"><a href="#L1157" aria-label="Line 1157">1157</a> 3. **Validation Rules**</span>
+<span id="L1158"><a href="#L1158" aria-label="Line 1158">1158</a>   - Unknown mode raises `ValueError` with supported-mode hint</span>
+<span id="L1159"><a href="#L1159" aria-label="Line 1159">1159</a>   - `sync` without registry raises `ValueError`</span>
+<span id="L1160"><a href="#L1160" aria-label="Line 1160">1160</a>   - `mock` with non-mock registry raises `TypeError`</span>
+<span id="L1161"><a href="#L1161" aria-label="Line 1161">1161</a> </span>
+<span id="L1162"><a href="#L1162" aria-label="Line 1162">1162</a> 4. **Public API Exports**</span>
+<span id="L1163"><a href="#L1163" aria-label="Line 1163">1163</a>   - Updated `chord/execution/__init__.py` to export `ExecutionEngineFactory`</span>
+<span id="L1164"><a href="#L1164" aria-label="Line 1164">1164</a> </span>
+<span id="L1165"><a href="#L1165" aria-label="Line 1165">1165</a> 5. **Test Coverage**</span>
+<span id="L1166"><a href="#L1166" aria-label="Line 1166">1166</a>   - Added `tests/unit/test_execution_engine_factory.py` with 8 tests:</span>
+<span id="L1167"><a href="#L1167" aria-label="Line 1167">1167</a>     - sync mode requires registry</span>
+<span id="L1168"><a href="#L1168" aria-label="Line 1168">1168</a>     - sync mode returns `SyncExecutionEngine`</span>
+<span id="L1169"><a href="#L1169" aria-label="Line 1169">1169</a>     - mock mode returns `MockExecutionEngine` (with/without provided mock registry)</span>
+<span id="L1170"><a href="#L1170" aria-label="Line 1170">1170</a>     - async/distributed raise `NotImplementedError`</span>
+<span id="L1171"><a href="#L1171" aria-label="Line 1171">1171</a>     - unknown mode raises `ValueError`</span>
+<span id="L1172"><a href="#L1172" aria-label="Line 1172">1172</a>     - mock mode with non-mock registry raises `TypeError`</span>
+<span id="L1173"><a href="#L1173" aria-label="Line 1173">1173</a> </span>
+<span id="L1174"><a href="#L1174" aria-label="Line 1174">1174</a> **Follow-up Refactor Completed (6.14/6.15 alignment)**:</span>
+<span id="L1175"><a href="#L1175" aria-label="Line 1175">1175</a> - Refactored execution-related tests to use shared mocks from `chord.execution.mock_engine`</span>
+<span id="L1176"><a href="#L1176" aria-label="Line 1176">1176</a> - Removed duplicated local `MockBackend`/`MockRegistry` classes across unit test modules</span>
+<span id="L1177"><a href="#L1177" aria-label="Line 1177">1177</a> - Added compatibility aliases in shared mocks to preserve existing test call sites (`response`, `return_value`, `fail_message`)</span>
+<span id="L1178"><a href="#L1178" aria-label="Line 1178">1178</a> </span>
+<span id="L1179"><a href="#L1179" aria-label="Line 1179">1179</a> **Validation**:</span>
+<span id="L1180"><a href="#L1180" aria-label="Line 1180">1180</a> ```</span>
+<span id="L1181"><a href="#L1181" aria-label="Line 1181">1181</a> .venv/bin/python -m unittest \</span>
+<span id="L1182"><a href="#L1182" aria-label="Line 1182">1182</a>   tests.unit.test_execution_engine_factory \</span>
+<span id="L1183"><a href="#L1183" aria-label="Line 1183">1183</a>   tests.unit.test_provider_registry \</span>
+<span id="L1184"><a href="#L1184" aria-label="Line 1184">1184</a>   tests.unit.test_sync_execution_engine \</span>
+<span id="L1185"><a href="#L1185" aria-label="Line 1185">1185</a>   tests.unit.test_node_executor \</span>
+<span id="L1186"><a href="#L1186" aria-label="Line 1186">1186</a>   tests.unit.test_trace_context \</span>
+<span id="L1187"><a href="#L1187" aria-label="Line 1187">1187</a>   tests.unit.test_execution_logging \</span>
+<span id="L1188"><a href="#L1188" aria-label="Line 1188">1188</a>   tests.unit.test_signal_manager \</span>
+<span id="L1189"><a href="#L1189" aria-label="Line 1189">1189</a>   tests.unit.test_hook_manager \</span>
+<span id="L1190"><a href="#L1190" aria-label="Line 1190">1190</a>   tests.unit.test_memory_store \</span>
+<span id="L1191"><a href="#L1191" aria-label="Line 1191">1191</a>   tests.unit.test_error_router \</span>
+<span id="L1192"><a href="#L1192" aria-label="Line 1192">1192</a>   tests.unit.test_mock_execution_engine</span>
+<span id="L1193"><a href="#L1193" aria-label="Line 1193">1193</a> Output: Ran 169 tests ... OK</span>
+<span id="L1194"><a href="#L1194" aria-label="Line 1194">1194</a> ```</span>
+<span id="L1195"><a href="#L1195" aria-label="Line 1195">1195</a> </span>
+<span id="L1196"><a href="#L1196" aria-label="Line 1196">1196</a> ---</span>
+<span id="L1197"><a href="#L1197" aria-label="Line 1197">1197</a> </span>
+<span id="L1198"><a href="#L1198" aria-label="Line 1198">1198</a> ## Task 6.16 — End-to-End Execution Tests</span>
+<span id="L1199"><a href="#L1199" aria-label="Line 1199">1199</a> </span>
+<span id="L1200"><a href="#L1200" aria-label="Line 1200">1200</a> **Status**: ✅ COMPLETED  </span>
+<span id="L1201"><a href="#L1201" aria-label="Line 1201">1201</a> **Date**: March 27, 2026 (Post-6.15)  </span>
+<span id="L1202"><a href="#L1202" aria-label="Line 1202">1202</a> </span>
+<span id="L1203"><a href="#L1203" aria-label="Line 1203">1203</a> **Objective**: Add full execution tests using mock runtime components to validate integrated engine behavior.</span>
+<span id="L1204"><a href="#L1204" aria-label="Line 1204">1204</a> </span>
+<span id="L1205"><a href="#L1205" aria-label="Line 1205">1205</a> **Implementation Summary**:</span>
+<span id="L1206"><a href="#L1206" aria-label="Line 1206">1206</a> </span>
+<span id="L1207"><a href="#L1207" aria-label="Line 1207">1207</a> 1. **New E2E Test Module**</span>
+<span id="L1208"><a href="#L1208" aria-label="Line 1208">1208</a>    - Added `tests/unit/test_end_to_end_execution.py`</span>
+<span id="L1209"><a href="#L1209" aria-label="Line 1209">1209</a>    - Uses `MockProviderRegistry` + `MockProviderBackend` to run full `SyncExecutionEngine` flows without real provider dependencies</span>
+<span id="L1210"><a href="#L1210" aria-label="Line 1210">1210</a> </span>
+<span id="L1211"><a href="#L1211" aria-label="Line 1211">1211</a> 2. **Coverage Implemented**</span>
+<span id="L1212"><a href="#L1212" aria-label="Line 1212">1212</a>    - **Node execution**:</span>
+<span id="L1213"><a href="#L1213" aria-label="Line 1213">1213</a>      - Multi-node successful execution path validated</span>
+<span id="L1214"><a href="#L1214" aria-label="Line 1214">1214</a>      - Node outputs captured in final outputs map</span>
+<span id="L1215"><a href="#L1215" aria-label="Line 1215">1215</a>    - **Event routing**:</span>
+<span id="L1216"><a href="#L1216" aria-label="Line 1216">1216</a>      - Route from source node event (`node_completed`) triggers target node execution</span>
+<span id="L1217"><a href="#L1217" aria-label="Line 1217">1217</a>      - `event_route_triggered` event log verified</span>
+<span id="L1218"><a href="#L1218" aria-label="Line 1218">1218</a>    - **Error routing**:</span>
+<span id="L1219"><a href="#L1219" aria-label="Line 1219">1219</a>      - Failing node routed to fallback node through `ErrorRouteIR`</span>
+<span id="L1220"><a href="#L1220" aria-label="Line 1220">1220</a>      - `error_route_taken` event log verified</span>
+<span id="L1221"><a href="#L1221" aria-label="Line 1221">1221</a>    - **Memory semantics**:</span>
+<span id="L1222"><a href="#L1222" aria-label="Line 1222">1222</a>      - End-to-end coverage for `write`, `read`, `update`, `clear`</span>
+<span id="L1223"><a href="#L1223" aria-label="Line 1223">1223</a>      - Final memory state and memory log actions validated</span>
+<span id="L1224"><a href="#L1224" aria-label="Line 1224">1224</a>    - **Signals**:</span>
+<span id="L1225"><a href="#L1225" aria-label="Line 1225">1225</a>      - Node and assembly signals emitted and persisted in final `result.signals`</span>
+<span id="L1226"><a href="#L1226" aria-label="Line 1226">1226</a>      - Custom node signal emission path validated</span>
+<span id="L1227"><a href="#L1227" aria-label="Line 1227">1227</a>    - **Metadata propagation**:</span>
+<span id="L1228"><a href="#L1228" aria-label="Line 1228">1228</a>      - `trace_id` propagation from run parameter verified</span>
+<span id="L1229"><a href="#L1229" aria-label="Line 1229">1229</a>      - `execution_id`/`trace_id` presence verified on all structured logs</span>
+<span id="L1230"><a href="#L1230" aria-label="Line 1230">1230</a>    - **Final output contract**:</span>
+<span id="L1231"><a href="#L1231" aria-label="Line 1231">1231</a>      - Verified result shape and field types: `outputs`, `memory`, `logs`, `metadata`, `signals`</span>
+<span id="L1232"><a href="#L1232" aria-label="Line 1232">1232</a>      - Verified metadata contains required execution fields</span>
+<span id="L1233"><a href="#L1233" aria-label="Line 1233">1233</a> </span>
+<span id="L1234"><a href="#L1234" aria-label="Line 1234">1234</a> 3. **Tests Added**</span>
+<span id="L1235"><a href="#L1235" aria-label="Line 1235">1235</a>    - `test_node_execution_and_final_output_contract`</span>
+<span id="L1236"><a href="#L1236" aria-label="Line 1236">1236</a>    - `test_event_routing_triggers_target_node_execution`</span>
+<span id="L1237"><a href="#L1237" aria-label="Line 1237">1237</a>    - `test_error_routing_executes_fallback_node`</span>
+<span id="L1238"><a href="#L1238" aria-label="Line 1238">1238</a>    - `test_memory_semantics_read_write_update_clear`</span>
+<span id="L1239"><a href="#L1239" aria-label="Line 1239">1239</a>    - `test_signals_and_metadata_propagation`</span>
+<span id="L1240"><a href="#L1240" aria-label="Line 1240">1240</a> </span>
+<span id="L1241"><a href="#L1241" aria-label="Line 1241">1241</a> **Validation**:</span>
+<span id="L1242"><a href="#L1242" aria-label="Line 1242">1242</a> ```</span>
+<span id="L1243"><a href="#L1243" aria-label="Line 1243">1243</a> .venv/bin/python -m unittest tests.unit.test_end_to_end_execution -v</span>
+<span id="L1244"><a href="#L1244" aria-label="Line 1244">1244</a> Output: Ran 5 tests ... OK</span>
+<span id="L1245"><a href="#L1245" aria-label="Line 1245">1245</a> ```</span>
+<span id="L1246"><a href="#L1246" aria-label="Line 1246">1246</a> </span>
+<span id="L1247"><a href="#L1247" aria-label="Line 1247">1247</a> **Regression Validation (with recent factory/mock work)**:</span>
+<span id="L1248"><a href="#L1248" aria-label="Line 1248">1248</a> ```</span>
+<span id="L1249"><a href="#L1249" aria-label="Line 1249">1249</a> .venv/bin/python -m unittest \</span>
+<span id="L1250"><a href="#L1250" aria-label="Line 1250">1250</a>   tests.unit.test_end_to_end_execution \</span>
+<span id="L1251"><a href="#L1251" aria-label="Line 1251">1251</a>   tests.unit.test_execution_engine_factory \</span>
+<span id="L1252"><a href="#L1252" aria-label="Line 1252">1252</a>   tests.unit.test_mock_execution_engine -v</span>
+<span id="L1253"><a href="#L1253" aria-label="Line 1253">1253</a> Output: Ran 21 tests ... OK</span>
+<span id="L1254"><a href="#L1254" aria-label="Line 1254">1254</a> ```</span>
+<span id="L1255"><a href="#L1255" aria-label="Line 1255">1255</a> </span>
+<span id="L1256"><a href="#L1256" aria-label="Line 1256">1256</a> **Full Execution Regression Validation**:</span>
+<span id="L1257"><a href="#L1257" aria-label="Line 1257">1257</a> ```</span>
+<span id="L1258"><a href="#L1258" aria-label="Line 1258">1258</a> .venv/bin/python -m unittest \</span>
+<span id="L1259"><a href="#L1259" aria-label="Line 1259">1259</a>   tests.unit.test_end_to_end_execution \</span>
+<span id="L1260"><a href="#L1260" aria-label="Line 1260">1260</a>   tests.unit.test_execution_engine_factory \</span>
+<span id="L1261"><a href="#L1261" aria-label="Line 1261">1261</a>   tests.unit.test_provider_registry \</span>
+<span id="L1262"><a href="#L1262" aria-label="Line 1262">1262</a>   tests.unit.test_sync_execution_engine \</span>
+<span id="L1263"><a href="#L1263" aria-label="Line 1263">1263</a>   tests.unit.test_node_executor \</span>
+<span id="L1264"><a href="#L1264" aria-label="Line 1264">1264</a>   tests.unit.test_trace_context \</span>
+<span id="L1265"><a href="#L1265" aria-label="Line 1265">1265</a>   tests.unit.test_execution_logging \</span>
+<span id="L1266"><a href="#L1266" aria-label="Line 1266">1266</a>   tests.unit.test_signal_manager \</span>
+<span id="L1267"><a href="#L1267" aria-label="Line 1267">1267</a>   tests.unit.test_hook_manager \</span>
+<span id="L1268"><a href="#L1268" aria-label="Line 1268">1268</a>   tests.unit.test_memory_store \</span>
+<span id="L1269"><a href="#L1269" aria-label="Line 1269">1269</a>   tests.unit.test_error_router \</span>
+<span id="L1270"><a href="#L1270" aria-label="Line 1270">1270</a>   tests.unit.test_mock_execution_engine</span>
+<span id="L1271"><a href="#L1271" aria-label="Line 1271">1271</a> Output: Ran 174 tests ... OK</span>
+<span id="L1272"><a href="#L1272" aria-label="Line 1272">1272</a> ```</span>
+<span id="L1273"><a href="#L1273" aria-label="Line 1273">1273</a> </span>
+<span id="L1274"><a href="#L1274" aria-label="Line 1274">1274</a> ---</span>
+<span id="L1275"><a href="#L1275" aria-label="Line 1275">1275</a> </span>
+<span id="L1276"><a href="#L1276" aria-label="Line 1276">1276</a> ## Pre-Branch 0 Refactor — Runtime/Language Package Split</span>
+<span id="L1277"><a href="#L1277" aria-label="Line 1277">1277</a> </span>
+<span id="L1278"><a href="#L1278" aria-label="Line 1278">1278</a> **Status**: ✅ COMPLETED  </span>
+<span id="L1279"><a href="#L1279" aria-label="Line 1279">1279</a> **Date**: March 28, 2026  </span>
+<span id="L1280"><a href="#L1280" aria-label="Line 1280">1280</a> </span>
+<span id="L1281"><a href="#L1281" aria-label="Line 1281">1281</a> **Objective**: Align product nomenclature and package boundaries:</span>
+<span id="L1282"><a href="#L1282" aria-label="Line 1282">1282</a> - `chord` remains the language package</span>
+<span id="L1283"><a href="#L1283" aria-label="Line 1283">1283</a> - runtime/execution modules move to top-level `chorus` package</span>
+<span id="L1284"><a href="#L1284" aria-label="Line 1284">1284</a> </span>
+<span id="L1285"><a href="#L1285" aria-label="Line 1285">1285</a> ### Scope and Decisions</span>
+<span id="L1286"><a href="#L1286" aria-label="Line 1286">1286</a> </span>
+<span id="L1287"><a href="#L1287" aria-label="Line 1287">1287</a> 1. **Language concerns remained in `chord`**</span>
+<span id="L1288"><a href="#L1288" aria-label="Line 1288">1288</a>   - `chord/parser`</span>
+<span id="L1289"><a href="#L1289" aria-label="Line 1289">1289</a>   - `chord/ir`</span>
+<span id="L1290"><a href="#L1290" aria-label="Line 1290">1290</a>   - `chord/grammar`</span>
+<span id="L1291"><a href="#L1291" aria-label="Line 1291">1291</a> </span>
+<span id="L1292"><a href="#L1292" aria-label="Line 1292">1292</a> 2. **Runtime concerns moved to `chorus`**</span>
+<span id="L1293"><a href="#L1293" aria-label="Line 1293">1293</a>   - New package: `chorus/execution`</span>
+<span id="L1294"><a href="#L1294" aria-label="Line 1294">1294</a>   - Runtime modules copied from `chord/execution` and made canonical under `chorus/execution`</span>
+<span id="L1295"><a href="#L1295" aria-label="Line 1295">1295</a> </span>
+<span id="L1296"><a href="#L1296" aria-label="Line 1296">1296</a> 3. **Backward compatibility preserved**</span>
+<span id="L1297"><a href="#L1297" aria-label="Line 1297">1297</a>   - `chord/execution` converted to compatibility shims</span>
+<span id="L1298"><a href="#L1298" aria-label="Line 1298">1298</a>   - Legacy imports now re-export from `chorus.execution.*`</span>
+<span id="L1299"><a href="#L1299" aria-label="Line 1299">1299</a> </span>
+<span id="L1300"><a href="#L1300" aria-label="Line 1300">1300</a> ### Implementation Details</span>
+<span id="L1301"><a href="#L1301" aria-label="Line 1301">1301</a> </span>
+<span id="L1302"><a href="#L1302" aria-label="Line 1302">1302</a> 1. **Created top-level runtime package**</span>
+<span id="L1303"><a href="#L1303" aria-label="Line 1303">1303</a>   - Added `chorus/__init__.py`</span>
+<span id="L1304"><a href="#L1304" aria-label="Line 1304">1304</a>   - Added `chorus/execution/*` modules (engine, sync, routing, memory, signals, hooks, registry, types, factory, mocks)</span>
+<span id="L1305"><a href="#L1305" aria-label="Line 1305">1305</a> </span>
+<span id="L1306"><a href="#L1306" aria-label="Line 1306">1306</a> 2. **Switched runtime imports to canonical package**</span>
+<span id="L1307"><a href="#L1307" aria-label="Line 1307">1307</a>   - Updated runtime module imports to use `chorus.execution.*` internally</span>
+<span id="L1308"><a href="#L1308" aria-label="Line 1308">1308</a>   - Updated unit tests to import runtime modules from `chorus.execution.*`</span>
+<span id="L1309"><a href="#L1309" aria-label="Line 1309">1309</a> </span>
+<span id="L1310"><a href="#L1310" aria-label="Line 1310">1310</a> 3. **Installed compatibility layer**</span>
+<span id="L1311"><a href="#L1311" aria-label="Line 1311">1311</a>   - Replaced concrete implementations in `chord/execution/*.py` with shim re-exports</span>
+<span id="L1312"><a href="#L1312" aria-label="Line 1312">1312</a>   - Replaced `chord/execution/__init__.py` with package-level re-export</span>
+<span id="L1313"><a href="#L1313" aria-label="Line 1313">1313</a> </span>
+<span id="L1314"><a href="#L1314" aria-label="Line 1314">1314</a> ### Validation</span>
+<span id="L1315"><a href="#L1315" aria-label="Line 1315">1315</a> </span>
+<span id="L1316"><a href="#L1316" aria-label="Line 1316">1316</a> **Execution-focused regression suite after migration**:</span>
+<span id="L1317"><a href="#L1317" aria-label="Line 1317">1317</a> ```</span>
+<span id="L1318"><a href="#L1318" aria-label="Line 1318">1318</a> .venv/bin/python -m unittest \</span>
+<span id="L1319"><a href="#L1319" aria-label="Line 1319">1319</a>   tests.unit.test_end_to_end_execution \</span>
+<span id="L1320"><a href="#L1320" aria-label="Line 1320">1320</a>   tests.unit.test_execution_engine_factory \</span>
+<span id="L1321"><a href="#L1321" aria-label="Line 1321">1321</a>   tests.unit.test_provider_registry \</span>
+<span id="L1322"><a href="#L1322" aria-label="Line 1322">1322</a>   tests.unit.test_sync_execution_engine \</span>
+<span id="L1323"><a href="#L1323" aria-label="Line 1323">1323</a>   tests.unit.test_node_executor \</span>
+<span id="L1324"><a href="#L1324" aria-label="Line 1324">1324</a>   tests.unit.test_trace_context \</span>
+<span id="L1325"><a href="#L1325" aria-label="Line 1325">1325</a>   tests.unit.test_execution_logging \</span>
+<span id="L1326"><a href="#L1326" aria-label="Line 1326">1326</a>   tests.unit.test_signal_manager \</span>
+<span id="L1327"><a href="#L1327" aria-label="Line 1327">1327</a>   tests.unit.test_hook_manager \</span>
+<span id="L1328"><a href="#L1328" aria-label="Line 1328">1328</a>   tests.unit.test_memory_store \</span>
+<span id="L1329"><a href="#L1329" aria-label="Line 1329">1329</a>   tests.unit.test_error_router \</span>
+<span id="L1330"><a href="#L1330" aria-label="Line 1330">1330</a>   tests.unit.test_mock_execution_engine</span>
+<span id="L1331"><a href="#L1331" aria-label="Line 1331">1331</a> Output: Ran 174 tests ... OK</span>
+<span id="L1332"><a href="#L1332" aria-label="Line 1332">1332</a> ```</span>
+<span id="L1333"><a href="#L1333" aria-label="Line 1333">1333</a> </span>
+<span id="L1334"><a href="#L1334" aria-label="Line 1334">1334</a> **Import audit**:</span>
+<span id="L1335"><a href="#L1335" aria-label="Line 1335">1335</a> - No remaining active runtime imports from `chord.execution` in code/tests</span>
+<span id="L1336"><a href="#L1336" aria-label="Line 1336">1336</a> - `chord.execution` now acts as a compatibility façade over `chorus.execution`</span>
+<span id="L1337"><a href="#L1337" aria-label="Line 1337">1337</a> </span>
+<span id="L1338"><a href="#L1338" aria-label="Line 1338">1338</a> ### Outcome</span>
+<span id="L1339"><a href="#L1339" aria-label="Line 1339">1339</a> </span>
+<span id="L1340"><a href="#L1340" aria-label="Line 1340">1340</a> The runtime/language split is in place and validated. Branch 0 work (Tasks 7-14) can proceed on top of the new package boundaries with `chorus.execution` as the canonical runtime namespace.</span>
+<span id="L1341"><a href="#L1341" aria-label="Line 1341">1341</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-b246ea7a06d2d193eb03.html#L1">chorais/.fugue/history/BRANCH-0_core-runtime/X0-initial-tasks/X.1-x2-ebnf-ir/2026-03-27-task-6-execution-engine.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-b246ea7a06d2d193eb03&quot;,
+  &quot;title&quot;: &quot;2026-03-27-task-6-execution-engine.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-b246ea7a06d2d193eb03&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b246ea7a06d2d193eb03&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b246ea7a06d2d193eb03&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

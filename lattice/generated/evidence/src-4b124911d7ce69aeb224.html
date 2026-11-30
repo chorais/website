@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-4-V-01-composition-hierarchy-stability-assessment.md — Draft.">
+<title>ECOS-F-4-V-01-composition-hierarchy-stability-assessment.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-4b124911d7ce69aeb224","title":"ECOS-F-4-V-01-composition-hierarchy-stability-assessment.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-4b124911d7ce69aeb224"],"source_passages":[{"source_id":"src-4b124911d7ce69aeb224","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-4b124911d7ce69aeb224","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-4-V-01-composition-hierarchy-stability-assessment.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Submitted for Authority Disposition Review (ECOS-F:4:V-01 Independent Validation Review). Not self-accepted.. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>10a7eae6472bf55ee07ed5b296e900aa45c45e5694a3787a01634585fd339645</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:4:V-01 — D-2 Composition &amp; Hierarchy Stability Assessment</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> ## Status</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Submitted for Authority Disposition Review (ECOS-F:4:V-01 Independent Validation Review). Not self-accepted.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Objective and Method (AC-6, AC-7, AC-8, AC-9)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> The review question: do independently valid records remain valid when composed into realistic object graphs? Passing individual class validation alone is insufficient.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> Two-pronged method:</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> 1. **Static reference-graph analysis** over register `typed_targets` for all realised classes, executed on the isolated session copy (`tmp_v01_graph.py`, `/tmp/ecos-f-4-v01/lattice-copy`). All 42 realised classes were analysed; no sampling.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> 2. **Empirical composite admission testing**: an 8-document composition corpus (`/tmp/ecos-f-4-v01/composite/`) was admitted through the real validator (throwaway driver `cmd/validate/main.go` against the throwaway copy, module `github.com/chorais/lattice`). The repository was untouched.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> ## 2. Typed-Reference Graph Structure (AC-7)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> - Nodes: 42 realised classes. FABRIC-FF-A carries no typed references and stands outside the typed graph by design.</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> - Edge instances (class × field × target): **124**. Distinct directed edges: **98**.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> Edge-form census (124 instances across 74 typed-target fields):</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | Form | Instances |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> |---|---|</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | `RecordReferenceSet` · zero-or-more | 64 |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | `RecordReference` · exactly-one | 38 |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | `RecordReferenceSet` · exactly-one | 6 |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | `RecordReference` · zero-or-more | 11 |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | `RecordReference` · zero-or-one | 3 |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | `RecordReferenceSet` · two-or-more | 2 |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 51 of the 74 typed-target fields are non-`exactly-one`.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ### 2.1 Components</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> The typed-reference graph is **not fully connected** — 4 components over 42 nodes:</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | Component | Size | Membership |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> |---|---|---|</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | C0 | 33 | FA (7, all but FA-LENS), FD (6), FE (3), FF (7), FC (10), plus FB-GOVERNANCE-RECORDS (reached via the FE-HEALTH → FB-GOVERNANCE-RECORDS typed edge) |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | C1 | 6 | FB bridge classes: FB-ALIGNMENT-RECORD, FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS, FB-BRIDGE-LATTICE-AGREEMENT, FB-BRIDGE-PER-LEG-POSTURE-RECORDS, FB-TRUST-EVENT-RECORDS, FB-TRUST-POSTURE-RECORD (linked to other families only through untyped Identifier-bearing references) |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | C2 | 2 | FABRIC-FF-C → FABRIC-FF-B (the ratified FABRIC typed-target surface) |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> | C3 | 1 | FA-LENS (its Vocabulary field is an untyped `RecordReferenceSet`) |</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> FABRIC-FF-A is targeted by 0 edges. This connectivity structure is a property of the ratified register, not a generator defect; recorded as OBS-V-01-A (D-8 §3).</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ### 2.2 Cycles, Self-Loops and Recursion Hazards (AC-9)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> - Self-loops (5): FA-ASSERTION, FA-ENGRAM, FA-RELATIONSHIP, FD-DISCOVERY-CONTEXT-RECORDS, FD-RANKING-SELECTION-RECORDS.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - Multi-node strongly connected components (2): {FA-ENGRAM, FA-RELATIONSHIP, FA-UNDERSTANDING-EVENT} and {FD-DISCOVERY-RESULT-RECORDS, FD-RANKING-SELECTION-RECORDS}. Cross-record cycles are therefore expressible.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> - **Within-document recursion is impossible**: IR-3 prohibits reference embedding inside referenced records. This is enforced (`E-REF-TYPING`) and empirically evidenced — the composite document embedding a referenced record inline was **REJECT**ed.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> - Recursive-hazard verdict: cycles can exist only across records, never within a document; no unbounded in-document recursion path exists.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ### 2.3 Roots, Leaves and Reachability</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - In-degree 0 (nothing references them; 14): FA-LENS, FA-RELATIONSHIP-AGGREGATE, FABRIC-FF-C, FB-BRIDGE-GOVERNANCE-AND-LIFECYCLE-RECORDS, FB-BRIDGE-PER-LEG-POSTURE-RECORDS, FC-DARK-TIER-DELETION-RECORDS, FC-SNAPSHOT-LAYER-RECORDS, FD-DISTRIBUTED-DISCOVERY-RECORDS, FD-RE-EVALUATION-TRIGGER-AND-OUTCOME-RECORDS, FE-AGGREGATE-OBSERVATION-RECORDS, FE-HEALTH-RECORDS, FF-DISSONANCE-CANDIDATE, FF-EVOLUTION-CANDIDATE, FF-MATURITY-CANDIDATE.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> - Out-degree 0 (reference nothing; 11): FA-COLLECTION, FA-LENS, FA-PERSPECTIVE, FABRIC-FF-B, FB-ALIGNMENT-RECORD, FB-BRIDGE-LATTICE-AGREEMENT, FB-GOVERNANCE-RECORDS, FB-TRUST-POSTURE-RECORD, FC-RECOVERY-OUTCOME-RECORDS, FC-RETENTION-ENFORCEMENT-RECORDS, FC-VERIFICATION-GATE-RECORDS.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> These are legitimate root/leaf records: admission is per-record at layer 1, so a record is not required to participate in the typed graph.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> - Reverse reachability: 27 of 42 classes transitively reach FA-ASSERTION; 15 do not (FA-COLLECTION, FA-LENS, FA-PERSPECTIVE, FABRIC-FF-B, FABRIC-FF-C, the 6 FB bridge classes, FC-RECOVERY-OUTCOME, FC-RETENTION-ENFORCEMENT, FC-VERIFICATION-GATE). No orphan-structure defect arises from this: reachability is a domain property of the ratified reference network, not a correctness requirement.</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ### 2.4 Untyped Reference Surfaces (AC-8)</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 9 registered fields are `RecordReference`/`RecordReferenceSet` **without** `typed_targets`, so runtime validation accepts any target class for them:</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> - FA-RELATIONSHIP-AGGREGATE — &quot;Linked Artefact Reference&quot;</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> - FA-LENS — &quot;Vocabulary&quot;</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> - FA-UNDERSTANDING-EVENT — &quot;External Context&quot;</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> - FD-DISCOVERY-CONTEXT-RECORDS — &quot;Root Request&quot;, &quot;Discovery Request Reference&quot;, &quot;Materialisations&quot;</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> - Two further FD classes — &quot;Request Linkage&quot; (3 instances)</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> The validator enforces target restriction only when `len(TypedTargets) &gt; 0` (`validateReference`, gen file L1686–1735). This is register-ratified (the register declares no targets for these fields) and therefore faithful; recorded as OBS-V-01-B (D-8 §3).</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> ## 3. Empirical Composite Verification (AC-6, AC-7, AC-10)</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> Eight documents admitted through the real validator:</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | Document | Composition exercised | Outcome |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> |---|---|---|</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> | comp-assertion / comp-engram / comp-perspective / comp-relationship / comp-understanding-event | Multi-record cross-referenced graphs, including the mutual cycles FA-RELATIONSHIP ↔ FA-ENGRAM and FA-UNDERSTANDING-EVENT ↔ FA-ENGRAM, and multi-hop reference chains | **ADMIT** (6 documents) |</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> | comp-dangling | Reference to a ghost identifier absent from the store | **ADMIT** — layer-1 boundary: schema validation is not governance resolution (ADR-0140 D-5). Recorded as OBS-V-01-D (D-8 §3) |</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> | comp-embedding | Referenced record embedded inline | **REJECT** — `E-REF-TYPING` (IR-3) |</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> | comp-wrong-type | Typed reference to a non-permitted target class | **REJECT** — `E-REF-TYPING` (IR-4) |</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> Compositional verdict: the realised population forms structurally coherent object graphs. Cycle-bearing, multi-hop and self-referential compositions admit correctly; prohibited compositions are rejected with the correct error class.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ### 3.1 Effective-Multiplicity Nuance (AC-8, recorded)</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> `RecordReference` + `zero-or-more` (11 instances) is effectively capped at zero-or-one by type shape: the validator rejects a YAML sequence under `RecordReference` (`E-REF-TYPING`, &quot;reference must be a mapping, got sequence&quot;). `RecordReferenceSet` is the list form. This is faithful to the register&#39;s type vocabulary (the register itself pairs the two types this way) and is recorded as OBS-V-01-C (D-8 §3) so the nuance is visible to future derivation work.</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ## 4. Findings Summary</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> - 0 orphan structures, 0 impossible graphs, 0 unstable compositions, 0 in-document recursive hazards.</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> - 3 observations recorded (graph connectivity structure; untyped reference surfaces; effective multiplicity cap) — all register-ratified properties, none defects.</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> - 1 boundary observation recorded (dangling identifier admitted at layer 1) — designed posture per ADR-0140 D-5, flagged for ECOS-F:5 awareness.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> </span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> ## 5. Acceptance Criteria Dispositions</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | AC | Requirement | Disposition |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> |---|---|---|</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | AC-6 | Composition analysis executed | PASS — empirical 8-document corpus through the real validator |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | AC-7 | Reference-network analysis executed | PASS — full 42-node / 124-edge graph analysis |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> | AC-8 | Hierarchy-construction analysis executed | PASS — components, roots, leaves, untyped surfaces |</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> | AC-9 | Recursive-risk analysis executed | PASS — SCCs and self-loops identified; in-document recursion structurally impossible and empirically rejected |</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> | AC-10 | Findings evidenced | PASS — all findings above carry machine-checkable provenance |</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ## 6. Completion-Statement Contribution</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> Composition and hierarchy stability is established both statically (complete graph analysis) and empirically (live composite admission through the certified validator). This assessment feeds D-8.</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-4b124911d7ce69aeb224.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-4-Domain-Model-Realisation/ECOS-F-4-V-01-composition-hierarchy-stability-assessment.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-4b124911d7ce69aeb224&quot;,
+  &quot;title&quot;: &quot;ECOS-F-4-V-01-composition-hierarchy-stability-assessment.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-4b124911d7ce69aeb224&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-4b124911d7ce69aeb224&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-4b124911d7ce69aeb224&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

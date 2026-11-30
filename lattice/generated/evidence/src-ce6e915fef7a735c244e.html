@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0123-understanding-model.md — Ratified.">
+<title>ADR-0123-understanding-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-ce6e915fef7a735c244e","title":"ADR-0123-understanding-model.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-ce6e915fef7a735c244e"],"source_passages":[{"source_id":"src-ce6e915fef7a735c244e","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-ce6e915fef7a735c244e","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0123-understanding-model.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>29cc9aa93f0ae3a83e547054d4db0ff5bc518eae6df509d90d6b15ed79ede440</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> ADR-0123</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> Understanding Model</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Status: Ratified</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a>  Date: 2026-11-11</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Category: Knowledge Fabric Architecture — Understanding Model</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Depends On: ADR-0115 (Knowledge Ontology and Stewardship Foundations); ADR-0116 (Knowledge Assertion Model); ADR-0117 (Fact Status and Behaviour Profiles); ADR-0118 (Relationship Model); ADR-0119 (Relationship Vocabulary); ADR-0120 (Relationship Storage Representation); ADR-0121 (Perspective and Lens Registry Model); ADR-0122 (Engram Model)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Blocks: None (authorises CAND-0126, CAND-0130, CAND-0137; concept-grade consumption by CAND-0143 and CAND-0144)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Source Candidate: .fugue/work/adr-candidates/CAND-0124-understanding-model.md</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Ratification: ECOS-F Architecture Authority Disposition — ACCEPTED (2026-11-11)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Numbering: Promoted as ADR-0123 under ratification-order corpus numbering; candidate/corpus offset accepted (see Numbering Note)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Evidence basis (by reference):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>     - ECOS-F ADR-0123 Authority Disposition (ECOS-F Architecture Authority, 2026-11-11) — ratifying act; disposition ACCEPTED; ADR Status RATIFIED; promotion authorised as ADR-0123; authority findings A-01…A-12 satisfied with no ratification-blocking, promotion-impacting or dependency-impacting findings; F5-OQ1 recorded Resolved by the Singular Attribution Rule, F6-OQ1 and F6-OQ2 partially resolved at responsibility grade with the remainder routed to CAND-0126, F6-OQ3 recorded Resolved as working taxonomy, F6-OQ4 routed to CAND-0126; numbering policy reaffirmed (CAND-0124 → ADR-0123 accepted and intentional)</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - `.fugue/work/adr-candidates/CAND-0124-understanding-model-quality-review.md` (quality assessment: 49/50 PASS; DR-01 PASS; no anti-pattern instances AP-01…AP-10; no Critical/Major findings; Minor finding F-1 (Output Engram field ambiguity under Abort) remediated during authoring before review close; Observations O-1…O-4 recorded)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - `.fugue/work/adr-candidates/CAND-0124-understanding-model-readiness-determination.md` (readiness determination: Category C — Ready For Ratification; all determination questions D-01…D-12 satisfied; disposition recommendation Recommend Ratification; promotion target ADR-0123 confirmed; successor guidance recorded for CAND-0126 and CAND-0137)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - `docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md` (ratified root — RegistryHub owns canonical definitions; Lattice owns knowledge; Synaptic owns meaning between knowledge; Governance determines acceptance; Understanding operates at the Lattice layer)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - `docs/adr/ADR-0116-knowledge-assertion-model.md` (ratified — Assertions are canonical knowledge; Understanding never creates authoritative facts; One Assertion, Many Interpretations realised by interpretation, not mutation)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - `docs/adr/ADR-0117-fact-status-and-behaviour-profiles.md` (ratified — Fact Status belongs to knowledge; confidence classes consumed as selection-only references by execution)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `docs/adr/ADR-0118-relationship-model.md` (ratified — Relationships are independent artefacts; engram-level relationship abstraction remains Synaptic-owned; understanding never mutates relationships)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `docs/adr/ADR-0119-relationship-vocabulary.md` (ratified — Registry owns meaning; lens vocabulary configuration resolves through the registry; execution consumes, never extends)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `docs/adr/ADR-0120-relationship-storage-representation.md` (ratified — storage represents, never defines; canonical records authoritative under all materialisation strategies)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>     - `docs/adr/ADR-0121-perspective-and-lens-registry-model.md` (ratified — Perspective = Why, Lens = How; composition ordering forms part of the deterministic definition of understanding; composition modes Additive/Override/Merge/Protected as governance controls; lens governance fields (inheritable/composable/restricted/protected); conflict model classes and resolution modes ratified declaratively with execution routed to CAND-0124; knowledge preservation principle; constraint accumulation; lens reuse + composition as sole reuse mechanism, structural perspective inheritance not ratified; immutable lens versions, six-state lifecycle, historical reproducibility, separate evolution tracks; F4-OQ2 lens execution flows closed; F4-OQ4 Paradigm and F4-FC4 Chord deliberately deferred)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>     - `docs/adr/ADR-0122-engram-model.md` (ratified — Engram = What Is Understood; the Engram is the ratified output artefact of Understanding Events; exactly-one-perspective when attributed, may-exist-without; Perspective Contributors as provenance, never ownership; version-recording obligations — lens chain and versions, perspective version, Understanding Event record — are Engram responsibilities consuming execution records; reconstructability classes Rebuildable/Partially Rebuildable/Non-Rebuildable and provenance states Full/Partial/Unavailable ratified; evolution = Understanding Event, not aggregation; Evolved From replaces Merged From; challenge separation and no-auto-invalidation; replay execution routed to CAND-0124, replay authorisation to CAND-0126; F5-OQ1 composite perspective attribution routed to CAND-0124; F5-OQ3/OQ4/OQ5 routed to CAND-0126)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>     - `.fugue/work/adr-candidates/CAND-0123-engram-model-readiness-determination.md` (Output 6 Successor Guidance to CAND-0124: Understanding Event Consumption — one event consumes Assertions/Relationships/Engrams by reference and produces exactly one resulting Engram; Reconstructability Classes; Version Recording Obligations; Engram Evolution Rules; No-Auto-Invalidation Requirements; Replay Boundaries — execution owned here, authorisation owned by CAND-0126; F5-OQ1 ownership assigned here with the bar that inheritance-like resolutions are barred)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>     - `.fugue/work/adr-extraction/ECOS-F-01-adr-candidate-register.md` (CAND-0124 entry — scope: Synthesis primary, Lattice/Synaptic/RegistryHub/Governance/AI-provider layer; confidence grades: settled — process boundary, goal requirement, provider distinction, candidate promotion, governance bounds, event determinism, human attribution, flow types; Open — F6-OQ1 Reasoning Goal data model, F6-OQ2 Understanding Strategy semantics, F6-OQ3 determinism taxonomy, F6-OQ4 replay governance; Future — F6-FC1…FC8; execution flows Direct/Serial/Parallel/Federated/Engram Rehydration/Hybrid with F4-OQ2 closed; Understanding Input contract fixing the Pathfinder→Synthesis boundary)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     - `.fugue/work/adr-extraction/ECOS-F-02-adr-clustering.md` (Understanding family assignment; keep-independent rulings)</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>     - `.fugue/work/adr-extraction/ECOS-F-03-adr-dependency-graph.md` (CAND-0124 dependencies on 0115–0122; consumers 0126/0130/0137)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>     - `.fugue/work/adr-extraction/ECOS-F-04-adr-authoring-backlog.md` (Wave 2 positioning; Understanding Architecture sequencing)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>     - `.fugue/work/adr-extraction/ECOS-F-05-architectural-understanding-review.md` (review record; provisional-position calibrations)</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/understanding-model.md` (F:6 primary source — §2 foundational principle (Understanding = Reasoning Applied To Knowledge; Engrams = What Was Understood); §3/F:6.1 Understanding is a governable reasoning process, Understanding Is Not list; §4 inputs incl. External Context, Knowledge and Context separate, context never automatically converted into Assertions (F:6.4); §5 Perspectives required; §6 lens chains contribute filtering/weighting/vocabulary/classification/significance; §7/F:6.2 explicit Reasoning Goal required, goal = What; §8 Understanding Strategies, strategy = How; §9 Understanding Providers distinct from AI Providers — &quot;Understanding determines what reasoning should occur; AI performs the reasoning&quot;; §10 outputs — Engrams primary, candidate outputs (Assertion/Relationship/Confidence Adjustment/Metadata/Classification Candidates), ownership principle — Understanding does not directly mutate Lattice or Synaptic, &quot;Understanding may propose; owning systems decide&quot;; §11 governance scope and purpose (consistency, replayability, auditability, safety, trust); §12 determinism profiles Strict/Deterministic/Stable/Probabilistic/Exploratory, determinism is a property of the Understanding Event rather than the resulting Engram; §13 Understanding Replay — replay inputs, outcome classes Same/New/Replacement/Branched/Updated, replay is an Understanding concern rather than an Engram concern; §14 Understanding Lineage — lineage sources, partial lineage valid, lineage preserved where practical; §15 human understanding — system-initiated vs human-initiated activities, attribution, human and machine understanding complementary; §16 current model — event combines inputs/perspective/lens chain/goal/strategy/provider and produces Engrams and Understanding Candidates; an Understanding Event is an execution artefact rather than a Registry Artefact; four Registry Artefact classes (Perspective, Lens, Reasoning Goal, Understanding Strategy) inherit the standard Registry model; Reasoning Goal and Understanding Strategy candidate structures; Understanding Providers are not Registry Artefacts — execution capabilities; Personas/Scenas consume Understanding Artefacts from above the Lattice layer, Understanding creates understanding, Personas act upon it; candidate promotion by responsible subsystem; Findings F:6.1–F:6.10; Open Questions F6-OQ1–OQ4; Future Concerns F6-FC1–FC8)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md` (§F:4.4 Lens Composition — ordering significant, &quot;Lens ordering forms part of the deterministic definition of understanding&quot;; composition modes Additive/Override/Merge/Protected considered governance concerns rather than understanding concerns; lens governance fields; §F:4.5 lenses are governed interpretation artefacts — persisted/versioned/governed/shared/composed without becoming Knowledge Artefacts; §F:4.10 Lens Conflict Resolution and Constraint Accumulation — lens conflict is not a knowledge conflict; Knowledge Preservation Principle (a Lens must not remove Knowledge; may prioritise/weight/rank/suppress/hide/promote/deprioritise while structures remain available for future Understanding); five conflict classes (Vocabulary, Significance, Threshold, Relationship Preference, Governance); six resolution modes (Override, Merge, Preserve, Abort, Escalate, Least Privilege with most-restrictive-interpretation semantics); constraint accumulation rather than knowledge filtering; §F:4.11 Compound Lens Data Flow — understanding may execute through multiple Lens execution paths before producing an Engram, not limited to serial processing)</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/engram-model.md` (F:5 — §7/§8 composition as Understanding Event not aggregation, no combinatorial explosion, single resulting engram (F:5.7); §9 perspective provenance vs identity vs contributors; §10 lens provenance Full/Partial/Unavailable; §12 attribution roles; §14 preservation modes and history retention; F:5.2 recursive understanding events)</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-foundations.md` (F:2 stewardship split)</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md` (ontology summary — Understanding = Process; Engram = Persistent understanding trace)</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/synaptic-model.md` (Synaptic relationship stewardship boundaries consumed by execution)</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/distributed-fabric-model.md` (distribution context for federated execution and mesh consistency)</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/operational-model.md` (operational context for execution and provider layering)</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>     - ECOS-F ADR Authoring Commission — CAND-0124 Understanding Model (architect direction, 2026-11-11) — authorising commission; directs the ten required outcomes, immutable constraints from ADR-0121/ADR-0122 (identity pairings, composition-as-reuse, conflict model/execution split, exactly-one-perspective, reconstructability classes), explicit non-goals and AC-01…AC-10; the reviewed ECOS-F extraction package (ECOS-F-01…05) fulfils the analysis-package role for this commission</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> The listed references constitute the evidence basis.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> Numbering Note (authority-recorded): the numbering policy established at</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> ADR-0116 ratification is reaffirmed — corpus numbers follow ratification</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> order, not candidate-reservation order. CAND-0124 is promoted as ADR-0123,</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> accepting the continuing candidate/corpus offset. The optional-track</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> candidate CAND-0116 (Declaration, Storage and Execution Independence — not</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> yet drafted) retains no reserved corpus identifier and shall receive the</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> next available corpus identifier at the time of its ratification.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> ## Status</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> **Ratified** — Accepted by the ECOS-F Architecture Authority on</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> 2026-11-11 (Disposition Outcome: ACCEPTED; ADR Status: RATIFIED; Promotion</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> Status: AUTHORISED as ADR-0123; Effective Date: 2026-11-11). Promoted from</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> `.fugue/work/adr-candidates/CAND-0124-understanding-model.md` per the</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> promotion authorisation. The single Minor quality-review finding (F-1,</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> Output Engram field ambiguity under Abort) was remediated during authoring</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> before review close; no promotion-time editorial applications of</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> architectural substance were outstanding.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> This ADR refines ADR-0121 and ADR-0122, consumes ADR-0116 through</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ADR-0120, and must not redefine assertion canonicality, Fact Status</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ownership, relationship ownership, vocabulary semantics, preference</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> ownership, Engram identity or the storage contract. Successor ADRs</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> (CAND-0126, CAND-0130, CAND-0137, and concept-grade CAND-0143 and</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> CAND-0144) refine this ADR&#39;s Understanding model and must not redefine</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> the Understanding Event model, the Singular Attribution Rule, conflict</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> execution semantics or precedence, the determinism taxonomy, the event</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> lifecycle, or the candidate discipline without an explicit amendment to</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> this record. F6-OQ4 (replay outcome governance), F6-OQ1 detail (Reasoning</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> Goal schema and registry governance) and escalation policy are routed to</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> CAND-0126; no successor may assume their resolution. F6-OQ2&#39;s standard</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> strategy set, F6-FC1…FC8 and the ADR-0121 deferrals (F4-OQ4 Paradigm,</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> F4-FC4 Chord) remain deliberately deferred.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> ## Context</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> The foundation, meaning, storage and interpretation layers are ratified:</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> ```text</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> ADR-0116   Knowledge Assertion Model    — what is known</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ADR-0118   Relationship Model           — how knowledge connects</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> ADR-0119   Relationship Vocabulary      — what connections mean</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> ADR-0120   Relationship Storage         — how connections persist</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> ADR-0121   Perspective and Lens Model   — why and how understanding occurs</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> ADR-0122   Engram Model                 — what is understood</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> ```</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> </span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> ADR-0121 ratifies the interpretive machinery and ADR-0122 ratifies its</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> output artefact. What the architecture still lacks is the execution</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> model between them:</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> ```text</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> Understanding Event</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>     the construct that transforms</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>     knowledge and interpretation inputs</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>     into Engrams</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> ```</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> The primary source is consistent on the core nature:</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> - **Understanding is a governable reasoning process (F:6.1).** It</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   consumes Knowledge, Meaning and Context and applies Perspectives,</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   Lenses and Reasoning Goals to derive interpretation, significance,</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   explanation, prioritisation and synthesis. It never creates Knowledge.</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> - **The Understanding Event is the canonical execution construct.** It</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   combines inputs, Perspective, Lens Chain, Reasoning Goal, Strategy and</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   Provider, and produces Engrams and Understanding Candidates. It is an</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   execution artefact, not a Registry Artefact.</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> - **Understanding proposes; owning systems decide (F:6.6).** Execution</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   never directly mutates Lattice or Synaptic; all cross-layer effects</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   are produced as candidates subject to acceptance by the owning</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   subsystem.</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> What the source leaves unresolved — and what this ADR must decide — is</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> the execution semantics of the event: how lens chains and conflicts</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> execute, how composite perspective participation is attributed</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> (F5-OQ1), the determinism and replay contract, the event lifecycle, and</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> the disposition of the Understanding-side open questions (F6-OQ1…OQ4).</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> ## Problem Statement</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> The Knowledge Fabric possesses ratified models for knowledge, meaning,</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> storage, interpretation configuration and the understanding artefact,</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> but no ratified answer to:</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> ```text</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> How does understanding actually occur?</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> </span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> What is an Understanding Event</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> and what are its inputs, outputs and boundaries?</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> How do lens chains execute, in what order,</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> and with what conflict semantics?</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> How is understanding attributed when</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> multiple perspectives participate?</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> </span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> When is a replay valid and what must match?</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> </span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> How do Understanding Events begin, complete,</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> supersede and retire?</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> </span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> Who owns understanding execution, and where do</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> governance mechanics begin?</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> ```</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> Until these are answered, ADR-0122&#39;s replay and version-recording</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> obligations have no execution source, CAND-0126 has no governance</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> control points to govern, and CAND-0130&#39;s Understanding Input contract</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> has no ratified consumer.</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> ## Decision Drivers</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> </span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> ```text</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> DD-1   Understanding is a process, not an</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>        artefact; the artefact form is the</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>        Engram (F:6.1, ontology summary)</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> DD-2   Understanding never creates Knowledge;</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>        it creates interpretation, significance,</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>        explanation, prioritisation, synthesis</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>        (F:6.1 principle)</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> DD-3   Every Understanding Event requires an</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>        explicit Reasoning Goal; different goals</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>        produce different outcomes from identical</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>        inputs (F:6.2)</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> </span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> DD-4   Lens ordering forms part of the</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>        deterministic definition of</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>        understanding (F:4.4)</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> DD-5   Composition is the only sanctioned reuse</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>        mechanism; structural perspective</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>        inheritance is not ratified (ADR-0121)</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> DD-6   Conflict model owned by ADR-0121;</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>        conflict execution owned by CAND-0124</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>        (ADR-0121 ownership split)</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> </span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> DD-7   Understanding may propose; owning</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>        systems decide — no direct mutation of</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>        Lattice or Synaptic (F:6.6)</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> DD-8   Determinism is a property of the</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>        Understanding Event, not the Engram</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>        (F:6.8)</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> </span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> DD-9   Replay execution is an Understanding</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>        concern; replay authorisation is a</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>        governance concern (ADR-0122 D8)</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> </span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> DD-10  F5-OQ1 (composite perspective</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>        attribution) is assigned to this ADR</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>        with the bar that inheritance-like</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>        resolutions are barred (ADR-0122 D3)</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> </span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> DD-11  Exactly-one-perspective when attributed,</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>        may-exist-without, Perspective</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>        Contributors as provenance, and the</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>        reconstructability/provenance classes</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>        must be consumed, not redefined</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>        (ADR-0122)</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> </span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> DD-12  Register grades: process boundary, goal</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>        requirement, provider distinction,</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>        candidate promotion, governance bounds,</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>        event determinism, human attribution and</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>        flow types are settled; Reasoning Goal</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>        and Strategy data models (F6-OQ1/OQ2),</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>        determinism taxonomy (F6-OQ3) and replay</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>        governance (F6-OQ4) are Open</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> DD-13  All Understanding-side open questions</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>        must be explicitly dispositioned, not</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>        silently resolved</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> ```</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> ## Options Considered</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> </span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> ### OC-1 — Understanding As Artefact</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> </span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> Treat Understanding itself as a persisted artefact class alongside</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> Engrams.</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> </span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> Rejected: contradicts DD-1 and F:6.1. Understanding is the process that</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> produces artefacts; the artefact already exists as the ratified Engram</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> (ADR-0122). Modelling the process as an artefact would create a second</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> understanding-bearing artefact class and dilute the ratified</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> Engram identity. See AR-1.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> ### OC-2 — Understanding Event As Registry Artefact</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> </span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> Register Understanding Events as a fifth Registry Artefact class with</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> governed definitions.</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> </span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> Rejected: contradicts the source — an Understanding Event is an</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> execution artefact rather than a Registry Artefact (F:6 §16). Registry</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> Artefacts define reusable behaviour (Perspective, Lens, Reasoning Goal,</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> Understanding Strategy); events are singular executions of that</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> behaviour. Registering executions would conflate definition with</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> occurrence. See AR-2.</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> </span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> ### OC-3 — Implicit Events</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> </span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> Treat understanding as an unrecorded capability — Engrams appear, with</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> provenance fields populated after the fact, but no first-class event</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> identity.</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> </span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> Rejected: starves DD-8, DD-9 and DD-11. ADR-0122&#39;s version-recording</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> obligations require an Understanding Event record on the Engram; without</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> first-class event identity and traceability, replay becomes impossible</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> and historical understanding unreconstructable. See AR-3.</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> ### OC-4 — Multi-Engram Events</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> </span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> Allow a single Understanding Event to produce several Engrams</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> directly, particularly under Preserve-mode intentional divergence.</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> </span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> Rejected: contradicts F:5.7 (composition produces a single resulting</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> engram; no combinatorial explosion) and destabilises the event-to-engram</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> provenance line that ADR-0122&#39;s lineage model depends on. Intentional</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> divergence is realised through branched event lineages and the</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> resulting Engram&#39;s Conflict State, not through one event producing many</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> primary outputs. See AR-4.</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> </span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> ### OC-5 — Provider-Owned Understanding Semantics</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> </span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> Delegate understanding semantics to the Understanding Provider — the</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> provider determines ordering, conflict handling and attribution.</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> </span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> Rejected: contradicts F:6.5 (&quot;Understanding determines what reasoning</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> should occur; AI performs the reasoning&quot;) and DD-5/DD-6. Providers are</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> execution capabilities, not semantic owners; semantics must be</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> architecturally owned so that replay, attribution and conflict behaviour</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> do not vary by provider. See AR-5.</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> </span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> ### OC-6 — Event-Centric Understanding Model (Selected)</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> Define the Understanding Event as the canonical execution construct —</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> an execution artefact with ratified inputs (including External Context</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> as a distinct concern), exactly one primary Engram output plus candidate</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> outputs, singular perspective attribution with contributor provenance,</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> lens-chain execution under constraint accumulation, ratified conflict</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> execution semantics, a determinism-and-replay contract carried on the</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> event, and an execution lifecycle — with registry governance, escalation</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> policy and replay authorisation routed to CAND-0126.</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> </span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> Selected: satisfies DD-1 through DD-13; consumes every ADR-0121/ADR-0122</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> obligation; leaves policy, registry governance and mechanics to their</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> owners.</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> </span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> ## Decision</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> The authority-grade decisions of this ADR are recorded as ten</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> determinations.</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> </span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> ### Determination 1 — Understanding Identity</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> </span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> Understanding is:</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> </span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> ```text</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> Understanding</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> =</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> a governable</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> reasoning process</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> ```</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> and, as an executable concern:</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> </span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> ```text</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> Understanding</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> =</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> a capability of the</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> Lattice layer</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> ```</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> </span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> Classification:</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> </span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> ```text</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> Understanding is:</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>     a process</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>     a capability</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>     governable</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> Understanding is not:</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>     Knowledge</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>     Evidence</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>     a Relationship</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>     a Perspective</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>     a Lens</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a>     an Engram</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> ```</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> </span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> Understanding creates:</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> </span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> ```text</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> Interpretation</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> Significance</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> Explanation</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> Prioritisation</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> Synthesis</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> ```</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> </span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> and never creates:</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> </span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> ```text</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> Knowledge</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> Facts</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> Assertions</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> Fact Status changes</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> ```</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> </span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> The layering is exact:</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> </span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> ```text</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> Perspective    =   Why understanding occurs</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> Lens           =   How understanding is shaped</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> Understanding  =   The process that occurs</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> Engram         =   What was understood</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> ```</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> Grade: **Settled** (register: process boundary; F:6.1, F:6 §2, ontology</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> summary).</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> </span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> ### Determination 2 — Understanding Event Model</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> </span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> The Understanding Event is the canonical execution construct:</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> </span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> ```text</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> Understanding Event</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> =</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> the execution of Understanding</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> over recorded inputs, under</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> recorded interpretation configuration,</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> producing exactly one primary Engram</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> and, where applicable, candidate outputs</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> ```</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> </span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> Rules:</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> </span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> ```text</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> An Understanding Event is an</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> execution artefact, not a</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> Registry Artefact.</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> </span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> Inputs (all recorded):</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> </span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a>     Knowledge Inputs</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>         Assertions</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a>         Relationships</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a>         Existing Engrams</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a>         by reference (ADR-0122)</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> </span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a>     External Context</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>         a distinct input class;</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>         supplemental information</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>         which assists understanding</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>         without becoming Knowledge;</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a>         never automatically converted</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>         into Assertions</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> </span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>     Interpretation Configuration</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>         Perspective (the driving</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>         Perspective, or none)</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>         Lens Chain</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>         Reasoning Goal</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>         Understanding Strategy</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>         Understanding Provider</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> </span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> Outputs:</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> </span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>     exactly one primary Engram</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>     candidate outputs (Assertion,</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>     Relationship, Confidence</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>     Adjustment, Metadata,</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>     Classification Candidates)</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> </span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> Candidate discipline:</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> </span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>     Understanding may propose.</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a>     Owning systems decide.</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> </span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>     Execution never directly</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>     mutates Lattice or Synaptic;</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>     every cross-layer effect is a</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>     candidate subject to</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>     acceptance, governance or</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>     rejection by the owning</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>     subsystem.</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> ```</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> </span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> External Context deserves its own rule, ratified from F:6.4:</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> </span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> ```text</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> Knowledge and Context are</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> separate concerns.</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> </span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> Context participates in</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> understanding without</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> becoming Knowledge.</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> </span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> A work of literature may support</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> an Understanding Event without</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> being decomposed into Assertions.</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> ```</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> </span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> Traceability: the Event is the unit of provenance and replay — every</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> Engram produced by execution records its producing Event (ADR-0122</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> Determination 4), and every Event records the inputs and configuration</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> from which its Engram was derived. Recursive understanding is valid:</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> existing Engrams are legitimate inputs (F:5.2).</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> </span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> Grade: **Settled** (register: goal requirement, candidate promotion,</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> provider distinction; F:6 §4, §7, §10, §16).</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> ### Determination 3 — Perspective and Lens Consumption</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> </span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> Execution consumes ADR-0121&#39;s interpretive machinery exactly:</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> </span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> ```text</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> Lens Chain Execution</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> </span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> lenses execute in declared chain</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> order; ordering is significant and</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> forms part of the deterministic</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> definition of understanding</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> </span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> Composition Ordering</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> </span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> the declared order of a compound</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> lens governs the sequence in which</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> significance, vocabulary, thresholds</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> and relationship preferences apply</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> </span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> Composition Modes</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> </span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> Additive / Override / Merge /</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> Protected are consumed as ratified</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> governance controls over how a lens</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> may participate in a compound lens;</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> they bound execution but are not</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> redefined by it</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> </span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> Lens Governance Fields</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> </span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> inheritable / composable /</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> restricted / protected declarations</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> are consumed as execution</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> constraints; protected portions are</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> immutable during execution</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> </span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> Constraint Accumulation</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> </span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> lens execution is constraint</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> accumulation, not knowledge</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> filtering; knowledge remains stable</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> while interpretation evolves</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> ```</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> </span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> Execution flows. F4-OQ2 is closed; the following flow types are</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> ratified as the execution flow model:</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> </span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> ```text</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> Direct</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> Serial</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> Parallel</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> Federated</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> Engram Rehydration</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> Hybrid</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> ```</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> </span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> Understanding is an accumulation process rather than a single</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> transformation: execution may traverse multiple lens execution paths</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> before producing the Engram (F:4.11). Flow type selection is an</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> Understanding Strategy concern (recorded on the Event for replay);</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> the semantic consequences of each flow type are identical — one primary</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> Engram, one attribution, one conflict record.</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> </span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> Preservation rule, consumed from ADR-0121&#39;s knowledge preservation</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> principle:</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> </span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> ```text</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> A Lens must not remove Knowledge.</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> </span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> Execution may prioritise, weight,</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> rank, suppress, hide, promote or</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> deprioritise knowledge structures.</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> </span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> Assertions, Relationships and</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> Engrams remain available for future</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> Understanding operations.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> </span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> Changing Perspectives never</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> requires Knowledge reconstruction.</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> ```</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> </span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> Grade: **Settled** (register: flow types; ADR-0121 ratified semantics;</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> F:4.4, F:4.10, F:4.11).</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> </span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> ### Determination 4 — Composite Perspective Attribution (F5-OQ1 Resolved)</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> </span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> ADR-0122 routes F5-OQ1 here with the bar that inheritance-like</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> resolutions are barred. Resolved as the **Singular Attribution Rule**:</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> </span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> ```text</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> Every Understanding Event carries</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> exactly one driving Perspective —</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> </span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> the Perspective whose intent owns</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> the event —</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> </span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> or an explicit None.</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> </span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> Composite lens chains never create</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> composite perspective identity.</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> ```</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> </span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> Mechanics:</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> </span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> ```text</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> Attribution is resolved at the</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> Event level, by construction:</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> </span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a>     Driving Perspective</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a>         the single Perspective</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a>         initiating and owning the</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a>         event&#39;s intent; recorded as</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a>         the resulting Engram&#39;s</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a>         Perspective Identity</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> </span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a>     Perspective Contributors</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a>         every Perspective whose</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a>         lenses or configurations</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a>         participate in the event&#39;s</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a>         lens chain, recorded as</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a>         provenance on the resulting</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>         Engram</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> </span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>     None</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a>         a valid driving state for</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>         events with no viewpoint</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>         (reference collections,</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>         accepted knowledge groups);</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a>         contributors may still be</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>         recorded</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> ```</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> </span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> Consequences, all consistent with ratified constraints:</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> </span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> ```text</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> The resulting Engram satisfies</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> exactly-one-perspective when</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> attributed and may-exist-without</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> (ADR-0122) — attribution is</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> singular by construction, so no</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> engram ever carries two owners.</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> </span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> Contributors are provenance,</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> never ownership (ADR-0122) —</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> participating perspectives gain</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> no stewardship of the Engram.</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> </span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> Composition is the only reuse</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> mechanism; multi-perspective</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> participation is expressed by</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> composing lenses from multiple</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> perspectives into one chain under</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> one driving intent — never by</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> inheriting perspective structure</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> (ADR-0121).</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> </span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> Perspective Contributors are</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> distinct from Attribution roles:</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> contributors name perspectives;</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> attribution names responsible</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> actors (ADR-0122 Determination 5).</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> ```</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> </span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> **F5-OQ1 is resolved.** No composite identity, no shared ownership, no</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> inheritance: one driving intent, many recorded contributors.</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> </span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> Grade: **Resolved** (routing owner per ADR-0122; constraints consumed</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> from ADR-0121/ADR-0122).</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> </span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> ### Determination 5 — Conflict Execution</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> </span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> ADR-0121 owns the declarative conflict model; this ADR owns its</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> execution semantics. The five conflict classes (Vocabulary, Significance,</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> Threshold, Relationship Preference, Governance) execute through the six</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> ratified resolution modes:</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> </span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> ```text</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> Override</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> </span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> the later lens in chain order</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> replaces the earlier lens&#39;s</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> conflicting behaviour;</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> execution continues with the</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> later configuration</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> </span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> Merge</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> </span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> behaviour is combined under the</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> conflict rules declared for the</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> field class; the resulting state</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> is deterministic for a given</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> chain and input</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> </span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> Preserve</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> </span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> both outcomes remain visible;</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> intentional divergence is</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> permitted and recorded;</span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> suitable for competing</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> perspectives, governance</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> reviews and cognitive</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> dissonance analysis</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> </span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a> Abort</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> </span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> execution stops; the event</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> completes without an Engram;</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> the conflict requires</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> intervention before re-execution</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> </span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> Escalate</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a> </span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a> understanding continues; the</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> conflict is recorded on the</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> event and on the resulting</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a> Engram&#39;s Conflict State;</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> governance or human review</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> may be required</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> </span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> Least Privilege</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> </span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> the most restrictive</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> interpretation is selected</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> (for example, the higher</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> confidence threshold wins);</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> the expected default posture</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> for security, governance and</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> compliance scenarios</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a> ```</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> </span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a> Execution order and precedence:</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a> </span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a> ```text</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a> Field-level resolution</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a> </span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a> conflicts are resolved within a</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a> lens&#39;s configuration using the</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> lens&#39;s declared resolution modes,</span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a> in lens chain order</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a> </span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a> Composition-level precedence</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> </span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a> where lens-level resolutions</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a> themselves conflict, the compound</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a> lens&#39;s declared composition mode</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a> governs how they combine —</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a> composition mode takes precedence</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a> over field-level mode when both</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a> apply to the same conflict</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a> </span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a> Chain order</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a> </span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a> all resolution is deterministic</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a> given the recorded chain, its</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a> ordering, the lenses&#39; versions and</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a> the declared modes</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a> ```</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a> </span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a> Governance conflicts execute under a strict rule:</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a> </span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> ```text</span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> Protected lens portions are</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a> immutable during execution.</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a> </span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a> A Governance-class conflict</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a> (Composable versus Protected)</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a> resolves only through Abort or</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a> Escalate as declared by lens</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a> governance; it can never resolve</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a> by overriding the protection.</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a> </span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a> Protection is enforced by</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a> execution, not negotiated by it.</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a> ```</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a> </span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a> Outcome production:</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a> </span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> ```text</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> Conflict outcomes are recorded —</span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> on the Event&#39;s conflict record and,</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a> where an Engram is produced, on the</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a> Engram&#39;s Conflict State (ADR-0122</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a> Determination 5).</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> </span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> Conflict execution never directly</span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> alters Fact Status, Confidence,</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> Relationship Acceptance State or</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a> Relationship semantics (ADR-0117,</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a> ADR-0118, ADR-0121 knowledge</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a> preservation principle).</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a> </span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> Where divergence is intentional and</span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> distinct understandings are required,</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a> each understanding is produced by its</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a> own event lineage (branched events),</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a> never by one event emitting multiple</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a> primary Engrams.</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a> ```</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> </span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> Escalation policy — who reviews, when, and with what authority — is</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a> explicitly out of scope and routed to CAND-0126.</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a> </span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a> Grade: **Settled** for execution semantics (ADR-0121 modes and classes</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a> consumed; F:4.10); **routed** for escalation policy (→ CAND-0126).</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> </span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a> ### Determination 6 — Understanding Event Structure</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a> </span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> The Event carries the following representation responsibilities. This is</span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> a responsibility-grade model: it defines what an Event must be able to</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> account for, not storage technology.</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a> </span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a> ```text</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a> Identity                  unique event identifier</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a> </span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a> Driving Perspective       the owning Perspective, or None,</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a>                           with its version</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a> </span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a> Perspective Contributors  participating perspectives,</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a>                           provenance only</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a> </span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a> Lens Chain                the applied lenses with the</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a>                           version and declared position</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a>                           of each, and the compound</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a>                           composition mode where</span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a>                           applicable</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a> </span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> Reasoning Goal            the goal and its version</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> </span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a> Understanding Strategy    the strategy and its version</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> </span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> Understanding Provider    the provider and its relevant</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a>                           versions (including underlying</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a>                           model versions where applicable)</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a> </span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> Input Knowledge           references to the Assertions,</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a>                           Relationships and Engrams</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a>                           consumed</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a> </span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a> External Context          references to the contextual</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a>                           sources consumed — recorded as</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a>                           context, never as Knowledge</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> </span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> Input State Reference     the knowledge-state reference</span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a>                           against which execution occurred</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> </span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a> Conflict Record           conflicts encountered, classes,</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a>                           modes applied and outcomes</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a> </span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a> Output Engram             reference to the primary</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a>                           resulting Engram; absent</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a>                           when the event completes</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a>                           without one under Abort</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a>                           (Determination 5, 8)</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a> </span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a> Candidate Outputs         references to candidates produced</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a> </span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a> Determinism Profile       the determinism profile under</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a>                           which the event executed</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a> </span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a> Provenance                origin class of the event</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a>                           (for example: System Initiated,</span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a>                           Human Initiated, Persona</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a>                           Requested, Replay)</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a> </span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> Attribution               responsible actors: Requested By,</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a>                           Executed By, Reviewed By,</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a>                           Approved By — every event should</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a>                           be attributable</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a> </span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a> Replay Metadata           the record required to attempt</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a>                           replay (Determination 7)</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a> </span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a> Lifecycle                 event lifecycle state</span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a>                           (Determination 8)</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a> </span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a> Metadata                  extension point</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a> ```</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a> </span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a> Registry relationships:</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a> </span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a> ```text</span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a> Four Registry Artefact classes</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a> participate in execution and are</span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a> consumed, not redefined:</span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a> </span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a>     Perspective    (ADR-0121)</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a>     Lens           (ADR-0121)</span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a>     Reasoning Goal (this ADR)</span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a>     Understanding Strategy (this ADR)</span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a> </span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a> All inherit the standard Registry</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a> model — identity, versioning,</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a> governance, lifecycle, activation,</span>
+<span id="L851"><a href="#L851" aria-label="Line 851">851</a> scope, lineage, ownership,</span>
+<span id="L852"><a href="#L852" aria-label="Line 852">852</a> provenance, discovery.</span>
+<span id="L853"><a href="#L853" aria-label="Line 853">853</a> </span>
+<span id="L854"><a href="#L854" aria-label="Line 854">854</a> Understanding Providers are not</span>
+<span id="L855"><a href="#L855" aria-label="Line 855">855</a> Registry Artefacts. They are</span>
+<span id="L856"><a href="#L856" aria-label="Line 856">856</a> execution capabilities, analogous to</span>
+<span id="L857"><a href="#L857" aria-label="Line 857">857</a> AI Providers; understanding</span>
+<span id="L858"><a href="#L858" aria-label="Line 858">858</a> determines what reasoning should</span>
+<span id="L859"><a href="#L859" aria-label="Line 859">859</a> occur, providers perform it.</span>
+<span id="L860"><a href="#L860" aria-label="Line 860">860</a> ```</span>
+<span id="L861"><a href="#L861" aria-label="Line 861">861</a> </span>
+<span id="L862"><a href="#L862" aria-label="Line 862">862</a> Human participation:</span>
+<span id="L863"><a href="#L863" aria-label="Line 863">863</a> </span>
+<span id="L864"><a href="#L864" aria-label="Line 864">864</a> ```text</span>
+<span id="L865"><a href="#L865" aria-label="Line 865">865</a> System-initiated activities</span>
+<span id="L866"><a href="#L866" aria-label="Line 866">866</a>     human review, human validation</span>
+<span id="L867"><a href="#L867" aria-label="Line 867">867</a> </span>
+<span id="L868"><a href="#L868" aria-label="Line 868">868</a> Human-initiated activities</span>
+<span id="L869"><a href="#L869" aria-label="Line 869">869</a>     human declaration, human</span>
+<span id="L870"><a href="#L870" aria-label="Line 870">870</a>     override, human curation</span>
+<span id="L871"><a href="#L871" aria-label="Line 871">871</a> </span>
+<span id="L872"><a href="#L872" aria-label="Line 872">872</a> Human and machine understanding are</span>
+<span id="L873"><a href="#L873" aria-label="Line 873">873</a> complementary, and participation</span>
+<span id="L874"><a href="#L874" aria-label="Line 874">874</a> remains attributable throughout</span>
+<span id="L875"><a href="#L875" aria-label="Line 875">875</a> (F:6.10).</span>
+<span id="L876"><a href="#L876" aria-label="Line 876">876</a> ```</span>
+<span id="L877"><a href="#L877" aria-label="Line 877">877</a> </span>
+<span id="L878"><a href="#L878" aria-label="Line 878">878</a> Grade: **Settled** for the event structure and the provider distinction</span>
+<span id="L879"><a href="#L879" aria-label="Line 879">879</a> (register grades); **Provisional elevated** for the Reasoning Goal and</span>
+<span id="L880"><a href="#L880" aria-label="Line 880">880</a> Understanding Strategy structures (register: F6-OQ1/OQ2 Open — see</span>
+<span id="L881"><a href="#L881" aria-label="Line 881">881</a> Determination 10 disposition).</span>
+<span id="L882"><a href="#L882" aria-label="Line 882">882</a> </span>
+<span id="L883"><a href="#L883" aria-label="Line 883">883</a> ### Determination 7 — Determinism and Replay</span>
+<span id="L884"><a href="#L884" aria-label="Line 884">884</a> </span>
+<span id="L885"><a href="#L885" aria-label="Line 885">885</a> Determinism is a property of the Understanding Event, recorded on the</span>
+<span id="L886"><a href="#L886" aria-label="Line 886">886</a> Event so consumers know what a replay may guarantee. The candidate</span>
+<span id="L887"><a href="#L887" aria-label="Line 887">887</a> determinism taxonomy is ratified as the working taxonomy:</span>
+<span id="L888"><a href="#L888" aria-label="Line 888">888</a> </span>
+<span id="L889"><a href="#L889" aria-label="Line 889">889</a> ```text</span>
+<span id="L890"><a href="#L890" aria-label="Line 890">890</a> Strict</span>
+<span id="L891"><a href="#L891" aria-label="Line 891">891</a> Deterministic</span>
+<span id="L892"><a href="#L892" aria-label="Line 892">892</a> Stable</span>
+<span id="L893"><a href="#L893" aria-label="Line 893">893</a> Probabilistic</span>
+<span id="L894"><a href="#L894" aria-label="Line 894">894</a> Exploratory</span>
+<span id="L895"><a href="#L895" aria-label="Line 895">895</a> ```</span>
+<span id="L896"><a href="#L896" aria-label="Line 896">896</a> </span>
+<span id="L897"><a href="#L897" aria-label="Line 897">897</a> The taxonomy may be extended only through formal amendment; no successor</span>
+<span id="L898"><a href="#L898" aria-label="Line 898">898</a> may invent profiles outside it without one (F6-OQ3 dispositioned — see</span>
+<span id="L899"><a href="#L899" aria-label="Line 899">899</a> Determination 10).</span>
+<span id="L900"><a href="#L900" aria-label="Line 900">900</a> </span>
+<span id="L901"><a href="#L901" aria-label="Line 901">901</a> Replay is the reconstruction of an Understanding Event using its</span>
+<span id="L902"><a href="#L902" aria-label="Line 902">902</a> recorded replay metadata and the recorded knowledge state. Replay</span>
+<span id="L903"><a href="#L903" aria-label="Line 903">903</a> execution is owned by this ADR&#39;s model; replay authorisation is owned by</span>
+<span id="L904"><a href="#L904" aria-label="Line 904">904</a> CAND-0126 (ADR-0122 Determination 8).</span>
+<span id="L905"><a href="#L905" aria-label="Line 905">905</a> </span>
+<span id="L906"><a href="#L906" aria-label="Line 906">906</a> **Replay validity conditions.** A replay claim is valid only when the</span>
+<span id="L907"><a href="#L907" aria-label="Line 907">907</a> recorded Event permits it:</span>
+<span id="L908"><a href="#L908" aria-label="Line 908">908</a> </span>
+<span id="L909"><a href="#L909" aria-label="Line 909">909</a> ```text</span>
+<span id="L910"><a href="#L910" aria-label="Line 910">910</a> What must match for a faithful replay:</span>
+<span id="L911"><a href="#L911" aria-label="Line 911">911</a> </span>
+<span id="L912"><a href="#L912" aria-label="Line 912">912</a>     the recorded knowledge state</span>
+<span id="L913"><a href="#L913" aria-label="Line 913">913</a>     (or an explicitly declared</span>
+<span id="L914"><a href="#L914" aria-label="Line 914">914</a>     equivalent state)</span>
+<span id="L915"><a href="#L915" aria-label="Line 915">915</a> </span>
+<span id="L916"><a href="#L916" aria-label="Line 916">916</a>     the driving Perspective and its</span>
+<span id="L917"><a href="#L917" aria-label="Line 917">917</a>     recorded version</span>
+<span id="L918"><a href="#L918" aria-label="Line 918">918</a> </span>
+<span id="L919"><a href="#L919" aria-label="Line 919">919</a>     the Lens Chain — exact lenses,</span>
+<span id="L920"><a href="#L920" aria-label="Line 920">920</a>     exact versions, exact ordering,</span>
+<span id="L921"><a href="#L921" aria-label="Line 921">921</a>     exact declared modes</span>
+<span id="L922"><a href="#L922" aria-label="Line 922">922</a> </span>
+<span id="L923"><a href="#L923" aria-label="Line 923">923</a>     the Reasoning Goal and version</span>
+<span id="L924"><a href="#L924" aria-label="Line 924">924</a> </span>
+<span id="L925"><a href="#L925" aria-label="Line 925">925</a>     the Understanding Strategy and</span>
+<span id="L926"><a href="#L926" aria-label="Line 926">926</a>     version</span>
+<span id="L927"><a href="#L927" aria-label="Line 927">927</a> </span>
+<span id="L928"><a href="#L928" aria-label="Line 928">928</a>     the Understanding Provider and</span>
+<span id="L929"><a href="#L929" aria-label="Line 929">929</a>     model versions where the</span>
+<span id="L930"><a href="#L930" aria-label="Line 930">930</a>     determinism profile requires</span>
+<span id="L931"><a href="#L931" aria-label="Line 931">931</a>     them</span>
+<span id="L932"><a href="#L932" aria-label="Line 932">932</a> </span>
+<span id="L933"><a href="#L933" aria-label="Line 933">933</a>     the External Context references</span>
+<span id="L934"><a href="#L934" aria-label="Line 934">934</a>     where context participated</span>
+<span id="L935"><a href="#L935" aria-label="Line 935">935</a> </span>
+<span id="L936"><a href="#L936" aria-label="Line 936">936</a> What invalidates a replay claim:</span>
+<span id="L937"><a href="#L937" aria-label="Line 937">937</a> </span>
+<span id="L938"><a href="#L938" aria-label="Line 938">938</a>     provenance states below Full</span>
+<span id="L939"><a href="#L939" aria-label="Line 939">939</a>     where the event&#39;s determinism</span>
+<span id="L940"><a href="#L940" aria-label="Line 940">940</a>     profile or the resulting Engram&#39;s</span>
+<span id="L941"><a href="#L941" aria-label="Line 941">941</a>     reconstructability class demands</span>
+<span id="L942"><a href="#L942" aria-label="Line 942">942</a>     Full (ADR-0122 Determination 4)</span>
+<span id="L943"><a href="#L943" aria-label="Line 943">943</a> </span>
+<span id="L944"><a href="#L944" aria-label="Line 944">944</a>     drift between the current</span>
+<span id="L945"><a href="#L945" aria-label="Line 945">945</a>     knowledge state and the recorded</span>
+<span id="L946"><a href="#L946" aria-label="Line 946">946</a>     input state, unless the replay</span>
+<span id="L947"><a href="#L947" aria-label="Line 947">947</a>     explicitly targets the recorded</span>
+<span id="L948"><a href="#L948" aria-label="Line 948">948</a>     state</span>
+<span id="L949"><a href="#L949" aria-label="Line 949">949</a> </span>
+<span id="L950"><a href="#L950" aria-label="Line 950">950</a>     unrecorded provider or model</span>
+<span id="L951"><a href="#L951" aria-label="Line 951">951</a>     versions under profiles that</span>
+<span id="L952"><a href="#L952" aria-label="Line 952">952</a>     require them</span>
+<span id="L953"><a href="#L953" aria-label="Line 953">953</a> </span>
+<span id="L954"><a href="#L954" aria-label="Line 954">954</a>     silent gaps — provenance must</span>
+<span id="L955"><a href="#L955" aria-label="Line 955">955</a>     never fail silently (ADR-0122)</span>
+<span id="L956"><a href="#L956" aria-label="Line 956">956</a> ```</span>
+<span id="L957"><a href="#L957" aria-label="Line 957">957</a> </span>
+<span id="L958"><a href="#L958" aria-label="Line 958">958</a> Replay outcome classes are ratified:</span>
+<span id="L959"><a href="#L959" aria-label="Line 959">959</a> </span>
+<span id="L960"><a href="#L960" aria-label="Line 960">960</a> ```text</span>
+<span id="L961"><a href="#L961" aria-label="Line 961">961</a> Same Engram</span>
+<span id="L962"><a href="#L962" aria-label="Line 962">962</a> New Engram</span>
+<span id="L963"><a href="#L963" aria-label="Line 963">963</a> Replacement Engram</span>
+<span id="L964"><a href="#L964" aria-label="Line 964">964</a> Branched Engram</span>
+<span id="L965"><a href="#L965" aria-label="Line 965">965</a> Updated Engram</span>
+<span id="L966"><a href="#L966" aria-label="Line 966">966</a> ```</span>
+<span id="L967"><a href="#L967" aria-label="Line 967">967</a> </span>
+<span id="L968"><a href="#L968" aria-label="Line 968">968</a> Which outcome applies under which conditions is a governance decision</span>
+<span id="L969"><a href="#L969" aria-label="Line 969">969</a> routed to CAND-0126 (F6-OQ4 dispositioned — see Determination 10). A</span>
+<span id="L970"><a href="#L970" aria-label="Line 970">970</a> replay is never an in-place mutation of the original Event or Engram;</span>
+<span id="L971"><a href="#L971" aria-label="Line 971">971</a> outcomes are new lineage events consistent with ADR-0122&#39;s evolution</span>
+<span id="L972"><a href="#L972" aria-label="Line 972">972</a> rules.</span>
+<span id="L973"><a href="#L973" aria-label="Line 973">973</a> </span>
+<span id="L974"><a href="#L974" aria-label="Line 974">974</a> Grade: **Settled** for requirements and validity conditions; **Provisional</span>
+<span id="L975"><a href="#L975" aria-label="Line 975">975</a> elevated** for the determinism taxonomy (recorded elevation);</span>
+<span id="L976"><a href="#L976" aria-label="Line 976">976</a> **routed** for replay outcome governance.</span>
+<span id="L977"><a href="#L977" aria-label="Line 977">977</a> </span>
+<span id="L978"><a href="#L978" aria-label="Line 978">978</a> ### Determination 8 — Understanding Event Lifecycle</span>
+<span id="L979"><a href="#L979" aria-label="Line 979">979</a> </span>
+<span id="L980"><a href="#L980" aria-label="Line 980">980</a> Events possess a lifecycle distinct from, and coordinated with, the</span>
+<span id="L981"><a href="#L981" aria-label="Line 981">981</a> Engram lifecycle (ADR-0122 Determination 6):</span>
+<span id="L982"><a href="#L982" aria-label="Line 982">982</a> </span>
+<span id="L983"><a href="#L983" aria-label="Line 983">983</a> ```text</span>
+<span id="L984"><a href="#L984" aria-label="Line 984">984</a> Created      the event is defined; inputs and</span>
+<span id="L985"><a href="#L985" aria-label="Line 985">985</a>              configuration are recorded</span>
+<span id="L986"><a href="#L986" aria-label="Line 986">986</a> </span>
+<span id="L987"><a href="#L987" aria-label="Line 987">987</a> Executing    lens chain execution is in progress</span>
+<span id="L988"><a href="#L988" aria-label="Line 988">988</a> </span>
+<span id="L989"><a href="#L989" aria-label="Line 989">989</a> Completed    the event produced its primary Engram</span>
+<span id="L990"><a href="#L990" aria-label="Line 990">990</a>              (or completed without one under</span>
+<span id="L991"><a href="#L991" aria-label="Line 991">991</a>              Abort); the record is complete and</span>
+<span id="L992"><a href="#L992" aria-label="Line 992">992</a>              immutable as a historical record</span>
+<span id="L993"><a href="#L993" aria-label="Line 993">993</a> </span>
+<span id="L994"><a href="#L994" aria-label="Line 994">994</a> Failed       execution could not complete; the</span>
+<span id="L995"><a href="#L995" aria-label="Line 995">995</a>              failure and its point are recorded</span>
+<span id="L996"><a href="#L996" aria-label="Line 996">996</a> </span>
+<span id="L997"><a href="#L997" aria-label="Line 997">997</a> Superseded   a later event lineage replaces this</span>
+<span id="L998"><a href="#L998" aria-label="Line 998">998</a>              event&#39;s standing as the current</span>
+<span id="L999"><a href="#L999" aria-label="Line 999">999</a>              understanding of its subject; the</span>
+<span id="L1000"><a href="#L1000" aria-label="Line 1000">1000</a>              superseded event remains a valid</span>
+<span id="L1001"><a href="#L1001" aria-label="Line 1001">1001</a>              lineage source</span>
+<span id="L1002"><a href="#L1002" aria-label="Line 1002">1002</a> </span>
+<span id="L1003"><a href="#L1003" aria-label="Line 1003">1003</a> Archived     the event record is retained but no</span>
+<span id="L1004"><a href="#L1004" aria-label="Line 1004">1004</a>              longer active</span>
+<span id="L1005"><a href="#L1005" aria-label="Line 1005">1005</a> </span>
+<span id="L1006"><a href="#L1006" aria-label="Line 1006">1006</a> Retired      terminal historical state</span>
+<span id="L1007"><a href="#L1007" aria-label="Line 1007">1007</a> ```</span>
+<span id="L1008"><a href="#L1008" aria-label="Line 1008">1008</a> </span>
+<span id="L1009"><a href="#L1009" aria-label="Line 1009">1009</a> Rules:</span>
+<span id="L1010"><a href="#L1010" aria-label="Line 1010">1010</a> </span>
+<span id="L1011"><a href="#L1011" aria-label="Line 1011">1011</a> ```text</span>
+<span id="L1012"><a href="#L1012" aria-label="Line 1012">1012</a> A Completed event record is immutable</span>
+<span id="L1013"><a href="#L1013" aria-label="Line 1013">1013</a> as history; corrections occur through</span>
+<span id="L1014"><a href="#L1014" aria-label="Line 1014">1014</a> new events, never by editing the</span>
+<span id="L1015"><a href="#L1015" aria-label="Line 1015">1015</a> record — consistent with ADR-0122&#39;s</span>
+<span id="L1016"><a href="#L1016" aria-label="Line 1016">1016</a> historical-integrity principle.</span>
+<span id="L1017"><a href="#L1017" aria-label="Line 1017">1017</a> </span>
+<span id="L1018"><a href="#L1018" aria-label="Line 1018">1018</a> Engram evolution is event-driven:</span>
+<span id="L1019"><a href="#L1019" aria-label="Line 1019">1019</a> every engram evolution, including</span>
+<span id="L1020"><a href="#L1020" aria-label="Line 1020">1020</a> rebuild, occurs through a new</span>
+<span id="L1021"><a href="#L1021" aria-label="Line 1021">1021</a> Understanding Event whose lineage</span>
+<span id="L1022"><a href="#L1022" aria-label="Line 1022">1022</a> records its predecessor</span>
+<span id="L1023"><a href="#L1023" aria-label="Line 1023">1023</a> (Evolved From / Reconstructed From).</span>
+<span id="L1024"><a href="#L1024" aria-label="Line 1024">1024</a> </span>
+<span id="L1025"><a href="#L1025" aria-label="Line 1025">1025</a> Rebuild participation: an Engram</span>
+<span id="L1026"><a href="#L1026" aria-label="Line 1026">1026</a> marked Rebuild Eligible (ADR-0122)</span>
+<span id="L1027"><a href="#L1027" aria-label="Line 1027">1027</a> is re-understood by a new Event</span>
+<span id="L1028"><a href="#L1028" aria-label="Line 1028">1028</a> referencing the original event in</span>
+<span id="L1029"><a href="#L1029" aria-label="Line 1029">1029</a> its lineage; the original event and</span>
+<span id="L1030"><a href="#L1030" aria-label="Line 1030">1030</a> engram are preserved.</span>
+<span id="L1031"><a href="#L1031" aria-label="Line 1031">1031</a> </span>
+<span id="L1032"><a href="#L1032" aria-label="Line 1032">1032</a> Replay produces outcomes through</span>
+<span id="L1033"><a href="#L1033" aria-label="Line 1033">1033</a> the same lifecycle — a replay is an</span>
+<span id="L1034"><a href="#L1034" aria-label="Line 1034">1034</a> Event with provenance class Replay,</span>
+<span id="L1035"><a href="#L1035" aria-label="Line 1035">1035</a> not an edit of the replayed event.</span>
+<span id="L1036"><a href="#L1036" aria-label="Line 1036">1036</a> </span>
+<span id="L1037"><a href="#L1037" aria-label="Line 1037">1037</a> Supersession of an Event never</span>
+<span id="L1038"><a href="#L1038" aria-label="Line 1038">1038</a> mutates its resulting Engram&#39;s</span>
+<span id="L1039"><a href="#L1039" aria-label="Line 1039">1039</a> source knowledge, and never</span>
+<span id="L1040"><a href="#L1040" aria-label="Line 1040">1040</a> mutates Assertions or Relationships</span>
+<span id="L1041"><a href="#L1041" aria-label="Line 1041">1041</a> (ADR-0118, ADR-0122).</span>
+<span id="L1042"><a href="#L1042" aria-label="Line 1042">1042</a> ```</span>
+<span id="L1043"><a href="#L1043" aria-label="Line 1043">1043</a> </span>
+<span id="L1044"><a href="#L1044" aria-label="Line 1044">1044</a> Grade: **Provisional elevated** — the register does not grade the event</span>
+<span id="L1045"><a href="#L1045" aria-label="Line 1045">1045</a> lifecycle set; it is ratified at responsibility grade with the elevation</span>
+<span id="L1046"><a href="#L1046" aria-label="Line 1046">1046</a> recorded, amendable by formal process, consistent with the ADR-0122</span>
+<span id="L1047"><a href="#L1047" aria-label="Line 1047">1047</a> lifecycle precedent.</span>
+<span id="L1048"><a href="#L1048" aria-label="Line 1048">1048</a> </span>
+<span id="L1049"><a href="#L1049" aria-label="Line 1049">1049</a> ### Determination 9 — Governance and Ownership Boundaries</span>
+<span id="L1050"><a href="#L1050" aria-label="Line 1050">1050</a> </span>
+<span id="L1051"><a href="#L1051" aria-label="Line 1051">1051</a> Understanding stewardship belongs to the Understanding layer, operating</span>
+<span id="L1052"><a href="#L1052" aria-label="Line 1052">1052</a> at the Lattice layer:</span>
+<span id="L1053"><a href="#L1053" aria-label="Line 1053">1053</a> </span>
+<span id="L1054"><a href="#L1054" aria-label="Line 1054">1054</a> ```text</span>
+<span id="L1055"><a href="#L1055" aria-label="Line 1055">1055</a> Lattice      owns Knowledge</span>
+<span id="L1056"><a href="#L1056" aria-label="Line 1056">1056</a> Synaptic     owns Meaning Between Knowledge</span>
+<span id="L1057"><a href="#L1057" aria-label="Line 1057">1057</a> RegistryHub  owns canonical definitions</span>
+<span id="L1058"><a href="#L1058" aria-label="Line 1058">1058</a> Governance   determines acceptance</span>
+<span id="L1059"><a href="#L1059" aria-label="Line 1059">1059</a> </span>
+<span id="L1060"><a href="#L1060" aria-label="Line 1060">1060</a> The Understanding layer owns</span>
+<span id="L1061"><a href="#L1061" aria-label="Line 1061">1061</a> the execution of understanding —</span>
+<span id="L1062"><a href="#L1062" aria-label="Line 1062">1062</a> never the knowledge it consumes,</span>
+<span id="L1063"><a href="#L1063" aria-label="Line 1063">1063</a> never the meaning it interprets,</span>
+<span id="L1064"><a href="#L1064" aria-label="Line 1064">1064</a> never the acceptance of its</span>
+<span id="L1065"><a href="#L1065" aria-label="Line 1065">1065</a> candidates.</span>
+<span id="L1066"><a href="#L1066" aria-label="Line 1066">1066</a> ```</span>
+<span id="L1067"><a href="#L1067" aria-label="Line 1067">1067</a> </span>
+<span id="L1068"><a href="#L1068" aria-label="Line 1068">1068</a> Event ownership is provenance, not authority:</span>
+<span id="L1069"><a href="#L1069" aria-label="Line 1069">1069</a> </span>
+<span id="L1070"><a href="#L1070" aria-label="Line 1070">1070</a> ```text</span>
+<span id="L1071"><a href="#L1071" aria-label="Line 1071">1071</a> Creator / Understanding Engine /</span>
+<span id="L1072"><a href="#L1072" aria-label="Line 1072">1072</a> Collection / Lattice roles are</span>
+<span id="L1073"><a href="#L1073" aria-label="Line 1073">1073</a> attribution records (ADR-0122</span>
+<span id="L1074"><a href="#L1074" aria-label="Line 1074">1074</a> Determination 5), not stewardship</span>
+<span id="L1075"><a href="#L1075" aria-label="Line 1075">1075</a> grants.</span>
+<span id="L1076"><a href="#L1076" aria-label="Line 1076">1076</a> ```</span>
+<span id="L1077"><a href="#L1077" aria-label="Line 1077">1077</a> </span>
+<span id="L1078"><a href="#L1078" aria-label="Line 1078">1078</a> Governance control points. Understanding is governable for consistency,</span>
+<span id="L1079"><a href="#L1079" aria-label="Line 1079">1079</a> replayability, auditability, safety and trust (F:6 §11). This ADR</span>
+<span id="L1080"><a href="#L1080" aria-label="Line 1080">1080</a> ratifies the control points; CAND-0126 owns the policy over them:</span>
+<span id="L1081"><a href="#L1081" aria-label="Line 1081">1081</a> </span>
+<span id="L1082"><a href="#L1082" aria-label="Line 1082">1082</a> ```text</span>
+<span id="L1083"><a href="#L1083" aria-label="Line 1083">1083</a> Control points owned here</span>
+<span id="L1084"><a href="#L1084" aria-label="Line 1084">1084</a> (the places governance acts):</span>
+<span id="L1085"><a href="#L1085" aria-label="Line 1085">1085</a> </span>
+<span id="L1086"><a href="#L1086" aria-label="Line 1086">1086</a>     permitted Perspectives</span>
+<span id="L1087"><a href="#L1087" aria-label="Line 1087">1087</a>     permitted Lens Chains</span>
+<span id="L1088"><a href="#L1088" aria-label="Line 1088">1088</a>     permitted Providers</span>
+<span id="L1089"><a href="#L1089" aria-label="Line 1089">1089</a>     permitted Reasoning Goals</span>
+<span id="L1090"><a href="#L1090" aria-label="Line 1090">1090</a>     permitted Strategies</span>
+<span id="L1091"><a href="#L1091" aria-label="Line 1091">1091</a>     confidence thresholds</span>
+<span id="L1092"><a href="#L1092" aria-label="Line 1092">1092</a>     authority requirements</span>
+<span id="L1093"><a href="#L1093" aria-label="Line 1093">1093</a>     replay authorisation</span>
+<span id="L1094"><a href="#L1094" aria-label="Line 1094">1094</a>     escalation routing</span>
+<span id="L1095"><a href="#L1095" aria-label="Line 1095">1095</a> </span>
+<span id="L1096"><a href="#L1096" aria-label="Line 1096">1096</a> Policy ownership routed to</span>
+<span id="L1097"><a href="#L1097" aria-label="Line 1097">1097</a> CAND-0126:</span>
+<span id="L1098"><a href="#L1098" aria-label="Line 1098">1098</a> </span>
+<span id="L1099"><a href="#L1099" aria-label="Line 1099">1099</a>     which perspectives, chains,</span>
+<span id="L1100"><a href="#L1100" aria-label="Line 1100">1100</a>     providers, goals and strategies</span>
+<span id="L1101"><a href="#L1101" aria-label="Line 1101">1101</a>     are permitted, for whom, and</span>
+<span id="L1102"><a href="#L1102" aria-label="Line 1102">1102</a>     under what authority</span>
+<span id="L1103"><a href="#L1103" aria-label="Line 1103">1103</a> </span>
+<span id="L1104"><a href="#L1104" aria-label="Line 1104">1104</a>     replay outcome governance</span>
+<span id="L1105"><a href="#L1105" aria-label="Line 1105">1105</a>     (F6-OQ4)</span>
+<span id="L1106"><a href="#L1106" aria-label="Line 1106">1106</a> </span>
+<span id="L1107"><a href="#L1107" aria-label="Line 1107">1107</a>     escalation policy (F:4.10</span>
+<span id="L1108"><a href="#L1108" aria-label="Line 1108">1108</a>     Escalate mode routing)</span>
+<span id="L1109"><a href="#L1109" aria-label="Line 1109">1109</a> </span>
+<span id="L1110"><a href="#L1110" aria-label="Line 1110">1110</a>     registry governance for the</span>
+<span id="L1111"><a href="#L1111" aria-label="Line 1111">1111</a>     Reasoning Goal and Understanding</span>
+<span id="L1112"><a href="#L1112" aria-label="Line 1112">1112</a>     Strategy artefact classes</span>
+<span id="L1113"><a href="#L1113" aria-label="Line 1113">1113</a>     (F6-OQ1 schema/governance)</span>
+<span id="L1114"><a href="#L1114" aria-label="Line 1114">1114</a> ```</span>
+<span id="L1115"><a href="#L1115" aria-label="Line 1115">1115</a> </span>
+<span id="L1116"><a href="#L1116" aria-label="Line 1116">1116</a> Layer discipline:</span>
+<span id="L1117"><a href="#L1117" aria-label="Line 1117">1117</a> </span>
+<span id="L1118"><a href="#L1118" aria-label="Line 1118">1118</a> ```text</span>
+<span id="L1119"><a href="#L1119" aria-label="Line 1119">1119</a> Understanding operates at the</span>
+<span id="L1120"><a href="#L1120" aria-label="Line 1120">1120</a> Lattice layer. Personas and Scenas</span>
+<span id="L1121"><a href="#L1121" aria-label="Line 1121">1121</a> operate above it: they may consume</span>
+<span id="L1122"><a href="#L1122" aria-label="Line 1122">1122</a> Engrams, query Assertions, traverse</span>
+<span id="L1123"><a href="#L1123" aria-label="Line 1123">1123</a> Relationships and trigger</span>
+<span id="L1124"><a href="#L1124" aria-label="Line 1124">1124</a> Understanding Events — but</span>
+<span id="L1125"><a href="#L1125" aria-label="Line 1125">1125</a> understanding creates understanding,</span>
+<span id="L1126"><a href="#L1126" aria-label="Line 1126">1126</a> personas act upon it. Personas and</span>
+<span id="L1127"><a href="#L1127" aria-label="Line 1127">1127</a> Scenas are consumers, never owners,</span>
+<span id="L1128"><a href="#L1128" aria-label="Line 1128">1128</a> of the Understanding model.</span>
+<span id="L1129"><a href="#L1129" aria-label="Line 1129">1129</a> ```</span>
+<span id="L1130"><a href="#L1130" aria-label="Line 1130">1130</a> </span>
+<span id="L1131"><a href="#L1131" aria-label="Line 1131">1131</a> Grade: **Settled** (register: governance bounds, human attribution;</span>
+<span id="L1132"><a href="#L1132" aria-label="Line 1132">1132</a> F:6 §11, §16).</span>
+<span id="L1133"><a href="#L1133" aria-label="Line 1133">1133</a> </span>
+<span id="L1134"><a href="#L1134" aria-label="Line 1134">1134</a> ### Determination 10 — Successor Consumption Map and Open-Question Dispositions</span>
+<span id="L1135"><a href="#L1135" aria-label="Line 1135">1135</a> </span>
+<span id="L1136"><a href="#L1136" aria-label="Line 1136">1136</a> CAND-0124 provides the following authoring contracts.</span>
+<span id="L1137"><a href="#L1137" aria-label="Line 1137">1137</a> </span>
+<span id="L1138"><a href="#L1138" aria-label="Line 1138">1138</a> ```text</span>
+<span id="L1139"><a href="#L1139" aria-label="Line 1139">1139</a> CAND-0126   Governance Stewardship Model</span>
+<span id="L1140"><a href="#L1140" aria-label="Line 1140">1140</a> </span>
+<span id="L1141"><a href="#L1141" aria-label="Line 1141">1141</a> owns policy over all ratified</span>
+<span id="L1142"><a href="#L1142" aria-label="Line 1142">1142</a> control points (Determination 9):</span>
+<span id="L1143"><a href="#L1143" aria-label="Line 1143">1143</a> permitted perspectives, chains,</span>
+<span id="L1144"><a href="#L1144" aria-label="Line 1144">1144</a> providers, goals, strategies,</span>
+<span id="L1145"><a href="#L1145" aria-label="Line 1145">1145</a> thresholds, authority requirements;</span>
+<span id="L1146"><a href="#L1146" aria-label="Line 1146">1146</a> replay authorisation and outcome</span>
+<span id="L1147"><a href="#L1147" aria-label="Line 1147">1147</a> governance (F6-OQ4); escalation</span>
+<span id="L1148"><a href="#L1148" aria-label="Line 1148">1148</a> policy; registry governance for the</span>
+<span id="L1149"><a href="#L1149" aria-label="Line 1149">1149</a> Reasoning Goal and Understanding</span>
+<span id="L1150"><a href="#L1150" aria-label="Line 1150">1150</a> Strategy classes (F6-OQ1</span>
+<span id="L1151"><a href="#L1151" aria-label="Line 1151">1151</a> schema/governance detail); consumes</span>
+<span id="L1152"><a href="#L1152" aria-label="Line 1152">1152</a> the candidate discipline —</span>
+<span id="L1153"><a href="#L1153" aria-label="Line 1153">1153</a> Understanding proposes, Governance</span>
+<span id="L1154"><a href="#L1154" aria-label="Line 1154">1154</a> accepts</span>
+<span id="L1155"><a href="#L1155" aria-label="Line 1155">1155</a> </span>
+<span id="L1156"><a href="#L1156" aria-label="Line 1156">1156</a> CAND-0130   Discovery Model</span>
+<span id="L1157"><a href="#L1157" aria-label="Line 1157">1157</a> </span>
+<span id="L1158"><a href="#L1158" aria-label="Line 1158">1158</a> consumes the Understanding Input</span>
+<span id="L1159"><a href="#L1159" aria-label="Line 1159">1159</a> contract: Discovery Tree, Current</span>
+<span id="L1160"><a href="#L1160" aria-label="Line 1160">1160</a> Activation State, Candidate Set,</span>
+<span id="L1161"><a href="#L1161" aria-label="Line 1161">1161</a> Perspectives, Lens Chain, Reasoning</span>
+<span id="L1162"><a href="#L1162" aria-label="Line 1162">1162</a> Goal, Understanding Strategy —</span>
+<span id="L1163"><a href="#L1163" aria-label="Line 1163">1163</a> understanding consumes discovery</span>
+<span id="L1164"><a href="#L1164" aria-label="Line 1164">1164</a> outputs rather than performing</span>
+<span id="L1165"><a href="#L1165" aria-label="Line 1165">1165</a> discovery; the Discovery Goal versus</span>
+<span id="L1166"><a href="#L1166" aria-label="Line 1166">1166</a> Understanding Goal relationship</span>
+<span id="L1167"><a href="#L1167" aria-label="Line 1167">1167</a> (F9-OQ1) remains owned by CAND-0130</span>
+<span id="L1168"><a href="#L1168" aria-label="Line 1168">1168</a> </span>
+<span id="L1169"><a href="#L1169" aria-label="Line 1169">1169</a> CAND-0137   Mesh Re-Evaluation and</span>
+<span id="L1170"><a href="#L1170" aria-label="Line 1170">1170</a>             Contradiction</span>
+<span id="L1171"><a href="#L1171" aria-label="Line 1171">1171</a> </span>
+<span id="L1172"><a href="#L1172" aria-label="Line 1172">1172</a> consumes conflict execution records</span>
+<span id="L1173"><a href="#L1173" aria-label="Line 1173">1173</a> and Engram Conflict State; engram-level</span>
+<span id="L1174"><a href="#L1174" aria-label="Line 1174">1174</a> contradiction remains distinct from</span>
+<span id="L1175"><a href="#L1175" aria-label="Line 1175">1175</a> Relationship Contradiction (ADR-0118)</span>
+<span id="L1176"><a href="#L1176" aria-label="Line 1176">1176</a> and Assertion Conflict; mesh</span>
+<span id="L1177"><a href="#L1177" aria-label="Line 1177">1177</a> re-evaluation may trigger new</span>
+<span id="L1178"><a href="#L1178" aria-label="Line 1178">1178</a> Understanding Events (re-evaluation is</span>
+<span id="L1179"><a href="#L1179" aria-label="Line 1179">1179</a> event-driven) but never mutates</span>
+<span id="L1180"><a href="#L1180" aria-label="Line 1180">1180</a> Assertions, Relationships or Engram</span>
+<span id="L1181"><a href="#L1181" aria-label="Line 1181">1181</a> source knowledge directly</span>
+<span id="L1182"><a href="#L1182" aria-label="Line 1182">1182</a> </span>
+<span id="L1183"><a href="#L1183" aria-label="Line 1183">1183</a> CAND-0143   Persistence and Recovery</span>
+<span id="L1184"><a href="#L1184" aria-label="Line 1184">1184</a>             (concept-grade)</span>
+<span id="L1185"><a href="#L1185" aria-label="Line 1185">1185</a> </span>
+<span id="L1186"><a href="#L1186" aria-label="Line 1186">1186</a> consumes the Event structure and</span>
+<span id="L1187"><a href="#L1187" aria-label="Line 1187">1187</a> lifecycle as ratified classes; owns</span>
+<span id="L1188"><a href="#L1188" aria-label="Line 1188">1188</a> event record persistence mechanics</span>
+<span id="L1189"><a href="#L1189" aria-label="Line 1189">1189</a> </span>
+<span id="L1190"><a href="#L1190" aria-label="Line 1190">1190</a> CAND-0144   Operational Durability</span>
+<span id="L1191"><a href="#L1191" aria-label="Line 1191">1191</a>             (concept-grade)</span>
+<span id="L1192"><a href="#L1192" aria-label="Line 1192">1192</a> </span>
+<span id="L1193"><a href="#L1193" aria-label="Line 1193">1193</a> consumes the Completed-record</span>
+<span id="L1194"><a href="#L1194" aria-label="Line 1194">1194</a> immutability rule and replay metadata</span>
+<span id="L1195"><a href="#L1195" aria-label="Line 1195">1195</a> requirements; owns snapshot and</span>
+<span id="L1196"><a href="#L1196" aria-label="Line 1196">1196</a> durability mechanics</span>
+<span id="L1197"><a href="#L1197" aria-label="Line 1197">1197</a> ```</span>
+<span id="L1198"><a href="#L1198" aria-label="Line 1198">1198</a> </span>
+<span id="L1199"><a href="#L1199" aria-label="Line 1199">1199</a> **Open-question dispositions.** All Understanding-side open questions are</span>
+<span id="L1200"><a href="#L1200" aria-label="Line 1200">1200</a> explicitly dispositioned:</span>
+<span id="L1201"><a href="#L1201" aria-label="Line 1201">1201</a> </span>
+<span id="L1202"><a href="#L1202" aria-label="Line 1202">1202</a> ```text</span>
+<span id="L1203"><a href="#L1203" aria-label="Line 1203">1203</a> F5-OQ1   Composite perspective attribution</span>
+<span id="L1204"><a href="#L1204" aria-label="Line 1204">1204</a>          RESOLVED — Singular Attribution Rule</span>
+<span id="L1205"><a href="#L1205" aria-label="Line 1205">1205</a>          (Determination 4). One driving</span>
+<span id="L1206"><a href="#L1206" aria-label="Line 1206">1206</a>          Perspective or None; contributors are</span>
+<span id="L1207"><a href="#L1207" aria-label="Line 1207">1207</a>          provenance; composition is the only</span>
+<span id="L1208"><a href="#L1208" aria-label="Line 1208">1208</a>          reuse mechanism; no inheritance.</span>
+<span id="L1209"><a href="#L1209" aria-label="Line 1209">1209</a> </span>
+<span id="L1210"><a href="#L1210" aria-label="Line 1210">1210</a> F6-OQ1   Reasoning Goal data model</span>
+<span id="L1211"><a href="#L1211" aria-label="Line 1211">1211</a>          PARTIALLY RESOLVED AT RESPONSIBILITY</span>
+<span id="L1212"><a href="#L1212" aria-label="Line 1212">1212</a>          GRADE — existence, purpose and the</span>
+<span id="L1213"><a href="#L1213" aria-label="Line 1213">1213</a>          candidate structure (Id, Name, Version,</span>
+<span id="L1214"><a href="#L1214" aria-label="Line 1214">1214</a>          Description, Purpose, Prompt Preamble,</span>
+<span id="L1215"><a href="#L1215" aria-label="Line 1215">1215</a>          Expected Outcome, Input/Output</span>
+<span id="L1216"><a href="#L1216" aria-label="Line 1216">1216</a>          Constraints, Governance, Scope,</span>
+<span id="L1217"><a href="#L1217" aria-label="Line 1217">1217</a>          Lifecycle, Metadata) are ratified at</span>
+<span id="L1218"><a href="#L1218" aria-label="Line 1218">1218</a>          responsibility grade with the elevation</span>
+<span id="L1219"><a href="#L1219" aria-label="Line 1219">1219</a>          recorded; the complete schema and</span>
+<span id="L1220"><a href="#L1220" aria-label="Line 1220">1220</a>          registry governance model is routed to</span>
+<span id="L1221"><a href="#L1221" aria-label="Line 1221">1221</a>          CAND-0126. No silent resolution.</span>
+<span id="L1222"><a href="#L1222" aria-label="Line 1222">1222</a> </span>
+<span id="L1223"><a href="#L1223" aria-label="Line 1223">1223</a> F6-OQ2   Understanding Strategy semantics</span>
+<span id="L1224"><a href="#L1224" aria-label="Line 1224">1224</a>          PARTIALLY RESOLVED AT RESPONSIBILITY</span>
+<span id="L1225"><a href="#L1225" aria-label="Line 1225">1225</a>          GRADE — the Goal/What versus</span>
+<span id="L1226"><a href="#L1226" aria-label="Line 1226">1226</a>          Strategy/How distinction, the candidate</span>
+<span id="L1227"><a href="#L1227" aria-label="Line 1227">1227</a>          structure (Reasoning Style, Determinism</span>
+<span id="L1228"><a href="#L1228" aria-label="Line 1228">1228</a>          Profile, Confidence Behaviour, Conflict</span>
+<span id="L1229"><a href="#L1229" aria-label="Line 1229">1229</a>          Behaviour, Escalation Behaviour, Replay</span>
+<span id="L1230"><a href="#L1230" aria-label="Line 1230">1230</a>          Behaviour, Governance, Scope, Lifecycle,</span>
+<span id="L1231"><a href="#L1231" aria-label="Line 1231">1231</a>          Metadata) and the flow-type binding are</span>
+<span id="L1232"><a href="#L1232" aria-label="Line 1232">1232</a>          ratified at responsibility grade with</span>
+<span id="L1233"><a href="#L1233" aria-label="Line 1233">1233</a>          the elevation recorded; the standard</span>
+<span id="L1234"><a href="#L1234" aria-label="Line 1234">1234</a>          strategy set remains deliberately</span>
+<span id="L1235"><a href="#L1235" aria-label="Line 1235">1235</a>          undefined and deferred (F6-FC1 future</span>
+<span id="L1236"><a href="#L1236" aria-label="Line 1236">1236</a>          concern). No successor may assume a</span>
+<span id="L1237"><a href="#L1237" aria-label="Line 1237">1237</a>          standard strategy exists.</span>
+<span id="L1238"><a href="#L1238" aria-label="Line 1238">1238</a> </span>
+<span id="L1239"><a href="#L1239" aria-label="Line 1239">1239</a> F6-OQ3   Determinism taxonomy</span>
+<span id="L1240"><a href="#L1240" aria-label="Line 1240">1240</a>          RESOLVED AS WORKING TAXONOMY — the five</span>
+<span id="L1241"><a href="#L1241" aria-label="Line 1241">1241</a>          profiles (Strict, Deterministic, Stable,</span>
+<span id="L1242"><a href="#L1242" aria-label="Line 1242">1242</a>          Probabilistic, Exploratory) are ratified</span>
+<span id="L1243"><a href="#L1243" aria-label="Line 1243">1243</a>          as the working taxonomy at</span>
+<span id="L1244"><a href="#L1244" aria-label="Line 1244">1244</a>          responsibility grade with the elevation</span>
+<span id="L1245"><a href="#L1245" aria-label="Line 1245">1245</a>          recorded; extension requires formal</span>
+<span id="L1246"><a href="#L1246" aria-label="Line 1246">1246</a>          amendment. Replay validity conditions</span>
+<span id="L1247"><a href="#L1247" aria-label="Line 1247">1247</a>          are profile-sensitive by rule</span>
+<span id="L1248"><a href="#L1248" aria-label="Line 1248">1248</a>          (Determination 7).</span>
+<span id="L1249"><a href="#L1249" aria-label="Line 1249">1249</a> </span>
+<span id="L1250"><a href="#L1250" aria-label="Line 1250">1250</a> F6-OQ4   Replay governance</span>
+<span id="L1251"><a href="#L1251" aria-label="Line 1251">1251</a>          ROUTED — replay outcome governance</span>
+<span id="L1252"><a href="#L1252" aria-label="Line 1252">1252</a>          (which of Same/New/Replacement/Branched/</span>
+<span id="L1253"><a href="#L1253" aria-label="Line 1253">1253</a>          Updated applies under which conditions)</span>
+<span id="L1254"><a href="#L1254" aria-label="Line 1254">1254</a>          is routed to CAND-0126, consistent with</span>
+<span id="L1255"><a href="#L1255" aria-label="Line 1255">1255</a>          ADR-0122&#39;s replay-authorisation routing.</span>
+<span id="L1256"><a href="#L1256" aria-label="Line 1256">1256</a>          The outcome classes themselves are</span>
+<span id="L1257"><a href="#L1257" aria-label="Line 1257">1257</a>          ratified here. No silent resolution.</span>
+<span id="L1258"><a href="#L1258" aria-label="Line 1258">1258</a> ```</span>
+<span id="L1259"><a href="#L1259" aria-label="Line 1259">1259</a> </span>
+<span id="L1260"><a href="#L1260" aria-label="Line 1260">1260</a> Future concerns F6-FC1…FC8 (Reasoning Goal standard library, provider</span>
+<span id="L1261"><a href="#L1261" aria-label="Line 1261">1261</a> framework, human understanding workflows, replay infrastructure,</span>
+<span id="L1262"><a href="#L1262" aria-label="Line 1262">1262</a> cross-mesh understanding, understanding security boundaries, cost</span>
+<span id="L1263"><a href="#L1263" aria-label="Line 1263">1263</a> optimisation, persona/scena integration) remain recorded, unowned and</span>
+<span id="L1264"><a href="#L1264" aria-label="Line 1264">1264</a> undefined; no successor assumptions are permitted.</span>
+<span id="L1265"><a href="#L1265" aria-label="Line 1265">1265</a> </span>
+<span id="L1266"><a href="#L1266" aria-label="Line 1266">1266</a> Grade: **Settled** as a consumption map and disposition record.</span>
+<span id="L1267"><a href="#L1267" aria-label="Line 1267">1267</a> </span>
+<span id="L1268"><a href="#L1268" aria-label="Line 1268">1268</a> ## Non-Goals</span>
+<span id="L1269"><a href="#L1269" aria-label="Line 1269">1269</a> </span>
+<span id="L1270"><a href="#L1270" aria-label="Line 1270">1270</a> This ADR does not define:</span>
+<span id="L1271"><a href="#L1271" aria-label="Line 1271">1271</a> </span>
+<span id="L1272"><a href="#L1272" aria-label="Line 1272">1272</a> ```text</span>
+<span id="L1273"><a href="#L1273" aria-label="Line 1273">1273</a> Fact Status</span>
+<span id="L1274"><a href="#L1274" aria-label="Line 1274">1274</a> Knowledge Governance</span>
+<span id="L1275"><a href="#L1275" aria-label="Line 1275">1275</a> Knowledge Legitimacy</span>
+<span id="L1276"><a href="#L1276" aria-label="Line 1276">1276</a> </span>
+<span id="L1277"><a href="#L1277" aria-label="Line 1277">1277</a> Owned by ADR-0117.</span>
+<span id="L1278"><a href="#L1278" aria-label="Line 1278">1278</a> ```</span>
+<span id="L1279"><a href="#L1279" aria-label="Line 1279">1279</a> </span>
+<span id="L1280"><a href="#L1280" aria-label="Line 1280">1280</a> ```text</span>
+<span id="L1281"><a href="#L1281" aria-label="Line 1281">1281</a> Relationship Semantics</span>
+<span id="L1282"><a href="#L1282" aria-label="Line 1282">1282</a> Relationship Vocabulary</span>
+<span id="L1283"><a href="#L1283" aria-label="Line 1283">1283</a> Relationship Storage</span>
+<span id="L1284"><a href="#L1284" aria-label="Line 1284">1284</a> </span>
+<span id="L1285"><a href="#L1285" aria-label="Line 1285">1285</a> Owned by ADR-0118, ADR-0119, ADR-0120.</span>
+<span id="L1286"><a href="#L1286" aria-label="Line 1286">1286</a> ```</span>
+<span id="L1287"><a href="#L1287" aria-label="Line 1287">1287</a> </span>
+<span id="L1288"><a href="#L1288" aria-label="Line 1288">1288</a> ```text</span>
+<span id="L1289"><a href="#L1289" aria-label="Line 1289">1289</a> Perspective Definition</span>
+<span id="L1290"><a href="#L1290" aria-label="Line 1290">1290</a> Lens Definition</span>
+<span id="L1291"><a href="#L1291" aria-label="Line 1291">1291</a> Conflict Model Declaration</span>
+<span id="L1292"><a href="#L1292" aria-label="Line 1292">1292</a> Engram Definition</span>
+<span id="L1293"><a href="#L1293" aria-label="Line 1293">1293</a> Engram Acceptance State</span>
+<span id="L1294"><a href="#L1294" aria-label="Line 1294">1294</a> </span>
+<span id="L1295"><a href="#L1295" aria-label="Line 1295">1295</a> Owned by ADR-0121, ADR-0122 —</span>
+<span id="L1296"><a href="#L1296" aria-label="Line 1296">1296</a> consumed, never redefined.</span>
+<span id="L1297"><a href="#L1297" aria-label="Line 1297">1297</a> ```</span>
+<span id="L1298"><a href="#L1298" aria-label="Line 1298">1298</a> </span>
+<span id="L1299"><a href="#L1299" aria-label="Line 1299">1299</a> ```text</span>
+<span id="L1300"><a href="#L1300" aria-label="Line 1300">1300</a> Governance Workflow</span>
+<span id="L1301"><a href="#L1301" aria-label="Line 1301">1301</a> RBAC</span>
+<span id="L1302"><a href="#L1302" aria-label="Line 1302">1302</a> Escalation Policy</span>
+<span id="L1303"><a href="#L1303" aria-label="Line 1303">1303</a> Acceptance Mechanics</span>
+<span id="L1304"><a href="#L1304" aria-label="Line 1304">1304</a> Replay Authorisation</span>
+<span id="L1305"><a href="#L1305" aria-label="Line 1305">1305</a> Replay Outcome Governance</span>
+<span id="L1306"><a href="#L1306" aria-label="Line 1306">1306</a> Registry Governance for Goals</span>
+<span id="L1307"><a href="#L1307" aria-label="Line 1307">1307</a> and Strategies</span>
+<span id="L1308"><a href="#L1308" aria-label="Line 1308">1308</a> </span>
+<span id="L1309"><a href="#L1309" aria-label="Line 1309">1309</a> Owned by CAND-0126.</span>
+<span id="L1310"><a href="#L1310" aria-label="Line 1310">1310</a> ```</span>
+<span id="L1311"><a href="#L1311" aria-label="Line 1311">1311</a> </span>
+<span id="L1312"><a href="#L1312" aria-label="Line 1312">1312</a> ```text</span>
+<span id="L1313"><a href="#L1313" aria-label="Line 1313">1313</a> Discovery Algorithms</span>
+<span id="L1314"><a href="#L1314" aria-label="Line 1314">1314</a> Classification Algorithms</span>
+<span id="L1315"><a href="#L1315" aria-label="Line 1315">1315</a> Discovery Execution</span>
+<span id="L1316"><a href="#L1316" aria-label="Line 1316">1316</a> </span>
+<span id="L1317"><a href="#L1317" aria-label="Line 1317">1317</a> Owned by CAND-0130.</span>
+<span id="L1318"><a href="#L1318" aria-label="Line 1318">1318</a> ```</span>
+<span id="L1319"><a href="#L1319" aria-label="Line 1319">1319</a> </span>
+<span id="L1320"><a href="#L1320" aria-label="Line 1320">1320</a> ```text</span>
+<span id="L1321"><a href="#L1321" aria-label="Line 1321">1321</a> Runtime Platforms</span>
+<span id="L1322"><a href="#L1322" aria-label="Line 1322">1322</a> Execution Engines</span>
+<span id="L1323"><a href="#L1323" aria-label="Line 1323">1323</a> Databases</span>
+<span id="L1324"><a href="#L1324" aria-label="Line 1324">1324</a> Programming Models</span>
+<span id="L1325"><a href="#L1325" aria-label="Line 1325">1325</a> Physical Technologies</span>
+<span id="L1326"><a href="#L1326" aria-label="Line 1326">1326</a> </span>
+<span id="L1327"><a href="#L1327" aria-label="Line 1327">1327</a> Implementation remains out of scope.</span>
+<span id="L1328"><a href="#L1328" aria-label="Line 1328">1328</a> ```</span>
+<span id="L1329"><a href="#L1329" aria-label="Line 1329">1329</a> </span>
+<span id="L1330"><a href="#L1330" aria-label="Line 1330">1330</a> ```text</span>
+<span id="L1331"><a href="#L1331" aria-label="Line 1331">1331</a> Paradigm</span>
+<span id="L1332"><a href="#L1332" aria-label="Line 1332">1332</a> Chord Representation</span>
+<span id="L1333"><a href="#L1333" aria-label="Line 1333">1333</a> </span>
+<span id="L1334"><a href="#L1334" aria-label="Line 1334">1334</a> Deliberately deferred by ADR-0121</span>
+<span id="L1335"><a href="#L1335" aria-label="Line 1335">1335</a> (F4-OQ4, F4-FC4). No successor may</span>
+<span id="L1336"><a href="#L1336" aria-label="Line 1336">1336</a> assume either.</span>
+<span id="L1337"><a href="#L1337" aria-label="Line 1337">1337</a> ```</span>
+<span id="L1338"><a href="#L1338" aria-label="Line 1338">1338</a> </span>
+<span id="L1339"><a href="#L1339" aria-label="Line 1339">1339</a> Future concerns F6-FC1…FC8 remain recorded with no owner and no</span>
+<span id="L1340"><a href="#L1340" aria-label="Line 1340">1340</a> successor assumptions permitted.</span>
+<span id="L1341"><a href="#L1341" aria-label="Line 1341">1341</a> </span>
+<span id="L1342"><a href="#L1342" aria-label="Line 1342">1342</a> ## Consequences</span>
+<span id="L1343"><a href="#L1343" aria-label="Line 1343">1343</a> </span>
+<span id="L1344"><a href="#L1344" aria-label="Line 1344">1344</a> ### Benefits</span>
+<span id="L1345"><a href="#L1345" aria-label="Line 1345">1345</a> </span>
+<span id="L1346"><a href="#L1346" aria-label="Line 1346">1346</a> ```text</span>
+<span id="L1347"><a href="#L1347" aria-label="Line 1347">1347</a> The Understanding layer is complete</span>
+<span id="L1348"><a href="#L1348" aria-label="Line 1348">1348</a> in both halves:</span>
+<span id="L1349"><a href="#L1349" aria-label="Line 1349">1349</a> </span>
+<span id="L1350"><a href="#L1350" aria-label="Line 1350">1350</a>     what is understood  → ADR-0122</span>
+<span id="L1351"><a href="#L1351" aria-label="Line 1351">1351</a>     how understanding</span>
+<span id="L1352"><a href="#L1352" aria-label="Line 1352">1352</a>     occurs              → this ADR</span>
+<span id="L1353"><a href="#L1353" aria-label="Line 1353">1353</a> </span>
+<span id="L1354"><a href="#L1354" aria-label="Line 1354">1354</a> ADR-0122&#39;s version-recording and</span>
+<span id="L1355"><a href="#L1355" aria-label="Line 1355">1355</a> replay obligations now have a</span>
+<span id="L1356"><a href="#L1356" aria-label="Line 1356">1356</a> ratified execution source: the</span>
+<span id="L1357"><a href="#L1357" aria-label="Line 1357">1357</a> Understanding Event record is the</span>
+<span id="L1358"><a href="#L1358" aria-label="Line 1358">1358</a> thing Engrams cite.</span>
+<span id="L1359"><a href="#L1359" aria-label="Line 1359">1359</a> </span>
+<span id="L1360"><a href="#L1360" aria-label="Line 1360">1360</a> F5-OQ1 is closed with a rule that</span>
+<span id="L1361"><a href="#L1361" aria-label="Line 1361">1361</a> makes the ADR-0122 exactly-one-</span>
+<span id="L1362"><a href="#L1362" aria-label="Line 1362">1362</a> perspective constraint hold by</span>
+<span id="L1363"><a href="#L1363" aria-label="Line 1363">1363</a> construction — attribution is</span>
+<span id="L1364"><a href="#L1364" aria-label="Line 1364">1364</a> singular because events are</span>
+<span id="L1365"><a href="#L1365" aria-label="Line 1365">1365</a> singular, not because engrams are</span>
+<span id="L1366"><a href="#L1366" aria-label="Line 1366">1366</a> forbidden from having two owners.</span>
+<span id="L1367"><a href="#L1367" aria-label="Line 1367">1367</a> </span>
+<span id="L1368"><a href="#L1368" aria-label="Line 1368">1368</a> Conflict execution is deterministic</span>
+<span id="L1369"><a href="#L1369" aria-label="Line 1369">1369</a> and auditable: chain order, declared</span>
+<span id="L1370"><a href="#L1370" aria-label="Line 1370">1370</a> modes and composition precedence</span>
+<span id="L1371"><a href="#L1371" aria-label="Line 1371">1371</a> make every conflict outcome</span>
+<span id="L1372"><a href="#L1372" aria-label="Line 1372">1372</a> re-derivable, while knowledge</span>
+<span id="L1373"><a href="#L1373" aria-label="Line 1373">1373</a> preservation holds by construction.</span>
+<span id="L1374"><a href="#L1374" aria-label="Line 1374">1374</a> </span>
+<span id="L1375"><a href="#L1375" aria-label="Line 1375">1375</a> CAND-0126 receives named control</span>
+<span id="L1376"><a href="#L1376" aria-label="Line 1376">1376</a> points to govern instead of an</span>
+<span id="L1377"><a href="#L1377" aria-label="Line 1377">1377</a> unbounded surface; CAND-0130&#39;s</span>
+<span id="L1378"><a href="#L1378" aria-label="Line 1378">1378</a> Understanding Input contract now has</span>
+<span id="L1379"><a href="#L1379" aria-label="Line 1379">1379</a> a ratified consumer.</span>
+<span id="L1380"><a href="#L1380" aria-label="Line 1380">1380</a> </span>
+<span id="L1381"><a href="#L1381" aria-label="Line 1381">1381</a> The candidate discipline (&quot;may</span>
+<span id="L1382"><a href="#L1382" aria-label="Line 1382">1382</a> propose; owning systems decide&quot;)</span>
+<span id="L1383"><a href="#L1383" aria-label="Line 1383">1383</a> gives Lattice, Synaptic and</span>
+<span id="L1384"><a href="#L1384" aria-label="Line 1384">1384</a> Governance a single, uniform</span>
+<span id="L1385"><a href="#L1385" aria-label="Line 1385">1385</a> promotion interface from execution.</span>
+<span id="L1386"><a href="#L1386" aria-label="Line 1386">1386</a> ```</span>
+<span id="L1387"><a href="#L1387" aria-label="Line 1387">1387</a> </span>
+<span id="L1388"><a href="#L1388" aria-label="Line 1388">1388</a> ### Costs</span>
+<span id="L1389"><a href="#L1389" aria-label="Line 1389">1389</a> </span>
+<span id="L1390"><a href="#L1390" aria-label="Line 1390">1390</a> ```text</span>
+<span id="L1391"><a href="#L1391" aria-label="Line 1391">1391</a> Every execution must populate a wide</span>
+<span id="L1392"><a href="#L1392" aria-label="Line 1392">1392</a> event record — inputs, configuration</span>
+<span id="L1393"><a href="#L1393" aria-label="Line 1393">1393</a> versions, conflict records, replay</span>
+<span id="L1394"><a href="#L1394" aria-label="Line 1394">1394</a> metadata — including for exploratory</span>
+<span id="L1395"><a href="#L1395" aria-label="Line 1395">1395</a> and probabilistic profiles where</span>
+<span id="L1396"><a href="#L1396" aria-label="Line 1396">1396</a> guarantees are weaker.</span>
+<span id="L1397"><a href="#L1397" aria-label="Line 1397">1397</a> </span>
+<span id="L1398"><a href="#L1398" aria-label="Line 1398">1398</a> Replay validity is conditional and</span>
+<span id="L1399"><a href="#L1399" aria-label="Line 1399">1399</a> profile-sensitive: consumers must</span>
+<span id="L1400"><a href="#L1400" aria-label="Line 1400">1400</a> check determinism profiles and</span>
+<span id="L1401"><a href="#L1401" aria-label="Line 1401">1401</a> provenance states before trusting a</span>
+<span id="L1402"><a href="#L1402" aria-label="Line 1402">1402</a> replay claim; silent gaps are</span>
+<span id="L1403"><a href="#L1403" aria-label="Line 1403">1403</a> prohibited but must be actively</span>
+<span id="L1404"><a href="#L1404" aria-label="Line 1404">1404</a> represented.</span>
+<span id="L1405"><a href="#L1405" aria-label="Line 1405">1405</a> </span>
+<span id="L1406"><a href="#L1406" aria-label="Line 1406">1406</a> Two new Registry Artefact classes</span>
+<span id="L1407"><a href="#L1407" aria-label="Line 1407">1407</a> (Reasoning Goal, Understanding</span>
+<span id="L1408"><a href="#L1408" aria-label="Line 1408">1408</a> Strategy) enter the registry&#39;s</span>
+<span id="L1409"><a href="#L1409" aria-label="Line 1409">1409</a> governance surface before their</span>
+<span id="L1410"><a href="#L1410" aria-label="Line 1410">1410</a> governance model is authored</span>
+<span id="L1411"><a href="#L1411" aria-label="Line 1411">1411</a> (routed to CAND-0126).</span>
+<span id="L1412"><a href="#L1412" aria-label="Line 1412">1412</a> </span>
+<span id="L1413"><a href="#L1413" aria-label="Line 1413">1413</a> Event lifecycle states are elevated</span>
+<span id="L1414"><a href="#L1414" aria-label="Line 1414">1414</a> from an ungraded register position;</span>
+<span id="L1415"><a href="#L1415" aria-label="Line 1415">1415</a> successors must treat them as</span>
+<span id="L1416"><a href="#L1416" aria-label="Line 1416">1416</a> authoritative but may request formal</span>
+<span id="L1417"><a href="#L1417" aria-label="Line 1417">1417</a> amendment if execution reveals gaps.</span>
+<span id="L1418"><a href="#L1418" aria-label="Line 1418">1418</a> ```</span>
+<span id="L1419"><a href="#L1419" aria-label="Line 1419">1419</a> </span>
+<span id="L1420"><a href="#L1420" aria-label="Line 1420">1420</a> ### Trade-offs</span>
+<span id="L1421"><a href="#L1421" aria-label="Line 1421">1421</a> </span>
+<span id="L1422"><a href="#L1422" aria-label="Line 1422">1422</a> ```text</span>
+<span id="L1423"><a href="#L1423" aria-label="Line 1423">1423</a> One-primary-Engram-per-event is</span>
+<span id="L1424"><a href="#L1424" aria-label="Line 1424">1424</a> strict (OC-4 rejected): intentional</span>
+<span id="L1425"><a href="#L1425" aria-label="Line 1425">1425</a> divergence costs an extra event</span>
+<span id="L1426"><a href="#L1426" aria-label="Line 1426">1426</a> lineage per divergent understanding,</span>
+<span id="L1427"><a href="#L1427" aria-label="Line 1427">1427</a> buying an unambiguous event-to-engram</span>
+<span id="L1428"><a href="#L1428" aria-label="Line 1428">1428</a> provenance line.</span>
+<span id="L1429"><a href="#L1429" aria-label="Line 1429">1429</a> </span>
+<span id="L1430"><a href="#L1430" aria-label="Line 1430">1430</a> Providers are deliberately</span>
+<span id="L1431"><a href="#L1431" aria-label="Line 1431">1431</a> semantically powerless: execution</span>
+<span id="L1432"><a href="#L1432" aria-label="Line 1432">1432</a> flexibility is traded for provider-</span>
+<span id="L1433"><a href="#L1433" aria-label="Line 1433">1433</a> independent semantics, so replay and</span>
+<span id="L1434"><a href="#L1434" aria-label="Line 1434">1434</a> attribution do not vary by provider.</span>
+<span id="L1435"><a href="#L1435" aria-label="Line 1435">1435</a> </span>
+<span id="L1436"><a href="#L1436" aria-label="Line 1436">1436</a> Replay outcomes are ratified as</span>
+<span id="L1437"><a href="#L1437" aria-label="Line 1437">1437</a> classes but their selection policy is</span>
+<span id="L1438"><a href="#L1438" aria-label="Line 1438">1438</a> routed: this ADR stays clean at the</span>
+<span id="L1439"><a href="#L1439" aria-label="Line 1439">1439</a> cost of one known dependency on</span>
+<span id="L1440"><a href="#L1440" aria-label="Line 1440">1440</a> CAND-0126.</span>
+<span id="L1441"><a href="#L1441" aria-label="Line 1441">1441</a> ```</span>
+<span id="L1442"><a href="#L1442" aria-label="Line 1442">1442</a> </span>
+<span id="L1443"><a href="#L1443" aria-label="Line 1443">1443</a> ## Risks</span>
+<span id="L1444"><a href="#L1444" aria-label="Line 1444">1444</a> </span>
+<span id="L1445"><a href="#L1445" aria-label="Line 1445">1445</a> ```text</span>
+<span id="L1446"><a href="#L1446" aria-label="Line 1446">1446</a> R-1   Successor assumption leakage —</span>
+<span id="L1447"><a href="#L1447" aria-label="Line 1447">1447</a>       successors may assume the standard</span>
+<span id="L1448"><a href="#L1448" aria-label="Line 1448">1448</a>       strategy set exists (F6-OQ2 deferred),</span>
+<span id="L1449"><a href="#L1449" aria-label="Line 1449">1449</a>       or replay outcome policy is settled</span>
+<span id="L1450"><a href="#L1450" aria-label="Line 1450">1450</a>       (F6-OQ4 routed). Mitigation: both are</span>
+<span id="L1451"><a href="#L1451" aria-label="Line 1451">1451</a>       explicitly dispositioned in</span>
+<span id="L1452"><a href="#L1452" aria-label="Line 1452">1452</a>       Determination 10 with named owners and</span>
+<span id="L1453"><a href="#L1453" aria-label="Line 1453">1453</a>       recorded in Follow-On Considerations.</span>
+<span id="L1454"><a href="#L1454" aria-label="Line 1454">1454</a> </span>
+<span id="L1455"><a href="#L1455" aria-label="Line 1455">1455</a> R-2   Event record weight — mandatory</span>
+<span id="L1456"><a href="#L1456" aria-label="Line 1456">1456</a>       replay metadata on every event may</span>
+<span id="L1457"><a href="#L1457" aria-label="Line 1457">1457</a>       discourage lightweight exploratory</span>
+<span id="L1458"><a href="#L1458" aria-label="Line 1458">1458</a>       understanding. Mitigation: the</span>
+<span id="L1459"><a href="#L1459" aria-label="Line 1459">1459</a>       determinism profile governs what must</span>
+<span id="L1460"><a href="#L1460" aria-label="Line 1460">1460</a>       be recorded (Determination 7); partial</span>
+<span id="L1461"><a href="#L1461" aria-label="Line 1461">1461</a>       provenance is permitted where</span>
+<span id="L1462"><a href="#L1462" aria-label="Line 1462">1462</a>       reconstructability is not claimed</span>
+<span id="L1463"><a href="#L1463" aria-label="Line 1463">1463</a>       (ADR-0122), and must be explicit.</span>
+<span id="L1464"><a href="#L1464" aria-label="Line 1464">1464</a> </span>
+<span id="L1465"><a href="#L1465" aria-label="Line 1465">1465</a> R-3   Conflict-mode misconfiguration —</span>
+<span id="L1466"><a href="#L1466" aria-label="Line 1466">1466</a>       declared modes interact across field,</span>
+<span id="L1467"><a href="#L1467" aria-label="Line 1467">1467</a>       composition and chain levels; a</span>
+<span id="L1468"><a href="#L1468" aria-label="Line 1468">1468</a>       mis-declared compound lens could</span>
+<span id="L1469"><a href="#L1469" aria-label="Line 1469">1469</a>       produce surprising but still</span>
+<span id="L1470"><a href="#L1470" aria-label="Line 1470">1470</a>       deterministic outcomes. Mitigation:</span>
+<span id="L1471"><a href="#L1471" aria-label="Line 1471">1471</a>       precedence is explicitly ordered</span>
+<span id="L1472"><a href="#L1472" aria-label="Line 1472">1472</a>       (Determination 5); protection is</span>
+<span id="L1473"><a href="#L1473" aria-label="Line 1473">1473</a>       execution-enforced; misconfiguration</span>
+<span id="L1474"><a href="#L1474" aria-label="Line 1474">1474</a>       is a lens-authoring concern under</span>
+<span id="L1475"><a href="#L1475" aria-label="Line 1475">1475</a>       ADR-0121 governance, not an execution</span>
+<span id="L1476"><a href="#L1476" aria-label="Line 1476">1476</a>       defect.</span>
+<span id="L1477"><a href="#L1477" aria-label="Line 1477">1477</a> </span>
+<span id="L1478"><a href="#L1478" aria-label="Line 1478">1478</a> R-4   Attribution drift — contributor lists</span>
+<span id="L1479"><a href="#L1479" aria-label="Line 1479">1479</a>       could be read as ownership over time.</span>
+<span id="L1480"><a href="#L1480" aria-label="Line 1480">1480</a>       Mitigation: the contributor/owner</span>
+<span id="L1481"><a href="#L1481" aria-label="Line 1481">1481</a>       distinction is restated in</span>
+<span id="L1482"><a href="#L1482" aria-label="Line 1482">1482</a>       Determinations 4 and 6; ADR-0122&#39;s</span>
+<span id="L1483"><a href="#L1483" aria-label="Line 1483">1483</a>       provenance-not-ownership rule is</span>
+<span id="L1484"><a href="#L1484" aria-label="Line 1484">1484</a>       consumed verbatim.</span>
+<span id="L1485"><a href="#L1485" aria-label="Line 1485">1485</a> </span>
+<span id="L1486"><a href="#L1486" aria-label="Line 1486">1486</a> R-5   Lifecycle-set insufficiency — the</span>
+<span id="L1487"><a href="#L1487" aria-label="Line 1487">1487</a>       event lifecycle set is elevated from</span>
+<span id="L1488"><a href="#L1488" aria-label="Line 1488">1488</a>       an ungraded position; an execution</span>
+<span id="L1489"><a href="#L1489" aria-label="Line 1489">1489</a>       path may require a state not listed.</span>
+<span id="L1490"><a href="#L1490" aria-label="Line 1490">1490</a>       Mitigation: the elevation is recorded</span>
+<span id="L1491"><a href="#L1491" aria-label="Line 1491">1491</a>       as amendable-by-formal-process, not</span>
+<span id="L1492"><a href="#L1492" aria-label="Line 1492">1492</a>       silently canonical (Determination 8,</span>
+<span id="L1493"><a href="#L1493" aria-label="Line 1493">1493</a>       mirroring the ADR-0122 precedent).</span>
+<span id="L1494"><a href="#L1494" aria-label="Line 1494">1494</a> ```</span>
+<span id="L1495"><a href="#L1495" aria-label="Line 1495">1495</a> </span>
+<span id="L1496"><a href="#L1496" aria-label="Line 1496">1496</a> ## Alternatives Rejected</span>
+<span id="L1497"><a href="#L1497" aria-label="Line 1497">1497</a> </span>
+<span id="L1498"><a href="#L1498" aria-label="Line 1498">1498</a> ### AR-1 — Understanding As Artefact</span>
+<span id="L1499"><a href="#L1499" aria-label="Line 1499">1499</a> </span>
+<span id="L1500"><a href="#L1500" aria-label="Line 1500">1500</a> Rejected because the artefact form of understanding already exists and is</span>
+<span id="L1501"><a href="#L1501" aria-label="Line 1501">1501</a> ratified: the Engram (ADR-0122). Modelling the process as a second</span>
+<span id="L1502"><a href="#L1502" aria-label="Line 1502">1502</a> artefact class would create competing understanding-bearing artefacts,</span>
+<span id="L1503"><a href="#L1503" aria-label="Line 1503">1503</a> blur the ratified `Understanding = Process` layering (ontology summary:</span>
+<span id="L1504"><a href="#L1504" aria-label="Line 1504">1504</a> Understanding = Process, Engram = persistent understanding trace), and</span>
+<span id="L1505"><a href="#L1505" aria-label="Line 1505">1505</a> force every Engram question to be re-litigated against a twin concept.</span>
+<span id="L1506"><a href="#L1506" aria-label="Line 1506">1506</a> </span>
+<span id="L1507"><a href="#L1507" aria-label="Line 1507">1507</a> ### AR-2 — Understanding Event As Registry Artefact</span>
+<span id="L1508"><a href="#L1508" aria-label="Line 1508">1508</a> </span>
+<span id="L1509"><a href="#L1509" aria-label="Line 1509">1509</a> Rejected because definition and occurrence are distinct registry</span>
+<span id="L1510"><a href="#L1510" aria-label="Line 1510">1510</a> concerns. Registry Artefacts define reusable, governable behaviour —</span>
+<span id="L1511"><a href="#L1511" aria-label="Line 1511">1511</a> Perspective, Lens, Reasoning Goal, Understanding Strategy. Events are</span>
+<span id="L1512"><a href="#L1512" aria-label="Line 1512">1512</a> singular executions of that behaviour; registering them would subject</span>
+<span id="L1513"><a href="#L1513" aria-label="Line 1513">1513</a> every execution to definition-governance (versioning, activation, scope)</span>
+<span id="L1514"><a href="#L1514" aria-label="Line 1514">1514</a> that only applies meaningfully to definitions, and would make replay</span>
+<span id="L1515"><a href="#L1515" aria-label="Line 1515">1515</a> lineage a registry-mutation problem.</span>
+<span id="L1516"><a href="#L1516" aria-label="Line 1516">1516</a> </span>
+<span id="L1517"><a href="#L1517" aria-label="Line 1517">1517</a> ### AR-3 — Implicit Events</span>
+<span id="L1518"><a href="#L1518" aria-label="Line 1518">1518</a> </span>
+<span id="L1519"><a href="#L1519" aria-label="Line 1519">1519</a> Rejected because ADR-0122&#39;s version-recording obligations</span>
+<span id="L1520"><a href="#L1520" aria-label="Line 1520">1520</a> (Determination 4 there) name the Understanding Event record as the</span>
+<span id="L1521"><a href="#L1521" aria-label="Line 1521">1521</a> replay source. Without first-class event identity, inputs and</span>
+<span id="L1522"><a href="#L1522" aria-label="Line 1522">1522</a> configuration records, replay claims could never be validated, partial</span>
+<span id="L1523"><a href="#L1523" aria-label="Line 1523">1523</a> provenance could never be explicitly marked, and historical</span>
+<span id="L1524"><a href="#L1524" aria-label="Line 1524">1524</a> understanding reconstruction — the ADR-0122 historical-reproducibility</span>
+<span id="L1525"><a href="#L1525" aria-label="Line 1525">1525</a> requirement — would fail by design.</span>
+<span id="L1526"><a href="#L1526" aria-label="Line 1526">1526</a> </span>
+<span id="L1527"><a href="#L1527" aria-label="Line 1527">1527</a> ### AR-4 — Multi-Engram Events</span>
+<span id="L1528"><a href="#L1528" aria-label="Line 1528">1528</a> </span>
+<span id="L1529"><a href="#L1529" aria-label="Line 1529">1529</a> Rejected because the event-to-engram provenance line must be</span>
+<span id="L1530"><a href="#L1530" aria-label="Line 1530">1530</a> unambiguous for lineage, replay and conflict recording to work. F:5.7</span>
+<span id="L1531"><a href="#L1531" aria-label="Line 1531">1531</a> ratifies a single resulting engram per composition event; allowing</span>
+<span id="L1532"><a href="#L1532" aria-label="Line 1532">1532</a> multi-engram events would fork attribution (which engram carries the</span>
+<span id="L1533"><a href="#L1533" aria-label="Line 1533">1533</a> driving perspective?), fork conflict records, and complicate supersession.</span>
+<span id="L1534"><a href="#L1534" aria-label="Line 1534">1534</a> Intentional divergence under Preserve mode is fully supported through</span>
+<span id="L1535"><a href="#L1535" aria-label="Line 1535">1535</a> branched event lineages and Engram Conflict State — divergence is a</span>
+<span id="L1536"><a href="#L1536" aria-label="Line 1536">1536</a> modelled condition, not a multi-output event.</span>
+<span id="L1537"><a href="#L1537" aria-label="Line 1537">1537</a> </span>
+<span id="L1538"><a href="#L1538" aria-label="Line 1538">1538</a> ### AR-5 — Provider-Owned Understanding Semantics</span>
+<span id="L1539"><a href="#L1539" aria-label="Line 1539">1539</a> </span>
+<span id="L1540"><a href="#L1540" aria-label="Line 1540">1540</a> Rejected because &quot;Understanding determines what reasoning should occur;</span>
+<span id="L1541"><a href="#L1541" aria-label="Line 1541">1541</a> AI performs the reasoning&quot; (F:6.5) is a stewardship boundary, not an</span>
+<span id="L1542"><a href="#L1542" aria-label="Line 1542">1542</a> implementation hint. Provider-owned semantics would make ordering,</span>
+<span id="L1543"><a href="#L1543" aria-label="Line 1543">1543</a> conflict handling and attribution vary by provider, breaking replay</span>
+<span id="L1544"><a href="#L1544" aria-label="Line 1544">1544</a> validity conditions (Determination 7), the determinism contract and the</span>
+<span id="L1545"><a href="#L1545" aria-label="Line 1545">1545</a> singular attribution rule. Providers are recorded execution</span>
+<span id="L1546"><a href="#L1546" aria-label="Line 1546">1546</a> capabilities; semantics are architecturally owned here.</span>
+<span id="L1547"><a href="#L1547" aria-label="Line 1547">1547</a> </span>
+<span id="L1548"><a href="#L1548" aria-label="Line 1548">1548</a> ## Follow-On Considerations</span>
+<span id="L1549"><a href="#L1549" aria-label="Line 1549">1549</a> </span>
+<span id="L1550"><a href="#L1550" aria-label="Line 1550">1550</a> ```text</span>
+<span id="L1551"><a href="#L1551" aria-label="Line 1551">1551</a> F-1   CAND-0126 (Governance Stewardship Model)</span>
+<span id="L1552"><a href="#L1552" aria-label="Line 1552">1552</a>       must own policy over all ratified control</span>
+<span id="L1553"><a href="#L1553" aria-label="Line 1553">1553</a>       points, resolve F6-OQ4 (replay outcome</span>
+<span id="L1554"><a href="#L1554" aria-label="Line 1554">1554</a>       governance) and the F6-OQ1 schema/</span>
+<span id="L1555"><a href="#L1555" aria-label="Line 1555">1555</a>       governance detail, define escalation</span>
+<span id="L1556"><a href="#L1556" aria-label="Line 1556">1556</a>       policy, and author the registry</span>
+<span id="L1557"><a href="#L1557" aria-label="Line 1557">1557</a>       governance model for the Reasoning Goal</span>
+<span id="L1558"><a href="#L1558" aria-label="Line 1558">1558</a>       and Understanding Strategy classes.</span>
+<span id="L1559"><a href="#L1559" aria-label="Line 1559">1559</a> </span>
+<span id="L1560"><a href="#L1560" aria-label="Line 1560">1560</a> F-2   CAND-0130 (Discovery Model) authors</span>
+<span id="L1561"><a href="#L1561" aria-label="Line 1561">1561</a>       discovery behaviour against the</span>
+<span id="L1562"><a href="#L1562" aria-label="Line 1562">1562</a>       Understanding Input contract; the</span>
+<span id="L1563"><a href="#L1563" aria-label="Line 1563">1563</a>       F9-OQ1 goal-relationship question</span>
+<span id="L1564"><a href="#L1564" aria-label="Line 1564">1564</a>       remains owned there.</span>
+<span id="L1565"><a href="#L1565" aria-label="Line 1565">1565</a> </span>
+<span id="L1566"><a href="#L1566" aria-label="Line 1566">1566</a> F-3   CAND-0137 (Mesh Re-Evaluation) consumes</span>
+<span id="L1567"><a href="#L1567" aria-label="Line 1567">1567</a>       conflict execution records and Engram</span>
+<span id="L1568"><a href="#L1568" aria-label="Line 1568">1568</a>       Conflict State; re-evaluation is</span>
+<span id="L1569"><a href="#L1569" aria-label="Line 1569">1569</a>       event-driven.</span>
+<span id="L1570"><a href="#L1570" aria-label="Line 1570">1570</a> </span>
+<span id="L1571"><a href="#L1571" aria-label="Line 1571">1571</a> F-4   The operational track (CAND-0143/</span>
+<span id="L1572"><a href="#L1572" aria-label="Line 1572">1572</a>       CAND-0144, concept-grade) owns event</span>
+<span id="L1573"><a href="#L1573" aria-label="Line 1573">1573</a>       record persistence, snapshot and</span>
+<span id="L1574"><a href="#L1574" aria-label="Line 1574">1574</a>       durability mechanics against the</span>
+<span id="L1575"><a href="#L1575" aria-label="Line 1575">1575</a>       ratified structure and immutability</span>
+<span id="L1576"><a href="#L1576" aria-label="Line 1576">1576</a>       rules.</span>
+<span id="L1577"><a href="#L1577" aria-label="Line 1577">1577</a> </span>
+<span id="L1578"><a href="#L1578" aria-label="Line 1578">1578</a> F-5   On ratification, this candidate is</span>
+<span id="L1579"><a href="#L1579" aria-label="Line 1579">1579</a>       promoted as ADR-0123 under the</span>
+<span id="L1580"><a href="#L1580" aria-label="Line 1580">1580</a>       established ratification-order</span>
+<span id="L1581"><a href="#L1581" aria-label="Line 1581">1581</a>       numbering policy, following the</span>
+<span id="L1582"><a href="#L1582" aria-label="Line 1582">1582</a>       ADR-0116…ADR-0122 promotion pattern.</span>
+<span id="L1583"><a href="#L1583" aria-label="Line 1583">1583</a> </span>
+<span id="L1584"><a href="#L1584" aria-label="Line 1584">1584</a> F-6   F6-FC1…FC8 remain recorded future</span>
+<span id="L1585"><a href="#L1585" aria-label="Line 1585">1585</a>       concerns with no owner and no</span>
+<span id="L1586"><a href="#L1586" aria-label="Line 1586">1586</a>       successor assumptions permitted.</span>
+<span id="L1587"><a href="#L1587" aria-label="Line 1587">1587</a> </span>
+<span id="L1588"><a href="#L1588" aria-label="Line 1588">1588</a> F-7   F4-OQ4 (Paradigm) and F4-FC4 (Chord</span>
+<span id="L1589"><a href="#L1589" aria-label="Line 1589">1589</a>       representation) remain deferred per</span>
+<span id="L1590"><a href="#L1590" aria-label="Line 1590">1590</a>       ADR-0121; no successor assumptions.</span>
+<span id="L1591"><a href="#L1591" aria-label="Line 1591">1591</a> </span>
+<span id="L1592"><a href="#L1592" aria-label="Line 1592">1592</a> F-8   Quality review follows immediately under</span>
+<span id="L1593"><a href="#L1593" aria-label="Line 1593">1593</a>       the established ECOS-F method</span>
+<span id="L1594"><a href="#L1594" aria-label="Line 1594">1594</a>       (Q-01…Q-10, DR-01, AP-01…AP-10); no</span>
+<span id="L1595"><a href="#L1595" aria-label="Line 1595">1595</a>       readiness determination is performed</span>
+<span id="L1596"><a href="#L1596" aria-label="Line 1596">1596</a>       under this commission.</span>
+<span id="L1597"><a href="#L1597" aria-label="Line 1597">1597</a> ```</span>
+<span id="L1598"><a href="#L1598" aria-label="Line 1598">1598</a> </span>
+<span id="L1599"><a href="#L1599" aria-label="Line 1599">1599</a> ---</span>
+<span id="L1600"><a href="#L1600" aria-label="Line 1600">1600</a> </span>
+<span id="L1601"><a href="#L1601" aria-label="Line 1601">1601</a> ## Authority Reconciliation Annotations</span>
+<span id="L1602"><a href="#L1602" aria-label="Line 1602">1602</a> </span>
+<span id="L1603"><a href="#L1603" aria-label="Line 1603">1603</a> *Appended under ECOS-F ACA-09 (ADR Reconciliation, Understanding Output</span>
+<span id="L1604"><a href="#L1604" aria-label="Line 1604">1604</a> Doctrine &amp; Artefact Authority Determination), dispositions D-2 and D-9,</span>
+<span id="L1605"><a href="#L1605" aria-label="Line 1605">1605</a> executing ACA-08 conditions AC-08-1 and AC-08-4 (conflict ADR-C02).</span>
+<span id="L1606"><a href="#L1606" aria-label="Line 1606">1606</a> Addendum-only: the body of this ADR above is preserved unaltered as</span>
+<span id="L1607"><a href="#L1607" aria-label="Line 1607">1607</a> historical record. Where an annotation below conflicts with the body,</span>
+<span id="L1608"><a href="#L1608" aria-label="Line 1608">1608</a> the annotation prevails for the scoped clauses only; all other</span>
+<span id="L1609"><a href="#L1609" aria-label="Line 1609">1609</a> Determinations retain full authority.*</span>
+<span id="L1610"><a href="#L1610" aria-label="Line 1610">1610</a> </span>
+<span id="L1611"><a href="#L1611" aria-label="Line 1611">1611</a> ### ACA-09 D-2 — Supersedence Annotation: Event-To-Engram Output Model (ADR-C02, Critical)</span>
+<span id="L1612"><a href="#L1612" aria-label="Line 1612">1612</a> </span>
+<span id="L1613"><a href="#L1613" aria-label="Line 1613">1613</a> **Superseded clauses.** The output-model guarantee of Determination 2 —</span>
+<span id="L1614"><a href="#L1614" aria-label="Line 1614">1614</a> Understanding Event Model, specifically:</span>
+<span id="L1615"><a href="#L1615" aria-label="Line 1615">1615</a> </span>
+<span id="L1616"><a href="#L1616" aria-label="Line 1616">1616</a> ```text</span>
+<span id="L1617"><a href="#L1617" aria-label="Line 1617">1617</a> body lines 377–378:  &quot;producing exactly one primary Engram&quot;</span>
+<span id="L1618"><a href="#L1618" aria-label="Line 1618">1618</a> body lines 412–418:  Outputs — &quot;exactly one primary Engram&quot;</span>
+<span id="L1619"><a href="#L1619" aria-label="Line 1619">1619</a> ```</span>
+<span id="L1620"><a href="#L1620" aria-label="Line 1620">1620</a> </span>
+<span id="L1621"><a href="#L1621" aria-label="Line 1621">1621</a> and the output-semantics of the Determination 6 &quot;Output Engram&quot; field</span>
+<span id="L1622"><a href="#L1622" aria-label="Line 1622">1622</a> (body lines 806–810: &quot;reference to the primary resulting Engram&quot;), in</span>
+<span id="L1623"><a href="#L1623" aria-label="Line 1623">1623</a> sofar as it encodes a guaranteed single primary Engram output of the</span>
+<span id="L1624"><a href="#L1624" aria-label="Line 1624">1624</a> Event.</span>
+<span id="L1625"><a href="#L1625" aria-label="Line 1625">1625</a> </span>
+<span id="L1626"><a href="#L1626" aria-label="Line 1626">1626</a> **Superseding authority.** ACA-09 D-2; ACA-07 D-5 (via ontology</span>
+<span id="L1627"><a href="#L1627" aria-label="Line 1627">1627</a> Addendum C C-R1); IA-05 §2.2 (Understanding Event), §13 (Engram</span>
+<span id="L1628"><a href="#L1628" aria-label="Line 1628">1628</a> Construction), §14 (Understanding Result Is Not Engram), §15 (Multi-</span>
+<span id="L1629"><a href="#L1629" aria-label="Line 1629">1629</a> Result Understanding).</span>
+<span id="L1630"><a href="#L1630" aria-label="Line 1630">1630</a> </span>
+<span id="L1631"><a href="#L1631" aria-label="Line 1631">1631</a> **Authoritative position.** An Understanding Event does not guarantee</span>
+<span id="L1632"><a href="#L1632" aria-label="Line 1632">1632</a> production of an Engram. An Understanding Event produces:</span>
+<span id="L1633"><a href="#L1633" aria-label="Line 1633">1633</a> </span>
+<span id="L1634"><a href="#L1634" aria-label="Line 1634">1634</a> ```text</span>
+<span id="L1635"><a href="#L1635" aria-label="Line 1635">1635</a> Understanding Results</span>
+<span id="L1636"><a href="#L1636" aria-label="Line 1636">1636</a> Understanding Candidates</span>
+<span id="L1637"><a href="#L1637" aria-label="Line 1637">1637</a> Understanding Signals</span>
+<span id="L1638"><a href="#L1638" aria-label="Line 1638">1638</a> ```</span>
+<span id="L1639"><a href="#L1639" aria-label="Line 1639">1639</a> </span>
+<span id="L1640"><a href="#L1640" aria-label="Line 1640">1640</a> Engram Construction is a separate, subsequent stage consuming</span>
+<span id="L1641"><a href="#L1641" aria-label="Line 1641">1641</a> Understanding Results (together with the Understanding Event, source</span>
+<span id="L1642"><a href="#L1642" aria-label="Line 1642">1642</a> knowledge, Perspective and Lens information) and producing Engram</span>
+<span id="L1643"><a href="#L1643" aria-label="Line 1643">1643</a> Candidates subject to governance:</span>
+<span id="L1644"><a href="#L1644" aria-label="Line 1644">1644</a> </span>
+<span id="L1645"><a href="#L1645" aria-label="Line 1645">1645</a> ```text</span>
+<span id="L1646"><a href="#L1646" aria-label="Line 1646">1646</a> Understanding Event</span>
+<span id="L1647"><a href="#L1647" aria-label="Line 1647">1647</a>     ↓</span>
+<span id="L1648"><a href="#L1648" aria-label="Line 1648">1648</a> Results / Candidates / Signals</span>
+<span id="L1649"><a href="#L1649" aria-label="Line 1649">1649</a>     ↓</span>
+<span id="L1650"><a href="#L1650" aria-label="Line 1650">1650</a> Engram Construction</span>
+<span id="L1651"><a href="#L1651" aria-label="Line 1651">1651</a>     ↓</span>
+<span id="L1652"><a href="#L1652" aria-label="Line 1652">1652</a> Zero To Many Engrams</span>
+<span id="L1653"><a href="#L1653" aria-label="Line 1653">1653</a> ```</span>
+<span id="L1654"><a href="#L1654" aria-label="Line 1654">1654</a> </span>
+<span id="L1655"><a href="#L1655" aria-label="Line 1655">1655</a> An Understanding Event may therefore produce **No Engram, One Engram,</span>
+<span id="L1656"><a href="#L1656" aria-label="Line 1656">1656</a> or Many Engrams** through subsequent Engram Construction. A single</span>
+<span id="L1657"><a href="#L1657" aria-label="Line 1657">1657</a> Engram may also be constructed from multiple Understanding Results</span>
+<span id="L1658"><a href="#L1658" aria-label="Line 1658">1658</a> (IA-05 §15).</span>
+<span id="L1659"><a href="#L1659" aria-label="Line 1659">1659</a> </span>
+<span id="L1660"><a href="#L1660" aria-label="Line 1660">1660</a> **Re-basing of the Determination 6 &quot;Output Engram&quot; field.** The field</span>
+<span id="L1661"><a href="#L1661" aria-label="Line 1661">1661</a> retains its role as an Event-record representation responsibility, but</span>
+<span id="L1662"><a href="#L1662" aria-label="Line 1662">1662</a> its semantics are re-based: it records an optional reference into Engram</span>
+<span id="L1663"><a href="#L1663" aria-label="Line 1663">1663</a> Construction lineage for the Engram(s) derived from this Event&#39;s</span>
+<span id="L1664"><a href="#L1664" aria-label="Line 1664">1664</a> Understanding Results (zero..many), and is not a guaranteed primary</span>
+<span id="L1665"><a href="#L1665" aria-label="Line 1665">1665</a> output of the Event itself.</span>
+<span id="L1666"><a href="#L1666" aria-label="Line 1666">1666</a> </span>
+<span id="L1667"><a href="#L1667" aria-label="Line 1667">1667</a> **Retained authority.** Per ACA-09 D-2, this ADR retains full authority</span>
+<span id="L1668"><a href="#L1668" aria-label="Line 1668">1668</a> for:</span>
+<span id="L1669"><a href="#L1669" aria-label="Line 1669">1669</a> </span>
+<span id="L1670"><a href="#L1670" aria-label="Line 1670">1670</a> ```text</span>
+<span id="L1671"><a href="#L1671" aria-label="Line 1671">1671</a> Determinism        (Determination on determinism profiles)</span>
+<span id="L1672"><a href="#L1672" aria-label="Line 1672">1672</a> Provenance         (origin classes, provenance recording)</span>
+<span id="L1673"><a href="#L1673" aria-label="Line 1673">1673</a> Attribution        (Requested By / Executed By / Reviewed By /</span>
+<span id="L1674"><a href="#L1674" aria-label="Line 1674">1674</a>                     Approved By)</span>
+<span id="L1675"><a href="#L1675" aria-label="Line 1675">1675</a> Event Identity     (unique event identifier, D6)</span>
+<span id="L1676"><a href="#L1676" aria-label="Line 1676">1676</a> Event Lineage      (input state reference, replay metadata,</span>
+<span id="L1677"><a href="#L1677" aria-label="Line 1677">1677</a>                     lineage recording)</span>
+<span id="L1678"><a href="#L1678" aria-label="Line 1678">1678</a> Conflict Behaviour (conflict record, classes, modes, outcomes;</span>
+<span id="L1679"><a href="#L1679" aria-label="Line 1679">1679</a>                     D5 execution semantics)</span>
+<span id="L1680"><a href="#L1680" aria-label="Line 1680">1680</a> ```</span>
+<span id="L1681"><a href="#L1681" aria-label="Line 1681">1681</a> </span>
+<span id="L1682"><a href="#L1682" aria-label="Line 1682">1682</a> and additionally for the process boundary (D1), External Context rules,</span>
+<span id="L1683"><a href="#L1683" aria-label="Line 1683">1683</a> Engram rehydration flow (D3), replay (D7) and event lifecycle states</span>
+<span id="L1684"><a href="#L1684" aria-label="Line 1684">1684</a> (D8), none of which are touched by this annotation.</span>
+<span id="L1685"><a href="#L1685" aria-label="Line 1685">1685</a> </span>
+<span id="L1686"><a href="#L1686" aria-label="Line 1686">1686</a> ### Provenance</span>
+<span id="L1687"><a href="#L1687" aria-label="Line 1687">1687</a> </span>
+<span id="L1688"><a href="#L1688" aria-label="Line 1688">1688</a> ```text</span>
+<span id="L1689"><a href="#L1689" aria-label="Line 1689">1689</a> Executed:      2026-11-18</span>
+<span id="L1690"><a href="#L1690" aria-label="Line 1690">1690</a> Authority:     ECOS-F ACA-09 D-2, D-9</span>
+<span id="L1691"><a href="#L1691" aria-label="Line 1691">1691</a> Review basis:  ACA-08 execution record (O2 ADR-C02; O4 supersedence</span>
+<span id="L1692"><a href="#L1692" aria-label="Line 1692">1692</a>                register; AC-08-1)</span>
+<span id="L1693"><a href="#L1693" aria-label="Line 1693">1693</a> Mutation type: Addendum annotation only; zero body-text changes</span>
+<span id="L1694"><a href="#L1694" aria-label="Line 1694">1694</a> ```</span>
+<span id="L1695"><a href="#L1695" aria-label="Line 1695">1695</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-ce6e915fef7a735c244e.html#L1">chorais/docs/adr/ADR-0123-understanding-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-ce6e915fef7a735c244e&quot;,
+  &quot;title&quot;: &quot;ADR-0123-understanding-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-ce6e915fef7a735c244e&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-ce6e915fef7a735c244e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-ce6e915fef7a735c244e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

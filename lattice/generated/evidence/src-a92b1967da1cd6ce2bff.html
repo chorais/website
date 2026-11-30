@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-6-3-d2-ia04-conformance-report.md — Draft.">
+<title>ECOS-F-6-3-d2-ia04-conformance-report.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-a92b1967da1cd6ce2bff","title":"ECOS-F-6-3-d2-ia04-conformance-report.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-a92b1967da1cd6ce2bff"],"source_passages":[{"source_id":"src-a92b1967da1cd6ce2bff","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-a92b1967da1cd6ce2bff","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-6-3-d2-ia04-conformance-report.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>dce3dd89afe42a5f06e93b9d5843c6b749542c038daf16ce86ae1ac29257955b</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:6:3 D-2 — IA-04 Conformance Report</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Implementation deliverable, produced under the ECOS-F:6:3 Query</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Behaviour Implementation commission (S-1, AC-6..AC-8). Reports the</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> clause-by-clause realisation of IA-04 §1–§18 against the authoritative</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> allocation matrix recorded by ECOS-F:6:0 D-3. Every realised clause is</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> traceable to code, tests and evidence; §11 and §12 are realised as the</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> allocated architectural no-ops with executable non-mutation evidence;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> no clause is unimplemented and none is silently omitted. Submitted for</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> the ECOS-F:6:3 Disposition Review; no self-acceptance occurs.</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ---</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> # 1. Basis</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> | Input | Locator |</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> |---|---|</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> | Contract | `ECOS-F/implementation-architecture/IA-04-query-discovery-contract.md` (Version 1, §1–§18 + Findings + Explicit Non-Goals) |</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> | Allocation authority | `ECOS-F-6-0-d3-ia04-conformance-matrix.md` (Behaviour Q9-1..Q9-14 → Runtime Surface → Test Obligation → Certification Obligation) |</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> | Realisation | `lattice/internal/query/` (parse: `request.go`; evaluation: `evaluate.go`; pipeline: `query.go`; materialisation: `outcome.go`) |</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | Tests | `query_test.go` (T-1..T-3 clause verification), `provider_test.go` (cross-provider conformance) |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> # 2. Conformance Matrix — Realisation Status</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | IA-04 Clause | 6:0 Allocation | 6:3 Realisation | Evidence (test / mechanism) |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> |---|---|---|---|</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | §1.1 Query principle (declarative; not workflows) | Q9-1, Q9-2 | Realised: closed section model; workflow constructs fail ET-1 | `TestQueryParseMalformed` (`into:`, `let:`, `pipeline:` chaining-keyword cases) |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | §1.2 Discovery = Query (shared document model) | B8-1, Q9-1 | Realised: the same IA-04 section model drives both modes; the distinction is ownership, not syntax — discovery&#39;s parse rejects IA-04 keys, query owns them | 6:2 `TestQueryShapedRequestRejected` posture inverted by this unit&#39;s parse surface; `TestQueryParseValid` |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | §1.3 Non-procedural | Q9-2 | Realised: no variables, assignments, control flow; any non-section key fails closed | closed key set `{from, using, where, sort, limit, as}`; `TestQueryParseMalformed` |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | §1.4 No query chaining | Q9-2 | Realised: INTO/LET/VAR/WITH/PIPELINE keywords rejected at parse | `TestQueryParseMalformed` chaining cases |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | §2.1–2.2 Canonical structure; sections FROM/USING/WHERE/SORT/LIMIT/AS | Q9-1, Q9-2 | Realised: closed key set, duplicate keys rejected, unknown keys rejected | `TestQueryParseValid`; `TestQueryParseMalformed` |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | §3 FROM (registry §3.2 / knowledge §3.3) | Q9-3 | Knowledge mode realised: register class names and `assertion://**`/`assertion://*` schemes resolve at construction from the register; FROM classes deduplicated and canonicalised | `TestQueryFromSchemes`; registry-mode disposition below (§16 row) |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | §4 USING (§4.2 schemes; §4.3 computed-field influence; §4.4 optionality) | Q9-4 | Realised: closed scheme set `perspective, lens, time, viewer`; context bound into the semantic engine; computed fields without their required context fail closed | `E-EVALUATION-CONTEXT` on trust-without-using; `TestQueryTrustConsumption` |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | §5 WHERE (§5.2 conjunctive; §5.3 no AND/OR) | Q9-5 | Realised: conjunctive narrowing, Stage 5; AND/OR rejected (`E-BOOLEAN-OPERATOR`) | `TestQueryParseMalformed` AND/OR cases; `TestQueryFilterOperators`; Stage 5 in D-1 §3 |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | §6 Filter operators (`= != &gt; &gt;= &lt; &lt;= ~= ^= $= in`) | Q9-6 | Realised: all ten operators with numeric-when-both-numeric comparison, else byte-wise; membership `in [a,b,c]` requires the bracketed list; escaped comparison characters are treated as data (§12 posture) | `TestQueryFilterOperators` positive/negative/boundary cases; escape set tested at parse |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | §7 Field types | Q9-7 | Realised: field resolution is register-authoritative — intrinsic keys (§8), computed keys (§9) and advertised class fields (§18), matched case-insensitively to register field names; no alias is invented | `TestQueryParseMalformed` unadvertised-field cases; advertisement built from `classFields` |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | §8 Intrinsic fields (id, type) | Q9-7 | Realised: `id` and `type` resolve from the realised envelope (§8.2: no hydration, no context); intrinsic keys register before class fields so `Id`/`Type` filters evaluate the envelope identity/class | `TestQueryFilterOperators` id/type rows; `evaluate.go` intrinsic resolution |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | §9 Computed fields (§9.4 evaluation-context rule) | Q9-4, Q9-7 | Realised: `trust` computed at use through the behaviour runtime ASSESS surface with a USING viewer context; positive resolution detected by the `TRUST-USE-DECISION` proposal — never inferred from outcome absence; without context → fail-closed | D-4 §3; `TestQueryTrustConsumption`, `TestQueryTrustNoCache`, `TestQueryTrustFailClosedBoundaries` |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | §10 Canonical query fields | Q9-7 | Realised: payload-derived canonical fields resolve through the advertisement (register field names, case-insensitive); payload authority untouched | `TestQueryFilterOperators` canonical-field rows |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | §11 Projections / shadow fields | Q9-11 — **architectural no-op** | Realised by absence: no projection store, shadow-field serialisation, secondary index or generated column exists; §11.2/§11.5 rules honoured by construction | `TestQueryNonMutation` — enumerates every register class before and after query executions; population byte-stable; no artefacts written |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | §12 Shadow-field escaping | Q9-2 — **architectural no-op** | Realised by absence: no shadow-field representation is parsed or produced; comparison-value escaping treated as data at parse (backslash skips two characters) | escape cases in `TestQueryParseMalformed`; §11 evidence covers the absence posture |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | §13 SORT (§13.2 asc/desc; §13.3 multi-level) | Q9-8 | Realised: multi-level sort, first key primary, ties fall through to the canonical store comparator — one ordering authority, provider-independent | `TestQuerySortAndLimit` multi-level + tiebreak rows; Stage 6 |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> | §14 LIMIT (§14.3 no OP-5 capability) | Q9-9 | Realised: post-ordering truncation; `limit: 0` → empty deterministic result; negative values fail closed; no paging/streaming capability constructed | `TestQuerySortAndLimit` boundary rows |</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> | §15 Output scopes | Q9-10 | Realised: all seven shapes with contracted content (D-1 §5); `count` omits the results key entirely; empty renders `[]` | `TestQueryResultShapes` — every shape asserted |</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | §16 Registry discovery | Q9-14 | **Fail-closed disposition:** knowledge mode is the ECOS-F:6 realisation; registry targets (`chorais://…`, `plugins://…`) fail closed with `E-REGISTRY-SURFACE` — registry-mode evaluation is a platform surface outside the Scoped Runtime Invocation Surface and is not silently expanded into (E-1, charter C-2 exclusions) | `TestQueryRegistrySurfaceFailClosed` |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> | §17 Knowledge queries | Q9-13 | Realised: knowledge mode across intrinsic, computed, canonical and advertised field classes over realised records | `TestQueryEndToEnd`, `TestQueryFilterOperators`, `TestQueryTrustConsumption` |</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | §18 Capability advertisement (§18.3 unsupported fields fail validation) | Q9-2 | Realised: advertisement = FROM classes&#39; register-declared fields plus `id`/`type`/`trust`; lowercase advertisement key maps to the canonical register field name; no lowercase alias is invented — field authority is the register, matched case-insensitively; unadvertised fields fail closed (`E-UNKNOWN-FIELD`) | advertisement construction in `request.go`; `TestQueryParseMalformed` unadvertised cases |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | IA-04 Findings (IA-04.1–IA-04.10) | Derived | Covered by the rows above | per rows |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | §19 Explicit non-goals (JOIN/UNION/…/query reuse) | Q9-2 (rejection) | Realised: non-goal keywords fail closed at parse | `TestQueryParseMalformed` chaining-keyword cases |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> # 3. Allocation Completeness Statement</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> Every IA-04 section §1–§18, every recorded finding and the explicit</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> non-goals are realised or explicitly dispositioned above. The two</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> architectural no-ops allocated at ECOS-F:6:0 (§11, §12) are realised by</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> absence with executable non-mutation evidence rather than by silent</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> omission. §16 is realised as an explicit fail-closed surface rather than</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> a registry-mode evaluation — recorded here as a realisation disposition</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> for the Authority&#39;s Disposition Review, consistent with the Scoped</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> Runtime Invocation Surface (charter C-2) and the ECOS-F:7/8/10/11</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ownership boundaries.</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> No clause is unimplemented; no implementation inference is deferred.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> End of D-2.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-a92b1967da1cd6ce2bff.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-6-Discovery-Query/ECOS-F-6-3-d2-ia04-conformance-report.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-a92b1967da1cd6ce2bff&quot;,
+  &quot;title&quot;: &quot;ECOS-F-6-3-d2-ia04-conformance-report.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-a92b1967da1cd6ce2bff&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a92b1967da1cd6ce2bff&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a92b1967da1cd6ce2bff&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

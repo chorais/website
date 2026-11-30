@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-7-V-01-dv8-validation-findings-recommendations.md — Draft.">
+<title>ECOS-F-7-V-01-dv8-validation-findings-recommendations.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-574959f7397e1327f396","title":"ECOS-F-7-V-01-dv8-validation-findings-recommendations.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-574959f7397e1327f396"],"source_passages":[{"source_id":"src-574959f7397e1327f396","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-574959f7397e1327f396","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-7-V-01-dv8-validation-findings-recommendations.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>624d70ba7a7e11a5d79db8fb1e9d4ac77dcaa361752b28d8785bf5ac5dab3ca6</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # D-V8 — Validation Findings &amp; Recommendations (ECOS-F:7:V-01)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Date:** 2026-11-22 · **Scope:** consolidated findings · **Posture:** disproof-favouring</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## Findings register</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> | ID | Finding | Classification | Evidence |</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> |---|---|---|---|</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> | V-F-1 | SQLite bootstrap root requirement: filesystem `persist` auto-creates its storage root; sqlite `persist` fails with `unable to open database file (14)` when the root is absent (reproduced once during validation, resolved by `mkdir -p`). No equivalence, persistence or restart claim depends on root auto-creation; consistent with CP-3-era chain usage. | Observation (non-blocking) | D-V1 §6; D-V3 |</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> | V-F-2 | Stale untracked repo-root binaries (`lattice`, `restartcheck`) may lag the work estate. Validation used `go run` exclusively. Same observation carried from :7:5 D-8. | Observation (non-blocking) | D-V1 posture |</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> | V-F-3 | Live third-provider (postgres) CLI smoke not re-executable post-chain because the chain&#39;s final `verify` disposes the store by design. Postgres equivalence covered by corpus provider-conformance tests + four-run compare estate. | Observation (non-blocking) | D-V3 scope limits |</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> | V-F-4 | Cache/memo grep sweep over :7 production estates returns 32 hits, all comment-text doctrine assertions; zero executable memoisation. | Observation (informational — strengthens certification) | D-V5 |</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> | V-F-5 | Validation produced evidence beyond certification: a fourth SD-1 run (filesystem determinism re-run), a live assessment-idempotence zero-grant probe, and a live cross-provider FD-record byte-identity check. | Observation (informational) | D-V1, D-V4, D-V6 |</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ## Material divergences</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> **None.** Zero blockers, zero material findings, zero sustained challenges.</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> ## Scorecard against commission success criteria</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | Success criterion | Result |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> |---|---|</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | No Material Repository Truth Divergence | **MET** (D-V2) |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | No Material Certification Error | **MET** (D-V6) |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | No Material Doctrine Violation | **MET** (D-V5) |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | No Material Provider Divergence | **MET** (D-V3) |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ## Recommendations to the Authority</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 1. **Adopt outcome VALIDATED WITH OBSERVATIONS** — all four success criteria met; three non-blocking observations carried (V-F-1..V-F-3).</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> 2. **Carry V-F-1 and V-F-2 into the closure estate** as recorded observations (operator/bootstrap nuance and stale-binary hygiene) — neither affects any certified claim; V-F-2 would be naturally resolved by the Authority&#39;s commit of the work estate.</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 3. **No remediation commission is indicated.** Nothing validated requires implementation, repair or re-certification.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 4. The evidence supports **ECOS-F:7:V-01 Validation Determination**, and, if the determination supports it, progression toward the **ECOS-F:7 Tranche Closure Determination** (which remains an independent protected Authority act).</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ## Exclusions held</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> VE-1..VE-8 held throughout: no implementation, no certification execution, no feature development, no governance authority, no tranche closure, no milestone determination, no :9/:11 activity. Register Revision 11 unchanged; CP-1/CP-2/CP-3 and M-4 preserved; all thirteen standing pauses unlifted.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-574959f7397e1327f396.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-7-Knowledge-Execution-Determinations/ECOS-F-7-V-01-dv8-validation-findings-recommendations.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-574959f7397e1327f396&quot;,
+  &quot;title&quot;: &quot;ECOS-F-7-V-01-dv8-validation-findings-recommendations.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-574959f7397e1327f396&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-574959f7397e1327f396&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-574959f7397e1327f396&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

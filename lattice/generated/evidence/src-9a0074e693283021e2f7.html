@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0156-registry-discovery-model.md — Draft.">
+<title>ADR-0156-registry-discovery-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-9a0074e693283021e2f7","title":"ADR-0156-registry-discovery-model.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-9a0074e693283021e2f7"],"source_passages":[{"source_id":"src-9a0074e693283021e2f7","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-9a0074e693283021e2f7","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0156-registry-discovery-model.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Accepted — AD-ADR-DISC-01-SUBMISSION-01 (2026-11-26; AC-DISC-1..10 all SATISFIED; O-DISC-1 Ratification And Reconciliation ADR ADOPTED; Discovery ESTABLISHED; Per-Relationship Visibility DETERMINED; Discovery Boundary and Discovery Surface Clarifications ADOPTED; ADR-0155 §21 Routing DISCHARGED; No New Failure Classes CONFIRMED; Wave 2 IN PROGRESS). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>8ab6c92aaa7b5f7db5142b5004b68abaf19c70c490aa35115478a019621c2b86</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0156: Registry Discovery Model — Ratified Discovery Doctrine for Registry Architecture</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Status:** Accepted — AD-ADR-DISC-01-SUBMISSION-01 (2026-11-26; AC-DISC-1..10 all SATISFIED; O-DISC-1 Ratification And Reconciliation ADR ADOPTED; Discovery ESTABLISHED; Per-Relationship Visibility DETERMINED; Discovery Boundary and Discovery Surface Clarifications ADOPTED; ADR-0155 §21 Routing DISCHARGED; No New Failure Classes CONFIRMED; Wave 2 IN PROGRESS)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Date:** 2026-11-26</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Category:** Registry Architecture — Discovery</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Depends On:** ADR-0151 Registry Identity Model · ADR-0152 Registry Addressability Model · ADR-0153 Registry Resolution Model · ADR-0154 Resolution Overlay Reconciliation · ADR-0155 Federation Architecture Model · ADR-0126 Discovery Model · ADR-0129 Distributed Discovery Model · ADR-0130 Federated Discovery Exchange Model · ADR-0133 Visibility Model · RA-FED:5 doctrine (DIS-5..DIS-8, CON-2, INV-4)</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Blocks:** None directly; precondition for — ADR-TRUST-01 (provenance carriage at exchange scope), ADR-FAM-01/ADR-FAM-02 (family governance and family federation, Wave 3), ADR-MESH-01 (mesh participation, Wave 3), CRI-LT-1 empirical validation</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Supersedes:** None (ratification and reconciliation ADR; no adopted doctrine reopened — ADR-0126/0129/0130/0133 and the Wave 1/2 registry ADRs are consumed unchanged)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Origin:** REGISTRY-ARCHITECTURE — Architecture Adoption — Wave 2 — ADR-DISC-01-COMMISSION-01 (Authority: Tech Lead)</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> **Ratification:** AD-ADR-DISC-01-SUBMISSION-01 — Authority Determination &quot;Registry Discovery Model Submission Review&quot; (Tech Lead, 2026-11-26): disposition ACCEPTED; promoted from candidate CAND-0156. O-DISC-1 Ratification And Reconciliation ADR adopted as standing architecture; the discovery definition adopted (§6); the discovery boundary adopted — Discovery, Declaration Admission Governance, Resolution, Visibility and Federation remain distinct (§7); the visibility/discoverability relationship adopted (§8) with the Discovery Boundary Clarification adopted and incorporated at D-2 (§9); candidate construction adopted (§10); federated discovery adopted (§11); discovery-expression role adopted with no grammar adopted (§12); the filter model adopted (§13); failure semantics adopted — all discovery failures through FR-CAN-1, no new classes (§14); the equivalent-understanding expression adopted (§15); the discovery-surface model adopted (§16) with the Discovery Surface Clarification adopted and incorporated at D-9 (§17); the registry naming divergence recorded as a Conformance Observation only (§18); per-relationship visibility DETERMINED with the declaration-plane/evaluation-plane reconciliation adopted and neither ADR-0130 nor ADR-0133 amended (§19); expression and policy grammar ROUTED (§20); ADR-0155 §21 routing DISCHARGED (§23). Discovery ESTABLISHED (§22). Wave 2 IN PROGRESS.</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> **Provenance:**</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> - Origin: REGISTRY-ARCHITECTURE — Architecture Adoption — ADR-DISC-01-COMMISSION-01 (Authority: Tech Lead)</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> - Source Refs:</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>   - Discovery Package: `.fugue/work/adr-candidates/CAND-0156-registry-discovery-model-discovery-package.md` (D-DISC-1)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   - Analysis Package: `.fugue/work/adr-candidates/CAND-0156-registry-discovery-model-analysis-package.md` (D-DISC-2)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>   - Fixed registry doctrine (Wave 1/2): `docs/adr/ADR-0151-registry-identity-model.md`; `docs/adr/ADR-0152-registry-addressability-model.md` (L4 Discovery Expression; discovery-expression ≠ locator); `docs/adr/ADR-0153-registry-resolution-model.md` (discovery/resolution boundary; failure-ownership precedence); `docs/adr/ADR-0154-resolution-overlay-reconciliation.md` (DAG ≠ Discovery); `docs/adr/ADR-0155-federation-architecture-model.md` (§21 routing of per-relationship visibility, discovery policy and discovery surfaces)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   - ECOS-F discovery corpus (fixed inputs): `docs/adr/ADR-0126-discovery-model.md` (Discovery = Candidate Knowledge Construction; canonical pipeline; monotonic narrowing; visibility consumed never owned); `docs/adr/ADR-0129-distributed-discovery-model.md` (node-local execution scopes; one logical candidate artefact; same requester+artefact same outcome); `docs/adr/ADR-0130-federated-discovery-exchange-model.md` (exchange construct; XB-1/XB-2/XB-4; provenance preserved/extended; participation gates; unavailability ≠ denial; NQ1/NQ2 remain open); `docs/adr/ADR-0133-visibility-model.md` (requester-relative evaluation at access; Not A Pipeline Stage; fail-closed; Unavailable ≠ Denied)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   - Programme doctrine: RA-FED:5 record — `.fugue/history/REGISTRY-ARCHITECTURE/RA-FED-5/registry-discovery-model-v1.md` (DIS-5 L645–704; DIS-6 L714–770; DIS-7 L776–815; DIS-8 L824–875)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   - Authority instruments: ADR-DISC-01-COMMISSION-01; AD-ADR-FED-01-SUBMISSION-01 (§21 routing); AD-PRR-01-01 (CRI-1 posture; Single Logical Surface)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>   - Reconciliation corpus: PRR-01 findings (`.fugue/history/REGISTRY-ARCHITECTURE/PRR-01/prr-01-findings-v1.md` — Stream G L751–800)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   - Catalogue posture: `.fugue/history/REGISTRY-ARCHITECTURE/RA-ADR-1/adr-catalogue-01.md`</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>   - Code evidence (conformance posture, never justification): `chorais/execution/candidate_set_contract.py` (lifecycle, frozen ordering, verbatim carriage, fabricated-marker refusal L1–181); `chorais/execution/collection_semantics.py` (collections ≠ candidate sets, projection exposure, empty-set rule notes L112–155); `chorais/execution/discovery.py` (registry declaration ingestion — DAG territory, naming divergence)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>   - Disposition: AD-ADR-DISC-01-SUBMISSION-01 (`.fugue/history/REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-AD-ADR-DISC-01-SUBMISSION-01.md`)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> **Evidence classes used in this ADR:**</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ```text</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> E-1  implementation evidence (conformance posture, never justification)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> E-2  measured evidence</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> E-3  ratified doctrine (docs/adr/ and adopted programme determinations)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> E-4  experienced judgement (declared where used)</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> E-5  authority determinations</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> E-6  informative/illustrative material (never evidence)</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ```</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> ---</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> ## Status</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> Accepted (Ratified) — AD-ADR-DISC-01-SUBMISSION-01, 2026-11-26.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> This ADR was produced by the commissioned sequence Discover →</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> Analyse → Draft (ADR-DISC-01-COMMISSION-01 §12), submitted as</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> D-DISC-1/D-DISC-2/D-DISC-3, reviewed and ACCEPTED by</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> AD-ADR-DISC-01-SUBMISSION-01. All ten acceptance criteria</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> (AC-DISC-1..AC-DISC-10) were determined SATISFIED. The Authority</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> adopted O-DISC-1 Ratification And Reconciliation ADR as standing</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> architecture and determined Discovery ESTABLISHED — Registry</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> Architecture now possesses ratified doctrine for Identity,</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> Addressability, Resolution, Declaration Admission Governance,</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> Federation and Discovery.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> Two clarifications were adopted by the ratifying act and are</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> incorporated at their determinations: the Discovery Boundary</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> Clarification (visibility precedes discoverability; visibility is</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> necessary but not sufficient for discoverability; a discoverability</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> determination SHALL consume a visibility determination, and a</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> visibility determination SHALL NOT be interpreted as a</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> discoverability determination — incorporated at D-2); and the</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> Discovery Surface Clarification (a discovery surface is an execution</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> scope, not a storage, deployment, topology or ownership scope;</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> equivalent visible state, filters and discovery expressions within</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> equivalent execution scopes SHALL produce equivalent candidate sets</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> consistent with CON-2 — incorporated at D-9). Per-Relationship</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Visibility is DETERMINED (D-10); the ADR-0155 §21 routing is</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> DISCHARGED (§23). The registry naming divergence (registry</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> &quot;discovery&quot; = declaration ingestion) is recorded as a Conformance</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> Observation only (§18). Expression grammar and visibility-policy</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> grammar are ROUTED — no grammar is adopted by this ADR (§20). No new</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> failure classes are established. Wave 2 is IN PROGRESS. No</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> implementation is authorised; no doctrine was reopened.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ---</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> # 1. Title</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ```text</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> ADR-0156 — Registry Discovery Model</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> Discovery is candidate knowledge construction: the</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> governed transformation of visible declared state into</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> candidate sets of references under the canonical</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> pipeline — governance filter first and fail-closed,</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> collection filter narrowing never widening, monotonic</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> narrowing throughout, fail-closed on every surface.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> Discoverability requires visibility and operation scope;</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> visible-but-not-discoverable is permitted;</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> discoverable-but-not-visible is prohibited.</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> ```</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ---</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> # 2. Status</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> ```text</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> Accepted (Ratified) — AD-ADR-DISC-01-SUBMISSION-01,</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> 2026-11-26.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> Produced by the commissioned sequence</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> Discover → Analyse → Draft (D-DISC-1, D-DISC-2,</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> D-DISC-3); reviewed and ACCEPTED; O-DISC-1 ADOPTED</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> (Ratification And Reconciliation ADR); Discovery</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> ESTABLISHED; Per-Relationship Visibility DETERMINED;</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> Discovery Boundary Clarification ADOPTED;</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> Discovery Surface Clarification ADOPTED;</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> ADR-0155 §21 Routing DISCHARGED; No New Failure</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> Classes CONFIRMED.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> Wave 2 IN PROGRESS. No implementation authorised.</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> No doctrine reopened. No silent migration</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> authorised.</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> ```</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> ---</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> # 3. Context</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> Wave 1 of the Registry Architecture programme established ratified</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> doctrine for Identity (ADR-0151), Addressability (ADR-0152),</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> Resolution (ADR-0153) and Declaration Admission Governance</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> (ADR-0154). Wave 2 opened with Federation (ADR-0155), which</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> established that visibility federates while authority and trust</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> remain local — and explicitly routed per-relationship visibility</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> policy, discovery policy and discovery surfaces to this ADR</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> (determination §21).</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> The Registry Architecture estate already possesses a ratified</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> discovery corpus: ADR-0126 (candidate knowledge construction and the</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> canonical pipeline), ADR-0129 (distribution within a fabric), ADR-0130</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> (federated exchange across lattices) and ADR-0133 (visibility), plus</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> programme doctrine DIS-5..DIS-8. The commission&#39;s Authority</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> Observation (§11) framed the task: the central concern is Candidate</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> Construction, not Authority. The ratified work is therefore</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> ratification at registry scope and classification — not new doctrine.</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> ---</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> </span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> # 4. Problem Statement</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> </span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> The governing question (commission §4):</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> ```text</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> How do visible declarations become discoverable candidates?</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> ```</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> while preserving:</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> ```text</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> Fail-Closed Behaviour</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> Equivalent Understanding</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> Authority Locality</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> Discovery Independence</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> ```</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> The problem decomposed into the ten mandatory questions DQ-1..DQ-10</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> (commission §6), addressed by determinations D-1..D-10 below.</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> ---</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> # 5. Decision Drivers</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> ```text</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> DD-1  The ratified corpus already answered the discovery</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>       question substantively; the ADR ratifies and</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>       reconciles, it does not invent.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> DD-2  ADR-0155 §21 routed per-relationship visibility here;</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>       AC-DISC-9 required determination or explicit</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>       re-routing.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> DD-3  DIS-6/DIS-7 are ratified programme doctrine; the</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>       boundary semantics are fixed without reopening them.</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> DD-4  ADR-0133&#39;s Not-A-Pipeline-Stage negation and</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>       requester-relative evaluation grain are fixed</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a>       constraints on any filter or per-relationship model.</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> DD-5  ADR-0154 fixes DAG ≠ Discovery; the estate&#39;s</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>       ingestion-named-&quot;discovery&quot; divergence is recorded</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>       without authorising change.</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> DD-6  FR-CAN-1 failure registry is closed; no new classes.</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> DD-7  No expression or policy grammar is ratified anywhere;</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>       grammar decisions are implementation-adjacent and</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>       out of scope under commission §9.</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> DD-8  ADR-0130&#39;s amendment paths (NQ1, NQ2) are not assumed</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>       resolved by anything this ADR determines.</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> ```</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> ---</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> # 6. Options Considered</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> </span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> ```text</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> O-DISC-1  Ratification and reconciliation ADR — ADOPTED.</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> O-DISC-2  Visibility as a third canonical filter stage —</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>           rejected (contradicts ADR-0133&#39;s Not A Pipeline</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>           Stage negation; reopens ratified doctrine).</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> O-DISC-3  Author discovery-expression and visibility-policy</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>           grammar here — rejected (no grammar exists in the</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>           corpus; implementation-adjacent commitment outside</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>           commission §9).</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> O-DISC-4  Conflate registry ingestion with discovery —</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>           rejected (ADR-0154 fixes DAG ≠ Discovery).</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> (Detail: analysis package §13.)</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> ```</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> ---</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> # 7. Decision</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> The Authority adopted determinations D-1 through D-10 as standing</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> architecture (AD-ADR-DISC-01-SUBMISSION-01 §§5–20).</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> </span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> ## D-1 — Discovery Definition (DQ-1; AC-DISC-1) — ADOPTED</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> </span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> ```text</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> Discovery = candidate knowledge construction — the</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> governed transformation of visible declared state into</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> candidate sets of references under the canonical</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> pipeline, fail-closed.</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> Discovery produces: candidate sets.</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> Discovery never produces: interpretations, value</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> copies, resolution outcomes (ADR-0126 unchanged).</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> </span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> Not-discovery at registry scope — the following remain</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> distinct and none are redefined by this ADR</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> (determination §7):</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>   Declaration Admission Governance (ADR-0154)</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a>   Resolution (ADR-0153)</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a>   Visibility (ADR-0133)</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>   Federation (ADR-0155)</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> ```</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> ## D-2 — Visibility / Discoverability Boundary (DQ-2; AC-DISC-2) — ADOPTED</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> </span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> ```text</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> DIS-6 and DIS-7 ratified with explicit boundary</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> semantics:</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> </span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>   discoverable ⊆ visible ∩ operation scope</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> </span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> Visible-but-not-discoverable: PERMITTED — discovery</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> execution narrows by operation intent and scope</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> (monotonic narrowing is the pipeline&#39;s purpose).</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> </span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> Discoverable-but-not-visible: PROHIBITED — fail-closed</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> everywhere (local, distributed, federated); candidates</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> only from requester-visible contributions; denial fails</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> closed; Unavailable ≠ Denied.</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> </span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> DISCOVERY BOUNDARY CLARIFICATION (adopted, determination</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> §9; incorporated here):</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>   Visibility PRECEDES discoverability.</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>   Visibility is NECESSARY for discoverability.</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>   Visibility is NOT SUFFICIENT for discoverability.</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a>   A discoverability determination SHALL consume a</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>     visibility determination.</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>   A visibility determination SHALL NOT be interpreted</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>     as a discoverability determination.</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> ```</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> </span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> ## D-3 — Candidate Construction (DQ-3; AC-DISC-3) — ADOPTED</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> </span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> ```text</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> The canonical pipeline is ratified at registry scope</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> (determination §10):</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> </span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>   Governance Filter</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>       ↓</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a>   Collection Filter</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       ↓</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>   Discovery Execution</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>       ↓</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>   Candidate Set</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> </span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> Governance remains: first, fail-closed (discovery cannot</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> self-authorise).</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> Collection filtering: narrows, never widens (collections</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> do not filter — discovery applies their structure).</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> Monotonic narrowing is preserved throughout; Filter</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> Trail provenance is carried.</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> </span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> Candidate discipline: verbatim reference carriage (no</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> identity minting, no resolution); three-state lifecycle</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> with Realised-Empty first-class; frozen ordering carried</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> as replay input; fabricated source markers refused</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> loudly; never selects, resolves or admits; no trust or</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> governance evaluation. The estate&#39;s candidate-set</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> contract is the recorded conformance posture (E-1); no</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> change is authorised.</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> ```</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> </span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> ## D-4 — Federated Discovery (DQ-4; AC-DISC-4) — ADOPTED</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> </span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> ```text</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> Federated discovery comprises (determination §11):</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> </span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>   DIS-8 (the ratified chain)</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>   + ADR-0130 Discovery Exchange</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>   + ADR-0155 Boundary Rules</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> </span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> Engagement is determined by the FED-4 authority-boundary</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> test. Distribution remains within-lattice (ADR-0129);</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> federation is cross-lattice (ADR-0130).</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> </span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> Exchange carries: candidate references, governed</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> provenance.</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> Exchange never carries: authority, trust verdicts,</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> interpretations, content copies.</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> Visibility is enforced at source under source</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> governance; admission is intersection at the boundary</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> (XB-2); exchange never widens any filter stage (XB-4);</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> a source never answers outside its own governance filter</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> (XB-1). Trust never crosses as authority. Provenance is</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> preserved and extended, never replaced. ADR-0153 RG-5</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> stands unchanged; nothing beyond ratified doctrine is</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> required.</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> ```</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> </span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> ## D-5 — Discovery Expression (DQ-5; AC-DISC-5) — ADOPTED</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> </span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> ```text</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> The discovery expression (ADR-0152 layer L4) is a</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> candidate-generation construct owned by the discovery</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> layer (determination §12). It remains distinct from:</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>   references (the output-class payload of candidate</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>     sets)</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>   locators (deterministic operational reachability —</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>     determinism of intent distinguishes them)</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>   resolution (begins after candidates commit —</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>     ADR-0153 boundary)</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> NO EXPRESSION GRAMMAR IS ADOPTED (determination §20).</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> The grammar question is ROUTED to a future authority</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> act, consistent with the corpus ratifying no expression</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> language.</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> ```</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> </span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> ## D-6 — Filter Model (DQ-6; AC-DISC-6) — ADOPTED</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> </span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> ```text</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> Two canonical discovery filters are established</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> (determination §13):</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> </span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>   Governance Filter — fail-closed first stage</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>   Collection Filter — narrows never widens</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> </span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> Visibility is the CONSUMED SUBSTRATE of every stage —</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> NOT a discovery filter (ADR-0133: Not A Pipeline Stage;</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> visibility is consumed, never owned).</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> </span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> Participation is a FEDERATION BOUNDARY GATE — NOT a</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> discovery filter (ADR-0130 gates govern whether an</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> exchange interaction engages at all; Level 0 denies</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> entirely, before any pipeline stage executes).</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> </span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> Filter widening is prohibited (XB-4). No further filter</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> classes are established.</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> ```</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> </span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> ## D-7 — Failure Semantics (DQ-7; AC-DISC-7) — ADOPTED</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> ```text</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> Discovery failures classify through FR-CAN-1 (FF-1</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> Advertisement, FF-2 Discovery as applicable); typed,</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> fail-closed, conditions-not-records. NO NEW FAILURE</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> CLASSES (determination §14; CONFIRMED at §24).</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> </span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> Ratified behaviour preserved: local primacy in federated</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> degradation; participant unavailability is UNAVAILABILITY,</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> distinct from denial; complete per participant or absent</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> — no silently truncated exchange responses; degradation</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> never widens visibility or weakens filters; Realised-Empty</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> first-class, never synthetic.</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> </span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> Ownership precedence per ADR-0153 remains unchanged</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> (determination §14): Discovery → Resolution → Trust →</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> Compatibility; earliest applicable layer; exactly one FF</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> class. Boundary-gate denials and malformed boundary</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> constructs classify at the boundary per ADR-0155</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> (FF-8 precedence) with discovery failing closed WITHOUT</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> engaging — never reclassified as discovery failure.</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> ```</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> </span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> ## D-8 — Equivalent Understanding (DQ-8; AC-DISC-6 context; determination §15) — ADOPTED</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> </span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> ```text</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> The CON-2 expression at discovery scope (determination</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> §15):</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> </span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a>   equivalent declared state</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a>   + equivalent visibility</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a>   + equivalent filters</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a>       ↓</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a>   equivalent candidate sets</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>   equivalent provenance</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>   equivalent failure outcomes</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> </span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> Provenance remains preserved and extended, never</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> replaced (ADR-0130). The strongest form is already</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> ratified (ADR-0129): the same requester and artefact</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> yield the same visibility outcome wherever evaluated.</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> CL-9..11 conformance obligations apply at federated</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> surfaces (ADR-0155).</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> ```</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> </span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> ## D-9 — Discovery Surface Model (DQ-9; AC-DISC-8) — ADOPTED</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> </span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> ```text</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> A discovery surface is a governed execution scope within</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> which the canonical pipeline executes against visible</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> declared state (determination §16).</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> </span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> Architectural discovery surfaces:</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>   Local        one authority, one pipeline execution</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>   Distributed  node-local execution scopes of ONE logical</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>                concern within a fabric (candidate set</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>                remains one logical artefact)</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a>   Federated    the exchange construct across authority</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>                boundaries, engaged by the FED-4 test</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> </span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> Implementation-class constructs:</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a>   Aggregated   deployment shape of local discovery</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>                (ADR-0155 Not-Federation Clarification)</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> </span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> Not a surface class:</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>   Projected    view discipline over results — projection</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>                determines what is exposed, not what</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>                exists</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> </span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> DISCOVERY SURFACE CLARIFICATION (adopted, determination</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> §17; incorporated here):</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>   A discovery surface = EXECUTION SCOPE — and not a</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a>   storage scope, deployment scope, topology scope or</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>   ownership scope.</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> </span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>   Equivalent visible state, filters and discovery</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a>   expressions within equivalent execution scopes SHALL</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a>   produce equivalent candidate sets, consistent with</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>   CON-2.</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> </span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> NAMING DIVERGENCE (Conformance Observation, determination</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> §18): the estate&#39;s registry &quot;discovery&quot; module performs</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> declaration ingestion (entry-point scanning, manifest</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> ingestion, precedence evaluation, hub construction) —</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> Declaration Admission Governance territory (ADR-0154),</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> not ADR-0126 discovery. Recorded as a conformance</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> observation only; NO implementation change is authorised.</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> ```</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> </span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> ## D-10 — Per-Relationship Visibility (DQ-10; AC-DISC-9) — ADOPTED</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> </span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> ```text</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> DETERMINED (determination §19).</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> </span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> Visibility participation and discoverability MAY vary by</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> relationship, when declared through source-side</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> governance policy.</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> </span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> The adopted reconciliation (neither ADR-0130 nor</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> ADR-0133 amended):</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> </span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>   Declaration plane (policy)</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a>       WHAT is declared visible — owns relationship</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>       variation; declared, governance-owned, source-side</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a>   Evaluation plane (mechanics)</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a>       HOW visibility is evaluated — requester-relative,</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a>       at access, against the declared substrate for that</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a>       relationship (ADR-0133, preserved unchanged)</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> </span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> Constraints:</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>   - declared only, never inferred (AD-1)</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a>   - fail-closed absence: no declaration for a</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>     relationship → no visibility → not discoverable on</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>     that relationship</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>   - monotonic narrowing preserved end to end</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>   - intersection admission at boundaries (XB-2); never</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a>     unioned across an authority boundary</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a>   - revocable agreements never automatically grant</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a>     visibility or discovery (ADR-0130)</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a>   - ADR-0130 amendment paths NQ1/NQ2 are NOT assumed</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>     resolved</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> </span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> VISIBILITY POLICY GRAMMAR: ROUTED (determination §20) —</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> no grammar is adopted by this ADR; grammar authoring is</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> implementation-class pending a future authority act.</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> ```</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> </span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> ---</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> </span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> # 8. Consequences</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> </span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> ```text</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> Positive:</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a>   - Registry Architecture possesses ratified doctrine for</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>     Discovery, completing the Wave 2 mid-sequence:</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a>     Identity → Addressability → Resolution → DAG →</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>     Federation → Discovery.</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a>   - The ADR-0155 §21 routing is discharged: per-relationship</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a>     visibility is determined, not re-routed.</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>   - The two visibility grains (ADR-0133 evaluation, ADR-0130</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>     agreements) are reconciled without amending either</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>     record.</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>   - The discovery-surface model gives implementation</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>     alignment work a stable classification target.</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>   - ADR-TRUST-01 (provenance carriage) proceeds against a</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>     ratified discovery and exchange model.</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> </span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> Carried:</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a>   - No expression or policy grammar is ratified (routed).</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a>   - The registry naming divergence remains in the estate</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a>     (recorded as a conformance observation only).</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>   - Empirical federated discovery behaviour remains</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a>     outstanding (CRI-LT-1).</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> ```</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> </span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> ---</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> </span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> # 9. Risks</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> </span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> ```text</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> R-1  Ratification posture can read as &quot;nothing new&quot; —</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>      mitigated: the boundary semantics (D-2), filter</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a>      classification (D-6), surface classification (D-9)</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a>      and per-relationship determination (D-10) are genuine</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>      adopted determinations; the naming-divergence record</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>      is load-bearing for future conformance work.</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> R-2  D-10 could be over-read as amending ADR-0133 —</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a>      mitigated: the determination is explicitly two-plane</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a>      and preserves the requester-relative evaluation grain</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>      unchanged.</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> R-3  Grammar routing could be read as an open hole —</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a>      mitigated: routing is explicit with a named venue</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a>      (future authority act), mirroring the corpus&#39;s</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a>      deliberate non-ratification of expression languages.</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> R-4  Empirical federated discovery remains unproven —</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a>      carried openly: scoped to CRI-LT-1, mirroring</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>      AD-PRR-01-01.</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> R-5  The naming divergence could resurface as an</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a>      implementation demand — mitigated: recorded as a</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a>      conformance observation only; no change authorised,</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a>      none implied.</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> ```</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> </span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> ---</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> </span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> # 10. Alternatives Rejected</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> </span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> ```text</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> O-DISC-2  Visibility as a third filter stage — contradicts</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a>           ADR-0133&#39;s explicit negation (Not A Pipeline</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a>           Stage) and &quot;consumed, never owned&quot;; would reopen</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a>           ratified doctrine (AC-DISC-10 violation).</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> O-DISC-3  Authoring grammar here — no grammar exists in the</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a>           corpus; an implementation-adjacent commitment</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>           outside commission §9; would touch ADR-0130&#39;s</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>           open amendment paths.</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> O-DISC-4  Conflating ingestion with discovery — ADR-0154</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>           fixes DAG ≠ Discovery and prohibits DAG</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a>           constructing candidate sets; redefinition would</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>           reopen Wave 1 doctrine.</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> </span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> (Detail: analysis package §13.)</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> ```</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> </span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> ---</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> </span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> # 11. Follow-On Considerations</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> </span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> ```text</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> - ADR-TRUST-01 (Wave 2): provenance carriage at exchange</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a>   scope consumes D-4/D-8; trust detail remains with the</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a>   trust ADR.</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> - ADR-FAM-01 / ADR-FAM-02 (Wave 3): family governance and</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a>   family federation consume the discovery-surface and</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a>   per-relationship models.</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> - ADR-MESH-01 (Wave 3): mesh participation consumes the</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>   surface classification and boundary rules.</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> - CRI-LT-1: empirical validation of federated discovery</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>   behaviour.</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> - Future authority act: expression grammar and</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>   per-relationship policy grammar, if ever commissioned;</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>   implementation alignment on the naming divergence, if</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>   ever ordered. None implied by this record.</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> ```</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> </span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> ---</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> </span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> # 12. Acceptance Criteria Assessment</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> </span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> All determined SATISFIED by AD-ADR-DISC-01-SUBMISSION-01 §4.</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> </span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> ```text</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> AC-DISC-1   Discovery definition determined ......... D-1</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> AC-DISC-2   Visibility/discoverability</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a>             relationship defined ..................... D-2</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> AC-DISC-3   Candidate-construction model defined ..... D-3</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> AC-DISC-4   Federated-discovery model defined ........ D-4</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> AC-DISC-5   Discovery-expression role defined ........ D-5</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> AC-DISC-6   Discovery-filter model defined ........... D-6</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> AC-DISC-7   Discovery-failure semantics defined ...... D-7</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> AC-DISC-8   Discovery-surface model defined .......... D-9</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> AC-DISC-9   Per-relationship visibility</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a>             determined ............................... D-10</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> AC-DISC-10  No doctrine reopened ..................... determination §4</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> ```</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> </span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> ---</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> </span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> # 13. Governance Independence Note</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> </span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> ```text</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> This ADR was produced under ADR-DISC-01-COMMISSION-01 by</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> the Discover → Analyse → Draft sequence and ratified by</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> AD-ADR-DISC-01-SUBMISSION-01. It does not redefine</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> identity, addressability, resolution, federation or</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> visibility; it does not authorise implementation; it does</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> not reopen doctrine; ADR-0130&#39;s amendment paths (NQ1/NQ2)</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> and all routed open items remain exactly where their</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> sources left them. No implementation change, no test</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> change, and no doctrine change accompanied promotion.</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> ```</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> </span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> ```text</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> END OF ADR-0156</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> ```</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-9a0074e693283021e2f7.html#L1">chorais/docs/adr/ADR-0156-registry-discovery-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-9a0074e693283021e2f7&quot;,
+  &quot;title&quot;: &quot;ADR-0156-registry-discovery-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-9a0074e693283021e2f7&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9a0074e693283021e2f7&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9a0074e693283021e2f7&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0116-knowledge-assertion-model.md — Ratified.">
+<title>ADR-0116-knowledge-assertion-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-14e882fa1167c10221af","title":"ADR-0116-knowledge-assertion-model.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-14e882fa1167c10221af"],"source_passages":[{"source_id":"src-14e882fa1167c10221af","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-14e882fa1167c10221af","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0116-knowledge-assertion-model.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>750f7eedcf41e8f7c9e20dfc9fce25bf624c904555fd8055909ec4a6960b38d2</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> ADR-0116</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> Knowledge Assertion Model</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Status: Ratified</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a>  Date: 2026-11-11</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Category: Knowledge Fabric Architecture — Knowledge Model</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Depends On: ADR-0115 (Knowledge Ontology and Stewardship Foundations)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Blocks: None (authorises CAND-0118, CAND-0119, CAND-0122, CAND-0123, CAND-0124)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Source Candidate: .fugue/work/adr-candidates/CAND-0117-knowledge-assertion-model.md</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Ratification: ECOS-F Architecture Authority Disposition — ACCEPTED (2026-11-11)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Numbering: Promoted as ADR-0116 under ratification-order corpus numbering; candidate/corpus offset accepted (see Numbering Note)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Evidence basis (by reference):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>     - ECOS-F ADR-0116 Authority Disposition Commission (ECOS-F Architecture Authority, 2026-11-11) — ratifying act; disposition ACCEPTED; RATIFIED; promotion authorised as ADR-0116 (Option A)</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - `.fugue/work/adr-candidates/CAND-0117-knowledge-assertion-model-quality-review.md` (quality assessment: 49/50 PASS; DR-01 PASS; no Critical/Major findings; R-1 applied at promotion)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - `.fugue/work/adr-candidates/CAND-0117-knowledge-assertion-model-readiness-determination.md` (readiness determination: READY; Path A; Category C)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - `docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md` (ratified root; refined, not redefined)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - `.fugue/work/adr-extraction/ECOS-F-01-adr-candidate-register.md` … `ECOS-F-05-architectural-understanding-review.md` (reviewed extraction package)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-foundations.md` (F:2)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md` (F:1)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/distributed-fabric-model.md` (F:10.3, F:10.4)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/synaptic-model.md` (F3-D3 — cited at promotion for the Determination 5 boundary ruling)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> The listed references constitute the evidence basis.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> Numbering Note (authority-recorded): corpus numbers follow ratification order,</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> not candidate-reservation order. CAND-0117 is promoted as ADR-0116, accepting</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> a permanent candidate/corpus offset: the optional-track candidate CAND-0116</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> (Declaration, Storage and Execution Independence — not yet drafted) will take</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> corpus number ADR-0117 if later ratified. Rationale: corpus numbering gaps</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> would imply phantom records and block Wave 2 continuation; the optional</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> candidate is unscheduled and may never be taken; candidate numbers are working</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> reservations per the reviewed backlog numbering discipline (ECOS-F-04, note 5).</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> # ADR-0116 — Knowledge Assertion Model</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ## Status</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> **Ratified** — Accepted by the ECOS-F Architecture Authority on 2026-11-11</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> (Disposition Outcome: ACCEPTED; ADR Status: RATIFIED; Promotion Status:</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> AUTHORISED as ADR-0116; Effective Date: 2026-11-11). Promoted from</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> `.fugue/work/adr-candidates/CAND-0117-knowledge-assertion-model.md` per the</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> promotion authorisation, with the recommended traceability correction (R-1)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> applied at promotion.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> This ADR refines ADR-0115 and must not redefine its accepted ontology,</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> terminology or stewardship boundaries without an explicit amendment to</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ADR-0115. Successor ADRs (CAND-0118, CAND-0119, CAND-0122, CAND-0123,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> CAND-0124) refine this ADR&#39;s structure and must not redefine assertion</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> responsibilities without an explicit amendment to this record.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> ## Context</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ADR-0115 (ratified 2026-11-11) established the canonical ontology and</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> stewardship model of the Lattice Knowledge Fabric. It fixed the Knowledge</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> Assertion as the atomic unit of Knowledge (F1-D3, Accepted), placed</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> Assertions, Knowledge Lifecycle, Authority, Provenance and Fact Status within</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> Lattice&#39;s stewardship, and ratified the Lattice/Synaptic separation: Lattice</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> owns facts; Synaptic owns meaning between facts (F:2.7; ADR-0115</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> Determination 4).</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> The corpus records the Assertion&#39;s structure, canonicality and</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> self-containment across three documents at different grades of confidence:</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> - **F:2.5 / Addendum B** record the assertion structure (Statement, Evidence,</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   Provenance, Authority, Confidence, Behaviour, References, Perspective</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   Interpretations, Metadata; Addendum B extends this to Id, Fact Status,</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   Canonical Confidence, Perspective Confidence Profiles, Derived From,</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   Supersedes, Contradictions). Addendum B is explicitly marked Provisional.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> - **F:2.6 / F:2.13A** record the canonicality principle: Assertions exist</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   once; Perspectives interpret rather than duplicate; canonical confidence</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   belongs to the Assertion while perspective confidence evaluates it.</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> - **F:10.3 / F:10.4** record the distributed position: Knowledge Artefacts</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>   are globally authoritative mesh objects; Assertions, Relationships, Engrams</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>   and Collections are independently addressable; Assertions are</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>   self-contained and should not maintain direct references to Relationships,</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>   Engrams or Collections, which are discovered through Fabric Services.</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> Every Wave 2–4 candidate (Fact Status, Relationship Model, Perspective and</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> Lens Registry, Engram Model) authors against assertion structure. None of</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> the above is yet a ratified architectural record, and the reference question</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> is stated differently in F:2.5 (&quot;Assertions may reference … Collections&quot;)</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> and F:10.4 (&quot;should not maintain direct references to … Collections&quot;).</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> ## Problem Statement</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> Without a ratified Assertion Model ADR:</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> - The primary data model of the Knowledge Fabric — the structure every other</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   fabric artefact ADR aligns to (ECOS-F-03: &quot;all artefact ADRs align to</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   assertion-grade metadata&quot;) — exists only as a Provisional interview</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   addendum and prose tables, and cannot be cited by downstream ADRs.</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> - The canonicality principle (one Assertion, many interpretations) is</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>   recorded only in interview narrative; without a ratified record it remains</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   re-litigable, and the protection it provides against fact drift, knowledge</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   divergence, update inconsistency and lifecycle fragmentation (F:2.6) has no</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   architectural standing.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - The self-containment boundary is internally inconsistent at source level:</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   F:2.5 permits Assertions to reference Collections while F:10.4 prohibits</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   direct references to them. Downstream ADRs cannot author linkage semantics</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   against an unreconciled boundary.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> - CAND-0118 (Fact Status and Behaviour Profiles) has no structural host: the</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   Fact Status and Behaviour fields exist in Addendum B, but there is no</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   ratified structure to which status semantics and behaviour profiles can be</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   attached.</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> ## Decision Drivers</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 1. ADR-0115 is ratified and normative. This ADR refines it and never</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>    redefines it: the Assertion remains &quot;the smallest identified unit of</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>    Knowledge&quot; per ADR-0115 Determination 2 and F1-D3 (Accepted).</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> 2. The extraction package assigns CAND-0117 the structural decision:</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>    assertion structure, self-containment, evidence and provenance</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>    (ECOS-F-02 §2.6), with fact-status governance and behaviour-profile</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>    governance deliberately separated into CAND-0118 because their change</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>    drivers differ (structure is settled; F1-OQ3 status governance is open).</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 3. Addendum B is Provisional at data-model grade. This ADR ratifies the</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>    **architectural responsibilities and information ownership** of the</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>    assertion fields, not their implementation representation; the backlog</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>    authoring note directs that linkage and interpretation fields be authored</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>    against ontology vocabulary here and refined by the upstream-refining</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>    ADRs (CAND-0118, CAND-0119, CAND-0122, CAND-0126).</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 4. F:10.3/F:10.4 are the final distributed positions and supersede earlier</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>    provisional framing: Assertions are self-contained, globally authoritative</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>    mesh objects, and fabric structure (Relationships, Engrams, Collections)</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>    is service-mediated rather than embedded.</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 5. Where source documents differ, later and reviewed positions govern: the</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>    reviewed extraction register (CAND-0117 entry) reconciles F:2.5 and</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>    F:10.4 by distinguishing references (permitted) from embedding</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>    (prohibited).</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> ## Options Considered</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 1. **Ratify the canonical Assertion Model** — atomic, canonical, structured</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>    per Addendum B&#39;s field set at responsibility grade, self-contained with</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>    service-mediated linkage.</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 2. **Perspective-owned duplicated Assertions** — each Perspective materialises</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>    its own Assertion instances, so interpretations become assertions.</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 3. **Embedded Relationship Model** — Assertions carry their Relationships,</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>    Engram participation and Collection membership inline (&quot;fat assertions&quot;).</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 4. **Minimal Statement-only Model** — Assertions carry only Id and Statement;</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>    authority, evidence, provenance and behaviour are handled out-of-band.</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 5. **Single combined ADR** — ratify assertion structure together with Fact</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>    Status assignment governance and behaviour profiles.</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> ## Decision</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> **Adopt Option 1.** Ratify the Knowledge Assertion as the atomic, canonical,</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> self-contained, globally authoritative unit of Knowledge in Lattice, with the</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> information responsibilities defined below, as seven determinations.</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> ### Determination 1 — Assertion Definition and Atomicity</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> A **Knowledge Assertion** is the smallest authoritative unit of Knowledge</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> stored within Lattice: a single concern expressed as a subject-verb-object</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> statement (F1-D3 Accepted; F:1 §8; F:2.4).</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> Assertions are **atomic**: one Assertion represents one knowledge concern.</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> &quot;Project Atlas is governed by ADR-0114&quot; is a single concern and a single</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> Assertion; concerns are not bundled into compound assertions.</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> Assertions may originate from Content, Users, Systems, Inference, Correlation</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> or External Sources; not all Assertions originate from content (F:1 §8).</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> </span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> A single Assertion is valid Knowledge. Knowledge is not dependent upon</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> Relationships; the Knowledge Fabric is (F:1 §12; ADR-0115 Determination 2).</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> Assertions are Knowledge; they are distinct from Content, Understanding,</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> Relationships, Facets and Projections (F:2.4).</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> </span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> ### Determination 2 — Canonical Knowledge Principle</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> </span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> **Assertions exist once. Perspectives do not duplicate Assertions.**</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> (F:2.6; ADR-0115 Determination 3.)</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> The ratified model is **One Assertion, Many Interpretations**, explicitly</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> avoiding many Assertions for one fact. Assertions are canonical; Perspective</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> Interpretations are derived (F:2.6, F:2.13A). This principle prevents:</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> ```text</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> Fact Drift            — copies of one fact diverging in wording or scope</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> Knowledge Divergence  — competing &quot;truths&quot; for the same concern</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Update Inconsistency  — one copy updated while others are not</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> Lifecycle Fragmentation — one fact having many, unsynchronised lifecycles</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> ```</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> When an Assertion changes, its Perspective Interpretations may be</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> invalidated and recomputed (F:2.6). Canonical Confidence belongs to the</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> Assertion; perspective-specific confidence is an alternative evaluation of</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> the same Assertion and never creates a new Assertion instance (F:2.5,</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> F:2.13A).</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> </span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> ### Determination 3 — Assertion Information Structure</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> </span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> The Assertion carries the following information responsibilities (Addendum B</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> field set, ratified at responsibility grade). &quot;Owner&quot; is the stewarding</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> service per ADR-0115 Determination 4; &quot;Refined By&quot; names the successor ADR</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> that authors the field&#39;s detailed semantics.</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> </span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> | Field | Architectural Responsibility | Owner | Refined By |</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> |---|---|---|---|</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> | **Id** | Global identity; independent addressability within the fabric | Lattice | — |</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> | **Statement** | The single subject-verb-object concern; the Assertion&#39;s content | Lattice | — |</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> | **Fact Status** | Placement on the facthood ladder; the field is ratified as part of the structure, its ladder values and status-assignment governance are not | Lattice | CAND-0118 (F1-OQ3) |</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> | **Canonical Confidence** | The Assertion&#39;s own confidence in its statement | Lattice | CAND-0118 (confidence semantics) |</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> | **Perspective Confidence Profiles** | Derived evaluations of the same Assertion by Perspectives; never new Assertion instances | Lattice (host); RegistryHub-stewarded Perspectives evaluate | CAND-0122 |</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> | **Evidence** | The supporting basis for the Assertion | Lattice | CAND-0118 (evidence requirements per behaviour) |</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> | **Provenance** | Origin class of the Assertion: Declared, Inferred, Correlated, Experiential, External | Lattice | CAND-0126 (governance of provenance) |</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> | **Authority** | Who or what is authoritative for the Assertion (e.g. Ratified, Governance, User Owned, External Authority) | Lattice | CAND-0126 (authority regime) |</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> | **Behaviour** | Lifecycle characteristics profile: Deterministic, Governed, Experiential, Adaptive | Lattice | CAND-0118 (behaviour profiles) |</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> | **Perspective Interpretations** | Derived interpretation linkage (confidence, classification, significance, weighting, relevance) held out-of-band against the Assertion | Lattice (host); interpretation layer is CAND-0122&#39;s | CAND-0122 |</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> | **Derived From** | Lineage for Assertions arising from inference, correlation or derivation | Lattice | CAND-0119 / CAND-0130 (promotion pipeline consumes it) |</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> | **Supersedes** | The Assertion&#39;s supersession chain | Lattice | CAND-0119 (supersession vocabulary alignment) |</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> | **Contradictions** | The Assertion&#39;s recorded awareness of contradiction | Lattice | CAND-0119 (contradiction formation, modelling and resolution are Synaptic concerns) |</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> | **Metadata** | Extension point; non-normative auxiliary information | Lattice | — |</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> Two structural notes are normative:</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> </span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> - **Referenced By Engrams is not a stored field.** F:2.5&#39;s draft structure</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>   listed it; the final distributed position (F:10.4) requires Engram</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>   participation to be discovered through Fabric Services rather than carried</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>   on the Assertion. Engram participation is service-mediated, not embedded.</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> - The **Implementation representation** of these fields — serialisation,</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>   storage, indexing — is not established by this ADR. The concern ratified</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>   here is architectural responsibility and information ownership.</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> </span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> ### Determination 4 — Self-Containment and Global Addressability</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> </span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> Assertions are **self-contained and globally authoritative mesh objects**</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> (F:10.3, F:10.4). Nodes may author Assertions; nodes do not exclusively own</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> them; once an Assertion is admitted into the mesh, the broader Lattice Fabric</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> assumes responsibility for its stewardship and evaluation (F:10.3).</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> </span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> Authorship, authority, ownership and stewardship are independent concerns</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> (F:10.4):</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> </span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> ```text</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> Authorship  = who created the Assertion</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> Authority   = how the Assertion is evaluated</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> Stewardship = who is responsible for maintaining it</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> Ownership   = who introduced or controls it</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> ```</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> Assertions may carry **references** to Content, Collections, External</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> Systems and other Assertions, enabling composition of knowledge across</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> Collections and across the mesh (F:2.5). Assertions must not **embed**</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> Relationships, Engrams or Collection ownership (F:10.4); linkage to fabric</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> structure is service-mediated. The ratified distinction:</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> </span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> ```text</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> Reference = a provenance or derivation anchor, carried on the Assertion</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> Embedding = structural containment of fabric artefacts, prohibited</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> ```</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> </span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> Collection membership is a Collection Model concern, not an Assertion field</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> (CAND-0128); a reference to a Collection of origin is provenance, not</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> membership.</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> </span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> ### Determination 5 — Evidence Model</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> </span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> **Evidence is itself Knowledge** (F:1 §13). An Assertion may support another</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> Assertion while remaining a first-class Assertion — &quot;ADR-0114 exists&quot; is</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> Knowledge, and may act as evidence for &quot;Project Atlas is governed by</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> ADR-0114&quot;, which is also Knowledge.</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> </span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> The Evidence field records the Assertion&#39;s supporting basis and must maintain</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> **traceability**: evidence entries resolve to identified artefacts</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> (Assertions, Content, External Systems), preserving the chain from statement</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> to basis. Evidence evaluation contributes to Fact Status and authority</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> assessment; it does not assign them — status assignment is CAND-0118&#39;s</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> concern and authority is Lattice&#39;s, refined by CAND-0126.</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> </span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> Where evidential support is modelled as traversable fabric structure between</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> Assertions, that structure is a Relationship and falls to CAND-0119. This is</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> an explicit boundary ruling, anchored to F3-D3 (content ingestion produces</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> both Knowledge Assertions and Relationship Assertions); its detailed</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> mechanics are deferred to CAND-0119. The Evidence field itself remains the</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> Assertion-recorded basis.</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> </span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> ### Determination 6 — Assertion Boundaries</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> </span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> Using ADR-0115 as the normative reference, an Assertion is not:</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> </span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> - **A Relationship.** Relationships connect knowledge structures, have an</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>   independent lifecycle, and may evolve while the Assertion remains unchanged</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>   (F:2.11; F:1 §10). Lattice owns facts; Synaptic owns meaning between facts</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>   (F:2.7). A Relationship may be *stated within* an Assertion&#39;s text (&quot;Atlas</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>   is governed by ADR-0114&quot;); the statement is Assertion content, while</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>   relationship formation, classification and lifecycle from that content are</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>   Synaptic&#39;s responsibility (CAND-0119).</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> - **A Fact.** A Fact is an Assertion together with an assigned Fact Status</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>   (F1-D5); it is not a separate ontology object. The facthood ladder and</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>   status-assignment governance are CAND-0118&#39;s (F1-OQ3).</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> - **An Engram.** Engrams are understanding traces derived from Assertions;</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a>   they never replace Assertions as the authoritative knowledge source</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>   (F:2.13). Engram participation is service-mediated, not embedded.</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> - **A Perspective or Lens.** Perspectives determine significance and</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>   interpret Assertions; they are Registry Artefacts stewarded by RegistryHub,</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>   never Knowledge Fabric artefacts (ADR-0115 Determinations 3 and 4).</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> - **A Collection.** Collections are independently governed bodies of</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>   knowledge that organise the Fabric (F:2.2); membership and visibility are</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>   the Collection Model&#39;s concerns, not the Assertion&#39;s.</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> - **Understanding.** Understanding is a process, never an artefact</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>   (ADR-0115 Determination 2); the Assertion is not its output — the Engram</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a>   is.</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> </span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> ### Determination 7 — Fabric Participation</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> </span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> Assertions are the **first identified canonical output representation of</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> Lattice** and are not considered the only one (F:2.11, F:2.12). Graphs,</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> relationship structures, knowledge paths, evidence views, facets and</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> projections remain intentionally undefined as additional output</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> representations.</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> </span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> Assertions participate in the Knowledge Fabric as independently addressable</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> artefacts: Knowledge may exist as a single Assertion; the Knowledge Fabric is</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> Assertions and Relationships distributed and organised within Lattice</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> (F:1 §12). Assertion mutation, lifecycle, authority, evidence, provenance and</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> archival are Lattice concerns (F:2.7). The promotion of derived knowledge —</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> Synaptic evolving confidence and Lattice storing the resulting knowledge —</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> is a successor concern reserved to CAND-0119 and CAND-0130; Derived From and</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> Supersedes are the fields through which promoted knowledge enters.</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> </span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> ### Non-Goals</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> </span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> CAND-0117 does **not** define:</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> </span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> - Fact Status assignment rules, ladder semantics, per-collection status</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>   values or confidence semantics (CAND-0118; F1-OQ3).</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> - Knowledge behaviour profile governance (mutability, authority mechanics,</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>   reconstruction, lifecycle machinery — CAND-0118).</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> - Relationship structure, lifecycle, classification, confidence, strength,</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>   decay, vocabulary, participants or storage aggregates (CAND-0119, CAND-0120,</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>   CAND-0121).</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> - Engram structure, understanding flows, reasoning goals or strategies</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a>   (CAND-0123, CAND-0124).</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> - Perspective and Lens registry model or interpretation linkage semantics</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a>   (CAND-0122).</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> - Governance authority model and provenance governance (CAND-0126).</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> - Collection membership, collection visibility or cross-collection</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>   governance (CAND-0128).</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> - Discovery behaviour or candidate identification (CAND-0130, CAND-0131).</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> - Distributed fabric behaviour: membership, replication, placement,</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>   re-evaluation (CAND-0134 through CAND-0137).</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> - Storage representation, serialisation, indexing or store implementation</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>   (implementation concerns).</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> - Chord declaration syntax for Assertions (representability is recorded by</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>   CAND-0116; syntax remains exploratory — F:2.9, F:2.10).</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> - The derived-knowledge promotion pipeline (CAND-0119, CAND-0130).</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> </span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> ## Consequences</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> </span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> **Benefits.**</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> </span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> - The primary data model of the Knowledge Fabric becomes a citable ratified</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>   record; every Wave 2–4 ADR authors against it instead of a Provisional</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>   addendum.</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> - The canonicality principle gains architectural standing, making fact drift,</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>   knowledge divergence, update inconsistency and lifecycle fragmentation</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>   structurally preventable rather than discouraged.</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> - The self-containment boundary is reconciled: references and embedding are</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>   distinguished, resolving the F:2.5 / F:10.4 divergence with a single</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>   normative rule.</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> - CAND-0118 acquires a structural host for Fact Status and Behaviour fields.</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> **Costs and trade-offs.**</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> - Interpretation invalidation and recomputation on Assertion change is a</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>   standing cost of canonicality: derived artefacts are never free.</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> - Self-containment trades local traversal convenience for independent</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>   addressability: no consumer can obtain an Assertion&#39;s relationships,</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>   engram participation or collection membership without service mediation,</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>   and that indirection is a permanent feature of the model, not an</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a>   optimisation gap.</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> - The fourteen-field responsibility envelope must be respected by every</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>   producer of Assertions (content ingestion, understanding, exchange,</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>   user declaration); thinner producer-side records must be completed to</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>   full responsibility grade at admission.</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> </span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> **Risks.**</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> </span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> - *Field creep* — the Metadata extension point and field set inviting the</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a>   Assertion to become a dumping ground for concerns owned elsewhere.</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>   Mitigated by Determination 6&#39;s boundary table and the amendment path:</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>   new information responsibilities require amendment of this ADR, not</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a>   silent field addition.</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> - *Interpretation staleness* — Perspective Interpretations lagging Assertion</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>   changes. Mitigated by the invalidation-and-recompute principle</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>   (Determination 2); the recomputation mechanism itself is CAND-0122&#39;s.</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> - *Contradictions field over-reading* — the field being read as a</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a>   contradiction-resolution mechanism. Mitigated by explicit deferral:</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a>   formation, modelling and resolution are Synaptic concerns (CAND-0119);</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>   the field records awareness only.</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> - *Structure drift against CAND-0118* — the shared fields (Fact Status,</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a>   Canonical Confidence, Evidence, Behaviour) being semantically redefined</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a>   downstream. Mitigated by the refine-not-redefine contract: CAND-0118</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a>   attaches semantics to the ratified fields; it cannot alter their</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a>   responsibilities without amending this ADR.</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> </span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> ## Alternatives Rejected</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> </span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> - **Option 2 — Perspective-owned duplicated Assertions.** Duplicating</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a>   Assertions per Perspective reintroduces exactly the failure modes the</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>   corpus prohibits: fact drift, knowledge divergence, update inconsistency</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>   and lifecycle fragmentation (F:2.6). It also breaks the stewardship model —</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>   Perspectives are RegistryHub-stewarded Registry Artefacts (ADR-0115</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>   Determination 3) and cannot own Knowledge Fabric artefacts without</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>   collapsing the Registry/Knowledge separation ratified at root.</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> - **Option 3 — Embedded Relationship Model.** Embedding Relationships, Engram</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>   participation and Collection membership inside Assertions couples</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>   lifecycles the corpus deliberately keeps independent: an Assertion may</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>   remain unchanged while its Relationships evolve (F:2.11), and relationship</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>   lifecycle never mutates Assertions (F3-D4). Embedding also contradicts the</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a>   Artefact Independence Principle (F:10.4), would force relationship</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>   proliferation into every assertion record, and would make cross-mesh</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>   composition dependent on fat-object transfer rather than independent</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>   addressability.</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> - **Option 4 — Minimal Statement-only Model.** Without authority, evidence,</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>   provenance and behaviour, an Assertion could not function as the</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>   *authoritative* unit of Knowledge: authority and provenance are what make</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>   it evaluable, evidence is what makes it supportable, and behaviour is what</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a>   makes its lifecycle governable (F:2.5). Authority and evidence evaluation</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>   feed the facthood ladder (CAND-0118); removing them from the structure</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>   would leave CAND-0118 with nothing to attach semantics to.</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> - **Option 5 — Single combined ADR with Fact Status governance.** Structure</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a>   and governance share the assertion boundary but have different change</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>   drivers: the structural model is settled, while status-assignment</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>   governance (F1-OQ3) and behaviour-profile governance are open and likely</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>   to move independently (ECOS-F-02 §2.6). Combining them would couple a</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>   stable structural decision to an evolving governance one, forcing</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>   re-review of the structure every time the governance ladder moves.</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> </span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> ## Follow-On Considerations</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> </span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> - CAND-0118 (Fact Status and Behaviour Profiles) attaches ladder semantics,</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>   status-assignment governance and behaviour profiles to the ratified</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a>   fields without redefining their responsibilities.</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> - CAND-0119 (Relationship Model) authors reference/linkage semantics against</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a>   this ADR&#39;s vocabulary; assertion-to-relationship support structure and</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>   contradiction mechanics fall there.</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> - CAND-0122 (Perspective and Lens Registry Model) authors the interpretation</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a>   layer, including the recomputation mechanism for Perspective</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>   Interpretations and Perspective Confidence Profiles.</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> - CAND-0126 (Governance Stewardship Model) refines the authority and</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a>   provenance governance consuming Determinations 3 and 5.</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> - The derived-knowledge promotion pipeline (CAND-0119, CAND-0130) consumes</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>   Derived From and Supersedes; promotion is not defined here.</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> - Assertion storage representation, serialisation and indexing remain</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a>   implementation concerns, deliberately open.</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> - Assertion declarations as first-class Chord artefacts remain a</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>   representability position (CAND-0116); no syntax is ratified here.</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> </span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> ---</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> </span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> ## Authority Reconciliation Annotations</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> </span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> *Appended under ECOS-F ACA-09 (ADR Reconciliation, Understanding Output</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> Doctrine &amp; Artefact Authority Determination), dispositions D-1 and D-9,</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> executing ACA-08 conditions AC-08-1 and AC-08-4 (conflicts ADR-C01,</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> ADR-C16). Addendum-only: the body of this ADR above is preserved</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> unaltered as historical record. Where an annotation below conflicts</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> with the body, the annotation prevails for the scoped clause only; all</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> other Determinations retain full authority.*</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> </span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> ### ACA-09 D-1 — Supersedence Annotation: Determination 6, Understanding Output Clause (ADR-C01, Critical)</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> </span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> **Superseded clause.** The final bullet of Determination 6 — Assertion</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> Boundaries (body lines 301–303), specifically the output-attribution</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> tail:</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> </span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> ```text</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> the Assertion is not its output — the Engram is.</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> ```</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> </span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> **Superseding authority.** ACA-09 D-1; ACA-07 D-5 (via ontology</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> Addendum C C-R1); IA-05 §13 (Engram Construction) and §14 (Understanding</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> Result Is Not Engram).</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> </span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> **Authoritative position.** Understanding does not directly produce</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> Engrams. The authoritative model is:</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> </span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> ```text</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> Understanding Event</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a>     ↓</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> Understanding Results</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> Understanding Candidates</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> Understanding Signals</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>     ↓</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> Engram Construction</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>     ↓</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> Engram Candidate</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>     ↓</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> Governance</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>     ↓</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> Engram</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> ```</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> </span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> **Retained authority.** The remainder of Determination 6 is unaffected</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> and retains full authority, including: the process-boundary half of the</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> same bullet (&quot;Understanding is a process, never an artefact&quot;) and the</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> Assertion&#39;s non-identity with Relationships, Facts, Engrams,</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> Perspectives, Lenses and Collections. This annotation supersedes only</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> the claim that the Engram is the output of Understanding.</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> </span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> ### ACA-09 D-9 — Clarification: Determination 6, Collections Bullet (ADR-C16, Low)</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> </span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> The Determination 6 Collections bullet (body lines 298–300) describes</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> Collections as &quot;independently governed bodies of knowledge that</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> organise the Fabric&quot;. For consistency with ACA-07 D-3 and knowledge-</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> foundations.md Addendum C C-R1: Collections are **Reference Structures**</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> which organise and expose relationships between artefacts; they do not</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> own Knowledge and may contain references to Assertions, Relationships,</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> Engrams and other Collections without being their authoritative owner.</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> The bullet&#39;s operative conclusion — that membership and visibility are</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> the Collection Model&#39;s concerns, not the Assertion&#39;s — is unaffected</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> and stands. This is a phrasing clarification, not a supersedence.</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> </span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> ### Provenance</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> </span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> ```text</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> Executed:      2026-11-18</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> Authority:     ECOS-F ACA-09 D-1, D-9</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> Review basis:  ACA-08 execution record (O2 ADR-C01, ADR-C16;</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a>                O4 supersedence register; AC-08-1, AC-08-4)</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> Mutation type: Addendum annotation only; zero body-text changes</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> ```</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-14e882fa1167c10221af.html#L1">chorais/docs/adr/ADR-0116-knowledge-assertion-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-14e882fa1167c10221af&quot;,
+  &quot;title&quot;: &quot;ADR-0116-knowledge-assertion-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-14e882fa1167c10221af&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-14e882fa1167c10221af&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-14e882fa1167c10221af&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

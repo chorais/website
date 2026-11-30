@@ -1,0 +1,119 @@
+# Lattice evidence-aware V1 documentation
+
+This generator implements DOCS-V1-GENERATION-01. It publishes a local,
+deployable static subsite without changing the existing Chorais site,
+custom content, interview sources or governance records. Deployment to a
+remote host is not performed by the generator.
+
+## Generate
+
+Requires Node.js 18 or later; no packages or network access are required.
+Place the website, lattice and chorais repositories alongside one another:
+
+```sh
+node website/lattice/generate.mjs
+node --test website/lattice/generate.test.mjs
+```
+
+From this repository:
+
+```sh
+node lattice/generate.mjs
+node --test lattice/generate.test.mjs
+```
+
+Open `lattice/generated/index.html` through an HTTP static server. For
+example, from this repository:
+
+```sh
+python -m http.server 8768 --bind 127.0.0.1 --directory lattice/generated
+```
+
+The existing GitHub Pages workflow uploads the repository as static files.
+The subsite is available at `lattice/generated/` within that deployment.
+No edits to the root site, configuration or workflow are required.
+
+## Regeneration specification
+
+The default acquisition root is the common parent of the three repositories.
+An alternative root, graph directory and output directory may be supplied:
+
+```sh
+node lattice/generate.mjs --workspace /path/to/parent
+node lattice/generate.mjs --render-only
+node lattice/generate.mjs --render-only --output /tmp/lattice-v1-generated
+```
+
+`--render-only` requires an existing validated content graph. It does not
+reconstruct definitions from source code. The complete pipeline first
+acquires source records, compiles a Draft documentation graph, then renders.
+Missing required inventories, controlling records or theme fail the build.
+
+Inputs include all existing discovery/candidate records, Lattice implementation
+documentation, the ADR corpus and the ECOS-F Markdown history (Shared
+Understanding, PSU, implementation architecture, authority, reviews,
+reconciliations and lifecycle records). Explicit baseline citations and
+the selected SIG comparison passages are acquired too. No source corpus
+is reinterpreted as a new lexicon; no fresh discovery/interview programme
+is run. An unavailable cited path is recorded, never filled with invented
+content. Git internals, arbitrary external files, symlinks, databases,
+audit streams and dependency trees are not acquired.
+
+Versioned graph outputs are under
+`lattice/design-concerns/generated/docs-v1/` in the sibling Lattice repository.
+They include content-graph, concept-map, pattern-map, journey-map,
+audience-map, navigation-model and graph-health metadata. Existing discovery
+outputs remain unchanged. Graph sparsity is reported, not repaired with
+unsupported relationships.
+
+All website output is under `website/lattice/generated/`. It includes:
+
+- All eight required site areas, 38 discovered concept pages and supporting
+  pattern, journey, story and implementation-reference projections.
+- Source views with exact text, line anchors, original status and byte hashes.
+- Machine-readable page metadata, source inventory, classification index,
+  concept, interview, evidence and gap registries.
+- Local search, navigation, schema, validation and regeneration reports.
+- A generation manifest listing owned output paths and source hashes.
+
+The schema and templates implement Addendum C plus the shared skill metadata
+fields. Display labels use spaces; serialized enums use `WorkingPosition`
+and `MissingEvidence`. Every page is either Publish or PublishWithWarning.
+No InternalOnly source is selected by this V1 acquisition policy.
+
+The timestamp defaults to the commission's reproducible snapshot timestamp,
+not the wall-clock execution time. Set `SOURCE_DATE_EPOCH` to select a
+different reproducible build timestamp. Identical sources, policy, generator
+and timestamp reproduce the same site bytes. Input hashes identify actual
+working-tree bytes, including uncommitted inputs; Git HEAD is not treated as
+an adequate snapshot.
+
+Rendering never writes semantic sources. It verifies all acquired source
+hashes before writing output. Regeneration may replace only paths owned by
+its previous manifest; unowned conflicting files fail explicitly. Stale
+owned files are removed individually, with containment checks. Custom content
+is outside the output tree and is never read as authoritative generated state.
+If the generated tree is absent, a complete source build recreates it.
+
+## Acceptance and interpretation
+
+The build executes AT-01 through AT-15 before writing a successful release
+manifest. Tests also exercise negative cases: missing provenance, altered
+claims, authority escalation, missing Draft warnings and invalid metadata.
+These checks certify projection behaviour, not semantic correctness.
+
+Publication status, lifecycle, evidence strength and authority assignment are
+independent. TEN's Working Position badge applies to the explicitly accepted
+Level 2 account only; it does not ratify the retained Draft semantic outputs.
+AUTH remains Held, SIG Active, TOP Complete and TEN Closed.
+
+Gap counts are source-record units, not counts of unique unresolved semantic
+issues. Structured uncertainty fields and Markdown uncertainty-bearing lines
+are retained exactly. Repeated, historical, qualified and negated mentions
+remain labelled context references. Historical preparation snapshots never
+override current closure/hold records.
+
+The fonts specified by the existing theme are named in CSS with local
+fallbacks; no remote font or analytics requests are made. Canonical diagrams,
+observed product journeys and approved examples are not generated to fill
+missing evidence.

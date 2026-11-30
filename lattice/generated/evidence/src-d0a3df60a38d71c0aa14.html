@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0151-registry-identity-model.md — Draft.">
+<title>ADR-0151-registry-identity-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-d0a3df60a38d71c0aa14","title":"ADR-0151-registry-identity-model.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d0a3df60a38d71c0aa14"],"source_passages":[{"source_id":"src-d0a3df60a38d71c0aa14","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d0a3df60a38d71c0aa14","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0151-registry-identity-model.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Accepted — AD-ADR-ID-01-SUBMISSION-01 (2026-11-25; AC-ID-1..8 all SATISFIED; determinations D-1..D-8 adopted; Identity Model ESTABLISHED). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>45adffd09c595e99d01cb63af2a680986b7846a7295f75dc8c02f41e554c5465</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0151: Registry Identity Model</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Status:** Accepted — AD-ADR-ID-01-SUBMISSION-01 (2026-11-25; AC-ID-1..8 all SATISFIED; determinations D-1..D-8 adopted; Identity Model ESTABLISHED)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Date:** 2026-11-25</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Category:** Registry Architecture — Identity</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Depends On:** ADR-0100 Architectural Identity Model · ADR-0096 Deterministic Selection &amp; Identity Freeze · ADR-0097 RegistryHub Architectural Role · ADR-0002 Canonical Registry Contract</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Blocks:** None</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Supersedes:** None (ratifies adopted identity doctrine in ADR form; decides the open stability axes — KQ-05, RIA-10, issuance posture, retirement posture — without amending settled doctrine)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Origin:** REGISTRY-ARCHITECTURE — Architecture Adoption — ADR-ID-01-COMMISSION-01 (Authority: Tech Lead)</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> **Ratification:** AD-ADR-ID-01-SUBMISSION-01 — Authority Determination &quot;Registry Identity Model Submission Review&quot; (Tech Lead, 2026-11-25): disposition ACCEPTED; promoted from candidate CAND-0151. ID-OBS-01 (Classified Identity Rendering — canonical registry-reference rendering question) routed by the same determination to ADR-ADDR-01; no identity doctrine changed.</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> **Provenance:**</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> - Origin: REGISTRY-ARCHITECTURE — Architecture Adoption — ADR-ID-01-COMMISSION-01 (Authority: Tech Lead)</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> - Source Refs:</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>   - Context Package: `.fugue/work/adr-candidates/CAND-0151-registry-identity-model-discovery-package.md` (D-ID-1)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   - Analysis Package: `.fugue/work/adr-candidates/CAND-0151-registry-identity-model-analysis-package.md` (D-ID-2)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>   - Adopted doctrine: registry-identity-v1 (`.fugue/history/REGISTRY-ARCHITECTURE/RA-CORE-1/registry-identity-v1.md`); ADR-0100 Architectural Identity Model; ADR-0096 Deterministic Selection &amp; Identity Freeze; ADR-0097 RegistryHub Architectural Role; ADR-0002 Canonical Registry Contract</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   - Federation doctrine: FED-1, FED-2, FED-4, DIS-5, DIS-8, CON-2, TR-2, TR-LAYER-1 (RA-FED:5 closure, AD-RA-FED-5-CLOSURE-01)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   - Routed residuals: ED-30 KQ-05, RIA-10 (retired by AD-PRR-01-01 §5 into Identity ADR scope); ADR Catalogue D-ADR-1 (`.fugue/history/REGISTRY-ARCHITECTURE/RA-ADR-1/adr-catalogue-01.md`)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   - Disposition: AD-ADR-ID-01-SUBMISSION-01 (`.fugue/history/REGISTRY-ARCHITECTURE/programme-history/AUTHORITY-AD-ADR-ID-01-SUBMISSION-01.md`)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - Disposition Authority: external</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> ---</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## Status</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> Accepted (Ratified) — AD-ADR-ID-01-SUBMISSION-01, 2026-11-25.</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> This ADR was produced by the commissioned sequence</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> Discover → Analyse → Draft (ADR-ID-01-COMMISSION-01 §10),</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> submitted as D-ID-1/D-ID-2/D-ID-3, reviewed and ACCEPTED by</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> AD-ADR-ID-01-SUBMISSION-01. All eight acceptance criteria</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> (AC-ID-1..AC-ID-8) were determined SATISFIED; candidate</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> determinations D-1..D-8 were adopted. The conformance</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> divergence recorded in the Context Package was determined by</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> the Authority NOT to be an identity divergence (it concerns</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> addressability, locatability and reference rendering, not</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> identity semantics); the rendering question is routed as</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> ID-OBS-01 to ADR-ADDR-01. No identity doctrine is changed by</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> the disposition.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ---</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ## Context</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> Registry identity doctrine is already ratified. The canonical grammar</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> `namespace/name@version` was adopted with eight identity properties</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> (IP-1..IP-8: globally unique, immutable, opaque, location-independent,</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> locally generatable, centrally unallocated, runtime-silent, stable</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> across implementations), with version constituting part of identity</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> (a new version is a new identity), and with namespaces acting as</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> identity-scoping — not ownership domains — conferring no authority.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ADR-0100 ratified identity as a first-class architectural domain with</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ten categories, of which Registry Identity is Category 1, its authority</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> residing in the registration and contract layer and never in the</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> registry hub (which is an identity access host and carrier, not an</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> authority). ADR-0100 also ratified that identity categories are</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> extensible, that no unified identity correlation surface is required,</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> that identity freeze is an architectural pattern, and that identity</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> confers no authority.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> What the adopted doctrine did not decide is a set of stability axes</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> that surface when identity meets reorganisation, reference churn,</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> issuance, retirement, ownership and federation — questions carried as</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ED-30 residuals (KQ-05 identity stability under reorganisation; RIA-10</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> reference churn) and routed into this ADR&#39;s scope by the programme</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> reconciliation ruling.</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> Meanwhile, a reference implementation (Chorais RegistryHub, Python)</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> exists and exercises identity in production discipline: it computes a</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> deterministic canonical entry identity at registration</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> (`chorais/core_identity.py` L89-91 — `category:name@version` via</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> `canonical_entry_identity`), commits a sha256 identity-contract hash</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> into entry metadata (L122-138, schema `x13.core.identity.v1`;</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> `chorais/registry/base_registry.py` L233-270), fails loudly and typed</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> on declared-vs-expected identity-hash mismatch (base_registry.py</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> L551-566), blocks namespace impersonation (L515-529) and protected-core</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> version gazumping, defaults unversioned declarations to version `1.0`</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> (core_identity.py L94-100) and un-namespaced registrations to namespace</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> `workspace` (base_registry.py L212-229), and restricts RegistryEntry</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> namespace to a closed vocabulary {stdlib, plugins, workspace, scena}</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> (`chorais/registry_entry_boundary_adapter.py` L64-68). Its canonical</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> identity string renders `category:name@version` — the namespace rides</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> in the identity contract payload (and therefore inside the committed</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> hash) rather than in the canonical string — a rendering divergence</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> from the doctrinal grammar recorded honestly in the Context Package.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> The commissioned questions this ADR must answer:</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> - IQ-1: What elements comprise identity?</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> - IQ-2: How does identity relate to Domain, Authority, Ownership?</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> - IQ-3: When is identity preserved; when replaced?</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> - IQ-4: How do references behave across identity-preserving and</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   identity-changing events?</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> - IQ-5: How does identity behave across visibility, discovery and</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   resolution boundaries?</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - IQ-6: Can identity survive Python, Go, other languages and different</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   storage models?</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> Constraints binding this ADR: it defines no storage layout, no</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> transport protocol and no encoding; it authorises no implementation;</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> it reopens no settled doctrine; and it remains consistent with the</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> adopted federation doctrine (authority boundary = federation boundary;</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> equivalent understanding over replica equality; layered trust).</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> ---</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ## Problem Statement</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> The identity grammar is ratified but the stability policy around it is</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> not. Without a decided policy, every implementation and every</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> downstream decision (addressability, resolution, trust, families,</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> mesh) must re-derive its own answer to: what happens to identity and</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> to references when families rename, ownership migrates, hierarchies</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> reorganise, registries evolve, and sub-lattices restructure; whether</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> ownership may be encoded into identity; whether anyone owes reference</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> repair when an identity changes; whether identity issuance needs a</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> mechanism; whether retirement destroys identity; and how identity</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> behaves when declarations cross authority boundaries. In addition,</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> the reference implementation&#39;s rendering divergence from the ratified</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> grammar needs an explicit conformance posture, lest silence be read</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> as either hidden doctrine change or tolerated drift.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> ---</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> </span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> ## Decision Drivers</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 1. **Settled anchors bind.** Version-is-identity, namespace-not-ownership,</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>    lineage-continuity-not-rewrite, centrally-unallocated identity</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>    (IP-5/IP-6), location-independence (IP-4), immutability (IP-2) and</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>    loud-typed-failure validation (I-11/G-1) are each ratified; a</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>    decision that contradicts any of them is invalid regardless of its</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>    local convenience.</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 2. **The grammar cannot be reopened.** The canonical form</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>    `namespace/name@version` is adopted architecture; this ADR&#39;s</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>    authority extends to the open axes around it, not to it.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 3. **Federation doctrine constrains identity behaviour.** Authority</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>    does not cross the federation boundary (FED-4); visibility may</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>    federate without authority transfer (DIS-5); convergence is</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>    equivalent understanding, not replica equality (CON-2); trust is</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>    layered, with authority trust evaluated from provenance and use</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>    trust decided locally (TR-LAYER-1).</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 4. **Cross-language neutrality is mandatory.** Identity must be</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>    conformed-to semantically, with any encoding, storage, runtime or</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>    language (IP-8; CL-1..CL-11 conformance pattern).</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 5. **Honesty about the reference implementation.** A conformance</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>    review that omitted observed divergence would be dishonest; a</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>    conformance review that adopted implementation detail as doctrine</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>    would be worse.</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> Evidence classification: doctrinal claims are E-3 (referenced adopted</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> architecture); code observations are E-1 (observed, with locators in</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> the Context Package); implementation-behaviour predictions are E-4</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> (experienced, justified inline); future-mechanism notes are E-6</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> (speculative, recorded as constraints or opportunities only).</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> ---</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> ## Options Considered</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> Eight decision axes were analysed (Analysis Package §3-§10). The</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> credible options per axis:</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> </span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> **AX-1 — Identity components and canonical-string reading.**</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> (A) Ratify doctrine unchanged; record the implementation&#39;s</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> `category:name@version` rendering as a conformance observation routed</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> to alignment work. (B) Amend the grammar to the implementation&#39;s</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> rendering. (C) Define identity as the implementation&#39;s full</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> identity-contract payload.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> </span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> **AX-2 — Ownership-in-identity (KQ-05).**</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> (A) Ownership participates by reference only; identity never encodes</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> ownership. (B) Ownership encoded in the identity tuple. (C) Hybrid:</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> ownership-shaped namespaces where declared.</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> **AX-3 — Stability policy per reorganisation class (RIA-10).**</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> (A) Declared-tuple principle: identity is bound to</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> `{namespace, name, version}`; reorganisation that leaves the tuple</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> intact preserves identity; tuple change constitutes new identity.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> (B) Blanket preservation under any change. (C) Blanket reconstitution</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> on any change.</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> **AX-4 — Reference churn obligations (RIA-10).**</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> (A) Detection-only: stale/dangling references fail loudly and typed at</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> use. (B) Mandatory proactive reference repair by identity-change</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> producers. (C) Detection-only plus a mandatory lineage bridge: every</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> identity-changing event records `supersedes` / `derived_from` to its</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> successor.</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> </span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> **AX-5 — Issuance posture.**</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> (A) Reaffirm issuance out of scope, with a binding constraint that any</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> future issuance mechanics preserve IP-5/IP-6 and enter by separate</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> authority act; implementation defaults recorded as conformance</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> observations. (B) Define reservation mechanics now. (C) Say nothing.</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> **AX-6 — Retirement posture.**</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> (A) Adopt one principle: retirement is not an identity event; retired</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> identity persists; retirement alters availability and exercise</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> conditions only; lifecycle mechanics remain future work. (B) Route</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> entirely as a future concern. (C) Define a full retirement lifecycle.</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> **AX-7 — Federation behaviour of identity (IQ-5).**</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> (A) Restate the adopted federation doctrine as identity-specific</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> consequences: identity is declared by its Authority Domain and never</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> transfers; visibility, candidates and provenance cross boundaries;</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> equivalent understanding includes equivalent identity reading.</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> (B) Define federated identity minting or identity-transfer.</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> **AX-8 — Cross-language and storage neutrality (IQ-6).**</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> (A) Identity is defined semantically; no encoding is normative.</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> (B) Define a canonical encoding.</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> </span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> ---</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> ## Decision</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> </span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> Eight decisions are adopted. Each states the decision, its traceable</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> reasoning chain, and what it does not do.</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> ### D-1 — Identity Definition (IQ-1; AX-1)</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> </span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> Registry identity comprises exactly the declared tuple:</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> </span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> ```text</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> {namespace, name, version}</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> ```</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> rendered canonically as:</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> ```text</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> namespace/name@version</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> ```</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> </span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> Version is part of identity: a new version is a new identity. The</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> canonical rendering above is the ratified grammar, adopted unchanged</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> (D-1 adopts AX-1-A). The reference implementation&#39;s rendering</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> (`category:name@version`, with namespace carried inside the</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> identity-contract payload and hash — E-1, locators in Context</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> Package §8) is recorded as a **conformance observation**, not an</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> amendment: concept identity is unchanged; string rendering differs.</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> Alignment of the rendering is routed to implementation alignment work</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> and is not authorised by this ADR.</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> </span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> *Reasoning chain:* the grammar is settled (E-3, registry-identity-v1</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> §I-3; ADR-0100 Category 1) → this ADR cannot reopen it → the observed</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> divergence is rendering, not concept (E-1 vs E-3) → ratify unchanged,</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> record the divergence, route alignment.</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> </span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> ### D-2 — Ownership By Reference Only (IQ-2; AX-2)</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> </span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> Ownership never enters identity. Identity relates to Domain, Authority</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> and Ownership as follows: identity is *declared within* a Domain&#39;s</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> authority; identity *confers no authority* (adopted doctrine, E-3);</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> ownership is expressed through Domain ownership, lineage and</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> provenance — all of which name ownership outside the identity tuple.</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> Ownership participates in identity **by reference only** (D-2 adopts</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> AX-2-A). This directly answers ED-30 KQ-05: ownership may participate</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> in identity without coupling identity to topology, and the answer is</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> &quot;by reference, never by encoding&quot;.</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> </span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> *Reasoning chain:* namespaces are identity-scoping, not ownership</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> domains (E-3) → identity confers no authority (E-3) → encoding</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> ownership would make every ownership migration an identity-changing</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> event — the exact instability RIA-10 registers (E-3) → ownership</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> travels by reference; identity stays stable.</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> </span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> ### D-3 — Declared-Tuple Stability Principle (IQ-3; AX-3)</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> </span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> Identity is bound to the declaration, not to its surroundings</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> (D-3 adopts AX-3-A). The general rule:</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> </span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> ```text</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> An event preserves identity if and</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> only if it leaves the declared tuple</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> {namespace, name, version} intact.</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> ```</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> </span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> The RIA-10 reorganisation classes are decided by that rule</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> (illustrative application, not an exhaustive list):</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> ```text</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> Identity-preserving:</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>   Family renaming</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>   Ownership migration</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>   Hierarchy reorganisation</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>   Sub-lattice reorganisation</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>   Registry evolution leaving the</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>     tuple intact</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>   — succession, where meaningful,</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>     is recorded by lineage</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>     (supersedes / derived_from)</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> </span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> Identity-constituting:</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>   Namespace change</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a>   Name change</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>   Version change</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>   — a new identity exists; the old</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>     identity persists (IP-2) and is</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>     not destroyed or rewritten</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> ```</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> </span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> The principle is normative; the class list is illustrative. Events</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> outside the list are decided by the principle, not by analogy to the</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> list (this ADR anticipates unenumerated event classes, consistent</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> with ADR-0100&#39;s extensible-categories amendment).</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> </span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> *Reasoning chain:* version-is-identity (E-3) → identity tracks the</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> declaration → topology events do not touch the tuple → preservation</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> under reorganisation is the doctrine-consistent reading; tuple changes</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> are precisely the identity-constituting events the grammar already</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> defines. Blanket preservation would break version-is-identity; blanket</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> reconstitution would break lineage continuity and location-independence</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> (E-3).</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> </span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> ### D-4 — Reference Churn: Loud Failure Plus Lineage Bridge (IQ-4; AX-4)</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> </span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> Reference structure remains `{ContractType, RecordId}` as adopted</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> (RL-M); this ADR changes no reference format. The churn policy</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> (D-4 adopts AX-4-C):</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> </span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> 1. **Detection is the failure semantics.** A stale or dangling</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>    reference fails loudly and typed at use time, consistent with the</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>    adopted validation posture (I-11/G-1) and the fail-closed failure</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>    doctrine (OC-01B).</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> 2. **Lineage bridge is the succession semantics.** Every</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>    identity-constituting event (per D-3) must record lineage —</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>    `supersedes` and/or `derived_from` — from the predecessor identity</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>    to the successor, making succession resolvable at use time without</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>    any participant holding a reference inventory.</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> 3. **No proactive reference-repair obligation exists anywhere in the</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>    architecture.** No participant is required to enumerate, locate or</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>    update inbound references.</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> *Reasoning chain:* IP-5/IP-6 (locally generatable, centrally</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> unallocated, E-3) mean no participant holds — or may hold — a global</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> reference inventory → proactive repair (AX-4-B) is architecturally</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> impossible, not merely expensive (E-4, justified: an obligation with</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> no enforcing inventory is unenforceable without abandoning IP-6) →</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> fail-closed detection is the coherent failure semantics (I-11, OC-01B,</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> E-3) → lineage continuity is already ratified (E-3) → making its</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> recording mandatory at identity-changing events supplies the bridge</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> with zero new mechanism.</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> </span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> *Implementation impact (flagged, not authorised):* the mandatory</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> lineage-recording rule is an obligation implementations must be able</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> to satisfy and validate; RegistryHub and Lattice alignment activities</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> should assess current lineage surfaces against it. Enforcement</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> mechanics remain implementation concerns.</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> </span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> ### D-5 — Issuance Posture (AX-5)</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> </span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> Identity exists by declaration; no issuer is architecturally required</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> (IP-5/IP-6 stand without an issuer). Issuance, reservation and</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> allocation mechanics remain out of scope of this ADR and of the</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> architecture (D-5 adopts AX-5-A). Any future issuance mechanics are</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> bound by this constraint: they must preserve IP-5 (locally</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> generatable) and IP-6 (centrally unallocated), and they enter the</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> architecture only by a separate authority act.</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> </span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> The reference implementation&#39;s defaults — version `1.0` for</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> unversioned declarations, namespace `workspace` for un-namespaced</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> registrations (E-1) — are **conformance observations** recorded in the</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> Context Package: they are implementation-adjacent issuance behaviour,</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> not ratified architecture, and are routed to alignment review.</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> *Reasoning chain:* issuance out of scope is settled posture (E-3) →</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> defining mechanics now would exceed this ADR&#39;s authority into</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> implementation design → omitting the question entirely would leave a</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> catalogued open question unanswered → posture-level closure with a</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> binding constraint on successors is the correct level of ambition.</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> </span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> ### D-6 — Retirement Is Not An Identity Event (AX-6)</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> </span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> Retirement does not destroy, alter or rewrite identity. A retired</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> declaration&#39;s identity persists (IP-2: immutability is unconditional).</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> Retirement operates on availability and exercise conditions — whether</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> a declaration may be discovered, resolved or invoked — and never on</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> the identity itself. This is consistent with the layered trust model</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> (use-time exercise decisions are contextual, TR-LAYER-1) and with the</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> convergence outcome model in which availability is a</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> non-authoritative condition. Retirement lifecycle mechanics (states,</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> transitions, evidence requirements) remain future work under separate</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> authority; this ADR fixes only the principle that such mechanics may</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> not act on identity (D-6 adopts AX-6-A). If a future authority ever</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> needs retirement to have identity effects, that is an explicit</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> amendment of this ADR — recorded here as the amendment path, not an</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> absolute.</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> </span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> *Reasoning chain:* IP-2 (E-3) → identity cannot be destroyed → the</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> only coherent architectural reading is that retirement operates on</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> availability/exercise layers (TR-LAYER-1, E-3) → adopt the principle,</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> defer the mechanics.</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> </span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> ### D-7 — Identity Does Not Cross Federation Boundaries (IQ-5; AX-7)</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> </span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> Identity is declared by its Authority Domain and never transfers</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> across a federation boundary. The adopted chain applies unchanged,</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> with identity-specific consequences:</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> </span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> ```text</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> Advertise → Visible:</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>   an advertisement exposes a declaration;</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>   it does not transfer identity authority</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> </span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> Discover:</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>   discovery returns candidates —</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>   identity references, not authority</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> </span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> Resolve:</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>   resolution consults the declaring</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>   authority and returns authoritative</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a>   declared state, bound to the</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>   unaltered identity</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> </span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> Verify Provenance → Authority Trust:</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>   provenance names the identity&#39;s</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>   origin; identity must therefore be</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>   stable for provenance to be</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>   meaningful</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> ```</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> </span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> Visibility may federate while authority remains local (adopted</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> doctrine, E-3); identity behaves exactly as authority does — it stays</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> home, and its *reading* is what must be equivalent across estates.</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> Equivalent understanding (CON-2) includes equivalent identity reading:</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> participating domains must interpret an identity identically, even</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> where trust decisions differ (D-7 adopts AX-7-A).</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> </span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> *Reasoning chain:* authority boundary = federation boundary (FED-4,</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> E-3) → identity authority, residing in the declaring domain, cannot</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> cross → DIS-5/DIS-8 already define what does cross (visibility,</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> candidates, authoritative readings) → provenance (TR-2) requires a</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> stable identity object to be about anything → restatement as</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> identity-specific consequences, no new mechanism.</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> </span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> ### D-8 — Semantic Conformance, Never Syntactic (IQ-6; AX-8)</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> </span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> Identity is defined semantically. No encoding, byte format, wire</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> representation or storage schema is normative, and none is defined by</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> this ADR. Conformance is evaluated on semantics: implementations in</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> any language (Python, Go, future languages), any runtime and any</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> storage model conform when they produce equivalent identity semantics</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> — the same tuple, the same stability behaviour, the same lineage</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> obligations, the same failure semantics — regardless of encoding</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> (D-8 adopts AX-8-A). This is the identity-specific instance of the</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> adopted cross-language conformance gates (equivalent understanding</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> over shared representation).</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> </span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> *Reasoning chain:* stable across implementations is ratified (IP-8,</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> E-3) → convergence doctrine requires equivalence across differing</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> encoding/storage/runtime (E-3) → binding conformance to semantics, not</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> syntax, is the only reading consistent with both → defining a</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> normative encoding would violate this ADR&#39;s scope constraints and</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> re-enter the D-1 rendering question at normative level.</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> </span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> ### Commission Question Coverage</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> ```text</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> IQ-1 → D-1   (components: {namespace, name, version})</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> IQ-2 → D-2   (Domain declares; authority never</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>               conferred; ownership by reference)</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> IQ-3 → D-3   (declared-tuple principle)</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> IQ-4 → D-4   (loud failure + lineage bridge;</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>               no repair obligation)</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> IQ-5 → D-7   (identity never transfers;</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>               equivalent identity reading)</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> IQ-6 → D-8   (semantic conformance, any</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a>               language/storage)</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> ```</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> </span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> ---</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> </span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> ## Consequences</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> </span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> **Benefits.**</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> </span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> - Every stability question raised by reorganisation (RIA-10) resolves</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>   by one principle instead of per-event negotiation.</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> - Ownership migration, family renaming and hierarchy reorganisation</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a>   stop being identity hazards: they are identity-preserving by rule.</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> - References gain deterministic semantics: fail loudly when stale,</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a>   bridge deterministically through lineage when succession is</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>   recorded.</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> - Downstream ADRs (addressability, resolution, trust, families, mesh)</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a>   inherit a complete, bounded identity contract and can be authored</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>   against it without re-deriving identity.</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> - Federation and trust doctrine acquire their object: provenance is</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>   now provably *about* something — a stable, non-transferring identity.</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> - The identity questions a future engineer asks are answerable from</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>   this ADR plus ADR-0100, without programme history.</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> </span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> **Costs and trade-offs.**</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> </span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> - The lineage-bridge obligation (D-4) is a real new duty on</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>   identity-changing events: implementations must record succession or</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a>   consumers lose the bridge. This is the price of forswearing repair</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>   obligations, and it is deliberate.</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> - Identity-only answers to ownership questions are explicitly given</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>   up: &quot;who owns this?&quot; always requires consulting ownership/authority</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a>   surfaces, never identity alone.</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> - The retirement principle constrains future lifecycle design: any</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>   eventual lifecycle must treat identity as untouchable, which may</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>   feel restrictive to estates that expected retirement to &quot;remove&quot;</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>   declarations in a stronger sense.</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> - Recording the implementation&#39;s rendering divergence without fixing</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   it leaves a known, visible misalignment in the reference</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>   implementation until alignment work is authorised — chosen over</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>   either silently amending doctrine or silently blessing the</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a>   divergence.</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> </span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> **What is preserved.** All ratified doctrine; the grammar</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> `namespace/name@version`; IP-1..IP-8; the reference structure</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> `{ContractType, RecordId}`; loud-typed-failure validation; the</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> federation chain; layered trust. Nothing adopted here amends,</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> supersedes or reinterprets any prior decision.</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> </span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> **What is foreclosed.** Ownership-in-identity encodings; proactive</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> reference-repair obligations; identity transfer or minting across</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> federation boundaries; identity destruction via retirement; normative</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> identity encodings.</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> </span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> ---</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> </span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> ## Risks</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> </span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> - **R-1 — Observation-to-doctrine drift.** The recorded conformance</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>   divergence (D-1) could be misread as doctrine having changed, or the</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>   implementation&#39;s rendering could harden into de facto doctrine.</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a>   Mitigation: this ADR states the divergence as an observation with an</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a>   explicit routing to alignment work; the canonical rendering is</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a>   restated normatively; alignment is a named follow-on, not an</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>   afterthought. (E-4, justified: unlabelled implementation observations</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>   have historically migrated into doctrine by drift in this estate.)</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> - **R-2 — Under-exercised lineage bridge.** D-4&#39;s mandatory lineage</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a>   recording is architectural; without enforcement mechanics it could</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a>   be honoured unevenly. Mitigation: the obligation is enforceable</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a>   through the existing loud-typed-failure validation posture (an</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a>   identity-changing event without recorded lineage is itself a</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>   detectable condition); enforcement mechanics are explicitly flagged</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a>   as an implementation-impact item, not assumed.</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> - **R-3 — Retirement principle rigidity.** If future lifecycle work</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a>   genuinely requires identity effects at retirement, D-6 would need</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a>   authority revision. Mitigation: the amendment path is stated in D-6</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a>   itself; the principle is a constraint, not an absolute.</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> - **R-4 — Class-list literalism.** Implementers may treat the D-3</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a>   illustrative event list as exhaustive and improvise on unenumerated</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a>   events. Mitigation: D-3 states the declared-tuple principle as the</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a>   normative general rule and the list as illustration, explicitly</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a>   anticipating unenumerated classes.</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> </span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> ---</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> </span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> ## Alternatives Rejected</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> </span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> - **Amending the grammar to `category:name@version` (AX-1-B).**</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a>   Rejected: reopens settled doctrine; conflates the identity-scoping</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>   concept (namespace) with the ownership-partition concept (category)</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>   that adopted architecture deliberately separates (ADR-0100 Category</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a>   2); would invalidate the ratified record downstream decisions build</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>   on.</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> - **Defining identity as the implementation contract payload</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>   (AX-1-C).** Rejected: couples architectural identity to an</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a>   implementation schema including an adapter fingerprint — identity</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a>   would change when adapter internals change, contradicting</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a>   immutability and stability-across-implementations; effectively a</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a>   storage layout, outside this ADR&#39;s authority.</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> - **Ownership encoded in identity (AX-2-B).** Rejected: couples</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a>   identity to topology; every ownership migration becomes an</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a>   identity-changing event — the exact instability the stability axis</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a>   exists to prevent; contradicts namespace-not-ownership and</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a>   identity-confers-no-authority.</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> - **Ownership-shaped namespaces (AX-2-C).** Rejected: reintroduces the</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a>   coupling through ambiguity — namespace semantics become</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a>   ownership-dependent, eroding the settled distinction without</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a>   formally reopening it, and making conformance permanently</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a>   ambiguous.</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> - **Blanket identity preservation (AX-3-B).** Rejected: breaks</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a>   version-is-identity; version change would stop producing new</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>   identity, collapsing versioning semantics.</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> - **Blanket reconstitution (AX-3-C).** Rejected: breaks lineage</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>   continuity and location-independence; family renaming and ownership</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a>   migration would mass-churn identity and references — the failure</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>   mode the architecture exists to prevent.</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> - **Proactive reference repair (AX-4-B).** Rejected: architecturally</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>   impossible under centrally-unallocated identity — no participant may</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a>   hold the global reference inventory such an obligation would need to</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>   be enforceable; adopting it would silently abandon IP-5/IP-6.</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> - **Detection-only without the lineage bridge (AX-4-A).** Rejected as</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a>   insufficient: viable on its own, but it leaves succession</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a>   unbridged when a ratified mechanism (lineage continuity) already</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a>   exists to provide the bridge; composing the two requires no new</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a>   mechanism.</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> - **Defining issuance mechanics now (AX-5-B).** Rejected: exceeds this</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a>   ADR&#39;s authority into implementation design; premature mechanics</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a>   would constrain both implementations before either is aligned.</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> - **Silence on issuance (AX-5-C).** Rejected: leaves a catalogued open</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a>   question unresolved and imports ambiguity into downstream ADRs.</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> - **Routing retirement entirely as a future concern (AX-6-B).**</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a>   Rejected: under-delivers the commissioned stability axis; the</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a>   retirement question&#39;s architectural core (identity vs availability)</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a>   is decidable now with one doctrine-consistent sentence.</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> - **Full retirement lifecycle (AX-6-C).** Rejected: exceeds scope into</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a>   lifecycle design; premature constraint on future mechanics.</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> - **Federated identity transfer or minting (AX-7-B).** Rejected:</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a>   contradicts the adopted federation boundary — authority does not</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a>   cross it, and identity authority resides in the declaring domain;</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a>   a translation layer would make identity estate-relative, breaking</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a>   global uniqueness and rendering provenance meaningless.</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> - **Normative identity encoding (AX-8-B).** Rejected: outside this</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a>   ADR&#39;s authority (no transport/storage definition); would convert</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a>   semantic conformance into format-matching, defeating</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a>   cross-language neutrality.</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> </span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> ---</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> </span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> ## Follow-On Considerations</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> </span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> - **RegistryHub alignment.** The recorded conformance observations —</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a>   canonical-string rendering (D-1), unversioned/un-namespaced defaults</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a>   (D-5), and lineage-bridge enforcement readiness (D-4) — constitute</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a>   the alignment backlog for the reference implementation. Alignment is</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a>   future implementation activity and is not authorised by this ADR.</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> - **Lattice greenfield.** A from-doctrine implementation should be</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a>   able to satisfy every decision here without reference to RegistryHub</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a>   internals; the semantic-conformance rule (D-8) is the test.</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> - **Downstream ADRs.** Addressability (locator vs identity boundary),</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a>   Resolution (regimes against fixed identity/reference structures),</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a>   AP-M/INV-2 reconciliation, Trust &amp; Provenance (provenance bound to</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a>   immutable identity objects), Family Governance/Lifecycle (stability</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a>   policy consumed), Family Federation and Mesh Participation (identity</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a>   non-transfer consumed) each consume decisions D-1..D-8.</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> - **Cross-implementation validation.** Mixed-runtime federation</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a>   validation should include an explicit equivalent-identity-reading</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a>   check (D-7/D-8) alongside visibility, discovery, resolution,</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a>   provenance and trust checks.</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> - **Future issuance.** If reservation or allocation mechanics are ever</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a>   commissioned, they must preserve IP-5/IP-6 (D-5) and arrive by</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a>   separate authority act.</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> - **Future retirement lifecycle.** Lifecycle mechanics, when</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a>   commissioned, must treat identity as untouchable (D-6); any deviation</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a>   is an explicit amendment of this ADR.</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d0a3df60a38d71c0aa14.html#L1">chorais/docs/adr/ADR-0151-registry-identity-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-d0a3df60a38d71c0aa14&quot;,
+  &quot;title&quot;: &quot;ADR-0151-registry-identity-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-d0a3df60a38d71c0aa14&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d0a3df60a38d71c0aa14&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d0a3df60a38d71c0aa14&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

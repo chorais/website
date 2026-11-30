@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0096-deterministic-selection-identity-freeze.md — Ratified.">
+<title>ADR-0096-deterministic-selection-identity-freeze.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-1995ada7d536013b069d","title":"ADR-0096-deterministic-selection-identity-freeze.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-1995ada7d536013b069d"],"source_passages":[{"source_id":"src-1995ada7d536013b069d","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-1995ada7d536013b069d","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0096-deterministic-selection-identity-freeze.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified — AD-ECOS-C-R2, 2026-10-21. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>7a9f9491f89dc6278b2cfb3dee3cbc0f655148eacefa4e6c8379d2fd6f9a5d35</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0096: Deterministic Selection &amp; Identity Freeze</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Status:** Ratified — AD-ECOS-C-R2, 2026-10-21</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Date:** 2026-10-20</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Anchor:** DECOR-ECOS.3 (ECOS-C Tranche Activation)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Tranche:** ECOS-C — Registry Unification &amp; Semantic Resolution (ECOS-ecosystem-expansion)</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Directive candidate:** ADR-ECOS-C-02 (ECOS-C:6 — Semantic Resolution Foundation Architecture &amp; ADR Formation)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Consumes:** ECOS-C:2–ECOS-C:5 work-unit records · AD-ECOS-C-5 (primary evidence: ECOS-C:3 TR-5 freeze chain; ECOS-C:4 RH-6 ownership map)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Related:** [ADR-0095 Semantic Resolution Domains](./ADR-0095-semantic-resolution-domains.md) · [ADR-0098 Semantic Resolution Participation Model](./ADR-0098-semantic-resolution-participation-model.md) · [ADR-0099 Common Resolution Vocabulary](./ADR-0099-common-resolution-vocabulary.md) · [Identity Freeze Lifecycle](../design/resolution/identity-freeze-lifecycle.md)</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ---</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ## Context</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ECOS-C:3 evidenced an end-to-end deterministic chain — **Selection → Freeze → Audit → Replay → Recovery** — by which semantic (capability/trait-based) selection is converted into canonical identity and replayable execution. ECOS-C:4 located the chain&#39;s ownership entirely outside the RegistryHub. AD-ECOS-C-5 ratified the O3-R2 posture as Satisfied (evidence-bounded), citing deterministic selection, deterministic replay equivalence, deterministic identity assignment, deterministic precedence resolution, and deterministic chord load behaviour. The ECOS-C:6 directive requires this evidenced pattern to be formalised as an architectural baseline so future tranches consume it directly.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ## Evidence basis (VT-6)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> - **Freeze chain end-to-end** (ECOS-C:3 §4.5 TR-5): a twelve-field frozen bundle including `tie_break: &quot;lexicographic&quot;` (`runtime/orchestration_surface.py` L8967–8982) inside an outer deterministic envelope `{deterministic: True, canonical_hash, trace_hash, replay_hash}` (L8984–8999); `ChorusProviderInvocationCanonical` (L2546–2588); a frozen `RuntimeAuditRecord` with `execution_id = uuid5(scena_id|effective_ir_hash)` (`runtime/admissibility.py` L224–234, L2304–2308); replay re-derivation with all `selected_*` fields UNSET and a `ReplayEquivalenceReport` threshold of 0.85 (`runtime/replay_harness.py` L518–562); persona `lineage_digest` (sha256) (`persona/capability_resolution.py` L15–16, L80–94).</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> - **Selection policies** (ECOS-C:2 §4.3, §4.4; ECOS-C:3 TR-4): persona `selection_profile: &quot;deterministic.lexical&quot;` with lexical tie-breaking (`persona/capability_resolution.py` L450–453, L157–266, L393–410); provider named-phase chain registry &gt; annotation &gt; scena &gt; lexicographic (`runtime/orchestration_surface.py` L8817–8830); admissibility first-allowed fallback plus nine checks (`runtime/admissibility.py` L395–480, L224–234).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - **Ownership outside the hub** (ECOS-C:4 §4.6 RH-6): selection owned by domain engines; freeze owned by orchestration, persona, and admissibility surfaces; audit by the frozen `RuntimeAuditRecord`; replay by the replay harness; the hub&#39;s only participation is in-memory provenance/snapshot hosting within persistence (H8/H9); durable persistence is registry-level at a single site (`scena/registry.py` L376–380 — ECOS-E/P-6 boundary, U-C4-1).</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> - **Coexistence mechanism** (ECOS-C:3 §TR-10): the freeze chain is the existing mechanism by which trait-based semantic selection coexists with identity-keyed deterministic execution — multiple selection paths resolving into one deterministic, auditable outcome.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> - **Authority posture** (AD-ECOS-C-5 row 1): O3-R2 Satisfied (evidence-bounded), with the executor&#39;s bounded caveats (U-C2-2 activation/eviction, U-C1B-1 recovery depth, U-C1-1 usage share) adopted without modification and explicitly not interpreted as a tranche-level completion claim.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## Interpretation (VT-6)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> The estate already implements the five-stage pattern as one coherent mechanism; this ADR formalises observed behaviour as architecture rather than inventing new machinery. Read through the Single Resolution lens (C-R3, interpretive only), the pattern is precisely the property that makes multiple semantic selection paths compatible with one authoritative resolution model: many ways to select, one way to freeze, one auditable deterministic outcome.</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> ## Decision (VT-6)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> 1. **The five-stage pattern — Selection → Freeze → Audit → Replay → Recovery — is adopted as the programme&#39;s deterministic-selection architecture baseline.** The baseline formalises evidenced behaviour; it creates no new mechanism and modifies no runtime path.</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 2. **Stage ownership is recorded as evidenced** (ECOS-C:4 RH-6), with owner/host/consumer held separately per C-R6:</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    | Stage | Evidenced owner | Principal artefacts | Evidence |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>    |---|---|---|---|</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>    | Selection | Domain selection engines — persona capability resolution, provider named-phase chain, admissibility engine | selection profiles, `ProviderSelectionRecord` | ECOS-C:2 §4.3–4.4; ECOS-C:3 TR-4 |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    | Freeze | Orchestration (`_freeze_mapping`), persona (`CapabilityLineage`), admissibility (frozen audit record) | twelve-field frozen bundle; lineage digest | ECOS-C:3 TR-5 |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    | Audit | Admissibility engine (frozen `RuntimeAuditRecord`; uuid5 `execution_id`) | audit records, execution identity | `runtime/admissibility.py` L224–234 |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>    | Replay | Replay harness (re-derivation, equivalence evaluation) | `ReplayEquivalenceReport` | `runtime/replay_harness.py` L518–562 |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    | Recovery | Consumption of persisted frozen artefacts | restart-audit surfaces | ECOS-C:4 RH-6; depth bounded U-C1B-1 |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 3. **Freeze requirements (binding as baseline):** a deterministic winner with a recorded tie-break; a canonical identity; re-derivable selection (replay re-derives with all `selected_*` fields UNSET); an auditable frozen record; a deterministic envelope `{deterministic: True, canonical_hash, trace_hash, replay_hash}`.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 4. **RegistryHub owns no stage of the chain.** Its evidenced participation is carriage, enforcement hosting, and in-memory provenance/snapshot hosting within the persistence stage (ECOS-C:4 H8/H9, RH-6).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 5. **Durable persistence remains at its single evidenced site** (`scena/registry.py` L376–380). Persistence extension belongs to ECOS-E (P-6 versioning stubs; provider expansion: cognition &amp; memory) and is not authorised here (U-C4-1).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 6. **Coexistence statement:** semantic selection followed by identity freeze is the evidenced mechanism reconciling trait-based resolution with identity-keyed execution (TR-10). This ADR records that mechanism as architecture; it changes nothing about how selection or freeze is performed today.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ## Boundaries and non-goals</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> - No implementation work, runtime modification, refactoring, or behavioural change is authorised or proposed.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - No new freeze format, audit schema, or persistence mechanism is designed.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> - The HITL3-M cognition estate is consumed as a Reference Implementation of this pattern (deterministic identity freeze, replay equivalence are its permitted evidence roles); no cognition redesign, relocation, or re-platforming is proposed (directive Cognition Protection Rule, VT-5).</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> - No RegistryHub change is proposed; its role baseline is [ADR-0097](./ADR-0097-registryhub-architectural-role.md).</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ## Consequences</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - **Positive:** ECOS-E (persistence, recovery, version selection, long-lived identity) and ECOS-D (dependency semantics consuming identity forms) can align against a stable, owner-explicit baseline; the replay-equivalence threshold and frozen-envelope fields are documented as the regression bar for any future change to the chain.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> - **Costs/risks:** none at runtime — documentation only. The baseline is descriptive of current behaviour; any future alteration of the chain is an authority act with its own ADR.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> - **Open bounds carried, unchanged:** activation/eviction lifecycle depth (U-C2-2); recovery-lifecycle depth (U-C1B-1); durable audit/provenance persistence beyond the single site (U-C4-1); production usage share (U-C1-1).</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ## Alternatives considered</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> - **Hub-owned selection freeze:** rejected by evidence — the ECOS-C:4 ownership census located every stage outside the hub, and the hub&#39;s own contract holds no selection verb (F1–F9 non-responsibilities).</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> - **A newly designed canonical freeze format:** rejected — no design is commissioned by ECOS-C:6, and the evidenced bundle already satisfies the recorded freeze requirements; a redesign would be change, not formalisation.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> - **Leaving the pattern undocumented:** rejected — it is the estate&#39;s central determinism mechanism and the ECOS-C:6 success condition requires it as a consumable baseline.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> ## Conformance</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 1. Every architectural claim traces to ECOS-C:1–5 evidence or AD-ECOS-C-5 (VT-1).</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 2. Replay equivalence (threshold 0.85, re-derivation with `selected_*` UNSET) remains the evidenced regression bar for the chain.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 3. Owner/host/consumer classifications follow C-R6 separation; the four semantic domains follow ADR-0095 (VT-4).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ---</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> **Filed:** ECOS-C:6 (ECOS-C — Registry Unification &amp; Semantic Resolution), 2026-10-20; entered as Proposed. Status Ratified — AD-ECOS-C-R2, 2026-10-21. Ratified without amendments; added to the ECOS-C architectural baseline; ADR-0095–0100 now fully ratified.</span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-1995ada7d536013b069d.html#L1">chorais/docs/adr/ADR-0096-deterministic-selection-identity-freeze.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-1995ada7d536013b069d&quot;,
+  &quot;title&quot;: &quot;ADR-0096-deterministic-selection-identity-freeze.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-1995ada7d536013b069d&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-1995ada7d536013b069d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-1995ada7d536013b069d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

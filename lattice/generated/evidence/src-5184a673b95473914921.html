@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. templates.mjs — Draft.">
+<title>templates.mjs · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-5184a673b95473914921","title":"templates.mjs","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-5184a673b95473914921"],"source_passages":[{"source_id":"src-5184a673b95473914921","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-5184a673b95473914921","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>templates.mjs</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>2e9d703436b8c772c984e61610f613f9d6261697e914c54804928ac5f6d2a264</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> import path from &#39;node:path&#39;;</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> export const escapeHTML = value =&gt; String(value).replace(/[&amp;&lt;&gt;&quot;&#39;]/g, c =&gt; ({</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a>   &#39;&amp;&#39;: &#39;&amp;amp;&#39;, &#39;&lt;&#39;: &#39;&amp;lt;&#39;, &#39;&gt;&#39;: &#39;&amp;gt;&#39;, &#39;&quot;&#39;: &#39;&amp;quot;&#39;, &quot;&#39;&quot;: &#39;&amp;#39;&#39;,</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> })[c]);</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> export function relativeLink(current, target) {</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>   const [file, fragment] = target.split(&#39;#&#39;);</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>   return (path.posix.relative(path.posix.dirname(current), file) || path.posix.basename(current))</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>     + (fragment ? `#${fragment}` : &#39;&#39;);</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> }</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> function renderValue(value) {</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>   if (Array.isArray(value)) return value.length</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     ? `&lt;ul class=&quot;source-values&quot;&gt;${value.map(v =&gt; `&lt;li&gt;${renderValue(v)}&lt;/li&gt;`).join(&#39;&#39;)}&lt;/ul&gt;` : &#39;&lt;code&gt;[]&lt;/code&gt;&#39;;</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   if (value !== null &amp;&amp; typeof value === &#39;object&#39;) return `&lt;dl class=&quot;source-values&quot;&gt;${Object.entries(value).map(([key, v]) =&gt;</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     `&lt;dt&gt;${escapeHTML(key.replace(/_/g, &#39; &#39;))}&lt;/dt&gt;&lt;dd&gt;${renderValue(v)}&lt;/dd&gt;`).join(&#39;&#39;)}&lt;/dl&gt;`;</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   return value === null ? &#39;&lt;code&gt;null&lt;/code&gt; (not populated in source)&#39; : escapeHTML(value);</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> }</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> export function renderPage(page, graph) {</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   const {metadata: m} = page;</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>   const labels = graph.policy.status_labels;</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>   const bySource = new Map(graph.sources.map(s =&gt; [s.id, s]));</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>   const link = (target, label) =&gt; `&lt;a href=&quot;${escapeHTML(relativeLink(page.path, target))}&quot;&gt;${escapeHTML(label)}&lt;/a&gt;`;</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>   const cite = ref =&gt; {</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     const source = bySource.get(ref.source_id);</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>     const anchor = ref.line ? `#L${ref.line}` : &#39;&#39;;</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>     return link(`evidence/${source.id}.html${anchor}`, `${source.path}${ref.pointer ? ` ${ref.pointer}` : ref.line ? `:${ref.line}` : &#39;&#39;}`);</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>   };</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>   const badge = status =&gt; `&lt;span class=&quot;badge ${escapeHTML(status)}&quot;&gt;${escapeHTML(labels[status])}&lt;/span&gt;`;</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>   const notice = `&lt;aside class=&quot;notice&quot;&gt;Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.&lt;/aside&gt;`;</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>   const nav = graph.navigation.map(a =&gt; `&lt;li&gt;${link(a[2], a[1])}&lt;/li&gt;`).join(&#39;&#39;);</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>   const cards = page.cards?.length ? `&lt;div class=&quot;cards&quot;&gt;${page.cards.map(card =&gt;</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>     `&lt;article&gt;${link(card.path, card.title)}${badge(card.status)}${card.lifecycle ? `&lt;p&gt;Lifecycle: ${escapeHTML(card.lifecycle)}&lt;/p&gt;` : &#39;&#39;}&lt;/article&gt;`</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>   ).join(&#39;&#39;)}&lt;/div&gt;` : &#39;&#39;;</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>   const sections = page.sections.map(section =&gt; {</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>     const claims = section.claims.map(claim =&gt; `&lt;div class=&quot;claim&quot; data-state=&quot;${escapeHTML(claim.state)}&quot;&gt;</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>       ${badge(claim.state)}&lt;p class=&quot;scope&quot;&gt;${escapeHTML(claim.label)}&lt;/p&gt;</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>       &lt;blockquote class=&quot;${typeof claim.value === &#39;object&#39; ? &#39;structured-value&#39; : &#39;&#39;}&quot;&gt;${renderValue(claim.value)}&lt;/blockquote&gt;</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>       &lt;p class=&quot;citation&quot;&gt;Source: ${claim.sources.map(cite).join(&#39; · &#39;)}&lt;/p&gt;&lt;/div&gt;`).join(&#39;&#39;);</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>     return `&lt;section&gt;&lt;h2&gt;${escapeHTML(section.title)}&lt;/h2&gt;${claims || &#39;&lt;p class=&quot;empty&quot;&gt;Missing Evidence — no source-backed content recorded for this section.&lt;/p&gt;&#39;}&lt;/section&gt;`;</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   }).join(&#39;&#39;);</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>   const relationships = page.relationships?.length ? `&lt;section&gt;&lt;h2&gt;Recorded relationship evidence&lt;/h2&gt;&lt;p&gt;Draft documentation mappings, not semantic ratification.&lt;/p&gt;${page.relationships.map(r =&gt;</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>     `&lt;article&gt;${link(`concepts/${r.from}.html`, r.from)} &lt;strong&gt;${escapeHTML(r.type)}&lt;/strong&gt; ${link(`concepts/${r.to}.html`, r.to)}</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>     &lt;p&gt;${escapeHTML(r.basis)}&lt;/p&gt;&lt;p&gt;Recorded scope: ${escapeHTML(r.scope ?? &#39;See supporting passage; no broader relationship is established by publication.&#39;)}&lt;/p&gt;</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>     &lt;p&gt;Discovery confidence: ${escapeHTML(r.confidence)}; not a ratification.&lt;/p&gt;&lt;p&gt;${r.sources.map(cite).join(&#39; · &#39;)}&lt;/p&gt;&lt;/article&gt;`).join(&#39;&#39;)}&lt;/section&gt;` : &#39;&#39;;</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   const references = m.source_passages.map(cite).join(&#39;&lt;br&gt;&#39;);</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   const gaps = page.gaps?.length ? `&lt;section id=&quot;gaps&quot;&gt;&lt;h2&gt;Evidence Gaps and Unknowns&lt;/h2&gt;&lt;p&gt;Source-record uncertainty units; context mentions and historical snapshots are not automatically current open investigations.&lt;/p&gt;</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>     ${page.gaps.map(g =&gt; `&lt;article class=&quot;gap&quot;&gt;&lt;p&gt;&lt;strong&gt;${escapeHTML(g.kind)}&lt;/strong&gt; · ${escapeHTML(g.scope)}&lt;/p&gt;&lt;blockquote&gt;${escapeHTML(g.text)}&lt;/blockquote&gt;&lt;p&gt;${cite(g.ref)}&lt;/p&gt;&lt;/article&gt;`).join(&#39;&#39;)}&lt;/section&gt;` : &#39;&#39;;</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   const raw = page.source ? `&lt;section&gt;&lt;h2&gt;Exact source view&lt;/h2&gt;&lt;p&gt;Original source status: ${escapeHTML(page.source.original_status)}. This is a source snapshot; historical statements do not override the controlling interview records.&lt;/p&gt;</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>     &lt;p&gt;SHA-256: &lt;code&gt;${escapeHTML(page.source.sha256)}&lt;/code&gt;&lt;/p&gt;&lt;pre class=&quot;source-lines&quot;&gt;${page.source.content.split(&#39;\n&#39;).map((line, i) =&gt;</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>       `&lt;span id=&quot;L${i + 1}&quot;&gt;&lt;a href=&quot;#L${i + 1}&quot; aria-label=&quot;Line ${i + 1}&quot;&gt;${i + 1}&lt;/a&gt; ${escapeHTML(line)}&lt;/span&gt;`).join(&#39;\n&#39;)}&lt;/pre&gt;&lt;/section&gt;` : &#39;&#39;;</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>   const authority = `&lt;section&gt;&lt;h2&gt;Authority and provenance&lt;/h2&gt;&lt;dl class=&quot;authority&quot;&gt;${[</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>     [&#39;Ownership&#39;, m.owner], [&#39;Stewardship&#39;, m.steward], [&#39;Review ownership&#39;, m.review_owner], [&#39;Approval authority&#39;, m.approval_authority],</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>   ].map(([label, value]) =&gt; `&lt;dt&gt;${label}&lt;/dt&gt;&lt;dd&gt;${escapeHTML(value ?? &#39;Unknown — no assignment established for this page&#39;)}&lt;/dd&gt;`).join(&#39;&#39;)}&lt;/dl&gt;</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>     &lt;p&gt;Authority status: ${escapeHTML(m.authority_status)}. Evidence strength: ${escapeHTML(m.evidence_strength)}.&lt;/p&gt;&lt;p&gt;${references}&lt;/p&gt;&lt;/section&gt;`;</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   const meta = JSON.stringify(m).replace(/&lt;/g, &#39;\\u003c&#39;);</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   return `&lt;!doctype html&gt;</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> &lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> &lt;meta name=&quot;description&quot; content=&quot;Evidence-aware Lattice documentation. ${escapeHTML(m.title)} — ${escapeHTML(labels[m.status])}.&quot;&gt;</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> &lt;title&gt;${escapeHTML(m.title)} · Lattice&lt;/title&gt;</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> &lt;link rel=&quot;stylesheet&quot; href=&quot;${relativeLink(page.path, &#39;assets/site.css&#39;)}&quot;&gt;</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> &lt;script type=&quot;application/json&quot; id=&quot;page-metadata&quot;&gt;${meta}&lt;/script&gt;</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> &lt;script defer src=&quot;${relativeLink(page.path, &#39;assets/site.js&#39;)}&quot;&gt;&lt;/script&gt;&lt;/head&gt;</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> &lt;body&gt;&lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;&lt;aside class=&quot;sidebar&quot;&gt;&lt;a class=&quot;brand&quot; href=&quot;${relativeLink(page.path, &#39;index.html&#39;)}&quot;&gt;Lattice&lt;span&gt;Evidence-aware documentation&lt;/span&gt;&lt;/a&gt;</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> &lt;nav aria-label=&quot;Main navigation&quot;&gt;&lt;ul&gt;${nav}&lt;/ul&gt;&lt;/nav&gt;</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> &lt;p&gt;${link(&#39;publication/index.html&#39;, &#39;Publication model &amp; regeneration&#39;)}&lt;/p&gt;</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> &lt;p class=&quot;small&quot;&gt;V1 · Documentation reflects source state. It does not determine it.&lt;/p&gt;&lt;/aside&gt;</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> &lt;main id=&quot;main&quot;&gt;&lt;div class=&quot;search&quot;&gt;&lt;label for=&quot;site-search&quot;&gt;Explore the documentation&lt;/label&gt;&lt;input id=&quot;site-search&quot; type=&quot;search&quot; placeholder=&quot;Search titles, source paths and states&quot; data-index=&quot;${relativeLink(page.path, &#39;search-index.json&#39;)}&quot; data-root=&quot;${relativeLink(page.path, &#39;index.html&#39;)}&quot;&gt;</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> &lt;label for=&quot;status-filter&quot;&gt;Publication status&lt;/label&gt;&lt;select id=&quot;status-filter&quot;&gt;&lt;option value=&quot;&quot;&gt;All states&lt;/option&gt;${Object.entries(labels).map(([v, l]) =&gt; `&lt;option value=&quot;${v}&quot;&gt;${l}&lt;/option&gt;`).join(&#39;&#39;)}&lt;/select&gt;&lt;div id=&quot;search-results&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;/div&gt;</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> &lt;header&gt;&lt;p class=&quot;eyebrow&quot;&gt;${escapeHTML(m.page_type)} · ${escapeHTML(m.lifecycle_state)}&lt;/p&gt;&lt;h1&gt;${escapeHTML(m.title)}&lt;/h1&gt;${badge(m.status)}</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> &lt;p&gt;Interview / artefact lifecycle: &lt;strong&gt;${escapeHTML(m.lifecycle_state)}&lt;/strong&gt;&lt;/p&gt;&lt;/header&gt;</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ${notice}${cards}${sections}${relationships}${gaps}${raw}${authority}</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> &lt;details&gt;&lt;summary&gt;Page metadata&lt;/summary&gt;&lt;pre&gt;${escapeHTML(JSON.stringify(m, null, 2))}&lt;/pre&gt;&lt;/details&gt;</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> &lt;footer&gt;Source snapshot timestamp: ${escapeHTML(m.generation_timestamp)} · ${link(&#39;publication/index.html&#39;, &#39;Regeneration and validation&#39;)}&lt;br&gt;Not a semantic approval or production-readiness certification.&lt;/footer&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;\n`;</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> }</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-5184a673b95473914921.html#L1">website/lattice/templates.mjs:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-5184a673b95473914921&quot;,
+  &quot;title&quot;: &quot;templates.mjs&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-5184a673b95473914921&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5184a673b95473914921&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5184a673b95473914921&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

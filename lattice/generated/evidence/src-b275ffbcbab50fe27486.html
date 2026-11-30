@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. outcome.go — Draft.">
+<title>outcome.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-b275ffbcbab50fe27486","title":"outcome.go","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-b275ffbcbab50fe27486"],"source_passages":[{"source_id":"src-b275ffbcbab50fe27486","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-b275ffbcbab50fe27486","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>outcome.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>ba6d126e29d49e154cfcfe6029cb78d351f1edba18f87ca296998d2b9f27c0cb</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Assessment execution outcome (ECOS-F:7:1 S-3, S-8): the deterministic</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> // response payload emitted by one B-11 execution. The outcome is a response,</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> // not a persisted record — assessment persists nothing (read-only execution</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> // posture; re-execution is byte-identical and the store population is</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> // unchanged).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> //</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> // No timestamp enters the outcome: identical executions over identical</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> // estates render byte-identical payloads across every certified provider</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> // (cross-provider byte determinism). The outcome carries the governance</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> // context of the execution — the visibility discipline (B-7 consumed at</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> // access, never cached), the trust discipline (B-6 consumed at use,</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> // fail-closed to None) and the Assessment Never Grants posture — so every</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> // assessment response is its own evidence artefact for CP4-C1..C4 reuse.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> package assessment</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> import (</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> 	&quot;bytes&quot;</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> 	&quot;crypto/sha256&quot;</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> 	&quot;encoding/hex&quot;</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 	&quot;fmt&quot;</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> 	&quot;strconv&quot;</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> 	&quot;strings&quot;</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 	gen &quot;github.com/chorais/lattice/internal/contract/gen&quot;</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> 	&quot;gopkg.in/yaml.v3&quot;</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> )</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> // provenance discipline strings: the outcome names the governing doctrines</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> // in every payload, so the response carries its own governance provenance.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> const (</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 	assessmentDiscipline = &quot;ASMT-EVAL-AT-USE&quot;</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 	authorityDiscipline  = &quot;Engines Propose, Governance Decides; Assessment Never Grants &quot; +</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> 		&quot;(ECOS-F:7 charter D-2/D-7; IA-07 §8.3; IA-08 §7.4)&quot;</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 	visibilityDiscipline = &quot;VIS-EVAL-AT-ACCESS (ADR-0133 D-3)&quot;</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 	trustDiscipline      = &quot;TR-EVAL-AT-USE (ADR-0134 D-4)&quot;</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> )</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> // denial reasons: deterministic, content-free denial statements (ADR-0126</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> // posture — never partial results, never denied content).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> const (</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 	denialSubjectNotRealised = &quot;subject-not-realised&quot;</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 	denialVisibilityDenied   = &quot;visibility-denied&quot;</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> )</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> var denialReasonText = map[string]string{</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 	denialSubjectNotRealised: &quot;the requested subject is not a realised record; assessment denies content-free (ADR-0126 posture)&quot;,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 	denialVisibilityDenied:   &quot;visibility evaluation refused the subject at access; assessment denies content-free (ADR-0133 D-9)&quot;,</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> }</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> // Proposal is one governance-bound assessment proposal: data awaiting</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> // governance, never a determination. Inputs and basis carry the full</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> // provenance of the assessment (ECOS-F:7:0 D-3/D-7).</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> type Proposal struct {</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 	// Type is the chartered proposal identifier.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> 	Type string `yaml:&quot;type&quot;`</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> 	// Subject is the assessment subject label (class/identifier).</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 	Subject string `yaml:&quot;subject&quot;`</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> 	// Governance is always true: every assessment proposal is a governance</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> 	// input, never a governance outcome.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 	Governance bool `yaml:&quot;governance&quot;`</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> 	// Inputs are the assessment input record references in store canonical</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 	// order.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 	Inputs []string `yaml:&quot;inputs&quot;`</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 	// Basis carries the verbatim observable basis per input record.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> 	Basis []proposalBasis `yaml:&quot;basis&quot;`</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 	// Detail is the deterministic reasoning-path statement (IA citations</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 	// and the Assessment Never Grants posture).</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 	Detail string `yaml:&quot;detail&quot;`</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> }</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> // UnmarshalYAML decodes the emitted basis form: the fields surface renders</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> // as a mapping (register field name → stored value), decoded in document</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> // order into the ordered field list.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> func (b *proposalBasis) UnmarshalYAML(value *yaml.Node) error {</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 	if value.Kind != yaml.MappingNode {</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 		return fmt.Errorf(&quot;assessment: proposal basis must be a mapping&quot;)</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 	}</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 	for i := 0; i+1 &lt; len(value.Content); i += 2 {</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> 		switch value.Content[i].Value {</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> 		case &quot;ref&quot;:</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> 			b.Ref = value.Content[i+1].Value</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 		case &quot;fields&quot;:</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 			fm := value.Content[i+1]</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 			if fm.Kind != yaml.MappingNode {</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 				return fmt.Errorf(&quot;assessment: proposal basis fields must be a mapping&quot;)</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> 			}</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> 			for j := 0; j+1 &lt; len(fm.Content); j += 2 {</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 				b.Fields = append(b.Fields, proposalField{Name: fm.Content[j].Value, Node: fm.Content[j+1]})</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 			}</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 		}</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 	}</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 	return nil</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> }</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> // proposalBasis is the verbatim observable basis of one input record.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> type proposalBasis struct {</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> 	// Ref is the input record reference.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 	Ref string `yaml:&quot;ref&quot;`</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 	// Fields are the register-declared basis fields in basis field order,</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 	// carried verbatim from the stored object.</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 	Fields []proposalField `yaml:&quot;fields&quot;`</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> }</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> // proposalField is one verbatim basis field: the register-declared name and</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> // the stored value node (structured values carry their stored nodes).</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> type proposalField struct {</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 	Name string     `yaml:&quot;name&quot;`</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> 	Node *yaml.Node `yaml:&quot;value&quot;`</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> }</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> </span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> // Signal is the per-class enumeration tally of one execution: records</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> // enumerated before subject matching, and records matched to the subject.</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> // Tallies are counts, never content.</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> type Signal struct {</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 	Class      string `yaml:&quot;class&quot;`</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 	Enumerated int    `yaml:&quot;enumerated&quot;`</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 	Matched    int    `yaml:&quot;matched&quot;`</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> }</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> // Outcome is the complete, deterministic record of one assessment</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> // execution.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> type Outcome struct {</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 	// Kind is the behavioural kind (&quot;assessment&quot;).</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 	Kind string `yaml:&quot;kind&quot;`</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 	// Request echoes the served request identity (auditability; assessment</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 	// persists no record under it).</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 	Request  Request           `yaml:&quot;request&quot;`</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 	Proven   provenance        `yaml:&quot;provenance&quot;`</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 	Subject  subjectContext    `yaml:&quot;subject&quot;`</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 	Trust    trustContext      `yaml:&quot;trust&quot;`</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 	Visible  visibilityContext `yaml:&quot;visibility&quot;`</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	Signals  []Signal          `yaml:&quot;signals&quot;`</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 	Semantic semanticContext</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 	// GovernanceProposals tallies the governance proposals emitted by the</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 	// B-7 visibility and B-6 trust evaluations this execution consumed</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 	// (Engines Propose, Governance Decides). Assessment proposals are</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 	// counted separately in the proposals sequence.</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 	GovernanceProposals int `yaml:&quot;governance_proposals&quot;`</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 	// Proposals is the assessment proposal sequence; never null (an</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 	// assessment with no signals renders an empty sequence, never null).</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 	Proposals []Proposal `yaml:&quot;proposals&quot;`</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 	// AssessmentDigest is the SHA-256 over the `type|subject|detail`</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 	// proposal lines in order: the deterministic digest of what the runtime</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 	// proposed.</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 	AssessmentDigest string `yaml:&quot;assessment_digest&quot;`</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 	// Denial and DenialReason record the content-free denial posture for</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 	// denied executions (omitted otherwise).</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 	Denial       bool   `yaml:&quot;denial,omitempty&quot;`</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 	DenialReason string `yaml:&quot;denial_reason,omitempty&quot;`</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> }</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> // provenance is the governance provenance block of the outcome.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> type provenance struct {</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 	Discipline string `yaml:&quot;discipline&quot;`</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 	Authority  string `yaml:&quot;authority&quot;`</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 	Trust      string `yaml:&quot;trust&quot;`</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 	Visibility string `yaml:&quot;visibility&quot;`</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 	Revision   int    `yaml:&quot;register_revision&quot;`</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> }</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> // subjectContext is the subject context of the outcome. Realised reports</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> // whether the subject record was retrieved (denials for unrealised</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> // subjects report false; the echo is request-supplied identity, never</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> // record content).</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> type subjectContext struct {</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 	TargetClass string `yaml:&quot;target_class&quot;`</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 	Identifier  string `yaml:&quot;identifier&quot;`</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 	Realised    bool   `yaml:&quot;realised&quot;`</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> }</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> </span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> // trustContext is the content-free trust evidence of one execution (B-6</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> // consumed at use, never cached; resolution fail-closed to None).</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> type trustContext struct {</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 	Discipline  string `yaml:&quot;discipline&quot;`</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 	Consumed    bool   `yaml:&quot;consumed&quot;`</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 	Matched     int    `yaml:&quot;matched&quot;`</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 	Evaluations int    `yaml:&quot;evaluations&quot;`</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 	Resolved    string `yaml:&quot;resolved&quot;`</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 	Ambiguous   bool   `yaml:&quot;ambiguous&quot;`</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> }</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> // visibilityContext is the content-free visibility evidence of one</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> // execution (B-7 consumed at access where a ratified surface exists,</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> // never cached).</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> type visibilityContext struct {</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> 	Discipline string `yaml:&quot;discipline&quot;`</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 	Gated      bool   `yaml:&quot;gated&quot;`</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 	Denied     bool   `yaml:&quot;denied&quot;`</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> }</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> // semanticContext is the observational Layer-2 evidence of one execution:</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> // violation and observation counts of the subject evaluation (counts,</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> // never content).</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> type semanticContext struct {</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> 	Violations   int</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 	Observations int</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> }</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> </span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> // sha256Hex hex-encodes the SHA-256 of the bytes.</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> func sha256Hex(b []byte) string {</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 	sum := sha256.Sum256(b)</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 	return hex.EncodeToString(sum[:])</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> }</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> </span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> // itoa renders an integer deterministically.</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> func itoa(v int) string { return strconv.Itoa(v) }</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> // firstViolation renders the first layer-1 validation violation, if any.</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> func firstViolation(violations []gen.ValidationViolation) string {</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	if len(violations) == 0 {</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 		return &quot;no violation detail&quot;</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 	}</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 	return violations[0].Error()</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> }</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> </span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> // buildOutcome assembles the outcome for one successful execution.</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> func buildOutcome(</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 	req Request,</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 	b *basis,</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 	visibilityGated bool,</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 	visibilityDenied bool,</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 	resolved string,</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> 	ambiguous bool,</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> 	trustMatched int,</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 	proposals int,</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 	semViolations int,</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 	semObservations int,</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 	props []Proposal,</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> ) *Outcome {</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> 	// One B-6 ASSESS evaluation executes per matched posture at use; the</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> 	// evaluation count equals the matched-posture count.</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> 	trustEvaluations := trustMatched</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> 	o := &amp;Outcome{</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 		Kind: &quot;assessment&quot;,</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> 		Request: Request{</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> 			ID:         req.ID,</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> 			Assessment: req.Assessment,</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 			Subject:    req.Subject,</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> 		},</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 		Proven: provenance{</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> 			Discipline: assessmentDiscipline,</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> 			Authority:  authorityDiscipline,</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 			Trust:      trustDiscipline,</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 			Visibility: visibilityDiscipline,</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 			Revision:   RegisterRevision,</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 		},</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 		Subject: subjectContext{</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 			TargetClass: req.Subject.Class,</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 			Identifier:  req.Subject.ID,</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 			Realised:    true,</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 		},</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> 		Trust: trustContext{</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 			Discipline:  trustDiscipline,</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> 			Consumed:    true,</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> 			Matched:     trustMatched,</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> 			Evaluations: trustEvaluations,</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> 			Resolved:    resolved,</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> 			Ambiguous:   ambiguous,</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 		},</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> 		Visible: visibilityContext{</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> 			Discipline: visibilityDiscipline,</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> 			Gated:      visibilityGated,</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> 			Denied:     visibilityDenied,</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> 		},</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 		Semantic: semanticContext{</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> 			Violations:   semViolations,</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 			Observations: semObservations,</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> 		},</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 		GovernanceProposals: proposals,</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> 		Proposals:           props,</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 	}</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 	if o.Proposals == nil {</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> 		o.Proposals = []Proposal{}</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 	}</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> 	for _, class := range basisClassesFor(req.Assessment) {</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> 		t := b.tally[class]</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> 		o.Signals = append(o.Signals, Signal{Class: class, Enumerated: t.enumerated, Matched: t.matched})</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 	}</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> 	o.AssessmentDigest = digestProposals(o.Proposals)</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 	return o</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> }</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> </span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> // denialOutcome assembles the content-free denial outcome for one denied</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> // execution: the request echo (request-supplied identity, never record</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> // content), the governance provenance and the denial reason — never partial</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> // results, never denied content (ADR-0126 posture).</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> func denialOutcome(req Request, reason string, realised, gated, denied bool) *Outcome {</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> 	o := &amp;Outcome{</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> 		Kind: &quot;assessment&quot;,</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> 		Request: Request{</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> 			ID:         req.ID,</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> 			Assessment: req.Assessment,</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> 			Subject:    req.Subject,</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> 		},</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> 		Proven: provenance{</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> 			Discipline: assessmentDiscipline,</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> 			Authority:  authorityDiscipline,</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> 			Trust:      trustDiscipline,</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> 			Visibility: visibilityDiscipline,</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> 			Revision:   RegisterRevision,</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> 		},</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> 		Subject: subjectContext{</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> 			TargetClass: req.Subject.Class,</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> 			Identifier:  req.Subject.ID,</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> 			Realised:    realised,</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> 		},</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 		Trust: trustContext{</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 			Discipline: trustDiscipline,</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> 			Consumed:   false,</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> 			Resolved:   trustNoneLevel,</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> 		},</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> 		Visible: visibilityContext{</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> 			Discipline: visibilityDiscipline,</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> 			Gated:      gated,</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> 			Denied:     denied,</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> 		},</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> 		Proposals: []Proposal{},</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> 	}</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> 	if text, ok := denialReasonText[reason]; ok {</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> 		o.Denial = true</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> 		o.DenialReason = text</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> 	}</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> 	return o</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> }</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> // digestProposals computes the assessment digest: the SHA-256 over the</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> // `type|subject|detail` lines of the proposals in order. An assessment with</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> // zero proposals digests the empty input deterministically.</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> func digestProposals(props []Proposal) string {</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 	var sb strings.Builder</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> 	for _, p := range props {</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 		sb.WriteString(p.Type)</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> 		sb.WriteString(&quot;|&quot;)</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> 		sb.WriteString(p.Subject)</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> 		sb.WriteString(&quot;|&quot;)</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> 		sb.WriteString(p.Detail)</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> 		sb.WriteString(&quot;\n&quot;)</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> 	}</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> 	return sha256Hex([]byte(sb.String()))</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> }</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> </span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> // marshalOutcome renders the outcome as deterministic YAML with a two-space</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> // indent. Field order is fixed; sequences render as [] (never null).</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> func marshalOutcome(o *Outcome) ([]byte, error) {</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> 	root := &amp;yaml.Node{Kind: yaml.MappingNode}</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> 	add := func(key string, val *yaml.Node) {</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> 		root.Content = append(root.Content, strNode(key), val)</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> 	}</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> 	add(&quot;kind&quot;, strNode(o.Kind))</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> 	add(&quot;request&quot;, mapNode(</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> 		&quot;id&quot;, strNode(o.Request.ID),</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> 		&quot;assessment&quot;, strNode(o.Request.Assessment),</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> 		&quot;subject&quot;, mapNode(</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> 			&quot;target_class&quot;, strNode(o.Request.Subject.Class),</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> 			&quot;identifier&quot;, strNode(o.Request.Subject.ID),</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> 		),</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> 	))</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> 	add(&quot;provenance&quot;, mapNode(</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> 		&quot;discipline&quot;, strNode(o.Proven.Discipline),</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> 		&quot;authority&quot;, strNode(o.Proven.Authority),</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> 		&quot;trust&quot;, strNode(o.Proven.Trust),</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> 		&quot;visibility&quot;, strNode(o.Proven.Visibility),</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> 		&quot;register_revision&quot;, intNode(o.Proven.Revision),</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> 	))</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> 	add(&quot;subject&quot;, mapNode(</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> 		&quot;target_class&quot;, strNode(o.Subject.TargetClass),</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> 		&quot;identifier&quot;, strNode(o.Subject.Identifier),</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> 		&quot;realised&quot;, boolNode(o.Subject.Realised),</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> 	))</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> 	add(&quot;trust&quot;, mapNode(</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> 		&quot;discipline&quot;, strNode(o.Trust.Discipline),</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> 		&quot;consumed&quot;, boolNode(o.Trust.Consumed),</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> 		&quot;matched&quot;, intNode(o.Trust.Matched),</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> 		&quot;evaluations&quot;, intNode(o.Trust.Evaluations),</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> 		&quot;resolved&quot;, strNode(o.Trust.Resolved),</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> 		&quot;ambiguous&quot;, boolNode(o.Trust.Ambiguous),</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> 	))</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> 	add(&quot;visibility&quot;, mapNode(</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> 		&quot;discipline&quot;, strNode(o.Visible.Discipline),</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> 		&quot;gated&quot;, boolNode(o.Visible.Gated),</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> 		&quot;denied&quot;, boolNode(o.Visible.Denied),</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> 	))</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> 	signals := &amp;yaml.Node{Kind: yaml.SequenceNode, Tag: &quot;!!seq&quot;}</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> 	for _, s := range o.Signals {</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> 		signals.Content = append(signals.Content, mapNode(</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> 			&quot;class&quot;, strNode(s.Class),</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> 			&quot;enumerated&quot;, intNode(s.Enumerated),</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> 			&quot;matched&quot;, intNode(s.Matched),</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> 		))</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> 	}</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> 	add(&quot;signals&quot;, signals)</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> 	add(&quot;semantic_violations&quot;, intNode(o.Semantic.Violations))</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> 	add(&quot;semantic_observations&quot;, intNode(o.Semantic.Observations))</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> 	add(&quot;governance_proposals&quot;, intNode(o.GovernanceProposals))</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> 	props := &amp;yaml.Node{Kind: yaml.SequenceNode, Tag: &quot;!!seq&quot;}</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> 	for _, p := range o.Proposals {</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> 		basis := &amp;yaml.Node{Kind: yaml.SequenceNode, Tag: &quot;!!seq&quot;}</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> 		for _, entry := range p.Basis {</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> 			fields := &amp;yaml.Node{Kind: yaml.MappingNode, Tag: &quot;!!map&quot;}</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> 			for _, f := range entry.Fields {</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> 				fields.Content = append(fields.Content, strNode(f.Name), f.Node)</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> 			}</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> 			basis.Content = append(basis.Content, mapNode(</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> 				&quot;ref&quot;, strNode(entry.Ref),</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> 				&quot;fields&quot;, fields,</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> 			))</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> 		}</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> 		props.Content = append(props.Content, mapNode(</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> 			&quot;type&quot;, strNode(p.Type),</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> 			&quot;subject&quot;, strNode(p.Subject),</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> 			&quot;governance&quot;, boolNode(p.Governance),</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> 			&quot;inputs&quot;, seqStrings(p.Inputs),</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> 			&quot;basis&quot;, basis,</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> 			&quot;detail&quot;, strNode(p.Detail),</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> 		))</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> 	}</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> 	add(&quot;proposals&quot;, props)</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> 	add(&quot;assessment_digest&quot;, strNode(o.AssessmentDigest))</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> 	if o.Denial {</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> 		add(&quot;denial&quot;, boolNode(true))</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> 		add(&quot;denial_reason&quot;, strNode(o.DenialReason))</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> 	}</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> </span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> 	var buf bytes.Buffer</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> 	enc := yaml.NewEncoder(&amp;buf)</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> 	enc.SetIndent(2)</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> 	if err := enc.Encode(root); err != nil {</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> 		return nil, fmt.Errorf(&quot;assessment: outcome marshal: %w&quot;, err)</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> 	}</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> 	enc.Close()</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> 	return buf.Bytes(), nil</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> }</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> </span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> // strNode builds a tagged string scalar node.</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> func strNode(v string) *yaml.Node {</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> 	return &amp;yaml.Node{Kind: yaml.ScalarNode, Tag: &quot;!!str&quot;, Value: v}</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> }</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> </span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> // intNode builds a tagged integer scalar node.</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> func intNode(v int) *yaml.Node {</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> 	return &amp;yaml.Node{Kind: yaml.ScalarNode, Tag: &quot;!!int&quot;, Value: itoa(v)}</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> }</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> </span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> // boolNode builds a tagged boolean scalar node.</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> func boolNode(v bool) *yaml.Node {</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> 	s := &quot;false&quot;</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> 	if v {</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> 		s = &quot;true&quot;</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> 	}</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> 	return &amp;yaml.Node{Kind: yaml.ScalarNode, Tag: &quot;!!bool&quot;, Value: s}</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> }</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> </span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> // seqStrings builds a string sequence node; an empty slice renders as [].</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> func seqStrings(vs []string) *yaml.Node {</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> 	seq := &amp;yaml.Node{Kind: yaml.SequenceNode, Tag: &quot;!!seq&quot;}</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> 	for _, v := range vs {</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> 		seq.Content = append(seq.Content, strNode(v))</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> 	}</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> 	return seq</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> }</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> </span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> // mapNode builds a mapping node from alternating key/value arguments:</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> // string arguments render as string scalars, node arguments pass through.</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> func mapNode(keysAndValues ...any) *yaml.Node {</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> 	m := &amp;yaml.Node{Kind: yaml.MappingNode, Tag: &quot;!!map&quot;}</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> 	for _, kv := range keysAndValues {</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> 		switch v := kv.(type) {</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> 		case string:</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> 			m.Content = append(m.Content, strNode(v))</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> 		case *yaml.Node:</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> 			m.Content = append(m.Content, v)</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> 		default:</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> 			panic(fmt.Sprintf(&quot;assessment: mapNode argument of unsupported type %T&quot;, kv))</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> 		}</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> 	}</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> 	return m</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> }</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> </span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> // envelope is the decoded runtime model of one realised record document</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> // (revision / type / object). It is decoded once per execution and reused</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> // by every later pipeline stage; nothing about it is cached across</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> // executions (query precedent, ECOS-F:6:3).</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> type envelope struct {</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> 	// node is the stored top-level mapping (revision / type / object).</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> 	node *yaml.Node</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> 	// object is the stored object mapping (the register field surface).</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> 	object *yaml.Node</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> 	// doc is the stored document bytes (the layer-1 validated artefact;</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> 	// the behaviour runtime evaluates these bytes for B-7/B-6 gates).</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> 	doc []byte</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> 	// id is the intrinsic record identity (the object&#39;s Id field).</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> 	id string</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> 	// revision is the stored envelope revision (as stored, never inferred).</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> 	revision string</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> 	// classType is the stored envelope class (type).</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> 	classType string</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> }</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> </span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> // parseEnvelope decodes one realised record document into the runtime</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> // envelope model. The parse fails closed unless the document carries the</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> // closed envelope structure: a top-level mapping with revision, type and</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> // object, and a non-empty object identity.</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> func parseEnvelope(doc []byte) (*envelope, error) {</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> 	var root yaml.Node</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> 	if err := yaml.Unmarshal(doc, &amp;root); err != nil {</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> 		return nil, fmt.Errorf(&quot;record document is not parseable YAML: %w&quot;, err)</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> 	}</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> 	m := &amp;root</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> 	if m.Kind == yaml.DocumentNode {</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> 		if len(m.Content) != 1 {</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> 			return nil, fmt.Errorf(&quot;record document must carry exactly one root node&quot;)</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> 		}</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> 		m = m.Content[0]</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> 	}</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> 	if m.Kind != yaml.MappingNode {</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> 		return nil, fmt.Errorf(&quot;record document root must be a mapping&quot;)</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> 	}</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> </span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> 	env := &amp;envelope{node: m, doc: doc}</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> 	for i := 0; i+1 &lt; len(m.Content); i += 2 {</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> 		key := m.Content[i].Value</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> 		val := m.Content[i+1]</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> 		switch key {</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> 		case &quot;revision&quot;:</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> 			if val.Kind != yaml.ScalarNode {</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> 				return nil, fmt.Errorf(&quot;record envelope revision must be a scalar&quot;)</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> 			}</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> 			env.revision = val.Value</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> 		case &quot;type&quot;:</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> 			if val.Kind != yaml.ScalarNode {</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> 				return nil, fmt.Errorf(&quot;record envelope type must be a scalar&quot;)</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> 			}</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> 			env.classType = val.Value</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> 		case &quot;object&quot;:</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> 			if val.Kind != yaml.MappingNode {</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> 				return nil, fmt.Errorf(&quot;record envelope object must be a mapping&quot;)</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> 			}</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> 			env.object = val</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> 		}</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> 	}</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> 	if env.revision == &quot;&quot; || env.classType == &quot;&quot; || env.object == nil {</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> 		return nil, fmt.Errorf(&quot;record document is missing envelope revision, type or object&quot;)</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> 	}</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> 	env.id = env.objectField(&quot;Id&quot;)</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> 	if env.id == &quot;&quot; {</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> 		return nil, fmt.Errorf(&quot;record envelope object carries no scalar identity&quot;)</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> 	}</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> 	return env, nil</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> }</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> </span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> // objectField resolves a register field to its stored scalar value (&quot;&quot;</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> // when absent or non-scalar), case-insensitively against the stored object</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> // mapping. Used for posture surfaces (Subject, Trust Level) where absence</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> // is itself meaningful and never success-shaped.</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> func (e *envelope) objectField(key string) string {</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> 	if e.object == nil || e.object.Kind != yaml.MappingNode {</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> 		return &quot;&quot;</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> 	}</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> 	var out string</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> 	for i := 0; i+1 &lt; len(e.object.Content); i += 2 {</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> 		if !strings.EqualFold(e.object.Content[i].Value, key) {</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> 			continue</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> 		}</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> 		if e.object.Content[i+1].Kind == yaml.ScalarNode {</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> 			out = e.object.Content[i+1].Value</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> 		} else {</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> 			out = &quot;&quot;</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> 		}</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> 	}</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> 	return out</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> }</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> </span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> // subjectOf extracts the RecordReference subject of an F-F record object:</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> // the Subject mapping&#39;s target_class and identifier. A record whose Subject</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> // surface is absent or malformed reports not-matched — nothing is invented</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> // on the record&#39;s behalf.</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> func subjectOf(object *yaml.Node) (class, id string, ok bool) {</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> 	if object == nil || object.Kind != yaml.MappingNode {</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> 		return &quot;&quot;, &quot;&quot;, false</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> 	}</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> 	var subjectNode *yaml.Node</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> 	for i := 0; i+1 &lt; len(object.Content); i += 2 {</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> 		if strings.EqualFold(object.Content[i].Value, &quot;Subject&quot;) {</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> 			subjectNode = object.Content[i+1]</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> 		}</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> 	}</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> 	if subjectNode == nil || subjectNode.Kind != yaml.MappingNode {</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> 		return &quot;&quot;, &quot;&quot;, false</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> 	}</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> 	var sc, sid string</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> 	for i := 0; i+1 &lt; len(subjectNode.Content); i += 2 {</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> 		key, val := subjectNode.Content[i].Value, subjectNode.Content[i+1]</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> 		switch key {</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> 		case &quot;target_class&quot;:</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> 			if val.Kind == yaml.ScalarNode {</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> 				sc = val.Value</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> 			}</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> 		case &quot;identifier&quot;:</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> 			if val.Kind == yaml.ScalarNode {</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> 				sid = val.Value</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> 			}</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> 		}</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> 	}</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> 	if sc == &quot;&quot; || sid == &quot;&quot; {</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> 		return &quot;&quot;, &quot;&quot;, false</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> 	}</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> 	return sc, sid, true</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> }</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-b275ffbcbab50fe27486.html#L1">lattice/internal/assessment/outcome.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-b275ffbcbab50fe27486&quot;,
+  &quot;title&quot;: &quot;outcome.go&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-b275ffbcbab50fe27486&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b275ffbcbab50fe27486&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b275ffbcbab50fe27486&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

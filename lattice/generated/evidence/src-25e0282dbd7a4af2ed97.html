@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-8-6-d4-provenance-interaction-review.md — Draft.">
+<title>ECOS-F-8-6-d4-provenance-interaction-review.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-25e0282dbd7a4af2ed97","title":"ECOS-F-8-6-d4-provenance-interaction-review.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-25e0282dbd7a4af2ed97"],"source_passages":[{"source_id":"src-25e0282dbd7a4af2ed97","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-25e0282dbd7a4af2ed97","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-8-6-d4-provenance-interaction-review.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>48238c011c6d5e07d54804281758c9ed8449c2bf913e00bf91b45ab3c31b2d23</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:8:6 — D-4 Provenance Interaction Review</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:8:6** — Engram Boundaries (closure-critical).</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Commission: **AUTHORITY-ECOS-F-8-6-COMMISSION-01** (verbatim at this</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; directory: `ECOS-F-8-6-commission-authority-act.md`). Date: 2026-11-27.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt;</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; **CLOSURE-CRITICAL CERTIFICATION RECORD — SPECIFICATION ONLY.** This</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; deliverable answers commission **Q4** (provenance × the Engram</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; Boundary) by consuming **DP-6-3** and determining provenance</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; transitions, provenance limitations and provenance continuity</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; requirements. It creates no Engram capability, no Engram persistence</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; and no Engram governance mechanism; it does not redefine Understanding,</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; replay, trust, provenance or Registry Seam behaviour; it introduces no</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; authority-granting semantics; it amends no ADR, no D-CON register and</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; no B-1..B-5 rule (commission §7). DP-6-3 is consumed exactly as adopted</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; (AUTHORITY-ECOS-F-8-7-REVIEW-01 AD-8) — cited, never reinterpreted.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> &gt; Replay concerns are settled by AUTHORITY-ECOS-F-8-5-REVIEW-01 and</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> &gt; consumed, never governed (commission §10). Semantic-only specification:</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> &gt; no serialisation format is adopted (ADR-0157 D-11; routed concern</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> &gt; RC-3, :8:1 D-8).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ---</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ## 1. Commission question answered</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> **Q4** — &quot;How does provenance interact with the Engram Boundary? Consume</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> DP-6-3 and determine: provenance transitions, provenance limitations,</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> provenance continuity requirements&quot; (commission §5 Q4, L134–148).</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> Acceptance criteria served: **AC-8-6-5** (boundary-preserving provenance</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> interaction is demonstrated), **S-4** (provenance interaction model</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> established). Common criteria served: C-2 (DP-6-3 consumed), C-3 (no</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> trust state travels), C-5 (fail-closed posture at the provenance layer).</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ## 2. Governing law consumed unchanged</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | Authority | Consumed position | Locator |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> |---|---|---|</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | DP-6-3 (a..d) | Provenance crosses boundaries as carriage only — read-only consumption; favourable provenance never writes a trust outcome (ADR-0157 D-6); chains extend only (CR-5), a crossing never rewrites or truncates the chain; unanswerable elements at a boundary-side evaluation are FF-9, fail-closed, never silent acceptance; the carriage floor is evaluable at every receiving domain — carried ≠ trusted at every boundary | `ECOS-F-8-7-d6-successor-dependency-matrix.md` §3 DP-6-3 L114–122 |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | :8:1 D-3 | PR-1..PR-6 carriage floor on every record; extension rules (floor first; MAY-travel enrichment preserved, never replacing floor elements); monotonicity (extend only, never rewrite — INV-8-7); failure conditions (unanswerable element → FF-9; trust content in provenance → typed invariant failure) | `ECOS-F-8-1-d3-provenance-carriage-specification.md` §1–§4 |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | ADR-0157 D-5/D-6 (via :8:7 D-2/D-4) | MUST-NOT-travel classes (verdicts, grants, interpretations, acceptance decisions); the floor establishes **evaluability**, not acceptance, authority or trust | consumed via `ECOS-F-8-7-d2-trust-consumption-specification.md` §2; `ECOS-F-8-7-d4-integrated-failure-model.md` §3 row 3 |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | :8:0 D-6 §3 | The hand-off into Engram Construction is a **consumption event, not a lifecycle transition of the artefact** | `ECOS-F-8-0-d6-engram-boundary-review.md` L96–99 |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | :8:1 D-6 I-B/I-D | INV-8-7 (append-only), INV-8-8 (no trust content), INV-8-9 (FF-9 fail-closed), INV-8-10 (read-only consumption), INV-8-18 (typed L2 linkage, no embedded copy) | `ECOS-F-8-1-d6-invariant-catalogue.md` L39–50, L57–66 |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> | :8:5 D-4 (accepted) | Replay preserves CR-5 trivially and strongly; no repair-by-replay | `ECOS-F-8-5-d4-replay-provenance-interaction-review.md` §5 |</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ## 3. Provenance transitions across the boundary (determined)</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | ID | Transition | Determination | Consumed trace |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> |---|---|---|---|</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | **PT-1** | **Carriage establishment** (pre-boundary): PR-1..PR-6 attached at admission; every element&#39;s question answerable at the receiving domain | Consumed unchanged; the boundary inherits the carriage floor exactly as admitted — no enrichment, no reduction at the crossing | :8:1 D-3 §1–§2; DP-6-3-d |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | **PT-2** | **Read-only consumption** (the crossing): a consuming context reads the artefact&#39;s carriage for evaluability at its own use point; the reading act writes nothing | Provenance crosses as carriage only; consumption is read-only (INV-8-10); the chain is untouched by being read | DP-6-3-a; INV-8-10 |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | **PT-3** | **No artefact-chain append from the crossing**: the consumption event creates **no** provenance element on the artefact&#39;s chain; any record of Engram-side consumption belongs — if and when such records exist — to Engram-side records under their own classes and their own chains, never merged into the artefact&#39;s chain | The hand-off is a consumption event, not a lifecycle transition (:8:0 D-6 §3); chains extend only under the artefact&#39;s own identity-constituting rules (CR-5; INV-8-7); no merge, no cross-chain graft, no shared chain | DP-6-3-b; :8:0 D-6 §3; CR-5 |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | **PT-4** | **Enrichment asymmetry**: any MAY-travel enrichment travels under the artefact&#39;s own admission/identity rules only; a boundary crossing neither adds nor strips enrichment | Extension rules are admission-side (:8:1 D-3 §2); the crossing is a read, not a chain operation | :8:1 D-3 §2; DP-6-3-a |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | **PT-5** | **Replay-path carriage**: replay re-derives carriage structure byte-identically (INV-8-22) and never rewrites the original chain | Consumed from the replay estate; no boundary-provenance exception exists on the replay path | :8:5 D-4 §5; INV-8-22 |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> **Transition-set closure:** the only provenance &quot;transition&quot; at the</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> boundary is **none** — the chain does not change across a lawful</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> crossing. Every would-be transition that mutates, appends-from-the-other-</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> side, merges or rewrites is a violation condition (D-6; IX-8 class).</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ## 4. Provenance limitations (determined)</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> | # | Limitation | Consumed basis |</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> |---|---|---|</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | PL-1 | **MUST-NOT-travel**: no trust verdict, grant, interpretation or acceptance decision in any provenance element — at either side of the boundary or across it | ADR-0157 D-5 L339–343; INV-8-8; DP-6-2-d |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> | PL-2 | **Evaluability only**: the carriage floor establishes that evaluation *can* occur; it never establishes acceptance, authority or trust — a fully answerable chain can still result in refusal at a receiving-side use point | ADR-0157 D-5 Sufficiency Clarification; DP-6-3-d |</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> | PL-3 | **No floor lowering**: the historical &quot;partial lineage is valid&quot; principle never lowers the carriage floor — at admission, at use, at any receiving side | :8:0 D-2 #17; INV-8-9; :8:1 D-3 §4 |</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> | PL-4 | **No repair**: a crossing never rewrites or truncates the chain to make consumption succeed; no &quot;repair-by-consumption&quot; analogue of repair-by-replay exists | CR-5; DP-6-3-b; DP-5-4-e posture |</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> | PL-5 | **No provenance-based authority**: provenance carriage confers no Engram-side authority — favourable provenance at a boundary does not authorise construction outcomes or governance decisions (B-2/B-3) | ADR-0157 D-6; DP-6-3-a; B-2 |</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> | PL-6 | **No embedded carriage**: provenance is never carried by embedding a copy of a referenced record; linkage stays typed L2 (INV-8-18) | INV-8-18; B-4 |</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> </span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> ## 5. Provenance continuity requirements (determined)</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> Continuity at the boundary means **evaluability continuity**, not</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> transfer of anything:</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | # | Requirement | Basis |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> |---|---|---|</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | PC-1 | The complete PR-1..PR-6 floor must be **answerable at every receiving domain** — the receiving side must be able to evaluate the carriage it reads | ADR-0157 D-5 floor; DP-6-3-d |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | PC-2 | Chain **integrity continuity**: the chain read on the far side is the chain as admitted — append-only history intact, nothing reordered, rewritten or truncated by the crossing | CR-5; INV-8-7; DP-6-3-b |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | PC-3 | **Content-class continuity**: every element remains a provenance-class element; no trust-class content enters at any point of the chain&#39;s life, including at boundaries | INV-8-8; ADR-0157 D-5 |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> | PC-4 | **Read-only consumption continuity**: no consumer on either side mutates the chain (INV-8-10) — including consuming contexts on the Engram side, whose consumption is a read | INV-8-10; DP-6-3-a |</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> | PC-5 | **Fail-closed continuity**: an element unanswerable at a boundary-side evaluation is **FF-9** — typed, loud, never a silent pass; the crossing evaluation fails closed | DP-6-3-c; ADR-0157 D-8 L438–440; INV-8-9 |</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> ## 6. Worked boundary provenance scenarios</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | # | Scenario | Determination |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> |---|---|---|</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | BP-1 | Engram Construction reads an admitted artefact&#39;s carriage to establish what it is consuming | PT-2: read-only; chain untouched; evaluability delivered; carried ≠ trusted (PL-2) |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | BP-2 | A consuming context finds a PR-4 element present as carried but unanswerable at its use point | **PC-5/PL-3**: FF-9, typed, fail-closed — the chain was complete *as carried*; evaluability still failed (the :8:7 D-4 W-2 pattern, consumed) |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | BP-3 | A boundary-crossing record proposes to append &quot;consumed-by-Engram-Construction&quot; to the artefact&#39;s chain | **PT-3 violated**: the consumption event is not a lifecycle transition; the artefact&#39;s chain extends only under its own identity-constituting rules (CR-5); typed invariant failure (INV-8-7 class) |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | BP-4 | A consuming context cites the artefact&#39;s favourable authority lineage (PR-1/PR-5) as authorising its construction outcome | **PL-5/B-2**: provenance confers no authority; designation ≠ grant; typed refusal — authority-granting semantics barred (C-4) |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | BP-5 | A truncated copy of the artefact&#39;s chain is attached to an Engram-side record as its lineage | **PL-6 + IX-5**: embedded copy barred (INV-8-18); chains are per-identity and never merged (PT-3); typed failure |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> | BP-6 | A replay run re-produces the artefact whose carriage is then consumed Engram-side | PT-5: identical carriage structure (INV-8-22); the replay path adds no boundary-provenance exception; consumption evaluates as in BP-1 |</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> ## 7. Acceptance-criteria coverage</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> | Criterion | Disposition | Evidence |</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> |---|---|---|</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> | AC-8-6-5 Boundary-preserving provenance interaction is demonstrated | **PASS** (specification grade; behavioural witnesses are :8:8/:8:V-01 obligations, D-7) | §3 (PT-1..PT-5), §5 (PC-1..PC-5), §6 (worked scenarios) |</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | S-4 Provenance interaction model established | **PASS** | §3–§6 (transitions, limitations, continuity requirements, scenarios) |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | C-2 DP-6-3 consumed without reinterpretation | **PASS** | §2–§6 — conditions a..d applied verbatim |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | C-3 No trust state travels as provenance | **PASS** | §4 PL-1, PL-2; §6 BP-4 |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | C-5 Fail-closed posture maintained | **PASS** | §5 PC-5 (FF-9, never silent acceptance); §6 BP-2 |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> *End of D-4.*</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-25e0282dbd7a4af2ed97.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-Understanding-Services/ECOS-F-8-6-d4-provenance-interaction-review.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-25e0282dbd7a4af2ed97&quot;,
+  &quot;title&quot;: &quot;ECOS-F-8-6-d4-provenance-interaction-review.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-25e0282dbd7a4af2ed97&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-25e0282dbd7a4af2ed97&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-25e0282dbd7a4af2ed97&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

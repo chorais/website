@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-8-V-01-d4-boundary-validation-review.md — Draft.">
+<title>ECOS-F-8-V-01-d4-boundary-validation-review.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-cf360556400e6f3dac8a","title":"ECOS-F-8-V-01-d4-boundary-validation-review.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-cf360556400e6f3dac8a"],"source_passages":[{"source_id":"src-cf360556400e6f3dac8a","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-cf360556400e6f3dac8a","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-8-V-01-d4-boundary-validation-review.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>d6e3503e951b50f52dd7740bfcdd2edeadc7ab9a60f313e9ee1a91061f7780e8</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:8:V-01 D-4 — Boundary Validation Review</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:8:V-01** — Independent Validation</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; (AUTHORITY-ECOS-F-8-V-01-COMMISSION-01 §4 D-4; validation question</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; **VQ-4**). Date: **2026-11-27**.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Status: **COMPLETE — NO EXECUTED BOUNDARY LEAK FOUND; 4 MAJOR, 2 MINOR,</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; 4 OBSERVATION CHALLENGES ROUTED.**</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; **VALIDATION record** — produced by an independent validator under</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; AUTHORITY-ECOS-F-8-V-01-COMMISSION-01. READ-ONLY on the repository: no</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; implementation, doctrine, evidence or certification-policy modification;</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; no pause lifted; no closure action performed; no lattice file touched.</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; This review CHALLENGES the accepted boundary claims; it confers no</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; certification. Final determination authority rests with D-6/Authority</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; (§8 Non-Claims). All findings route through established review</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; mechanisms (commission §6).</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ---</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ## 1. Purpose</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> Commission §4 D-4 requires an independent assessment of whether the</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> Engram-boundary obligations are **correctly implemented**. This review</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> verifies the realised boundary machinery in</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> `lattice/internal/understanding/` (boundary.go, admission.go,</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> provenance.go, trust.go, resolve.go, replay.go, evidence.go) against the</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> accepted obligations, and conducts an **adversarial sweep** for boundary</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> leaks the accepted records may have missed. Canonical identifiers are</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> **B-1..B-5** per AUTHORITY-RC-8-6-1-DISPOSITION-01 (AD-RC-1/AD-RC-2/</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> AD-RC-4); DP-6-5 rows are source mappings only.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ## 2. Sources consumed</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | Source | Consumed content | Locator |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> |---|---|---|</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | AUTHORITY-ECOS-F-8-V-01-COMMISSION-01 | Commission scope, VQ-4, restrictions | This directory |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | :8:6 D-2 Interaction Model (accepted) | IP-1..IP-6 permitted; IX-1..IX-8 prohibited; closure properties | `ECOS-F-8-6-d2-understanding-engram-interaction-model.md` §4–§5 |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | :8:6 D-6 Boundary Violation Catalogue (accepted) | BV-1..BV-12; EC-1..EC-4; CC-1..CC-4 | `ECOS-F-8-6-d6-boundary-violation-catalogue.md` §3, §5, §6 |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | :8:6 D-7 B-1..B-5 Evidence Model (accepted) | EB-1..EB-8 definitions; production requirements §5 | `ECOS-F-8-6-d7-b1-b5-evidence-model.md` §4–§5 |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | :8:9 D-6 Boundary Realisation (accepted) | Realisation claims under challenge | `ECOS-F-8-9-d6-boundary-realisation.md` §2–§8 |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | AUTHORITY-RC-8-6-1-DISPOSITION-01 | Canonical B-1..B-5 labelling | This directory |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | AUTHORITY-ECOS-F-8-9-REVIEW-01 | RF-6 boundary realisation accepted | §2 RF-6 |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> | :8:10 D-4 Boundary Certification Package (accepted) | Claims under challenge | `ECOS-F-8-10-d4-boundary-certification-package.md` §4–§5 |</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> | Implementation truth (lattice) | `boundary.go`, `admission.go`, `provenance.go`, `trust.go`, `resolve.go`, `replay.go`, `evidence.go`, `understanding_test.go`; `contract/gen/latticecontracts_gen.go`; `authoritytrust/gate.go` | Read in full |</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ## 3. Verification Record</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | Run | Command (lattice root) | Result | Date |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> |---|---|---|---|</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | VR-1 | `go test ./internal/understanding/... -run &#39;Boundary|EB|IX|BV|Gate|Escalate&#39; -count=1 -v` | **5 run, 5 PASS, 0 FAIL** (`ok ... 0.224s`) — note: the realised EB test names do not match this regex; the EB corpus tests are `TestEvidenceCorpusComplete` / `TestEvidenceBuildersRefuseInvalidInputs` | 2026-11-27 |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | VR-2 | `go test ./internal/understanding/... -count=1 -v` (full package) | **40 run, 40 PASS, 0 FAIL** (`ok ... 0.345s`) | 2026-11-27 |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> Test functions the validator relied on (all read, all executed in VR-2):</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> `TestBoundaryConsumeAsInputIsReadOnly`, `TestBoundaryLinkTypedReference`,</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> `TestBoundaryObserveProvenance`, `TestBoundaryEscalationRouting`,</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> `TestIXRefusalsCarryBVRealisations`,</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> `TestResolveReferenceTypedAndRefusesProhibitedForms`,</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> `TestAppendOnlyLineageExtendsNeverRewrites`, `TestAdmitF5MustNotTravel`,</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> `TestAdmitF6AbsenceGuarantee`, `TestAdmitF4UntypedReference`,</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> `TestAdmitF4LocatorCarryingReference`,</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> `TestAdmitF4DiscoveryExpressionReference`, `TestTrustEvaluateAtUsePermits`,</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> `TestTrustMissingInputRefuses`, `TestTrustDenialConditionRefuses`,</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> `TestFF9AsCause`, the `TestReplay*` suite (FM-1/FM-2/FM-4/FM-5 paths,</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> `TestReplayResolvesReferencesThroughSeam`), `TestEvidenceCorpusComplete`,</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> `TestEvidenceBuildersRefuseInvalidInputs`.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> **Known code fact verified intact:** the EB builders (`evidence.go` L213,</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> L233, L318) use `scanAllCarriage` (whole-carriage scan) — they do **not**</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> use `carriageSurfaces(a)[0]` (Provenance-only). The prior fix remains in</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> place.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ## 4. Realisation verification</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ### 4.1 IX→BV coded map (complete — confirmed)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> The refusal `var` block (`boundary.go` L47–83) carries exactly the</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> commission pairing, confirmed by `TestIXRefusalsCarryBVRealisations`:</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> IX-1→BV-1, IX-2→BV-2, IX-3→BV-3, IX-4→BV-4 (`IX4Refused` and</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> `TrustCrossingRefused`), IX-5→BV-6, IX-6→BV-7, IX-7→BV-8, IX-8→BV-9.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> **The map is complete and correctly coded.** However, see CH-1: six of</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> the eight constants (plus `TrustCrossingRefused`) are never returned by</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> any runtime code path.</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> ### 4.2 BV-5/BV-10/BV-11/BV-12 realisation surfaces (present — confirmed, with CH-2/CH-3 caveats)</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | Violation | Realisation surface | Verified locator |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> |---|---|---|</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | BV-5 (Layer-A surface / trust on record or cache) | `TrustCrossingRefused` text (boundary.go L187–195); EB-6 trust-marker scan over all carriage (`evidence.go` L318, `scanAllCarriage(a, trustMarkers)`) | Present; key-only limitation → CH-2 |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | BV-10 (chain never mutated across the crossing) | `ObserveProvenance` returns a map copy (boundary.go L133–144); `AppendOnlyLineage` never mutates the base chain and refuses duplicate-key extension (provenance.go L140–160); replay P-2 carries the baseline chain unchanged (replay.go L139–144) | Present at map level; shallow-copy aliasing → CH-3 |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | BV-11 (FF-9 floor) | `validatePostureFloorObservability` (boundary.go L150–164): PR-1/PR-3/PR-6 unanswerable at the observation point → FF-9 typed, loud; reused by replay P-1 (replay.go L100–103) | Present; one boundary is enforced, not two |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | BV-12 (trust-class content in provenance) | `checkMustNotTravel` over every carriage surface at admission (admission.go L197–206, `trustMarkers` L179–184) | Present; key-only limitation → CH-2 |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> ### 4.3 InteractionGate — IP-1..IP-6 (realised as claimed, with CH-3 caveat)</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> `ConsumeAsInput` (IP-1, L102–106), `LinkTypedReference` (IP-2, L112–123),</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> `ObserveProvenance` (IP-3, L133–144), `EvaluateAtUse` (IP-4, trust.go</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> L74–94), `Replay` (IP-5, replay.go L83–182), typed designation resolution</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> (IP-6, resolve.go L78–84). The gate is stateless (L89). The permitted</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> classes consume read-only and confer nothing — subject to the shallow-copy</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> challenge CH-3 for IP-1/IP-3.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> ### 4.4 Escalate — EC-1..EC-4 (routing text correct; two challenges)</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> `Escalate` (boundary.go L172–185) produces routing conditions naming</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> D-CON-1 CR-3 for EC-1..EC-4 and ET-1 for an unknown condition. It executes</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> nothing, grants nothing, mutates nothing — the CR-3 &quot;resolves nothing</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> locally&quot; discipline holds. Challenges: CH-5 (conditions are untyped</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> `errors.New`, not typed conditions), CH-6 (no runtime caller; routing is</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> caller-opt-in with no ambiguity detector).</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> </span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> ## 5. Adversarial sweep (method and result per probe)</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> **Probe (a) — Engram/lifecycle/governance semantics in the understanding package.**</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> Method: full-text regex sweep over `lattice/internal/understanding/*.go`</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> for `engram|lifecycle|governance|schedule|stimulus|projection|re-evaluate|reevaluate`</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> (case-insensitive), followed by manual reading of every hit.</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> Result: every hit is (i) scan vocabulary inside the enforcement markers</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> themselves (`machineryMarkers`, admission.go L189–192 — legitimate),</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> (ii) documentation comments, or (iii) the refusal constants. **No</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> machinery, no schedule, no projection, no stimulus, no re-evaluation</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> implementation exists.** No B-1/B-3 semantic leak found.</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> **Probe (b) — authority-granting surface (designation ≠ grant).**</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> Method: read of `resolve.go` in full (the only authority-adjacent</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> surface), the admission pipeline (`artefact.go` Admit), `provenance.go`</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> pr5Delegation, and the generated contract (`gen.Understanding`).</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> Result: resolution returns seam outcomes (facts about designation); no</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> API grants, elevates or authorises; `pr5Delegation` requires an</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> authority-posture *declaration* in provenance, it grants nothing. The</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> class structurally lacks any grant surface. **Confirmed: no</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> authority-granting surface exists.**</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> **Probe (c) — trust never persists/propagates; Layer-A absent.**</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> Method: read `trust.go` in full (stateless evaluation; `Verdict` returned</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> to the caller&#39;s frame and discarded; no cache field exists); grep the</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> package for `cache|persist|store.Put|Save`; read</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> `authoritytrust/gate.go` and the generated `AuthorityClaimClasses`</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> mechanism.</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> Result: zero trust state exists anywhere in the package; the replay P-3</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> evaluation&#39;s verdict is discarded (RP-6); the only persistence is the</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> certified admission pipeline (permitted; records persist through</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> admission, not the boundary). Layer-A: the pipeline does execute</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> `authoritytrust.AdmitGate` at persist, but the Understanding class is</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> **outside claim scope** — its `Authority` field is `string`, not the</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> declared `StructuredRecord` claim surface, so the gate accepts it</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> unexamined by construction. **Confirmed, and strengthened: Layer-A</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> absence holds mechanically, not only by assertion.**</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> **Probe (d) — provenance crossing events never modify chains.**</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> Method: read `boundary.go` ObserveProvenance, `provenance.go`</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> AppendOnlyLineage, `replay.go` P-2; read</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> `TestAppendOnlyLineageExtendsNeverRewrites`.</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> Result: the boundary-side observation returns a map copy; extension is a</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> new map, append-only, duplicate-key refusal typed; replay carries the</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> baseline chain unchanged. **Confirmed at the map level**, with the</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> memory-level aliasing caveat CH-3.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> **Probe (e) — boundary ambiguity routes to CR-3, never resolved locally.**</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> Method: read `Escalate`, `resolve.go` (`AmbiguityNote`, `FF4Only`),</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> grep for all `Escalate` call sites.</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> Result: the routing function resolves nothing locally; resolution</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> ambiguity is structurally eliminated at seam construction (duplicate</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> schemes refused); FF-4 is the only reachable resolution failure. **But**</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> `Escalate` is invoked by **no runtime code path** — only tests call it,</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> and no surface detects an EC-3 (&quot;outside catalogue&quot;) condition. B-5</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> routing is caller-opt-in, not enforced → CH-6.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> **Adversarial construction probes (beyond the five commissioned).**</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> The validator additionally constructed evasion cases by reading the scan</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> machinery: (i) a trust verdict carried as a **value** under an innocuous</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> key (e.g. `&quot;notes&quot;: &quot;trust verdict: denied&quot;`) passes `checkMustNotTravel`</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> and every EB scan — the scans are key-vocabulary-only (admission.go L174–</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 178 states it; the accepted realisation record does not) → CH-2;</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> (ii) the same evasion applies to `checkAbsenceGuarantees`, i.e. Engram</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> staging machinery described in values under innocuous keys → CH-2;</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> (iii) a consuming context mutating a nested map obtained from</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> `ObserveProvenance`&#39;s view or the consumed artefact mutates the admitted</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> record in memory → CH-3.</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> </span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> ## 6. Challenges</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> </span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> | ID | Severity | Challenge | Corrective-action disposition |</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> |---|---|---|---|</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> | **CH-1** | **MAJOR** | The typed IX/BV refusal surfaces are largely inert. `IX1Refused`, `IX2Refused`, `IX3Refused`, `IX6Refused`, `IX7Refused`, `IX8Refused` and `TrustCrossingRefused` are **never returned by any runtime code path** (verified by exhaustive grep: the only runtime return is `IX5Refused` via `LinkTypedReference`). Enforcement for those classes runs through admission scans whose typed failures (FF-8/FF-9, V-4/V-5) carry **no IX/BV identification**; only BV-6 (`resolve.go` L64–74) and BV-11 (boundary.go L150–164) surface boundary identifiers at runtime. Consequently the EB observations `&quot;ix1_refusal_present&quot;`, `&quot;ix2_refusal_present&quot;`, `&quot;ix3_refusal_present&quot;`, `&quot;ix7_refusal_present&quot;`, `&quot;ix4_refusal_present&quot;` (`evidence.go` L224, L242, L261, L286, L330) are **tautological** — they embed constant text, they do not witness a refusal occurring. The structural prohibitions hold (no Engram fields exist on `gen.Understanding`), but the certification claim of a typed boundary refusal surface per class is documentation-backed, not behaviour-backed, for six of eight classes. | ROUTED — D-CON-1 CR-3 / review mechanism. Options for disposition: (a) wire each IX refusal into its earliest-applicable realisation surface, or (b) restate the realisation as structural-absence + admission-scan posture and correct the EB `*_refusal_present` observations to honest labels. Validator performed no code change (read-only commission). |</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> | **CH-2** | **MAJOR** | The must-not-travel (BV-12), absence-guarantee (BV-1/BV-9) and trust-carriage (BV-5) scans are **key-vocabulary-only**; `scanKeys` inspects keys, never values (admission.go L264–290; the code comments acknowledge it: &quot;never inspects values semantically beyond the marker set&quot;). Trust-class content or Engram staging machinery carried as a **value** under an innocuous key evades admission, EB-1/EB-2/EB-6, and therefore BV-1, BV-5, BV-9 and BV-12 as realised. The accepted realisation record (:8:9 D-6 §4) claims these violations realised by the scans **without recording the key-only limitation**. The fail-closed posture is thereby weaker than the accepted records assert. | ROUTED — review mechanism. Corrective options: value-level marker scan, digest-anchored carriage normalisation, or an explicit recorded limitation with scope analysis. Not correctable by this validator. |</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> | **CH-3** | **MAJOR** | The read-only realisation is **shallow**. `ObserveProvenance` copies the top-level map but its values alias the record&#39;s nested structures (admission carriage contains nested `map[string]any` / `[]any` — see `nonEmptyProvenanceElement`, provenance.go L106–121); `ConsumeAsInput` returns the record struct whose nested maps alias the admitted record. A consuming context that mutates nested content **mutates the admitted record in memory**, contradicting IP-3&#39;s &quot;the returned view is a copy&quot;, the IP-1 immutability posture, and the BV-10 &quot;chain is never mutated across the crossing&quot; claim at the memory level. `TestBoundaryConsumeAsInputIsReadOnly` and `TestBoundaryObserveProvenance` assert only top-level fields (Id, digest, a scalar key) and cannot detect this. | ROUTED — review mechanism. Corrective options: deep-copy the observation view and consumed carriage, or document the in-memory aliasing scope explicitly as a limitation with caller-discipline requirements. |</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> | **CH-4** | **MAJOR** | Three of the eight EB builders are **unconditional constants that observe nothing**: `BoundaryEvidenceEB3`, `BoundaryEvidenceEB7`, `BoundaryEvidenceEB8` (`evidence.go` L251–264, L338–350, L356–367) take no input and perform no check. EB-8&#39;s observation asserts &quot;escalation conditions exercised as routing&quot; yet the builder exercises nothing (the behavioural exercise lives only in `TestBoundaryEscalationRouting`); EB-3 asserts &quot;zero authority flow on consumption&quot; without exercising any consumption event, although :8:6 D-7 §5 item 4 requires &quot;at least one genuine consumption event with zero authority flow **witnessed** (EB-3)&quot;; EB-7 asserts append-only/read-only posture without exercising it. The :8:10 D-4 §4 claim &quot;All eight items are produced by executable builders from a live demonstration run — **nothing is hand-authored**&quot; overstates: three observations are hand-authored constant strings embedded in the live run&#39;s package. | ROUTED — review mechanism. Corrective options: convert EB-3/EB-7/EB-8 into exercising builders (consume via `ConsumeAsInput`, extend via `AppendOnlyLineage`, route via `Escalate`) or restate :8:10 D-4 §4&#39;s authorship claim. |</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> | **CH-5** | MINOR | EC-1..EC-4 escalation conditions are untyped `errors.New` strings (boundary.go L174–181), not typed conditions; only the unknown condition is ET-1-typed. The accepted record&#39;s &quot;typed routing conditions&quot; phrasing is realised as typed only for the error case. | ROUTED — review mechanism; low materiality since routing text is correct and nothing executes locally. |</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> | **CH-6** | MINOR | No runtime path invokes `Escalate` and no surface detects ambiguity or an EC-3 (outside-catalogue) condition; B-5&#39;s &quot;ambiguity routes to Authority review&quot; is realised as an opt-in API plus process doctrine, not an enforced route. | ROUTED — review mechanism; consistent with CR-3 being a governance act, but the accepted records should not imply automatic routing. |</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> | **CH-7** | OBSERVATION | The BV-11/PR-3 floor treats zero lineage (`len(Supersedes)==0 &amp;&amp; len(DerivedFrom)==0`) as unanswerable — identical in admission (`pr3Lineage`, provenance.go L51–57), observation (boundary.go L155–158) and replay (FM-5, replay.go L100–103). Consistent across all three surfaces, but the class therefore admits **no genesis/root record** at all. The accepted corpus does not record this consequence. | ROUTED for Authority awareness; no action required by this validator. |</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> | **CH-8** | OBSERVATION | `BoundaryReferences` permits typed targets to `FA-ENGRAM` and `knowledgeClasses` includes `FA-ENGRAM` (admission.go L117, L157): the artefact may carry outbound typed references to Engram-side records and cite Engram records as source knowledge. This is the consumed R-C6 outbound-declarative-linkage posture and is not a leak, but the asymmetry (artefact → Engram typed linkage) deserves explicit Authority awareness. | ROUTED for awareness; consumed posture, unchanged. |</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> | **CH-9** | OBSERVATION | The replay-half and EB-4 evidence builders accept a caller-supplied `ReplayReport`; nothing binds the report to a live replay execution. A fabricated report (`DigestMatch: true`, four phases) yields valid-looking E-1/EB-4 evidence. Evidence-integrity rests on caller discipline, not on builder-verified provenance of the report. | ROUTED; the corpus discipline (:8:6 D-7 §5) is the compensating control. |</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> | **CH-10** | OBSERVATION | The admission pipeline executes `authoritytrust.AdmitGate` (Layer-A) at persist; for this class the gate is a structural pass-through (out of claim scope — `Authority` is `string`, not `StructuredRecord`). Verified mechanically rather than asserted; recorded so the &quot;Layer-A absent&quot; claim is read accurately (absent *on the class*, not absent *from the pipeline*). | ROUTED for awareness; consistent with the accepted records. |</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> ## 7. VQ-4 — Are boundary obligations correctly implemented?</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> **Answer: yes at the level of executed behaviour — no prohibited crossing</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> is executable in the realised machinery — but the accepted certification</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> claims overstate the realised enforcement and evidence surfaces in four</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> material respects (CH-1..CH-4).**</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> Verified as claimed: the B-1..B-5 canonical claims are carried in the</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> implementation header and honoured structurally (`gen.Understanding` has</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> no Engram, trust, governance or lifecycle fields); the IX→BV coded map is</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> complete and exactly as commissioned (IX-1..IX-8 → BV-1..BV-4, BV-6..BV-9,</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> confirmed by `TestIXRefusalsCarryBVRealisations`); BV-5, BV-10, BV-11 and</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> BV-12 have real realisation surfaces; IP-1..IP-6 are realised; EC-1..EC-4</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> route to D-CON-1 CR-3 and execute nothing; trust is stateless and</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> Layer-A is mechanically absent on the class; provenance is read-only at</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> the boundary and append-only from the record side; all boundary-relevant</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> tests pass (40/40, 2026-11-27).</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> </span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> Not as claimed: six of eight IX refusal surfaces are inert constants whose</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> identifiers never appear on a runtime failure (CH-1); the scan machinery</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> that carries BV-1/BV-5/BV-9/BV-12 is key-only and value-evasible, a</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> limitation absent from the accepted records (CH-2); the read-only</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> realisation is shallow at the memory level (CH-3); three EB builders are</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> constants presented as live-run observations (CH-4).</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> Consequently the prohibition **behaviour** survives independent scrutiny;</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> the prohibition **narrative** (typed refusal surfaces per class, whole-</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> value carriage integrity, fully behavioural EB corpus) does not, in four</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> MAJOR respects. These are certification-record deficiencies, not executed</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> boundary leaks. VQ-7 implications (blocker-level findings) are for the</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> D-6 determination: this validator rates no challenge as BLOCKER — no</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> prohibited crossing was found executable — but CH-1..CH-4 are MAJOR and</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> must be dispositioned before the boundary certification claims are relied</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> on at closure.</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> ## 8. Non-Claims</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> </span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> - **No certification is conferred, confirmed, renewed or strengthened by</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>   this review.** This is a challenge record, not an acceptance act.</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> - The validator performed no implementation, doctrine, evidence or</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>   certification-policy modification; no pause was lifted; no closure</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>   action was taken; no lattice file was written (commands were read-only</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>   test executions only).</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> - No challenge herein disposes any concern; every disposition route named</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>   above places the matter with the Authority / established review</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>   mechanisms (commission §6).</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> - Final determination authority over VQ-4, VQ-7 and ECOS-F:8 closure</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>   readiness rests with D-6/Authority.</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> - This review does not amend B-1..B-5, IP-1..IP-6, IX-1..IX-8,</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>   BV-1..BV-12, EC-1..EC-4, EB-1..EB-8 or any accepted record.</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> </span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> *End of D-4.*</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-cf360556400e6f3dac8a.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-Understanding-Services/ECOS-F-8-V-01-d4-boundary-validation-review.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-cf360556400e6f3dac8a&quot;,
+  &quot;title&quot;: &quot;ECOS-F-8-V-01-d4-boundary-validation-review.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-cf360556400e6f3dac8a&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-cf360556400e6f3dac8a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-cf360556400e6f3dac8a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

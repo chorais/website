@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0093-amendment-review-registry-ownership.md — Draft.">
+<title>ADR-0093-amendment-review-registry-ownership.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-dafab0d861ddc5e88216","title":"ADR-0093-amendment-review-registry-ownership.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-dafab0d861ddc5e88216"],"source_passages":[{"source_id":"src-dafab0d861ddc5e88216","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-dafab0d861ddc5e88216","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ADR-0093-amendment-review-registry-ownership.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>6e0593625e37d4abc5170d27a86910f555000ada6a28ebbc77571d81df7d1c25</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0093 Amendment Review — Registry / Capability Registry / Registry Ownership</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> | Field | Value |</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> |---|---|</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> | **Status** | ACCEPTED — amendment ruled accepted by tech lead, 2026-10-01; ADR-0093 RATIFIED by tech-lead ruling, 2026-10-01 |</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> | **Date** | 2026-10-01 |</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> | **Tranche** | HITL-3 / Batch M — ADR-0093 surgical amendment directive (registry ownership) |</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> | **Authority** | fig (figurativelycthulhu, tech lead) — surgical amendment directive 2026-10-01 |</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> | **Executor** | Zed (GC) |</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> | **Amended artefacts** | `docs/adr/ADR-0093-engine-boundary-architecture-and-protocol.md` · `docs/adr/ADR-0093-supporting-evidence.md` |</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> | **Companion ADR** | [ADR-0093: Engine Boundary Architecture and Protocol](./ADR-0093-engine-boundary-architecture-and-protocol.md) |</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> | **Mode** | Architecture authoring only. Documentation-only surgical amendment; no production code changes, no test changes, no behavioural changes, no implementation work. |</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; **Path convention.** Package-relative paths as used by the governing M.4 documents</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; (`chorais/runtime/persona_executor.py` denotes `chorais/chorais/runtime/persona_executor.py`;</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; `cognition/...` is repo-root resident). All code anchors re-verified 2026-10-01.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ---</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ## 1. Directive Summary</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ADR-0093 established **Host owns authority / Boundary owns translation / Engine owns</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> capability**. The directive observed that registry ownership — local and distributed</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> registry, reference ownership, entity lookup and discovery, entity precedence,</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> capability registry, capability discovery, capability admission — is already present</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> in the Chorais architecture and the M.4 evidence **by implication but not by explicit</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> statement**, and ordered a surgical amendment to make it explicit as a **Host-owned</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> authority concern**, integrated into existing ADR structure.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> The directive fixed three hard constraints:</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 1. Registry ownership belongs to **Host**, not Boundary and not Engine.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 2. No structural escapes: no addendum, no appendix, no ECOS section, no future-work</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    section, no registry-ADR placeholder. A reader must encounter registry ownership</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>    naturally while reading ADR-0093.</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 3. The outcome must **not** be four architecture layers. If the amendment produced</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    Host / Boundary / Engine / Registry as four layers, the outcome is rejected.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> ## 2. Constraint Check — STOP condition</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> **The STOP condition was not triggered.** The layer model of ADR-0093 §1 is unchanged:</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> three layers (Host / Boundary / Engine), three ownership domains, one crossing per</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> engine family. Registry is integrated as an additional **row in the Host authority</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> table** (§2), a bullet in the why-outside-engines derivation (§2), a line in the §1</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> model diagram, a paragraph in §4, a row in the §4 forbidden-ownership table, an</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> amended M6 property (§5), a mandatory property (§6), an anti-pattern (§7), amended</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> onboarding steps (§8), and an ECOS-validation paragraph (§11). The §1 layer table</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> still reads: Host owns Authority (§2) · Boundary owns Translation (§3) · Engine owns</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> Capability (§4). Registry appears nowhere as a fourth layer.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> No addendum, appendix, ECOS section, future-work section, or registry-ADR placeholder</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> was created. Every amendment lives inside the existing section it belongs to.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ## 3. Exact Sections Modified (inventory)</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> Fourteen amendments to the ADR, grouped by section; two to the supporting evidence</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> report. All are in-place integrations.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | # | ADR section | Amendment |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> |---|---|---|</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> | 1 | §1 Engine Boundary Model | Mermaid Host node now enumerates `…, policy, registry` among the host-owned authorities |</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> | 2 | §2 Host authority table | New **Registry** row inserted after the Policy row (meaning / M.4 realisation / evidence) |</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> | 3 | §2 &quot;Why these remain outside engines&quot; | New *Registry* bullet deriving why engines must not own lookup/discovery/precedence/admissibility (ADR-0001 defect; R5; S7) |</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | 4 | §4 Engine Responsibilities | New **&quot;Registry versus resolution&quot;** paragraph inserted before &quot;What engines SHOULD NOT own&quot;, resolving the Registry/Resolution distinction with code evidence |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> | 5 | §4 Forbidden-ownership table | New row: *Registry ownership (entity/capability lookup, discovery, precedence, admissibility, admission authority)* |</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> | 6 | §5 Protocol M6 | &quot;Policy-gated admission&quot; → **&quot;Policy-gated, registry-informed admission&quot;**; statement extended to registry admissibility; evidence adds R5 and `persona_executor.py:723-733` |</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> | 7 | §6 Mandatory Properties | New row: **Single registry owner — REQUIRED** |</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> | 8 | §7 Anti-Patterns | New **P10 — Duplicate or shadow registries** (parallel lookup paths, engine-local capability ownership, engine-owned admission authority) |</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> | 9 | §8 Onboarding step 1 | &quot;Engine capability identified&quot; → &quot;identified **and registered**&quot;; parenthetical adds host-registry registration so discovery, precedence and admissibility are answered host-side |</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> | 10 | §8 Onboarding step 7 | &quot;Runtime admitted&quot; (former step 7&#39;s resolution mention) restructured as **&quot;Registry admission and resolution admitted&quot;** — host registry answers discovery/admissibility; the family resolver is activated through the host&#39;s routing (the runtime hub) with no parallel registry path |</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> | 11 | §11 ECOS suitability | New paragraph: **&quot;Capability discovery scales within the Host-owned registry architecture&quot;** — the ECOS validation test answered YES, no fourth layer |</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> | 12 | What EBA-P Guarantees (item 2) | Host authority singularity now enumerates &quot;… governance **and registry** each have exactly one owner&quot; |</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> | 13 | References — Governing | Added ADR-0001 (host registry-hub architecture anchor) and ADR-0068 (capability catalogue as documentation layer) |</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | 14 | References — Code anchors | Added `chorais/execution/hub.py:190-245` (`RuntimeRegistryHub` facade); resolve.py anchors expanded to `:159-175, 230-273, 289-295, 36-41` coverage |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> Supporting evidence report amendments: header **Amendment** row recording this</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> directive and pointing at this review; §1.1 inventory adds ADR-0001 + the registry</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ADR series (0002…0052) and ADR-0068; §2 derivation map adds the registry row (rule →</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> R5/ADR-0001/ADR-0068 → code anchors → verified); §3 assumptions adds **A7** (hub</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> category model + `extra_registries` covers future routing needs; falsification path</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> stated).</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> ## 4. Rationale</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> **Why a row, not a new section.** The M.4 evidence already treats the registry as a</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> host authority in operation: R5 ruled that the bridge resolves through the</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> host-supplied runtime hub with *&quot;no parallel registry-resolution path shall be</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> introduced&quot;*; `cognition/registry/resolve.py::_resolve_from_runtime_hub` consults</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> `get_registry(&quot;personas&quot;/&quot;clusters&quot;)` on the hub and returns nothing of its own</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> authority; S7 retired fabricated registry output as a duplicate-authority defect; and</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> the Final Acceptance §6.2 verified &quot;one registry path&quot; as an acceptance criterion.</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> The amendment therefore *surfaces* an authority the architecture already exercises —</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> it does not create one. A separate section would have implied new architecture;</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> a table row states existing architecture.</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> **Label decision: &quot;Registry&quot;, not &quot;Registry and Capability Discovery&quot;.** The directive</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> offered both labels. `Registry` was chosen. The `RuntimeRegistryHub` is **one</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> authority surface**: an immutable, unified facade over category registries</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> (`chorais/execution/hub.py:190-245`, categories providers…scenas plus an</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> `extra_registries` extension point). Capability discovery is answered *by that same</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> registry architecture* — hub categories for runtime capability surfaces, and the</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> ADR-0068 provider/capability catalogue as documentation-layer metadata over the same</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> reference discipline. Splitting the label would imply two owners where the evidence</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> shows one; it would also read as if &quot;capability discovery&quot; were a second mechanism</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> bolted onto registry, which is precisely the shadow-registry shape P10 prohibits.</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> **Why Host, not Boundary or Engine.** The boundary owns translation between</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> representations; it must not answer &quot;what exists&quot; — it transports references, it does</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> not adjudicate them (D-2: the boundary carries the actor reference verbatim and never</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> expands its definition). Engines must not own the registry because engine-owned</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> lookup/discovery/precedence/admissibility is the defect ADR-0001 was written to</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> eliminate: two incompatible provider registry surfaces forced every consumer to</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> re-encode compatibility branches. M.4 enforced the inverse pattern end to end (R5;</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> S7 retirement; Final Acceptance §6.2).</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> ## 5. Before / After Ownership Model</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> | | Before amendment | After amendment |</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> |---|---|---|</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> | **Layer model** | Host / Boundary / Engine (three layers) | **Unchanged** — three layers |</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> | **Host authorities enumerated** | Identity · Governance · Orchestration · Persistence · Replay storage · Audit · Transport initiation · Policy | + **Registry** (reference ownership, entity lookup and discovery, precedence, version compatibility, admissibility, routing, distributed registry participation) |</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> | **Engine-side registry-like activity** | Ambiguous by implication (§4 mentioned engine &quot;resolution&quot; without distinguishing it from registry ownership) | Explicitly scoped: **resolution** is engine capability; **registry ownership** is forbidden to engines (§4 table row; P10) |</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> | **Boundary relationship to references** | Carries references (D-2) | Unchanged, now stated against the Registry/Resolution split: the boundary transports references, never adjudicates them |</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> | **Mandatory properties** | 9 | 10 (+ Single registry owner) |</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | **Anti-patterns** | P1–P9 | P1–P10 (+ duplicate/shadow registries) |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> | **Guarantee 2 (authority singularity)** | Eight enumerated authorities | Nine enumerated authorities (registry added) |</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> The ownership model is *more accurate*, not broader: every post-amendment statement is</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> traceable to pre-existing ratified rulings and verified code.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> ## 6. Registry versus Resolution — Consistency Evaluation</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> The directive proposed: *Registry answers what exists / where is it / is it</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> admissible / how is it referenced; Resolution turns an admissible reference into</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> executable capability.* **Evaluated: consistent with the M.4 evidence — integrated</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> as written (§4 paragraph).**</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> The verified code exhibits exactly this split:</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> - `cognition/registry/resolve.py::resolve_reference` (`:289-295`) — the engine-side</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>   *resolution* capability. It consults the host-supplied hub first</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>   (`_resolve_from_runtime_hub`, `:159-175`) via `get_registry(...)` and materialises</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>   the entity into an engine-native model.</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> - The hub (`chorais/execution/hub.py:190-245`) — the host-side *registry* that answers</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>   what exists and where; the engine never answers existence or admissibility on its</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>   own authority.</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> - Loud failure at the split (`InvalidReferenceError` / `ArtifactNotFoundError`,</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>   `resolve.py:36-41`) — the engine refuses to fabricate an answer when the host</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   registry does not supply one.</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> D-2 alignment: the delegation contract carries the actor reference verbatim; the</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> boundary never expands or redefines it. Under the amended §4, that reference is</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> adjudicated host-side (registry) and *executed* engine-side (resolution) — the same</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> line M.4 already ran. No code change accompanies this codification; the resolver was</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> already behaving this way when activated at S3/S7.</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> ## 7. Capability Registry — Special Case, Not a Fourth Layer</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> **Assessed: the capability registry is a special case of Host-owned registry</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> ownership, not a new architectural layer.** Three independent evidence lines converge:</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 1. **Runtime proof.** The hub already routes capability surfaces as category</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>    registries — providers, memory, safety, ingress, governors, personas, clusters,</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>    pipes, pipe_chains, workspace, scenas — under one immutable facade, with</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>    `extra_registries` as the sanctioned extension point (`hub.py:190-245`, `:236`).</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>    A &quot;capability registry&quot; is a category in this model, not a parallel structure.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 2. **Documentation layer.** ADR-0068 establishes capability metadata as</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>    *&quot;documentation-only and not a runtime registry&quot;* — capability discovery rides the</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>    same host-owned reference discipline rather than forming a separate runtime layer.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 3. **Ruling lineage.** R5 makes the hub the sole bridge resolution source; S7 retired</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>    fabricated registry output; ADR-0001&#39;s founding purpose was eliminating duplicated</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>    registry surfaces. A fourth layer would re-create the exact defect this lineage</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>    removed.</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> </span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> ## 8. Engine Onboarding Model — Omission Analysis</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> </span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> **A genuine omission existed and was repaired; the workflow was not rewritten.** The</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> original §8 workflow moved from &quot;engine capability identified&quot; directly to &quot;contract</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> boundary defined&quot;, then through transport/identity/validation/policy to &quot;runtime</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> admitted&quot; — with registry registration and registry admission implicit at best. Under</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> the amended architecture, an engine whose references are never registered with the</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> host registry could not be discovered, precedence-checked, or admitted, and a family</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> resolver activated outside the host&#39;s routing would itself constitute a P10/P8</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> violation.</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> Amendments (steps only; order and step count preserved):</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> - **Step 1** — capability is *identified and registered*: registration with the host</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>   registry now precedes contract definition, so discovery, precedence and</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>   admissibility are answered host-side from the outset.</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> - **Step 7** — *Registry admission and resolution admitted*: the host registry answers</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>   discovery and admissibility for the family&#39;s references; the family&#39;s authoritative</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>   resolver is activated through the host&#39;s routing (the runtime hub) with no parallel</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>   registry path. Runtime admission follows.</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> The M.4 stage sequence remains the proven instance of the workflow (evidence report</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> §2, onboarding row): cognition&#39;s capability was registered in the host&#39;s authority</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> model (ADR-0092), and its resolver (`resolve.py`) was activated *through* the hub</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> (R5) — i.e. steps 1 and 7 were performed in practice even though the original text</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> did not say so.</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> ## 9. ECOS Alignment — Validation Test</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> </span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> **Question: can future capability discovery be expressed entirely within Host-owned</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> registry architecture without adding a fourth EBA-P layer? Answer: YES** — stated</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> explicitly in §11 (&quot;Capability discovery scales within the Host-owned registry</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> architecture&quot;).</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> The scaling argument: ecosystem-scale catalogues are registries over references;</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> the hub&#39;s category model plus its `extra_registries` extension point admits new</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> categories without new authority; precedence, provenance, compatibility, security and</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> federation models already exist in the registry ADR series (0002…0052); ADR-0068</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> provides the documentation-layer catalogue pattern. ECOS is used **strictly as a</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> validation test** of the architecture — ECOS itself remains unauthorised and</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> undesigned, and nothing in this amendment creates an ECOS section, workstream, or</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> commitment.</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> </span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> ## 10. Anti-Pattern Assessment — P10</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> **Amended: P10 added.** The directive asked whether explicit guidance was warranted</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> for duplicate registries, shadow capability registries, engine-local capability</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> ownership, and engine-owned admission authority. Evidence supports all four as one</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> anti-pattern family — they are each &quot;a second answer to what exists and what is</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> admissible&quot;:</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> </span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> | Guided pattern | Evidence |</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> |---|---|</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> | Duplicate registries | ADR-0001: two incompatible provider registry surfaces; every consumer re-encoded compatibility branches |</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> | Parallel lookup paths | R5: *&quot;no parallel registry-resolution path shall be introduced&quot;*; P8 (fabricated registry paths) already covers the resolution-side defect; P10 covers the ownership-side defect |</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> | Engine-local capability ownership | S7: engine-owned CLI surfaces fabricated registry output the host already owned |</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> | Engine-owned admission authority | R4/DR-S3: admission is policy-gated host-side; a registry that also admits would be a second policy owner |</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> P10 is phrased to complement, not duplicate, P8: P8 prohibits fabricated *paths*</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> (parallel resolution); P10 prohibits duplicate or shadow *registries* (parallel</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> ownership, including engine-local capability ownership and engine-owned admission).</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> </span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> ## 11. Evidence References</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> </span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> - **Ruling lineage:** R5 (hub pass-through; no parallel registry-resolution path); R4</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>   + DR-S3 (sole policy owner; host-side admission); R2/R3 (provider authority);</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>   M.4.2 ownership review (friction extends the authoritative owner).</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> - **Architecture precedent:** ADR-0001 (runtime registry hub; founding</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>   duplicate-registry elimination); registry ADR series 0002…0052 (precedence,</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>   provenance, compatibility, security, federation); ADR-0068 (capability catalogue —</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>   documentation-only, not a runtime registry).</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> - **Code anchors (re-verified 2026-10-01):** `chorais/execution/hub.py:190-245`</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>   (immutable facade, category registries, `extra_registries` at `:236`);</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>   `cognition/registry/resolve.py:36-41` (loud errors), `:159-175`</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   (`_resolve_from_runtime_hub`), `:230-273` (stdlib fallback), `:289-295`</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>   (`resolve_reference`); `chorais/runtime/persona_executor.py:723-733` (bridge</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>   receives the hub from the host).</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> - **M.4 record:** S3 (registry-resolution activation), S7 (fabricated registry output</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>   retired), Final Acceptance §6.2 (one registry path verified).</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> </span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> ## 12. Verification Performed</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> </span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> - All 14 ADR amendments read back in place at their target sections (§1 diagram, §2</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>   table + bullet, §4 paragraph + table row, §5 M6, §6 property, §7 P10, §8 steps 1/7,</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>   §11 paragraph, guarantees item 2, references).</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> - Layer-model invariance check: §1 still defines exactly three layers; the word</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a>   &quot;Registry&quot; appears only as a host authority / forbidden-engine ownership / property /</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>   anti-pattern / onboarding step — never as a layer.</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> - Evidence anchors re-verified against the current tree (hub, resolver, seam call</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a>   site) before being cited.</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> - Constraint sweep: no addendum/appendix/ECOS-section/future-work-section/registry-ADR</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a>   placeholder exists in the amended ADR.</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> - Supporting evidence report updated in place (header, inventory, derivation map,</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>   assumptions); no new evidence classes created.</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> </span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> ---</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> </span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> ## Conclusion</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> </span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> The amendment makes ADR-0093 more accurate without making it broader: registry</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> ownership is now an explicit Host authority, the Registry/Resolution distinction is</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> codified with code evidence, the capability registry is placed as a special case of</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> the Host-owned registry rather than a fourth layer, the onboarding workflow gained the</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> two steps it was silently missing, and P10 makes the duplicate-registry family an</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> enforceable prohibition. **ADR-0093 (as amended) is RATIFIED (tech-lead ruling, 2026-10-01).**</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> **Ratification record (2026-10-01).** Tech-lead ruling: ADR-0093 Registry Amendment</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> ACCEPTED — Registry = Host-owned authority; capability registry, capability discovery,</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> capability admission, entity lookup and entity precedence are registry concerns; no</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> fourth architecture layer created; EBA-P host/boundary/engine model preserved. The</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> ruling disposes of the amendment. **Full ratification (2026-10-01):** the tech lead</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> confirmed that the amendment acceptance constitutes full ADR-0093 ratification; the</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> ADR status is now Ratified.</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> </span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> ---</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> </span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> **Prepared By:** Zed (GC)</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> **For:** fig (figurativelycthulhu, tech lead) — HITL-3 / Batch M</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> **Scope:** ADR-0093 surgical amendment review — registry ownership (documentation only)</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-dafab0d861ddc5e88216.html#L1">chorais/docs/adr/ADR-0093-amendment-review-registry-ownership.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-dafab0d861ddc5e88216&quot;,
+  &quot;title&quot;: &quot;ADR-0093-amendment-review-registry-ownership.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-dafab0d861ddc5e88216&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-dafab0d861ddc5e88216&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-dafab0d861ddc5e88216&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

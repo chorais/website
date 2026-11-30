@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0139-relationship-storage-representation-and-aggregates.md — Ratified.">
+<title>ADR-0139-relationship-storage-representation-and-aggregates.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-11ee853aaed2feef696d","title":"ADR-0139-relationship-storage-representation-and-aggregates.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-11ee853aaed2feef696d"],"source_passages":[{"source_id":"src-11ee853aaed2feef696d","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-11ee853aaed2feef696d","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0139-relationship-storage-representation-and-aggregates.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>8f92ed337e1e89e2cd4c775f7f6fd47d427fcf4002dab0d33a1bf0a35660306d</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> CAND-0121</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> Relationship Storage Representation and Aggregates</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Status: Ratified</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a>  Date: 2026-11-12</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Category: Knowledge Fabric Architecture — Relationship Storage Representation and Aggregates</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Depends On: ADR-0115 (Knowledge Ontology and Stewardship Foundations); ADR-0116 (Knowledge Assertion Model); ADR-0117 (Fact Status and Behaviour Profiles); ADR-0118 (Relationship Model); ADR-0119 (Relationship Vocabulary); ADR-0120 (Relationship Storage Representation); ADR-0121 (Perspective and Lens Registry Model); ADR-0122 (Engram Model); ADR-0125 (Collection Model); ADR-0126 (Discovery Model); ADR-0128 (Discovery Ranking Strategy Model); ADR-0131 (Discovery Analytics Model); ADR-0133 (Visibility Model); ADR-0134 (Federation Trust and Governance Alignment Model); ADR-0136 (Knowledge Lifecycle and Storage Tiering); ADR-0137 (Preservation, Snapshot, Backup and Recovery); ADR-0138 (Operational Governance and Knowledge Health)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Blocks: None (completes the relationship family with ADR-0118, ADR-0119 and ADR-0120; CAND-0149 (Governance Framework Implementation Form), CAND-0150 (Canonical Lattice Object Schema) and DF-A/DF-B/DF-C consume this record read-only and none is commissioned herein)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Source Candidate: .fugue/work/adr-candidates/CAND-0121-relationship-aggregates.md</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Ratification: ECOS-F Architecture Authority Disposition — ACCEPTED (2026-11-12)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Numbering: Promoted as ADR-0139; completes the register&#39;s reserved CAND-0121 entry alongside its first authoring, ratified as ADR-0120 (see Numbering Note)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Evidence basis (by reference):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>     - ECOS-F ADR-0139 Authority Disposition (ECOS-F Architecture Authority, 2026-11-12) — ratifying act; disposition ACCEPTED; ADR Status RATIFIED; promotion authorised as ADR-0139; authority findings AF-01…AF-07 accepted with no ratification-blocking, promotion-impacting or dependency-impacting findings — the relationship aggregate model ratified (Relationship Aggregates = Derived Material; Not Knowledge, Not Authority, Not Observation Constructs, Not Lifecycle State, Not Preservation Records; consistent with ADR-0120, ADR-0136 and ADR-0137 with no contradiction introduced); the aggregate stewardship model ratified (creation, maintenance, rebuild and retirement as operational stewardship acts; No New Authority, No Governance Dependency, No Stewardship Reassignment); the six-responsibility aggregate structure ratified as Architectural Structure and not Schema Definition, Storage Format or Implementation Representation, with field-level schema authority reserved to the future Canonical Lattice Object Schema candidate; the discovery and observation boundaries ratified (Aggregates may change cost, Aggregates may not change outcome; No tenth ranking surface, No observation source surface, No hidden participation path created); the recovery boundary ratified (Aggregate Recovery ≠ Aggregate Recomputation accepted as the correct architectural boundary, preserving ADR-0136 and ADR-0137 recovery doctrine without amendment); the F12-OQ2 disposition ratified as RESOLVED (Relationship Aggregates are operational optimisations realised as materialised views over canonical relationship records; Relationship Aggregates are not first-class artefacts); the relationship family completion ratified (ADR-0118, ADR-0119, ADR-0120, ADR-0139; no remaining routed concern exists within the relationship family); finding dispositions recorded — F-1 (successor-contract numbering labels) Administrative, to be recorded at the next Register Reconciliation Act; F-2 (regeneration-record wording robustness) and F-3 (typographic) Editorial with optional clarification permitted during promotion; register actions directed — the next Register Reconciliation Act shall record F12-OQ2 = Resolved and Closed with lineage to ADR-0120 and ADR-0139, and Relationship Family = Complete consisting of ADR-0118, ADR-0119, ADR-0120 and ADR-0139; open-question preservation recorded — CAND-0144-NQ1, F12-OQ1, F12-OQ4, DA-FC1, F11-OQ2 and F12-FC1…FC6 remain unchanged with no ownership changes by virtue of this disposition; no promotion-time editorial application of architectural substance beyond the recorded F-2/F-3 editorial clarifications</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - `.fugue/work/adr-candidates/CAND-0121-relationship-aggregates-quality-review.md` (quality assessment: 49/50 PASS — Strong ADR; DR-01 PASS; no anti-pattern instances in the commission AP-01…AP-10 set or the standard catalogue; no Critical findings; no Major findings; three Minor findings F-1 (successor-contract venue labels referencing not-yet-reconciled candidate numbers CAND-0149/CAND-0150), F-2 (regeneration-recording qualifier readable as optional) and F-3 (typo &quot;Staleness-markering&quot;); effective recommendation Proceed To Readiness Determination)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - `.fugue/work/adr-candidates/CAND-0121-relationship-aggregates-readiness-determination.md` (readiness determination: Path A — quality only, no DECOR Assessment Present; readiness findings RD-01…RD-08 all READY/PASS; READINESS STATUS: READY; candidate advanced to Authority Disposition; promotion target ADR-0139 confirmed as the next free corpus identifier with ADR-0138 the highest ratified; F12-OQ2 READY TO CLOSE and the relationship family READY TO COMPLETE; boundary preservation confirmed; successor set acceptable; architectural risk LOW; readiness anti-patterns RAP-01…RAP-07 all absent)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - ECOS-F Stage 1 Commission — CAND-0121 Relationship Storage Representation and Aggregates (ECOS-F Architecture Authority, 2026-11-12) — the authorising commission for this authoring under the Post-ADR-0138 Architecture Completion Phase and the serial commissioning process established by Register Reconciliation Act 2026-01; commissions the relationship aggregate model as a Family Completion Candidate with expected ratification identifier ADR-0139; directs commission questions CQ-01…CQ-10 (aggregate identity, aggregate ownership, aggregate storage representation, aggregate lifecycle, relationship materialisation, aggregate integrity, aggregate participation in discovery, aggregate participation in lifecycle and preservation, F12-OQ2 resolution, successor and dependency disposition); authority boundaries AB-01…AB-05 (no redefinition of ADR-0118/0119/0120 semantics, no knowledge/governance redefinition, no storage products/databases/protocols/languages, Representation ≠ Meaning preserved, no claim over schema/governance/distributed-fabric work); and the anti-pattern set Aggregate As Knowledge, Aggregate As Authority, Aggregate As Ranking Surface, Aggregate As Lifecycle State, Aggregate As Preservation Record, Aggregate As Truth Source</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - ECOS-F Architecture Authority Directive — Post-ADR-0138 Architecture Completion Phase (2026-11-12) — places CAND-0121 in the priority architecture set with the objective of completing the relationship architecture family: ASSERT-01-REL elaboration, aggregate ownership, aggregate maintenance model, and closure of F12-OQ2, without technology selection</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - Register Reconciliation Act 2026-01 (ECOS-F Architecture Authority) — reconciliation act; serial single-candidate commissioning; the register state this candidate composes against is post-reconciliation</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md` (ratified root — RegistryHub owns canonical definitions; Lattice owns knowledge incl. Persistence and Archival for knowledge artefacts; Synaptic owns meaning between knowledge and relationship stewardship; Governance determines acceptance — aggregate stewardship composes with the Synaptic seam and creates no new authority)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `docs/adr/ADR-0116-knowledge-assertion-model.md` (ratified — Assertions are canonical knowledge with canonical identity; aggregates attached to participant artefacts grant no ownership of and no semantic authority over participant content)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `docs/adr/ADR-0118-relationship-model.md` (ratified — Relationships are independent first-class artefacts with fabric-scoped identity, Determination 1; polymorphic participants referenced never embedded, Determination 2; the sixteen-field responsibility table as the normative record structure, Determination 8; Determination 10&#39;s persistence bounding of A.6 and its reservation of materialisation strategy to CAND-0121)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>     - `docs/adr/ADR-0119-relationship-vocabulary.md` (ratified — Registry Owns Meaning; one canonical entry per meaning; lenses own preference — aggregate metadata is never a preference, weighting or meaning surface)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>     - `docs/adr/ADR-0120-relationship-storage-representation.md` (ratified — the foundational record for this candidate: Determination 7 ratifies Relationship Aggregates as derived, non-authoritative, rebuildable operational structures; the rebuildability invariant resolving F3-OQ10; the restore-last snapshot posture; the no-conceptual-alteration rule; the bounded update coupling with canonical-writes-succeed-independently and convergence-by-rebuild; Determination 8&#39;s storage invariants (independent addressability, participant reference integrity, content-independent traversal, vocabulary reference integrity); Determination 9&#39;s Representation-Is-Not-Semantics boundary; this record elaborates the aggregate model on that foundation and redefines none of it)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>     - `docs/adr/ADR-0122-engram-model.md` (ratified — Engram = What Is Understood; regenerated ≠ identical; the ADR-0137 Determination 9 drift-detection discipline is engram-scoped — aggregate staleness is an operational integrity condition, never engram-grade semantic drift)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>     - `docs/adr/ADR-0125-collection-model.md` (ratified — Collection = Scope And Purpose; aggregates are never collections and hold no membership semantics)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     - `docs/adr/ADR-0126-discovery-model.md` (ratified — Discovery = Candidate Knowledge Construction; canonical pipeline, monotonic narrowing, fail-closed; discovery consumes canonical record surfaces — aggregate-mediated traversal is an acceleration of ratified surfaces, never a pipeline stage)</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>     - `docs/adr/ADR-0128-discovery-ranking-strategy-model.md` (ratified — the nine read-only ranking input surfaces with the no-tenth-surface rule; Ranking Position = Ordering Fact; aggregate presence, staleness or posture is never a ranking input and no surface is created herein)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>     - `docs/adr/ADR-0131-discovery-analytics-model.md` (ratified — the source-anchoring rule: every observation resolves to a ratified record surface and an observation with no ratified source surface is not recorded; aggregates are not observation source surfaces; DA-FC1 stands)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>     - `docs/adr/ADR-0133-visibility-model.md` (ratified — visibility evaluated at access over governed determinations; aggregate material is visibility-bound like all derived material and no visibility exemption is created herein)</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>     - `docs/adr/ADR-0136-knowledge-lifecycle-and-storage-tiering.md` (ratified — Determination 3 classifies materialised forms as ephemeral and derived state that may be discarded and reconstructed, naming ADR-0120 as the basis; Determination 2&#39;s five storage tiers with tier transitions changing operational treatment and never truth; Determination 8&#39;s recovery-state doctrine — recorded state = authoritative state, the never-recomputes list, and regeneration recorded as regeneration; Determination 9&#39;s retention doctrine — deletion exceptional, governance-authorised, dark-recorded; Determination 10&#39;s scale doctrine — relationship aggregates as materialised forms for direct retrieval, with first-class status recorded as F12-OQ2&#39;s open concern owned by the ADR-0120/CAND-0121 record family and dispositioned there; Determination 11&#39;s governance-bound-transition doctrine — acts changing no governance state are operational acts requiring no governance approval; Determination 12&#39;s successor contract)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>     - `docs/adr/ADR-0137-preservation-snapshot-backup-and-recovery.md` (ratified — Determination 3&#39;s six-layer snapshot model with Snapshot ≠ Authoritative State and archived content excluded by reference; Determination 4&#39;s verification gates with unverified backup ≠ recovery input; Determination 5&#39;s restoration ordering Assertions → Relationships → Collections → Engrams → Governance → Exchange State → Operational with the never-recomputes constraints verbatim, partial recovery failing closed and no layer synthesised to fill a gap; Determination 6&#39;s archive participation five-surface exclusion; Determination 10&#39;s retention enforcement failing closed with silence retains; the record&#39;s open-item posture — F12-OQ2 stands with the ADR-0120/CAND-0121 record family; Determination 12&#39;s successor contracts and boundary preservation record)</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>     - `docs/adr/ADR-0138-operational-governance-and-knowledge-health.md` (ratified — Determination 1&#39;s health identity: health indicators derive exclusively from ratified record surfaces under source-anchoring and an indicator with no ratified source surface is not computed; Determination 5&#39;s preservation-health negations — Not A Verification Act, Not A Recovery Act, Not An Enforcement Act, Not A Preservation Semantics Author; this record creates no health indicators and no metrics)</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>     - `.fugue/work/adr-extraction/ECOS-F-01-adr-candidate-register.md` (CAND-0121 entry — settled principle: aggregates are operational, not conceptual; materialisation strategy Open (F3-OQ10, F12-OQ2) with &quot;the materialisation decision is reserved for this ADR&quot;; source: Addendum B Relationship Aggregates, F:3.13, F:3.14, operational-model §10 F:12.9, knowledge-ontology §10 Relationship Stewardship; the open-question routing at register line 334 — relationship aggregate materialisation status (F12-OQ2) → CAND-0121)</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>     - `.fugue/work/adr-extraction/ECOS-F-02-adr-clustering.md` (Relationship ADR family — ADR-0118 core model, ADR-0119 vocabulary, CAND-0121 storage; keep-independent ruling)</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>     - `.fugue/work/adr-extraction/ECOS-F-03-adr-dependency-graph.md` (CAND-0121 optional track; depends on 0119; persistence treatment from the Operations family noted as beneficial)</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>     - `.fugue/work/adr-extraction/ECOS-F-04-adr-authoring-backlog.md` (sequencing note 1 — later-Wave operational concepts consumed at concept grade until ratified)</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>     - `.fugue/work/adr-extraction/ECOS-F-05-architectural-understanding-review.md` (review record; provisional-position calibrations)</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>     - ECOS-F Lattice Implementation Feasibility Report (post-ADR-0138, 2026-11-12) — implementation-readiness assessment; finds ASSERT-01-REL &quot;named but unelaborated&quot; with the aggregate model detail (F12-OQ2 → CAND-0121) the highest-value standalone authoring gap in the relationship layer; classifies F12-OQ2 Moderate with CAND-0121 as owning candidate and CAND-0121 authoring as its closure dependency</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>     - `.fugue/work/adr-candidates/CAND-0121-relationship-storage-representation.md` (historical working record — the first authoring of this register entry, quality-reviewed 48/50 and ratified as ADR-0120 on 2026-11-11; retained as history; its Determination 7 is the ratified foundation this record elaborates; this record does not amend, supersede or reopen it)</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/synaptic-model.md` (F:3 — §2 ownership split incl. Synaptic maintaining meaning and Lattice maintaining knowledge; Addendum B Relationship Aggregates — Status &quot;Operational Model, Introduced F:12 Operational Model&quot;; Purpose — an operational representation of relationship participation for a Knowledge Artefact improving lookup, traversal, recovery and scale without altering the conceptual model; Example ASSERT-01 → ASSERT-01-REL; Candidate Structure — Aggregate Id, Linked Artefact Id, Outgoing Relationships, Incoming Relationships, Aggregate Metadata, Last Rebuilt; Principle — Relationships remain independent first-class artefacts, aggregates are operational stewardship structures maintained by Synaptic; Operational Behaviour — Relationship Creation → Update Source Aggregate → Update Destination Aggregate; F:3.13 — aggregates may be maintained as operational optimisation structures and do not replace Relationships as first-class Synaptic artefacts; F:3.14 — relationship stewardship and relationship storage representation are independent concerns; F3-OQ10 Relationship Aggregate Materialisation — persisted / rebuilt / cached / snapshot included; §13 fabric-spanning relationship identity. Unratified corpus, consumed by reference and never ratified or redefined herein)</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/operational-model.md` (F:12 — §4/F:12.3 persistence tiers and the consequence-of-loss principle; §6/F:12.5 snapshot model Relationship layer; §9/F:12.8 hierarchical restoration sequence; §10/F:12.9 scale model — relationship aggregates as implementation-provided participation indexes for direct retrieval; F:12.11 valid and invalid optimisations; the F12-OQ2 register text — should relationship aggregates become First-Class Artefacts, Materialised Views or Operational Optimisations. Unratified corpus, consumed by reference and never ratified or redefined herein)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md` (F:1 §10 — storage/retrieval model is an implementation concern; aggregates do not alter the conceptual model; Relationships remain first-class regardless of storage representation; emergent relationships may not be explicitly stated anywhere. Unratified corpus, consumed by reference and never ratified or redefined herein)</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/distributed-fabric-model.md` (F:10 — relationships traverse node boundaries; distribution semantics for aggregate instances remain DF territory, consumed read-only. Unratified corpus, consumed by reference and never ratified or redefined herein)</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> The listed references constitute the evidence basis.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> Numbering Note (authority-recorded): the register&#39;s reserved CAND-0121</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> entry has been completed in two stages — its first authoring ratified as</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ADR-0120 (Relationship Storage Representation, 2026-11-11) and this</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> record, its completion authoring, ratified as ADR-0139 (2026-11-12).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> The successor labels CAND-0149 (Governance Framework Implementation</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> Form) and CAND-0150 (Canonical Lattice Object Schema) are the working</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> labels of the Post-ADR-0138 Architecture Completion Phase; their</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> register assignments shall be recorded at the next Register</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> Reconciliation Act, which shall also record F12-OQ2 = Resolved and</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> Closed (lineage ADR-0120, ADR-0139) and Relationship Family = Complete</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> (ADR-0118, ADR-0119, ADR-0120, ADR-0139) per the disposition act&#39;s</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> register directions.</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> # ADR-0139 — Relationship Storage Representation and Aggregates</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ## Status</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> **Ratified** — Accepted by the ECOS-F Architecture Authority on</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 2026-11-12 (Disposition Outcome: ACCEPTED; ADR Status: RATIFIED;</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Promotion Status: AUTHORISED as ADR-0139; Effective Date: 2026-11-12).</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> Promoted from</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> `.fugue/work/adr-candidates/CAND-0121-relationship-aggregates.md`</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> per the promotion authorisation. The quality review recorded no Critical</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> findings, no Major findings and three Minor findings (F-1</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> successor-contract numbering labels, F-2 regeneration-record wording</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> robustness and F-3 a typographic issue), all dispositioned by the</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> authority as Administrative or Editorial with no architectural impact:</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> F-2 and F-3 were resolved at promotion by applying the quality review&#39;s</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> recorded improvement paths as editorial, non-architectural</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> clarifications (Determination 8&#39;s regeneration-recording clause and the</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> Costs-section typo), and F-1 is recorded for discharge at the next</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> Register Reconciliation Act (see the Numbering Note). The readiness</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> determination recorded readiness findings RD-01…RD-08 all READY with</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> READINESS STATUS READY and promotion target ADR-0139 confirmed as the</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> next free corpus identifier. With this record&#39;s ratification the</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> relationship family completes — ADR-0118 (semantics), ADR-0119</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> (vocabulary), ADR-0120 (storage representation) and this record (the</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> aggregate model) — and F12-OQ2 stands Resolved and Closed upon</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> ratification, with recording directed to the next Register</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> Reconciliation Act.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> **Numbering lineage.** CAND-0121 is the register&#39;s reserved entry for the</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> relationship storage-and-aggregates scope. Its first authoring was ratified</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> and promoted as ADR-0120 (Relationship Storage Representation) on 2026-11-11,</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> discharging the entry&#39;s storage-representation scope: the relationship record</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> representation, the vocabulary reference model, alias representation, registry</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> representation, persistence and historical integrity, and the aggregate</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> classification with the rebuildability invariant (ADR-0120 Determination 7).</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> The register retains CAND-0121 for the entry&#39;s remaining scope — the complete</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> relationship aggregate model — which ADR-0136 Determination 10 and ADR-0137</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> both record as standing with the ADR-0120/CAND-0121 record family. This</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> record is that completion. It elaborates the aggregate model on ADR-0120&#39;s</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> ratified foundation without amending, redefining or reopening any part of</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> ADR-0120, ADR-0118 or ADR-0119; it dispositions F12-OQ2 explicitly; and it</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> completes the relationship architecture family upon this record&#39;s</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> ratification.</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> The record consumes ADR-0115 through ADR-0138 unchanged; it answers</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> commission questions CQ-01…CQ-10 within authority boundaries AB-01…AB-05;</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> it selects no storage product, database, protocol or programming language;</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> and Representation ≠ Meaning (ADR-0120 Determination 9) is preserved</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> structurally throughout.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> ## Context</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> </span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> The relationship family is partly ratified:</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> </span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> ```text</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> ADR-0118    Relationship Model                — what Relationships are</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> ADR-0119    Relationship Vocabulary           — what Relationships mean</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ADR-0120    Relationship Storage</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>             Representation                    — how they are represented</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> ```</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> ADR-0120 ratifies relationship storage as representation subordinated to</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> ratified semantics, and its Determination 7 fixes the aggregate baseline:</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> ```text</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> Relationship Aggregates are derived, non-authoritative,</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> rebuildable operational structures.</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> the rebuildability invariant     an aggregate must be fully</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>                                  reconstructible from canonical</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>                                  relationship records at any time</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> materialisation                  may be persisted, cached, snapshotted,</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>                                  rebuilt on demand, or any combination —</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>                                  the choice is operational and may vary</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>                                  by deployment</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> snapshot posture                 aggregates restore last, after the</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>                                  Operational tier, or are rebuilt from</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>                                  restored canonical records; never a</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>                                  restoration dependency of canonical</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>                                  content</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> update coupling                  aggregate update failure never fails</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>                                  or rolls back canonical relationship</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>                                  persistence; aggregates converge by</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>                                  rebuild</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> ```</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> The lifecycle and preservation corpus has since been ratified. ADR-0136</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> Determination 3 classifies materialised forms — naming ADR-0120 — as</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> ephemeral and derived state that may be discarded and reconstructed, and its</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> Determination 10 records that the aggregates&#39; first-class status remains</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> F12-OQ2&#39;s open concern, owned by the ADR-0120/CAND-0121 record family and</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> dispositioned there. ADR-0137 ratifies the restoration ordering, the</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> never-recomputes constraints and the regeneration-recording discipline, and</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> records that F12-OQ2 stands with this record family. ADR-0138 ratifies the</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> health and observation disciplines whose source-anchoring bounds what may be</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> observed about aggregate posture.</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> The Shared Understanding supplies the aggregate substrate at working-model</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> grade (Addendum B, F:3.13, F:3.14, F3-OQ10, F:12.9): a candidate structure of</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> six fields, an operational update behaviour (Relationship Creation → Update</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> Source Aggregate → Update Destination Aggregate), the principle that</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> aggregates never replace first-class Relationships, and an unresolved</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> materialisation and classification question routed here.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> What the fabric lacks is the aggregate model itself. The corpus names the</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> pattern — `ASSERT-01-REL` as a per-artefact participation index — but no</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> ratified record states what an aggregate is at identity grade, who owns each</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> aggregate lifecycle act, what structure is canonical, what integrity</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> invariants bind it, whether and how it participates in discovery and</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> observation, how it composes with lifecycle, preservation, recovery and</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> regeneration doctrine, or what its ratification does to F12-OQ2. The</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> implementation-feasibility assessment records the consequence: ASSERT-01-REL</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> is named but unelaborated, and every implementation must improvise the</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> aggregate&#39;s identity, integrity and participation rules.</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> The problem is therefore not what Relationships are — ADR-0118 — or what they</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> mean — ADR-0119 — or how they are represented — ADR-0120 — but **how the</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> aggregate model completes the relationship family without aggregates ever</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> becoming knowledge, authority, ranking surfaces, lifecycle states,</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> preservation records or truth**.</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> </span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> ## Problem Statement</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> The ratified relationship family has no ratified aggregate model. Consequently:</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 1. The aggregate&#39;s architectural identity is unrecorded at model grade: the</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>    corpus fixes derived and non-authoritative (ADR-0120 Determination 7) but</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>    does not state what an aggregate is as a construct — knowledge, derived</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>    material, storage construct or observation construct — nor preserve the</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>    Relationship ≠ Aggregate separation as a named structural rule.</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 2. Aggregate ownership is unelaborated: ADR-0120 assigns stewardship to</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>    Synaptic as an operational concern, but creation, maintenance, rebuild and</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>    retirement ownership boundaries are unrecorded, and their composition with</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>    the ADR-0115 stewardship seams and ADR-0136&#39;s governance-bound-transition</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>    doctrine is unstated.</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 3. No canonical aggregate structure exists: the Addendum B candidate</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>    structure (Aggregate Id, Linked Artefact Id, Outgoing Relationships,</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>    Incoming Relationships, Aggregate Metadata, Last Rebuilt) is a working</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>    model; its field responsibilities, reference discipline and staleness</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>    marker semantics are unratified, so implementations cannot represent</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>    aggregates consistently and the Canonical Lattice Object Schema candidate</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>    has no aggregate contract to consume.</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 4. Aggregate lifecycle behaviour is undefined: whether aggregates can be</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>    rebuilt, preserved, archived or deleted, and with which authority, is</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>    unrecorded — and the boundary between operational aggregate acts and</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>    governance-bound lifecycle acts is unstated.</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 5. Materialisation treatments lack a model: the rebuildability invariant</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>    permits every strategy, but the treatments themselves — persisted, cached,</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>    snapshotted, rebuilt — are unenumerated at doctrine grade, and the</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>    relationship between materialisation and meaning is carried only by</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>    ADR-0120&#39;s general representation boundary.</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 6. Aggregate integrity is unbounded: derivation determinism, reference</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>    integrity, conflict resolution when aggregate and canonical records</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>    diverge, completeness posture, staleness detection and convergence</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>    discipline are unrecorded.</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 7. Participation boundaries are unstated: whether aggregate-mediated</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>    traversal may affect discovery outcomes, ranking inputs, understanding or</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>    observation is unrecorded, and the no-tenth-surface rule (ADR-0128) and</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>    source-anchoring rule (ADR-0131) have no aggregate-side application.</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 8. The F12-OQ2 disposition is incomplete: the first-class-status dimension</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>    was architecturally fixed by ADR-0120 Determination 7, but the register</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>    question — first-class artefacts, materialised views or operational</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>    optimisations — has no recorded closure, and no record owns its</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>    completion.</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> The problem is bounded: every concern above composes with ratified doctrine</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> and none of it redefines relationship semantics, vocabulary, storage</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> representation, lifecycle, preservation, governance, discovery or health</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> doctrine.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> ## Decision Drivers</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> </span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> - **DD-1 — ADR-0120 Determination 7 is the immutable baseline.** Aggregates</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>   are derived, non-authoritative and rebuildable; the rebuildability</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>   invariant, the restore-last posture, the no-conceptual-alteration rule and</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>   the bounded update coupling are ratified and are elaborated, never</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>   redefined, by this record (AB-01).</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> - **DD-2 — ADR-0136 record classification.** Materialised forms are ephemeral</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>   and derived state, discardable and reconstructable (Determination 3);</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>   uncertainty never resolves toward contract-grade for derived material whose</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>   classification is already ratified; aggregate acts never change governance</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>   state and are operational acts requiring no governance approval</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>   (Determination 11).</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> - **DD-3 — ADR-0136 Determination 10 routes F12-OQ2 here.** The first-class</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>   status of aggregates is &quot;F12-OQ2&#39;s open concern, owned by the</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>   ADR-0120/CAND-0121 record family and dispositioned there, not here&quot; — this</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   record is the disposition venue.</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> - **DD-4 — ADR-0136 Determination 8 / ADR-0137 Determination 5 recovery</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>   doctrine.** Recovery restores recorded state and never recomputes; the</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>   restoration ordering is fixed; no layer is synthesised to fill a gap; and</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>   regeneration of derived material is permitted but recorded as regeneration</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>   — never silent.</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> - **DD-5 — ADR-0137 Determination 10 / ADR-0136 Determination 9 disposal</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>   discipline.** Deletion of knowledge is exceptional, governance-authorised</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>   and dark-recorded; discard of ephemeral and derived state is not knowledge</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>   deletion and must not be conflated with it.</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> - **DD-6 — F:3 Addendum B at working-model grade.** The candidate structure,</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a>   operational behaviour, F:3.13 and F:3.14 findings and F3-OQ10 are consumed</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a>   by reference; where the working model and ratified semantics differ, ratified</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>   semantics govern (the ADR-0120 working-model discipline).</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> - **DD-7 — F:12.9 and F:12.11.** Aggregates are participation indexes</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a>   improving lookup, traversal, recovery and scale; optimisation may reduce</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>   resource consumption but never knowledge integrity, and the invalid</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a>   optimisations (removing provenance, contradictions, relationships,</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>   governance history) are prohibited without exception — aggregate machinery</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>   is never a vehicle for them.</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> - **DD-8 — ADR-0128 and ADR-0131 observation boundaries.** Nine read-only</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>   ranking input surfaces with no tenth surface; source-anchored observation</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>   only; DA-FC1 stands — no aggregate pathway into ranking, admissibility,</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>   strategy definition or governance input exists or may be created here.</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> - **DD-9 — ADR-0138 health boundaries.** Health indicators derive exclusively</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>   from ratified record surfaces; this record creates no health indicators,</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>   metrics or risk constructs.</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> - **DD-10 — Technology neutrality and boundary discipline.** No storage</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>   products, databases, protocols or languages; no claim over schema,</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>   governance-mechanics or distributed-fabric work (AB-03, AB-05); the</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>   relationship family&#39;s independence ruling (F:3.14) is preserved.</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> ## Options Considered</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> </span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> **OC-1 — Aggregates as first-class knowledge artefacts.** Aggregates join</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> Relationships as canonical Synaptic artefacts with their own identity grade,</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> lifecycle state and governance surface. Rejected: contradicts F:3.13,</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> F:1 §10 and ADR-0120 Determination 7; would make an operational index</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> load-bearing for knowledge correctness, force aggregate lifecycle into the</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> governance-bound transition doctrine, and give a derived structure authority</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> over the meaning it merely indexes.</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> </span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> **OC-2 — One mandated materialisation strategy.** Doctrine picks a single</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> treatment — for example always-persisted or always-rebuilt — and mandates it</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> for all estates. Rejected: ADR-0120 Determination 7 deliberately makes the</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> materialisation choice operational and deployment-varying; mandating one</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> strategy would ratify an operational deployment decision as architecture,</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> would retroactively narrow the ratified invariant, and would serve no</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> semantic purpose.</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> </span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> **OC-3 — No aggregate doctrine; leave the model entirely to implementation.**</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> Relationship aggregates remain an implementation pattern with no ratified</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> identity, structure, integrity or participation rules. Rejected: leaves</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> F12-OQ2 open indefinitely with no owner beyond the register routing, forces</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> every implementation to improvise identity, integrity and participation</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> rules, denies the Canonical Lattice Object Schema candidate an aggregate</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> contract to consume, and leaves unstated whether aggregates may influence</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> discovery or observation — the highest-risk ambiguity the feasibility</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> assessment identified.</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> </span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> **OC-4 — Aggregates as observation constructs.** Aggregates are treated as</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> health or analytics structures whose posture (staleness, rebuild counts) is</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> their primary purpose. Rejected: inverts the observation boundary —</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> observation consumes ratified record surfaces (ADR-0131, ADR-0138); making</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> the aggregate an observation construct would make aggregate posture</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> semantically load-bearing and would create an unanchored observation source.</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> </span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> **OC-5 — Aggregates as derived materialised forms under ratified invariants</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> (selected).** Aggregates are derived material — operational optimisation</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> structures realised as materialised views over canonical relationship</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> records — with a ratified identity rule, canonical structure, ownership</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> model, lifecycle treatment, materialisation treatments, integrity invariants</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> and participation boundaries, all subordinate to ADR-0118, ADR-0119,</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> ADR-0120 and the lifecycle and preservation corpus, and with F12-OQ2</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> explicitly dispositioned.</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> </span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> ## Decision</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> Relationship Aggregates are **derived materialised forms — operational</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> optimisation structures over canonical relationship records — never</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> first-class artefacts, never authoritative and never semantically</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> load-bearing**. The aggregate model is ratified in ten determinations.</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> </span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> ### Determination 1 — Aggregate Identity And Classification (CQ-01)</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> **A Relationship Aggregate is derived material: an operational</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> optimisation structure maintained over canonical relationship records,</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> realised as a materialised view attached to a participant artefact — it is</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> not knowledge, not governance, not an observation construct, and it can</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> never create authoritative state.**</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> </span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> ```text</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> The classification answer (CQ-01)</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> </span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> First-Class Knowledge    No — aggregates are never knowledge artefacts,</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>                          never canonical, never authoritative and never</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a>                          a storage prerequisite for relationship</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>                          correctness (ADR-0120 Determination 7.1;</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>                          F:3.13; F:1 §10)</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> </span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> Derived Material         Yes — a member of ADR-0136 Determination 3&#39;s</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>                          ephemeral and derived state family (the</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a>                          materialised-forms class), discardable and</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a>                          reconstructable from canonical records at</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a>                          any time</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> </span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> Storage Construct        Its home — the aggregate exists as an</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>                          operational representation and indexing</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>                          construct; it is not a storage tier, not a</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>                          persistence grade and not a record family</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>                          under ADR-0136 Determination 3&#39;s governance</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>                          and operational families</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> </span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> Observation Construct    No — aggregates are not observation records,</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a>                          not observation source surfaces (ADR-0131</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a>                          source-anchoring) and not health indicators</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a>                          (ADR-0138 Determination 1); their posture may</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a>                          be observed only through ratified surfaces,</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>                          never as a semantic source</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> ```</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> </span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> ```text</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> The structural separations</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> </span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> Relationship ≠ Aggregate      structural and permanent — an aggregate is</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>                               attached to a participant artefact and</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>                               indexes relationships; it grants no</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>                               ownership over, and no semantic authority</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>                               on, the participant or the relationships</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>                               indexed (ADR-0120 Determination 7.2)</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> </span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> Aggregate Cannot Create       an aggregate&#39;s creation, maintenance,</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> State                         staleness or absence never creates</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>                               knowledge, governance state, lifecycle</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>                               state, visibility, trust or acceptance —</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a>                               aggregate existence, structure or</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a>                               maintenance never alters the conceptual</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>                               relationship model, participation</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>                               semantics or vocabulary (ADR-0120</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a>                               Determination 7.5)</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> </span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> No Semantic Consequence       aggregate existence, absence, staleness or</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>                               failure has no semantic consequence; an</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a>                               aggregate inconsistency is an operational</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a>                               defect, never a semantic statement</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a>                               (ADR-0120 Determinations 7.5 and 9.5)</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> ```</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> </span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> The `ASSERT-01-REL` form is the canonical example posture: an aggregate</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> bound to the artefact `ASSERT-01` holding that artefact&#39;s relationship</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> participation. The naming convention is an operational convention, not a</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> semantic identity rule; estates may name aggregate instances operationally</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> provided the identity discipline in Determination 6 holds.</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> </span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> ### Determination 2 — Aggregate Ownership And Maintenance (CQ-02)</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> </span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> **Synaptic owns aggregate stewardship as an operational concern — creation,</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> maintenance, rebuild and retirement are Synaptic-side operational acts;</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> aggregate stewardship creates no new authority and consumes no</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> governance.**</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> </span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> ```text</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> The ownership model (elaborating ADR-0120 Determination 7.2)</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> </span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> creation             optional and operational — an estate&#39;s Synaptic</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>                      stewardship may create aggregates for any</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>                      participant artefact or none; aggregate absence is</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>                      never a defect of knowledge and never blocks any</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>                      canonical operation</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> </span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> maintenance          operational — relationship creation and evolution</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a>                      may update source and destination aggregates</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>                      (F:3 Addendum B operational behaviour:</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>                      Relationship Creation → Update Source Aggregate →</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a>                      Update Destination Aggregate); maintenance is</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a>                      best-effort operational behaviour, and aggregate</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>                      update failure never fails or rolls back canonical</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>                      relationship persistence (ADR-0120</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>                      Determination 7.6)</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> </span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> rebuild              operational — rebuild reconstructs an aggregate</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>                      from canonical relationship records at any time;</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>                      rebuild requires no governance authorisation and</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a>                      is the universal convergence mechanism</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a>                      (Determination 6)</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> </span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> retirement           operational — an aggregate may be discarded at any</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>                      time as derived material (Determination 4);</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a>                      retirement is never a knowledge lifecycle event</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> ```</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> </span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> ```text</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> The ownership boundaries</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> </span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> No New Authority     aggregate stewardship composes with the ADR-0115</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>                      seams — Synaptic maintains meaning-stewardship</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>                      surfaces, and aggregates are among them; stewardship</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a>                      of aggregates confers no authority over</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a>                      relationships (ADR-0118), vocabulary (ADR-0119),</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a>                      participants (ADR-0116), knowledge persistence</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>                      (Lattice), preservation (Iceberg) or governance</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>                      (Governance Framework)</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> </span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> No Governance        aggregate acts change no governance state and are</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> Consumed             operational acts requiring no governance approval</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>                      (ADR-0136 Determination 11); governance-gating</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>                      cache maintenance would convert optimisation into</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a>                      governance and is rejected (AR-2)</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> No Storage           storage engines host aggregates; they never own</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> Redefined            aggregate stewardship policy — where storage</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a>                      products provide indexing machinery, its behaviour</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>                      is governed by this record&#39;s invariants, not by</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a>                      product semantics</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> ```</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> </span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> ### Determination 3 — Canonical Aggregate Structure And Representation (CQ-03)</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> </span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> **The canonical aggregate structure is ratified at architectural grade:</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> six field responsibilities elaborated from the Addendum B working model,</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> bound by the ADR-0120 reference discipline — aggregates hold references,</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> never embeddings, and their metadata is operational, never semantic.**</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> </span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> ```text</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> The canonical aggregate structure</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> (elaborated from F:3 Addendum B at working-model grade)</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> </span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> Aggregate Identity          the operational identity of the aggregate</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>                             instance — operational, not semantic;</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>                             derived from and bound to the linked</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a>                             artefact&#39;s identity; grants no semantic</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a>                             authority (Determination 6)</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> </span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> Linked Artefact Reference   the globally resolvable identity of the</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>                             participant artefact this aggregate serves</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a>                             (ADR-0116/ADR-0118 identity discipline;</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a>                             ADR-0120 Determination 8.2 reference form)</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> </span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> Outgoing Relationship</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> References                  the relationship identities originating at</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a>                             the linked artefact — references, never</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>                             embedded records (ADR-0120</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a>                             Determination 8.2)</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> </span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> Incoming Relationship</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> References                  the relationship identities terminating at</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>                             the linked artefact — references, never</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a>                             embedded records; direction is explicit and</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>                             distinguished</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> </span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> Aggregate Metadata          estate-local operational metadata</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a>                             (caching hints, rebuild bookkeeping,</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a>                             operational counters) — never semantic:</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>                             no preference, weighting, meaning or</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>                             governance content (ADR-0119</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>                             Determination 7 via ADR-0120</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>                             Determination 8.5)</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> </span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> Last Rebuilt                the staleness marker — mandatory where an</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>                             aggregate is persisted; records the</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a>                             rebuild point against which staleness is</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a>                             detectable and repairable (ADR-0120</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a>                             Determination 7.3)</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> ```</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> </span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> ```text</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> The representation rules</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> </span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> references never embeddings   aggregate entries hold relationship</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a>                               identities resolvable per ADR-0120</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a>                               Determination 8.1; embedded relationship</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a>                               records or participant content are</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a>                               prohibited (AR-5) — embedding would</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a>                               create dual-authority content and hidden</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a>                               coupling between aggregate and canonical</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>                               state</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> </span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> no completeness claim         the reference sets are operational</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>                               indexes; their content at any moment</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>                               carries no completeness guarantee</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a>                               (Determination 6)</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> </span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> metadata is inert             Aggregate Metadata never participates in</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>                               evaluation, ranking, visibility, trust or</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>                               governance; a metadata value is never a</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a>                               semantic statement</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> </span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> structure is not storage      this structure is a record responsibility</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a>                               model; physical representation, encoding</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a>                               and indexing remain implementation</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>                               concerns (no storage product, database</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a>                               or protocol is selected — AB-03)</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> ```</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> </span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> The Canonical Lattice Object Schema candidate (CAND-0150) consumes this</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> structure as the aggregate artefact-class contract (Determination 10).</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> </span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> ### Determination 4 — Aggregate Lifecycle (CQ-04)</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> </span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> **Aggregates hold no lifecycle state of their own: every aggregate act —</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> creation, maintenance, rebuild, discard — is an operational act on derived</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> material, and no aggregate act is ever a knowledge lifecycle event,</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> a governance-bound transition or a knowledge deletion.**</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> </span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> ```text</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> The four lifecycle questions (CQ-04)</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> </span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> Can aggregates be rebuilt?      Yes — at any time, from canonical</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>                                 relationship records, requiring no</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>                                 governance authorisation; rebuild is the</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a>                                 universal repair and convergence</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>                                 mechanism (ADR-0120 Determination 7.3)</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> </span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> Can aggregates be preserved?    Yes, operationally and optionally —</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a>                                 persistence is a deployment and estate</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a>                                 operational choice (the rebuildability</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a>                                 invariant makes every strategy safe);</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a>                                 persisted aggregates are derived</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a>                                 material under estate operational</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a>                                 policy; aggregates may be included in</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a>                                 snapshots and backups purely as</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a>                                 acceleration (ADR-0120</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a>                                 Determination 7.4); preservation of an</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a>                                 aggregate is never preservation of</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a>                                 knowledge</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> </span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> Can aggregates be archived?     No — archive is a knowledge participation</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a>                                 state (ADR-0136 Determination 9;</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a>                                 ADR-0137 Determination 6): archived</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a>                                 artefacts remain authoritative but exit</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>                                 Discovery, Understanding, Subscriptions,</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a>                                 Re-Evaluation and Participation unless</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>                                 rehydrated; aggregates never carry</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a>                                 archive state, never enter the archive</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>                                 tier as knowledge, never produce archive</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>                                 acts and never produce archive-state</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>                                 semantics; where canonical records touch</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a>                                 archived knowledge, those records persist</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>                                 as recorded and aggregate treatment of</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a>                                 them follows operational policy</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> </span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> Can aggregates be deleted?      Aggregates may be discarded as derived</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a>                                 material — an operational act requiring</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a>                                 no governance authorisation and</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a>                                 producing no Dark Tier record (dark</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a>                                 records record knowledge deletion,</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a>                                 ADR-0136 Determination 9); aggregate</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a>                                 discard never touches canonical</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a>                                 relationship records; deletion of a</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a>                                 canonical relationship remains a</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a>                                 governance-authorised destructive</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a>                                 operation with a dark record, after</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a>                                 which aggregates converge by rebuild</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> ```</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> </span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> ```text</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> The lifecycle boundaries</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> </span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> No lifecycle state             the ADR-0136 six-state knowledge-artefact</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a>                                lifecycle never attaches to aggregates;</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a>                                no lifecycle signal applies to them; no</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a>                                aggregate state is ever Ageing, Decaying,</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a>                                Review, Archive or any other lifecycle</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a>                                state</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> </span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> No governance-bound acts       aggregate acts change no governance state</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a>                                and require no governance approval</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a>                                (ADR-0136 Determination 11)</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> </span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> No knowledge deletion          discarding an aggregate deletes no</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a>                                knowledge; conflating aggregate discard</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a>                                with deletion would misapply the Dark</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a>                                Tier to cache management and is</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a>                                prohibited</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> </span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> Tier posture                   aggregates occupy operational storage</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a>                                across the ADR-0136 storage tiers as</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a>                                operational material; storage-tier</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a>                                transitions of canonical records change</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a>                                aggregate operational treatment and never</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a>                                truth (ADR-0136 Determination 2)</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> ```</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> </span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> ### Determination 5 — Materialisation Treatments (CQ-05)</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> </span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> **Every materialisation treatment is permitted and none is mandated: the</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> rebuildability invariant governs all treatments, and materialisation is</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> representation — it never changes meaning.**</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> </span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> ```text</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> The materialisation treatments (doctrine-grade enumeration</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> of ADR-0120 Determination 7.3&#39;s permitted strategies)</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> </span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> persisted          the aggregate is stored as derived material under</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a>                    estate operational policy; Last Rebuilt mandatory;</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a>                    discard permitted at any time</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> </span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> cached             the aggregate is held in operational cache outside</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a>                    durable storage; loss is a performance event, never</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a>                    a correctness event</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> </span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> snapshotted        the aggregate is included in snapshot or backup</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a>                    packages purely as acceleration (ADR-0120</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a>                    Determination 7.4); snapshot inclusion is never</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a>                    authority and never a recovery dependency of</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a>                    canonical content</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> </span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> rebuilt on demand  no standing aggregate exists; participation views</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a>                    are reconstructed from canonical records when</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a>                    operationally required</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> </span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> hybrid             any combination of the above, varying by artefact,</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a>                    estate or deployment; the treatment may change over</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a>                    time without architectural consequence</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> ```</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> </span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> ```text</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> The materialisation boundaries</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> </span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> Representation ≠ Meaning    materialisation is representation change</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a>                             with no semantic effect (ADR-0120</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a>                             Determination 9.2); switching treatments,</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a>                             re-aggregating or re-indexing never</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a>                             constitutes a relationship lifecycle event,</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a>                             a vocabulary change or a governance act</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> </span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> Operational optimisations   F12-OQ2&#39;s &quot;materialised views&quot; and</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> and materialised views      &quot;operational optimisations&quot; are the same</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> are one answer              architectural answer emphasised differently:</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a>                             aggregates are operational optimisations</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a>                             realised as materialised views over</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a>                             canonical records; &quot;first-class artefacts&quot;</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a>                             is excluded (Determination 1 and</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a>                             Determination 9)</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> </span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> Distribution posture        multiple operational instances of an</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a>                             aggregate may exist (caches, replicas,</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a>                             per-node indexes); each is an instance of</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a>                             the same derived structure and convergence</span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a>                             is by rebuild; replication, membership and</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a>                             placement semantics for aggregate instances</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a>                             are DF-A/DF-B/DF-C territory, consumed</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a>                             read-only (AB-05)</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a> ```</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a> </span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a> ### Determination 6 — Aggregate Integrity (CQ-06)</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> </span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a> **Aggregate integrity is derivation integrity: an aggregate is correct</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a> exactly when it faithfully reflects the canonical relationship records it</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a> derives from — and every integrity property is repairable by rebuild,</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> while canonical records are never repairable by aggregates.**</span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a> </span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a> ```text</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a> The integrity invariants</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a> </span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a> derivation integrity     a rebuild derives the aggregate solely from</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a>                          canonical relationship records; given the same</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a>                          canonical record set, a rebuild produces the</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a>                          same aggregate content modulo representation</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a>                          (rebuild determinism); no aggregate content</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a>                          may originate from any non-canonical source</span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a> </span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a> reference integrity      every entry resolves to a relationship identity</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a>                          per ADR-0120 Determination 8.1; participant</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a>                          references follow ADR-0120 Determination 8.2;</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a>                          unresolvable or dangling entries are</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a>                          operational defects repaired by rebuild —</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a>                          never semantic findings and never grounds for</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a>                          relationship invalidation</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> </span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> non-authority on</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a> conflict                 where aggregate content and canonical records</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a>                          diverge, canonical records govern and the</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a>                          aggregate is stale or defective (ADR-0120</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a>                          Determination 9.1 extended to aggregates); no</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a>                          consumer may resolve a semantic question from</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a>                          aggregate content against canonical records</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a> </span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a> completeness</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a> non-guarantee            an aggregate is never completeness-bearing</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a>                          (ADR-0120 Determination 7.3); absence of an</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a>                          entry is never evidence of the absence of a</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a>                          relationship; consumers may rely on aggregates</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a>                          for operational acceleration only, and any</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a>                          semantic question resolves against canonical</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a>                          records</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> </span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> staleness</span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> detectability            where an aggregate is persisted, Last Rebuilt</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a>                          (or an equivalent recorded marker) is</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a>                          mandatory; staleness must be detectable and is</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a>                          repairable by rebuild (ADR-0120</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a>                          Determination 7.3)</span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> </span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> convergence</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> discipline               divergence resolves by rebuild, never by</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a>                          mutating canonical records to match an</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a>                          aggregate; aggregate maintenance never writes</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a>                          canonical relationship state (ADR-0120</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a>                          Determination 7.6)</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> </span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> operational lineage      rebuild and regeneration acts are recorded</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a>                          wherever they occur, at the estate&#39;s</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a>                          operational record venue (Determination</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a>                          8); aggregate lineage is operational lineage —</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a>                          it is never the contract-grade lineage of</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a>                          knowledge (ADR-0136 Determination 3)</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> ```</span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> </span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a> ### Determination 7 — Aggregate Participation In Discovery And Observation (CQ-07)</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a> </span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a> **Aggregates accelerate ratified surfaces and change nothing else:</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a> aggregate-mediated traversal is an acceleration of traversal over</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> relationship records, outcomes are computed from canonical surfaces, and</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a> no aggregate pathway into ranking, admissibility, understanding,</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a> visibility, governance or analytics source material exists.**</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> </span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> ```text</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> The participation rules</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a> </span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a> discovery acceleration     discovery consumes canonical record surfaces</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a>                            through the ADR-0126 pipeline; aggregate-</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a>                            mediated retrieval is an implementation</span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a>                            acceleration of the ratified traversal</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a>                            surface (ADR-0120 Determination 8.3); an</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a>                            aggregate changes the cost of discovery,</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a>                            never its outcome</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a> </span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a> no new ranking surface     aggregate presence, staleness, posture,</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a>                            density or content is never a ranking input;</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a>                            the ADR-0128 nine read-only input surfaces</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a>                            and the no-tenth-surface rule are consumed</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a>                            verbatim and no surface is created herein</span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a>                            (Aggregate ≠ Hidden Ranking Surface)</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a> </span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> semantic</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> indistinguishability       discovery, understanding and lens outcomes</span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a>                            computed through aggregate-mediated</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a>                            acceleration must be semantically</span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a>                            indistinguishable from outcomes computed</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a>                            through record-mediated traversal; if they</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a>                            differ, the aggregate is defective — the</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a>                            difference is never a semantic statement</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> </span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a> unavailability degrades</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a> performance, never</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a> correctness                aggregate absence, staleness or failure may</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a>                            degrade operational performance; no</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a>                            discovery, understanding, lens, visibility,</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a>                            trust or governance outcome may depend on</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a>                            aggregate state; correctness falls back to</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a>                            canonical traversal</span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> </span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> not an observation source  aggregates are not observation source</span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a>                            surfaces: ADR-0131&#39;s source-anchoring rule</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a>                            and ADR-0138 Determination 1&#39;s health</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a>                            source-anchoring are consumed verbatim —</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a>                            observation and health derive only from</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a>                            ratified record surfaces and recorded act</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a>                            records (Determination 8), never from</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a>                            aggregates as semantic sources; DA-FC1</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a>                            stands</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a> </span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a> no hidden participation    no aggregate pathway into admissibility,</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a>                            acceptance, visibility, trust, re-evaluation</span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a>                            triggers or governance input exists or may</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a>                            be created by this record (ADR-0128,</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a>                            ADR-0131, ADR-0132, ADR-0133, ADR-0134)</span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a> ```</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a> </span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a> ### Determination 8 — Preservation, Recovery And Regeneration Composition (CQ-08)</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a> </span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a> **Aggregates compose with preservation and recovery as pure acceleration:</span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> they ride in snapshots and backups without ever being recovery inputs for</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a> canonical state, restore last, are rebuilt rather than awaited, and every</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a> regeneration is recorded — while the never-recomputes prohibitions remain</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a> exactly as ratified, because aggregate rebuild recomputes nothing the</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a> corpus assigns to knowledge or governance doctrine.**</span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a> </span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a> ```text</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a> The composition rules</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a> </span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a> snapshot participation     aggregates may be included in the snapshot</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a>                            and backup machinery purely as acceleration</span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a>                            (ADR-0120 Determination 7.4); Snapshot ≠</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a>                            Authoritative State holds for aggregate</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a>                            content exactly as for any layer content,</span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a>                            and archived content is excluded by</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a>                            reference (ADR-0137 Determination 3)</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a> </span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a> not a recovery input       aggregate material inside a backup or</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a>                            snapshot package is never a recovery input</span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a>                            for canonical state; canonical restoration</span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a>                            comes from the canonical layers; unverified</span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a>                            backup ≠ recovery input applies to aggregate</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a>                            content a fortiori (ADR-0137</span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a>                            Determinations 4 and 5)</span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a> </span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a> restore last               in recovery, aggregates restore last — after</span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a>                            the Operational tier in the ratified</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a>                            restoration ordering — or are rebuilt from</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a>                            restored canonical records; they are never a</span>
+<span id="L851"><a href="#L851" aria-label="Line 851">851</a>                            restoration dependency of canonical content</span>
+<span id="L852"><a href="#L852" aria-label="Line 852">852</a>                            (ADR-0120 Determination 7.4)</span>
+<span id="L853"><a href="#L853" aria-label="Line 853">853</a> </span>
+<span id="L854"><a href="#L854" aria-label="Line 854">854</a> no gap-filling             partial recovery fails closed for canonical</span>
+<span id="L855"><a href="#L855" aria-label="Line 855">855</a>                            layers, and no aggregate may synthesise,</span>
+<span id="L856"><a href="#L856" aria-label="Line 856">856</a>                            bridge or mask a canonical gap: recovery</span>
+<span id="L857"><a href="#L857" aria-label="Line 857">857</a>                            never substitutes derived reconstruction for</span>
+<span id="L858"><a href="#L858" aria-label="Line 858">858</a>                            recorded state (ADR-0137 Determination 5 —</span>
+<span id="L859"><a href="#L859" aria-label="Line 859">859</a>                            no layer is synthesised to fill a gap)</span>
+<span id="L860"><a href="#L860" aria-label="Line 860">860</a> </span>
+<span id="L861"><a href="#L861" aria-label="Line 861">861</a> regeneration is recorded   post-recovery aggregate rebuild, and any</span>
+<span id="L862"><a href="#L862" aria-label="Line 862">862</a>                            rebuild that replaces prior aggregate state,</span>
+<span id="L863"><a href="#L863" aria-label="Line 863">863</a>                            is regeneration of derived material and is</span>
+<span id="L864"><a href="#L864" aria-label="Line 864">864</a>                            recorded as regeneration — recording is</span>
+<span id="L865"><a href="#L865" aria-label="Line 865">865</a>                            mandatory wherever a regeneration act occurs,</span>
+<span id="L866"><a href="#L866" aria-label="Line 866">866</a>                            at the estate&#39;s regeneration-record venue —</span>
+<span id="L867"><a href="#L867" aria-label="Line 867">867</a>                            never silent</span>
+<span id="L868"><a href="#L868" aria-label="Line 868">868</a>                            (ADR-0136 Determination 8; ADR-0137</span>
+<span id="L869"><a href="#L869" aria-label="Line 869">869</a>                            Determination 5)</span>
+<span id="L870"><a href="#L870" aria-label="Line 870">870</a> </span>
+<span id="L871"><a href="#L871" aria-label="Line 871">871</a> retention posture          persisted aggregates are derived material</span>
+<span id="L872"><a href="#L872" aria-label="Line 872">872</a>                            under estate operational policy; their</span>
+<span id="L873"><a href="#L873" aria-label="Line 873">873</a>                            disposal is operational (Determination 4)</span>
+<span id="L874"><a href="#L874" aria-label="Line 874">874</a>                            and never a governance act; they never enter</span>
+<span id="L875"><a href="#L875" aria-label="Line 875">875</a>                            the Dark Tier; the ADR-0137 Determination 10</span>
+<span id="L876"><a href="#L876" aria-label="Line 876">876</a>                            enforcement machinery is consumed unchanged</span>
+<span id="L877"><a href="#L877" aria-label="Line 877">877</a> ```</span>
+<span id="L878"><a href="#L878" aria-label="Line 878">878</a> </span>
+<span id="L879"><a href="#L879" aria-label="Line 879">879</a> ```text</span>
+<span id="L880"><a href="#L880" aria-label="Line 880">880</a> The recomputation boundary (CQ-08 special verification)</span>
+<span id="L881"><a href="#L881" aria-label="Line 881">881</a> </span>
+<span id="L882"><a href="#L882" aria-label="Line 882">882</a> Aggregate Recovery ≠</span>
+<span id="L883"><a href="#L883" aria-label="Line 883">883</a> Aggregate Recomputation    the ADR-0136/ADR-0137 never-recomputes</span>
+<span id="L884"><a href="#L884" aria-label="Line 884">884</a>                            prohibitions govern knowledge, governance,</span>
+<span id="L885"><a href="#L885" aria-label="Line 885">885</a>                            status, visibility, acceptance, trust and</span>
+<span id="L886"><a href="#L886" aria-label="Line 886">886</a>                            truth state — recovery never re-derives what</span>
+<span id="L887"><a href="#L887" aria-label="Line 887">887</a>                            the corpus assigns to doctrine; aggregate</span>
+<span id="L888"><a href="#L888" aria-label="Line 888">888</a>                            rebuild is categorically different: it</span>
+<span id="L889"><a href="#L889" aria-label="Line 889">889</a>                            reconstructs a derived structure from</span>
+<span id="L890"><a href="#L890" aria-label="Line 890">890</a>                            canonical records, which is exactly the</span>
+<span id="L891"><a href="#L891" aria-label="Line 891">891</a>                            permitted reconstruction of ephemeral and</span>
+<span id="L892"><a href="#L892" aria-label="Line 892">892</a>                            derived state (ADR-0136 Determination 3) —</span>
+<span id="L893"><a href="#L893" aria-label="Line 893">893</a>                            aggregate rebuild recomputes nothing the</span>
+<span id="L894"><a href="#L894" aria-label="Line 894">894</a>                            corpus assigns to governance or knowledge</span>
+<span id="L895"><a href="#L895" aria-label="Line 895">895</a>                            doctrine, and no prohibition is narrowed or</span>
+<span id="L896"><a href="#L896" aria-label="Line 896">896</a>                            extended</span>
+<span id="L897"><a href="#L897" aria-label="Line 897">897</a> </span>
+<span id="L898"><a href="#L898" aria-label="Line 898">898</a> staleness is not drift     aggregate staleness is an operational</span>
+<span id="L899"><a href="#L899" aria-label="Line 899">899</a>                            integrity condition (Determination 6); it is</span>
+<span id="L900"><a href="#L900" aria-label="Line 900">900</a>                            never engram-grade semantic drift — the</span>
+<span id="L901"><a href="#L901" aria-label="Line 901">901</a>                            ADR-0137 Determination 9 drift-detection</span>
+<span id="L902"><a href="#L902" aria-label="Line 902">902</a>                            discipline remains engram-scoped (ADR-0122:</span>
+<span id="L903"><a href="#L903" aria-label="Line 903">903</a>                            regenerated ≠ identical applies to</span>
+<span id="L904"><a href="#L904" aria-label="Line 904">904</a>                            understanding, and an aggregate rebuilt from</span>
+<span id="L905"><a href="#L905" aria-label="Line 905">905</a>                            the same canonical record set is determinate,</span>
+<span id="L906"><a href="#L906" aria-label="Line 906">906</a>                            Determination 6)</span>
+<span id="L907"><a href="#L907" aria-label="Line 907">907</a> </span>
+<span id="L908"><a href="#L908" aria-label="Line 908">908</a> no drift doctrine here     this record creates no drift-detection</span>
+<span id="L909"><a href="#L909" aria-label="Line 909">909</a>                            mechanics, no drift-observation records and</span>
+<span id="L910"><a href="#L910" aria-label="Line 910">910</a>                            no drift-observation consumption — all such</span>
+<span id="L911"><a href="#L911" aria-label="Line 911">911</a>                            doctrine remains ADR-0137&#39;s and ADR-0138&#39;s</span>
+<span id="L912"><a href="#L912" aria-label="Line 912">912</a> ```</span>
+<span id="L913"><a href="#L913" aria-label="Line 913">913</a> </span>
+<span id="L914"><a href="#L914" aria-label="Line 914">914</a> ### Determination 9 — F12-OQ2 Disposition (CQ-09)</span>
+<span id="L915"><a href="#L915" aria-label="Line 915">915</a> </span>
+<span id="L916"><a href="#L916" aria-label="Line 916">916</a> **F12-OQ2 is resolved: Relationship Aggregates are operational</span>
+<span id="L917"><a href="#L917" aria-label="Line 917">917</a> optimisations realised as derived materialised views over canonical</span>
+<span id="L918"><a href="#L918" aria-label="Line 918">918</a> relationship records — never first-class artefacts. The classification</span>
+<span id="L919"><a href="#L919" aria-label="Line 919">919</a> dimension was architecturally fixed by ADR-0120 Determination 7; this</span>
+<span id="L920"><a href="#L920" aria-label="Line 920">920</a> record completes the aggregate model and, upon ratification, closes the</span>
+<span id="L921"><a href="#L921" aria-label="Line 921">921</a> question. No portion remains open, and nothing is silently closed.**</span>
+<span id="L922"><a href="#L922" aria-label="Line 922">922</a> </span>
+<span id="L923"><a href="#L923" aria-label="Line 923">923</a> ```text</span>
+<span id="L924"><a href="#L924" aria-label="Line 924">924</a> The disposition lineage</span>
+<span id="L925"><a href="#L925" aria-label="Line 925">925</a> </span>
+<span id="L926"><a href="#L926" aria-label="Line 926">926</a> F12-OQ2 (posed)            should relationship aggregates become</span>
+<span id="L927"><a href="#L927" aria-label="Line 927">927</a>                            First-Class Artefacts, Materialised Views</span>
+<span id="L928"><a href="#L928" aria-label="Line 928">928</a>                            or Operational Optimisations?</span>
+<span id="L929"><a href="#L929" aria-label="Line 929">929</a>                            (operational-model.md register; routed to</span>
+<span id="L930"><a href="#L930" aria-label="Line 930">930</a>                            CAND-0121 by ECOS-F-01 and by ADR-0136</span>
+<span id="L931"><a href="#L931" aria-label="Line 931">931</a>                            Determination 10)</span>
+<span id="L932"><a href="#L932" aria-label="Line 932">932</a> </span>
+<span id="L933"><a href="#L933" aria-label="Line 933">933</a> classification dimension   architecturally fixed by ADR-0120</span>
+<span id="L934"><a href="#L934" aria-label="Line 934">934</a>                            Determination 7 — derived,</span>
+<span id="L935"><a href="#L935" aria-label="Line 935">935</a>                            non-authoritative, rebuildable; never</span>
+<span id="L936"><a href="#L936" aria-label="Line 936">936</a>                            first-class (F:3.13, F:1 §10)</span>
+<span id="L937"><a href="#L937" aria-label="Line 937">937</a> </span>
+<span id="L938"><a href="#L938" aria-label="Line 938">938</a> model completion           ratified by this record — identity and</span>
+<span id="L939"><a href="#L939" aria-label="Line 939">939</a>                            classification (Determination 1), ownership</span>
+<span id="L940"><a href="#L940" aria-label="Line 940">940</a>                            and maintenance (Determination 2), canonical</span>
+<span id="L941"><a href="#L941" aria-label="Line 941">941</a>                            structure (Determination 3), lifecycle</span>
+<span id="L942"><a href="#L942" aria-label="Line 942">942</a>                            (Determination 4), materialisation</span>
+<span id="L943"><a href="#L943" aria-label="Line 943">943</a>                            treatments (Determination 5), integrity</span>
+<span id="L944"><a href="#L944" aria-label="Line 944">944</a>                            (Determination 6), participation boundaries</span>
+<span id="L945"><a href="#L945" aria-label="Line 945">945</a>                            (Determination 7), preservation and recovery</span>
+<span id="L946"><a href="#L946" aria-label="Line 946">946</a>                            composition (Determination 8)</span>
+<span id="L947"><a href="#L947" aria-label="Line 947">947</a> </span>
+<span id="L948"><a href="#L948" aria-label="Line 948">948</a> disposition                RESOLVED — upon ratification, F12-OQ2</span>
+<span id="L949"><a href="#L949" aria-label="Line 949">949</a>                            stands Resolved and Closed: aggregates are</span>
+<span id="L950"><a href="#L950" aria-label="Line 950">950</a>                            operational optimisations realised as</span>
+<span id="L951"><a href="#L951" aria-label="Line 951">951</a>                            materialised views; the first-class-artefact</span>
+<span id="L952"><a href="#L952" aria-label="Line 952">952</a>                            option is excluded; no residual portion is</span>
+<span id="L953"><a href="#L953" aria-label="Line 953">953</a>                            deferred, and no successor may reopen the</span>
+<span id="L954"><a href="#L954" aria-label="Line 954">954</a>                            classification without amending ADR-0120 or</span>
+<span id="L955"><a href="#L955" aria-label="Line 955">955</a>                            this record</span>
+<span id="L956"><a href="#L956" aria-label="Line 956">956</a> </span>
+<span id="L957"><a href="#L957" aria-label="Line 957">957</a> F3-OQ10 (materialisation   stands Resolved by ADR-0120</span>
+<span id="L958"><a href="#L958" aria-label="Line 958">958</a> strategy)                  Determination 7 (the rebuildability</span>
+<span id="L959"><a href="#L959" aria-label="Line 959">959</a>                            invariant makes the strategy operational</span>
+<span id="L960"><a href="#L960" aria-label="Line 960">960</a>                            and semantically inert); restated, not</span>
+<span id="L961"><a href="#L961" aria-label="Line 961">961</a>                            reopened, by Determination 5</span>
+<span id="L962"><a href="#L962" aria-label="Line 962">962</a> ```</span>
+<span id="L963"><a href="#L963" aria-label="Line 963">963</a> </span>
+<span id="L964"><a href="#L964" aria-label="Line 964">964</a> ```text</span>
+<span id="L965"><a href="#L965" aria-label="Line 965">965</a> The register posture</span>
+<span id="L966"><a href="#L966" aria-label="Line 966">966</a> </span>
+<span id="L967"><a href="#L967" aria-label="Line 967">967</a> closure is explicit        this determination is the explicit closure</span>
+<span id="L968"><a href="#L968" aria-label="Line 968">968</a>                            record; the disposition is committed for</span>
+<span id="L969"><a href="#L969" aria-label="Line 969">969</a>                            recording at the next register</span>
+<span id="L970"><a href="#L970" aria-label="Line 970">970</a>                            reconciliation act — no silent closure</span>
+<span id="L971"><a href="#L971" aria-label="Line 971">971</a>                            occurs, and the question&#39;s route (register</span>
+<span id="L972"><a href="#L972" aria-label="Line 972">972</a>                            → this record) is preserved in this text</span>
+<span id="L973"><a href="#L973" aria-label="Line 973">973</a> </span>
+<span id="L974"><a href="#L974" aria-label="Line 974">974</a> nothing else moves         CAND-0144-NQ1 remains Deferred and Unowned;</span>
+<span id="L975"><a href="#L975" aria-label="Line 975">975</a>                            F12-OQ1 and F12-OQ4 stand as recorded;</span>
+<span id="L976"><a href="#L976" aria-label="Line 976">976</a>                            DA-FC1 stands; F12-FC1…FC6 remain</span>
+<span id="L977"><a href="#L977" aria-label="Line 977">977</a>                            trigger-gated future concerns — in</span>
+<span id="L978"><a href="#L978" aria-label="Line 978">978</a>                            particular F12-FC3 (large-scale fabric</span>
+<span id="L979"><a href="#L979" aria-label="Line 979">979</a>                            operation) and F12-FC4 (knowledge tier</span>
+<span id="L980"><a href="#L980" aria-label="Line 980">980</a>                            optimisation) remain open future concerns</span>
+<span id="L981"><a href="#L981" aria-label="Line 981">981</a>                            whose scale and tier-optimisation subject</span>
+<span id="L982"><a href="#L982" aria-label="Line 982">982</a>                            matter this record does not discharge; F11-</span>
+<span id="L983"><a href="#L983" aria-label="Line 983">983</a>                            OQ2 stands untouched; no open question,</span>
+<span id="L984"><a href="#L984" aria-label="Line 984">984</a>                            future concern or deferred concern is</span>
+<span id="L985"><a href="#L985" aria-label="Line 985">985</a>                            resolved, re-owned or re-venued herein</span>
+<span id="L986"><a href="#L986" aria-label="Line 986">986</a> ```</span>
+<span id="L987"><a href="#L987" aria-label="Line 987">987</a> </span>
+<span id="L988"><a href="#L988" aria-label="Line 988">988</a> ### Determination 10 — Successor Contracts And Boundary Preservation (CQ-10)</span>
+<span id="L989"><a href="#L989" aria-label="Line 989">989</a> </span>
+<span id="L990"><a href="#L990" aria-label="Line 990">990</a> **The relationship family is complete upon ratification: semantics</span>
+<span id="L991"><a href="#L991" aria-label="Line 991">991</a> (ADR-0118), vocabulary (ADR-0119), storage representation (ADR-0120) and</span>
+<span id="L992"><a href="#L992" aria-label="Line 992">992</a> the aggregate model (this record) exhaust the family&#39;s architectural</span>
+<span id="L993"><a href="#L993" aria-label="Line 993">993</a> scope; successor obligations are explicit, and every consumed doctrine is</span>
+<span id="L994"><a href="#L994" aria-label="Line 994">994</a> preserved unchanged.**</span>
+<span id="L995"><a href="#L995" aria-label="Line 995">995</a> </span>
+<span id="L996"><a href="#L996" aria-label="Line 996">996</a> ```text</span>
+<span id="L997"><a href="#L997" aria-label="Line 997">997</a> Successor contracts</span>
+<span id="L998"><a href="#L998" aria-label="Line 998">998</a> </span>
+<span id="L999"><a href="#L999" aria-label="Line 999">999</a> CAND-0150 (Canonical       consumes the canonical aggregate structure</span>
+<span id="L1000"><a href="#L1000" aria-label="Line 1000">1000</a> Lattice Object Schema)     (Determination 3) as an artefact-class</span>
+<span id="L1001"><a href="#L1001" aria-label="Line 1001">1001</a>                            contract alongside the relationship record</span>
+<span id="L1002"><a href="#L1002" aria-label="Line 1002">1002</a>                            structure; authors field-level schema,</span>
+<span id="L1003"><a href="#L1003" aria-label="Line 1003">1003</a>                            validation, cardinality, enumerations and</span>
+<span id="L1004"><a href="#L1004" aria-label="Line 1004">1004</a>                            invariants without redefining aggregate</span>
+<span id="L1005"><a href="#L1005" aria-label="Line 1005">1005</a>                            semantics, classification, ownership,</span>
+<span id="L1006"><a href="#L1006" aria-label="Line 1006">1006</a>                            lifecycle or integrity; Schema ≠ Serialisation</span>
+<span id="L1007"><a href="#L1007" aria-label="Line 1007">1007</a>                            and Meaning ≠ Representation are inherited</span>
+<span id="L1008"><a href="#L1008" aria-label="Line 1008">1008</a>                            unchanged</span>
+<span id="L1009"><a href="#L1009" aria-label="Line 1009">1009</a> </span>
+<span id="L1010"><a href="#L1010" aria-label="Line 1010">1010</a> CAND-0149 (Governance      consumed read-only: aggregate acts are</span>
+<span id="L1011"><a href="#L1011" aria-label="Line 1011">1011</a> Framework Implementation   operational and create no governance</span>
+<span id="L1012"><a href="#L1012" aria-label="Line 1012">1012</a> Form)                      surfaces, no policy objects and no authority</span>
+<span id="L1013"><a href="#L1013" aria-label="Line 1013">1013</a>                            mechanics; governance mechanics remain its</span>
+<span id="L1014"><a href="#L1014" aria-label="Line 1014">1014</a>                            scope and unchanged by this record</span>
+<span id="L1015"><a href="#L1015" aria-label="Line 1015">1015</a> </span>
+<span id="L1016"><a href="#L1016" aria-label="Line 1016">1016</a> DF-A (Distributed Fabric   consumed read-only: fabric identity and</span>
+<span id="L1017"><a href="#L1017" aria-label="Line 1017">1017</a> Foundations)               foundational distributed concepts are DF-A&#39;s;</span>
+<span id="L1018"><a href="#L1018" aria-label="Line 1018">1018</a>                            aggregate instances traversing node</span>
+<span id="L1019"><a href="#L1019" aria-label="Line 1019">1019</a>                            boundaries inherit F:10&#39;s traversal posture</span>
+<span id="L1020"><a href="#L1020" aria-label="Line 1020">1020</a>                            through lineage; if DF-A refines fabric</span>
+<span id="L1021"><a href="#L1021" aria-label="Line 1021">1021</a>                            identity, aggregate operational identity</span>
+<span id="L1022"><a href="#L1022" aria-label="Line 1022">1022</a>                            inherits the refinement through lineage,</span>
+<span id="L1023"><a href="#L1023" aria-label="Line 1023">1023</a>                            never through retroactive rewrite</span>
+<span id="L1024"><a href="#L1024" aria-label="Line 1024">1024</a> </span>
+<span id="L1025"><a href="#L1025" aria-label="Line 1025">1025</a> DF-B (Node And Mesh        consumed read-only: aggregate replication,</span>
+<span id="L1026"><a href="#L1026" aria-label="Line 1026">1026</a> Membership Model)          cache placement across nodes and multi-</span>
+<span id="L1027"><a href="#L1027" aria-label="Line 1027">1027</a>                            instance convergence mechanics are DF</span>
+<span id="L1028"><a href="#L1028" aria-label="Line 1028">1028</a>                            territory; membership is untouched by this</span>
+<span id="L1029"><a href="#L1029" aria-label="Line 1029">1029</a>                            record</span>
+<span id="L1030"><a href="#L1030" aria-label="Line 1030">1030</a> </span>
+<span id="L1031"><a href="#L1031" aria-label="Line 1031">1031</a> DF-C (Placement Policy     consumed read-only: whether and where</span>
+<span id="L1032"><a href="#L1032" aria-label="Line 1032">1032</a> Framework)                 aggregate instances reside is placement</span>
+<span id="L1033"><a href="#L1033" aria-label="Line 1033">1033</a>                            policy; no placement semantics, locality</span>
+<span id="L1034"><a href="#L1034" aria-label="Line 1034">1034</a>                            rules or traversal budgets are authored</span>
+<span id="L1035"><a href="#L1035" aria-label="Line 1035">1035</a>                            herein</span>
+<span id="L1036"><a href="#L1036" aria-label="Line 1036">1036</a> </span>
+<span id="L1037"><a href="#L1037" aria-label="Line 1037">1037</a> optional candidates        no dependency is created on CAND-0116 (Chord</span>
+<span id="L1038"><a href="#L1038" aria-label="Line 1038">1038</a> (CAND-0116, Chord          Knowledge Representation), Collection</span>
+<span id="L1039"><a href="#L1039" aria-label="Line 1039">1039</a> Knowledge Representation,  Subscription and Eventing, or RegistryHub</span>
+<span id="L1040"><a href="#L1040" aria-label="Line 1040">1040</a> Collection Subscription    Shared Ecosystem Fabric; none of them may</span>
+<span id="L1041"><a href="#L1041" aria-label="Line 1041">1041</a> and Eventing, RegistryHub  treat aggregate doctrine as a dependency</span>
+<span id="L1042"><a href="#L1042" aria-label="Line 1042">1042</a> Shared Ecosystem Fabric)   they must satisfy</span>
+<span id="L1043"><a href="#L1043" aria-label="Line 1043">1043</a> ```</span>
+<span id="L1044"><a href="#L1044" aria-label="Line 1044">1044</a> </span>
+<span id="L1045"><a href="#L1045" aria-label="Line 1045">1045</a> ```text</span>
+<span id="L1046"><a href="#L1046" aria-label="Line 1046">1046</a> Boundary preservation record — consumed unchanged</span>
+<span id="L1047"><a href="#L1047" aria-label="Line 1047">1047</a> </span>
+<span id="L1048"><a href="#L1048" aria-label="Line 1048">1048</a> ADR-0115   stewardship seams unchanged — aggregate stewardship is a</span>
+<span id="L1049"><a href="#L1049" aria-label="Line 1049">1049</a>            Synaptic-side operational concern composing with the seams,</span>
+<span id="L1050"><a href="#L1050" aria-label="Line 1050">1050</a>            creating no new authority (Determination 2)</span>
+<span id="L1051"><a href="#L1051" aria-label="Line 1051">1051</a> ADR-0116   Assertion identity and immutability unchanged — aggregates</span>
+<span id="L1052"><a href="#L1052" aria-label="Line 1052">1052</a>            reference participants and grant no authority over them</span>
+<span id="L1053"><a href="#L1053" aria-label="Line 1053">1053</a> ADR-0117   Fact Status unchanged — aggregate content never touches</span>
+<span id="L1054"><a href="#L1054" aria-label="Line 1054">1054</a>            status, confidence or behaviour profiles</span>
+<span id="L1055"><a href="#L1055" aria-label="Line 1055">1055</a> ADR-0118   relationship semantics, lifecycle, state and stewardship</span>
+<span id="L1056"><a href="#L1056" aria-label="Line 1056">1056</a>            unchanged — aggregates never alter the conceptual model</span>
+<span id="L1057"><a href="#L1057" aria-label="Line 1057">1057</a>            (ADR-0120 Determination 7.5 restated at Determination 1)</span>
+<span id="L1058"><a href="#L1058" aria-label="Line 1058">1058</a> ADR-0119   Registry Owns Meaning unchanged — aggregate metadata is</span>
+<span id="L1059"><a href="#L1059" aria-label="Line 1059">1059</a>            never preference, weighting or meaning (Determination 3)</span>
+<span id="L1060"><a href="#L1060" aria-label="Line 1060">1060</a> ADR-0120   storage representation, registry invariants, reference</span>
+<span id="L1061"><a href="#L1061" aria-label="Line 1061">1061</a>            discipline and the aggregate classification unchanged — this</span>
+<span id="L1062"><a href="#L1062" aria-label="Line 1062">1062</a>            record elaborates Determination 7 and redefines nothing</span>
+<span id="L1063"><a href="#L1063" aria-label="Line 1063">1063</a>            (AB-01); ADR-0120 remains authoritative for the record</span>
+<span id="L1064"><a href="#L1064" aria-label="Line 1064">1064</a>            structure, storage invariants and representation boundary</span>
+<span id="L1065"><a href="#L1065" aria-label="Line 1065">1065</a> ADR-0121   Perspective = Why, Lens = How unchanged — aggregates are</span>
+<span id="L1066"><a href="#L1066" aria-label="Line 1066">1066</a>            governance-context-neutral and never carry perspective or</span>
+<span id="L1067"><a href="#L1067" aria-label="Line 1067">1067</a>            lens state</span>
+<span id="L1068"><a href="#L1068" aria-label="Line 1068">1068</a> ADR-0122   Engram = What Is Understood unchanged — aggregate staleness</span>
+<span id="L1069"><a href="#L1069" aria-label="Line 1069">1069</a>            is never engram drift, and aggregate machinery never</span>
+<span id="L1070"><a href="#L1070" aria-label="Line 1070">1070</a>            regenerates or corrects Engrams (Determination 8)</span>
+<span id="L1071"><a href="#L1071" aria-label="Line 1071">1071</a> ADR-0125   collections unchanged — aggregates are never collections</span>
+<span id="L1072"><a href="#L1072" aria-label="Line 1072">1072</a>            and hold no membership semantics</span>
+<span id="L1073"><a href="#L1073" aria-label="Line 1073">1073</a> ADR-0126   discovery pipeline unchanged — aggregates accelerate</span>
+<span id="L1074"><a href="#L1074" aria-label="Line 1074">1074</a>            traversal and never become a pipeline stage (Determination 7)</span>
+<span id="L1075"><a href="#L1075" aria-label="Line 1075">1075</a> ADR-0128   ranking surfaces unchanged — no tenth surface; aggregate</span>
+<span id="L1076"><a href="#L1076" aria-label="Line 1076">1076</a>            posture is never a ranking input (Determination 7)</span>
+<span id="L1077"><a href="#L1077" aria-label="Line 1077">1077</a> ADR-0131   analytics boundary unchanged — aggregates are not</span>
+<span id="L1078"><a href="#L1078" aria-label="Line 1078">1078</a>            observation source surfaces; DA-FC1 stands (Determination 7)</span>
+<span id="L1079"><a href="#L1079" aria-label="Line 1079">1079</a> ADR-0133   visibility unchanged — aggregate material is visibility-bound</span>
+<span id="L1080"><a href="#L1080" aria-label="Line 1080">1080</a>            like all derived material; no exemption is created</span>
+<span id="L1081"><a href="#L1081" aria-label="Line 1081">1081</a> ADR-0134   trust unchanged — aggregate machinery never evaluates,</span>
+<span id="L1082"><a href="#L1082" aria-label="Line 1082">1082</a>            scores or adjusts trust</span>
+<span id="L1083"><a href="#L1083" aria-label="Line 1083">1083</a> ADR-0136   lifecycle, record classification, storage tiers,</span>
+<span id="L1084"><a href="#L1084" aria-label="Line 1084">1084</a>            recovery-state doctrine, retention doctrine and the</span>
+<span id="L1085"><a href="#L1085" aria-label="Line 1085">1085</a>            governance-bound-transition doctrine consumed verbatim —</span>
+<span id="L1086"><a href="#L1086" aria-label="Line 1086">1086</a>            aggregates are materialised forms (Determination 3) whose</span>
+<span id="L1087"><a href="#L1087" aria-label="Line 1087">1087</a>            acts are operational (Determination 4); the never-recomputes</span>
+<span id="L1088"><a href="#L1088" aria-label="Line 1088">1088</a>            list is consumed verbatim with the aggregate-rebuild</span>
+<span id="L1089"><a href="#L1089" aria-label="Line 1089">1089</a>            boundary made explicit, not narrowed (Determination 8)</span>
+<span id="L1090"><a href="#L1090" aria-label="Line 1090">1090</a> ADR-0137   preservation, snapshot, backup, recovery, archive,</span>
+<span id="L1091"><a href="#L1091" aria-label="Line 1091">1091</a>            rehydration, regeneration and retention doctrine consumed</span>
+<span id="L1092"><a href="#L1092" aria-label="Line 1092">1092</a>            verbatim — aggregates are pure acceleration throughout</span>
+<span id="L1093"><a href="#L1093" aria-label="Line 1093">1093</a>            (Determination 8)</span>
+<span id="L1094"><a href="#L1094" aria-label="Line 1094">1094</a> ADR-0138   health and observation boundaries consumed verbatim — this</span>
+<span id="L1095"><a href="#L1095" aria-label="Line 1095">1095</a>            record creates no health indicators, metrics or risk</span>
+<span id="L1096"><a href="#L1096" aria-label="Line 1096">1096</a>            constructs, and observation of aggregate acts proceeds only</span>
+<span id="L1097"><a href="#L1097" aria-label="Line 1097">1097</a>            under the ratified disciplines (Determinations 7 and 8)</span>
+<span id="L1098"><a href="#L1098" aria-label="Line 1098">1098</a> ```</span>
+<span id="L1099"><a href="#L1099" aria-label="Line 1099">1099</a> </span>
+<span id="L1100"><a href="#L1100" aria-label="Line 1100">1100</a> ## Non-Goals</span>
+<span id="L1101"><a href="#L1101" aria-label="Line 1101">1101</a> </span>
+<span id="L1102"><a href="#L1102" aria-label="Line 1102">1102</a> This record does not define:</span>
+<span id="L1103"><a href="#L1103" aria-label="Line 1103">1103</a> </span>
+<span id="L1104"><a href="#L1104" aria-label="Line 1104">1104</a> ```text</span>
+<span id="L1105"><a href="#L1105" aria-label="Line 1105">1105</a> Relationship semantics        ADR-0118 — consumed verbatim (AB-01)</span>
+<span id="L1106"><a href="#L1106" aria-label="Line 1106">1106</a> </span>
+<span id="L1107"><a href="#L1107" aria-label="Line 1107">1107</a> Vocabulary semantics          ADR-0119 — consumed verbatim (AB-01)</span>
+<span id="L1108"><a href="#L1108" aria-label="Line 1108">1108</a> </span>
+<span id="L1109"><a href="#L1109" aria-label="Line 1109">1109</a> Storage representation of     ADR-0120 — consumed verbatim; the record</span>
+<span id="L1110"><a href="#L1110" aria-label="Line 1110">1110</a> relationship records          structure, storage invariants and</span>
+<span id="L1111"><a href="#L1111" aria-label="Line 1111">1111</a>                               representation boundary are ADR-0120&#39;s</span>
+<span id="L1112"><a href="#L1112" aria-label="Line 1112">1112</a>                               (AB-01)</span>
+<span id="L1113"><a href="#L1113" aria-label="Line 1113">1113</a> </span>
+<span id="L1114"><a href="#L1114" aria-label="Line 1114">1114</a> Lifecycle doctrine            ADR-0136 — the six-state lifecycle and its</span>
+<span id="L1115"><a href="#L1115" aria-label="Line 1115">1115</a>                               signals never attach to aggregates</span>
+<span id="L1116"><a href="#L1116" aria-label="Line 1116">1116</a>                               (Determination 4)</span>
+<span id="L1117"><a href="#L1117" aria-label="Line 1117">1117</a> </span>
+<span id="L1118"><a href="#L1118" aria-label="Line 1118">1118</a> Persistence grades and        ADR-0136 Determinations 2 and 3 — the</span>
+<span id="L1119"><a href="#L1119" aria-label="Line 1119">1119</a> storage tiers                 classification of aggregates as derived</span>
+<span id="L1120"><a href="#L1120" aria-label="Line 1120">1120</a>                               material is consumed, not re-authored</span>
+<span id="L1121"><a href="#L1121" aria-label="Line 1121">1121</a> </span>
+<span id="L1122"><a href="#L1122" aria-label="Line 1122">1122</a> Retention doctrine            ADR-0136 Determination 9 and ADR-0137</span>
+<span id="L1123"><a href="#L1123" aria-label="Line 1123">1123</a>                               Determination 10 — consumed verbatim;</span>
+<span id="L1124"><a href="#L1124" aria-label="Line 1124">1124</a>                               aggregate disposal is operational, and no</span>
+<span id="L1125"><a href="#L1125" aria-label="Line 1125">1125</a>                               retention schedule is authored</span>
+<span id="L1126"><a href="#L1126" aria-label="Line 1126">1126</a> </span>
+<span id="L1127"><a href="#L1127" aria-label="Line 1127">1127</a> Recovery and preservation     ADR-0137 — the restoration ordering,</span>
+<span id="L1128"><a href="#L1128" aria-label="Line 1128">1128</a> mechanics                     verification gates, archive participation,</span>
+<span id="L1129"><a href="#L1129" aria-label="Line 1129">1129</a>                               rehydration and regeneration disciplines</span>
+<span id="L1130"><a href="#L1130" aria-label="Line 1130">1130</a>                               are consumed verbatim (Determination 8)</span>
+<span id="L1131"><a href="#L1131" aria-label="Line 1131">1131</a> </span>
+<span id="L1132"><a href="#L1132" aria-label="Line 1132">1132</a> Drift-detection mechanics     ADR-0137 Determination 9 — engram-scoped;</span>
+<span id="L1133"><a href="#L1133" aria-label="Line 1133">1133</a>                               aggregate staleness is not drift</span>
+<span id="L1134"><a href="#L1134" aria-label="Line 1134">1134</a>                               (Determination 8)</span>
+<span id="L1135"><a href="#L1135" aria-label="Line 1135">1135</a> </span>
+<span id="L1136"><a href="#L1136" aria-label="Line 1136">1136</a> Health and metrics doctrine   ADR-0138 — no indicators, metrics or risk</span>
+<span id="L1137"><a href="#L1137" aria-label="Line 1137">1137</a>                               constructs are created (Determination 7)</span>
+<span id="L1138"><a href="#L1138" aria-label="Line 1138">1138</a> </span>
+<span id="L1139"><a href="#L1139" aria-label="Line 1139">1139</a> Governance mechanics          ADR-0124 and CAND-0149 — aggregate acts</span>
+<span id="L1140"><a href="#L1140" aria-label="Line 1140">1140</a>                               consume no governance and create none</span>
+<span id="L1141"><a href="#L1141" aria-label="Line 1141">1141</a>                               (AB-02)</span>
+<span id="L1142"><a href="#L1142" aria-label="Line 1142">1142</a> </span>
+<span id="L1143"><a href="#L1143" aria-label="Line 1143">1143</a> Discovery, visibility,        ADR-0126, ADR-0128, ADR-0133, ADR-0134 —</span>
+<span id="L1144"><a href="#L1144" aria-label="Line 1144">1144</a> trust semantics               consumed verbatim (Determination 7)</span>
+<span id="L1145"><a href="#L1145" aria-label="Line 1145">1145</a> </span>
+<span id="L1146"><a href="#L1146" aria-label="Line 1146">1146</a> Fabric identity, membership   DF-A, DF-B, DF-C — consumed read-only</span>
+<span id="L1147"><a href="#L1147" aria-label="Line 1147">1147</a> and placement                 (AB-05)</span>
+<span id="L1148"><a href="#L1148" aria-label="Line 1148">1148</a> </span>
+<span id="L1149"><a href="#L1149" aria-label="Line 1149">1149</a> Object schema contracts       CAND-0150 — the canonical structure is</span>
+<span id="L1150"><a href="#L1150" aria-label="Line 1150">1150</a>                               ratified as a responsibility model;</span>
+<span id="L1151"><a href="#L1151" aria-label="Line 1151">1151</a>                               field-level schema, validation and</span>
+<span id="L1152"><a href="#L1152" aria-label="Line 1152">1152</a>                               serialisation are the schema candidate&#39;s</span>
+<span id="L1153"><a href="#L1153" aria-label="Line 1153">1153</a>                               (Determination 10)</span>
+<span id="L1154"><a href="#L1154" aria-label="Line 1154">1154</a> </span>
+<span id="L1155"><a href="#L1155" aria-label="Line 1155">1155</a> Storage technologies          no storage product, database, engine,</span>
+<span id="L1156"><a href="#L1156" aria-label="Line 1156">1156</a>                               protocol or programming language is</span>
+<span id="L1157"><a href="#L1157" aria-label="Line 1157">1157</a>                               selected (AB-03)</span>
+<span id="L1158"><a href="#L1158" aria-label="Line 1158">1158</a> ```</span>
+<span id="L1159"><a href="#L1159" aria-label="Line 1159">1159</a> </span>
+<span id="L1160"><a href="#L1160" aria-label="Line 1160">1160</a> ## Consequences</span>
+<span id="L1161"><a href="#L1161" aria-label="Line 1161">1161</a> </span>
+<span id="L1162"><a href="#L1162" aria-label="Line 1162">1162</a> ### Benefits</span>
+<span id="L1163"><a href="#L1163" aria-label="Line 1163">1163</a> </span>
+<span id="L1164"><a href="#L1164" aria-label="Line 1164">1164</a> ```text</span>
+<span id="L1165"><a href="#L1165" aria-label="Line 1165">1165</a> A named pattern becomes a     ASSERT-01-REL is elaborated from a working</span>
+<span id="L1166"><a href="#L1166" aria-label="Line 1166">1166</a> buildable model               model into a ratified identity, structure,</span>
+<span id="L1167"><a href="#L1167" aria-label="Line 1167">1167</a>                               ownership, lifecycle, integrity and</span>
+<span id="L1168"><a href="#L1168" aria-label="Line 1168">1168</a>                               participation model — the relationship</span>
+<span id="L1169"><a href="#L1169" aria-label="Line 1169">1169</a>                               layer&#39;s principal implementation gap</span>
+<span id="L1170"><a href="#L1170" aria-label="Line 1170">1170</a>                               (feasibility report) is closed</span>
+<span id="L1171"><a href="#L1171" aria-label="Line 1171">1171</a> </span>
+<span id="L1172"><a href="#L1172" aria-label="Line 1172">1172</a> F12-OQ2 is dispositioned      the register&#39;s longest-standing</span>
+<span id="L1173"><a href="#L1173" aria-label="Line 1173">1173</a>                               relationship-family open question receives</span>
+<span id="L1174"><a href="#L1174" aria-label="Line 1174">1174</a>                               an explicit, lineage-recorded resolution</span>
+<span id="L1175"><a href="#L1175" aria-label="Line 1175">1175</a>                               with no silent closure (Determination 9)</span>
+<span id="L1176"><a href="#L1176" aria-label="Line 1176">1176</a> </span>
+<span id="L1177"><a href="#L1177" aria-label="Line 1177">1177</a> The family is complete        semantics, vocabulary, storage</span>
+<span id="L1178"><a href="#L1178" aria-label="Line 1178">1178</a>                               representation and aggregate model exhaust</span>
+<span id="L1179"><a href="#L1179" aria-label="Line 1179">1179</a>                               the relationship scope; the Canonical</span>
+<span id="L1180"><a href="#L1180" aria-label="Line 1180">1180</a>                               Lattice Object Schema candidate receives a</span>
+<span id="L1181"><a href="#L1181" aria-label="Line 1181">1181</a>                               stable aggregate contract to consume</span>
+<span id="L1182"><a href="#L1182" aria-label="Line 1182">1182</a>                               (Determination 10)</span>
+<span id="L1183"><a href="#L1183" aria-label="Line 1183">1183</a> </span>
+<span id="L1184"><a href="#L1184" aria-label="Line 1184">1184</a> Performance with semantic     the materialisation-treatment model gives</span>
+<span id="L1185"><a href="#L1185" aria-label="Line 1185">1185</a> safety                        estates full operational freedom while the</span>
+<span id="L1186"><a href="#L1186" aria-label="Line 1186">1186</a>                               integrity invariants and participation</span>
+<span id="L1187"><a href="#L1187" aria-label="Line 1187">1187</a>                               boundaries make every choice semantically</span>
+<span id="L1188"><a href="#L1188" aria-label="Line 1188">1188</a>                               inert — acceleration can never become</span>
+<span id="L1189"><a href="#L1189" aria-label="Line 1189">1189</a>                               authority, ranking surface or truth</span>
+<span id="L1190"><a href="#L1190" aria-label="Line 1190">1190</a> ```</span>
+<span id="L1191"><a href="#L1191" aria-label="Line 1191">1191</a> </span>
+<span id="L1192"><a href="#L1192" aria-label="Line 1192">1192</a> ### Costs</span>
+<span id="L1193"><a href="#L1193" aria-label="Line 1193">1193</a> </span>
+<span id="L1194"><a href="#L1194" aria-label="Line 1194">1194</a> ```text</span>
+<span id="L1195"><a href="#L1195" aria-label="Line 1195">1195</a> Regeneration recording        estates that rebuild aggregates after</span>
+<span id="L1196"><a href="#L1196" aria-label="Line 1196">1196</a> obligations                   recovery or divergence must record the</span>
+<span id="L1197"><a href="#L1197" aria-label="Line 1197">1197</a>                               regeneration at their regeneration-record</span>
+<span id="L1198"><a href="#L1198" aria-label="Line 1198">1198</a>                               venue; rebuild machinery with</span>
+<span id="L1199"><a href="#L1199" aria-label="Line 1199">1199</a>                               derivation determinism is an operational</span>
+<span id="L1200"><a href="#L1200" aria-label="Line 1200">1200</a>                               obligation wherever aggregates are used</span>
+<span id="L1201"><a href="#L1201" aria-label="Line 1201">1201</a> </span>
+<span id="L1202"><a href="#L1202" aria-label="Line 1202">1202</a> Staleness-marker</span>
+<span id="L1203"><a href="#L1203" aria-label="Line 1203">1203</a> obligations                   persisted aggregates require Last Rebuilt</span>
+<span id="L1204"><a href="#L1204" aria-label="Line 1204">1204</a>                               (or equivalent) and staleness detection;</span>
+<span id="L1205"><a href="#L1205" aria-label="Line 1205">1205</a>                               consumers carry the discipline of never</span>
+<span id="L1206"><a href="#L1206" aria-label="Line 1206">1206</a>                               resolving semantic questions from</span>
+<span id="L1207"><a href="#L1207" aria-label="Line 1207">1207</a>                               aggregate content</span>
+<span id="L1208"><a href="#L1208" aria-label="Line 1208">1208</a> </span>
+<span id="L1209"><a href="#L1209" aria-label="Line 1209">1209</a> Boundary discipline in        implementers must resist the natural</span>
+<span id="L1210"><a href="#L1210" aria-label="Line 1210">1210</a> implementation                optimisation of embedding relationship</span>
+<span id="L1211"><a href="#L1211" aria-label="Line 1211">1211</a>                               content in aggregates for speed — the</span>
+<span id="L1212"><a href="#L1212" aria-label="Line 1212">1212</a>                               references-never-embeddings rule makes</span>
+<span id="L1213"><a href="#L1213" aria-label="Line 1213">1213</a>                               some fast paths structurally unavailable</span>
+<span id="L1214"><a href="#L1214" aria-label="Line 1214">1214</a> ```</span>
+<span id="L1215"><a href="#L1215" aria-label="Line 1215">1215</a> </span>
+<span id="L1216"><a href="#L1216" aria-label="Line 1216">1216</a> ### Trade-offs</span>
+<span id="L1217"><a href="#L1217" aria-label="Line 1217">1217</a> </span>
+<span id="L1218"><a href="#L1218" aria-label="Line 1218">1218</a> ```text</span>
+<span id="L1219"><a href="#L1219" aria-label="Line 1219">1219</a> Materialisation freedom       every treatment is safe, but behaviour</span>
+<span id="L1220"><a href="#L1220" aria-label="Line 1220">1220</a> versus uniformity             varies by deployment; estates choose their</span>
+<span id="L1221"><a href="#L1221" aria-label="Line 1221">1221</a>                               own trade-off between standing cost</span>
+<span id="L1222"><a href="#L1222" aria-label="Line 1222">1222</a>                               (persisted, kept fresh) and latency cost</span>
+<span id="L1223"><a href="#L1223" aria-label="Line 1223">1223</a>                               (rebuilt on demand) — doctrine fixes only</span>
+<span id="L1224"><a href="#L1224" aria-label="Line 1224">1224</a>                               the invariants, not the profile</span>
+<span id="L1225"><a href="#L1225" aria-label="Line 1225">1225</a> </span>
+<span id="L1226"><a href="#L1226" aria-label="Line 1226">1226</a> Acceleration versus           the completeness non-guarantee means</span>
+<span id="L1227"><a href="#L1227" aria-label="Line 1227">1227</a> guaranteed fast paths         consumers cannot rely on aggregates for</span>
+<span id="L1228"><a href="#L1228" aria-label="Line 1228">1228</a>                               semantic completeness; correctness paths</span>
+<span id="L1229"><a href="#L1229" aria-label="Line 1229">1229</a>                               must always exist against canonical</span>
+<span id="L1230"><a href="#L1230" aria-label="Line 1230">1230</a>                               records, which forecloses designs that</span>
+<span id="L1231"><a href="#L1231" aria-label="Line 1231">1231</a>                               would make aggregates mandatory</span>
+<span id="L1232"><a href="#L1232" aria-label="Line 1232">1232</a> ```</span>
+<span id="L1233"><a href="#L1233" aria-label="Line 1233">1233</a> </span>
+<span id="L1234"><a href="#L1234" aria-label="Line 1234">1234</a> ## Risks</span>
+<span id="L1235"><a href="#L1235" aria-label="Line 1235">1235</a> </span>
+<span id="L1236"><a href="#L1236" aria-label="Line 1236">1236</a> ```text</span>
+<span id="L1237"><a href="#L1237" aria-label="Line 1237">1237</a> Aggregate over-trust          consumers may gradually treat aggregates</span>
+<span id="L1238"><a href="#L1238" aria-label="Line 1238">1238</a>                               as authoritative — mitigated structurally</span>
+<span id="L1239"><a href="#L1239" aria-label="Line 1239">1239</a>                               by the non-authority-on-conflict and</span>
+<span id="L1240"><a href="#L1240" aria-label="Line 1240">1240</a>                               completeness-non-guarantee invariants</span>
+<span id="L1241"><a href="#L1241" aria-label="Line 1241">1241</a>                               (Determination 6), which make any such</span>
+<span id="L1242"><a href="#L1242" aria-label="Line 1242">1242</a>                               reliance a defect rather than a design</span>
+<span id="L1243"><a href="#L1243" aria-label="Line 1243">1243</a> </span>
+<span id="L1244"><a href="#L1244" aria-label="Line 1244">1244</a> Divergence at scale           large estates may accumulate stale or</span>
+<span id="L1245"><a href="#L1245" aria-label="Line 1245">1245</a>                               divergent aggregates — mitigated by</span>
+<span id="L1246"><a href="#L1246" aria-label="Line 1246">1246</a>                               convergence-by-rebuild and by the</span>
+<span id="L1247"><a href="#L1247" aria-label="Line 1247">1247</a>                               operational (never semantic) consequence</span>
+<span id="L1248"><a href="#L1248" aria-label="Line 1248">1248</a>                               of divergence; rebuild storms after mass</span>
+<span id="L1249"><a href="#L1249" aria-label="Line 1249">1249</a>                               relationship evolution remain an</span>
+<span id="L1250"><a href="#L1250" aria-label="Line 1250">1250</a>                               operational risk with no semantic</span>
+<span id="L1251"><a href="#L1251" aria-label="Line 1251">1251</a>                               consequence</span>
+<span id="L1252"><a href="#L1252" aria-label="Line 1252">1252</a> </span>
+<span id="L1253"><a href="#L1253" aria-label="Line 1253">1253</a> Distributed multi-instance    aggregate instances across nodes raise</span>
+<span id="L1254"><a href="#L1254" aria-label="Line 1254">1254</a> convergence                   convergence questions whose semantics are</span>
+<span id="L1255"><a href="#L1255" aria-label="Line 1255">1255</a>                               DF territory — until DF-A/B/C are ratified,</span>
+<span id="L1256"><a href="#L1256" aria-label="Line 1256">1256</a>                               distributed deployments must treat</span>
+<span id="L1257"><a href="#L1257" aria-label="Line 1257">1257</a>                               multi-instance convergence as an open</span>
+<span id="L1258"><a href="#L1258" aria-label="Line 1258">1258</a>                               operational concern (recorded at</span>
+<span id="L1259"><a href="#L1259" aria-label="Line 1259">1259</a>                               Determination 5), not as ratified</span>
+<span id="L1260"><a href="#L1260" aria-label="Line 1260">1260</a>                               distributed doctrine</span>
+<span id="L1261"><a href="#L1261" aria-label="Line 1261">1261</a> </span>
+<span id="L1262"><a href="#L1262" aria-label="Line 1262">1262</a> Misreading regeneration       regeneration records may be misread as</span>
+<span id="L1263"><a href="#L1263" aria-label="Line 1263">1263</a> records                       semantic events — mitigated by the</span>
+<span id="L1264"><a href="#L1264" aria-label="Line 1264">1264</a>                               explicit operational-lineage boundary</span>
+<span id="L1265"><a href="#L1265" aria-label="Line 1265">1265</a>                               (Determination 6) and by the observation</span>
+<span id="L1266"><a href="#L1266" aria-label="Line 1266">1266</a>                               disciplines of ADR-0131/ADR-0138</span>
+<span id="L1267"><a href="#L1267" aria-label="Line 1267">1267</a> </span>
+<span id="L1268"><a href="#L1268" aria-label="Line 1268">1268</a> Family-completion claim       the claim that the relationship family is</span>
+<span id="L1269"><a href="#L1269" aria-label="Line 1269">1269</a>                               complete may be challenged — it is stated</span>
+<span id="L1270"><a href="#L1270" aria-label="Line 1270">1270</a>                               in Determination 10 as a ratification-</span>
+<span id="L1271"><a href="#L1271" aria-label="Line 1271">1271</a>                               conditional claim for authority</span>
+<span id="L1272"><a href="#L1272" aria-label="Line 1272">1272</a>                               verification, not as a self-executing</span>
+<span id="L1273"><a href="#L1273" aria-label="Line 1273">1273</a>                               closure</span>
+<span id="L1274"><a href="#L1274" aria-label="Line 1274">1274</a> ```</span>
+<span id="L1275"><a href="#L1275" aria-label="Line 1275">1275</a> </span>
+<span id="L1276"><a href="#L1276" aria-label="Line 1276">1276</a> ## Alternatives Rejected</span>
+<span id="L1277"><a href="#L1277" aria-label="Line 1277">1277</a> </span>
+<span id="L1278"><a href="#L1278" aria-label="Line 1278">1278</a> **AR-1 — Aggregate content as authoritative on staleness conflict.**</span>
+<span id="L1279"><a href="#L1279" aria-label="Line 1279">1279</a> Where an aggregate is fresher-looking than canonical records, treat the</span>
+<span id="L1280"><a href="#L1280" aria-label="Line 1280">1280</a> aggregate as current. Rejected: inverts the recorded-state doctrine —</span>
+<span id="L1281"><a href="#L1281" aria-label="Line 1281">1281</a> canonical records are the only authoritative relationship state (ADR-0120</span>
+<span id="L1282"><a href="#L1282" aria-label="Line 1282">1282</a> Determination 9.1); an aggregate can never be fresher than the records it</span>
+<span id="L1283"><a href="#L1283" aria-label="Line 1283">1283</a> derives from, and treating it so would make a cache a truth source.</span>
+<span id="L1284"><a href="#L1284" aria-label="Line 1284">1284</a> </span>
+<span id="L1285"><a href="#L1285" aria-label="Line 1285">1285</a> **AR-2 — Governance-gated aggregate maintenance.** Require governance</span>
+<span id="L1286"><a href="#L1286" aria-label="Line 1286">1286</a> authorisation for aggregate creation, rebuild or discard. Rejected:</span>
+<span id="L1287"><a href="#L1287" aria-label="Line 1287">1287</a> converts cache management into governance, contradicts ADR-0136</span>
+<span id="L1288"><a href="#L1288" aria-label="Line 1288">1288</a> Determination 11 (acts changing no governance state are operational), and</span>
+<span id="L1289"><a href="#L1289" aria-label="Line 1289">1289</a> would make the ADR-0136 governance-bound-transition doctrine unadministrable</span>
+<span id="L1290"><a href="#L1290" aria-label="Line 1290">1290</a> by attaching it to derived material.</span>
+<span id="L1291"><a href="#L1291" aria-label="Line 1291">1291</a> </span>
+<span id="L1292"><a href="#L1292" aria-label="Line 1292">1292</a> **AR-3 — Aggregates as archive participants.** Let aggregates carry archive</span>
+<span id="L1293"><a href="#L1293" aria-label="Line 1293">1293</a> state or enter the archive tier alongside knowledge. Rejected: archive is a</span>
+<span id="L1294"><a href="#L1294" aria-label="Line 1294">1294</a> knowledge participation state with governance-bound transitions (ADR-0136</span>
+<span id="L1295"><a href="#L1295" aria-label="Line 1295">1295</a> Determination 9, ADR-0137 Determination 6); attaching it to derived</span>
+<span id="L1296"><a href="#L1296" aria-label="Line 1296">1296</a> material would create a governance-facing state on a non-governance</span>
+<span id="L1297"><a href="#L1297" aria-label="Line 1297">1297</a> construct and would let cache posture masquerade as lifecycle posture.</span>
+<span id="L1298"><a href="#L1298" aria-label="Line 1298">1298</a> </span>
+<span id="L1299"><a href="#L1299" aria-label="Line 1299">1299</a> **AR-4 — Semantic aggregate identity in the fabric identity space.** Assign</span>
+<span id="L1300"><a href="#L1300" aria-label="Line 1300">1300</a> aggregates fabric-scoped semantic identities parallel to relationship</span>
+<span id="L1301"><a href="#L1301" aria-label="Line 1301">1301</a> identity. Rejected: fabric-scoped identity is the identity grade of</span>
+<span id="L1302"><a href="#L1302" aria-label="Line 1302">1302</a> authoritative artefacts (ADR-0118 Determination 1, ADR-0120 Determination</span>
+<span id="L1303"><a href="#L1303" aria-label="Line 1303">1303</a> 8.1); aggregates are operational, and fabric identity refinement is DF-A&#39;s</span>
+<span id="L1304"><a href="#L1304" aria-label="Line 1304">1304</a> unratified territory (AB-05) — assigning semantic identity would</span>
+<span id="L1305"><a href="#L1305" aria-label="Line 1305">1305</a> pre-empt DF-A and elevate aggregates toward first-class status.</span>
+<span id="L1306"><a href="#L1306" aria-label="Line 1306">1306</a> </span>
+<span id="L1307"><a href="#L1307" aria-label="Line 1307">1307</a> **AR-5 — Embedded relationship content in aggregates.** Store relationship</span>
+<span id="L1308"><a href="#L1308" aria-label="Line 1308">1308</a> records (or participant content) inside aggregates for faster access.</span>
+<span id="L1309"><a href="#L1309" aria-label="Line 1309">1309</a> Rejected: violates the reference discipline (ADR-0120 Determination 8.2),</span>
+<span id="L1310"><a href="#L1310" aria-label="Line 1310">1310</a> creates dual-authority content that would make aggregate staleness a</span>
+<span id="L1311"><a href="#L1311" aria-label="Line 1311">1311</a> correctness hazard, couples aggregate evolution to participant content, and</span>
+<span id="L1312"><a href="#L1312" aria-label="Line 1312">1312</a> re-introduces exactly the coupling ADR-0118 Determination 2 prohibits.</span>
+<span id="L1313"><a href="#L1313" aria-label="Line 1313">1313</a> </span>
+<span id="L1314"><a href="#L1314" aria-label="Line 1314">1314</a> **AR-6 — A mandated estate-wide materialisation profile.** Ratify one</span>
+<span id="L1315"><a href="#L1315" aria-label="Line 1315">1315</a> default treatment (for example persisted-with-rebuild) that estates may</span>
+<span id="L1316"><a href="#L1316" aria-label="Line 1316">1316</a> deviate from only by documented exception. Rejected: ADR-0120</span>
+<span id="L1317"><a href="#L1317" aria-label="Line 1317">1317</a> Determination 7.3 deliberately makes the choice operational; a mandated</span>
+<span id="L1318"><a href="#L1318" aria-label="Line 1318">1318</a> profile would ratify an operational posture as doctrine and create</span>
+<span id="L1319"><a href="#L1319" aria-label="Line 1319">1319</a> amendment pressure for every deployment variation — the doctrine-grade</span>
+<span id="L1320"><a href="#L1320" aria-label="Line 1320">1320</a> enumeration of treatments (Determination 5) provides the shared vocabulary</span>
+<span id="L1321"><a href="#L1321" aria-label="Line 1321">1321</a> without the mandate.</span>
+<span id="L1322"><a href="#L1322" aria-label="Line 1322">1322</a> </span>
+<span id="L1323"><a href="#L1323" aria-label="Line 1323">1323</a> ## Follow-On Considerations</span>
+<span id="L1324"><a href="#L1324" aria-label="Line 1324">1324</a> </span>
+<span id="L1325"><a href="#L1325" aria-label="Line 1325">1325</a> F-1  CAND-0150 (Canonical Lattice Object Schema) — primary successor:</span>
+<span id="L1326"><a href="#L1326" aria-label="Line 1326">1326</a>      consumes the canonical aggregate structure (Determination 3) as an</span>
+<span id="L1327"><a href="#L1327" aria-label="Line 1327">1327</a>      artefact-class contract alongside the relationship record structure;</span>
+<span id="L1328"><a href="#L1328" aria-label="Line 1328">1328</a>      the schema candidate authors field-level contracts without redefining</span>
+<span id="L1329"><a href="#L1329" aria-label="Line 1329">1329</a>      aggregate semantics, classification, ownership, lifecycle or integrity.</span>
+<span id="L1330"><a href="#L1330" aria-label="Line 1330">1330</a> </span>
+<span id="L1331"><a href="#L1331" aria-label="Line 1331">1331</a> F-2  DF-A/DF-B/DF-C — consumed read-only (Determination 10): distributed</span>
+<span id="L1332"><a href="#L1332" aria-label="Line 1332">1332</a>      aggregate instance semantics (replication, cache placement, multi-</span>
+<span id="L1333"><a href="#L1333" aria-label="Line 1333">1333</a>      instance convergence) are open operational concerns until those</span>
+<span id="L1334"><a href="#L1334" aria-label="Line 1334">1334</a>      candidates are ratified; no distributed doctrine is created or</span>
+<span id="L1335"><a href="#L1335" aria-label="Line 1335">1335</a>      pre-empted here.</span>
+<span id="L1336"><a href="#L1336" aria-label="Line 1336">1336</a> </span>
+<span id="L1337"><a href="#L1337" aria-label="Line 1337">1337</a> F-3  Register reconciliation — F12-OQ2&#39;s disposition (Determination 9) and</span>
+<span id="L1338"><a href="#L1338" aria-label="Line 1338">1338</a>      the relationship-family completion claim (Determination 10) are</span>
+<span id="L1339"><a href="#L1339" aria-label="Line 1339">1339</a>      committed for recording at the next register reconciliation act; the</span>
+<span id="L1340"><a href="#L1340" aria-label="Line 1340">1340</a>      closure becomes effective upon ratification, not upon this draft.</span>
+<span id="L1341"><a href="#L1341" aria-label="Line 1341">1341</a> </span>
+<span id="L1342"><a href="#L1342" aria-label="Line 1342">1342</a> F-4  F12-FC3 (large-scale fabric operation) and F12-FC4 (knowledge tier</span>
+<span id="L1343"><a href="#L1343" aria-label="Line 1343">1343</a>      optimisation) remain trigger-gated future concerns — scale behaviour</span>
+<span id="L1344"><a href="#L1344" aria-label="Line 1344">1344</a>      and tier-migration algorithms for aggregate machinery are not</span>
+<span id="L1345"><a href="#L1345" aria-label="Line 1345">1345</a>      discharged by this record.</span>
+<span id="L1346"><a href="#L1346" aria-label="Line 1346">1346</a> </span>
+<span id="L1347"><a href="#L1347" aria-label="Line 1347">1347</a> F-5  Observation of aggregate act records — where estates record rebuild</span>
+<span id="L1348"><a href="#L1348" aria-label="Line 1348">1348</a>      and regeneration acts, their observation proceeds only under the</span>
+<span id="L1349"><a href="#L1349" aria-label="Line 1349">1349</a>      ratified ADR-0131/ADR-0138 disciplines; this record creates no health</span>
+<span id="L1350"><a href="#L1350" aria-label="Line 1350">1350</a>      indicators and claims no observation surface (Determinations 7 and 8).</span>
+<span id="L1351"><a href="#L1351" aria-label="Line 1351">1351</a> </span>
+<span id="L1352"><a href="#L1352" aria-label="Line 1352">1352</a> F-6  CAND-0149 (Governance Framework Implementation Form) — consumed</span>
+<span id="L1353"><a href="#L1353" aria-label="Line 1353">1353</a>      read-only; no governance surface is created for aggregates, and the</span>
+<span id="L1354"><a href="#L1354" aria-label="Line 1354">1354</a>      governance candidate owes no aggregate mechanics.</span>
+<span id="L1355"><a href="#L1355" aria-label="Line 1355">1355</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-11ee853aaed2feef696d.html#L1">chorais/docs/adr/ADR-0139-relationship-storage-representation-and-aggregates.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-11ee853aaed2feef696d&quot;,
+  &quot;title&quot;: &quot;ADR-0139-relationship-storage-representation-and-aggregates.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-11ee853aaed2feef696d&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-11ee853aaed2feef696d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-11ee853aaed2feef696d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

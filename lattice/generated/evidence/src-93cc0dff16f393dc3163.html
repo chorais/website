@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-ACA-08-adr-estate-alignment-supersedence-enhancement-review-execution-record.md — Draft.">
+<title>ECOS-F-ACA-08-adr-estate-alignment-supersedence-enhancement-review-execution-record.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-93cc0dff16f393dc3163","title":"ECOS-F-ACA-08-adr-estate-alignment-supersedence-enhancement-review-execution-record.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-93cc0dff16f393dc3163"],"source_passages":[{"source_id":"src-93cc0dff16f393dc3163","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-93cc0dff16f393dc3163","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-ACA-08-adr-estate-alignment-supersedence-enhancement-review-execution-record.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Execution record for the Authority Review act transcribed at. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>4dd04e2820e26d5415b8806b3d777bd769ef4a1ba06c4f52d3c7bfc508a20cb0</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> ## ACA-08 Execution Record — ADR Estate Alignment, Supersedence &amp; Enhancement Review</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Status: Execution record for the Authority Review act transcribed at</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> `ECOS-F-ACA-08-adr-estate-alignment-supersedence-enhancement-review-authority-act.md`.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Review performed: 2026-11-18.</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ---</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> # 0. Input Basis Note</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> The act&#39;s Additional Inputs list &quot;ACA-02 through ACA-06&quot;. The review was</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> executed against the corpus state **as of post-ACA-07** (ACA-07, Part 2</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> Architecture Closure, Reconciliation &amp; Tranche A Commencement, was</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> executed immediately prior this session). ACA-07 D-2/D-3/D-5/D-6</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> reconciliation annotations (IA-06 §11.2, IA-07 §3.2/§11.2/§13/IA-07.10,</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> IA-03 §10, IA-09 §3.2, foundations Addendum C, ontology Addendum C) are</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> treated as current authoritative corpus state, since ACA-07 post-dates</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> and directly amends the corpus this review aligns against. This is</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> recorded as an input-basis judgement, surfaced rather than silent.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> Evidence basis: three independent read-only slice analyses covering all</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> 29 in-scope ADRs read in full (AC1), cross-checked against the SU/PSU/</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> IA corpus, the authority records, `part1-authority-report.md`,</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> `part1-consistency-report.md`, the readiness/feasibility reports and</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> the ED-30/31/32 future concerns. All conflicts cite both sides (AC3).</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> Registry impact: NONE — read-only review; no tranche opened; no ADR</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> file modified; no registry row written (R-2 discipline).</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> Reliability note: two slice analyses flagged a small number of locators</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> derived from the prior compacted session&#39;s full reads (noted inline in</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> §1 where applicable — specifically ADR-0133 D11 line range and</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ADR-0134/0135 deep sections). Substance conclusions are multi-source</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> corroborated; flagged locators should be spot-checked before any</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> authority act cites them as primary evidence.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> ---</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> # 1. O1 — ADR Alignment Matrix (AC1, AC2)</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> All 29 ADRs assessed; each carries exactly one classification.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | ADR | Title | Status | Alignment | Action | Notes |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> |------|---------|---------|---------|---------|---------|</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | ADR-0116 | Knowledge Assertion Model | Ratified | **A4 Partial Supersedence** | Authority Determination | Assertion model intact; Det 6 Understanding bullet (&quot;the Engram is [the] output&quot;, L301–303) superseded by ACA-07 D-5 + IA-05 §13/§14 (S2+S4). Collections phrasing drift (Low). See ADR-C01, ADR-C16 |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | ADR-0117 | Fact Status and Behaviour Profiles | Ratified | A1 Fully Aligned | No Action | Fact Status authority untouched by IA-07 §3.3 governance carve-out; already anticipates mesh re-evaluation as challenge source |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | ADR-0118 | Relationship Model | Ratified | A1 Fully Aligned | No Action | Re-Evaluation already a ratified lifecycle stage (Det 8); consumes IA-09 §6.2 without conflict |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | ADR-0119 | Relationship Vocabulary | Ratified | **A2 Clarification Required** | Clarification | Special focus: 12-type Reserved set correct; scope ambiguity — `contradicts` (assertion-scoped) vs IA-08 Dissonance; `supersedes` vs understanding-artefact supersession. No vocabulary expansion mandated. See ADR-C05, ADR-C06 |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | ADR-0120 | Relationship Storage Representation | Ratified | A1 Fully Aligned | No Action | Storage-represents-never-defines doctrine consumption-neutral to post-ACA-07 changes |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | ADR-0121 | Perspective and Lens Registry Model | Ratified | A1 Fully Aligned | No Action | Lens/interpretation configuration orthogonal to IA-08 Maturity (Engrams/Understanding artefacts only) |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | ADR-0122 | Engram Model | Ratified | **A3 Enhancement Required** | Enhancement | Lifecycle/validity state sets predate dormancy/rehydration (IA-08 §1.4, Foundations C-R6, ADR-0123 D3). Incomplete, not contradicted — IA-08 extends. See ADR-C07 |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | ADR-0123 | Understanding Model | Ratified | **A4 Partial Supersedence** | Authority Determination | Event outputs (&quot;exactly one primary Engram&quot;, D2/D6) superseded by IA-05 Results/Candidates/Signals + Engram Construction as separate stage (S4+S2). Provenance/attribution/conflict/determinism determinations stand. See ADR-C02 |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | ADR-0124 | Governance Stewardship Model | Ratified | **A2 Clarification Required** | Clarification | D7 &quot;the only evolution mechanism&quot; predates IA-07 Knowledge Evolution (parallel flow); Governance Surface omits Evolution Artefacts (IA-09 §2.4). See ADR-C03, ADR-C04 |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | ADR-0125 | Collection Model | Ratified | A1 Fully Aligned | No Action | This ADR *is* the authoritative position ratified by ACA-07 D-3 (collection-model F8-D3). Minor C-R1 membership-typing nuance recorded, No Action (ADR-C17) |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | ADR-0126 | Discovery Model | Ratified | **A2 Clarification Required** | Clarification | Special focus: discovery × IA-09 impact analysis/degree traversal coherent — disjoint policy planes. Traversal polysemy clarification; AR-02 tension still live. See ADR-C08, ADR-C11, ADR-C18 |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | ADR-0127 | Discovery Context Model | Ratified | A1 Fully Aligned | No Action | D3 excludes Re-Evaluation Outputs from context — pre-figures IA-09 return-side closure correctly |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | ADR-0128 | Discovery Ranking Strategy Model | Ratified | A1 Fully Aligned | No Action | Nine-surface + no-tenth-surface rule intact; ranking never consumes re-evaluation verdicts (CAND-0137 contract) |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> | ADR-0129 | Distributed Discovery Model | Ratified | A1 Fully Aligned | No Action | Partition doctrine composes with ADR-0135 bridges and IA-09 distribution floor (which defers to it) |</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> | ADR-0130 | Federated Discovery Exchange Model | Ratified | A1 Fully Aligned | No Action | XB/M-contracts coherent; NQ3 (deep cross-lattice bounds) deferred unowned — recorded as gap G1, not an ADR defect |</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> | ADR-0131 | Discovery Analytics Model | Ratified | **A2 Clarification Required** | Clarification | Source list predates re-evaluation observation surfaces; ADR-0132 D11 resolves directionally; cross-reference needed (ADR-C19) |</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> | ADR-0132 | Mesh Re-Evaluation and Contradiction Model | Ratified | **A2 Clarification Required** | Clarification | Closed trigger set vs IA-09 non-normative examples; N5 session linkage uncited. Ownership re-verified: F10-OQ3 unowned (G3), MC-FC1 Registry-owned, MC-FC2 routed, MC-FC3 unowned (G4b). See ADR-C09, ADR-C12 |</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | ADR-0133 | Visibility Model | Ratified | A1 Fully Aligned | No Action | Fail-closed/most-restrictive intact; D12 preserves IA-03/04/09 seams; &quot;Mesh&quot; polysemy clarification shared with ADR-0127 (ADR-C10); F11-OQ3/4/5/7 standing-owned-not-discharged (G4a) |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> | ADR-0134 | Federation Trust and Governance Alignment Model | Ratified | A1 Fully Aligned | No Action | AR-6 fences trust events out of re-evaluation triggers — correct closure with discovery family |</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> | ADR-0135 | Bridge Lattice Pattern | Ratified | A1 Fully Aligned | No Action | Composes discovery doctrine rather than replacing it (strongest zero-S1 evidence in estate); NQ1 bridge chaining unowned (G2) |</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> | ADR-0136 | Knowledge Lifecycle and Storage Tiering | Ratified | **A3 Enhancement Required** | Enhancement | Six-state lifecycle predates IA-08 Engram lifecycle (Dormancy/Rehydration); no crosswalk recorded. IA-08 owns Engram lifecycle state; ADR-0136 owns tiers/archival mechanics. See ADR-C13 |</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> | ADR-0137 | Preservation Snapshot Backup and Recovery | Ratified | **A2 Clarification Required** | Clarification | Doctrine intact; prospective note: new evidence record classes inherit recorded-state preservation (ties to G-2) |</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> | ADR-0138 | Operational Governance and Knowledge Health | Ratified | **A2 Clarification Required** | Clarification | Prohibited-use posture aligned; Maturity/Dissonance observation surfaces must inherit prohibited-use composition (ADR-C22, prospective) |</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> | ADR-0139 | Relationship Storage Representation and Aggregates | Ratified | A1 Fully Aligned | No Action | Aggregates-as-derived-never-first-class aligns exactly with IA-08 evidence-derived doctrine |</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> | ADR-0140 | Canonical Lattice Object Schema | Ratified | **A3 Enhancement Required** | Enhancement | Special focus: Det 2 inventory (F-A..F-E) contains no Evolution State/Evidence/Candidates, Maturity Evidence, Dissonance Evidence classes — yet IA-09 §2.4/§2.5/§13 + N3/N4 declare them first-class Mesh Artefacts. Enhancement via the ADR&#39;s own D2-5 amendment path once record status is granted (G-2). See ADR-C15 |</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> | ADR-0141 | Governance Framework Implementation Form | Ratified | **A2 Clarification Required** | Clarification | AF-04 &quot;records never confer authority&quot; upholds AR-14; clarification owed: GF-family posture vs IA-09 §2.3 Registry Artefacts |</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> | ADR-0142 | Distributed Fabric Foundations | Ratified | A1 Fully Aligned | No Action | *Is* the ADR-form source of the Mesh Authority Principle (D-2); Artefact Independence enumeration predates Registry/Evolution families (extension, not conflict) |</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | ADR-0143 | Node &amp; Mesh Membership | Ratified | **A2 Clarification Required** | Clarification | Special focus: Mesh Authority/Stewardship/Re-Evaluation extend, do not alter, membership doctrine (complementary axes). D-3 admission trigger enumerates knowledge doctrine only — Evolution/Maturity/Dissonance admission unnamed (ADR-C20); body §Status says &quot;Draft&quot; vs header Ratified (admin, ADR-C21) |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> | ADR-0144 | Placement Policy Framework | Ratified | **A3 Enhancement Required** | Enhancement | Special focus: D-5c replication scoping covers assertions/relationships/engrams/collections only — Registry and Evolution Artefacts absent vs IA-09 §2.6/§13/N3/N4; dormancy × tier × placement interplay unrecorded. See ADR-C14 |</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> **Class distribution:** A1 ×14 · A2 ×9 · A3 ×4 · A4 ×2 · A5 ×0.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> ---</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> # 2. A1 — ADR Alignment Review</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> Summarised in §1. The estate&#39;s core doctrine — fail-closed discovery,</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> visibility composition, ranking boundaries, trust/bridge separation,</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> storage-representation neutrality, aggregates-as-derived,</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> records-never-confer-authority — is fully intact and consistently</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> re-asserted across the post-ACA-07 corpus. Divergence is concentrated</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> where ADRs ratified on 2026-11-11/12 pre-date ACA-07 (2026-11-18):</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> the Understanding output model, dormancy/rehydration lifecycle, the</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> Evolution/Maturity/Dissonance artefact families, and placement of those</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> families. No ADR in scope carries any ACA-07 reconciliation annotation</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> (grep-verified).</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> # 3. A2 — O2 ADR Conflict Register (AC3, AC6)</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> Only evidence-supported conflicts registered; both sides cited.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> </span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | Conflict ID | ADR | Conflicting Authority | Severity | Type | Recommended Action |</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> |---|---|---|---|---|---|</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | ADR-C01 | ADR-0116 (Det 6 Understanding bullet, L301–303) | ACA-07 D-5 via ontology Addendum C C-R1 (ontology L1129–1156); IA-05 §1.3/§13/§14 (L86–99, L701–747) | **Critical** | Semantics | Authority Determination — annotate the D6 bullet (mirror ontology C-R1 treatment) |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | ADR-C02 | ADR-0123 (D2 L377–378/L412–418; D6 Output Engram field L763–881) | IA-05 §1.3/§2.2/§13/§14 (L86–99, L160–182, L701–747); ontology Addendum C C-R1 | **Critical** | Ownership | Authority Determination — re-scope: Event produces Understanding Results/Candidates/Signals; &quot;one primary Engram&quot; re-based as Engram Construction stage invariant per Event lineage |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | ADR-C03 | ADR-0124 (D7 L974–977, L1026–1030 &quot;only evolution mechanism&quot;) | IA-07 §2.1 canonical flow (L104–142); Foundations C-R3 (L687–702); ontology C-R2 (L1158–1178) | Medium | Semantics | Clarification — scope D7 to Understanding-artefact evolution; acknowledge IA-07 as the parallel knowledge-characteristic flow |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | ADR-C04 | ADR-0124 (Governance Surface L410–422) | IA-09 §2.4 Evolution Artefacts first-class (L169–191); ontology C-R2 | Medium | Boundary | Clarification — map IA-07 Evolution Decisions to the Evolution Authority class or record the policy-gated acceptance surface |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> | ADR-C05 | ADR-0119 (`contradicts` L307) | IA-08 §2.3 Dissonance (L156–164); ADR-0122 D10 (L940–946) | Medium | Terminology | Clarification — Dissonance is an IA-08-owned assessed dimension, never a relationship type |</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> | ADR-C06 | ADR-0119 (`supersedes` L309) | ADR-0124 D7 understanding-artefact supersession (L1011–1016); ADR-0123 D8 Superseded event state (L978–1047) | Medium | Terminology | Clarification — understanding-artefact supersession travels via lineage/event-lifecycle fields, not the Reserved relationship type |</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> | ADR-C07 | ADR-0122 (lifecycle L613–622; validity L624–632) | IA-08 §1.4 dormancy/rehydration (L99–115); Foundations C-R6 (L736–741); ADR-0123 D3 Engram Rehydration flow (L502–512) | Medium | Boundary | Enhancement — extend lifecycle with Dormant + hydration/rehydration transitions (IA-08-owned) |</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> | ADR-C08 | ADR-0126 (Det 4 traversal L640–654) | IA-09 §10 degree traversal (L613–677); §11 relationship traversal scoped to impact analysis (L679–685); Addendum C (L1449–1630) | Medium | Terminology / Boundary | Clarification — name the two regimes (&quot;Discovery Traversal&quot; vs &quot;Impact Analysis Traversal&quot;) |</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> | ADR-C09 | ADR-0132 (five outcomes L649–710) | IA-09 permitted outcomes / `generatedCandidates` (L445–469, L562); ADR-0126 Candidate Set provenance (L571–587) | Medium | Terminology | Clarification — re-evaluation candidates re-enter via the ordinary pipeline and acquire provenance accordingly |</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> | ADR-C10 | ADR-0133 / ADR-0127 (&quot;Mesh&quot; estate vs reserved &quot;Mesh snapshot&quot; class; ADR-0133 D11 L1081–1095†) | IA-09 §1.4/§2 intra-fabric Mesh (L113–217) | Medium | Terminology | Clarification — distinguish &quot;Mesh (estate)&quot; from &quot;Mesh snapshot (sharing posture)&quot; |</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> | ADR-C11 | ADR-0126/0129/0133 fail-closed doctrine (ADR-0126 L621–647; ADR-0129 D5 L586–644; ADR-0133 L938–992) | PSU-006.16–.18 (L870–898); PSU-007.15 (L552–557) — degradation-over-invalidation | Medium | Semantics / Boundary | Authority Determination — scoping statement: discovery/visibility authorisation fails closed; reference-resolution may degrade per PSUs. (Prior finding AR-02 — re-verified LIVE; no ACA-07 annotation exists on PSU-006/007) |</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> | ADR-C12 | ADR-0132 (closed trigger set L553–612) | IA-09 §7 non-normative trigger examples (L483–523); §8/N5 sessions (L523–566, L1148–1156) | Low | Boundary / Responsibility | Clarification — mutual cross-reference annotation |</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> | ADR-C13 | ADR-0136 (Det 1 six-state lifecycle L355–360) | IA-08 §2.4 Engram lifecycle (L168–186); Foundations C-R4 ownership map (L704–723) | Medium | Semantics / Responsibility | Enhancement — lifecycle crosswalk + dormancy/tier interplay determination (IA-08 owns Engram lifecycle state; ADR-0136 owns tiers/archival/recovery mechanics) |</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> | ADR-C14 | ADR-0144 (D-5c replication scoping L801–811; D-2d inputs L572–576) | IA-09 §2.6 Distribution (L197–213); §13 (L769–807); N3/N4 (L1118–1144); IA-08 Dormancy (L99–115) | Medium | Responsibility / Boundary | Enhancement — extend D-5c/D-2d to Registry + Evolution Artefacts; record dormancy × tier × placement determination |</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> | ADR-C15 | ADR-0140 (Det 2 inventory L362–426) | IA-09 §2.4/§2.5/§13 (L169–193, L769–807); N3/N4 (L1118–1144); Foundations C-R4/C-R5; ontology C-R2 | Medium | Boundary / Semantics | Enhancement — admit Evolution/Maturity/Dissonance Evidence/Candidate families via the ADR&#39;s own D2-5 amendment path upon record-status grant (G-2) |</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> | ADR-C16 | ADR-0116 (Det 6 Collections bullet L298–300) | Foundations Addendum C C-R1 (L645–674) | Low | Terminology | Clarification |</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> | ADR-C17 | ADR-0125 (D2 membership typing L391–397) | Foundations C-R1 &quot;references to … other Collections&quot; (L660) | Low | Terminology | No Action — C-R1 itself declares F8-D3/ADR-0125 authoritative |</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> | ADR-C18 | service-nomenclature Pathfinder wording (L179–182) vs ADR-0126 (L505–509) | — (prior finding AR-13 re-verified, DOWNGRADED to Low: current &quot;finds knowledge / does not create knowledge&quot; wording is reconcilable) | Low | Terminology | Clarification — minor wording alignment at next nomenclature revision |</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> | ADR-C19 | ADR-0131 (source list L404–430) | ADR-0132 D11 shared-surface rule (L1077–1103); IA-09 §8 session records (L562) | Low | Boundary / Terminology | Clarification — cross-reference |</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> | ADR-C20 | ADR-0143 (D-3 admission trigger L662–681) | IA-09 §2.4/§2.5 Evolution/Maturity/Dissonance Mesh Artefacts (L169–193); N4 (L1140–1144) | Low | Boundary | Clarification — D-3 admission applies to any ratified first-class artefact class (sequence after G-2) |</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> | ADR-C21 | ADR-0143 (header Ratified L4 / disposition L10 vs body §Status &quot;Draft&quot; L51–65) | — internal administrative inconsistency | Low | Terminology | Clarification — administrative body-Status correction; no doctrinal impact |</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> | ADR-C22 | ADR-0138 (prohibited-use set L13–23, L421–425) | IA-08 §7.3 outputs / 13A/14A evidence schemas (L482–492, L758–970) — prospective | Low | Boundary | Clarification — Maturity/Dissonance observation surfaces inherit prohibited-use composition |</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> † Reliability flag: ADR-0133 D11 line range derived from prior-session full read; substance corroborated, spot-check before citing as primary.</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> **Severity summary:** 2 Critical · 8 Medium · 12 Low · 0 unresolved-without-path. Every conflict carries a disposition path (AC6); none requires new architecture.</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> # 4. A3 — O3 ADR Enhancement Register (AC5)</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> | ADR | Architectural Evolution | Proposed Enhancement | Expected Benefit |</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> |---|---|---|---|</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> | ADR-0122 | ACA-07 D-2/D-4; Foundations C-R6; IA-08 §1.4/§11 dormancy/rehydration now first-class Engram lifecycle | Extend lifecycle state set with Dormant + hydration/rehydration transitions (IA-08-owned); record Maturity/Dissonance as IA-08-owned assessed dimensions adjacent to (never folded into) validity states; align &quot;cognitive dissonance&quot; → &quot;Dissonance (IA-08)&quot; naming | Implementation-ready state machine covering the full IA-08 lifecycle; removes the ADR-0122↔ADR-0123 flow/state mismatch (C07) |</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> | ADR-0136 | ACA-07 D-2 ownership map; IA-08 §2.4 Engram lifecycle; IA-08-owned Dormancy/Rehydration | Add lifecycle-crosswalk determination (six-state knowledge lifecycle ↔ four-state Engram lifecycle) + Dormancy/tier interplay determination | Removes the dual-lifecycle ambiguity over overlapping artefact populations; preserves tier doctrine unchanged |</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> | ADR-0140 | ACA-07 D-2/D-4; IA-09 §2.4/§2.5/§13 + N3/N4 declare Evolution/Maturity/Dissonance families first-class Mesh Artefacts | Via the ADR&#39;s own D2-5 amendment path: extend Det 2 inventory + derivation rules to the Evolution/Maturity/Dissonance Evidence/Candidate families upon record-status grant (G-2); complete the Canonical Contract Register (F-4) with FF-A/FF-B/FF-C contracts via S-2; confirm IR-3 application to evidence records | The canonical schema represents every artefact family that exists; FF-class lattice contracts become contracted per the ADR&#39;s own derivation rule |</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> | ADR-0144 | IA-09 §2.6/§13 + N3/N4 artefact participation requirements; IA-08 Dormancy lifecycle | Extend D-5c per-class replication scoping and D-2d input surfaces to Registry Artefacts and Evolution Artefacts (incl. Evolution State reconstructability posture); new determination: dormancy × tier × placement interplay; note Maturity/Dissonance Evidence replication composes with ADR-0137 preservation | Placement doctrine covers the full Mesh Artefact population; removes silent placement gaps before placement surfaces are built |</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> Enhancement-only low-priority item: ADR-0131 cross-reference to ADR-0132 D11 / IA-09 §8 (recorded as clarification ADR-C19).</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> No enhancement alters any ADR&#39;s original intent (AC5) — all four operate via addendum/determination extension consistent with each ADR&#39;s own amendment machinery.</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> # 5. A4 — O4 ADR Supersedence Register (AC4)</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> | ADR | Supersedence Type | Superseding Authority | Scope | Action |</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> |---|---|---|---|---|</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> | ADR-0116 | Partial (S2 + S4) | ACA-07 D-5 (via ontology Addendum C C-R1); IA-05 §1.3/§13/§14 | Det 6 Understanding bullet only (L301–303); secondary Collections phrasing (L298–300, Low) | Annotate — authority determination records supersedence note; ADR otherwise authoritative |</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> | ADR-0123 | Partial (S4 + S2) | IA-05 §1.3/§2.2/§13/§14; ACA-07 D-5 via ontology Addendum C C-R1 | D2 outputs (L369–432), D6 Output Engram field (L763–881), OC-4/OC-6 rationale (L256–292) | Annotate + authority determination re-scoping the output model; provenance/attribution/conflict/determinism/lifecycle determinations retain full authority |</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> Mandatory supersedence data: **Reason** — both superseded clauses restate ontology F1.3/F1-D2 (&quot;the output of Understanding is an Engram&quot;), which ACA-07 D-5 expressly superseded and IA-05 implements as directly conflicting normative behaviour. **Affected sections** — as scoped above. **Implementation impact** — Understanding runtime output contracts (IA-05 surfaces) must not implement Event→Engram as a single stage; Engram Construction is a separate stage consuming Understanding Results. **Recommended disposition** — Annotate (Retain historically; supersedence note plus determination). No A5 Full Supersedence and no Retirement anywhere in the estate. No S1, S3 or S5 criterion was met by any ADR (PSUs are advisory — S3 structurally unavailable; no later ADR replaces an in-scope ADR — S1; no model has vanished — S5).</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> # 6. A5 — O5 Recommended New ADR Register (AC7)</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> No new ADR is mandatory before Tranche A. Candidates for authority disposition:</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> | Candidate | Concern | Owner Status | Materiality | Validation (AC7) | Recommendation |</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> |---|---|---|---|---|---|</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> | **G-2** (principal) | Ratified record-status grant for Evolution State / Evolution Evidence / Evolution Candidates / Maturity Evidence / Maturity Candidates / Dissonance Evidence / Dissonance Candidates as canonical lattice record classes | Unowned — IA-07/IA-08 are advisory IA Candidates; IA-09 §2.4/N3/N4 declares the families first-class Mesh Artefacts; no ratified instrument grants record status | Materially affects persistence, preservation (ADR-0137), placement (ADR-0144), addressability (IA-09 N4) | No existing ADR owns the grant; not resolvable by ADR-0140 enhancement alone (enhancement awaits the grant); affects implementation beyond Tranche A record foundation | **Either** a new owning ADR (ADR-0140 D2-5 &quot;owning-ADR grant&quot; path) **or** an authority determination treating ACA-07/ACA-08 disposition as granting authority (S2-style). Authority decision, not this review&#39;s |</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> | G1 | Deep cross-lattice discovery traversal bounds | Unowned (ADR-0130 NQ3 L1095–1098; mirrored ADR-0133) | Unbounded multi-fabric traversal risk | Not enhancement-resolvable; affects federated operation | New-ADR or authority commissioning candidate — future tranche scope, not Tranche A |</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> | G2† | Bridge chaining semantics (multi-hop lattice) | Unowned (ADR-0135 CAND-0141-NQ1, R-7 L1432–1436) | Chained bridges affect partition/traversal/visibility composition | Not enhancement-resolvable | New-ADR candidate — future tranche scope |</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> | G3 | Mesh Re-Evaluation deployment model | Unowned — F10-OQ3 Deferred/Unassigned per Register Reconciliation Act (ADR-0132 L1114–1125) | Where re-evaluation executes across nodes/meshes | IA-09 §8 session doctrine is a candidate owner | Recommissioning / IA-09 attachment candidate — before any distributed re-evaluation surface |</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> | G4a | F11-OQ3/OQ4/OQ5/OQ7 exchange-ownership posture | Owned but not discharged (ADR-0133 L1055–1080; ADR-0134 F-6) | Authority attention item | n/a — owned | Authority follow-up, not a gap |</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> | G4b | Cross-lattice contradiction observability | Unowned, claimable against ADR-0131 (ADR-0132 MC-FC3 L1148–1156) | Analytics-adjacent | Claimable by future commissioning act | Deferred claim, non-blocking |</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> | G-3 | IA-08 lifecycle ↔ ADR-0136 lifecycle crosswalk + dormancy × tier × placement interplay | Unowned until the ADR-0136/ADR-0144 enhancements are accepted | Affects lifecycle/tiering/placement implementation surfaces | Resolvable by the enhancements proposed in §4 | Discharge via enhancements; flag unowned until accepted |</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> † slice-2 label G2 (bridge chaining); distinct from ADR-0140&#39;s F-4 follow-on noted below.</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> Additional tracked follow-on (owned, not a gap): ADR-0140 Follow-On F-4 — Canonical Contract Register production (ADR-0140 L1058–1068), owed under the ADR&#39;s own terms once FF-A/FF-B/FF-C contracts are derived via D2-5/S-2. Distinct from the programme&#39;s F-4 register generation listed in ACA-07 D-10; both should be tracked in the Tranche A charter without conflation.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> # 7. A6 — O6 Architecture Consistency Assessment (AC8)</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> </span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> ```text</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> Verdict: the ADR estate, Shared Understanding, Platform Decisions and</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> Implementation Architecture describe a single coherent architecture —</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> ALIGNED WITH IDENTIFIED, BOUNDED CONDITIONS.</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> Basis:</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> - Zero full supersedence across 29 ADRs. The estate&#39;s ratified doctrine</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>   is the load-bearing skeleton the later corpus composes with, not</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>   contradicts: IA-09 defers to ADR-0129 partitioning; ADR-0135 composes</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>   the discovery family; ADR-0142 is the ADR-form source of the Mesh</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>   Authority Principle IA-09 restates; ADR-0140&#39;s own D2-5/S-2 machinery</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>   anticipates the artefact families that IA-09 later declared.</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> - All divergence traces to one causal event: ADRs ratified 2026-11-11/12</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>   pre-date ACA-07&#39;s reconciliations (executed 2026-11-18) and none</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>   carries a reconciliation annotation. The divergences are</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>   incompleteness and stale restatement, not contradiction of core</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>   doctrine — except the two Critical output-model conflicts (ADR-C01,</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>   ADR-C02), which are genuine contradictory authority on a single</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>   question (what does Understanding produce?) and require an authority</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>   determination before understanding surfaces are built.</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> - Ownership boundaries are clear throughout the estate: Maturity</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>   (IA-08), Fact Status (ADR-0117), relationship types (ADR-0119</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>   Reserved set), storage representation (ADR-0120/0139), placement</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>   (ADR-0144), membership (ADR-0143), trust (ADR-0134). The two</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>   ownership-adjacent items (Evolution Decision acceptance surface,</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>   Evolution/Maturity/Dissonance record-status grant) are recorded gaps</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>   with named resolution paths, not silent collisions.</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> - The discovery family and IA-09 mesh doctrine interlock coherently by</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>   design (forward: candidates feed re-evaluation observation; return:</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>   triple-fenced — context exclusion, ranking exclusion,</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>   no-direct-mutation).</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> ```</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> # 8. O7 — Implementation Commencement Impact Assessment (AC9)</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> </span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> ```text</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> Block Implementation:            NONE.</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> Require Reconciliation (before   ADR-C01, ADR-C02 (authority determination</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> the named surfaces are built):   annotating ADR-0116/0123 output model —</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>                                  before any Understanding/Engram surface);</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>                                  ADR-C11 (AR-02 scoping statement — before</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>                                  any resolution-degradation behaviour is</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>                                  implemented against discovery/visibility);</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>                                  G-2 record-status grant (before Evolution/</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>                                  Maturity/Dissonance artefacts are persisted);</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>                                  ADR-C07 enhancement (before Engram lifecycle</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>                                  states are implemented).</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> </span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> Can Be Deferred:                 ADR-C03..C06, C08..C10, C12..C22</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>                                  (clarifications — batch into a single</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>                                  reconciliation addendum pass);</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>                                  ADR-0136/0144 enhancements (before</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>                                  lifecycle/tiering/placement surfaces);</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>                                  modernisation triggers (all 29 ADRs carry</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>                                  one — feed future revision agendas only);</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>                                  G1/G2/G4b new-ADR candidates (future</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>                                  tranches); G4a authority follow-up.</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> No Material Impact:              All A1-classified ADRs (14) and their</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a>                                  governing doctrine.</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> </span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> Tranche A (record foundation):   UNAFFECTED for commencement. The critical</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>                                  path (record envelope, persistence,</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>                                  identity, serialisation, reference model,</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>                                  register generation, topology-invariance</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>                                  testing) touches no A4-classified clause</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>                                  and no Critical conflict. ADR-0140&#39;s F-4</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>                                  Canonical Contract Register should be</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>                                  tracked alongside the programme&#39;s F-4</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>                                  register generation in the charter.</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> Tranche B:                       ADR-C11 (AR-02) should be dispositioned</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>                                  before degradation behaviour lands;</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>                                  P-03 messaging/eventing gate unchanged;</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>                                  F10-OQ1 RegistryHub gate unchanged.</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> Tranche C / evolution surfaces:  ADR-C01/C02 must be dispositioned before</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>                                  Understanding runtime; G-2 before Evolution/</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>                                  Maturity/Dissonance persistence; ADR-0136/</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>                                  0144 enhancements + G-3 before lifecycle/</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>                                  placement surfaces; G3 before distributed</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>                                  re-evaluation.</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> Future tranches:                 G1 (deep cross-lattice bounds), G2 (bridge</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>                                  chaining), F10-OQ1/F11-OQ2 gates unchanged.</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> ```</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> </span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> # 9. O8 — ADR Estate Modernisation Register</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> All 29 in-scope ADRs were authored 2026-11-11..13, pre-dating ACA-07 and</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> the first-class status of Stimulus, Evolution, Maturity, Dissonance, Mesh</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> Authority, Mesh Stewardship and Mesh Re-Evaluation (grep-verified zero</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> references in slices 1 and 2; slice 3 partially current — ADR-0142</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> ratifies Mesh Authority, ADR-0132/0144 reference Mesh Re-Evaluation as</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> capability/provenance). Modernisation is recorded; age alone altered no</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> alignment class.</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> </span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> | ADR | Modernisation Trigger | Affected Concepts | Enhancement Required | Priority |</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> |---|---|---|---|---|</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> | ADR-0116 | Pre IA-05 Results/Signals, IA-06/07/08/09 | Understanding output; Stimulus; Evolution non-mutation of assertions (already consistent) | Annotation via ADR-C01 disposition | High (with C01) |</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> | ADR-0117 | — | — | No (orthogonal) | n/a |</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> | ADR-0118 | Pre re-evaluation session model | Re-Evaluation (already a lifecycle stage) | No | n/a |</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> | ADR-0119 | Pre Dissonance/Re-Evaluation first-class | contradicts/supersedes scope; traversal relevance | Scope clarification (C05/C06); no type expansion | Medium |</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> | ADR-0120 | — | — | No | n/a |</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> | ADR-0121 | — | — | No (orthogonal to Maturity ownership) | n/a |</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> | ADR-0122 | Pre Dormancy/Rehydration/Maturity/Dissonance | Lifecycle states; validity adjacency; Dissonance naming | Yes (C07) | High |</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> | ADR-0123 | Pre IA-05 output model | Understanding Results/Candidates/Signals | Via ADR-C02 determination | High (with C02) |</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> | ADR-0124 | Pre IA-07 Evolution, IA-09 Evolution Artefacts | D7 evolution scope; Governance Surface classes | Clarification (C03/C04) | Medium |</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> | ADR-0125 | — | — | No | n/a |</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> | ADR-0126 | Pre IA-06 Stimulus, IA-07/08/09, Addenda A/B/C | Discovery Observation as re-evaluation trigger; traversal regimes | Clarification (C08) | Medium |</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> | ADR-0127 | Pre all post-ACA-07 concepts | Re-evaluation output exclusion (already correct) | No | n/a |</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> | ADR-0128 | Pre stimulus-surface concerns (ED-31 adjacency) | Source-anchoring boundaries | No | Low |</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> | ADR-0129 | Pre all post-ACA-07 concepts | — | No | Low |</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> | ADR-0130 | Pre all post-ACA-07 concepts | — | No | Low |</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> | ADR-0131 | Pre re-evaluation observation surfaces | Shared-surface rule | Cross-reference (C19) | Low |</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> | ADR-0132 | Ratifies Knowledge Evolution but predates IA-07/IA-09 contracts | Trigger set ↔ IA-09 examples; N5 session venue | Clarification (C12) | Medium |</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> | ADR-0133 | Pre all post-ACA-07 concepts | Mesh snapshot terminology | Clarification (C10) | Low |</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> | ADR-0134 | Pre Stimulus/IA-06..08 | Trust-event immutability (compatible) | No | Low |</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> | ADR-0135 | Pre all post-ACA-07 concepts | — | No | Low |</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> | ADR-0136 | Pre IA-08 lifecycle ownership | Dormancy/Rehydration; lifecycle crosswalk | Yes (C13) | High |</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> | ADR-0137 | Pre evidence record classes | Preservation envelope for new classes | Prospective note | Medium |</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> | ADR-0138 | Pre Maturity/Dissonance observation surfaces | Prohibited-use composition | Prospective note (C22) | Medium |</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> | ADR-0139 | Pre evidence-derived doctrine (already conformant) | — | No | n/a |</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> | ADR-0140 | Pre Evolution/Maturity/Dissonance artefact families | Det 2 inventory; derivation rules | Yes (C15, via D2-5) | High |</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> | ADR-0141 | Pre Mesh Stewardship/Re-Evaluation first-class | GF-family vs Registry Artefact posture | Clarification | Low |</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> | ADR-0142 | Ratifies Mesh Authority; predates Registry/Evolution families | Artefact Independence enumeration (optional family-agnostic wording) | Optional, tied to G-2 | Low |</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> | ADR-0143 | Pre Evolution/Maturity/Dissonance Mesh Artefacts | D-3 admission scope; Re-Evaluation session model | Clarification (C20) + admin fix (C21) | Medium |</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> | ADR-0144 | Predates Registry/Evolution families and IA-08 dormancy as placement surfaces | D-5c/D-2d; dormancy × tier × placement | Yes (C14) | High |</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> # 10. Review Questions — Answers</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> </span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> ```text</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> Q1  Do any ADRs conflict with the final architecture?</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>     YES — 22 evidence-supported conflicts (O2), of which 2 are Critical</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>     (ADR-C01, ADR-C02 — the Understanding output model in ADR-0116 Det 6</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>     and ADR-0123 D2/D6 vs IA-05 + ACA-07 D-5) and 1 is a live cross-</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a>     doctrine tension (ADR-C11 — AR-02, degradation vs fail-closed).</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> </span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> Q2  Do any ADRs require enhancement?</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a>     YES — 4 enhancements (ADR-0122, 0136, 0140, 0144) plus 12</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a>     clarifications and prospective notes (O3/O8).</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> </span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> Q3  Do any ADRs require supersedence?</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a>     YES — partial only: ADR-0116 and ADR-0123, narrow clause-level scope</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>     (Understanding output model), superseded by ACA-07 D-5 + IA-05</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>     (S2/S4). NO full supersedence; NO retirement.</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> </span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> Q4  Do new ADRs need to be created?</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a>     NONE mandatory now. One principal candidate (G-2: record-status</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>     grant for Evolution/Maturity/Dissonance artefact families) requires</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a>     an authority disposition — either a new owning ADR via ADR-0140&#39;s</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>     D2-5 path or an authority determination acting as granting authority.</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a>     Three further candidates (G1, G2, G3) are future-tranche scoped.</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> </span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> Q5  Is the ADR estate aligned with SU/PSU/IA?</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>     YES — with conditions (O6). The estate composes with the corpus;</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>     all divergence traces to ADRs pre-dating ACA-07 and is</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>     incompleteness or stale restatement except the two Critical</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>     output-model conflicts.</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> Q6  Can implementation continue without further ADR activity?</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>     YES for Tranche A record foundation — no finding blocks it (O8 §8</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>     of this record). Reconciliation activity IS required before the</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>     Understanding, Evolution, Maturity/Dissonance, lifecycle/tiering</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>     and placement surfaces are built (the enhancement/clarification</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>     batch and the three named determinations).</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> ```</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> </span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> # 11. AC10 — Closure Recommendation</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> </span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> ```text</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> ADR ESTATE ALIGNED WITH CONDITIONS</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> </span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> Conditions (all dispositionable by authority determination and one</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> controlled addendum pass; none requires new architecture except the</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> G-2 grant decision, which is itself an authority choice between two</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> pre-defined paths):</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> </span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> AC-08-1  Authority determination annotating ADR-0116 Det 6 and</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>          re-scoping ADR-0123 D2/D6 per ACA-07 D-5 + IA-05</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>          (discharges ADR-C01, ADR-C02, ADR-C16).</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> AC-08-2  Authority scoping statement for reference-resolution</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a>          degradation vs fail-closed discovery/visibility</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>          (discharges ADR-C11 / AR-02).</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> AC-08-3  Record-status grant disposition for the Evolution/Maturity/</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a>          Dissonance artefact families — owning ADR or granting</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a>          determination (discharges G-2; enables the ADR-0140 and</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>          ADR-0143/0144 follow-ons).</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> AC-08-4  Controlled addendum pass executing the 4 enhancements</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>          (0122/0136/0140/0144) and the 12 clarifications</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>          (discharges ADR-C03..C10, C12..C14, C17..C22), including the</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>          ADR-0143 administrative status correction.</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> AC-08-5  Track ADR-0140 F-4 Canonical Contract Register and G-3</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>          crosswalk in the Tranche A charter; G1/G2/G4a/G4b remain</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>          recorded future-tranche authority items.</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> ```</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> # 12. Constraints Observed</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> ```text</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> Read-only review — no ADR, SU, PSU or IA file modified; no tranche</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>   opened; no registry row written (R-2 discipline); no ratification</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>   performed (all 29 ADRs retain their Ratified status; IA contracts</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>   remain Candidates; PSUs remain advisory).</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> No new ADR created; no ADR renamed or retired.</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> No technology, vendor, framework or library selected.</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> Standing gates unchanged: F10-OQ1 (Tranche B), F11-OQ2 (Tranche D),</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>   F10-FC8 (pre-build); G-09/G-10 recommended, non-gating.</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> ED-29/ED-30/ED-31/ED-32 untouched; ED-30&#39;s boundary respect noted</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>   (locator concerns route there, not into this estate).</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> ACA-07 reconciliation annotations verified in place in the corpus</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>   before review (input-basis note §0).</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> ```</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> </span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> # 13. Transition State After This Review</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> </span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> ```text</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> ECOS-F Part 1 (Knowledge Substrate):  unchanged</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> ECOS-F Part 2 (Lattice Implementation):</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>     Architecture: SUBSTANTIALLY COMPLETE (ACA-07 D-7) — unchanged</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>     ADR Estate: ALIGNED WITH CONDITIONS (this review, AC10)</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a>     Tranche A: opening authority granted (ACA-07 D-10), not yet</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a>       exercised; Tranche A commencement UNAFFECTED by ACA-08 findings</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a>     Awaiting authority: ACA-08 conditions AC-08-1..AC-08-5</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> </span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> Recommended sequencing: execute the ACA-08 conditions as a single</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> reconciliation determination + addendum pass (mirroring the ACA-07</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> addendum pattern), either immediately pre-open or as the first</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> reconciliation work item inside Tranche A alongside F-4 register</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> generation — the Understanding/Engram output-model determination</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> (AC-08-1) is the only condition on a surface adjacent to early</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> implementation work and should not trail the Understanding runtime</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> tranche.</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> ```</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-93cc0dff16f393dc3163.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/ECOS-F-ACA-08-adr-estate-alignment-supersedence-enhancement-review-execution-record.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-93cc0dff16f393dc3163&quot;,
+  &quot;title&quot;: &quot;ECOS-F-ACA-08-adr-estate-alignment-supersedence-enhancement-review-execution-record.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-93cc0dff16f393dc3163&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-93cc0dff16f393dc3163&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-93cc0dff16f393dc3163&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

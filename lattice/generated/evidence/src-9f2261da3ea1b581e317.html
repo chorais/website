@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0124-governance-stewardship-model.md — Ratified.">
+<title>ADR-0124-governance-stewardship-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-9f2261da3ea1b581e317","title":"ADR-0124-governance-stewardship-model.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-9f2261da3ea1b581e317"],"source_passages":[{"source_id":"src-9f2261da3ea1b581e317","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-9f2261da3ea1b581e317","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0124-governance-stewardship-model.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>8d037a8f4844116ccd238d92ca4943a90f232ca4e78ca2bb7de47791340c5eed</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> </span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> ADR-0124</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Governance Stewardship Model</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Status: Ratified</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Date: 2026-11-11</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Category: Knowledge Fabric Architecture — Governance Stewardship Model</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Depends On: ADR-0115 (Knowledge Ontology and Stewardship Foundations); ADR-0116 (Knowledge Assertion Model); ADR-0117 (Fact Status and Behaviour Profiles); ADR-0118 (Relationship Model); ADR-0119 (Relationship Vocabulary); ADR-0120 (Relationship Storage Representation); ADR-0121 (Perspective and Lens Registry Model); ADR-0122 (Engram Model); ADR-0123 (Understanding Model)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Blocks: None (authorises CAND-0128, CAND-0130, CAND-0131, CAND-0134, CAND-0136, CAND-0137, CAND-0139, CAND-0140, CAND-0143, CAND-0145 and the GOV programme formal models)</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Source Candidate: .fugue/work/adr-candidates/CAND-0126-governance-stewardship-model.md</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Ratification: ECOS-F Architecture Authority Disposition — ACCEPTED (2026-11-11)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a>  Numbering: Promoted as ADR-0124 under ratification-order corpus numbering; candidate/corpus offset accepted (see Numbering Note)</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> Evidence basis (by reference):</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - ECOS-F ADR-0124 Authority Disposition (ECOS-F Architecture Authority, 2026-11-11) — ratifying act; disposition ACCEPTED; ADR Status RATIFIED; promotion authorised as ADR-0124; authority findings A-01…A-12 satisfied with no ratification-blocking, promotion-impacting or dependency-impacting findings; F5-OQ3/OQ4/OQ5 and F6-OQ1/OQ4 recorded Resolved, F7-OQ1…OQ5 recorded Deferred to the GOV programme, F7-OQ6 recorded Routed to CAND-0128, F7-OQ7 recorded Resolved, F7-OQ8 recorded Partially Resolved with the remainder deferred, F:7-D1 recorded Elevated to responsibility grade with the implementation form deferred (F7-FC2); numbering policy reaffirmed (CAND-0126 → ADR-0124 accepted and intentional)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - `.fugue/work/adr-candidates/CAND-0126-governance-stewardship-model-quality-review.md` (quality assessment: 49/50 PASS; DR-01 PASS; no anti-pattern instances AP-01…AP-10; no Critical/Major findings; Minor finding F-1 (routing-citation drift on the ADR-0122 dispositions) remediated during authoring before review close; Observations O-1…O-3 recorded)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - `.fugue/work/adr-candidates/CAND-0126-governance-stewardship-model-readiness-determination.md` (readiness determination: Category C — Ready For Ratification; all determination questions D-01…D-12 satisfied; disposition recommendation Recommend Ratification; promotion target ADR-0124 confirmed; successor guidance recorded for CAND-0128, CAND-0137 and the future GOV programme ADRs)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - `docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md` (ratified root — RegistryHub owns canonical definitions; Lattice owns knowledge; Synaptic owns meaning between knowledge; Governance determines acceptance; Understanding operates at the Lattice layer)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - `docs/adr/ADR-0116-knowledge-assertion-model.md` (ratified — Assertions are canonical knowledge; interpretation never mutates knowledge; One Assertion, Many Interpretations)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `docs/adr/ADR-0117-fact-status-and-behaviour-profiles.md` (ratified — Fact Status belongs to knowledge; Challenge initiates Review and never effects direct demotion; confidence classes are knowledge-side disciplines)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `docs/adr/ADR-0118-relationship-model.md` (ratified — Relationships are independent artefacts; relationship acceptance distinct from assertion acceptance)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `docs/adr/ADR-0119-relationship-vocabulary.md` (ratified — Registry Owns Meaning; RegistryHub stewards definitions, Governance accepts definitions; registry acceptance authority)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>     - `docs/adr/ADR-0120-relationship-storage-representation.md` (ratified — storage represents, never defines; materialised forms non-authoritative; canonical records authoritative under all materialisation strategies)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>     - `docs/adr/ADR-0121-perspective-and-lens-registry-model.md` (ratified — Perspective = Why, Lens = How; five conflict classes including the Governance conflict class; six resolution modes including Escalate; knowledge preservation principle; lens governance fields inheritable/composable/restricted/protected; composition modes Additive/Override/Merge/Protected as governance controls; escalation policy ownership, governance conflict resolution authority and composition participation enforcement routed to CAND-0126)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>     - `docs/adr/ADR-0122-engram-model.md` (ratified — Engram = What Is Understood; Engram Acceptance State distinct from Fact Status; challenge separation and no-auto-invalidation; evolution = Understanding Event, not aggregation; Reconstructed / Rebuild Eligible states ratified; provenance states Full/Partial/Unavailable; replay execution owned by CAND-0124 (promoted as ADR-0123), replay authorisation routed to CAND-0126; F5-OQ3 reconstitution policy, F5-OQ4 evolution governance actors and F5-OQ5 materialisation policy routed to CAND-0126)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>     - `docs/adr/ADR-0123-understanding-model.md` (ratified — Understanding Event as canonical execution construct; conflict execution semantics and three-tier precedence; replay outcome classes Same/New/Replacement/Branched/Updated ratified with outcome-selection policy routed to CAND-0126 (F6-OQ4); Determination 9 governance control points — permitted Perspectives/Lens Chains/Providers/Reasoning Goals/Understanding Strategies, confidence thresholds, authority requirements, replay authorisation, escalation routing; Reasoning Goal and Understanding Strategy ratified as Registry Artefact classes at responsibility grade; Understanding Event execution is not Governance; F6-OQ1 goal/strategy registry governance routed to CAND-0126; F6-OQ2 standard strategy set deliberately deferred — F6-FC1)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     - `.fugue/work/adr-extraction/ECOS-F-01-adr-candidate-register.md` (CAND-0126 entry — scope: Governance primary, all layers consumed; confidence grades: settled — scope, separations, admissibility/acceptance, promotion flow, challenge principle, policy-driven provenance/automation, mesh consistency; F:7-D1 Provisional; formal models F7-OQ1…OQ5 explicitly deferred to the GOV programme; F7-OQ6/OQ7/OQ8 Open with resolution venue to be determined; consumers CAND-0117/0119/0123/0124/0128/0130/0131/0134/0136/0137/0139/0140/0143/0145)</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>     - `.fugue/work/adr-extraction/ECOS-F-02-adr-clustering.md` (Governance family assignment; keep-independent rulings)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>     - `.fugue/work/adr-extraction/ECOS-F-03-adr-dependency-graph.md` (CAND-0126 dependencies on 0115–0124; consumer set)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>     - `.fugue/work/adr-extraction/ECOS-F-04-adr-authoring-backlog.md` (Wave 2 positioning; Governance Architecture sequencing)</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>     - `.fugue/work/adr-extraction/ECOS-F-05-architectural-understanding-review.md` (review record; provisional-position calibrations)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/governance-model.md` (F:7 primary source — §2 four-zone stewardship split with Governance owning Trust, cross-cutting not content ownership; §3/F:7.1 Governance determines authority, trustworthiness, visibility and acceptance, never creates artefacts; §4 Governance Surface; §5 role-based authority vs identity-based attribution; §6/F:7.3 Ownership/Stewardship/Visibility independent axes; §7/F:7.2 Admissibility vs Acceptance separation; §8 Candidate Promotion flow and outcomes; §9/F:7.5 Challenge — initiates review, never automatic invalidation; §10 challenge thresholds scaling with Confidence/Evidence Volume/Authority Strength/Acceptance Status; §11/F:7.4 Delegation as role permission; §12/F:7.9 governance provenance and audit tiers; §13/F:7.10 policy-driven automation; §14/F:7.11 mesh consistency — One Logical Surface, Many Physical Locations; §15/F:7-D1 shared ecosystem capability; §16–§18; GOV Programme Handoff list; Findings F:7.1–F:7.11; Open Questions F7-OQ1–OQ8; Future Concerns F7-FC1–FC7)</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/understanding-model.md` (F:6 — §11 governance scope and purpose (consistency, replayability, auditability, safety, trust); §13 replay outcome classes; §16 four Registry Artefact classes incl. Reasoning Goal and Understanding Strategy; Open Questions F6-OQ1 and F6-OQ4 verbatim)</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/engram-model.md` (F:5 — Open Questions F5-OQ3 reconstitution strategy classes Auto Rebuild / Mark Stale / Require Approval / Rebuild On Demand, F5-OQ4 evolution governance actors, F5-OQ5 materialisation policies verbatim)</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md` (F:4 — composition modes as governance concerns; lenses as governed interpretation artefacts; conflict classes and resolution modes; knowledge preservation principle)</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-foundations.md` (F:2 stewardship split — Lattice owns knowledge, Synaptic owns meaning, governance determines acceptance)</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md` (ontology summary — stewardship roles and acceptance discipline)</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/synaptic-model.md` (Synaptic meaning ownership consumed by acceptance boundaries)</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/distributed-fabric-model.md` (&quot;Governance is the Authority Fabric&quot;; RegistryHub is the Registry Fabric; Governance sits ABOVE RegistryHub in the ecosystem stack; mesh re-evaluation outcomes include Governance Escalation and Governance Review)</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/operational-model.md` (F:12 — governance signals in the knowledge lifecycle; Governance Snapshot layer; recovery sequence passes through governance review; &quot;Removing Governance History&quot; is an invalid optimisation; governance profiles per lattice)</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-governance.md` (recorded absent — named in the authoring commission but not present in the repository; its subject matter consumed from ADR-0117, governance-model.md (F:7) and knowledge-foundations.md (F:2); nothing fabricated)</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>     - ECOS-F ADR Authoring Commission — CAND-0126 Governance Stewardship Model (architect direction, 2026-11-11) — authorising commission; directs the ten required outcomes, the mandatory routed decisions (F5-OQ3, F5-OQ4, F5-OQ5, F6-OQ1, F6-OQ4, plus ADR-0121 escalation/composition routing), immutable constraints from ADR-0115/0117/0119/0121/0122/0123, explicit non-goals and AC-01…AC-10; the reviewed ECOS-F extraction package (ECOS-F-01…05) fulfils the analysis-package role for this commission</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> The listed references constitute the evidence basis.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> Numbering Note (authority-recorded): the numbering policy established at</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ADR-0116 ratification is reaffirmed — corpus numbers follow ratification</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> order, not candidate-reservation order. CAND-0126 is promoted as ADR-0124,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> accepting the continuing candidate/corpus offset. No candidate numbered</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> CAND-0125 appears in the ECOS-F-01 register; the identifier holds no</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> reservation and no dependency. The optional-track candidate CAND-0116</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> (Declaration, Storage and Execution Independence — not yet drafted)</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> retains no reserved corpus identifier and shall receive the next available</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> corpus identifier at the time of its ratification.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> ## Status</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> **Ratified** — Accepted by the ECOS-F Architecture Authority on</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 2026-11-11 (Disposition Outcome: ACCEPTED; ADR Status: RATIFIED; Promotion</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> Status: AUTHORISED as ADR-0124; Effective Date: 2026-11-11). Promoted from</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> `.fugue/work/adr-candidates/CAND-0126-governance-stewardship-model.md` per</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> the promotion authorisation. The single Minor quality-review finding (F-1,</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> routing-citation drift on the ADR-0122 dispositions) was remediated during</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> authoring before review close; no promotion-time editorial applications of</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> architectural substance were outstanding.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> This ADR refines ADR-0115, ADR-0117, ADR-0119, ADR-0121, ADR-0122 and</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ADR-0123, and consumes ADR-0116, ADR-0118 and ADR-0120. It must not</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> redefine assertion canonicality, the Fact Status and challenge</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> disciplines, relationship ownership, vocabulary ownership, registry</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> meaning, the storage contract, interpretation ownership, Engram identity</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> or the Understanding Event model. Successor ADRs (CAND-0128, CAND-0130,</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> CAND-0131, CAND-0134, CAND-0136, CAND-0137, CAND-0139, CAND-0140,</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> CAND-0143, CAND-0145 and the GOV programme formal models) refine this</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ADR&#39;s governance model and must not redefine the Authority Fabric</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> identity, the four-zone stewardship split, the six authority classes and</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> four governing instruments, the admissibility/acceptance separation, the</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> per-class acceptance surfaces, the escalation classes and ownership</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> split, the replay decision conditions, the reconstitution strategy</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> classes, the evolution actor/responsibility split, the materialisation</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> classes, or the role-based-authority / identity-based-attribution</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> doctrine without an explicit amendment to this record. F5-OQ3, F5-OQ4,</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> F5-OQ5, F6-OQ1 and F6-OQ4 are resolved herein; F7-OQ1…OQ5 and the</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> F7-OQ8 remainder are deferred to the GOV programme; F7-OQ6 is routed to</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> CAND-0128; F6-OQ2&#39;s standard strategy set (F6-FC1), F7-FC2</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> (shared-capability implementation form) and F7-FC1…FC7 remain</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> deliberately deferred. No successor may assume their resolution.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ## Context</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> The foundation, meaning, storage, interpretation and understanding</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> layers are ratified:</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> ```text</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> ADR-0116   Knowledge Assertion Model    — what is known</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> ADR-0118   Relationship Model           — how knowledge connects</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> ADR-0119   Relationship Vocabulary      — what connections mean</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> ADR-0120   Relationship Storage         — how connections persist</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> ADR-0121   Perspective and Lens Model   — why and how understanding occurs</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> ADR-0122   Engram Model                 — what is understood</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> ADR-0123   Understanding Model          — how understanding occurs</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> ```</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> The architecture now possesses knowledge, relationships, vocabulary,</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> storage, interpretation, Engrams and Understanding Events — but no</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ratified model describing:</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> ```text</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> Who governs them</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> How governance acts</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> Which decisions require authority</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> Which decisions are policy</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> Which decisions are stewardship</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> ```</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> Multiple ratified ADRs intentionally routed decisions here:</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ```text</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> ADR-0122   F5-OQ3  reconstitution policy</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>            F5-OQ4  evolution governance actors</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>            F5-OQ5  materialisation policy</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> ADR-0123   F6-OQ1  goal / strategy registry governance</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>            F6-OQ4  replay outcome governance</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> ADR-0121   escalation policy ownership</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>            governance conflict resolution authority</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>            composition participation enforcement</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> ```</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> </span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> The primary source is consistent on the core nature:</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> - **Governance is the Authority Fabric.** It owns Trust, Authority,</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>   Visibility, Policies, Promotion and Challenge, and answers the</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>   question &quot;What is permitted?&quot; It sits above the Registry Fabric in</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>   the ecosystem stack.</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> - **Governance determines acceptance (F:7 §2, ADR-0115).** It never</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>   creates artefacts; it determines whether artefacts are accepted,</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>   trusted and visible.</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> - **Governance is a cross-cutting concern.** Lattice owns Knowledge,</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>   Synaptic owns Meaning, Understanding owns Understanding, RegistryHub</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>   owns Definitions — Governance owns Trust. It is not a content owner,</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>   a lifecycle owner or a storage owner.</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> </span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> What the source leaves unresolved — and what this ADR must decide — is</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> the architectural governance model: the authority classes, the</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> acceptance surfaces per artefact class, the escalation policy, replay</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> authorisation and outcome governance (F6-OQ4), reconstitution policy</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> (F5-OQ3), evolution actors (F5-OQ4), goal/strategy governance</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> (F6-OQ1), materialisation governance (F5-OQ5), and the explicit</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> disposition of the F7-series open questions.</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> ## Problem Statement</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> The Knowledge Fabric possesses ratified models for every artefact</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> class, but no ratified answer to:</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> ```text</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> What is Governance, architecturally,</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> and what does it own?</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> Which authority classes exist and</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> how do they relate?</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> </span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> How does governance accept Assertions,</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> Relationships, Vocabulary and Engrams</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> without redefining ratified semantics?</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> What escalates to governance, and who</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> reviews it when it does?</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> </span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> Who authorises replay, and what does</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> governance do with each replay outcome?</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> Under what policy may Engrams be</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> reconstituted?</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> </span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> Who may initiate, approve, reject and</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> supersede evolution of understanding?</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> </span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> How are Reasoning Goals and Understanding</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Strategies governed?</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> Who owns materialisation policy?</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> Which open questions are resolved, routed</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> or deferred — and to whom?</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> ```</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> Until these are answered, every routed decision from ADR-0121,</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> ADR-0122 and ADR-0123 hangs open, the GOV programme has no</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> architectural anchor, and the successor ADRs (CAND-0128, 0130, 0131,</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 0134, 0136, 0137, 0139/0140, 0143, 0145) have no governance contracts</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> to author against.</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> ## Decision Drivers</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> ```text</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> DD-1   Governance owns Trust; it is the</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>        Authority Fabric — a cross-cutting</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>        concern above content, lifecycle and</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>        storage ownership (F:7 §2;</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>        distributed-fabric-model)</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> </span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> DD-2   Governance determines acceptance</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>        (ADR-0115 ratified root)</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> DD-3   Governance never creates artefacts;</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>        it determines whether artefacts are</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>        accepted, trusted and visible (F:7.1)</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> </span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> DD-4   Admissibility and acceptance are</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>        separate: engines determine</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>        admissibility (structural validity);</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>        Governance determines acceptance</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>        (F:7.2)</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> </span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> DD-5   Challenge initiates Review and never</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>        effects direct demotion (ADR-0117)</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> DD-6   RegistryHub stewards definitions;</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>        Governance accepts definitions</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>        (ADR-0119)</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> </span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> DD-7   Conflict model owned by ADR-0121;</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>        conflict execution owned by ADR-0123;</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>        escalation policy owned by Governance</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>        (ratified ownership split)</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> </span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> DD-8   Understanding Event execution is not</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>        Governance (ADR-0123); Understanding</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>        may propose, Governance decides</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>        (F:7 §8, F:6.6)</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> </span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> DD-9   Engram Acceptance State is distinct</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>        from Fact Status; challenge never</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>        auto-invalidates (ADR-0122)</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> </span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> DD-10  Authority is role-based; attribution</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>        is identity-based (F:7.4/§5)</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> </span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> DD-11  The Governance Framework is a shared</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>        ecosystem capability consumed by</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>        Chorais and Lattice alike (F:7-D1)</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> </span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> DD-12  Register grades: scope, separations,</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>        admissibility/acceptance, promotion</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>        flow, challenge principle and</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>        policy-driven provenance/automation</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>        are settled; F:7-D1 is Provisional;</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>        F7-OQ1…OQ5 are deferred to the GOV</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>        programme; F7-OQ6/OQ7/OQ8 are open</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>        with venue to be determined; the five</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>        routed decisions are mandatory inputs</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> </span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> DD-13  Every routed and open question must</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>        be explicitly dispositioned —</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>        resolved, routed or deferred — never</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>        silently closed</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> ```</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> </span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> ## Options Considered</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> </span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> ### OC-1 — Governance As A Lattice Subsystem</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> </span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> Treat governance as an internal capability of the Lattice layer,</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> governance logic owned alongside knowledge stewardship.</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> </span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> Rejected: contradicts DD-1 and the source — Governance is the</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> Authority Fabric, a cross-cutting concern that governs Lattice,</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> Synaptic, RegistryHub and Understanding alike (F:7 §2; distributed</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> fabric model). Subordinating it to one governed layer destroys its</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> authority over the others. See AR-1.</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> </span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> ### OC-2 — Governance As Content Owner</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> </span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> Model governance as owning a fifth content class (governance</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> artefacts: policies, decisions, approvals) alongside knowledge,</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> meaning, understanding and definitions.</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> </span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> Rejected: contradicts DD-3 and F:7.1 — Governance never creates</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> artefacts; it determines the acceptance, trust and visibility of</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> artefacts owned elsewhere. Governance records (approvals, provenance,</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> audit entries) are provenance about acts on other owners&#39; artefacts,</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> not a content class. See AR-2.</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> </span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> ### OC-3 — Identity-Based Authority</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> </span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> Bind governance authority to identities — named individuals or</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> principals hold acceptance power directly.</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> </span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> Rejected: contradicts DD-10 and F:7.4. Authority derives from role;</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> attribution records identity. Identity-based authority would make</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> governance behaviour non-portable across meshes and non-replayable</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> across personnel changes. See AR-3.</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> ### OC-4 — Chorais-Internal Governance Framework</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> </span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> Implement the Governance Framework as an internal Chorais component,</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> with Lattice consuming it only through integration.</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> </span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> Rejected: contradicts DD-11 and F:7-D1 — the source tentatively</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> decides the Governance Framework is a shared ecosystem capability</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> consumed by Chorais AND Lattice. This ADR elevates that decision to</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> responsibility-grade ratification. The implementation form remains</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> deferred (F7-FC2), but the ownership position is architectural, not</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> implementational. See AR-4.</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> ### OC-5 — Full Formal Framework Now</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> Define the formal RBAC model, policy schemas, challenge workflows and</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> automation conditions within this ADR.</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> </span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> Rejected: contradicts DD-12 — the register explicitly grades the</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> formal models (F7-OQ1…OQ5) as deferred to the GOV programme, and the</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> commission&#39;s non-goals bar defining RBAC, workflow and automation</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> mechanics. This ADR owns the architectural governance model; the GOV</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> programme owns the formal framework. See AR-5.</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> </span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> ### OC-6 — Authority-Fabric Governance Model With Policy Deferment (Selected)</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> </span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> Define Governance as the Authority Fabric — the cross-cutting owner of</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> Trust — with six authority classes (Acceptance, Review, Approval,</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> Escalation, Replay, Evolution) exercised through four governing</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> instruments (Visibility, Promotion, Challenge, Delegation); per-class</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> acceptance surfaces that refine, never redefine, the ratified</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> disciplines; an escalation policy at architectural grade; replay</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> authorisation and outcome governance resolving F6-OQ4; reconstitution,</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> evolution, goal/strategy and materialisation governance resolving</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> F5-OQ3/OQ4/OQ5 and F6-OQ1; and explicit disposition of every remaining</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> open question — with formal policy, RBAC, workflow and automation</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> models formally deferred to the GOV programme.</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> </span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> Selected: satisfies DD-1 through DD-13; resolves all five routed</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> decisions; consumes every ADR-0121/ADR-0122/ADR-0123 obligation;</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> leaves formal framework mechanics to the GOV programme and content</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> ownership to its ratified owners.</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> </span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> ## Decision</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> </span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> The authority-grade decisions of this ADR are recorded as ten</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> determinations.</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> </span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> ### Determination 1 — Governance Identity</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> </span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> Governance is:</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> </span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> ```text</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> Governance</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> =</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> the Authority Fabric</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> of the Knowledge Fabric</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> ```</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> </span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> It owns:</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> </span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> ```text</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> Trust</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> Authority</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> Visibility</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> Policies (as policy ownership, not</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>           policy content authorship)</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> Promotion</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> Challenge</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> ```</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> and answers:</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> </span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> ```text</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> What is permitted?</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> ```</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> </span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> The four-zone stewardship split is ratified:</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> </span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> ```text</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> Lattice        owns Knowledge</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> Synaptic       owns Meaning</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> Understanding  owns Understanding</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> RegistryHub    owns Definitions</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> Governance     owns Trust</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> ```</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> </span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> Governance is a cross-cutting concern. It is not:</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> </span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> ```text</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> Knowledge ownership      (Lattice)</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> Meaning ownership        (Synaptic)</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> Understanding ownership  (Understanding)</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> Storage ownership        (ADR-0120 boundary)</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> Lifecycle ownership      (per-artefact owners)</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> a content owner          (F:7.1)</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> ```</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> </span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> Governance determines — it does not create:</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> </span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> ```text</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> Governance determines:</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>     authority        who may act</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>     trustworthiness  what may be trusted</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>     visibility       what may be seen</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>     acceptance       what is accepted</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> </span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> Governance never creates:</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>     Assertions</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>     Relationships</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>     Engrams</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>     Perspectives, Lenses, Goals, Strategies</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>     any artefact</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> ```</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> </span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> The Governance Surface (F:7 §4) is ratified as the scope of governance</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> concern:</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> </span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> ```text</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> Knowledge Artefacts     Assertions, Relationships</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> Understanding Artefacts Engrams</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> Registry Artefacts      Perspectives, Lenses,</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>                         Reasoning Goals,</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>                         Understanding Strategies</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> Candidate Artefacts     Assertion, Relationship,</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a>                         Metadata and Classification</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>                         Candidates</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> ```</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> </span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> Admissibility and acceptance are separate concerns (F:7.2):</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> </span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> ```text</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> Admissibility</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>     determined by engines:</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>     is the artefact structurally valid</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>     and therefore considerable?</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> </span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> Acceptance</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a>     determined by Governance:</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>     should the artefact be accepted,</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a>     promoted, trusted, visible?</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> </span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> An artefact may be admissible and</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> unaccepted. Admissibility never</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> implies acceptance.</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> ```</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> </span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> **F:7-D1 elevation.** The register grades F:7-D1 Provisional</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> (tentatively accepted). This ADR elevates it to responsibility-grade</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> ratification:</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> </span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> ```text</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> The Governance Framework is a</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> shared ecosystem capability.</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> </span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> One logical governance surface,</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> many physical locations (F:7.11).</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> </span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> It is consumed by Chorais AND Lattice</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> alike; neither embeds a private,</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> divergent governance semantics.</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> ```</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> The implementation form of the shared capability — shared library,</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> service or independent capability — remains deliberately deferred</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> (F7-FC2). The elevation ratifies the ownership position, not an</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> implementation.</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> </span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> **F7-OQ7 resolution.** Perspectives inform governance expectations</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> (F:7 §17) — a Perspective may express thresholds, review expectations</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> and confidence postures that governance policies consume — but</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> Perspectives never alter governance authority, governance semantics or</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> the Governance Framework itself. The governance control points</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> ratified by ADR-0121 and ADR-0123 (permitted Perspectives, Lens</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> Chains, Providers, Goals, Strategies; thresholds; authority</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> requirements) are configuration consumed by governance policies, not</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> extensions of governance power.</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> </span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> Grade: **Settled** (register: scope, separations settled; F:7-D1</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> elevated from Provisional — elevation recorded; F7-OQ7 resolved;</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> F:7 §2, §3, §4, §7, §15, §17; distributed-fabric-model).</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> </span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> ### Determination 2 — Authority Model</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> </span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> Governance exercises authority through six authority classes:</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> </span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> ```text</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> Acceptance Authority</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>     determines whether an artefact</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a>     is accepted (per-class surfaces,</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a>     Determination 3)</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> </span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> Review Authority</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>     determines whether, when and by</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a>     whom an artefact is reviewed</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> </span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> Approval Authority</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>     grants explicit approval for</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a>     gated acts (promotion, materialisation,</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a>     reconstitution, supersession)</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> </span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> Escalation Authority</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>     receives and resolves escalated</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a>     matters (Determination 4)</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> </span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> Replay Authority</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a>     authorises and governs replay</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>     and reconstitution (Determination 5, 6)</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> </span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> Evolution Authority</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>     authorises and accepts evolution,</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>     supersession and retirement of</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>     Understanding artefacts (Determination 7)</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> ```</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> </span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> exercised through four governing instruments:</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> </span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> ```text</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> Visibility   who may see what</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> Promotion    what may advance through lifecycle</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> Challenge    what may be disputed, and how</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> Delegation   who may act for whom — a role</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a>              permission, not a separate</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a>              mechanism (F:7.4)</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> ```</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> </span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> Authority is role-based; attribution is identity-based (F:7.4/§5):</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> </span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> ```text</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> Authority derives from role.</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> </span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> Roles recognised architecturally:</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>     Knowledge Curator</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>     Reviewer</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a>     Approver</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a>     Collection Owner</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a>     Governance Officer</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>     Administrator</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> </span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> Provenance records identity:</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a>     Approved By</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a>     Rejected By</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a>     Reviewed By</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a>     Escalated By</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>     Challenged By</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a>     (F:7.9 governance provenance)</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> ```</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> </span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> Ownership, Stewardship and Visibility are independent axes (F:7.3):</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> </span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> ```text</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> Ownership    responsible for the artefact</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> Stewardship  maintains the artefact</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> Visibility   permitted to see the artefact</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> </span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> No axis implies another.</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> ```</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> </span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> Governance provenance and audit discipline (F:7.9) is ratified at</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> architectural grade with a four-tier audit taxonomy as the working</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> taxonomy:</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> </span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> ```text</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> No Audit</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> Basic Audit</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> Governed Audit</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> Regulated Audit</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> ```</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> </span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> Tier selection is policy-driven. The formal provenance profiles that</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> bind artefact classes to tiers are deferred to the GOV programme</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> (F7-OQ8 disposition, Determination 10).</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> </span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> The formal RBAC and permission model — role definitions in depth,</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> permission matrices, delegation policy mechanics — is explicitly</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> deferred to the GOV programme (F7-OQ3). This ADR ratifies that</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> authority is role-based and identity is attributional; nothing more.</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> </span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> Grade: **Settled** (register: governance bounds, policy-driven</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> provenance settled; F:7 §5, §6, §11, §12; F7-OQ3/OQ8 formally</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> deferred or partially resolved — dispositioned in Determination 10).</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> </span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> ### Determination 3 — Acceptance Model</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> </span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> Governance acceptance surfaces, per artefact class. Each surface</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> refines the ratified discipline for that class; none redefines it:</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> </span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> ```text</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> Assertions</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>     acceptance is expressed through the</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>     Fact Status discipline (ADR-0117).</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> </span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>     Governance drives Fact Status</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a>     transitions through review.</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> </span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a>     Challenge initiates Review — never</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a>     direct demotion (ADR-0117, DD-5).</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> </span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a>     Confidence classes are knowledge-side</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a>     disciplines; governance consumes,</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a>     never alters, their semantics.</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> </span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> Relationships</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a>     acceptance per ADR-0118/0119.</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> </span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a>     RegistryHub stewards relationship</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a>     definitions; Governance accepts them.</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> </span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a>     Relationship acceptance is distinct</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a>     from Assertion acceptance.</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> </span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> Vocabulary</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a>     acceptance follows the same registry</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a>     acceptance discipline (ADR-0119):</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a>     RegistryHub stewards definitions,</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a>     Governance accepts definitions.</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> </span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> Engrams</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a>     acceptance is expressed through the</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a>     Engram Acceptance State (ADR-0122),</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a>     which is distinct from Fact Status.</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> </span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a>     Challenge of an Engram initiates</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a>     review; it never auto-invalidates</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a>     (ADR-0122 no-auto-invalidation).</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> </span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> Understanding Events</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a>     execution is not governance (ADR-0123).</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> </span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a>     Events are executed under governance</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a>     authorisation (Determination 5) —</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a>     they are not accepted as artefacts.</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> ```</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> </span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> The candidate promotion flow (F:7 §8) is ratified:</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> </span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> ```text</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> Candidate</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a>     → Admissibility</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a>         (engines determine structural</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a>          validity)</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a>     → Governance Review</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a>         (Review Authority)</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a>     → Accepted</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a>         (Acceptance Authority)</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> </span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> Review outcomes:</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a>     Accepted</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a>     Rejected</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a>     Restricted</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a>     Escalated</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a>     Pending Review</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> ```</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> </span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> with the ratified proposal discipline:</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> </span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> ```text</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> Understanding, Lattice and Synaptic</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> may propose.</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> </span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> Governance decides.</span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> ```</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> </span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> Governance acceptance is always an explicit act recorded in governance</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> provenance (Determination 2). Where automation policy permits</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> automatic acceptance (F:7.10), the act is still a governance act —</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a> executed under recorded policy, not outside governance.</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> </span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> Grade: **Settled** (register: admissibility/acceptance, promotion</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> flow, challenge principle settled; ADR-0115, ADR-0117, ADR-0118,</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> ADR-0119, ADR-0122, ADR-0123; F:7 §7, §8).</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> </span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> ### Determination 4 — Escalation Policy</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> </span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a> This determination discharges the ADR-0121 routing (escalation policy</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a> ownership; governance conflict resolution authority; composition</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> participation enforcement) and the readiness guidance from</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> CAND-0124 (conflict escalation boundaries).</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a> </span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> Ownership split, preserved exactly as ratified:</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> </span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> ```text</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> Conflict Model       ADR-0121</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> Conflict Execution   ADR-0123</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> Escalation Policy    Governance (this ADR)</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> ```</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> </span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> ADR-0121 ratifies five conflict classes and six resolution modes;</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> ADR-0123 ratifies execution semantics — Governance-class conflicts</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> may only Abort or Escalate, and escalation routing was routed here.</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> This ADR ratifies the escalation classes and the escalation policy at</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a> architectural grade:</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> </span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a> ```text</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a> Escalation classes:</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a> </span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a>     Conflict Escalation</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a>         a lens-chain conflict escalated</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a>         for governance review (Escalate</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a>         resolution mode)</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> </span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a>     Abort Escalation</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a>         an aborted Understanding Event</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a>         requiring governance attention</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> </span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a>     Replay Escalation</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a>         a replay outcome requiring a</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a>         governance decision beyond</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a>         standing policy (Determination 5)</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a> </span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a>     Governance Breach</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a>         a policy violation discovered in</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a>         an artefact or an execution</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a>         (a challenge reason under F:7 §9)</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a> </span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a>     Cross-Domain Escalation</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a>         disputes between owning subsystems</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a>         — Lattice, Synaptic, RegistryHub,</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a>         Understanding — over acceptance,</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a>         meaning or boundaries</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a> ```</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a> </span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a> Escalation policy answers:</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> </span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> ```text</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a> What escalates        the classes above,</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a>                       reached through ratified</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a>                       execution behaviour</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a> Who reviews           role-based reviewers under</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a>                       Review/Escalation Authority</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a> With what authority   the authority class</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a>                       appropriate to the outcome</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a>                       sought</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a> To what effect        outcomes per the ratified</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a>                       challenge outcome set:</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a>                       No Action, Additional</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a>                       Evidence, Contradiction,</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a>                       Invalidation, Review</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a>                       Escalation, Branch,</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a>                       Reconstruction (F:7 §9)</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> ```</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> </span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> Invariants preserved:</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a> </span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a> ```text</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a> Challenge initiates Review — never</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> direct demotion (ADR-0117).</span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> </span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> Governance conflict resolution never</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> mutates Knowledge or Meaning; it</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a> resolves the governance question —</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a> acceptance, visibility, authority —</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a> and returns the resolution to the</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a> owning subsystems.</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> </span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> Escalation thresholds scale with</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a> Confidence, Evidence Volume, Authority</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a> Strength and Acceptance Status</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a> (F:7 §10).</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a> ```</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a> </span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> Composition participation enforcement, discharged from ADR-0121:</span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> </span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a> ```text</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a> Lens governance fields</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a>     (inheritable / composable /</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a>      restricted / protected)</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> and composition modes</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a>     (Additive / Override / Merge /</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a>      Protected)</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> are governance controls.</span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> </span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> Governance enforces which lenses and</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a> perspectives may participate in which</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a> compositions; ADR-0123 executes the</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a> mechanics.</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a> </span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a> Restricted and protected lenses may</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a> not be composed except under</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a> governance authorisation.</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a> ```</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a> </span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a> The formal challenge workflow, escalation routing tables and</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a> time-bound SLAs are deferred to the GOV programme (F7-OQ4). This ADR</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a> owns the escalation architecture; the GOV programme owns the</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a> workflow.</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a> </span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a> Grade: **Settled** at architectural grade (ADR-0121 routing</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a> discharged; ADR-0123 ownership split preserved; F:7 §9, §10; F7-OQ4</span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> formally deferred — dispositioned in Determination 10).</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> </span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a> ### Determination 5 — Replay Governance (F6-OQ4 Resolved)</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> </span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> Replay ownership, preserved exactly as routed:</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a> </span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a> ```text</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a> Replay execution       ADR-0123</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> Replay authorisation   Governance (this ADR)</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a> Replay outcome</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a>     selection policy   Governance (this ADR)</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a>                        — F6-OQ4 resolution</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a> ```</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a> </span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a> ADR-0123 ratifies five replay outcome classes. F6-OQ4 asks what</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> governance does with each outcome — the Replace/Version/Branch/Update</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> behaviour left unresolved in the source. This ADR resolves F6-OQ4 by</span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> ratifying governance decision conditions per outcome class:</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> </span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a> ```text</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a> Same</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a>     the replay reproduced the original</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a>     understanding.</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a> </span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a>     Governance action: record-only.</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a>     No acceptance act. Replay audit</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a>     entry under the audit tier of the</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a>     governing profile.</span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a> </span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a> New</span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a>     the replay produced a genuinely new</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a>     understanding occurrence.</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a> </span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a>     Governance action: the resulting</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a>     Engram and candidates enter the</span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a>     normal acceptance discipline</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a>     (Determination 3).</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a> </span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> Replacement</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a>     the replay produced an understanding</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a>     that replaces an existing Engram.</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a> </span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a>     Governance action: supersession</span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a>     approval under Evolution Authority</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a>     (Determination 7). The replaced</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a>     Engram is retained — never removed —</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a>     per the ADR-0122 no-removal invariant.</span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a> </span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a> Branched</span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a>     the replay produced a divergent</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a>     understanding lineage.</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a> </span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a>     Governance action: branch</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a>     authorisation. Both lineages are</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a>     retained and attributed; branch</span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a>     authorisation is recorded in</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a>     governance provenance.</span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a> </span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a> Updated</span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a>     the replay produced an update to an</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a>     existing Engram under a governed</span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a>     update path.</span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a> </span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a>     Governance action: review-governed</span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a>     update under Evolution Authority;</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a>     prior understanding preserved and</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a>     the update recorded.</span>
+<span id="L851"><a href="#L851" aria-label="Line 851">851</a> ```</span>
+<span id="L852"><a href="#L852" aria-label="Line 852">852</a> </span>
+<span id="L853"><a href="#L853" aria-label="Line 853">853</a> Replay authorisation is ratified as a pre-execution governance act</span>
+<span id="L854"><a href="#L854" aria-label="Line 854">854</a> with authorisation classes aligned to the ADR-0123 determinism</span>
+<span id="L855"><a href="#L855" aria-label="Line 855">855</a> profiles:</span>
+<span id="L856"><a href="#L856" aria-label="Line 856">856</a> </span>
+<span id="L857"><a href="#L857" aria-label="Line 857">857</a> ```text</span>
+<span id="L858"><a href="#L858" aria-label="Line 858">858</a> Routine replay     low-risk, policy-permitted,</span>
+<span id="L859"><a href="#L859" aria-label="Line 859">859</a>                    under standing authorisation</span>
+<span id="L860"><a href="#L860" aria-label="Line 860">860</a> Governed replay    requires Approval Authority</span>
+<span id="L861"><a href="#L861" aria-label="Line 861">861</a> Restricted replay  requires Approval plus</span>
+<span id="L862"><a href="#L862" aria-label="Line 862">862</a>                    Escalation-class review,</span>
+<span id="L863"><a href="#L863" aria-label="Line 863">863</a>                    or is prohibited by policy</span>
+<span id="L864"><a href="#L864" aria-label="Line 864">864</a> ```</span>
+<span id="L865"><a href="#L865" aria-label="Line 865">865</a> </span>
+<span id="L866"><a href="#L866" aria-label="Line 866">866</a> Replay authorisation never reopens interpretation semantics (ADR-0121</span>
+<span id="L867"><a href="#L867" aria-label="Line 867">867</a> versions, ADR-0122 provenance classes consumed as ratified inputs).</span>
+<span id="L868"><a href="#L868" aria-label="Line 868">868</a> Unavailable provenance makes replay impossible rather than</span>
+<span id="L869"><a href="#L869" aria-label="Line 869">869</a> approximate — governance authorises refusal, never fabrication.</span>
+<span id="L870"><a href="#L870" aria-label="Line 870">870</a> </span>
+<span id="L871"><a href="#L871" aria-label="Line 871">871</a> Formal replay-outcome policy profiles — which determinism profiles</span>
+<span id="L872"><a href="#L872" aria-label="Line 872">872</a> default to which authorisation classes, per collection and per</span>
+<span id="L873"><a href="#L873" aria-label="Line 873">873</a> governance profile — are deferred to the GOV programme alongside the</span>
+<span id="L874"><a href="#L874" aria-label="Line 874">874</a> policy model (F7-OQ1/F7-OQ5). The decision conditions above are</span>
+<span id="L875"><a href="#L875" aria-label="Line 875">875</a> architectural and ratified now.</span>
+<span id="L876"><a href="#L876" aria-label="Line 876">876</a> </span>
+<span id="L877"><a href="#L877" aria-label="Line 877">877</a> Grade: **Settled** at architectural grade (F6-OQ4 resolved;</span>
+<span id="L878"><a href="#L878" aria-label="Line 878">878</a> ADR-0122 D8, ADR-0123 D7 routing discharged; F:6 §13; policy profiles</span>
+<span id="L879"><a href="#L879" aria-label="Line 879">879</a> formally deferred — dispositioned in Determination 10).</span>
+<span id="L880"><a href="#L880" aria-label="Line 880">880</a> </span>
+<span id="L881"><a href="#L881" aria-label="Line 881">881</a> ### Determination 6 — Reconstitution Governance (F5-OQ3 Resolved)</span>
+<span id="L882"><a href="#L882" aria-label="Line 882">882</a> </span>
+<span id="L883"><a href="#L883" aria-label="Line 883">883</a> F5-OQ3 asks how Engram reconstitution is governed when provenance is</span>
+<span id="L884"><a href="#L884" aria-label="Line 884">884</a> partial or unavailable and when Engrams have gone stale. ADR-0122</span>
+<span id="L885"><a href="#L885" aria-label="Line 885">885</a> ratified the reconstruction states (Reconstructed, Rebuild Eligible)</span>
+<span id="L886"><a href="#L886" aria-label="Line 886">886</a> and routed the policy. This ADR ratifies the four reconstitution</span>
+<span id="L887"><a href="#L887" aria-label="Line 887">887</a> strategy classes as governance-selectable policy classes:</span>
+<span id="L888"><a href="#L888" aria-label="Line 888">888</a> </span>
+<span id="L889"><a href="#L889" aria-label="Line 889">889</a> ```text</span>
+<span id="L890"><a href="#L890" aria-label="Line 890">890</a> Auto Rebuild</span>
+<span id="L891"><a href="#L891" aria-label="Line 891">891</a>     governance-permitted automatic</span>
+<span id="L892"><a href="#L892" aria-label="Line 892">892</a>     reconstitution.</span>
+<span id="L893"><a href="#L893" aria-label="Line 893">893</a> </span>
+<span id="L894"><a href="#L894" aria-label="Line 894">894</a>     Bounded by provenance state and</span>
+<span id="L895"><a href="#L895" aria-label="Line 895">895</a>     acceptance state: permitted only</span>
+<span id="L896"><a href="#L896" aria-label="Line 896">896</a>     where provenance is sufficient</span>
+<span id="L897"><a href="#L897" aria-label="Line 897">897</a>     (Full, or Partial with policy</span>
+<span id="L898"><a href="#L898" aria-label="Line 898">898</a>     tolerance) and the Engram is not</span>
+<span id="L899"><a href="#L899" aria-label="Line 899">899</a>     under active challenge.</span>
+<span id="L900"><a href="#L900" aria-label="Line 900">900</a> </span>
+<span id="L901"><a href="#L901" aria-label="Line 901">901</a> Mark Stale</span>
+<span id="L902"><a href="#L902" aria-label="Line 902">902</a>     the Engram is marked stale and</span>
+<span id="L903"><a href="#L903" aria-label="Line 903">903</a>     flagged Rebuild Eligible (the</span>
+<span id="L904"><a href="#L904" aria-label="Line 904">904</a>     ADR-0122 ratified state); rebuild</span>
+<span id="L905"><a href="#L905" aria-label="Line 905">905</a>     occurs later under one of the</span>
+<span id="L906"><a href="#L906" aria-label="Line 906">906</a>     classes below.</span>
+<span id="L907"><a href="#L907" aria-label="Line 907">907</a> </span>
+<span id="L908"><a href="#L908" aria-label="Line 908">908</a> Require Approval</span>
+<span id="L909"><a href="#L909" aria-label="Line 909">909</a>     reconstitution requires Replay/</span>
+<span id="L910"><a href="#L910" aria-label="Line 910">910</a>     Reconstitution authorisation</span>
+<span id="L911"><a href="#L911" aria-label="Line 911">911</a>     (Determination 5 authorisation</span>
+<span id="L912"><a href="#L912" aria-label="Line 912">912</a>     classes) before execution.</span>
+<span id="L913"><a href="#L913" aria-label="Line 913">913</a> </span>
+<span id="L914"><a href="#L914" aria-label="Line 914">914</a> Rebuild On Demand</span>
+<span id="L915"><a href="#L915" aria-label="Line 915">915</a>     reconstitution occurs only on</span>
+<span id="L916"><a href="#L916" aria-label="Line 916">916</a>     consumption request, under the</span>
+<span id="L917"><a href="#L917" aria-label="Line 917">917</a>     same authorisation classes.</span>
+<span id="L918"><a href="#L918" aria-label="Line 918">918</a> ```</span>
+<span id="L919"><a href="#L919" aria-label="Line 919">919</a> </span>
+<span id="L920"><a href="#L920" aria-label="Line 920">920</a> Strategy selection is policy-driven, weighing:</span>
+<span id="L921"><a href="#L921" aria-label="Line 921">921</a> </span>
+<span id="L922"><a href="#L922" aria-label="Line 922">922</a> ```text</span>
+<span id="L923"><a href="#L923" aria-label="Line 923">923</a> Provenance state      Full / Partial /</span>
+<span id="L924"><a href="#L924" aria-label="Line 924">924</a>                       Unavailable (ADR-0122)</span>
+<span id="L925"><a href="#L925" aria-label="Line 925">925</a> Acceptance state      Engram Acceptance State</span>
+<span id="L926"><a href="#L926" aria-label="Line 926">926</a> Staleness             staleness signal</span>
+<span id="L927"><a href="#L927" aria-label="Line 927">927</a> Preservation mode     history retention</span>
+<span id="L928"><a href="#L928" aria-label="Line 928">928</a>                       posture (F:5 §14)</span>
+<span id="L929"><a href="#L929" aria-label="Line 929">929</a> Governance profile    per-collection and</span>
+<span id="L930"><a href="#L930" aria-label="Line 930">930</a>                       per-mesh profiles</span>
+<span id="L931"><a href="#L931" aria-label="Line 931">931</a> ```</span>
+<span id="L932"><a href="#L932" aria-label="Line 932">932</a> </span>
+<span id="L933"><a href="#L933" aria-label="Line 933">933</a> Invariants preserved:</span>
+<span id="L934"><a href="#L934" aria-label="Line 934">934</a> </span>
+<span id="L935"><a href="#L935" aria-label="Line 935">935</a> ```text</span>
+<span id="L936"><a href="#L936" aria-label="Line 936">936</a> Reconstitution never invalidates an</span>
+<span id="L937"><a href="#L937" aria-label="Line 937">937</a> existing Engram (ADR-0122</span>
+<span id="L938"><a href="#L938" aria-label="Line 938">938</a> no-auto-invalidation).</span>
+<span id="L939"><a href="#L939" aria-label="Line 939">939</a> </span>
+<span id="L940"><a href="#L940" aria-label="Line 940">940</a> Reconstructed and Rebuild Eligible</span>
+<span id="L941"><a href="#L941" aria-label="Line 941">941</a> are the ratified states; reconstitution</span>
+<span id="L942"><a href="#L942" aria-label="Line 942">942</a> policy selects strategies, not new</span>
+<span id="L943"><a href="#L943" aria-label="Line 943">943</a> states.</span>
+<span id="L944"><a href="#L944" aria-label="Line 944">944</a> </span>
+<span id="L945"><a href="#L945" aria-label="Line 945">945</a> Unavailable provenance means</span>
+<span id="L946"><a href="#L946" aria-label="Line 946">946</a> reconstitution is refused — never</span>
+<span id="L947"><a href="#L947" aria-label="Line 947">947</a> fabricated. Governance authorises</span>
+<span id="L948"><a href="#L948" aria-label="Line 948">948</a> refusal.</span>
+<span id="L949"><a href="#L949" aria-label="Line 949">949</a> ```</span>
+<span id="L950"><a href="#L950" aria-label="Line 950">950</a> </span>
+<span id="L951"><a href="#L951" aria-label="Line 951">951</a> Reconstitution mechanics — how rebuild executes, what computation it</span>
+<span id="L952"><a href="#L952" aria-label="Line 952">952</a> performs — remain Understanding execution (ADR-0123) consumed under</span>
+<span id="L953"><a href="#L953" aria-label="Line 953">953</a> this authorisation surface. Formal policy profiles are deferred to the</span>
+<span id="L954"><a href="#L954" aria-label="Line 954">954</a> GOV programme (F7-OQ1/F7-OQ5).</span>
+<span id="L955"><a href="#L955" aria-label="Line 955">955</a> </span>
+<span id="L956"><a href="#L956" aria-label="Line 956">956</a> Grade: **Settled** at architectural grade (F5-OQ3 resolved; ADR-0122</span>
+<span id="L957"><a href="#L957" aria-label="Line 957">957</a> Determination 6 F5-OQ3 routing discharged; strategy classes from</span>
+<span id="L958"><a href="#L958" aria-label="Line 958">958</a> engram-model F5-OQ3).</span>
+<span id="L959"><a href="#L959" aria-label="Line 959">959</a> </span>
+<span id="L960"><a href="#L960" aria-label="Line 960">960</a> ### Determination 7 — Evolution Governance (F5-OQ4 Resolved)</span>
+<span id="L961"><a href="#L961" aria-label="Line 961">961</a> </span>
+<span id="L962"><a href="#L962" aria-label="Line 962">962</a> F5-OQ4 asks who may initiate, approve and govern evolution of</span>
+<span id="L963"><a href="#L963" aria-label="Line 963">963</a> understanding. ADR-0122 ratified that evolution of Engrams occurs</span>
+<span id="L964"><a href="#L964" aria-label="Line 964">964</a> through Understanding Events — evolution = Understanding Event, never</span>
+<span id="L965"><a href="#L965" aria-label="Line 965">965</a> aggregation — and routed the actor model here.</span>
+<span id="L966"><a href="#L966" aria-label="Line 966">966</a> </span>
+<span id="L967"><a href="#L967" aria-label="Line 967">967</a> This ADR ratifies the evolution actor model. Actor classes are</span>
+<span id="L968"><a href="#L968" aria-label="Line 968">968</a> consumers of roles (Determination 2); the mapping to materialised</span>
+<span id="L969"><a href="#L969" aria-label="Line 969">969</a> roles is role-model material deferred with RBAC (F7-OQ3):</span>
+<span id="L970"><a href="#L970" aria-label="Line 970">970</a> </span>
+<span id="L971"><a href="#L971" aria-label="Line 971">971</a> ```text</span>
+<span id="L972"><a href="#L972" aria-label="Line 972">972</a> Evolution actor classes:</span>
+<span id="L973"><a href="#L973" aria-label="Line 973">973</a> </span>
+<span id="L974"><a href="#L974" aria-label="Line 974">974</a>     Understanding Engine</span>
+<span id="L975"><a href="#L975" aria-label="Line 975">975</a>         initiates evolution through</span>
+<span id="L976"><a href="#L976" aria-label="Line 976">976</a>         Understanding Events — the only</span>
+<span id="L977"><a href="#L977" aria-label="Line 977">977</a>         evolution mechanism (ADR-0122)</span>
+<span id="L978"><a href="#L978" aria-label="Line 978">978</a> </span>
+<span id="L979"><a href="#L979" aria-label="Line 979">979</a>     Collection Owner</span>
+<span id="L980"><a href="#L980" aria-label="Line 980">980</a>         initiates review-driven evolution</span>
+<span id="L981"><a href="#L981" aria-label="Line 981">981</a>         within their collection scope</span>
+<span id="L982"><a href="#L982" aria-label="Line 982">982</a> </span>
+<span id="L983"><a href="#L983" aria-label="Line 983">983</a>     Human Curator</span>
+<span id="L984"><a href="#L984" aria-label="Line 984">984</a>         proposes evolution candidates</span>
+<span id="L985"><a href="#L985" aria-label="Line 985">985</a>         for review</span>
+<span id="L986"><a href="#L986" aria-label="Line 986">986</a> </span>
+<span id="L987"><a href="#L987" aria-label="Line 987">987</a>     Governance Authority</span>
+<span id="L988"><a href="#L988" aria-label="Line 988">988</a>         the governance actor exercising</span>
+<span id="L989"><a href="#L989" aria-label="Line 989">989</a>         Acceptance/Evolution Authority:</span>
+<span id="L990"><a href="#L990" aria-label="Line 990">990</a>         accepts, rejects, supersedes</span>
+<span id="L991"><a href="#L991" aria-label="Line 991">991</a> </span>
+<span id="L992"><a href="#L992" aria-label="Line 992">992</a>     Synaptic</span>
+<span id="L993"><a href="#L993" aria-label="Line 993">993</a>         proposes where meaning changes</span>
+<span id="L994"><a href="#L994" aria-label="Line 994">994</a>         justify evolution of understanding</span>
+<span id="L995"><a href="#L995" aria-label="Line 995">995</a> ```</span>
+<span id="L996"><a href="#L996" aria-label="Line 996">996</a> </span>
+<span id="L997"><a href="#L997" aria-label="Line 997">997</a> with the ratified responsibility split:</span>
+<span id="L998"><a href="#L998" aria-label="Line 998">998</a> </span>
+<span id="L999"><a href="#L999" aria-label="Line 999">999</a> ```text</span>
+<span id="L1000"><a href="#L1000" aria-label="Line 1000">1000</a> Who may initiate      Understanding Engine,</span>
+<span id="L1001"><a href="#L1001" aria-label="Line 1001">1001</a>                       Collection Owner,</span>
+<span id="L1002"><a href="#L1002" aria-label="Line 1002">1002</a>                       Human Curator, Synaptic</span>
+<span id="L1003"><a href="#L1003" aria-label="Line 1003">1003</a>                       — proposal only</span>
+<span id="L1004"><a href="#L1004" aria-label="Line 1004">1004</a> </span>
+<span id="L1005"><a href="#L1005" aria-label="Line 1005">1005</a> Who may approve       Governance Authority,</span>
+<span id="L1006"><a href="#L1006" aria-label="Line 1006">1006</a>                       under Acceptance and</span>
+<span id="L1007"><a href="#L1007" aria-label="Line 1007">1007</a>                       Evolution Authority</span>
+<span id="L1008"><a href="#L1008" aria-label="Line 1008">1008</a> </span>
+<span id="L1009"><a href="#L1009" aria-label="Line 1009">1009</a> Who may reject        Governance Authority</span>
+<span id="L1010"><a href="#L1010" aria-label="Line 1010">1010</a> </span>
+<span id="L1011"><a href="#L1011" aria-label="Line 1011">1011</a> Who may supersede     Governance Authority,</span>
+<span id="L1012"><a href="#L1012" aria-label="Line 1012">1012</a>                       under Evolution Authority;</span>
+<span id="L1013"><a href="#L1013" aria-label="Line 1013">1013</a>                       supersession of prior</span>
+<span id="L1014"><a href="#L1014" aria-label="Line 1014">1014</a>                       understanding is an</span>
+<span id="L1015"><a href="#L1015" aria-label="Line 1015">1015</a>                       approval-gated act</span>
+<span id="L1016"><a href="#L1016" aria-label="Line 1016">1016</a> ```</span>
+<span id="L1017"><a href="#L1017" aria-label="Line 1017">1017</a> </span>
+<span id="L1018"><a href="#L1018" aria-label="Line 1018">1018</a> The separation is absolute:</span>
+<span id="L1019"><a href="#L1019" aria-label="Line 1019">1019</a> </span>
+<span id="L1020"><a href="#L1020" aria-label="Line 1020">1020</a> ```text</span>
+<span id="L1021"><a href="#L1021" aria-label="Line 1021">1021</a> Initiation is not acceptance.</span>
+<span id="L1022"><a href="#L1022" aria-label="Line 1022">1022</a> </span>
+<span id="L1023"><a href="#L1023" aria-label="Line 1023">1023</a> Engines, curators and owners propose.</span>
+<span id="L1024"><a href="#L1024" aria-label="Line 1024">1024</a> Governance decides (DD-8, F:7 §8).</span>
+<span id="L1025"><a href="#L1025" aria-label="Line 1025">1025</a> </span>
+<span id="L1026"><a href="#L1026" aria-label="Line 1026">1026</a> Governance never performs evolution</span>
+<span id="L1027"><a href="#L1027" aria-label="Line 1027">1027</a> directly — evolution occurs only</span>
+<span id="L1028"><a href="#L1028" aria-label="Line 1028">1028</a> through Understanding Events</span>
+<span id="L1029"><a href="#L1029" aria-label="Line 1029">1029</a> (ADR-0122); governance authorises</span>
+<span id="L1030"><a href="#L1030" aria-label="Line 1030">1030</a> and accepts the results.</span>
+<span id="L1031"><a href="#L1031" aria-label="Line 1031">1031</a> </span>
+<span id="L1032"><a href="#L1032" aria-label="Line 1032">1032</a> Supersession never removes prior</span>
+<span id="L1033"><a href="#L1033" aria-label="Line 1033">1033</a> understanding — the no-removal</span>
+<span id="L1034"><a href="#L1034" aria-label="Line 1034">1034</a> invariant holds.</span>
+<span id="L1035"><a href="#L1035" aria-label="Line 1035">1035</a> ```</span>
+<span id="L1036"><a href="#L1036" aria-label="Line 1036">1036</a> </span>
+<span id="L1037"><a href="#L1037" aria-label="Line 1037">1037</a> Evolution governance covers Engram and Understanding artefacts;</span>
+<span id="L1038"><a href="#L1038" aria-label="Line 1038">1038</a> Registry Artefact evolution (Perspectives, Lenses, Goals, Strategies)</span>
+<span id="L1039"><a href="#L1039" aria-label="Line 1039">1039</a> follows the registry lifecycle disciplines already ratified</span>
+<span id="L1040"><a href="#L1040" aria-label="Line 1040">1040</a> (ADR-0121 six-state lifecycle; ADR-0123 registry classes), accepted</span>
+<span id="L1041"><a href="#L1041" aria-label="Line 1041">1041</a> under Determination 3&#39;s registry acceptance surface.</span>
+<span id="L1042"><a href="#L1042" aria-label="Line 1042">1042</a> </span>
+<span id="L1043"><a href="#L1043" aria-label="Line 1043">1043</a> Grade: **Settled** (F5-OQ4 resolved; ADR-0122 Determination 6 F5-OQ4</span>
+<span id="L1044"><a href="#L1044" aria-label="Line 1044">1044</a> routing discharged; actor classes from engram-model F5-OQ4 with</span>
+<span id="L1045"><a href="#L1045" aria-label="Line 1045">1045</a> role-consumption elevation recorded).</span>
+<span id="L1046"><a href="#L1046" aria-label="Line 1046">1046</a> </span>
+<span id="L1047"><a href="#L1047" aria-label="Line 1047">1047</a> ### Determination 8 — Goal and Strategy Governance (F6-OQ1 Resolved)</span>
+<span id="L1048"><a href="#L1048" aria-label="Line 1048">1048</a> </span>
+<span id="L1049"><a href="#L1049" aria-label="Line 1049">1049</a> F6-OQ1 records that the Reasoning Goal data model — its governance and</span>
+<span id="L1050"><a href="#L1050" aria-label="Line 1050">1050</a> schema — was under investigation. ADR-0123 ratified Reasoning Goal and</span>
+<span id="L1051"><a href="#L1051" aria-label="Line 1051">1051</a> Understanding Strategy as Registry Artefact classes at responsibility</span>
+<span id="L1052"><a href="#L1052" aria-label="Line 1052">1052</a> grade and routed their registry governance here.</span>
+<span id="L1053"><a href="#L1053" aria-label="Line 1053">1053</a> </span>
+<span id="L1054"><a href="#L1054" aria-label="Line 1054">1054</a> This ADR resolves F6-OQ1 by splitting the concern along the ratified</span>
+<span id="L1055"><a href="#L1055" aria-label="Line 1055">1055</a> ownership line:</span>
+<span id="L1056"><a href="#L1056" aria-label="Line 1056">1056</a> </span>
+<span id="L1057"><a href="#L1057" aria-label="Line 1057">1057</a> ```text</span>
+<span id="L1058"><a href="#L1058" aria-label="Line 1058">1058</a> RegistryHub</span>
+<span id="L1059"><a href="#L1059" aria-label="Line 1059">1059</a>     stewards goal and strategy</span>
+<span id="L1060"><a href="#L1060" aria-label="Line 1060">1060</a>     definitions — structure, storage,</span>
+<span id="L1061"><a href="#L1061" aria-label="Line 1061">1061</a>     versioning mechanics — per ADR-0119.</span>
+<span id="L1062"><a href="#L1062" aria-label="Line 1062">1062</a> </span>
+<span id="L1063"><a href="#L1063" aria-label="Line 1063">1063</a>     The data-model and schema detail</span>
+<span id="L1064"><a href="#L1064" aria-label="Line 1064">1064</a>     that F6-OQ1 found under</span>
+<span id="L1065"><a href="#L1065" aria-label="Line 1065">1065</a>     investigation is registry mechanics:</span>
+<span id="L1066"><a href="#L1066" aria-label="Line 1066">1066</a>     owned by RegistryHub, not by</span>
+<span id="L1067"><a href="#L1067" aria-label="Line 1067">1067</a>     governance, and not an</span>
+<span id="L1068"><a href="#L1068" aria-label="Line 1068">1068</a>     interpretation-layer concern.</span>
+<span id="L1069"><a href="#L1069" aria-label="Line 1069">1069</a> </span>
+<span id="L1070"><a href="#L1070" aria-label="Line 1070">1070</a> Governance</span>
+<span id="L1071"><a href="#L1071" aria-label="Line 1071">1071</a>     accepts goal and strategy</span>
+<span id="L1072"><a href="#L1072" aria-label="Line 1072">1072</a>     definitions through the standard</span>
+<span id="L1073"><a href="#L1073" aria-label="Line 1073">1073</a>     registry acceptance discipline</span>
+<span id="L1074"><a href="#L1074" aria-label="Line 1074">1074</a>     (Determination 3):</span>
+<span id="L1075"><a href="#L1075" aria-label="Line 1075">1075</a>     RegistryHub stewards definitions,</span>
+<span id="L1076"><a href="#L1076" aria-label="Line 1076">1076</a>     Governance accepts definitions.</span>
+<span id="L1077"><a href="#L1077" aria-label="Line 1077">1077</a> </span>
+<span id="L1078"><a href="#L1078" aria-label="Line 1078">1078</a>     Governance owns goal/strategy</span>
+<span id="L1079"><a href="#L1079" aria-label="Line 1079">1079</a>     lifecycle authority: acceptance,</span>
+<span id="L1080"><a href="#L1080" aria-label="Line 1080">1080</a>     deprecation acceptance, restriction.</span>
+<span id="L1081"><a href="#L1081" aria-label="Line 1081">1081</a> </span>
+<span id="L1082"><a href="#L1082" aria-label="Line 1082">1082</a>     The permitted-goals /</span>
+<span id="L1083"><a href="#L1083" aria-label="Line 1083">1083</a>     permitted-strategies /</span>
+<span id="L1084"><a href="#L1084" aria-label="Line 1084">1084</a>     permitted-providers control points</span>
+<span id="L1085"><a href="#L1085" aria-label="Line 1085">1085</a>     ratified by ADR-0123 (Determination 9)</span>
+<span id="L1086"><a href="#L1086" aria-label="Line 1086">1086</a>     are governance-owned configuration:</span>
+<span id="L1087"><a href="#L1087" aria-label="Line 1087">1087</a>     governance determines which goals</span>
+<span id="L1088"><a href="#L1088" aria-label="Line 1088">1088</a>     and strategies are permitted for</span>
+<span id="L1089"><a href="#L1089" aria-label="Line 1089">1089</a>     which contexts.</span>
+<span id="L1090"><a href="#L1090" aria-label="Line 1090">1090</a> ```</span>
+<span id="L1091"><a href="#L1091" aria-label="Line 1091">1091</a> </span>
+<span id="L1092"><a href="#L1092" aria-label="Line 1092">1092</a> Consumed, not redefined:</span>
+<span id="L1093"><a href="#L1093" aria-label="Line 1093">1093</a> </span>
+<span id="L1094"><a href="#L1094" aria-label="Line 1094">1094</a> ```text</span>
+<span id="L1095"><a href="#L1095" aria-label="Line 1095">1095</a> Goal = What is being reasoned toward</span>
+<span id="L1096"><a href="#L1096" aria-label="Line 1096">1096</a> Strategy = How the reasoning is organised</span>
+<span id="L1097"><a href="#L1097" aria-label="Line 1097">1097</a> (ADR-0123 ratified structure)</span>
+<span id="L1098"><a href="#L1098" aria-label="Line 1098">1098</a> </span>
+<span id="L1099"><a href="#L1099" aria-label="Line 1099">1099</a> Registry Artefact lifecycle mechanics</span>
+<span id="L1100"><a href="#L1100" aria-label="Line 1100">1100</a> follow the ratified registry model</span>
+<span id="L1101"><a href="#L1101" aria-label="Line 1101">1101</a> (ADR-0121 six-state lifecycle pattern).</span>
+<span id="L1102"><a href="#L1102" aria-label="Line 1102">1102</a> </span>
+<span id="L1103"><a href="#L1103" aria-label="Line 1103">1103</a> F6-OQ2 — the standard strategy set —</span>
+<span id="L1104"><a href="#L1104" aria-label="Line 1104">1104</a> remains deliberately deferred</span>
+<span id="L1105"><a href="#L1105" aria-label="Line 1105">1105</a> (F6-FC1), restated as deferred here.</span>
+<span id="L1106"><a href="#L1106" aria-label="Line 1106">1106</a> ```</span>
+<span id="L1107"><a href="#L1107" aria-label="Line 1107">1107</a> </span>
+<span id="L1108"><a href="#L1108" aria-label="Line 1108">1108</a> Goal and strategy definitions are semantic configuration consumed by</span>
+<span id="L1109"><a href="#L1109" aria-label="Line 1109">1109</a> Understanding execution; governance never authors goals or strategies,</span>
+<span id="L1110"><a href="#L1110" aria-label="Line 1110">1110</a> it accepts and restricts them.</span>
+<span id="L1111"><a href="#L1111" aria-label="Line 1111">1111</a> </span>
+<span id="L1112"><a href="#L1112" aria-label="Line 1112">1112</a> Grade: **Settled** for the governance model (F6-OQ1 resolved;</span>
+<span id="L1113"><a href="#L1113" aria-label="Line 1113">1113</a> ADR-0123 D6/D9 routing discharged; F6-OQ2 restated as deferred —</span>
+<span id="L1114"><a href="#L1114" aria-label="Line 1114">1114</a> F6-FC1; schema detail explicitly out of scope — RegistryHub).</span>
+<span id="L1115"><a href="#L1115" aria-label="Line 1115">1115</a> </span>
+<span id="L1116"><a href="#L1116" aria-label="Line 1116">1116</a> ### Determination 9 — Materialisation Governance (F5-OQ5 Resolved)</span>
+<span id="L1117"><a href="#L1117" aria-label="Line 1117">1117</a> </span>
+<span id="L1118"><a href="#L1118" aria-label="Line 1118">1118</a> F5-OQ5 asks who governs when and why Engrams are materialised. ADR-0120</span>
+<span id="L1119"><a href="#L1119" aria-label="Line 1119">1119</a> ratified that materialised forms are non-authoritative representations</span>
+<span id="L1120"><a href="#L1120" aria-label="Line 1120">1120</a> under every materialisation strategy. This ADR ratifies the five</span>
+<span id="L1121"><a href="#L1121" aria-label="Line 1121">1121</a> materialisation policy classes as governance-owned policy classes:</span>
+<span id="L1122"><a href="#L1122" aria-label="Line 1122">1122</a> </span>
+<span id="L1123"><a href="#L1123" aria-label="Line 1123">1123</a> ```text</span>
+<span id="L1124"><a href="#L1124" aria-label="Line 1124">1124</a> Performance</span>
+<span id="L1125"><a href="#L1125" aria-label="Line 1125">1125</a>     materialise for execution efficiency</span>
+<span id="L1126"><a href="#L1126" aria-label="Line 1126">1126</a> </span>
+<span id="L1127"><a href="#L1127" aria-label="Line 1127">1127</a> Popularity</span>
+<span id="L1128"><a href="#L1128" aria-label="Line 1128">1128</a>     materialise on usage demand</span>
+<span id="L1129"><a href="#L1129" aria-label="Line 1129">1129</a> </span>
+<span id="L1130"><a href="#L1130" aria-label="Line 1130">1130</a> Storage</span>
+<span id="L1131"><a href="#L1131" aria-label="Line 1131">1131</a>     materialise under storage policy</span>
+<span id="L1132"><a href="#L1132" aria-label="Line 1132">1132</a> </span>
+<span id="L1133"><a href="#L1133" aria-label="Line 1133">1133</a> Governance</span>
+<span id="L1134"><a href="#L1134" aria-label="Line 1134">1134</a>     materialise under governance</span>
+<span id="L1135"><a href="#L1135" aria-label="Line 1135">1135</a>     requirement — audit, review,</span>
+<span id="L1136"><a href="#L1136" aria-label="Line 1136">1136</a>     retention, regulation</span>
+<span id="L1137"><a href="#L1137" aria-label="Line 1137">1137</a> </span>
+<span id="L1138"><a href="#L1138" aria-label="Line 1138">1138</a> User Curation</span>
+<span id="L1139"><a href="#L1139" aria-label="Line 1139">1139</a>     materialise on explicit human</span>
+<span id="L1140"><a href="#L1140" aria-label="Line 1140">1140</a>     curation</span>
+<span id="L1141"><a href="#L1141" aria-label="Line 1141">1141</a> ```</span>
+<span id="L1142"><a href="#L1142" aria-label="Line 1142">1142</a> </span>
+<span id="L1143"><a href="#L1143" aria-label="Line 1143">1143</a> Governance owns:</span>
+<span id="L1144"><a href="#L1144" aria-label="Line 1144">1144</a> </span>
+<span id="L1145"><a href="#L1145" aria-label="Line 1145">1145</a> ```text</span>
+<span id="L1146"><a href="#L1146" aria-label="Line 1146">1146</a> Materialisation approval authority</span>
+<span id="L1147"><a href="#L1147" aria-label="Line 1147">1147</a>     which classes are permitted, per</span>
+<span id="L1148"><a href="#L1148" aria-label="Line 1148">1148</a>     governance profile</span>
+<span id="L1149"><a href="#L1149" aria-label="Line 1149">1149</a> </span>
+<span id="L1150"><a href="#L1150" aria-label="Line 1150">1150</a> Materialisation class definitions</span>
+<span id="L1151"><a href="#L1151" aria-label="Line 1151">1151</a>     the policy semantics of each class</span>
+<span id="L1152"><a href="#L1152" aria-label="Line 1152">1152</a> </span>
+<span id="L1153"><a href="#L1153" aria-label="Line 1153">1153</a> Policy ownership</span>
+<span id="L1154"><a href="#L1154" aria-label="Line 1154">1154</a>     the policies that select and bound</span>
+<span id="L1155"><a href="#L1155" aria-label="Line 1155">1155</a>     materialisation</span>
+<span id="L1156"><a href="#L1156" aria-label="Line 1156">1156</a> </span>
+<span id="L1157"><a href="#L1157" aria-label="Line 1157">1157</a> Review requirements</span>
+<span id="L1158"><a href="#L1158" aria-label="Line 1158">1158</a>     which materialisations require</span>
+<span id="L1159"><a href="#L1159" aria-label="Line 1159">1159</a>     Approval Authority review</span>
+<span id="L1160"><a href="#L1160" aria-label="Line 1160">1160</a> ```</span>
+<span id="L1161"><a href="#L1161" aria-label="Line 1161">1161</a> </span>
+<span id="L1162"><a href="#L1162" aria-label="Line 1162">1162</a> Boundary preserved (ADR-0120, DD-3):</span>
+<span id="L1163"><a href="#L1163" aria-label="Line 1163">1163</a> </span>
+<span id="L1164"><a href="#L1164" aria-label="Line 1164">1164</a> ```text</span>
+<span id="L1165"><a href="#L1165" aria-label="Line 1165">1165</a> Materialisation is representation,</span>
+<span id="L1166"><a href="#L1166" aria-label="Line 1166">1166</a> never redefinition.</span>
+<span id="L1167"><a href="#L1167" aria-label="Line 1167">1167</a> </span>
+<span id="L1168"><a href="#L1168" aria-label="Line 1168">1168</a> A materialised Engram is</span>
+<span id="L1169"><a href="#L1169" aria-label="Line 1169">1169</a> non-authoritative; canonical records</span>
+<span id="L1170"><a href="#L1170" aria-label="Line 1170">1170</a> remain authoritative under all</span>
+<span id="L1171"><a href="#L1171" aria-label="Line 1171">1171</a> strategies.</span>
+<span id="L1172"><a href="#L1172" aria-label="Line 1172">1172</a> </span>
+<span id="L1173"><a href="#L1173" aria-label="Line 1173">1173</a> Materialisation never confers</span>
+<span id="L1174"><a href="#L1174" aria-label="Line 1174">1174</a> knowledge status, Fact Status, or</span>
+<span id="L1175"><a href="#L1175" aria-label="Line 1175">1175</a> any authoritative standing.</span>
+<span id="L1176"><a href="#L1176" aria-label="Line 1176">1176</a> </span>
+<span id="L1177"><a href="#L1177" aria-label="Line 1177">1177</a> Interpretation-layer storage remains</span>
+<span id="L1178"><a href="#L1178" aria-label="Line 1178">1178</a> an implementation concern out of</span>
+<span id="L1179"><a href="#L1179" aria-label="Line 1179">1179</a> scope (ADR-0120/ADR-0122 boundary).</span>
+<span id="L1180"><a href="#L1180" aria-label="Line 1180">1180</a> ```</span>
+<span id="L1181"><a href="#L1181" aria-label="Line 1181">1181</a> </span>
+<span id="L1182"><a href="#L1182" aria-label="Line 1182">1182</a> Execution mechanics — what triggers materialisation, where</span>
+<span id="L1183"><a href="#L1183" aria-label="Line 1183">1183</a> materialised forms are stored, how they are invalidated — remain</span>
+<span id="L1184"><a href="#L1184" aria-label="Line 1184">1184</a> operational concerns (CAND-0131 physical pruning; CAND-0143/0144</span>
+<span id="L1185"><a href="#L1185" aria-label="Line 1185">1185</a> persistence and durability) consumed under governance policy, not</span>
+<span id="L1186"><a href="#L1186" aria-label="Line 1186">1186</a> defined here.</span>
+<span id="L1187"><a href="#L1187" aria-label="Line 1187">1187</a> </span>
+<span id="L1188"><a href="#L1188" aria-label="Line 1188">1188</a> Grade: **Settled** at architectural grade (F5-OQ5 resolved; ADR-0122</span>
+<span id="L1189"><a href="#L1189" aria-label="Line 1189">1189</a> Determination 7 F5-OQ5 routing discharged; ADR-0120 boundary</span>
+<span id="L1190"><a href="#L1190" aria-label="Line 1190">1190</a> preserved; policy classes from engram-model F5-OQ5).</span>
+<span id="L1191"><a href="#L1191" aria-label="Line 1191">1191</a> </span>
+<span id="L1192"><a href="#L1192" aria-label="Line 1192">1192</a> ### Determination 10 — Successor Consumption Map and Open-Question Dispositions</span>
+<span id="L1193"><a href="#L1193" aria-label="Line 1193">1193</a> </span>
+<span id="L1194"><a href="#L1194" aria-label="Line 1194">1194</a> **Successor consumption map.** Consumers author against this ADR by</span>
+<span id="L1195"><a href="#L1195" aria-label="Line 1195">1195</a> reference, each consuming specific determinations:</span>
+<span id="L1196"><a href="#L1196" aria-label="Line 1196">1196</a> </span>
+<span id="L1197"><a href="#L1197" aria-label="Line 1197">1197</a> ```text</span>
+<span id="L1198"><a href="#L1198" aria-label="Line 1198">1198</a> CAND-0128  Collection Governance Model</span>
+<span id="L1199"><a href="#L1199" aria-label="Line 1199">1199</a>            consumes D1 (governance surface),</span>
+<span id="L1200"><a href="#L1200" aria-label="Line 1200">1200</a>            D2 (authority model), D3</span>
+<span id="L1201"><a href="#L1201" aria-label="Line 1201">1201</a>            (acceptance surfaces);</span>
+<span id="L1202"><a href="#L1202" aria-label="Line 1202">1202</a>            receives F7-OQ6 (collection</span>
+<span id="L1203"><a href="#L1203" aria-label="Line 1203">1203</a>            governance variation)</span>
+<span id="L1204"><a href="#L1204" aria-label="Line 1204">1204</a> </span>
+<span id="L1205"><a href="#L1205" aria-label="Line 1205">1205</a> CAND-0130  Discovery Model</span>
+<span id="L1206"><a href="#L1206" aria-label="Line 1206">1206</a>            consumes governance bounds on</span>
+<span id="L1207"><a href="#L1207" aria-label="Line 1207">1207</a>            discovery and classification</span>
+<span id="L1208"><a href="#L1208" aria-label="Line 1208">1208</a>            (D1 surface scope; D3 acceptance</span>
+<span id="L1209"><a href="#L1209" aria-label="Line 1209">1209</a>            for classification candidates)</span>
+<span id="L1210"><a href="#L1210" aria-label="Line 1210">1210</a> </span>
+<span id="L1211"><a href="#L1211" aria-label="Line 1211">1211</a> CAND-0131  Physical Pruning</span>
+<span id="L1212"><a href="#L1212" aria-label="Line 1212">1212</a>            consumes governance review gating</span>
+<span id="L1213"><a href="#L1213" aria-label="Line 1213">1213</a>            of destructive operations; the</span>
+<span id="L1214"><a href="#L1214" aria-label="Line 1214">1214</a>            operational-model constraint that</span>
+<span id="L1215"><a href="#L1215" aria-label="Line 1215">1215</a>            removing governance history is an</span>
+<span id="L1216"><a href="#L1216" aria-label="Line 1216">1216</a>            invalid optimisation</span>
+<span id="L1217"><a href="#L1217" aria-label="Line 1217">1217</a> </span>
+<span id="L1218"><a href="#L1218" aria-label="Line 1218">1218</a> CAND-0134  Governance Consistency</span>
+<span id="L1219"><a href="#L1219" aria-label="Line 1219">1219</a>            consumes mesh consistency — one</span>
+<span id="L1220"><a href="#L1220" aria-label="Line 1220">1220</a>            logical governance surface, many</span>
+<span id="L1221"><a href="#L1221" aria-label="Line 1221">1221</a>            physical locations (D1, F:7.11)</span>
+<span id="L1222"><a href="#L1222" aria-label="Line 1222">1222</a> </span>
+<span id="L1223"><a href="#L1223" aria-label="Line 1223">1223</a> CAND-0136  Governance Policy Precedence</span>
+<span id="L1224"><a href="#L1224" aria-label="Line 1224">1224</a>            consumes the policy classes</span>
+<span id="L1225"><a href="#L1225" aria-label="Line 1225">1225</a>            ratified here; owns precedence</span>
+<span id="L1226"><a href="#L1226" aria-label="Line 1226">1226</a>            mechanics between policies</span>
+<span id="L1227"><a href="#L1227" aria-label="Line 1227">1227</a> </span>
+<span id="L1228"><a href="#L1228" aria-label="Line 1228">1228</a> CAND-0137  Mesh Re-Evaluation and</span>
+<span id="L1229"><a href="#L1229" aria-label="Line 1229">1229</a>            Contradiction</span>
+<span id="L1230"><a href="#L1230" aria-label="Line 1230">1230</a>            consumes challenge classes</span>
+<span id="L1231"><a href="#L1231" aria-label="Line 1231">1231</a>            (F:7 §9) and escalation routing</span>
+<span id="L1232"><a href="#L1232" aria-label="Line 1232">1232</a>            (D4); owns mesh re-evaluation</span>
+<span id="L1233"><a href="#L1233" aria-label="Line 1233">1233</a>            behaviour; Governance Escalation</span>
+<span id="L1234"><a href="#L1234" aria-label="Line 1234">1234</a>            and Governance Review are its</span>
+<span id="L1235"><a href="#L1235" aria-label="Line 1235">1235</a>            ratified outcome anchors</span>
+<span id="L1236"><a href="#L1236" aria-label="Line 1236">1236</a> </span>
+<span id="L1237"><a href="#L1237" aria-label="Line 1237">1237</a> CAND-0139 / CAND-0140</span>
+<span id="L1238"><a href="#L1238" aria-label="Line 1238">1238</a>            Exchange / Federation Trust</span>
+<span id="L1239"><a href="#L1239" aria-label="Line 1239">1239</a>            consume the Authority Fabric</span>
+<span id="L1240"><a href="#L1240" aria-label="Line 1240">1240</a>            position (D1) and role-based</span>
+<span id="L1241"><a href="#L1241" aria-label="Line 1241">1241</a>            authority (D2) for cross-mesh</span>
+<span id="L1242"><a href="#L1242" aria-label="Line 1242">1242</a>            trust</span>
+<span id="L1243"><a href="#L1243" aria-label="Line 1243">1243</a> </span>
+<span id="L1244"><a href="#L1244" aria-label="Line 1244">1244</a> CAND-0143  Persistence and Recovery</span>
+<span id="L1245"><a href="#L1245" aria-label="Line 1245">1245</a>            consumes governance review in the</span>
+<span id="L1246"><a href="#L1246" aria-label="Line 1246">1246</a>            recovery sequence and the</span>
+<span id="L1247"><a href="#L1247" aria-label="Line 1247">1247</a>            Governance Snapshot posture</span>
+<span id="L1248"><a href="#L1248" aria-label="Line 1248">1248</a>            (operational model)</span>
+<span id="L1249"><a href="#L1249" aria-label="Line 1249">1249</a> </span>
+<span id="L1250"><a href="#L1250" aria-label="Line 1250">1250</a> CAND-0145  Governance Automation</span>
+<span id="L1251"><a href="#L1251" aria-label="Line 1251">1251</a>            consumes the policy-driven</span>
+<span id="L1252"><a href="#L1252" aria-label="Line 1252">1252</a>            automation principle (F:7.10):</span>
+<span id="L1253"><a href="#L1253" aria-label="Line 1253">1253</a>            automatic acceptance/promotion,</span>
+<span id="L1254"><a href="#L1254" aria-label="Line 1254">1254</a>            conditional and mandatory-human-</span>
+<span id="L1255"><a href="#L1255" aria-label="Line 1255">1255</a>            review classes; automation is</span>
+<span id="L1256"><a href="#L1256" aria-label="Line 1256">1256</a>            always a governance act under</span>
+<span id="L1257"><a href="#L1257" aria-label="Line 1257">1257</a>            recorded policy (D3)</span>
+<span id="L1258"><a href="#L1258" aria-label="Line 1258">1258</a> ```</span>
+<span id="L1259"><a href="#L1259" aria-label="Line 1259">1259</a> </span>
+<span id="L1260"><a href="#L1260" aria-label="Line 1260">1260</a> **Open-question dispositions.** Every routed and open question carries</span>
+<span id="L1261"><a href="#L1261" aria-label="Line 1261">1261</a> an explicit owner. None is silently resolved:</span>
+<span id="L1262"><a href="#L1262" aria-label="Line 1262">1262</a> </span>
+<span id="L1263"><a href="#L1263" aria-label="Line 1263">1263</a> ```text</span>
+<span id="L1264"><a href="#L1264" aria-label="Line 1264">1264</a> F5-OQ3  Resolved        Determination 6</span>
+<span id="L1265"><a href="#L1265" aria-label="Line 1265">1265</a> F5-OQ4  Resolved        Determination 7</span>
+<span id="L1266"><a href="#L1266" aria-label="Line 1266">1266</a> F5-OQ5  Resolved        Determination 9</span>
+<span id="L1267"><a href="#L1267" aria-label="Line 1267">1267</a> F6-OQ1  Resolved        Determination 8</span>
+<span id="L1268"><a href="#L1268" aria-label="Line 1268">1268</a> F6-OQ4  Resolved        Determination 5</span>
+<span id="L1269"><a href="#L1269" aria-label="Line 1269">1269</a> </span>
+<span id="L1270"><a href="#L1270" aria-label="Line 1270">1270</a> F7-OQ1  Deferred        GOV programme</span>
+<span id="L1271"><a href="#L1271" aria-label="Line 1271">1271</a>         (governance policy model)</span>
+<span id="L1272"><a href="#L1272" aria-label="Line 1272">1272</a> </span>
+<span id="L1273"><a href="#L1273" aria-label="Line 1273">1273</a> F7-OQ2  Deferred        GOV programme</span>
+<span id="L1274"><a href="#L1274" aria-label="Line 1274">1274</a>         (governance registry artefacts)</span>
+<span id="L1275"><a href="#L1275" aria-label="Line 1275">1275</a> </span>
+<span id="L1276"><a href="#L1276" aria-label="Line 1276">1276</a> F7-OQ3  Deferred        GOV programme</span>
+<span id="L1277"><a href="#L1277" aria-label="Line 1277">1277</a>         (role/permission/RBAC framework)</span>
+<span id="L1278"><a href="#L1278" aria-label="Line 1278">1278</a> </span>
+<span id="L1279"><a href="#L1279" aria-label="Line 1279">1279</a> F7-OQ4  Deferred        GOV programme</span>
+<span id="L1280"><a href="#L1280" aria-label="Line 1280">1280</a>         (challenge/escalation workflow)</span>
+<span id="L1281"><a href="#L1281" aria-label="Line 1281">1281</a> </span>
+<span id="L1282"><a href="#L1282" aria-label="Line 1282">1282</a> F7-OQ5  Deferred        GOV programme</span>
+<span id="L1283"><a href="#L1283" aria-label="Line 1283">1283</a>         (automation policy conditions)</span>
+<span id="L1284"><a href="#L1284" aria-label="Line 1284">1284</a> </span>
+<span id="L1285"><a href="#L1285" aria-label="Line 1285">1285</a> F7-OQ6  Routed          CAND-0128</span>
+<span id="L1286"><a href="#L1286" aria-label="Line 1286">1286</a>         (collection governance variation)</span>
+<span id="L1287"><a href="#L1287" aria-label="Line 1287">1287</a> </span>
+<span id="L1288"><a href="#L1288" aria-label="Line 1288">1288</a> F7-OQ7  Resolved        Determination 1</span>
+<span id="L1289"><a href="#L1289" aria-label="Line 1289">1289</a>         (perspectives inform governance</span>
+<span id="L1290"><a href="#L1290" aria-label="Line 1290">1290</a>         expectations, never governance</span>
+<span id="L1291"><a href="#L1291" aria-label="Line 1291">1291</a>         authority)</span>
+<span id="L1292"><a href="#L1292" aria-label="Line 1292">1292</a> </span>
+<span id="L1293"><a href="#L1293" aria-label="Line 1293">1293</a> F7-OQ8  Partially       Determination 2</span>
+<span id="L1294"><a href="#L1294" aria-label="Line 1294">1294</a>         resolved        (audit tier taxonomy</span>
+<span id="L1295"><a href="#L1295" aria-label="Line 1295">1295</a>                         ratified as the working</span>
+<span id="L1296"><a href="#L1296" aria-label="Line 1296">1296</a>                         taxonomy; formal</span>
+<span id="L1297"><a href="#L1297" aria-label="Line 1297">1297</a>                         provenance profiles</span>
+<span id="L1298"><a href="#L1298" aria-label="Line 1298">1298</a>                         deferred to the GOV</span>
+<span id="L1299"><a href="#L1299" aria-label="Line 1299">1299</a>                         programme)</span>
+<span id="L1300"><a href="#L1300" aria-label="Line 1300">1300</a> </span>
+<span id="L1301"><a href="#L1301" aria-label="Line 1301">1301</a> F:7-D1  Elevated        Determination 1</span>
+<span id="L1302"><a href="#L1302" aria-label="Line 1302">1302</a>         (shared ecosystem capability</span>
+<span id="L1303"><a href="#L1303" aria-label="Line 1303">1303</a>         ratified at responsibility grade;</span>
+<span id="L1304"><a href="#L1304" aria-label="Line 1304">1304</a>         implementation form deferred —</span>
+<span id="L1305"><a href="#L1305" aria-label="Line 1305">1305</a>         F7-FC2)</span>
+<span id="L1306"><a href="#L1306" aria-label="Line 1306">1306</a> </span>
+<span id="L1307"><a href="#L1307" aria-label="Line 1307">1307</a> F6-OQ2  Restated        deferred — F6-FC1</span>
+<span id="L1308"><a href="#L1308" aria-label="Line 1308">1308</a>         (standard strategy set;</span>
+<span id="L1309"><a href="#L1309" aria-label="Line 1309">1309</a>         unchanged from ADR-0123)</span>
+<span id="L1310"><a href="#L1310" aria-label="Line 1310">1310</a> ```</span>
+<span id="L1311"><a href="#L1311" aria-label="Line 1311">1311</a> </span>
+<span id="L1312"><a href="#L1312" aria-label="Line 1312">1312</a> The GOV programme handoff (F:7 handoff list) is recorded as Follow-On</span>
+<span id="L1313"><a href="#L1313" aria-label="Line 1313">1313</a> F-1 and is the single destination for the deferred formal models.</span>
+<span id="L1314"><a href="#L1314" aria-label="Line 1314">1314</a> </span>
+<span id="L1315"><a href="#L1315" aria-label="Line 1315">1315</a> Grade: **Settled** (all dispositions explicit; DD-13 satisfied).</span>
+<span id="L1316"><a href="#L1316" aria-label="Line 1316">1316</a> </span>
+<span id="L1317"><a href="#L1317" aria-label="Line 1317">1317</a> ## Non-Goals</span>
+<span id="L1318"><a href="#L1318" aria-label="Line 1318">1318</a> </span>
+<span id="L1319"><a href="#L1319" aria-label="Line 1319">1319</a> ```text</span>
+<span id="L1320"><a href="#L1320" aria-label="Line 1320">1320</a> Do not redefine:</span>
+<span id="L1321"><a href="#L1321" aria-label="Line 1321">1321</a> </span>
+<span id="L1322"><a href="#L1322" aria-label="Line 1322">1322</a>     Assertions</span>
+<span id="L1323"><a href="#L1323" aria-label="Line 1323">1323</a>     Relationships</span>
+<span id="L1324"><a href="#L1324" aria-label="Line 1324">1324</a>     Vocabulary</span>
+<span id="L1325"><a href="#L1325" aria-label="Line 1325">1325</a>     Perspectives</span>
+<span id="L1326"><a href="#L1326" aria-label="Line 1326">1326</a>     Lenses</span>
+<span id="L1327"><a href="#L1327" aria-label="Line 1327">1327</a>     Engrams</span>
+<span id="L1328"><a href="#L1328" aria-label="Line 1328">1328</a>     Understanding Events</span>
+<span id="L1329"><a href="#L1329" aria-label="Line 1329">1329</a> </span>
+<span id="L1330"><a href="#L1330" aria-label="Line 1330">1330</a> owned by existing ADRs.</span>
+<span id="L1331"><a href="#L1331" aria-label="Line 1331">1331</a> ```</span>
+<span id="L1332"><a href="#L1332" aria-label="Line 1332">1332</a> </span>
+<span id="L1333"><a href="#L1333" aria-label="Line 1333">1333</a> ```text</span>
+<span id="L1334"><a href="#L1334" aria-label="Line 1334">1334</a> Do not define:</span>
+<span id="L1335"><a href="#L1335" aria-label="Line 1335">1335</a> </span>
+<span id="L1336"><a href="#L1336" aria-label="Line 1336">1336</a>     Discovery Algorithms</span>
+<span id="L1337"><a href="#L1337" aria-label="Line 1337">1337</a>     Classification Algorithms</span>
+<span id="L1338"><a href="#L1338" aria-label="Line 1338">1338</a> </span>
+<span id="L1339"><a href="#L1339" aria-label="Line 1339">1339</a> owned by:</span>
+<span id="L1340"><a href="#L1340" aria-label="Line 1340">1340</a> </span>
+<span id="L1341"><a href="#L1341" aria-label="Line 1341">1341</a>     CAND-0130</span>
+<span id="L1342"><a href="#L1342" aria-label="Line 1342">1342</a> ```</span>
+<span id="L1343"><a href="#L1343" aria-label="Line 1343">1343</a> </span>
+<span id="L1344"><a href="#L1344" aria-label="Line 1344">1344</a> ```text</span>
+<span id="L1345"><a href="#L1345" aria-label="Line 1345">1345</a> Do not define:</span>
+<span id="L1346"><a href="#L1346" aria-label="Line 1346">1346</a> </span>
+<span id="L1347"><a href="#L1347" aria-label="Line 1347">1347</a>     Mesh Re-Evaluation</span>
+<span id="L1348"><a href="#L1348" aria-label="Line 1348">1348</a>     Contradiction Resolution Behaviour</span>
+<span id="L1349"><a href="#L1349" aria-label="Line 1349">1349</a> </span>
+<span id="L1350"><a href="#L1350" aria-label="Line 1350">1350</a> owned by:</span>
+<span id="L1351"><a href="#L1351" aria-label="Line 1351">1351</a> </span>
+<span id="L1352"><a href="#L1352" aria-label="Line 1352">1352</a>     CAND-0137</span>
+<span id="L1353"><a href="#L1353" aria-label="Line 1353">1353</a> ```</span>
+<span id="L1354"><a href="#L1354" aria-label="Line 1354">1354</a> </span>
+<span id="L1355"><a href="#L1355" aria-label="Line 1355">1355</a> ```text</span>
+<span id="L1356"><a href="#L1356" aria-label="Line 1356">1356</a> Do not define:</span>
+<span id="L1357"><a href="#L1357" aria-label="Line 1357">1357</a> </span>
+<span id="L1358"><a href="#L1358" aria-label="Line 1358">1358</a>     Persistence Technologies</span>
+<span id="L1359"><a href="#L1359" aria-label="Line 1359">1359</a>     Storage Engines</span>
+<span id="L1360"><a href="#L1360" aria-label="Line 1360">1360</a>     Runtime Platforms</span>
+<span id="L1361"><a href="#L1361" aria-label="Line 1361">1361</a>     Execution Frameworks</span>
+<span id="L1362"><a href="#L1362" aria-label="Line 1362">1362</a> </span>
+<span id="L1363"><a href="#L1363" aria-label="Line 1363">1363</a> implementation remains out of scope.</span>
+<span id="L1364"><a href="#L1364" aria-label="Line 1364">1364</a> ```</span>
+<span id="L1365"><a href="#L1365" aria-label="Line 1365">1365</a> </span>
+<span id="L1366"><a href="#L1366" aria-label="Line 1366">1366</a> Additionally, per the register and the immutable constraints:</span>
+<span id="L1367"><a href="#L1367" aria-label="Line 1367">1367</a> </span>
+<span id="L1368"><a href="#L1368" aria-label="Line 1368">1368</a> ```text</span>
+<span id="L1369"><a href="#L1369" aria-label="Line 1369">1369</a> Do not define formal models:</span>
+<span id="L1370"><a href="#L1370" aria-label="Line 1370">1370</a> </span>
+<span id="L1371"><a href="#L1371" aria-label="Line 1371">1371</a>     RBAC and permission matrices</span>
+<span id="L1372"><a href="#L1372" aria-label="Line 1372">1372</a>     Policy schemas and policy precedence</span>
+<span id="L1373"><a href="#L1373" aria-label="Line 1373">1373</a>         mechanics</span>
+<span id="L1374"><a href="#L1374" aria-label="Line 1374">1374</a>     Challenge workflows and routing</span>
+<span id="L1375"><a href="#L1375" aria-label="Line 1375">1375</a>         tables</span>
+<span id="L1376"><a href="#L1376" aria-label="Line 1376">1376</a>     Automation policy conditions</span>
+<span id="L1377"><a href="#L1377" aria-label="Line 1377">1377</a> </span>
+<span id="L1378"><a href="#L1378" aria-label="Line 1378">1378</a> deferred to the GOV programme</span>
+<span id="L1379"><a href="#L1379" aria-label="Line 1379">1379</a> (F7-OQ1…OQ5; precedence mechanics to</span>
+<span id="L1380"><a href="#L1380" aria-label="Line 1380">1380</a> CAND-0136).</span>
+<span id="L1381"><a href="#L1381" aria-label="Line 1381">1381</a> ```</span>
+<span id="L1382"><a href="#L1382" aria-label="Line 1382">1382</a> </span>
+<span id="L1383"><a href="#L1383" aria-label="Line 1383">1383</a> ## Consequences</span>
+<span id="L1384"><a href="#L1384" aria-label="Line 1384">1384</a> </span>
+<span id="L1385"><a href="#L1385" aria-label="Line 1385">1385</a> ### Benefits</span>
+<span id="L1386"><a href="#L1386" aria-label="Line 1386">1386</a> </span>
+<span id="L1387"><a href="#L1387" aria-label="Line 1387">1387</a> - The governance architecture is anchored: every routed decision from</span>
+<span id="L1388"><a href="#L1388" aria-label="Line 1388">1388</a>   ADR-0121, ADR-0122 and ADR-0123 now has a ratified home, and the</span>
+<span id="L1389"><a href="#L1389" aria-label="Line 1389">1389</a>   five routed open questions (F5-OQ3, F5-OQ4, F5-OQ5, F6-OQ1, F6-OQ4)</span>
+<span id="L1390"><a href="#L1390" aria-label="Line 1390">1390</a>   are resolved at architectural grade.</span>
+<span id="L1391"><a href="#L1391" aria-label="Line 1391">1391</a> - The six authority classes give every successor ADR a precise</span>
+<span id="L1392"><a href="#L1392" aria-label="Line 1392">1392</a>   vocabulary for &quot;who decides&quot; without inventing new authority</span>
+<span id="L1393"><a href="#L1393" aria-label="Line 1393">1393</a>   concepts.</span>
+<span id="L1394"><a href="#L1394" aria-label="Line 1394">1394</a> - Per-class acceptance surfaces refine — never redefine — the ratified</span>
+<span id="L1395"><a href="#L1395" aria-label="Line 1395">1395</a>   disciplines (Fact Status, registry acceptance, Engram Acceptance</span>
+<span id="L1396"><a href="#L1396" aria-label="Line 1396">1396</a>   State), preserving the corpus&#39;s boundary integrity.</span>
+<span id="L1397"><a href="#L1397" aria-label="Line 1397">1397</a> - The F:7-D1 shared-capability position is ratified at responsibility</span>
+<span id="L1398"><a href="#L1398" aria-label="Line 1398">1398</a>   grade, preventing divergent governance semantics between Chorais and</span>
+<span id="L1399"><a href="#L1399" aria-label="Line 1399">1399</a>   Lattice before implementation begins.</span>
+<span id="L1400"><a href="#L1400" aria-label="Line 1400">1400</a> - The GOV programme receives a bounded, explicitly deferred formal</span>
+<span id="L1401"><a href="#L1401" aria-label="Line 1401">1401</a>   workload (F7-OQ1…OQ5) with an architectural contract to build</span>
+<span id="L1402"><a href="#L1402" aria-label="Line 1402">1402</a>   against, rather than an open-ended mandate.</span>
+<span id="L1403"><a href="#L1403" aria-label="Line 1403">1403</a> - Escalation classes and replay decision conditions close the last</span>
+<span id="L1404"><a href="#L1404" aria-label="Line 1404">1404</a>   execution-side gaps in the understanding layer without touching</span>
+<span id="L1405"><a href="#L1405" aria-label="Line 1405">1405</a>   ratified execution semantics.</span>
+<span id="L1406"><a href="#L1406" aria-label="Line 1406">1406</a> - The no-silent-disposition discipline (DD-13) leaves a complete,</span>
+<span id="L1407"><a href="#L1407" aria-label="Line 1407">1407</a>   auditable disposition record for every open question in the</span>
+<span id="L1408"><a href="#L1408" aria-label="Line 1408">1408</a>   governance family.</span>
+<span id="L1409"><a href="#L1409" aria-label="Line 1409">1409</a> </span>
+<span id="L1410"><a href="#L1410" aria-label="Line 1410">1410</a> ### Costs</span>
+<span id="L1411"><a href="#L1411" aria-label="Line 1411">1411</a> </span>
+<span id="L1412"><a href="#L1412" aria-label="Line 1412">1412</a> - The GOV programme now carries a large, formally enumerated workload</span>
+<span id="L1413"><a href="#L1413" aria-label="Line 1413">1413</a>   (policy model, RBAC, challenge workflow, automation conditions,</span>
+<span id="L1414"><a href="#L1414" aria-label="Line 1414">1414</a>   governance registry artefacts, provenance profiles); the corpus is</span>
+<span id="L1415"><a href="#L1415" aria-label="Line 1415">1415</a>   committing to that follow-on programme.</span>
+<span id="L1416"><a href="#L1416" aria-label="Line 1416">1416</a> - Policy-driven everything: strategy selection, replay authorisation,</span>
+<span id="L1417"><a href="#L1417" aria-label="Line 1417">1417</a>   reconstitution and materialisation are all policy-selected, which</span>
+<span id="L1418"><a href="#L1418" aria-label="Line 1418">1418</a>   makes policy authorship and review a first-class ongoing operational</span>
+<span id="L1419"><a href="#L1419" aria-label="Line 1419">1419</a>   cost.</span>
+<span id="L1420"><a href="#L1420" aria-label="Line 1420">1420</a> - The architectural-grade deferments mean some successor ADRs</span>
+<span id="L1421"><a href="#L1421" aria-label="Line 1421">1421</a>   (notably CAND-0136 policy precedence and CAND-0145 automation) must</span>
+<span id="L1422"><a href="#L1422" aria-label="Line 1422">1422</a>   author against classes whose formal semantics do not yet exist.</span>
+<span id="L1423"><a href="#L1423" aria-label="Line 1423">1423</a> - Governance provenance and audit tiers apply broadly across artefact</span>
+<span id="L1424"><a href="#L1424" aria-label="Line 1424">1424</a>   classes; populating them is a persistent recording obligation on</span>
+<span id="L1425"><a href="#L1425" aria-label="Line 1425">1425</a>   every acceptance, review, approval, escalation and challenge act.</span>
+<span id="L1426"><a href="#L1426" aria-label="Line 1426">1426</a> </span>
+<span id="L1427"><a href="#L1427" aria-label="Line 1427">1427</a> ### Trade-offs</span>
+<span id="L1428"><a href="#L1428" aria-label="Line 1428">1428</a> </span>
+<span id="L1429"><a href="#L1429" aria-label="Line 1429">1429</a> - **Architectural grade now versus formal grade later.** The ADR</span>
+<span id="L1430"><a href="#L1430" aria-label="Line 1430">1430</a>   deliberately ratifies decision conditions and policy classes while</span>
+<span id="L1431"><a href="#L1431" aria-label="Line 1431">1431</a>   deferring their formal mechanics; this unblocks successor authoring</span>
+<span id="L1432"><a href="#L1432" aria-label="Line 1432">1432</a>   at the cost of a second pass in the GOV programme.</span>
+<span id="L1433"><a href="#L1433" aria-label="Line 1433">1433</a> - **Shared capability versus independent evolution.** Ratifying F:7-D1</span>
+<span id="L1434"><a href="#L1434" aria-label="Line 1434">1434</a>   prevents semantic divergence but couples Chorais and Lattice</span>
+<span id="L1435"><a href="#L1435" aria-label="Line 1435">1435</a>   governance evolution; the implementation-form deferral (F7-FC2)</span>
+<span id="L1436"><a href="#L1436" aria-label="Line 1436">1436</a>   keeps the coupling logical rather than physical — for now.</span>
+<span id="L1437"><a href="#L1437" aria-label="Line 1437">1437</a> - **Role-based authority versus operational convenience.** Identity is</span>
+<span id="L1438"><a href="#L1438" aria-label="Line 1438">1438</a>   never authoritative; delegation is a role permission. This is</span>
+<span id="L1439"><a href="#L1439" aria-label="Line 1439">1439</a>   portable and replayable but denies &quot;the boss said so&quot; as an</span>
+<span id="L1440"><a href="#L1440" aria-label="Line 1440">1440</a>   architectural argument.</span>
+<span id="L1441"><a href="#L1441" aria-label="Line 1441">1441</a> - **Governance decides versus engines propose.** The proposal</span>
+<span id="L1442"><a href="#L1442" aria-label="Line 1442">1442</a>   discipline (Understanding, Lattice and Synaptic may propose;</span>
+<span id="L1443"><a href="#L1443" aria-label="Line 1443">1443</a>   Governance decides) preserves acceptance authority but makes</span>
+<span id="L1444"><a href="#L1444" aria-label="Line 1444">1444</a>   governance throughput a scaling consideration (R-5).</span>
+<span id="L1445"><a href="#L1445" aria-label="Line 1445">1445</a> </span>
+<span id="L1446"><a href="#L1446" aria-label="Line 1446">1446</a> ## Risks</span>
+<span id="L1447"><a href="#L1447" aria-label="Line 1447">1447</a> </span>
+<span id="L1448"><a href="#L1448" aria-label="Line 1448">1448</a> ```text</span>
+<span id="L1449"><a href="#L1449" aria-label="Line 1449">1449</a> R-1  Formal-model gap</span>
+<span id="L1450"><a href="#L1450" aria-label="Line 1450">1450</a>      The deferred formal models</span>
+<span id="L1451"><a href="#L1451" aria-label="Line 1451">1451</a>      (F7-OQ1…OQ5) could leave successors</span>
+<span id="L1452"><a href="#L1452" aria-label="Line 1452">1452</a>      authoring against under-specified</span>
+<span id="L1453"><a href="#L1453" aria-label="Line 1453">1453</a>      classes.</span>
+<span id="L1454"><a href="#L1454" aria-label="Line 1454">1454</a> </span>
+<span id="L1455"><a href="#L1455" aria-label="Line 1455">1455</a>      Mitigation: every deferred model has</span>
+<span id="L1456"><a href="#L1456" aria-label="Line 1456">1456</a>      an architectural-grade contract here</span>
+<span id="L1457"><a href="#L1457" aria-label="Line 1457">1457</a>      (authority classes, policy classes,</span>
+<span id="L1458"><a href="#L1458" aria-label="Line 1458">1458</a>      escalation classes, decision</span>
+<span id="L1459"><a href="#L1459" aria-label="Line 1459">1459</a>      conditions); the GOV programme</span>
+<span id="L1460"><a href="#L1460" aria-label="Line 1460">1460</a>      handoff (F-1) is explicit and</span>
+<span id="L1461"><a href="#L1461" aria-label="Line 1461">1461</a>      enumerated.</span>
+<span id="L1462"><a href="#L1462" aria-label="Line 1462">1462</a> </span>
+<span id="L1463"><a href="#L1463" aria-label="Line 1463">1463</a> R-2  Automation without policy</span>
+<span id="L1464"><a href="#L1464" aria-label="Line 1464">1464</a>      Automation applied where no policy</span>
+<span id="L1465"><a href="#L1465" aria-label="Line 1465">1465</a>      exists could silently govern.</span>
+<span id="L1466"><a href="#L1466" aria-label="Line 1466">1466</a> </span>
+<span id="L1467"><a href="#L1467" aria-label="Line 1467">1467</a>      Mitigation: automation is always a</span>
+<span id="L1468"><a href="#L1468" aria-label="Line 1468">1468</a>      governance act under recorded policy</span>
+<span id="L1469"><a href="#L1469" aria-label="Line 1469">1469</a>      (Determination 3); where no policy</span>
+<span id="L1470"><a href="#L1470" aria-label="Line 1470">1470</a>      applies, the default is mandatory</span>
+<span id="L1471"><a href="#L1471" aria-label="Line 1471">1471</a>      human review (F:7.10 posture).</span>
+<span id="L1472"><a href="#L1472" aria-label="Line 1472">1472</a> </span>
+<span id="L1473"><a href="#L1473" aria-label="Line 1473">1473</a> R-3  Governance-profile divergence across</span>
+<span id="L1474"><a href="#L1474" aria-label="Line 1474">1474</a>      meshes</span>
+<span id="L1475"><a href="#L1475" aria-label="Line 1475">1475</a>      Per-mesh profiles could drift into</span>
+<span id="L1476"><a href="#L1476" aria-label="Line 1476">1476</a>      divergent governance semantics.</span>
+<span id="L1477"><a href="#L1477" aria-label="Line 1477">1477</a> </span>
+<span id="L1478"><a href="#L1478" aria-label="Line 1478">1478</a>      Mitigation: one logical governance</span>
+<span id="L1479"><a href="#L1479" aria-label="Line 1479">1479</a>      surface, many physical locations</span>
+<span id="L1480"><a href="#L1480" aria-label="Line 1480">1480</a>      (Determination 1); profile variation</span>
+<span id="L1481"><a href="#L1481" aria-label="Line 1481">1481</a>      is policy-level, never</span>
+<span id="L1482"><a href="#L1482" aria-label="Line 1482">1482</a>      semantic-level; CAND-0134 consumes</span>
+<span id="L1483"><a href="#L1483" aria-label="Line 1483">1483</a>      consistency.</span>
+<span id="L1484"><a href="#L1484" aria-label="Line 1484">1484</a> </span>
+<span id="L1485"><a href="#L1485" aria-label="Line 1485">1485</a> R-4  Acceptance-state confusion</span>
+<span id="L1486"><a href="#L1486" aria-label="Line 1486">1486</a>      Engram Acceptance State could be</span>
+<span id="L1487"><a href="#L1487" aria-label="Line 1487">1487</a>      conflated with Fact Status in</span>
+<span id="L1488"><a href="#L1488" aria-label="Line 1488">1488</a>      downstream authoring.</span>
+<span id="L1489"><a href="#L1489" aria-label="Line 1489">1489</a> </span>
+<span id="L1490"><a href="#L1490" aria-label="Line 1490">1490</a>      Mitigation: Determination 3 records</span>
+<span id="L1491"><a href="#L1491" aria-label="Line 1491">1491</a>      the separation explicitly per class;</span>
+<span id="L1492"><a href="#L1492" aria-label="Line 1492">1492</a>      the review discipline checks</span>
+<span id="L1493"><a href="#L1493" aria-label="Line 1493">1493</a>      materialised terminology overlap.</span>
+<span id="L1494"><a href="#L1494" aria-label="Line 1494">1494</a> </span>
+<span id="L1495"><a href="#L1495" aria-label="Line 1495">1495</a> R-5  Governance overhead at scale</span>
+<span id="L1496"><a href="#L1496" aria-label="Line 1496">1496</a>      The operational model warns that</span>
+<span id="L1497"><a href="#L1497" aria-label="Line 1497">1497</a>      governance overhead dominates at</span>
+<span id="L1498"><a href="#L1498" aria-label="Line 1498">1498</a>      scale.</span>
+<span id="L1499"><a href="#L1499" aria-label="Line 1499">1499</a> </span>
+<span id="L1500"><a href="#L1500" aria-label="Line 1500">1500</a>      Mitigation: policy-driven automation</span>
+<span id="L1501"><a href="#L1501" aria-label="Line 1501">1501</a>      classes (F:7.10), audit-tier</span>
+<span id="L1502"><a href="#L1502" aria-label="Line 1502">1502</a>      proportionality (Determination 2),</span>
+<span id="L1503"><a href="#L1503" aria-label="Line 1503">1503</a>      and profile-based posture selection;</span>
+<span id="L1504"><a href="#L1504" aria-label="Line 1504">1504</a>      automation contracts route to</span>
+<span id="L1505"><a href="#L1505" aria-label="Line 1505">1505</a>      CAND-0145.</span>
+<span id="L1506"><a href="#L1506" aria-label="Line 1506">1506</a> ```</span>
+<span id="L1507"><a href="#L1507" aria-label="Line 1507">1507</a> </span>
+<span id="L1508"><a href="#L1508" aria-label="Line 1508">1508</a> ## Alternatives Rejected</span>
+<span id="L1509"><a href="#L1509" aria-label="Line 1509">1509</a> </span>
+<span id="L1510"><a href="#L1510" aria-label="Line 1510">1510</a> ### AR-1 — Governance As A Lattice Subsystem</span>
+<span id="L1511"><a href="#L1511" aria-label="Line 1511">1511</a> </span>
+<span id="L1512"><a href="#L1512" aria-label="Line 1512">1512</a> Embedding governance inside the Lattice layer would have made</span>
+<span id="L1513"><a href="#L1513" aria-label="Line 1513">1513</a> governance of Synaptic, RegistryHub and Understanding concerns a</span>
+<span id="L1514"><a href="#L1514" aria-label="Line 1514">1514</a> layer-crossing violation and would have contradicted the Authority</span>
+<span id="L1515"><a href="#L1515" aria-label="Line 1515">1515</a> Fabric position in the distributed fabric model. Rejection is</span>
+<span id="L1516"><a href="#L1516" aria-label="Line 1516">1516</a> structural: a governance capability owned by one governed layer cannot</span>
+<span id="L1517"><a href="#L1517" aria-label="Line 1517">1517</a> authoritatively govern its owner&#39;s peers.</span>
+<span id="L1518"><a href="#L1518" aria-label="Line 1518">1518</a> </span>
+<span id="L1519"><a href="#L1519" aria-label="Line 1519">1519</a> ### AR-2 — Governance As Content Owner</span>
+<span id="L1520"><a href="#L1520" aria-label="Line 1520">1520</a> </span>
+<span id="L1521"><a href="#L1521" aria-label="Line 1521">1521</a> Creating a governance content class would have violated F:7.1</span>
+<span id="L1522"><a href="#L1522" aria-label="Line 1522">1522</a> (Governance never creates artefacts) and would have produced a</span>
+<span id="L1523"><a href="#L1523" aria-label="Line 1523">1523</a> parallel authority record store competing with governance provenance</span>
+<span id="L1524"><a href="#L1524" aria-label="Line 1524">1524</a> (F:7.9) and the operational model&#39;s governance snapshot posture.</span>
+<span id="L1525"><a href="#L1525" aria-label="Line 1525">1525</a> Governance records are provenance about acts; they are not artefacts</span>
+<span id="L1526"><a href="#L1526" aria-label="Line 1526">1526</a> governance owns in the content sense.</span>
+<span id="L1527"><a href="#L1527" aria-label="Line 1527">1527</a> </span>
+<span id="L1528"><a href="#L1528" aria-label="Line 1528">1528</a> ### AR-3 — Identity-Based Authority</span>
+<span id="L1529"><a href="#L1529" aria-label="Line 1529">1529</a> </span>
+<span id="L1530"><a href="#L1530" aria-label="Line 1530">1530</a> Identity-based authority would have coupled governance validity to</span>
+<span id="L1531"><a href="#L1531" aria-label="Line 1531">1531</a> personnel, broken cross-mesh portability, and made historical replay</span>
+<span id="L1532"><a href="#L1532" aria-label="Line 1532">1532</a> of governance decisions ambiguous (whose identity, in what role, at</span>
+<span id="L1533"><a href="#L1533" aria-label="Line 1533">1533</a> what time?). Role-based authority with identity attribution (F:7.4)</span>
+<span id="L1534"><a href="#L1534" aria-label="Line 1534">1534</a> preserves both accountability and portability; the rejection is</span>
+<span id="L1535"><a href="#L1535" aria-label="Line 1535">1535</a> recorded so the GOV programme does not reopen it.</span>
+<span id="L1536"><a href="#L1536" aria-label="Line 1536">1536</a> </span>
+<span id="L1537"><a href="#L1537" aria-label="Line 1537">1537</a> ### AR-4 — Chorais-Internal Governance Framework</span>
+<span id="L1538"><a href="#L1538" aria-label="Line 1538">1538</a> </span>
+<span id="L1539"><a href="#L1539" aria-label="Line 1539">1539</a> An internal framework would have contradicted F:7-D1 and entrenched a</span>
+<span id="L1540"><a href="#L1540" aria-label="Line 1540">1540</a> single-consumer implementation that Lattice would later have to</span>
+<span id="L1541"><a href="#L1541" aria-label="Line 1541">1541</a> migrate away from. The elevation of F:7-D1 to responsibility grade</span>
+<span id="L1542"><a href="#L1542" aria-label="Line 1542">1542</a> (Determination 1) captures the shared-capability position while</span>
+<span id="L1543"><a href="#L1543" aria-label="Line 1543">1543</a> leaving the implementation form genuinely open (F7-FC2).</span>
+<span id="L1544"><a href="#L1544" aria-label="Line 1544">1544</a> </span>
+<span id="L1545"><a href="#L1545" aria-label="Line 1545">1545</a> ### AR-5 — Full Formal Framework Now</span>
+<span id="L1546"><a href="#L1546" aria-label="Line 1546">1546</a> </span>
+<span id="L1547"><a href="#L1547" aria-label="Line 1547">1547</a> Defining RBAC matrices, policy schemas and challenge workflows in this</span>
+<span id="L1548"><a href="#L1548" aria-label="Line 1548">1548</a> ADR would have exceeded the register&#39;s settled grades (F7-OQ1…OQ5 are</span>
+<span id="L1549"><a href="#L1549" aria-label="Line 1549">1549</a> explicitly deferred), duplicated the GOV programme&#39;s mandate, and</span>
+<span id="L1550"><a href="#L1550" aria-label="Line 1550">1550</a> rushed formal mechanics ahead of the architectural contracts that</span>
+<span id="L1551"><a href="#L1551" aria-label="Line 1551">1551</a> should shape them. The deferral is a recorded decision with an</span>
+<span id="L1552"><a href="#L1552" aria-label="Line 1552">1552</a> enumerated handoff, not an omission.</span>
+<span id="L1553"><a href="#L1553" aria-label="Line 1553">1553</a> </span>
+<span id="L1554"><a href="#L1554" aria-label="Line 1554">1554</a> ## Follow-On Considerations</span>
+<span id="L1555"><a href="#L1555" aria-label="Line 1555">1555</a> </span>
+<span id="L1556"><a href="#L1556" aria-label="Line 1556">1556</a> ```text</span>
+<span id="L1557"><a href="#L1557" aria-label="Line 1557">1557</a> F-1  GOV programme handoff</span>
+<span id="L1558"><a href="#L1558" aria-label="Line 1558">1558</a>      The formal models deferred here</span>
+<span id="L1559"><a href="#L1559" aria-label="Line 1559">1559</a>      constitute the GOV programme</span>
+<span id="L1560"><a href="#L1560" aria-label="Line 1560">1560</a>      workload: governance policy model</span>
+<span id="L1561"><a href="#L1561" aria-label="Line 1561">1561</a>      (F7-OQ1), governance registry</span>
+<span id="L1562"><a href="#L1562" aria-label="Line 1562">1562</a>      artefacts (F7-OQ2), role/permission/</span>
+<span id="L1563"><a href="#L1563" aria-label="Line 1563">1563</a>      RBAC framework (F7-OQ3), challenge</span>
+<span id="L1564"><a href="#L1564" aria-label="Line 1564">1564</a>      and escalation workflow (F7-OQ4),</span>
+<span id="L1565"><a href="#L1565" aria-label="Line 1565">1565</a>      automation policy conditions</span>
+<span id="L1566"><a href="#L1566" aria-label="Line 1566">1566</a>      (F7-OQ5), formal provenance profiles</span>
+<span id="L1567"><a href="#L1567" aria-label="Line 1567">1567</a>      (F7-OQ8 remainder).</span>
+<span id="L1568"><a href="#L1568" aria-label="Line 1568">1568</a> </span>
+<span id="L1569"><a href="#L1569" aria-label="Line 1569">1569</a> F-2  Collection governance variation</span>
+<span id="L1570"><a href="#L1570" aria-label="Line 1570">1570</a>      (F7-OQ6) routes to CAND-0128 as its</span>
+<span id="L1571"><a href="#L1571" aria-label="Line 1571">1571</a>      owning ADR.</span>
+<span id="L1572"><a href="#L1572" aria-label="Line 1572">1572</a> </span>
+<span id="L1573"><a href="#L1573" aria-label="Line 1573">1573</a> F-3  Policy precedence mechanics route</span>
+<span id="L1574"><a href="#L1574" aria-label="Line 1574">1574</a>      to CAND-0136, consuming the policy</span>
+<span id="L1575"><a href="#L1575" aria-label="Line 1575">1575</a>      classes ratified here.</span>
+<span id="L1576"><a href="#L1576" aria-label="Line 1576">1576</a> </span>
+<span id="L1577"><a href="#L1577" aria-label="Line 1577">1577</a> F-4  Challenge workflow integration with</span>
+<span id="L1578"><a href="#L1578" aria-label="Line 1578">1578</a>      mesh re-evaluation and contradiction</span>
+<span id="L1579"><a href="#L1579" aria-label="Line 1579">1579</a>      routes to CAND-0137; Governance</span>
+<span id="L1580"><a href="#L1580" aria-label="Line 1580">1580</a>      Escalation and Governance Review</span>
+<span id="L1581"><a href="#L1581" aria-label="Line 1581">1581</a>      are its outcome anchors.</span>
+<span id="L1582"><a href="#L1582" aria-label="Line 1582">1582</a> </span>
+<span id="L1583"><a href="#L1583" aria-label="Line 1583">1583</a> F-5  Governance automation contracts</span>
+<span id="L1584"><a href="#L1584" aria-label="Line 1584">1584</a>      route to CAND-0145, consuming the</span>
+<span id="L1585"><a href="#L1585" aria-label="Line 1585">1585</a>      policy-driven automation principle.</span>
+<span id="L1586"><a href="#L1586" aria-label="Line 1586">1586</a> </span>
+<span id="L1587"><a href="#L1587" aria-label="Line 1587">1587</a> F-6  Federation trust and exchange</span>
+<span id="L1588"><a href="#L1588" aria-label="Line 1588">1588</a>      (CAND-0139/0140) consume the</span>
+<span id="L1589"><a href="#L1589" aria-label="Line 1589">1589</a>      Authority Fabric position and</span>
+<span id="L1590"><a href="#L1590" aria-label="Line 1590">1590</a>      role-based authority for cross-mesh</span>
+<span id="L1591"><a href="#L1591" aria-label="Line 1591">1591</a>      trust semantics.</span>
+<span id="L1592"><a href="#L1592" aria-label="Line 1592">1592</a> </span>
+<span id="L1593"><a href="#L1593" aria-label="Line 1593">1593</a> F-7  Persistence and recovery</span>
+<span id="L1594"><a href="#L1594" aria-label="Line 1594">1594</a>      (CAND-0143) consumes governance</span>
+<span id="L1595"><a href="#L1595" aria-label="Line 1595">1595</a>      review in the recovery sequence and</span>
+<span id="L1596"><a href="#L1596" aria-label="Line 1596">1596</a>      the constraint that governance</span>
+<span id="L1597"><a href="#L1597" aria-label="Line 1597">1597</a>      history is never invalidly pruned.</span>
+<span id="L1598"><a href="#L1598" aria-label="Line 1598">1598</a> ```</span>
+<span id="L1599"><a href="#L1599" aria-label="Line 1599">1599</a> </span>
+<span id="L1600"><a href="#L1600" aria-label="Line 1600">1600</a> ---</span>
+<span id="L1601"><a href="#L1601" aria-label="Line 1601">1601</a> </span>
+<span id="L1602"><a href="#L1602" aria-label="Line 1602">1602</a> ## Authority Reconciliation Annotations</span>
+<span id="L1603"><a href="#L1603" aria-label="Line 1603">1603</a> </span>
+<span id="L1604"><a href="#L1604" aria-label="Line 1604">1604</a> *Appended under ECOS-F ACA-09 D-9 (Controlled ADR Reconciliation Pass), executing ACA-08 condition AC-08-4. Addendum-only: the body of this ADR above is preserved unaltered as historical record.*</span>
+<span id="L1605"><a href="#L1605" aria-label="Line 1605">1605</a> </span>
+<span id="L1606"><a href="#L1606" aria-label="Line 1606">1606</a> ### ACA-09 D-9 Clarification — D7 Evolution Scope (ADR-C03, Medium)</span>
+<span id="L1607"><a href="#L1607" aria-label="Line 1607">1607</a> </span>
+<span id="L1608"><a href="#L1608" aria-label="Line 1608">1608</a> Determination 7&#39;s language that Understanding Events are &quot;the only evolution mechanism (ADR-0122)&quot; (body L974–977) and that &quot;Governance never performs evolution directly — evolution occurs only through Understanding Events (ADR-0122)&quot; (body L1026–1030) is scoped to understanding-artefact evolution: the Engram/Understanding lifecycle governance this ADR ratifies. The body itself records this scope at L1037–1041: &quot;Evolution governance covers Engram and Understanding artefacts; Registry Artefact evolution follows registry lifecycle disciplines.&quot;</span>
+<span id="L1609"><a href="#L1609" aria-label="Line 1609">1609</a> </span>
+<span id="L1610"><a href="#L1610" aria-label="Line 1610">1610</a> IA-07 Knowledge Evolution (`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-07-knowledge-evolution-contract.md`, §2.1 Canonical Flow, L104–142) is the parallel flow governing knowledge-characteristic evolution, through the canonical flow Stimulus Event → Evolution State → Evolution Handler → Evolution Evidence → Evolution Candidate → Policy Evaluation → Evolution Decision → Mutation → Knowledge Metadata. Its incorporation as a foundational concept is recorded in knowledge-foundations.md Addendum C, C-R3 (`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-foundations.md`, L687–701).</span>
+<span id="L1611"><a href="#L1611" aria-label="Line 1611">1611</a> </span>
+<span id="L1612"><a href="#L1612" aria-label="Line 1612">1612</a> The two flows are complementary planes, not competing mechanisms: D7 governs understanding-artefact evolution; IA-07 governs knowledge-characteristic evolution. No ownership change, no supersession relationship between the flows, and no ratified-behaviour change is made by this annotation.</span>
+<span id="L1613"><a href="#L1613" aria-label="Line 1613">1613</a> </span>
+<span id="L1614"><a href="#L1614" aria-label="Line 1614">1614</a> ### ACA-09 D-9 Clarification — Governance Surface And Evolution Artefacts (ADR-C04, Medium)</span>
+<span id="L1615"><a href="#L1615" aria-label="Line 1615">1615</a> </span>
+<span id="L1616"><a href="#L1616" aria-label="Line 1616">1616</a> The Governance Surface enumeration (body L410–422: Knowledge Artefacts, Understanding Artefacts, Registry Artefacts, Candidate Artefacts) predates IA-09 §2.4 Evolution Artefacts (`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-09-registry-federation-and-mesh-resolution-contract.md`, L169–190), which recognises Evolution Artefacts (Evolution State, Evolution Evidence, Evolution Candidates, and Maturity/Dissonance Evidence and Candidates) as first-class Mesh Artefacts (IA-09 §2.5, L191–196).</span>
+<span id="L1617"><a href="#L1617" aria-label="Line 1617">1617</a> </span>
+<span id="L1618"><a href="#L1618" aria-label="Line 1618">1618</a> This annotation records the policy-gated acceptance surface as doctrine context only: IA-07 Evolution Decisions are policy-gated acceptance events, and their acceptance is evaluated by governance through this ADR&#39;s ratified acceptance disciplines. Ownership is not remapped — Evolution Artefacts remain governed by IA-07/IA-09 disciplines, and the Governance Surface enumeration above is preserved unaltered as ratified body text. This is a surface mapping, not a scope change.</span>
+<span id="L1619"><a href="#L1619" aria-label="Line 1619">1619</a> </span>
+<span id="L1620"><a href="#L1620" aria-label="Line 1620">1620</a> ### Provenance</span>
+<span id="L1621"><a href="#L1621" aria-label="Line 1621">1621</a> </span>
+<span id="L1622"><a href="#L1622" aria-label="Line 1622">1622</a> Executed 2026-11-18; Authority ECOS-F ACA-09 D-9; Review basis ACA-08 execution record (cited conflict IDs, O2); Mutation type: addendum only, zero body-text changes.</span>
+<span id="L1623"><a href="#L1623" aria-label="Line 1623">1623</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-9f2261da3ea1b581e317.html#L1">chorais/docs/adr/ADR-0124-governance-stewardship-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-9f2261da3ea1b581e317&quot;,
+  &quot;title&quot;: &quot;ADR-0124-governance-stewardship-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-9f2261da3ea1b581e317&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9f2261da3ea1b581e317&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9f2261da3ea1b581e317&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

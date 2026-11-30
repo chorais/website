@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-2-charter.md — Draft.">
+<title>ECOS-F-2-charter.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-4668ca8fa462bedafdf8","title":"ECOS-F-2-charter.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-4668ca8fa462bedafdf8"],"source_passages":[{"source_id":"src-4668ca8fa462bedafdf8","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-4668ca8fa462bedafdf8","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-2-charter.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: AUTHORITATIVE — CHARTER-OF-RECORD. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>a5a5784a2643ce8cb9764aeefff2914d6ad03828804f62f70e6f3a6d20d9b6f1</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:2 Charter — Persistence Portability &amp; Provider Validation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Status: AUTHORITATIVE — CHARTER-OF-RECORD</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Produced under: ECOS-F:2:0 Planning &amp; Charter Assembly Commission (2026-11-19)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Authority basis:</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ```text</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> TA-11    ECOS-F:2 opening (objective D-2, scope D-5, inheritance D-3/D-4,</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>          methodology D-6, planning boundary D-7)</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> TA-08    M-01 acceptance (IF-1..IF-8 established)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> TA-09    ECOS-F:1 closure with conditions (inheritance register IC-1..IC-5)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> TA-10    Tranche lifecycle closure (ECOS-F:1 → PRIOR)</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> FM-M2    Tranche Identity &amp; Work Unit Naming Clarification</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>          (canonical identifiers ECOS-F:2:N / ECOS-F:2:M-N)</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ECOS-F:2:0  Planning &amp; Charter Assembly Commission (this charter&#39;s</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>          production authority; planning only — implementation remains</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>          uncommissioned)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ```</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> Tranche: ECOS-F:2 — Persistence Portability &amp; Provider Validation (OPENED</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> 2026-11-19, DECOR-ECOS.8). The tranche itself was opened by TA-11; this</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> charter governs its delivery. Implementation commissioning of the work</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> units defined here remains a separate authority act.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> System under implementation: **Lattice** (independent repository;</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> governance records in the ECOS-F history root).</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ---</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> # 1. Mandate (P-1)</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> Prove that Lattice possesses a persistence architecture, not merely a</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> filesystem implementation: the Filesystem, SQLite and PostgreSQL providers</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> shall all satisfy the contract chain —</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ```text</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> Canonical Contract Register</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ↓</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> Generated Types</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ↓</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> Generated Validators</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ↓</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> Generated Fixtures</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ↓</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> Certification Framework</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ```</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> — without provider-specific interpretation (TA-11 D-2). The tranche</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> validates the provider abstraction (IA-01 §14.1 `store.Store` capability</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> model) that ECOS-F:1 established as an architectural claim (TA-11 F-3).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> # 2. Strategic Objective</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> Convert the persistence abstraction from claim to demonstrated capability</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> by executing ECOS-F:2 as a provider-validation tranche: everything needed</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> to prove provider equivalence against the frozen ECOS-F:1 contract</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> foundation, and nothing that reopens contract authority or presumes</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> higher-order knowledge capabilities.</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> # 3. Capability Objective</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> At tranche close, the following shall exist and pass:</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> ```text</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> A provider-neutral conformance harness derived from the generated</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   fixture corpus, executable against any store.Store implementation.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> A SQLite provider implementing store.Store via the generated contract</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   layer, passing the conformance harness in full.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> A PostgreSQL provider implementing store.Store via the generated</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   contract layer, passing the conformance harness in full.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> Cross-provider certification: corpus-wide verdict agreement across</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   Filesystem, SQLite and PostgreSQL (ET-1/ET-2 classification and</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>   rule identity identical provider-to-provider).</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> CA-1 restart/re-read validation evidenced per provider.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> Inheritance IC-1..IC-5 dispositioned or explicitly routed with</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>   recorded destinations.</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> ```</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> # 4. Scope</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> ## In Scope</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> ```text</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> Provider conformance harness and written equivalence standard</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> SQLite persistence provider (store.Store implementation)</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> PostgreSQL persistence provider (store.Store implementation)</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> Cross-provider certification and equivalence reporting</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> CA-1 restart / re-read validation</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> Inheritance disposition (IC-1..IC-5) and results-capture discipline</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> Tranche governance records (charter, work-unit records, session log,</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   results artefacts) in the ECOS-F history root</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ```</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> ## Out of Scope (Explicit Exclusions — carried via TA-11 D-5)</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> ```text</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> Discovery</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> Understanding</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> Collections</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> Relationships</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> Governance Runtime</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> Mesh</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> Federation</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> ```</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> Additionally out of scope:</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ```text</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> Register expansion beyond the ECOS-F:1 implemented contract families</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   (see §7 — Deferred)</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> Contract amendments of any kind, including envelope evolution</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   (AQ-2 path only — see §8 E2-R3)</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> Ratification of provider deployments, containerisation or network</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>   service surfaces</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> Any Chorais or Chord integration surface</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> ```</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> # 5. Existing Foundations Consumed (IF-1..IF-8, unchanged)</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> </span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> ```text</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> IF-1  Canonical Contract Register          (contracts/register.yaml)</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> IF-2  Generated Contract Types             (internal/contract/gen)</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> IF-3  Generated Validators                 (internal/contract/gen)</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> IF-4  Generated Fixtures                   (tests/fixtures)</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> IF-5  Filesystem Persistence Provider      (internal/store/fs)</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> IF-6  Assertion Identity Management        (internal/identity)</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> IF-7  Assertion Supersession Model</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> IF-8  Contract Certification Framework     (internal/certify)</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> ```</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> The providers shall consume these artefacts without modification</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> (WP-05-AC2/AC19 posture carried forward). WP-04 generated artefacts</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> remain unchanged throughout the tranche.</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> </span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> # 6. Work Unit Catalogue (P-4, O-2)</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> Identifiers are canonical FM-M2 colon forms. Serial execution per E2-R2.</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> </span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> | ID | Title | Summary | Depends on |</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> |---|---|---|---|</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> | ECOS-F:2:1 | Provider Conformance Harness &amp; Equivalence Specification | Define the written equivalence standard (§8 E2-R1) and build the provider-neutral conformance harness driving the full generated fixture corpus against any store.Store implementation; provider-parameterise the certification framework (internal/certify); no new providers | — |</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> | ECOS-F:2:2 | SQLite Persistence Provider | Implement store.Store over SQLite consuming the generated contract layer unchanged; full harness pass; dedicated results artefact | ECOS-F:2:1 |</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> | ECOS-F:2:3 | PostgreSQL Persistence Provider | Implement store.Store over PostgreSQL consuming the generated contract layer unchanged; full harness pass; dedicated results artefact | ECOS-F:2:2 |</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> | ECOS-F:2:4 | Cross-Provider Certification &amp; Equivalence Report | Execute the harness across Filesystem, SQLite and PostgreSQL; verify corpus-wide verdict agreement; produce the cross-provider certification report (dedicated results artefact) | ECOS-F:2:3 |</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> | ECOS-F:2:5 | CA-1 Restart / Re-Read Validation | Prove persisted records re-read and revalidate after process restart on each provider; dedicated results artefact; closes CA-1 | ECOS-F:2:4 |</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> | ECOS-F:2:6 | Inheritance Disposition &amp; Records Closure-Readiness | Execute §9 dispositions for IC-1..IC-5; verify IC-5 results-capture discipline across all work units; assemble the tranche record set for reconciliation | ECOS-F:2:5 |</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> Justification of sequence (O-2 alternative-sequence note): the harness</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> precedes all providers because equivalence must be defined before it is</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> demonstrated; SQLite precedes PostgreSQL because an embedded</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> single-writer backend is the lower-risk first port of the abstraction;</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> certification and restart validation follow all providers because both</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> require the full provider set; inheritance disposition closes the</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> sequence so no routed item lapses before the milestone.</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> # 7. Register Expansion Determination (P-6)</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> ```text</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> Disposition: DEFERRED</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> ```</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> Rationale (evidence-derived):</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> </span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> ```text</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 1. TA-11 D-2 defines success as all three providers satisfying the</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>    existing contract chain without provider-specific interpretation.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>    No provider-validation objective requires an unimplemented</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>    contract family.</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 2. TA-11 F-6 identifies persistence architecture validity — not</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>    contract correctness — as the headline risk. Provider equivalence</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>    evidence requires a frozen contract set; expanding the register</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>    mid-tranche would confound equivalence evidence with contract</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>    churn.</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 3. WP-05 AC2/AC19 (carried forward): providers consume generated</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>    artefacts without modification and introduce no provider-specific</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>    contract variant. A register expansion during provider validation</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>    would reopen contract authority (AQ-2/WP-04 constraint pattern)</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>    without authorisation.</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> ```</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Consequence: IC-1 (CCR-STAGE-1..42) remains OPEN and TRACKED with</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> recorded destination — a future contract-capable activity (see §9).</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> Register expansion may be reassessed at ECOS-F:2 reconciliation.</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> # 8. Certification Strategy &amp; Proposed Rulings (P-7)</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> </span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> ## Certification Strategy</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> ```text</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> Harness:    a single provider-neutral conformance harness derived from</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>             the generated fixture corpus (IF-4), executable against any</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>             store.Store implementation. The harness is contract-driven:</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>             fixtures and expected verdicts come from the generated</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>             artefacts, never from provider code.</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> Per-provider</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>             certification: every provider runs the full corpus; results</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>             recorded as dedicated artefacts (IC-5).</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> Cross-provider</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>             certification: verdict comparison across providers — admit/</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>             reject outcome, error class (ET-1/ET-2) and rule identity</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>             must agree corpus-wide, and must agree with the generated</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>             validators&#39; verdicts.</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> Regression: the ECOS-F:1 certification framework (IF-8 — regeneration,</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>             taxonomy, drift, index checks) remains passing throughout.</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> ```</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> ## Proposed Rulings (to be confirmed at implementation commissioning)</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> ```text</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> E2-R1  Equivalence standard: for every fixture in the generated corpus,</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>        every implemented provider shall produce the same verdict</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>        (admit/reject), the same error class (ET-1 or ET-2) and the same</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>        rule identity as the generated validators and as every other</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>        provider. Any divergence is a conformance breach, not a</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>        provider characteristic.</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> E2-R2  Serial work-unit discipline: ECOS-F:2:1..2:6 execute in order; a</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>        work unit closes only with its record, passing tests and a</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>        dedicated results artefact (IC-5 discipline).</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> E2-R3  Contract freeze: no contract is created, modified or amended</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>        within ECOS-F:2. Envelope evolution (AQ-2) proceeds only via the</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>        contract-amendment path outside this tranche. The regeneration</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>        gate remains passing throughout.</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> E2-R4  Scope boundary: the TA-11 D-5 exclusions (§4) are standing scope</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>        boundaries for this tranche; no excluded surface may be built,</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>        scaffolded or stubbed.</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> ```</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> ## Dated Addendum — 2026-11-19 — Ruling Confirmation</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> The ECOS-F:2:1 commission (received 2026-11-19; verbatim record</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> `ECOS-F-2-1-provider-conformance-harness-equivalence-specification-commission.md`)</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> confirmed rulings E2-R1..E2-R4 as **CONFIRMED** tranche rulings — the</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> commission restates all four under &quot;Confirmed Tranche Rulings&quot;. The</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> proposed-rulings text above is preserved verbatim as proposed; E2-R1..E2-R4</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> now carry confirmed status from the date of that commission onward.</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> Execution of ECOS-F:2:1 under the confirmed rulings is recorded in</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> `ECOS-F-2-1-execution-record.md` (20/20 AC MET). §8 body above is unchanged.</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> </span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> # 9. Inheritance Disposition Register (P-5, O-4)</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> </span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> | Item | Disposition | Destination / Treatment |</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> |---|---|---|</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> | IC-1 — CCR-STAGE-1..42 | OPEN — DEFERRED | Register expansion deferred per §7; tracked in `contracts/register.yaml` + `docs/contracts/generated/crosswalk.md`; destination: future contract-capable activity; reviewed for continued routing at ECOS-F:2 reconciliation; shall not silently lapse |</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> | IC-2 — CC-4 naming / instrument-form flags | OPEN — CARRY | No contract-side resolution authority exists in this tranche (E2-R3); ECOS-F:2:1 may surface naming observations for the record; unresolved items routed onward at reconciliation |</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> | IC-3 — CC-5 alignment items (C-R7, OC-5) | OPEN — CARRY | No natural discharge point in provider validation; routed onward at reconciliation with recorded destination |</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> | IC-4 — AQ-2 envelope evolution | OPEN — CARRY | Contract-amendment path only; no amendment authority within ECOS-F:2 (E2-R3); recorded at reconciliation as future contract work |</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> | IC-5 — Results-capture discipline | ACTIVE — BINDING | Applies to every work unit in §6: dedicated results artefacts in `results/` from first execution |</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> | CA-1 — Restart / Re-Read Validation | OPEN — CONSUMED | Converted into ECOS-F:2:5; dispositioned at that work unit&#39;s close with dedicated results artefact |</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> </span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> # 10. Milestone Catalogue (P-3, O-3)</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> </span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> | Milestone | Title | Chain Demonstrated | Depends on |</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> |---|---|---|---|</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> | ECOS-F:2:M-01 | Persistence Portability Milestone | Conformance Harness → SQLite Provider → PostgreSQL Provider → Cross-Provider Certification → Restart/Re-Read Validation → Inheritance Disposition → Integration Success | ECOS-F:2:1..2:6 |</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> M-01 is demonstrated through a demonstration act (Tranche A M-01</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> precedent) producing a demonstration report and evidence package. The</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> milestone is accepted only by a separate authority disposition.</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> </span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> # 11. Success Criteria (P-2)</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> ```text</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> SC-1  All work units ECOS-F:2:1..2:6 closed with records, passing</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a>       tests and dedicated results artefacts (IC-5 discipline applied</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>       at execution time).</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> SC-2  SQLite and PostgreSQL providers consume the Canonical Contract</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>       Register-derived generated artefacts without modification; no</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>       provider-specific contract variant exists.</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> SC-3  The full generated positive fixture corpus validates, persists,</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       retrieves and revalidates on every implemented provider; every</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>       negative fixture is rejected for its expected rule on every</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>       implemented provider.</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> SC-4  Cross-provider verdict agreement holds corpus-wide (E2-R1):</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>       provider outcomes agree with validator outcomes and with each</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>       other in outcome, error class and rule identity.</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> SC-5  CA-1 restart/re-read validation is executed and evidenced for</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>       each implemented provider.</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> SC-6  The regeneration gate remains passing throughout; no contract</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>       drift is identified.</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> SC-7  IC-1..IC-5 and CA-1 are discharged or explicitly routed with</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>       recorded destinations per §9 — nothing silently lapses.</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> SC-8  Build, vet and test verification pass; the certification</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>       framework passes across providers.</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> SC-9  The tranche record set (session log, work-unit records, results</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>       artefacts, milestone demonstration record) is complete in the</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>       ECOS-F history root.</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> ```</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> </span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> SC-1..SC-9 supersede the DECOR interim exit posture (DECOR §Exit</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> Expectations is marked superseded by this charter).</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> </span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> # 12. Risks</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> </span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> ```text</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> R-1  Provider parity gaps — SQLite/PostgreSQL behavioural differences</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>      (type affinity, transaction semantics, durability) may surface as</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>      verdict divergence. Mitigated by E2-R1 making divergence a</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>      detectable conformance breach and by the harness being the sole</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>      arbitration surface.</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> R-2  Contract-layer coupling — a provider may be tempted to reinterpret</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>      contract semantics. Mitigated by E2-R3 (contract freeze) and the</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>      generated contract layer remaining the sole validation authority</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a>      (ADR-0140 D-5 layer allocation).</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> R-3  Harness fidelity — a harness weaker than the certification</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>      framework would certify less than ECOS-F:1 proved. Mitigated by</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a>      deriving the harness from the same generated fixture corpus and</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a>      keeping the ECOS-F:1 certification checks running throughout.</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> R-4  Scope pressure toward excluded surfaces (discovery, relationships,</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a>      collections) — mitigated by E2-R4 standing boundaries.</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> R-5  Durability semantics divergence across providers — mitigated by</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>      CA-1 restart/re-read validation (ECOS-F:2:5) executed per</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>      provider.</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> ```</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> </span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> # 13. Record Locations</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> </span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> ```text</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> Charter:            ECOS-F/Tranche-2-Persistence-Portability-Provider-Validation/</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a>                     ECOS-F-2-charter.md (this file)</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> Commission:         ECOS-F/Tranche-2-Persistence-Portability-Provider-Validation/</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>                     ECOS-F-2-0-planning-and-charter-assembly-commission.md</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> Opening record:     ECOS-F/Tranche-2-Persistence-Portability-Provider-Validation/</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>                     TA-11-successor-tranche-opening-authority-determination.md</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> DECOR / open summary / session log:</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>                     same directory</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> Results artefacts:  .../Tranche-2-Persistence-Portability-Provider-Validation/results/</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> Working state:      .fugue/state/ecos/ (active-tranche.md, tranche-decor.md,</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>                     tranche-open-report.md, tranche-map.md)</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> Repository:         ~/dev/lattice (independent; no .fugue machinery)</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> ```</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> </span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> ## End Of ECOS-F:2 Charter</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-4668ca8fa462bedafdf8.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-2-Persistence-Portability-Provider-Validation/ECOS-F-2-charter.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-4668ca8fa462bedafdf8&quot;,
+  &quot;title&quot;: &quot;ECOS-F-2-charter.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-4668ca8fa462bedafdf8&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-4668ca8fa462bedafdf8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-4668ca8fa462bedafdf8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

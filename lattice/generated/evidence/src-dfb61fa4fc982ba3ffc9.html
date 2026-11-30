@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-8-9-d5-replay-realisation.md — Draft.">
+<title>ECOS-F-8-9-d5-replay-realisation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-dfb61fa4fc982ba3ffc9","title":"ECOS-F-8-9-d5-replay-realisation.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-dfb61fa4fc982ba3ffc9"],"source_passages":[{"source_id":"src-dfb61fa4fc982ba3ffc9","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-dfb61fa4fc982ba3ffc9","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-8-9-d5-replay-realisation.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>f248de2d647dad91660b30465fa85cc67227fa2df3724705de73c72f7e611043</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:8:9 D-5 — Replay Realisation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:8:9** — Understanding Realisation Activity.</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Commission: **AUTHORITY-ECOS-F-8-9-COMMISSION-01** (§5 D-5).</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Deliverable: **D-5** — Replay Realisation (RP-1..RP-6 and FM-1..FM-5</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; through executable replay capability; AC-8-9-7).</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Date: 2026-11-27.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; Status: **IMPLEMENTED — FAIL-CLOSED, TEST-DEMONSTRATED.**</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; **Discipline note.** This is an IMPLEMENTATION record — the first</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; code-writing work unit of ECOS-F:8; it supersedes the zero-code posture</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; of :8:2–:8:7, which was correct for those specification/integration</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; commissions. The consumed corpus (SP, V, PR, CS, RP, FM, B, IP, IX, BV,</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; INV) is consumed unchanged; Registry Revision 14 is preserved; no trust</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; state is persisted anywhere; every failure is typed and fail closed.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ## 1. What was realised</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> Executable implementation of the accepted deterministic replay baseline</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> (ECOS-F:8:5 D-1 §3/§6; R-1..R-6 as ratified) inside</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> `internal/understanding/replay.go`. Replay is the certification lens on</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> production, not a second production path: it re-executes production over</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> the pinned inputs, re-evaluates trust at the replay use point, and</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> compares the re-produced digest against the carried canonical production</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> digest. Governing principle, consumed verbatim: **replay reproduces</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> production; replay does not reproduce trust.**</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | Obligation | Realisation | Locator |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> |---|---|---|</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | RP-1 reproduces the artefact | re-execution reproduces the produced record (descriptive sequences) over pinned inputs; replay never mints | `internal/understanding/replay.go` L129–150 |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | RP-2 reproduces provenance | the re-produced candidate carries the admitted baseline chain unchanged — provenance reproduced, never rewritten (CR-5) | `internal/understanding/replay.go` L139–145 |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | RP-3 reproduces references | the reference set is re-carried and re-resolved (with RP-4) — same deterministic references, never re-minted | `internal/understanding/replay.go` L115–125 |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | RP-4 reuses Registry Seam resolution requirements | reference carriage resolves through the seam exactly as at use — no cached resolution, no persisted locator (D-4 surface) | `internal/understanding/replay.go` L115–125; `Resolver` D-4 |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | RP-5 re-executes Layer-B trust | Layer-B trust is re-evaluated fresh at the replay use point from the D-3 inputs reconstructed in the replay context | `internal/understanding/replay.go` L152–162 |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | RP-6 trust verdicts never replayed | no verdict is read from carriage, provenance or any prior evaluation; the fresh verdict is disposed of at post-use; the `ReplayReport` carries no verdict | `internal/understanding/replay.go` L59–63, L152–162 |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> ## 2. The four replay phases (P-1..P-4)</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> `Replay` (`internal/understanding/replay.go` L83–182) executes the four</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> consumed phases (:8:5 D-1 §6):</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | Phase | Behaviour | Locator |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> |---|---|---|</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> | **P-1 Pinning validation** | The pinned set is exactly the provenance carriage: replay pins present (refusal if absent — FM-1), canonical input digests present (FM-1), carriage-floor observability (FM-5, FF-9), every R-2 pinned input pinable (FM-1 — never approximated or substituted), reference carriage re-resolved through the Registry Seam (FM-1 on FF-4) | `internal/understanding/replay.go` L86–127 (pins L92–99; floor L100–103; unpinable L105–110; seam L115–125) |</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | **P-2 Re-execution** | The producer re-executes deterministically over the pinned inputs; no producer is an FM-1 refusal (no implicit provider); production failure is FM-1 (no fallback producer); provenance reproduced, never rewritten; re-produced digest computed | `internal/understanding/replay.go` L129–150 |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> | **P-3 Replay-time trust evaluation** | `EvaluateAtUse` re-evaluates Layer-B trust at the replay use point (RP-5); no trust verdict is replayed (RP-6); a refusal is typed, loud, fail closed (FF-10) and classifies FM-4 | `internal/understanding/replay.go` L152–162 (evaluation L157–160) |</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | **P-4 Comparison and evidence** | The re-produced digest is compared against the carried canonical production digest (INV-8-22); a mismatch is FM-2 — never retried, degraded or repaired; a completed replay yields the E-1 evidence item; no partial claim exists on any failure path (FM-3) | `internal/understanding/replay.go` L164–181 (comparison L169–174; evidence L176–180) |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ## 3. Pinned inputs — the nine R-2 keys</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> `pinnedInputKeys` (`internal/understanding/replay.go` L73–76) carries the</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> nine R-2 production-input keys (:8:0 D-7): knowledge state, perspective,</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> lens chain, reasoning goal, strategy, provider, provider version, model</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> version, context. Every replay-required input must be carried as</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> provenance or canonical digest — no unpinned ambient input exists</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> (INV-8-21). An input that cannot be pinned makes replay impossible by</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> construction: typed FM-1 refusal, never approximated or substituted</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> (R-6; INV-8-23).</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> `readPins` (`internal/understanding/replay.go` L186–236) reads the pinned</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> carriage into the typed `ProductionInput` (`internal/understanding/</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> provider.go` L42–50): each key must be present and a non-empty scalar</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> (L188–197); `lens-chain` must be a sequence of non-empty scalars (L224–234).</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> The typed input set is the complete production input surface — a producer</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> consumes exactly what the pins declare (`internal/understanding/</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> provider.go` L39–41).</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> Test evidence: `TestReplayUnpinableInputIsFM1` (`understanding_test.go`</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> L432–437 — a deleted required pin refuses FM-1);</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> `TestReplayNoPinsIsFM1` (L439–444 — absent pins refuse FM-1).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ## 4. FM-1..FM-5 — typed fail-closed failure classes</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> The const block (`internal/understanding/replay.go` L32–38) carries the</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> five consumed classes; `ErrReplayNeverRepaired` (L242) carries the FM-2</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> posture verbatim for evidence surfaces.</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | Class | Condition | Realised refusal path | Locator | Test evidence |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> |---|---|---|---|---|</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | FM-1 replay refusal | Unpinable/absent pinned input; absent digests; no producer; production failure; unresolvable reference carriage | P-1/P-2 typed ET-1 refusals, class FM-1 | `internal/understanding/replay.go` L92–99, L105–110, L120–122, L132–134, L136–138 | `TestReplayUnpinableInputIsFM1` L432–437; `TestReplayNoPinsIsFM1` L439–444; `TestReplayNoProducerIsFM1` L472–476; `TestReplayResolvesReferencesThroughSeam` L478–490 (unresolvable carriage → FM-1, L485–489) |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> | FM-2 replay mismatch | Re-produced digest diverges from the carried canonical production digest (INV-8-22) | P-4 typed ET-1, class FM-2 — never retried, never degraded, never self-repaired; the divergent run produces no valid evidence and no partial claim | `internal/understanding/replay.go` L169–174; posture var L238–242 | `TestReplayMismatchIsFM2` `understanding_test.go` L461–470 (a divergent producer refuses FM-2) |</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> | FM-3 replay incompleteness | The run terminates before the comparison phase with a lawful cause | A failed replay returns before P-4 with no claim and no partial evidence — the incomplete run never reaches comparison, so no partial determinism claim can exist | `internal/understanding/replay.go` L79–80, L126–181 structure (evidence appended only after P-4 completes, L180) | structural in every failure-path test above (evidence list empty on all refusals); happy path only in `TestReplayHappyPathDigestMatch` L409–430 |</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> | FM-4 trust-evaluation divergence | The replay-time trust lifecycle does not complete (refusal at the replay use point) | P-3 typed ET-1, class FM-4 — the run yields no valid determinism evidence; no verdict is persisted or propagated | `internal/understanding/replay.go` L157–160 | `TestReplayTrustRefusalIsFM4` `understanding_test.go` L453–459 (a `refused: true` compatibility input refuses FM-4) |</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> | FM-5 provenance incompleteness | The carriage floor is unanswerable at replay (INV-8-9; FF-9) | P-1 typed ET-1, class FM-5 via the observation-floor check — the chain is never rewritten to supply a missing answer | `internal/understanding/replay.go` L100–103; check `internal/understanding/boundary.go` L150–164 | `TestReplayProvenanceIncompletenessIsFM5` `understanding_test.go` L446–451 (empty Authority → FM-5) |</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> Every class is typed, loud, fail-closed and recorded nowhere — the</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> Conditions-Not-Records posture (OC-01B/CON-5) holds at the replay layer</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> exactly as at the consumed layers (:8:5 D-6 §5).</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> ## 5. `ReplayReport` — evidence without trust</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> `ReplayReport` (`internal/understanding/replay.go` L43–67) is the</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> completed replay&#39;s evidence-bearing report: identity (RP-1 — replay</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> produces the same identity, replay never mints), phases completed,</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> pinned inputs, carried and recomputed digests, the INV-8-22 comparison</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> outcome, the RP-5 marker `TrustReevaluatedAtReplayUsePoint` (a boolean</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> fact — **the verdict itself is never carried in the report**, L59–63) and</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> the E-1 evidence item. The report is a value consumed by the caller&#39;s use</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> frame; this package persists nothing — evidence, if persisted, enters</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> through admission itself (IP-5, L40–42).</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> **E-1 evidence on digest match.** A completed replay whose digests match</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> appends the replay-half evidence item via `ReplayEvidenceE1`</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> (`internal/understanding/replay.go` L176–180); demonstrated by</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> `TestReplayHappyPathDigestMatch` (`understanding_test.go` L409–430 —</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> digest match, four phases completed, trust re-evaluated marker true,</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> exactly one E-1 evidence item, identity reproduced).</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> </span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> **Resolver exercised in P-1 (RP-4).** Where a `Resolver` is supplied, the</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> reference carriage (source knowledge, evidence, lineage, understanding and</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> boundary references) re-resolves through the Registry Seam before P-1</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> completes (`internal/understanding/replay.go` L115–125); demonstrated by</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> `TestReplayResolvesReferencesThroughSeam` (`understanding_test.go`</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> L478–490 — replay with a seam resolver completes; an unresolvable</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> reference carriage is an FM-1 refusal).</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ## 6. Binding constraints honoured</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> - Registry Revision 14 preserved (additive in-14 only); no ADR or D-CON</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>   register edited; the settled corpus (RP-1..RP-6, R-1..R-6, FM-1..FM-5,</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>   DP-5-1..DP-5-5, INV-8-21..8-25) consumed unchanged — no replay</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>   definition altered.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> - Replay never amends the original record&#39;s provenance — no</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   repair-by-replay (CR-5; DP-5-4-e); the re-produced candidate carries</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>   the admitted baseline chain unchanged.</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> - No governance effect, no Engram conversion (INV-8-25); replay is an</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>   Understanding concern only.</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> - No trust state created, carried or persisted by the replay run (C-3;</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>   INV-8-26/8-28) — `ReplayReport` carries no verdict (RP-6).</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> - All failures typed, fail closed, conditions-never-records (FR-CAN-1;</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>   no new failure classes).</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> - No runtime, lifecycle, scheduling, stimulus, projection or RE-EVALUATE</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>   machinery (EX-2/EX-3/EX-4).</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> </span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> ## 7. Explicit non-claims</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> This record does not claim: any runtime replay machinery beyond the</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> deterministic comparison capability (no scheduling, no triggers, no</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> projection surfaces); any retry, degradation, tolerance band or</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> self-repair on mismatch; any partial determinism claim; any trust verdict</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> persisted, propagated or carried in evidence; any rewrite of provenance</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> to make re-execution succeed; any Engram conversion; any alteration of</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> replay, trust or provenance doctrine.</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> **Success condition (commission §5 D-5):** replay implements RP-1..RP-6</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> and demonstrates handling of FM-1..FM-5 (AC-8-9-7) — implemented and</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> test-demonstrated; final certification and validation remain with</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> ECOS-F:8:V-01 and the Authority disposition.</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> *End of D-5.*</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-dfb61fa4fc982ba3ffc9.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-Understanding-Services/ECOS-F-8-9-d5-replay-realisation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-dfb61fa4fc982ba3ffc9&quot;,
+  &quot;title&quot;: &quot;ECOS-F-8-9-d5-replay-realisation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-dfb61fa4fc982ba3ffc9&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-dfb61fa4fc982ba3ffc9&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-dfb61fa4fc982ba3ffc9&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

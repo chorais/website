@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-8-9-d7-provider-framework.md — Draft.">
+<title>ECOS-F-8-9-d7-provider-framework.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-eabd8aaccfe8a4a8d2e2","title":"ECOS-F-8-9-d7-provider-framework.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-eabd8aaccfe8a4a8d2e2"],"source_passages":[{"source_id":"src-eabd8aaccfe8a4a8d2e2","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-eabd8aaccfe8a4a8d2e2","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-8-9-d7-provider-framework.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>b13129b080e3a3f7f1dd4d32f648d552a31e622e1fc40507314b3b7097f91f6e</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:8:9 D-7 — Provider Framework</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:8:9** — Understanding Realisation Activity</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; (AUTHORITY-ECOS-F-8-9-COMMISSION-01 §5 D-7; UUC-5 → REAL-5; acceptance</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; criterion **AC-8-9-9**). Date: 2026-11-27.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Status: **IMPLEMENTED — REAL-5 REALISED; F9-FC6 RESOLVED WITHIN</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; ECOS-F:8.**</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; **IMPLEMENTATION record** — the first code-writing work unit of</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; ECOS-F:8; it supersedes the zero-code posture of :8:2–:8:7, which was</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; correct for those specification/integration commissions. The accepted</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; corpus is consumed closed and governing, unchanged. Register stays</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; **Revision 14** (additive in-14 only); no ADR or D-CON register edit;</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; Authority stays Text; no trust persistence. **B-1..B-5 are canonical**</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; per AUTHORITY-RC-8-6-1-DISPOSITION-01. Fail-closed throughout; no</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; authority-granting semantics. **Explicit restriction honoured**: provider</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> &gt; onboarding remains out of scope (commission §4); no onboarding, no</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> &gt; discovery, no negotiation exists in the framework. This is record</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> &gt; capability, not runtime capability (commission §4 clarification ruling).</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ## 1. What was realised</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> The provider framework — the provider interface model, provider</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> registration model and provider identity model of REAL-5 — realised in</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> `lattice/internal/understanding/provider.go`. The file&#39;s header scopes it</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> exactly as the commission does (provider.go L9–15):</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> &gt; The Understanding Provider Framework (REAL-5; AUTHORITY-ECOS-F-8-9-</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> &gt; COMMISSION-01 D-7): the provider interface model, provider registration</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> &gt; model and provider identity model — the framework only. Provider</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> &gt; onboarding remains out of scope (commission §4 explicit restriction):</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> &gt; the framework supports provider-independence evidence generation (M6-9</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> &gt; equivalence support; E-5) and disposes the F9-FC6 unowned-provider-</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> &gt; framework concern within ECOS-F:8.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> **F9-FC6 resolution.** F9-FC6 — the provider-framework concern carried</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> from ECOS-F:9 forecasting — is resolved **within ECOS-F:8** by this</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> deliverable: the framework is owned, realised and demonstrated here, so</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> the forecasting programme no longer carries an unowned provider-framework</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> concern. This is exactly the commission&#39;s D-7 mandate (&quot;Implementation of</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> REAL-5. Shall resolve F9-FC6 within ECOS-F:8.&quot;, commission §5 D-7).</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> ## 2. Provider identity model (`ProviderIdentity`)</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | Element | Realisation | Locator |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> |---|---|---|</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | Identity type | `ProviderIdentity{Provider, ProviderVer, ModelVersion}` — the three pinned provider coordinates carried in replay pins (R-2; :8:0 D-7). Identity is **declared data**; it is never discovered, negotiated or minted | `provider.go` L21–25 |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | Completeness | `Complete()` — all three coordinates non-empty; an incomplete identity cannot pin replay inputs (FM-1 posture: an unpinable required input fails closed typed) | `provider.go` L30–32 |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | Registry key | `Key()` — canonical rendering `provider@providerVer/modelVersion` | `provider.go` L35–37 |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> ## 3. Pinned production input (`ProductionInput`) — the nine R-2 pins</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> `ProductionInput` (provider.go L42–50) carries every replay-required</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> input the producer consumes. &quot;No unpinned ambient input exists</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> (INV-8-21): a producer consumes exactly what the pins declare&quot;</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> (provider.go L40–41). The nine R-2 pins map into the typed struct as</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> follows:</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | R-2 pin (pinned input key) | Struct field | Locator |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> |---|---|---|</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> | knowledge-state | `KnowledgeState string` | `provider.go` L43 |</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> | perspective | `Perspective string` | `provider.go` L44 |</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> | lens-chain | `LensChain []string` (in order) | `provider.go` L45 |</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | reasoning-goal | `ReasoningGoal string` | `provider.go` L46 |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> | strategy | `Strategy string` | `provider.go` L47 |</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> | provider / provider-version / model-version | `Provider ProviderIdentity` (the three identity coordinates subsumed as one typed field) | `provider.go` L48 |</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> | context | `Context string` | `provider.go` L49 |</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> The same nine keys are enforced at replay P-1 pinning validation</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> (`pinnedInputKeys`, replay.go L73–76; INV-8-21), so the framework&#39;s input</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> model and the replay floor are one set, not two.</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> `ProductionOutput` (provider.go L56–60) is the deterministic production</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> result — Results, Candidates, Signals: descriptive content only, never</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> governance (B-2/B-3 posture; the descriptive-content block of ECOS-F:8:1</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> D-1 §3, consumed).</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ## 4. Provider interface model (`Producer`)</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> ```go</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> type Producer interface {</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>     Identity() ProviderIdentity</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>     Produce(in ProductionInput) (ProductionOutput, error)</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> }</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> ```</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> (provider.go L70–77.) Determinism is the binding posture, verbatim</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> (provider.go L66–69): &quot;Produce must be deterministic: the same</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> ProductionInput yields the same ProductionOutput — replay equivalence</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> (RP-1..RP-3) depends on it, and a non-deterministic producer is a replay</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> mismatch (**FM-2**), never a fallback opportunity.&quot; Production failure is</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> fail closed typed; there is **no fallback producer** (provider.go L74–75;</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> enforced at replay P-2, replay.go L132–138). The framework consumes the</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> interface, never any provider-specific machinery (CP4-C6; R-3 provider</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> stability; INV-8-24 — provider.go L65–66).</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> ## 5. Provider registration model (`Registry`)</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> `Registry` (provider.go L86–88) is an immutable-by-discipline registry of</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> registered producers keyed by declared provider identity. Its refusal</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> discipline, verbatim (provider.go L81–84): &quot;the registry performs **no</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> onboarding, no discovery, no external loading and no negotiation**; it</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> refuses duplicates fail closed (identity conflicts are never silently</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> resolved) and refuses incomplete identities (an incomplete identity</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> cannot pin replay inputs).&quot;</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> | Operation | Behaviour | Refusals (all ET-1, fail closed; nothing registered on denial) | Locator |</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> |---|---|---|---|</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> | `Register(p Producer)` | registers under the declared identity | nil producer (L101); incomplete identity (L104–106); duplicate identity (L108–110) | `provider.go` L99–113 |</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> | `Lookup(id ProviderIdentity)` | resolves by declared identity | unregistered provider — no implicit provider exists (L121) | `provider.go` L118–124 |</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> | `Registered()` | lists registered identity keys **in sorted order** — deterministic, evidence-surface support for M6-9 equivalence generation | — | `provider.go` L128–135 |</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> Duplicate refusal text (provider.go L109): &quot;duplicate provider identity:</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> &lt;key&gt; — identity conflicts are never silently resolved&quot; — ET-1, the</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> certified taxonomy, consumed not reclassified.</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ## 6. REAL-5 realisation map</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> | REAL-5 obligation (commission §4 UUC-5) | Realisation | Locator |</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> |---|---|---|</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> | provider interface model | `Producer` — deterministic, fail-closed, no-fallback | `provider.go` L70–77 |</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> | provider registration model | `Registry` / `Register` / `Lookup` / `Registered` | `provider.go` L86–135 |</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> | provider identity model | `ProviderIdentity` — three pinned coordinates, declared data | `provider.go` L21–37 |</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> | provider-independence evidence support | E-5 builder consumes per-provider digest outcomes; `Registered()` deterministic listing supports equivalence-generation evidence surfaces | `evidence.go` L179–202 (`ProviderEvidenceE5`); `provider.go` L126–127 |</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | M6-9 equivalence support | Replay equivalence rests on producer determinism (RP-1..RP-3); E-5 evidences ride-independence (identical digests across provider rides; INV-8-24; M6-9 continuity) | `provider.go` L66–69; `evidence.go` L179–202; `replay.go` L83–182 |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> ## 7. Scope ruling (commission §4, honoured exactly)</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> The framework realises **record capability**, not runtime capability:</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> what is in scope is the recorded capability to declare, register, look up</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> and evidence providers against the pinned input model. What is out of</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> scope — and absent from the code by construction — is provider</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> **onboarding** (commission §4 explicit restriction), provider</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> **discovery** (identity is never discovered — provider.go L19–20), and</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> **negotiation** (provider.go L82–83). No external loading path exists in</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> the package.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> ## 8. Behavioural demonstration (test evidence)</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> | Demonstration | Test | Locator |</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> |---|---|---|</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> | Register succeeds; duplicate identity refused ET-1; lookup resolves; unregistered lookup refused; `Registered()` yields the sorted key `test-provider@1.0.0/1.0.0`; incomplete identity refused | `TestProviderRegistryRegisterLookupDuplicate` | `understanding_test.go` L571–593 |</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> | Deterministic producer over pinned inputs — replay digest match (the determinism E-5 and M6-9 rest on) | `TestReplayHappyPathDigestMatch` | `understanding_test.go` L409–431 |</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> | No-producer refusal is FM-1 (no implicit provider exists) | `TestReplayNoProducerIsFM1` | `understanding_test.go` L472–476 |</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> | E-5 provider-independence evidence assembled in the live demonstration | `evidencePackage` — filesystem-ride vs replay-ride digests | `cmd/understanding/main.go` L286–294 |</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> Package test suite: `go test ./internal/understanding/` → `ok`</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> (run 2026-11-27).</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> ## 9. Explicit non-claims</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> - No provider onboarding, discovery, negotiation or runtime capability is</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>   delivered or claimed; the commission&#39;s explicit restriction stands.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> - No M6-9 certification is claimed: the framework *supports* M6-9</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>   equivalence obligations (AC-8-9-9); certification finality remains</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>   reserved to ECOS-F:8:V-01 independent validation and Authority</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>   acceptance.</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> - No new failure class, no new pipeline stage, no Registry Architecture</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>   amendment: all refusals are ET-1/ET-2/FM-classified through the</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>   certified taxonomy, consumed unchanged.</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> - Evidence produced through this framework is conditions, not records;</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>   evidence, if persisted, enters through admission itself (IP-5).</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> </span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> *End of D-7.*</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-eabd8aaccfe8a4a8d2e2.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-Understanding-Services/ECOS-F-8-9-d7-provider-framework.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-eabd8aaccfe8a4a8d2e2&quot;,
+  &quot;title&quot;: &quot;ECOS-F-8-9-d7-provider-framework.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-eabd8aaccfe8a4a8d2e2&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-eabd8aaccfe8a4a8d2e2&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-eabd8aaccfe8a4a8d2e2&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

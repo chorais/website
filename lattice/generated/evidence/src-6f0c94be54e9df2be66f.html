@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-8-8-d3-understanding-implementation-assessment.md — Draft.">
+<title>ECOS-F-8-8-d3-understanding-implementation-assessment.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-6f0c94be54e9df2be66f","title":"ECOS-F-8-8-d3-understanding-implementation-assessment.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-6f0c94be54e9df2be66f"],"source_passages":[{"source_id":"src-6f0c94be54e9df2be66f","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-6f0c94be54e9df2be66f","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-8-8-d3-understanding-implementation-assessment.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>67b1b4261233c3c1eec3777e9a341851dc093e24af448671fe37169cf561d953</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:8:8 — D-3 Understanding Implementation Assessment</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:8:8** — Specification Sufficiency &amp; Realisation</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Readiness Review (review commission). Commission:</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; **AUTHORITY-ECOS-F-8-8-COMMISSION-01** (verbatim at this directory:</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; `ECOS-F-8-8-commission-authority-act.md`). Date: 2026-11-27.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt;</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; **REVIEW COMMISSION — REVIEW ONLY.** This deliverable performs</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; assessment only: it implements no runtime machinery and no</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; Understanding capability; it alters no replay, trust or provenance</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; doctrine, no Registry Architecture, no accepted ECOS-F:8 output, no</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; ADR and no D-CON register (commission §6). Settled authority</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; positions are consumed by citation, never reinterpreted. Any</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; constitutional ambiguity encountered is routed, not resolved.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; This assessment evaluates — against verified repository ground</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; truth — whether the Understanding Artefact exists as realised</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> &gt; capability within the certified estate (commission §5 D-3). It</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> &gt; catalogues unrealised capability (commission AC-8-8-3 support) but</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> &gt; assigns no ownership (AC-8-8-4 belongs to D-4 of the commission,</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> &gt; outside this review&#39;s four-file mandate).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ---</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ## 1. Verdict</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> **NO — the Understanding Artefact does not exist as realised</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> capability within the certified estate.** The estate is</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> specification-complete (D-1) and sits over a certified, realised</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> Registry Architecture substrate, but no runtime capability</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> instantiates the Understanding Artefact anywhere in the certified</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> estate. Every element of the Understanding pipeline is Specified</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> only. Evidence follows.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ## 2. Repository-truth basis</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> Verified read-only 2026-11-27 against the Lattice repository at</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> `/Users/calum.shaw-mackay/dev/lattice`:</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> - HEAD = `68f3ae6` — &quot;Preserve accepted REGISTRY-ARCHITECTURE</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>   realisation state (Lattice, PL-1..PL-5)&quot; — the preservation commit</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>   from REGISTRY-ARCHITECTURE closure; working tree clean.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> - ECOS-F:8 amended zero code files</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   (AUTHORITY-ECOS-F-8-CONSUMPTION-WAVE-REVIEW-01 RF-8; :8:6 review</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>   §5). Lattice therefore remains byte-for-byte the certified estate</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>   ECOS-F:8&#39;s specifications designate as their consumption surface.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - Register baseline: `contracts/register.yaml` revision 14; generated</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>   contract layer `internal/contract/gen/latticecontracts_gen.go`</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   header: &quot;generated … from the Canonical Contract Register revision</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   14 (2026-11-26)&quot;.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> ## 3. What exists in the certified estate (substrate, not Understanding capability)</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | Certified machinery | Location | Relevance to Understanding |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> |---|---|---|</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | Registry Seam (resolve/arbitrate, revision reporting) | `internal/registryseam/seam.go` (`Seam.Resolve`, `Seam.Arbitrate`, `Revision()`) | Realised resolution substrate (:8:7 D-1 designates it); never invoked for an `ecos/understanding` target |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | Admission pipeline | `internal/store/admission/admission.go` | Realised admission substrate (:8:3 D-1 maps onto it); no understanding-class admission has occurred |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | Provenance chains (PR-1..PR-6 per ADR-0157, cited in generated-contract header) | `internal/provenance/chain.go` | Realised carriage substrate (:8:4 D-2 specifies onto it); no Understanding Artefact carries a chain |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | Trust gate | `internal/authoritytrust/gate.go` | Realised Layer-B consumption substrate (:8:7 D-2 specifies onto it); never exercised against an Understanding Artefact |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | Discovery (candidate sets; visibility gate per candidate) | `internal/discovery/` (`discovery.go` builds `candidates []store.RecordRef`) | Realised candidate-set producer (:8:2 specifies consumption of its output shape); produces no Understanding Events |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> | Contract/validator estate (Register Revision 14, 42 classes) | `internal/contract/gen/latticecontracts_gen.go`; `internal/certify/` | Realised schema/certification substrate; contains no Understanding Artefact class |</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ## 4. What does not exist (verified absences)</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 1. **`ecos/understanding` namespace — absent.** Zero occurrences in</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>    any Go source file (grep verified). The Understanding Artefact&#39;s</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>    fixed namespace (SP-2; :8:1 D-1 §4) has no code referent.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 2. **UnderstandingArtefact type — absent.** No type, constructor,</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>    validator path or store binding instantiates the :8:1 D-1</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>    record-class specification.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 3. **Understanding Event production — absent.** Nothing in the</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>    certified estate produces an Understanding Event output record</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>    (SP-1). No Understanding production machinery exists anywhere.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 4. **Understanding-Artefact persistence — absent.** No store</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>    provider path persists a record of the specified class.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> 5. **Understanding replay — absent.** No replay machinery for</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>    Understanding Events exists; the token &quot;replay&quot; appears in Go</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>    source only as an incidental comment in the generated-contract</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>    file. The :8:5 replay model is specification only.</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 6. **Engram-side understanding capability — absent.** No Engram-side</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>    consumption of Understanding output exists. The only</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>    Understanding-adjacent code in lattice is *boundary language*:</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>    `internal/behaviour/collection.go` records that &quot;Understanding</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>    Events and other Collections are never members&quot; and rejects them</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>    as member classes (ADR-0125) — an enforced exclusion, not a</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>    capability.</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> ## 5. The one Understanding-adjacent surface — and why it is not ECOS realisation</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> </span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> The certified estate does contain `FA-UNDERSTANDING-EVENT`:</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> generated contract type, validator paths and test fixtures</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> (`internal/contract/gen/latticecontracts_gen.go` lines ~205–231,</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ~989–990; `tests/operational_validation_test.go` `buildUnderstandingEvent`;</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> `tests/fixtures/generated/fa-understanding-event-*.yaml`), derived</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> from the `contracts/families/fa-knowledge.yaml` / post-ratification-fabric</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> register families. For precision:</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - It is a **post-ratification-fabric class of the demonstration</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   estate** (fabric-era register families; introduced at commit</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   `8cbf76a`, &quot;Up to tranche ECOS-F:6:4&quot;), exercised only as schema</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   fixtures in validator and layering tests.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> - The register family notes themselves record Understanding as a</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   **standing pause / deferred surface** (TA-01 D-7 exclusion: &quot;the</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   Understanding surface is a standing pause&quot;; &quot;deferred —</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   Perspectives are exercised through Understanding Events&quot;).</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> - It is **not** the ECOS-F:8 Understanding Artefact: different class,</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   different identity space (no `ecos/understanding` namespace), no</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   admission path, no provenance carriage, no seam resolution, no</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   replay, no Engram-boundary posture. ALPHA-DEMO / DEMO-ALIGNMENT are</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   HISTORICAL (MISSION ACHIEVED) demonstration programmes —</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   demonstration capability, not certified ECOS realisation.</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> - Enum values such as &quot;Understanding Review&quot; and advertised capability</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   &quot;Understanding&quot; in the fabric governance records are demonstration</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   vocabulary, not execution paths for the ECOS-F:8 estate.</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> Conclusion: no code surface in the certified estate instantiates,</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> exercises or could be mistaken for the accepted ECOS-F:8</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> Understanding capability.</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> ## 6. Q3 — can the Understanding Artefact be instantiated?</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> | Commission Q3 operation | Answer | Basis |</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> |---|---|---|</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> | Create artefacts | **NO** | No production machinery exists (§4.3); SP-1 record class has no code referent |</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> | Persist artefacts | **NO** | No store path for the specified class (§4.4) |</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | Admit artefacts | **NO (specified, unexercised)** | Admission substrate realised, but the :8:3 D-1 §5 path for `ecos/understanding/&lt;name&gt;@&lt;version&gt;` has never been executed; executing it is realisation work this review performs not |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> | Inspect artefacts | **NO** | No instance exists to inspect; no inspection surface specified-executed |</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> | Replay artefacts | **NO (specified, unexercised)** | No replay machinery for Understanding Events (§4.5); replay-input carriage shape routed under CR-3 for demonstration-stage evaluation |</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> | Consume artefacts | **NO (specified, unexercised)** | Candidate-set consumption (CS-1..CS-10) and Engram-side hand-off (IP-1..IP-6) are specified contracts over realised producers, with no Understanding consumer runtime |</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> </span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> ## 7. Unrealised Understanding capability — catalogue (AC-8-8-3 support)</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> Definitive catalogue of Unrealised Understanding Capability (the</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> realisation gap between D-1&#39;s complete specification estate and the</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> verified ground truth):</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 1. Understanding Event production (SP-1 class instantiation).</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 2. Understanding Artefact persistence and store binding.</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 3. Admission-path exercise: first `ecos/understanding/&lt;name&gt;@&lt;version&gt;`</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>    admission through the realised pipeline (V-1..V-9, CR-9 live</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>    classification).</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 4. Typed-reference live issuance and Registry-Seam live resolution for</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>    the understanding namespace (FF-4 posture exercised).</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 5. Provenance carriage exercise: first PR-1..PR-6 chain carried on an</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>    Understanding Artefact under CR-5 monotonicity and FF-9.</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 6. Layer-B trust consumption exercise at use-time for an Understanding</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>    Artefact (never cached/propagated/persisted).</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 7. Discovery candidate-set consumption exercise (CS-1..CS-10 live).</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 8. Deterministic replay execution (RP-1..RP-6) with E-1..E-5 evidence</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>    capture; demonstration-stage resolution of the CR-3-routed</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>    replay-input carriage-shape item.</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 9. Engram-boundary demonstration (IP-1..IP-6 permitted space, IX-1..IX-8</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>    prohibited space, BV-1..BV-12 catalogue) with EB-1..EB-8 evidence</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>    capture; disposition of RC-8-6-1 labelling divergence before/during</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>    demonstration (routed; not resolved here).</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 10. Invariant execution: INV-8-1..INV-8-29 evaluated against live</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>     Understanding Artefact instances.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 11. Certification assembly: M6-4/5/6/8 final attainment from accepted</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>     preparatory evidence; M6-10 both halves (E-1..E-5 + EB-1..EB-8)</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>     certified; CP4-C1..CP4-C8 floor re-demonstration; three-provider</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>     equivalence (M6-9) preserved.</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> Ownership of this catalogue (ECOS-F:8 vs ECOS-F:9 vs another</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> Authority-directed stream) is commission AC-8-8-4 / D-4 territory and</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> is expressly not determined by this deliverable.</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> </span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> ## 8. Acceptance-criteria mapping</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> | Criterion | Status | Evidence |</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> |---|---|---|</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> | AC-8-8-2 (support) — realisation state ground-truthed | SUPPORTED | §3 substrate inventory, §4 verified absences, §5 FA-UNDERSTANDING-EVENT characterisation, §6 Q3 table |</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> | AC-8-8-3 (support) — implementation obligations catalogued | SUPPORTED | §7 catalogue of Unrealised Understanding Capability (11 items), evidence-cited |</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> | C-2 — No accepted determination altered | SATISFIED | Repository inspected read-only; routed concerns (CR-3 carriage item; RC-8-6-1) cited as routed, not resolved |</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> | C-6 — No implementation work performed | SATISFIED | Zero writes outside the four commissioned deliverables; zero lattice writes; no runtime machinery constructed |</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> </span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> *End of D-3.*</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-6f0c94be54e9df2be66f.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-Understanding-Services/ECOS-F-8-8-d3-understanding-implementation-assessment.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-6f0c94be54e9df2be66f&quot;,
+  &quot;title&quot;: &quot;ECOS-F-8-8-d3-understanding-implementation-assessment.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-6f0c94be54e9df2be66f&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-6f0c94be54e9df2be66f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-6f0c94be54e9df2be66f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

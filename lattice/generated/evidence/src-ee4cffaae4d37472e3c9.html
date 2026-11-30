@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0119-relationship-vocabulary.md — Ratified.">
+<title>ADR-0119-relationship-vocabulary.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-ee4cffaae4d37472e3c9","title":"ADR-0119-relationship-vocabulary.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-ee4cffaae4d37472e3c9"],"source_passages":[{"source_id":"src-ee4cffaae4d37472e3c9","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-ee4cffaae4d37472e3c9","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0119-relationship-vocabulary.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>b9eb409386a50df84172cfe2d47a1843bc25effdf70befca16b06b9effa3f6fa</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> ADR-0119</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> Relationship Vocabulary</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Status: Ratified</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a>  Date: 2026-11-11</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Category: Knowledge Fabric Architecture — Relationship Vocabulary</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Depends On: ADR-0115 (Knowledge Ontology and Stewardship Foundations); ADR-0116 (Knowledge Assertion Model); ADR-0117 (Fact Status and Behaviour Profiles); ADR-0118 (Relationship Model)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Blocks: None (authorises CAND-0121, CAND-0122, CAND-0126, CAND-0128, CAND-0130, CAND-0137)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Source Candidate: .fugue/work/adr-candidates/CAND-0120-relationship-vocabulary.md</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Ratification: ECOS-F Architecture Authority Disposition — ACCEPTED (2026-11-11)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Numbering: Promoted as ADR-0119 under ratification-order corpus numbering; candidate/corpus offset accepted (see Numbering Note)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Evidence basis (by reference):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>     - ECOS-F ADR-0119 Authority Disposition (ECOS-F Architecture Authority, 2026-11-11) — ratifying act; disposition ACCEPTED; RATIFIED; promotion authorised as ADR-0119; numbering policy reaffirmed (CAND-0120 → ADR-0119 accepted and intentional)</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - `.fugue/work/adr-candidates/CAND-0120-relationship-vocabulary-quality-review.md` (quality assessment: 49/50 PASS; DR-01 PASS; no anti-pattern instances AP-01…AP-10; no Critical/Major findings; Minor F-1 remediated during authoring before review close; Observations O-1/O-2/O-3 successor-facing)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - `.fugue/work/adr-candidates/CAND-0120-relationship-vocabulary-readiness-determination.md` (readiness determination: READY; Path A; Category C; all determination questions D-01…D-10 satisfied; disposition recommendation Recommend Ratification)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - `docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md` (ratified root; refined, not redefined — RegistryHub canonical-definition ownership and the Governance/Synaptic stewardship split consumed by Determination 4)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - `docs/adr/ADR-0116-knowledge-assertion-model.md` (ratified; refined, not redefined — Assertion canonicality and evidence-as-relationship preserved; vocabulary was an ADR-0116 non-goal, resolved here)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - `docs/adr/ADR-0117-fact-status-and-behaviour-profiles.md` (ratified; refined, not redefined — confidence boundary classes and challenge discipline preserved; `supersedes`/`refines` vocabulary aligned to status-evolution event classes)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `docs/adr/ADR-0118-relationship-model.md` (ratified; refined, not redefined — Non-Goals routing of vocabulary values, layered model, vocabulary governance and naming authority fully consumed; all four immutable constraints respected by construction)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `.fugue/work/adr-candidates/CAND-0119-relationship-model-readiness-determination.md` (Output 6 Successor Guidance to CAND-0120: Vocabulary Ownership; Acceptance-State Semantics; Relationship Type Governance; Supersession Vocabulary Alignment — all four consumed)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `.fugue/work/adr-extraction/ECOS-F-01-adr-candidate-register.md` … `ECOS-F-05-architectural-understanding-review.md` (reviewed extraction package; open-area routing honoured — A.3 resolved here; F8-OQ4 remains Open and routed to CAND-0128; naming-authority deferral resolved here)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/synaptic-model.md` (F:3 — §9 Relationship Vocabulary three-layer model and supplier list; A.3 Vocabulary Governance open questions, all resolved; §10 discovery and classification discipline; §16 Perspective contribution; F3-D8, F3-D9)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/distributed-fabric-model.md` (F:10.7 — Contradiction Relationship Model; candidate epistemic types elevated to ratified core vocabulary)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-foundations.md` (F:2.8, F:2.11)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md` (F:1 §10 — asserted vs emergent relationship origins)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/perspective-model.md` (F:4.2, F:4.10, F:4.12, F:4.15 — lens vocabulary as interpretation-layer configuration)</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/collection-model.md` (F8-OQ4 — collection relationship vocabulary unresolved; routed to CAND-0128)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>     - ECOS-F ADR Authoring Commission — CAND-0120 Relationship Vocabulary and CAND-0120 Authorisation Guidance (architect direction, 2026-11-11) — authoring direction for the seven determinations, constraints 1–4 and AC-01…AC-10 acceptance criteria</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> The listed references constitute the evidence basis.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> Numbering Note (authority-recorded): the numbering policy established at</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> ADR-0116 ratification is reaffirmed — corpus numbers follow ratification</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> order, not candidate-reservation order. CAND-0120 is promoted as ADR-0119,</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> accepting the continuing candidate/corpus offset. The optional-track</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> candidate CAND-0116 (Declaration, Storage and Execution Independence — not</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> yet drafted) retains no reserved corpus identifier and shall receive the next</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> available corpus identifier at the time of its ratification. Candidate</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> numbers are working reservations per the reviewed backlog numbering</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> discipline (ECOS-F-04, note 5).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ## Status</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> **Ratified** — Accepted by the ECOS-F Architecture Authority on 2026-11-11</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> (Disposition Outcome: ACCEPTED; ADR Status: RATIFIED; Promotion Status:</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> AUTHORISED as ADR-0119; Effective Date: 2026-11-11). Promoted from</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> `.fugue/work/adr-candidates/CAND-0120-relationship-vocabulary.md` per the</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> promotion authorisation. The Minor quality-review finding (F-1) was</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> remediated during authoring; no promotion-time editorial applications of</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> architectural substance were outstanding.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> This ADR refines ADR-0115, ADR-0116, ADR-0117 and ADR-0118 and must not</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> redefine their ratified ontology, terminology, stewardship boundaries,</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> confidence semantics or relationship semantics. Successor ADRs (CAND-0121,</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> CAND-0122, CAND-0126, CAND-0128, CAND-0130, CAND-0137) refine this ADR&#39;s</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> vocabulary semantics and must not redefine them without an explicit amendment</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> to this record. Vocabulary governance questions A.1–A.7 of the Synaptic</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> Addendum A.3 are resolved within this ADR at architectural grade; per-type</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> governance policy mechanics remain routed to CAND-0126.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ## Context</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> The Knowledge Fabric&#39;s connective model is now ratified:</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ```text</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> ADR-0115   Knowledge Ontology and Stewardship Foundations</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ADR-0116   Knowledge Assertion Model</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> ADR-0117   Fact Status and Behaviour Profiles</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> ADR-0118   Relationship Model</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ```</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ADR-0118 establishes what Relationships **are**: independent first-class</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> fabric artefacts owned by Synaptic, with ratified lifecycle, confidence,</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> strength, contradiction, decay and Relationship Acceptance State semantics,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> and a promotion pipeline that crosses the Lattice/Synaptic boundary exactly</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> once. ADR-0118 explicitly routes the remaining question — what Relationships</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> **mean** — to this ADR: vocabulary values, the layered vocabulary model,</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> vocabulary governance and naming authority are recorded as Non-Goals of</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> ADR-0118.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> The Synaptic Shared Understanding supplies the ratified substrate:</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> - **Layering (F:3 §9, settled per ECOS-F-01):** the vocabulary is organised</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   into Core, Extended and Emergent layers. Core types are built in; Extended</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   types are domain-specific and &quot;**may be supplied by: Collections,</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   Perspectives, Governance, Plugins**&quot;; Emergent types are AI-discovered and</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   &quot;**enter as candidates requiring classification and acceptance**&quot;.</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> - **Epistemic types (F:10.7):** a candidate set of epistemic relationship</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   types — Contradicts, Challenges, Supports, Corroborates, Supersedes,</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   Refines, Derived From — with settled definitions, under the principle</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   &quot;**Contradictions are relationships. Contradictions are not deletion</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>   events.**&quot;</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> - **Origin discipline (F:1 §10, F3-D9):** relationships are either asserted</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   (explicitly stated) or emergent (arising through Synaptic correlation);</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   discovery and classification are distinct acts; human escalation applies</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   where classification is insufficient.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - **Perspective participation (F3-D8, F:3 §16):** Perspectives contribute</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   Vocabulary, Relationship Preference, Relationship Weighting and</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   Classification Context — shaping interpretation without owning</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   relationships.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> - **Unresolved governance (A.3):** seven open questions — whether Synaptic,</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   Perspectives, Collections or Plugins may introduce verbs; how duplicate and</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   synonymous verbs are reconciled; how verb governance is performed. The</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   ECOS-F-01 register records these as Open and routed to this ADR.</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> - **Unresolved naming (ECOS-F-01 CAND-0120 entry):** naming authority rules</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   were explicitly deferred to authoring; source material uses lowercase verb</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   forms (F:3 §9) and title-case forms (F:10.7) without a ratified convention.</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> </span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> What the fabric lacks is a ratified vocabulary: no canonical type set, no</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> registry governance model, no naming convention, and no defined path by which</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> new relationship meanings may be introduced, classified, accepted, promoted</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> or deprecated. Without this, every consumer of relationships — traversal,</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> discovery, understanding, governance — must interpret unbounded, unregulated</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> type strings, and the epistemic distinctions ADR-0118 depends upon (evidence,</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> review, contradiction) remain informal.</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ## Problem Statement</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> The Knowledge Fabric possesses a ratified Relationship Model but no ratified</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> Relationship Vocabulary. Consequently:</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 1. There is no canonical set of relationship types, so consumers cannot</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>    interpret relationship semantics uniformly across the fabric.</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 2. The epistemic distinctions required by ADR-0118 and ADR-0117 — supports,</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>    corroborates, contradicts, challenges, supersedes, refines — exist only as</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>    source-material candidates, not ratified architecture.</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 3. The three-layer vocabulary model is settled in Shared Understanding but</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>    not ratified into the architecture, leaving the supply path for new</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>    relationship meanings undefined.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 4. Vocabulary governance is unresolved (A.3): it is unknown who may introduce</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>    types, who accepts them, how duplicates and synonyms are reconciled, and</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>    where canonical definitions live.</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 5. No naming convention or naming authority exists, so the same meaning may</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>    appear under competing spellings and competing type values may silently</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>    diverge.</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 6. The boundary between vocabulary and interpretation is undrawn: without it,</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>    perspective-supplied vocabulary could drift into relationship ownership,</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>    contrary to ADR-0118 and F3-D8.</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> The problem is therefore not how relationships are represented or stored —</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> that is CAND-0121 — but **how the fabric governs meaning between knowledge**.</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> ## Decision Drivers</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> - **DD-1 — ADR-0118 immutable constraints.** Relationships are independent</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>   first-class artefacts; contradiction flows to evidence and review, never</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>   demotion; Relationship Confidence never directly alters Fact Status;</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>   relationships evolve while Assertions remain unchanged. Vocabulary must</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   preserve all four by construction.</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> - **DD-2 — Settled layering model.** F:3 §9&#39;s Core/Extended/Emergent layers</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>   are accepted per the ECOS-F-01 register and require ratification, not</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>   reinvention.</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> - **DD-3 — A.3 resolution obligation.** All seven vocabulary governance</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>   questions resolve within this ADR at architectural grade.</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> - **DD-4 — Stewardship alignment.** RegistryHub owns canonical definitions</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>   (ADR-0115); Synaptic stewards relationships and classification (F3-D9);</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>   Governance determines acceptance (ADR-0115). Vocabulary governance must</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>   respect all three.</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> - **DD-5 — Epistemic fidelity.** The F:10.7 epistemic set and its definitions</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>   are the authoritative source for the core epistemic types.</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> - **DD-6 — Perspective boundary.** F3-D8 permits perspectives to contribute</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>   vocabulary and interpretation context; nothing in vocabulary may transfer</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>   relationship ownership to perspectives (F:4.10, F:4.12 place vocabulary in</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>   lens configuration, the interpretation layer).</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> - **DD-7 — Collection boundary.** F8-OQ4 (standard relationship vocabulary</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>   for Collections) is Open and routed to CAND-0128; this ADR may fix only the</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>   supply channel, not the values.</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> - **DD-8 — Concept-grade consumption.** Per ECOS-F-04 sequencing note 1,</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>   governance mechanisms (CAND-0126) are consumed at concept grade only;</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>   per-type policy detail is out of scope.</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> - **DD-9 — Naming authority.** Explicitly deferred to this authoring; must be</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>   resolved, not left open.</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> ## Options Considered</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> **OC-1 — Flat vocabulary.** One undifferentiated set of types, all supplied</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> equally by any actor. Rejected: it erases the settled layer distinction, gives</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> built-in and domain types equal standing, and provides no governance path —</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> contrary to F:3 §9 and DD-2.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> **OC-2 — Layered vocabulary with registry governance (selected).** Three</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> layers (Core, Extended, Emergent) with a canonical vocabulary registry</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> stewarded by RegistryHub, classification by Synaptic, acceptance by</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> Governance, and defined supplier channels. Consistent with every source.</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> **OC-3 — Perspective-owned vocabularies.** Each Perspective maintains its own</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> vocabulary with no canonical registry; interpretation resolves types locally.</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> Rejected: perspectives are interpretation-layer configuration (F:4.12), not</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> owners; local vocabularies would fragment the fabric and contradict F3-D8&#39;s</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> contribution model and ADR-0118&#39;s ownership settlement.</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> **OC-4 — Closed fixed vocabulary.** The canonical set is complete and</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> immutable; no extension path. Rejected: contradicts the Emergent layer, F3-D9</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> (discovery is a ratified Synaptic capability) and the Extended supplier list;</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> a growing fabric cannot anticipate every domain relationship meaning.</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> **OC-5 — Fully open vocabulary.** Any actor may introduce any type value with</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> effect immediately; no acceptance gate. Rejected: removes the acceptance</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> discipline ADR-0115 establishes (&quot;Governance determines acceptance&quot;), invites</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> synonym fragmentation, and leaves the epistemic types unprotected.</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> ## Decision</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> </span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> The Knowledge Fabric adopts a **layered Relationship Vocabulary** governed</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> through a **canonical vocabulary registry**. Seven determinations follow.</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> ### Determination 1 — Vocabulary Layer Model</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> The Relationship Vocabulary comprises three layers. A layer defines the</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> **supply path and governance posture** of a type — not its semantic strength.</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> A type&#39;s meaning is exactly the semantics recorded for it in the registry,</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> regardless of layer.</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> </span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> ```text</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> Core        Fabric-universal types, built into the architecture,</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>             ratified by this ADR. Stable across all domains.</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> </span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> Extended    Domain-specific types supplied by Collections,</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>             Perspectives, Governance or Plugins, admitted to the</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>             registry through the acceptance path.</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> </span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> Emergent    Relationship meanings discovered through Synaptic</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>             correlation. They exist first as candidates requiring</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>             classification and acceptance; they are not registry</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>             types until admitted.</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> ```</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> Ratified positions:</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> 1. **Core types are built in.** They are ratified by this ADR and may not be</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>    supplied, shadowed or redefined by any supplier.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> 2. **Extended types are supplied.** Collections, Perspectives, Governance and</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>    Plugins may supply Extended type candidates (F:3 §9 supplier list). Supply</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>    is proposal, not admission.</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 3. **Emergent types are discovered.** Synaptic correlation may surface</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>    candidate types from asserted and emergent relationship patterns</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>    (F:1 §10, F3-D9). Discovery creates a candidate; only the acceptance path</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>    creates a type.</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 4. **Layer is provenance, not privilege.** An Extended type is not weaker</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>    than a Core type; it is narrower in scope and governed through admission</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>    rather than ratification.</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> </span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> ### Determination 2 — Canonical Relationship Type Set</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> </span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> The registry admits the following canonical set. Two designations apply:</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> </span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> ```text</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> Core        Fabric-universal; ratified here.</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> Reserved    A Core type whose semantics are architecturally</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>             pinned by a ratified ADR. Reserved types may not</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>             be redefined, overridden, deprecated or competing-</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>             shadowed by any supplier or future ADR short of</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>             formal amendment of the pinning ADR.</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> ```</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> | Type | Family | Designation | Pinning |</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> | --- | --- | --- | --- |</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> | `supports` | Epistemic | Core | ADR-0116 Determination 5 (evidential support) |</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> | `corroborates` | Epistemic | Core | F:10.7 definition |</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> | `refines` | Epistemic | Core | F:10.7 definition; ADR-0117 Status Split alignment |</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> | `contradicts` | Epistemic | Core — Reserved | ADR-0118 Determination 6 (contradiction → evidence → review) |</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> | `challenges` | Epistemic | Core — Reserved | ADR-0118 Determination 6; ADR-0117 challenge discipline |</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> | `supersedes` | Lineage | Core — Reserved | ADR-0118 Determination 9 (supersession lineage) |</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> | `derived_from` | Lineage | Core — Reserved | ADR-0118 Determination 9 (promotion pipeline) |</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> | `depends_on` | Structural | Core | F:3 §9 core set |</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> | `contains` | Structural | Core | F:3 §9 core set |</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> | `references` | Structural | Core | F:3 §9 core set |</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> | `related_to` | Structural | Core | F:3 §9 core set (generic fallback) |</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> | `governs` | Structural | Core | F:3 §9 core set |</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> </span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> Ratified positions:</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> </span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 1. **The epistemic set is ratified.** The F:10.7 candidate types — Supports,</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>    Corroborates, Contradicts, Challenges, Supersedes, Refines, Derived From —</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>    are admitted as canonical types with the F:10.7 definitions, subject to</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>    the constraints of ADR-0117 and ADR-0118.</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> 2. **Reserved designations protect architectural pins.** `contradicts`,</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>    `challenges`, `supersedes` and `derived_from` carry semantics fixed by</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>    ratified ADRs. No supplier, Extended type or Emergent candidate may</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>    introduce a type that competes with, aliases into or redefines a Reserved</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>    type&#39;s semantics.</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> 3. **Structural types are validated from source.** `contains`, `references`,</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>    `related_to` and `governs` appear in the F:3 §9 core examples and are</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>    admitted; `related_to` is the generic fallback for unclassified</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>    relationships pending classification (F3-D9).</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> 4. **Epistemic types classify the connection, never the standing.** Consistent</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>    with the CAND-0119 successor guidance, no type value carries acceptance</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>    semantics: `contradicts` and `challenges` classify the epistemic relation</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>    between participants; they never express or alter the Relationship</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>    Acceptance State of the relationship nor the Fact Status of participant</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>    Assertions.</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> 5. **No collection-specific values are fixed.** Whether `contains` and</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a>    `related_to` carry collection-specific semantics remains Open (F8-OQ4) and</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>    routed to CAND-0128.</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> ### Determination 3 — Per-Type Semantics</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> </span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> Every canonical type carries five recorded semantic facets in the registry:</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> **Definition**, **Purpose**, **Interpretation**, **Expected Usage** and</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> **Governance Expectations**. The ratified core set is defined as follows.</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> </span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> | Type | Definition | Purpose | Interpretation | Expected Usage | Governance Expectations |</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> | --- | --- | --- | --- | --- | --- |</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> | `supports` | Reinforcing knowledge between participants | Express evidential reinforcement | The target strengthens the epistemic position of the source | Evidential support chains; ADR-0116 evidence-as-relationship structure | Contributes evidence toward review; never alters Fact Status directly |</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> | `corroborates` | Independent evidence supporting an existing assertion | Distinguish corroboration from generic support | Independent confirmation, not restatement | Corroboration recording during synthesis and mesh re-evaluation | Corroboration contributes to promotion criteria under ADR-0117; never assigns status |</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> | `refines` | Increased precision rather than contradiction | Express narrowing or sharpening of knowledge | The target refines the source without invalidating it | Precision evolution; Status Split lineage expression | Refinement is not contradiction; it never triggers demotion review by itself |</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> | `contradicts` | Directly conflicting assertions; both remain in the fabric | Surface epistemic conflict without deletion | The participants cannot both hold in the same context | Contradiction modelling per ADR-0118 Determination 6 | Contradiction → evidence → review, never → demotion; no deletion events |</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> | `challenges` | Questions validity without directly contradicting | Raise review pressure short of conflict | Doubt cast on validity; conflict not asserted | Challenge initiation per ADR-0117 challenge discipline | Challenge creates review; challenge does not change status |</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> | `supersedes` | Intentional replacement of one knowledge unit by another | Express succession of knowledge | The target replaces the source going forward | Supersession chains aligned to ADR-0117 status-evolution event classes | Supersession follows ADR-0118 Determination 9 lineage semantics; Reserved |</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> | `derived_from` | Knowledge admitted through derivation from other knowledge | Express promotion-pipeline lineage | The target originated from the source | The single ratified stewardship-crossing lineage mechanism | Semantics fixed by ADR-0118 Determination 9; Reserved |</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> | `depends_on` | Structural dependency between participants | Express prerequisite structure | The source requires the target | Structural and dependency modelling | Interpretation context may be supplied by Perspectives (F:3 §16) |</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> | `contains` | Containment of one participant by another | Express structural composition | Part–whole or membership-style structure | Structural organisation; collection semantics remain F8-OQ4 (CAND-0128) | Collection-specific values remain Open |</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> | `references` | Non-semantic pointer between participants | Express citation or linkage without epistemic commitment | The source points at the target | Cross-linking where no stronger semantics apply | Weakest semantic commitment in the core set |</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> | `related_to` | Undifferentiated relation | Provide a classification fallback | A relationship exists; semantics pending classification | Initial classification of emergent relationships; never a terminal value where classification is achievable | Persistent `related_to` where classification is achievable is a curation signal (F3-D9) |</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> | `governs` | Governance-domain authority relation | Express that one participant governs another | Governance-context authority | Governance Perspectives&#39; preferred vocabulary (F:3 §16: `governs, authorises, ratifies, supersedes`) | Governance vocabulary contributions are Extended suppliers beyond the core value |</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> </span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> Ratified positions:</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> </span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> 1. **F:10.7 definitions are adopted verbatim in substance.** The Contradicts,</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a>    Challenges, Supports, Corroborates, Supersedes and Refines definitions</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>    above are the F:10.7 definitions restated at architectural grade.</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> 2. **Vocabulary never carries acceptance state.** The type system classifies</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>    the connection between participants. Relationship Acceptance State (ADR-0118</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>    Determination 8) and Fact Status (ADR-0117) are owned state values, never</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>    vocabulary values.</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> 3. **Vocabulary never requires Assertion mutation.** Classification,</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>    reclassification and deprecation of types operate on relationships only —</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>    ADR-0118 Determination 3 by construction.</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> </span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> ### Determination 4 — Vocabulary Governance (Resolution of A.3)</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> </span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> Vocabulary governance is distributed across the ratified stewards as follows:</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> ```text</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> RegistryHub   Stewards the canonical vocabulary registry.</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a>               Owns canonical definitions of relationship types</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a>               (ADR-0115). Records canonical names, aliases,</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a>               semantic facets and designation.</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> </span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> Synaptic      Stewards relationship usage and classification.</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>               Discovers emergent type candidates (F3-D9).</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>               Proposes; never self-accepts.</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> </span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> Governance    Determines acceptance of new and changed types</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a>               (ADR-0115: Governance determines what may occur).</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> </span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> Suppliers     Collections, Perspectives, Governance and Plugins</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a>               supply Extended type candidates through the</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a>               acceptance path.</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> ```</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> </span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> The seven A.3 questions resolve as follows:</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> </span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> 1. **Can Synaptic invent new verbs?** Synaptic discovers emergent type</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>    candidates through correlation and proposes them. Synaptic does not</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>    self-accept types into the registry. Discovery creates candidates;</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>    acceptance creates types.</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> 2. **Can Perspectives provide new verbs?** Yes — as Extended-layer</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>    candidates through the acceptance path. A lens&#39;s vocabulary configuration</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>    (F:4.2, F:4.12) references registry values and records interpretation</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>    preferences; it never constitutes ownership of relationships (F3-D8,</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a>    F:3 §16).</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> 3. **Can Collections provide new verbs?** Yes — Collections are Extended</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a>    suppliers. The specific standard relationship vocabulary for Collections</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a>    remains unresolved (F8-OQ4) and is routed to CAND-0128; this ADR fixes the</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a>    supply channel only.</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> 4. **Can Plugins extend the vocabulary?** Yes — Plugins are Extended</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>    suppliers, subject to the acceptance path.</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> 5. **How are duplicate verbs reconciled?** The registry admits one canonical</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>    entry per type. At acceptance, duplicate proposals for the same meaning are</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>    reconciled: the first accepted canonical form stands; later duplicates are</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a>    recorded as aliases of it or rejected. No duplicate canonical entries exist.</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> 6. **How are synonymous verbs resolved?** Synonym sets map to one canonical</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>    type with recorded aliases. Example from source: `travelling_with`,</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>    `journeyed_with` and `holidayed_with` may represent similar concepts; the</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>    registry resolves them to a single canonical value with the alternates</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>    recorded as aliases. Resolution authority is RegistryHub curation under</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>    Governance acceptance, informed by Synaptic classification.</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> 7. **How is verb governance performed?** Through the acceptance pipeline:</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a>    proposal (supplier or Synaptic discovery) → classification (Synaptic) →</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a>    acceptance (Governance) → registry admission (RegistryHub). Per-type</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>    governance policy mechanics remain CAND-0126&#39;s concern; this ADR fixes the</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>    pipeline and the stewardship split.</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> </span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> The ratified governance sentence, preserving ADR-0115:</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> </span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> ```text</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> Governance determines acceptance.</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> Synaptic stewards relationships and classification.</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> RegistryHub records canonical vocabulary.</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> ```</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> </span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> ### Determination 5 — Classification Discipline</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> </span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> Classification is distinct from discovery, and both are distinct from</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> acceptance.</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> </span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> 1. **Discovery ≠ classification (F3-D9).** Synaptic may discover that a</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>    relationship exists independently of classifying it. Discovery identifies</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>    the connection; classification assigns the type.</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> 2. **Fallback classification.** A discovered relationship that cannot yet be</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>    classified is recorded as `related_to`. Persistent unclassified</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>    relationships where classification is achievable constitute a curation</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>    signal.</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> 3. **Human escalation.** Where Synaptic classification is insufficient, the</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>    classification escalates to human curation rather than defaulting</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>    permanently to the fallback (F3-D9).</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> 4. **Asserted relationships carrying unadmitted verbs.** A relationship that</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>    arrives already asserting a supplier or domain verb that is not yet a</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>    registry entry — imported knowledge, pre-registry content — is recorded</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>    under the fallback classification `related_to`, with the supplied verb</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a>    captured as provenance and registered as an alias candidate where the</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>    meaning is novel. The asserted verb is never silently discarded, and a</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>    relationship is never recorded under an unadmitted type value.</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> 5. **Naming convention.** The canonical form of a relationship type is</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>    **lowercase snake_case verb form** — `supports`, `derived_from`,</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>    `travelling_with`. The title-case forms used in F:10.7 are source</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>    presentation, not canonical form; the canonical registry entries adopt</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>    lowercase snake_case.</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> 6. **Naming authority.** RegistryHub assigns canonical names under Governance</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a>    acceptance. Suppliers propose names; RegistryHub curates the canonical</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a>    form; Governance accepts. No actor other than RegistryHub records</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a>    canonical names.</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> 7. **Perspective interpretation context.** Perspectives may supply</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>    Classification Context for relationship interpretation (F:3 §16) — how a</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>    type reads within the perspective&#39;s interpretation. Context shapes</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>    interpretation; it never rewrites registry semantics.</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> </span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> ### Determination 6 — Emergent Type Pipeline and Vocabulary Evolution</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> </span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> New relationship meanings move through a defined pipeline:</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> </span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> ```text</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> Proposal     Supplier submission (Collections, Perspectives,</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a>              Governance, Plugins) or Synaptic discovery.</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> </span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> Candidate    The proposal enters the registry as a candidate</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>              type: named, classified, but not yet admitted.</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> </span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> Classify     Synaptic classifies the candidate against the</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>              existing vocabulary: novelty, collision, synonymy,</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a>              scope.</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> </span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> Accept       Governance determines acceptance.</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> </span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> Admit        RegistryHub records the canonical entry. Admission</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a>              is to the Extended layer by default.</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> </span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> Promote      An Extended type demonstrating fabric-universal</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>              utility, semantic stability and absence of collision</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>              may be promoted to Core through governance acceptance</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a>              and architectural ratification.</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> </span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> Deprecate    Governance may deprecate a type. Deprecated types</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>              remain recorded in the registry for historical</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a>              interpretation but are not offered for new</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a>              relationships. Existing relationships retain their</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a>              recorded type unless reclassified through the</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a>              relationship lifecycle.</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> ```</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> </span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> Ratified positions:</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> </span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> 1. **No type exists outside the pipeline.** An actor cannot mint a functioning</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a>    type by using an unregistered string; unregistered values are candidates,</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>    not types.</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> 2. **Emergent promotion.** An Emergent candidate admitted by governance</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a>    becomes Extended. Core admission requires architectural ratification, not</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a>    governance acceptance alone.</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> 3. **Deprecation never forces mutation.** Deprecating a type never mutates</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a>    existing relationships or their participants; reclassification, where</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>    warranted, occurs through the relationship lifecycle (ADR-0118</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>    Determination 8).</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> 4. **Vocabulary evolution respects all four ADR-0118 constraints.** No</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>    pipeline stage may redefine relationship semantics, convert contradiction</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>    into demotion, permit confidence to alter Fact Status, or require Assertion</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>    mutation.</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> </span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> ### Determination 7 — Interpretation and Ownership Boundary</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> </span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> The vocabulary is fabric infrastructure; interpretation is perspective</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> behaviour. The boundary:</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> </span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> 1. **The registry owns meaning; lenses own preference.** Lens vocabulary</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a>    fields (F:4.2, F:4.12) and lens versioning of vocabulary changes (F:4.15)</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>    are configuration referencing registry values. A lens may express</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a>    Relationship Preference and Weighting over registry types; it may not</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>    extend or alter the semantics of a registry type.</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> 2. **Vocabulary Conflict is registry reconciliation.** Where lenses express</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>    conflicting vocabulary or relationship preferences (F:4.10), reconciliation</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a>    is an interpretation-layer concern; it never produces competing canonical</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>    registry entries.</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> 3. **Suppliers never own relationships.** The F:3 §9 supplier list grants</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a>    supply rights, not ownership. Relationships remain solely Synaptic&#39;s</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>    regardless of which actor supplied a type.</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> </span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> ## Non-Goals</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> </span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> This ADR does not define:</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> </span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> - **Relationship identity, ownership, lifecycle, confidence, strength,</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>   contradiction mechanics, decay or Relationship Acceptance State** — ratified</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>   by ADR-0118 and closed to redefinition.</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> - **Fact Status, status assignment, challenge workflows or status-evolution</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>   rules** — ratified by ADR-0117. Vocabulary aligns to their event classes;</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   it never defines them.</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> - **Relationship storage, aggregates, materialisation or persistence models**</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>   — CAND-0121.</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> - **Perspective semantics, lens models or interpretation engines** —</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a>   CAND-0122.</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> - **Per-type governance policy mechanics, RBAC or acceptance workflows** —</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a>   CAND-0126; consumed here at concept grade only.</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> - **Collection membership, visibility or the standard collection</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>   relationship vocabulary** — CAND-0128 (F8-OQ4 remains Open).</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> - **Discovery mechanics, traversal behaviour or mesh-scale classification</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a>   processes** — CAND-0130 and CAND-0137. This ADR fixes that discovery and</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a>   classification are distinct; it does not define how either executes.</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> - **Engram or Understanding models** — CAND-0123 / CAND-0124.</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> </span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> ## Consequences</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> </span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> ### Benefits</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> </span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> - **Uniform interpretation.** Every consumer of the fabric — traversal,</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a>   discovery, understanding, governance, mesh reasoning — reads the same</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a>   registry semantics for a type, eliminating per-consumer reinterpretation.</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> - **Epistemic fidelity.** The distinctions ADR-0117 and ADR-0118 depend upon</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>   (support vs corroboration, contradiction vs challenge, refinement vs</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a>   contradiction) become first-class, typed fabric structure rather than</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a>   informal convention.</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> - **Controlled evolution.** The fabric can absorb new relationship meanings —</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>   domain-specific and AI-discovered — without architectural amendment, through</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>   a governed pipeline.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> - **Synonym control.** Alias reconciliation prevents the same meaning</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a>   proliferating under competing values, preserving traversal and aggregation</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a>   integrity.</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> - **Protected architectural pins.** Reserved designations ensure lineage and</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a>   contradiction vocabulary cannot drift from ADR-0117/ADR-0118 semantics.</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> </span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> ### Costs</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> </span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> - **Registry governance overhead.** Every new type requires proposal,</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a>   classification, acceptance and admission — a deliberate cost that trades</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a>   expressive immediacy for coherence.</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> - **Acceptance latency.** Emergent meanings serve the fabric only after</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a>   admission; until then they are `related_to` or unregistered candidates.</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> - **Curation burden.** The `related_to` fallback and human escalation require</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a>   ongoing curation attention; unclassified relationships accumulate without</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a>   it.</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> - **Cross-steward coordination.** RegistryHub, Synaptic and Governance must</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a>   coordinate on every vocabulary change; the pipeline distributes authority</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a>   but does not eliminate coordination cost.</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> </span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> ### Trade-offs</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> </span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> - **Curation over freedom.** A closed-set-plus-pipeline model constrains what</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>   relationships can say at any moment in exchange for a vocabulary that stays</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>   interpretable at fabric scale. The Emergent pipeline is the pressure valve;</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a>   `related_to` is the honest holding state.</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> - **Central registry over local vocabularies.** Canonical definitions live in</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a>   one registry rather than in each consumer; consumers gain uniformity and</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>   accept a dependency on registry availability and curation quality.</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> </span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> ## Risks</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> </span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> | Risk | Likelihood | Impact | Mitigation |</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> | --- | --- | --- | --- |</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> | Vocabulary governance becomes a throughput bottleneck for new domains | Medium | Medium | Extended layer admits domain types without Core changes; promotion to Core is optional, not required for use |</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> | Synonym fragmentation predates registry reconciliation | Medium | Medium | Alias model absorbs existing variants (e.g. `journeyed_with` → `travelling_with`); reconciliation is retroactive through curation |</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> | Emergent candidates flood the acceptance path | Medium | Medium | Synaptic classification filters novelty and collision before governance sees a candidate; human escalation bounds ambiguous cases |</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> | Reserved-type semantics drift through supplier pressure | Low | High | Reserved designation forbids competing or aliasing types; violations are rejected at classification, before governance |</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> | `related_to` accumulation as a de facto terminal type | Medium | Medium | Persistent unclassified relationships are a curation signal (Determination 5); classification is a Synaptic stewardship duty, not an option |</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> | Governance policy detail assumed from this ADR | Medium | Low | Per-type policy is explicitly routed to CAND-0126; this ADR records only the pipeline and stewardship split |</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> </span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> ## Alternatives Rejected</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> </span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> **AR-1 — Flat single-layer vocabulary (OC-1).** Rejected because it erases</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> the settled F:3 §9 layer distinction and gives built-in and domain types equal</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> standing with no governance differentiation. The layer model is accepted</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> source material; flattening it would reintroduce the exact ambiguity the</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> Shared Understanding resolved.</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> </span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> **AR-2 — Perspective-owned vocabularies (OC-3).** Rejected because it</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> contradicts the ratified interpretation/ownership boundary: perspectives</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> contribute vocabulary and shape interpretation (F3-D8, F:3 §16) but never own</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> relationships (ADR-0118). Local vocabularies would also fragment the fabric —</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> the same connection could mean different things to different lenses with no</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> canonical resolution, defeating ADR-0118&#39;s independent-addressability of</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> relationship meaning.</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> </span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> **AR-3 — Closed fixed vocabulary (OC-4).** Rejected because a growing fabric</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> cannot anticipate every domain relationship meaning, and because F3-D9</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> ratifies Synaptic discovery as a standing capability. A closed set would</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> force emergent meanings into `related_to` permanently — precisely the</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> curation failure mode Determination 5 guards against.</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> </span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> **AR-4 — Synaptic self-governed vocabulary (variant of OC-5).** Rejected</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> because it collapses the ADR-0115 stewardship split: Synaptic would both</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> discover and accept types, removing the Governance acceptance gate and the</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> RegistryHub canonical-definition role. The ratified pattern — synthesis</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> proposes, governance accepts, RegistryHub records — is preserved instead.</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> </span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> **AR-5 — Synonyms as independent types.** Rejected because it institutionalises</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> fragmentation: `travelling_with`, `journeyed_with` and `holidayed_with` as</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> three types would split traversal, aggregation and reasoning across equivalent</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> meanings. The alias model achieves the same expressive flexibility with one</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> canonical semantic entry per meaning.</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> </span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> ## Follow-On Considerations</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> </span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> - **CAND-0121 (Relationship Storage Representation).** The vocabulary registry</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a>   is persisted structure; CAND-0121 determines its storage representation,</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a>   alias encoding and how type values reference registry entries from</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a>   relationship records. Type values are referenced data, never embedded</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a>   semantics.</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> - **CAND-0122 (Perspective and Lens Registry Model).** Lens vocabulary</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a>   fields, Relationship Preference, Weighting and Classification Context</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a>   (F:3 §16, F:4.12, F:4.15) author against this ADR&#39;s registry without</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a>   redefining it. Vocabulary Conflict reconciliation (F:4.10) is an</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a>   interpretation-layer concern.</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> - **CAND-0126 (Governance Stewardship Model).** Consumes the acceptance</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a>   pipeline and stewardship split at concept grade and authors the per-type</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a>   governance policy mechanics, acceptance workflows and RBAC this ADR</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a>   deliberately excludes.</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> - **CAND-0128 (Collection Model).** Resolves F8-OQ4: the standard</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a>   relationship vocabulary for Collections, including whether `contains` and</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a>   `related_to` carry collection-specific semantics, within the Extended</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a>   supplier channel this ADR fixes.</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> - **CAND-0130 (Discovery Model).** Authors discovery mechanics and</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a>   classification behaviour against Determination 5&#39;s discovery/classification</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a>   distinction, the `related_to` fallback and the human-escalation rule.</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> - **CAND-0137 (Mesh Re-Evaluation and Contradiction).** Consumes the ratified</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a>   epistemic types — particularly `contradicts`, `corroborates` and `refines` —</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a>   under the contradiction → evidence → review discipline.</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> </span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> ---</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> </span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> ## Authority Reconciliation Annotations</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> </span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> *Appended under ECOS-F ACA-09 D-9 (Controlled ADR Reconciliation Pass), executing ACA-08 condition AC-08-4. Addendum-only: the body of this ADR above is preserved unaltered as historical record.*</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> </span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> ### ACA-09 D-9 Clarification — &#39;contradicts&#39; Scope Vs IA-08 Dissonance (ADR-C05, Medium)</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> </span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> The Reserved relationship type `contradicts` (relationship table, body L307) is assertion-scoped: it relates Assertions to Assertions, recording directly conflicting assertions that both remain in the fabric. Dissonance is an IA-08-owned assessed dimension over Understandings and Engrams — IA-08 §2.3 Dissonance (`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/implementation-architecture/IA-08- engram-lifecycle-and-maturity-contract.md`, L156–164: &quot;Dissonance represents observed conflict surrounding an Understanding&quot;), operating within IA-08&#39;s independent-dimension principle (IA-08 §1.3, L91–97). Dissonance is never a relationship type.</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> </span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> The two operate on different artefact planes: `contradicts` is an epistemic relation between Assertions; Dissonance is a degree of dispute assessed over an Understanding. The co-occurrence of Dissonance language in re-evaluation and contradiction contexts does not imply any expansion of this ADR&#39;s Reserved vocabulary. No vocabulary expansion is made or required by this annotation.</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> </span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> ### ACA-09 D-9 Clarification — &#39;supersedes&#39; Scope Vs Understanding-Artefact Supersession (ADR-C06, Medium)</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> </span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> The Reserved relationship type `supersedes` (relationship table, body L309) governs Knowledge supersession: succession of one knowledge unit by another, following ADR-0118 Determination 9 lineage semantics.</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> </span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> Supersession of understanding artefacts (Engrams, Understanding Events) does not travel via this Reserved relationship type. It travels through lineage and event-lifecycle fields: ADR-0124 Determination 7 (`docs/adr/ADR-0124-governance-stewardship-model.md` L1011–1016: supersession of prior understanding is an approval-gated act, by Governance Authority under Evolution Authority) and ADR-0123 Determination 8 event lifecycle states (`docs/adr/ADR-0123-understanding-model.md` L978–1047; Superseded state at L997–1001; supersession non-mutation rules at L1037–1041). Engram standing on the understanding plane remains governed by IA-08 lifecycle disciplines (IA-08 §2.3, L156–164).</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> </span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> This annotation records scoping only: no new relationship type, no change to the Reserved set, and no change to the ratified semantics of `supersedes` or of understanding-artefact supersession.</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> </span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> ### Provenance</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> </span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> Executed 2026-11-18; Authority ECOS-F ACA-09 D-9; Review basis ACA-08 execution record (cited conflict IDs, O2); Mutation type: addendum only, zero body-text changes.</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-ee4cffaae4d37472e3c9.html#L1">chorais/docs/adr/ADR-0119-relationship-vocabulary.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-ee4cffaae4d37472e3c9&quot;,
+  &quot;title&quot;: &quot;ADR-0119-relationship-vocabulary.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-ee4cffaae4d37472e3c9&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-ee4cffaae4d37472e3c9&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-ee4cffaae4d37472e3c9&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

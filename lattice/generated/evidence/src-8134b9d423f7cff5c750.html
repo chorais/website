@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0118-relationship-model.md — Ratified.">
+<title>ADR-0118-relationship-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-8134b9d423f7cff5c750","title":"ADR-0118-relationship-model.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-8134b9d423f7cff5c750"],"source_passages":[{"source_id":"src-8134b9d423f7cff5c750","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-8134b9d423f7cff5c750","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0118-relationship-model.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>9dabd2c7035037c45a79d53e8ef340b3a716ef78f0c5ff657c7270e57da5e3ed</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> ADR-0118</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> Relationship Model</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Status: Ratified</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a>  Date: 2026-11-11</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Category: Knowledge Fabric Architecture — Relationship Model</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Depends On: ADR-0115 (Knowledge Ontology and Stewardship Foundations); ADR-0116 (Knowledge Assertion Model); ADR-0117 (Fact Status and Behaviour Profiles)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Blocks: None (authorises CAND-0120, CAND-0121, CAND-0123, CAND-0126, CAND-0128, CAND-0130, CAND-0137)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Source Candidate: .fugue/work/adr-candidates/CAND-0119-relationship-model.md</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Ratification: ECOS-F Architecture Authority Disposition — ACCEPTED (2026-11-11)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Numbering: Promoted as ADR-0118 under ratification-order corpus numbering; candidate/corpus offset accepted (see Numbering Note)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Evidence basis (by reference):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>     - ECOS-F ADR-0118 Authority Disposition (ECOS-F Architecture Authority, 2026-11-11) — ratifying act; disposition ACCEPTED; RATIFIED; promotion authorised as ADR-0118; numbering policy reaffirmed (CAND-0119 → ADR-0118 accepted and intentional)</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - `.fugue/work/adr-candidates/CAND-0119-relationship-model-quality-review.md` (quality assessment: 49/50 PASS; DR-01 PASS; no Critical/Major findings; Minor F-1 remediated during authoring; Observations O-1/O-2 successor-facing)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - `.fugue/work/adr-candidates/CAND-0119-relationship-model-readiness-determination.md` (readiness determination: READY; Path A; Category C)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - `docs/adr/ADR-0115-knowledge-ontology-stewardship-foundations.md` (ratified root; refined, not redefined)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - `docs/adr/ADR-0116-knowledge-assertion-model.md` (ratified; refined, not redefined; Determination 3 field routings and Determination 7 promotion pipeline consumed by Determinations 8–9)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - `docs/adr/ADR-0117-fact-status-and-behaviour-profiles.md` (ratified; refined, not redefined; confidence boundary Determinations 7/10 and challenge discipline Determination 4 preserved)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `.fugue/work/adr-extraction/ECOS-F-01-adr-candidate-register.md` … `ECOS-F-05-architectural-understanding-review.md` (reviewed extraction package; open-area routing honoured — A.2/A.4/A.5/A.6/A.7/A.9 resolved or bounded here, A.3 routed to CAND-0120, A.1 remainder to the future GOV set per F3-FC1)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/synaptic-model.md` (F:3 — F3-D1–D10; Addendum A A.1–A.9; Addendum B Working Model)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-foundations.md` (F:2.7, F:2.8/F:2.11)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/knowledge-ontology.md` (§10–§11; F:1.7–F:1.10)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/engram-model.md` (F:5.8)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/distributed-fabric-model.md` (§F:10.7)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/operational-model.md` (F:12 Tier-1)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>     - ECOS-F ADR Authoring Commission — CAND-0119 Relationship Model (architect direction, 2026-11-11) — authoring direction for the ten determinations and AC-01…AC-10 acceptance criteria</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> The listed references constitute the evidence basis.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> Numbering Note (authority-recorded): the numbering policy established at</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ADR-0116 ratification is reaffirmed — corpus numbers follow ratification</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> order, not candidate-reservation order. CAND-0119 is promoted as ADR-0118,</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> accepting the continuing candidate/corpus offset. The optional-track</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> candidate CAND-0116 (Declaration, Storage and Execution Independence — not</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> yet drafted) retains no reserved corpus identifier and shall receive the next</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> available corpus identifier at the time of its ratification. Candidate</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> numbers are working reservations per the reviewed backlog numbering</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> discipline (ECOS-F-04, note 5).</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> # ADR-0118 — Relationship Model</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ## Status</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> **Ratified** — Accepted by the ECOS-F Architecture Authority on 2026-11-11</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> (Disposition Outcome: ACCEPTED; ADR Status: RATIFIED; Promotion Status:</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> AUTHORISED as ADR-0118; Effective Date: 2026-11-11). Promoted from</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> `.fugue/work/adr-candidates/CAND-0119-relationship-model.md` per the</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> promotion authorisation. The Minor quality-review finding (F-1) was</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> remediated during authoring; no promotion-time editorial applications were</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> outstanding.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> This ADR refines ADR-0115,</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ADR-0116 and ADR-0117 and must not redefine their ratified ontology,</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> terminology, stewardship boundaries or confidence semantics. Successor ADRs</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> (CAND-0120, CAND-0121, CAND-0123, CAND-0128, CAND-0130, CAND-0137) refine this</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> ADR&#39;s relationship semantics and must not redefine them without an explicit</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> amendment to this record.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> ## Context</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> The Knowledge Core is ratified:</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ```text</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> ADR-0115   Knowledge Ontology and Stewardship Foundations</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ADR-0116   Knowledge Assertion Model</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> ADR-0117   Fact Status and Behaviour Profiles</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ```</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> ADR-0115 defines the Knowledge Fabric as Assertions and Relationships</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> distributed and organised within Lattice (F:1 §12), and ratifies the</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> stewardship split: **Lattice owns knowledge; Synaptic owns meaning between</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> knowledge** (F:2.7, F3-D1/D2, ADR-0115 Determination 4). ADR-0116 defines the</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> Assertion as the canonical unit of Knowledge and explicitly reserves</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> relationship structure, lifecycle, confidence, strength, decay, vocabulary,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> participants and storage aggregates as non-goals (ADR-0116 Non-Goals), routing</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> Derived From, Supersedes and Contradictions semantics to this ADR</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> (ADR-0116 Determination 3). ADR-0117 ratifies Fact Status as Assertion</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> semantics, establishes the confidence boundary classes, and fixes the</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> challenge discipline: relationship-side conflict is evidence for review, never</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> direct demotion (ADR-0117 Determinations 4, 7, 10).</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> What remains unresolved is the connective tissue itself. The Synaptic Shared</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> Understanding (F:3) establishes the positions this ADR ratifies:</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> - **Ownership (F3-D1, F3-D2, accepted):** Lattice owns Assertions; Synaptic</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   owns Relationships.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> - **Engine framing (F:3 §3):** Synaptic is a fabric-wide Relationship</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>   Stewardship and Understanding Correlation Engine — not a graph database or</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   independent knowledge store. Per the ECOS-F-05 calibration, the</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   engine-identity formulation carries a Provisional Position marker; the</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   accepted architectural substance is F3-D1/D2 (ownership) and F3-D5</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>   (relationship confidence and evidence are relationship state, not</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>   Knowledge).</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> - **Participants (F3-D6, accepted):** Relationships may connect</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   Assertion ↔ Assertion, Assertion ↔ Engram, and Engram ↔ Engram, with</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   openness to further fabric structures (F:5.8; Addendum B Participants).</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - **Independent lifecycle (F3-D4, accepted):** Relationships strengthen,</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   weaken, decay, contradict, merge, split, are superseded and are archived</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   without requiring mutation of the underlying Assertions (F:3 §6; F:2.11).</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> - **State, not Knowledge (F3-D5, accepted):** Relationship confidence,</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>   strength, evidence count, supporting and contradictory relationships are</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   Synaptic-maintained relationship state (F:3 §7).</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> - **Derived knowledge (F:3 §8):** Synaptic evolves confidence; Lattice stores</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   resulting knowledge.</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> - **Discovery and classification (F3-D9, accepted):** Synaptic may discover</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   and classify relationships independently; the two responsibilities are</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   separate (F:3 §10), with human escalation where automatic classification is</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   insufficient.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> - **Perspective participation (F3-D8, accepted):** Perspectives contribute</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   relationship vocabulary, preference, weighting and classification context</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   without owning relationships (F:3 §16).</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> - **Traversal (F3-D7, accepted):** The relationship fabric is traversable</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   independently of original content (F:3 §15).</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> - **Fabric-wide correlation (F3-D10, provisionally accepted):** Correlation</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   across Collections, Domains and Mesh Nodes is the preferred architectural</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>   direction (F:3 §13).</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> - **Metadata (F:3 §12; Addendum B — Working Model, Not Final):** Relationships</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>   require metadata richness comparable to Assertions: Id, Type, Participants,</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>   Fact Status (annotated in the source as &quot;Relationship acceptance state&quot;),</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>   Confidence, Strength, Evidence, Provenance, Authority, Behaviour, Lifecycle,</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>   Classification, Perspective Context, Derived From, Contradictions, Metadata.</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> The source leaves open areas A.1–A.9 (F:3 Addendum A). Per the reviewed</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> extraction register, A.2 (candidate acceptance policy), A.4 (contradiction</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> mechanics), A.5 (correlation governance/visibility — bounded), A.6</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> (persistence strategy — bounded by the F:12 Tier-1 final position that</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> Relationships must persist), A.7 (provenance representation) and A.9</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> (reasoning-over-relationships promotion) resolve **within** this ADR;</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> A.3 (vocabulary governance) resolves within CAND-0120; A.1&#39;s formal</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> governance framework defers to the future GOV programme set (F3-FC1).</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> ## Problem Statement</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> Without a ratified Relationship Model, the Knowledge Fabric is half-defined:</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 1. **The Fabric has no ratified connective structure.** ADR-0115 names</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>    Relationships as half of the Knowledge Fabric (F:1 §12), but no</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>    architectural record defines what a Relationship is, what it connects, or</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>    who owns its state. Every downstream consumer — vocabulary (CAND-0120),</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>    storage (CAND-0121), Engrams (CAND-0123), Collections (CAND-0128),</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>    Discovery (CAND-0130), Mesh contradiction (CAND-0137) — currently authors</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>    against an unratified concept.</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 2. **Evidential support has no architectural home.** ADR-0116 Determination 5</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>    rules that evidential support modelled as traversable fabric structure</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>    between Assertions *is* a Relationship and defers its mechanics here. Until</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>    ruled on, &quot;Evidence is Knowledge&quot; (ADR-0116) and &quot;Evidence is relationship</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>    state&quot; (F3-D5) appear contradictory rather than complementary.</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 3. **Lineage fields exist without an owner of their semantics.** ADR-0116</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>    ratified Derived From and Supersedes as Assertion fields and routed their</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>    semantics to this ADR; the promotion pipeline (&quot;Synaptic evolves</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>    confidence; Lattice stores resulting knowledge&quot;) has no ratified entry</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>    path, and ADR-0117&#39;s &quot;Status Split&quot; review outcome has no ratified lineage</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>    representation.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 4. **Contradiction is unrepresented.** ADR-0117 establishes that</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>    relationship-side conflict feeds review but never demotes directly; F:3</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>    §11 establishes that contradiction differs from uncertainty; F:10.7</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>    supplies candidate epistemic relationship types. Nothing yet rules on how</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>    contradiction is represented, who models it, or how it interacts with the</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>    challenge discipline.</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 5. **The Addendum B &quot;Fact Status&quot; field creates an owner conflict.** The</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>    working relationship data model lists a &quot;Fact Status&quot; field, annotated in</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>    the source itself as &quot;Relationship acceptance state&quot;. Ratified unchanged,</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>    this would either redefine ADR-0117&#39;s Fact Status (Forbidden — Fact Status</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>    is Assertion semantics, Lattice-owned, global/singular/canonical) or leave</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>    relationship standing undefined. The conflict must be resolved explicitly.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> ## Decision Drivers</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> </span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 1. **F3-D1 / F3-D2 (accepted):** Lattice owns Assertions; Synaptic owns</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>    Relationships. The stewardship split is settled and immovable.</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 2. **F3-D4 (accepted):** Relationships possess an independent lifecycle and</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>    never mutate Assertions.</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 3. **F3-D5 (accepted):** Relationship confidence and evidence are relationship</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a>    state, not Knowledge.</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 4. **F3-D6 (accepted):** Relationships connect Assertions and Engrams across</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>    abstraction levels (F3-D6; F:1.7, F:1.8, F:5.8).</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 5. **F3-D7 (accepted):** Relationships are traversable independently of</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>    original content.</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 6. **F3-D9 (accepted):** Discovery and classification are separate Synaptic</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>    responsibilities.</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 7. **F:2.11 / F:2.8:** Relationship lifecycle is independent of the</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>    Assertion&#39;s; Assertions are non-perspective-dependent, relationships may be</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>    perspective-dependent.</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> 8. **ADR-0116 (ratified, immovable):** Assertions are canonical, exist once,</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>    are self-contained, and never embed Relationships, Engrams or Collection</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>    ownership; fabric structure is service-mediated (ADR-0116 Determinations</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>    2, 4).</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 9. **ADR-0117 (ratified, immovable):** Relationship Confidence is distinct</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>    from Canonical Confidence and never alters Fact Status directly; conflicts</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>    on the relationship side are evidence for review, never direct demotion</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>    (ADR-0117 Determinations 4, 7, 10; readiness Output 6).</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 10. **F:7 §8 / F:7.2:** Engines (including Synaptic) may propose; Governance</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>     determines acceptance. The proposal/decision split governs any acceptance</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>     policy.</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 11. **F:12 Tier-1:** Relationships must persist. Per-relationship persistence</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>     strategy remains open (bounded A.6).</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 12. **F3-D10 (provisionally accepted):** Fabric-wide correlation is the</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>     preferred architectural direction.</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 13. **F:1.8 / F:1.10 / F:5.8:** Engram-level relationship abstraction reduces</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>     relationship sprawl, aids explainability, enables perspective-specific</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>     reasoning and models divergence explicitly.</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 14. **F3-FC1:** Formal relationship governance models defer to the future GOV</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>     programme set; this ADR resolves bounded acceptance mechanics only.</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> ## Options Considered</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> - **Option A — Independent first-class Relationship artefacts (Synaptic</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>   stewarded).** Relationships are independent, globally addressable fabric</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>   artefacts with assertion-grade metadata, an independent lifecycle, and</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>   polymorphic participants. Matches F3-D1/D2/D4/D6/D7; aligns with ADR-0116&#39;s</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>   self-containment ruling (structure is service-mediated, not embedded) and</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>   the F:1 §10 position that relationships remain first-class regardless of</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>   storage representation.</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> - **Option B — Relationships as Assertion-embedded properties.** Connections</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>   carried inside the Assertions they link. Rejected at ADR-0116 (Alternatives</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>   Rejected, Option 3) and structurally incompatible with F3-D4: relationship</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>   evolution would force Assertion mutation.</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> - **Option C — Relationships as on-demand derived views.** Connections</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>   computed from content at query time rather than persisted artefacts.</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>   Rejected: contradicts F:12 Tier-1 (Relationships must persist), F3-D7</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>   (traversal independent of content), and F3-D4 (relationships possess</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>   lifecycle state that cannot be recomputed from content alone).</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> - **Option D — Synaptic as a standalone graph store with independent</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>   knowledge authority.** The relationship fabric becomes a second knowledge</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>   repository. Rejected: contradicts the F:3 §3 framing (Synaptic is not a</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>   knowledge store), F3-D5 (relationship state is not Knowledge), and</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>   ADR-0115&#39;s single-steward decomposition — Lattice remains the sole Knowledge</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a>   steward.</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> - **Option E — Assertion-only relationships.** Restrict participants to</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>   Assertion ↔ Assertion. Rejected: contradicts F3-D6, F:5.8 and F:1.8; loses</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>   the Engram-level abstraction rationale (sprawl reduction, explainability,</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>   perspective-specific reasoning, divergence modelling).</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> - **Sub-options on relationship acceptance (open area A.2):**</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>   - *Confidence-only auto-acceptance* — a relationship becomes accepted when</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>     its confidence crosses a threshold. Rejected as sole policy: F:3 §5</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>     establishes that at candidate stage &quot;correlation exists; meaning may</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>     still be uncertain&quot;, and F:7.2&#39;s admissibility/acceptance split forbids</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>     treating a numeric state as an acceptance decision.</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>   - *Governance approval for every relationship* — no relationship exists</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>     without an explicit governance act. Rejected: unscalable for the</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>     correlation volumes F:3 §13 anticipates, and inconsistent with F:3 §10&#39;s</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>     separation of discovery/classification with escalation only where</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>     classification is insufficient.</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>   - *Admissibility-gated acceptance with escalation (chosen)* — detailed in</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>     Determination 8.</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> </span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> ## Decision</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> </span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> ### Determination 1 — Relationship Definition and First-Class Independence</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> </span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> A **Relationship** is:</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> </span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> ```text</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> An independent, first-class Knowledge Fabric artefact</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> that represents meaning between two or more</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> Knowledge Structures.</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> ```</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> </span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> Ratified properties (F:3 §2; F:2.7; F:1 §12; F:2.4):</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> </span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> - A Relationship is a fabric artefact, not a property of any other artefact.</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> - A Relationship is **not an Assertion**. It is not Knowledge, carries no</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a>   Statement, and possesses no canonical Fact Status (Determination 8).</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> - A Relationship is **not a derived view**. It persists as an independently</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>   addressable artefact with its own identity (F:12 Tier-1; F:3 §15).</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> - A Relationship is stewarded by **Synaptic** (F3-D2). Lattice remains the</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>   sole steward of Assertions; no relationship act mutates an Assertion</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>   (Determination 3).</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> - A Relationship may be *stated within* an Assertion&#39;s text; the statement is</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>   Assertion content, while relationship formation, classification and</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>   lifecycle arising from that content are Synaptic&#39;s responsibility</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>   (ADR-0116 Determination 6; F3-D3 — content ingestion produces both</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>   Knowledge Assertions and Relationship Assertions).</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> </span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> This determination refines and gives effect to ADR-0115 Determination 4&#39;s</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> allocation of Relationship Stewardship to Synaptic; it does not redefine any</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> ADR-0115 term.</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> </span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> ### Determination 2 — Polymorphic Participants</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> Relationships may connect:</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> </span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> ```text</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> Assertion ↔ Assertion</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> </span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> Assertion ↔ Engram</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> </span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> Engram ↔ Engram</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> ```</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> </span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> (F3-D6, accepted). Participants are identified by reference:</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> </span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> - Participants **may** additionally include Relationships themselves and</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>   future Knowledge Fabric structures (F:3 §4 Synaptic-Derived scope; Addendum</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a>   B Participants: &quot;Assertion, Relationship, Engram or future Knowledge Fabric</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>   structures&quot;). Relationship-as-participant (e.g. one relationship refining</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>   or superseding another) is ratified as a valid participation form; its</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>   vocabulary values are reserved to CAND-0120.</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> - **Engrams are first-class participants, not containers** (F:5.8; F:3.12).</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>   Engram-level relationships are motivated by relationship-sprawl reduction,</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>   explainability, perspective-specific reasoning and explicit divergence</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>   modelling (F:1.8, F:1.10, F:5.8).</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> - Engram Conflict is distinct from Assertion Conflict (F:1.9): a contradiction</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a>   between Engrams does not imply an Assertion-level contradiction, and</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>   resolving it never mutates either.</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> - Participants are **referenced, never embedded**. A Relationship holds</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a>   references to its participants; Assertions and Engrams hold no embedded</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a>   relationship structure, preserving ADR-0116 Determination 4</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a>   (self-containment) and ADR-0115&#39;s service-mediated fabric structure.</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> </span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> ### Determination 3 — The Relationship Independence Principle</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> </span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> Assertions may remain unchanged while Relationships evolve.</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> </span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> ```text</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> Relationship lifecycle operations:</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a>     Strengthen · Weaken · Decay · Contradict</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>     Merge · Split · Be Superseded · Be Archived</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> ```</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> </span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> all operate **on the Relationship only** and never require mutation of the</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> underlying Assertions or Engrams (F3-D4; F:3 §6; F:2.11).</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> </span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> The Relationship lifecycle is independent of:</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> </span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> - the Assertion lifecycle (Lattice),</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> - the Engram lifecycle (Synthesis / CAND-0123),</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> - the Collection lifecycle (CAND-0128).</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> </span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> Assertions are non-perspective-dependent; relationships may be</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> perspective-dependent (F:2.11) — a relationship&#39;s salience, weighting and</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> context may vary by Perspective (recorded as Perspective Context, Determination</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 10) without any change to the participant Assertions.</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> </span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> ### Determination 4 — Relationship Confidence</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> </span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> **Relationship Confidence** is the Synaptic-owned epistemic state of the</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> connection itself: how strongly the fabric believes the meaning the</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> relationship expresses (F:3 §6; F:3 §7; F3-D5).</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> </span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> Relationship Confidence is a distinct confidence class, separated from every</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> class ratified in ADR-0117 Determinations 7 and 10:</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> </span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> | Confidence Class | Subject | Owner | Record |</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> |---|---|---|---|</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> | Canonical Confidence | an Assertion&#39;s statement | Lattice | ADR-0117 D7 |</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> | **Relationship Confidence** | **a connection between structures** | **Synaptic** | **this ADR** |</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> | Perspective Confidence | a derived evaluation of an Assertion | RegistryHub-stewarded Perspectives | CAND-0122 |</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> | Understanding Confidence | understanding outputs and Engrams | Synthesis | CAND-0123/0124 |</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> | Governance Confidence | governance evaluations | Governance Framework | CAND-0126 |</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> </span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> Boundaries held immovable from ADR-0117:</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> </span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> - Relationship Confidence **never alters Fact Status directly**. It may</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>   contribute evidence toward a Fact Status review outcome (ADR-0117 D4), and</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>   challenge thresholds may weigh it (F:7 §10), but the two scales remain</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>   separate.</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> - Relationship Confidence is **relationship state, not Knowledge** (F3-D5).</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>   It lives in Synaptic&#39;s stewardship domain and is not a Knowledge Artefact.</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> - Confidence evolution follows the promotion principle (F:3 §8): **Synaptic</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>   evolves confidence; Lattice stores resulting knowledge** (Determination 9).</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> </span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> ### Determination 5 — Relationship Strength</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> </span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> **Relationship Strength** represents the importance, weight or significance of</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> the connection within the fabric (Addendum B Strength; F:3 §7).</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> </span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> - Strength and Confidence are **intentionally separate** (Addendum B):</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>   - *Confidence* is epistemic — how strongly the connection is believed.</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>   - *Strength* is structural — how load-bearing the connection is in</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>     traversal, correlation and knowledge organisation.</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> - The separation permits all four states: high-confidence/low-strength</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a>   connections (believed but not structurally significant) and</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>   low-confidence/high-strength connections (structurally prominent but</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>   epistemically weak, e.g. a hub relationship under active challenge) are</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>   both valid.</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> - Strength is Synaptic-owned relationship state (F3-D5). It interacts with</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>   confidence and decay (Determination 7) but has no effect on Fact Status,</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a>   which concerns Assertions only.</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> - Strength semantics at value-grade (scales, normalisation, computation) are</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a>   authored-semantics and are refinable by successor ADRs without amendment</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>   here.</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> </span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> ### Determination 6 — The Contradiction Model</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> </span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> **Contradiction differs from uncertainty** (F:3 §11):</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> </span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> - *Uncertainty*: two candidate positions may coexist; neither is necessarily</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a>   contradictory.</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> - *Contradiction*: two **Accepted** Assertions cannot simultaneously be true</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a>   within the same context (F:3 §11; F:1.9 bounds the Engram-level analogue).</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> </span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> The ratified model:</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> </span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> - **Synaptic models contradiction; Synaptic does not necessarily resolve it**</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a>   (F:3 §11). Contradiction is first-class relationship state, recorded</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>   explicitly (Addendum B Contradictions: &quot;explicit contradictory</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>   relationships&quot;).</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> - Contradiction is **represented as relationships** with epistemic types. The</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>   candidate epistemic set from F:10.7 — Contradicts, Challenges, Supports,</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a>   Corroborates, Supersedes, Refines — and the core set&#39;s `contradicts`,</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>   `supports` (F:3 §9) are recognised as the contradiction-adjacent</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>   vocabulary; **the vocabulary values themselves are reserved to CAND-0120**.</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>   This ADR ratifies the representation mechanism (contradiction as typed</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>   relationship state), not the type list.</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> - **Contradiction is evidence for review, never direct demotion** (ADR-0117</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>   Determination 4 and its immovable ruling). Relationship-side conflict may</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>   constitute evidence input to a Fact Status review; forming, classifying or</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>   resolving relationship contradiction never directly demotes an Assertion.</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> - **Two challenge surfaces remain distinct** (CAND-0118 readiness Output 6,</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>   Challenge Interaction Rules):</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a>   - challenges *against relationships* follow governance challenge rules</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>     (F:7.3) and are Synaptic-facing;</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>   - challenges *against Assertions* route through ADR-0117 Determination 4.</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>   A relationship-level contradiction never masquerades as an Assertion-level</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>   challenge, and vice versa.</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> - Uncertainty does **not** create contradiction relationships. Modelling</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a>   uncertainty remains confidence&#39;s role (Determination 4); contradiction</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>   requires the accepted-position conflict condition above.</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> </span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> ### Determination 7 — Relationship Decay</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> </span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> **Relationship Decay** is the weakening of a relationship&#39;s currency,</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> strength or relevance over time or through disuse (F:3 §6).</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> </span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> - Decay is a **Relationship concern**. Decay is **not a Fact Status concern**:</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>   Fact Status has no decay path (ADR-0117 — statuses change only through</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>   governed evolution), and relationship decay never demotes, weakens or</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>   otherwise affects an Assertion&#39;s status.</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> - Decay is Synaptic-owned. It interacts with Relationship Confidence and</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>   Strength (both may reduce under decay) and with the lifecycle</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a>   (Determination 8: decay feeds re-evaluation and retirement).</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> - Decay is reversible: renewed evidence, traversal relevance or corroboration</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>   may strengthen a decayed relationship (F:3 §6 Strengthen/Weaken).</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> - Decay policy (rates, triggers, thresholds) is operational and is reserved to</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>   successor operational ADRs; this ADR ratifies decay as an architectural</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a>   lifecycle operation with Synaptic ownership.</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> </span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> ### Determination 8 — Lifecycle, Acceptance and Relationship Acceptance State</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> </span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> #### Lifecycle stages</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> </span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> Relationships pass through ratified lifecycle stages (F:3 §6; Addendum B</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> Lifecycle):</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> </span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> ```text</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> Proposed (Candidate)</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a>     → Accepted (Active)</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>         → Evolving (Strengthen / Weaken / Re-Evaluation)</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>             → Decay</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>                 → Retirement (Superseded / Archived / Expired)</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> ```</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> </span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> with lifecycle events Merge, Split and Supersede operating at any active</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> stage (F:3 §6). Merge, split and supersede are relationship-lineage events</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> whose lineage is expressed through the supersession model (Determination 9).</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> #### The candidate-to-accepted policy (resolves A.2)</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> </span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> Relationships do not necessarily become accepted immediately (F:3 §5): a</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> relationship may initially exist as a **Relationship Candidate** in which</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> &quot;correlation exists; meaning may still be uncertain&quot;. The ratified policy</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> applies the corpus-wide proposal/acceptance split (F:7 §8; F:7.2):</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> </span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> ```text</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> Synaptic discovers and classifies (F3-D9).</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> Synaptic proposes candidates.</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> Governance determines acceptance.</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> Synaptic records and stewards the result.</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> ```</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> </span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> Specifically:</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> </span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> - **Admissibility is Synaptic&#39;s determination.** Synaptic assesses evidence,</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>   confidence, provenance and classification sufficiency to decide whether a</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>   candidate is admissible for acceptance consideration.</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> - **Acceptance policy is governance&#39;s determination.** Governance owns the</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>   rules by which admissible candidates become accepted relationships; formal</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a>   governance models defer to the GOV programme set (F3-FC1), which consumes</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a>   this ADR&#39;s acceptance-state concept by reference.</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> - **Human escalation** occurs where automatic classification is insufficient</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a>   (F:3 §10): a Relationship Candidate may be escalated for human review.</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> - **Confidence alone does not cause acceptance**; neither does evidence alone</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a>   (A.2 open questions — resolved: both are admissibility inputs, never</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a>   acceptance decisions).</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> - **Different Collections may apply different acceptance rules** to the one</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a>   relationship&#39;s standing, consistent with the ADR-0117 Determination 5</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>   pattern: the relationship has a single canonical acceptance state; rules</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a>   are domain-scoped; contextual acceptance evaluations are derived</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>   interpretations, never reassignments. Collection-level acceptance-rule</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a>   ownership is reserved to CAND-0128.</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> </span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> #### Relationship Acceptance State (resolves A.1)</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> </span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> Relationships do **not** possess canonical Fact Status. The Addendum B field</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> labelled &quot;Fact Status&quot; is hereby ratified as the **Relationship Acceptance</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> State**: the epistemic standing of the relationship itself within Synaptic&#39;s</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> stewardship.</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> </span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> ```text</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> Relationship Acceptance State — candidate ladder:</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>     Proposed</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>     Supposed</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>     Accepted</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>     Evidenced</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>     Authorised</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>     Incontrovertible</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> ```</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> </span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> (Candidate values per Addendum B &quot;Fact Status — Relationship acceptance</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> state&quot;; adopted at authored-semantics grade, refinable by CAND-0126 without</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> amendment here.)</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> </span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> The boundary is explicit:</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> </span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> | Property | Fact Status (ADR-0117) | Relationship Acceptance State |</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> |---|---|---|</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> | Subject | an Assertion&#39;s statement | a connection&#39;s standing |</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> | Owner | Lattice | Synaptic (under governance rules) |</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> | Ladder identity | the ratified Fact Status ladder | a distinct relationship ladder |</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> | Scope | global, singular, canonical | per-relationship, Synaptic stewarded |</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> | Mutation | governed evolution only (ADR-0117 D4) | governed acceptance evolution |</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> </span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> The lexical alignment of ladder rungs is deliberate: where the epistemic</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> discipline is analogous (e.g. Authorised, Incontrovertible), the same</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> *discipline* applies — graduated assignment authority, evidence expectations,</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> governance acceptance for the top rungs, and the challenge model (challenge</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> creates review; challenge never automatically changes state). Where the</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> discipline differs, the relationship ladder follows its own semantics: the</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> base rung for relationships is **Proposed** (the candidate state, F:3 §5),</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> which has no Fact Status analogue because Assertions are never &quot;proposed&quot; —</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> they are created as Knowledge.</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> </span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> Answering A.1&#39;s open questions directly:</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> </span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> - *Can Relationships possess Fact Status?* **No.** Fact Status is Assertion</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a>   semantics (ADR-0117); relationships carry Relationship Acceptance State.</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> - *Can Relationships be Ratified?* **Yes** — as a classification status</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>   (Addendum B Classification: Automatic / Human Reviewed / Governed /</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a>   Ratified) and as acceptance-state rungs (Authorised, Incontrovertible),</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a>   governed independently of Assertions.</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> - *Can Relationships be Authorised?* **Yes** — on the relationship ladder,</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a>   under governance acceptance rules.</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> - *Can Relationships be governed independently of Assertions?* **Yes** —</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a>   governance requirements may differ per relationship type and per</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a>   relationship ladder rung, exactly as the source anticipates (&quot;Alice</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a>   travelling_with Bob&quot; and &quot;Project Atlas depends_on ADR-0114 may represent</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a>   relationships with very different governance requirements&quot;, F:3 A.1).</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a>   Per-type governance policy is reserved to CAND-0126 / the GOV set.</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> </span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> #### Relationship metadata (structure ratification)</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> </span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> The relationship information structure is ratified at responsibility grade</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> (Addendum B Working Model, with Determination 8&#39;s field correction):</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> </span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> | Field | Architectural Responsibility | Owner |</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> |---|---|---|</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> | **Id** | Global identity; independent addressability | Synaptic |</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> | **Type** | The relationship&#39;s meaning (vocabulary values → CAND-0120) | Synaptic |</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> | **Participants** | Referenced participant structures (Determination 2) | Synaptic |</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> | **Relationship Acceptance State** | Standing of the connection (this Determination) | Synaptic |</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> | **Confidence** | Epistemic state of the connection (Determination 4) | Synaptic |</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> | **Strength** | Structural significance (Determination 5) | Synaptic |</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> | **Evidence** | Supporting Assertions, Relationships or Engrams (state, not Knowledge — F3-D5) | Synaptic |</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> | **Provenance** | Origin class and classification actor (Determination 10) | Synaptic |</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> | **Authority** | The authority responsible for accepting the relationship (System / Governance / User / External Authority) | Synaptic (recorded); Governance (accepted-by) |</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> | **Behaviour** | Relationship lifecycle discipline (Static / Governed / Adaptive / Experiential per the working model); distinct from ADR-0117&#39;s Assertion behaviour profiles, which govern Assertions | Synaptic |</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> | **Lifecycle** | Current lifecycle stage (this Determination) | Synaptic |</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> | **Classification** | Classification status: Automatic / Human Reviewed / Governed / Ratified (F:3 §10) | Synaptic |</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> | **Perspective Context** | Perspectives that influenced creation or classification (F3-D8 — contributed, never owned) | Synaptic (host); Perspectives contribute |</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> | **Derived From** | Lineage: Assertions, Relationships or Engrams the relationship derives from (Determination 9) | Synaptic |</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> | **Contradictions** | Explicit contradictory relationships (Determination 6) | Synaptic |</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> | **Metadata** | Extension metadata | Synaptic |</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> </span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> No implementation representation is ratified. Field-level storage and</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> serialisation belong to CAND-0121 and implementation concerns.</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> </span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> ### Determination 9 — Derived From, Supersedes and the Promotion Pipeline</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> </span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> This determination resolves the ownership and behaviour of Derived From and</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> Supersedes routed to CAND-0119 by ADR-0116 Determination 3, and the</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> promotion pipeline reserved by ADR-0116 Determination 7.</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> </span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> #### The promotion pipeline</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> </span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> ```text</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> Synaptic evolves confidence.</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> Lattice stores resulting knowledge.</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> ```</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> </span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> (F:3 §8, ADR-0116 Determination 7). The ratified pipeline:</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> </span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> 1. Relationship state evolves in Synaptic (confidence, evidence, corroboration</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a>    — Determinations 4–5).</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> 2. Where the evolution of relationship state justifies the creation of a new</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a>    Assertion (F:3 §7), the derived Assertion is created as a **Lattice**</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a>    artefact — an Assertion like any other, never a special class.</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> 3. The promotion enters through the Assertion&#39;s **Derived From** field</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a>    (ADR-0116 Determination 3), which records the lineage (Assertions,</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a>    Relationships, Engrams) from which the derived Assertion arose.</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> 4. Promoted derived knowledge admits at **Supposed** Fact Status, regardless</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a>    of the confidence that produced the promotion — confidence does not</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a>    pre-assign status (CAND-0118 readiness Output 6, Derived From entry).</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a>    Promotion to higher rungs follows ADR-0117&#39;s normal evolution discipline.</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> 5. The relationship evidence remains a Synaptic concern; the newly created</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a>    Assertion becomes a Lattice concern (F:3 §8). The pipeline therefore</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a>    crosses the stewardship boundary exactly once, through Derived From.</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> </span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> #### Relationship-side lineage</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> </span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> - A Relationship&#39;s own **Derived From** field (Addendum B) records lineage for</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a>   the relationship itself: the Assertions, Relationships or Engrams from</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a>   which the connection was derived (content-derived, understanding-derived or</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a>   synaptic-derived origins, F:3 §4).</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> - Where lineage between knowledge structures is modelled as **traversable</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a>   fabric structure**, it is a Relationship (ADR-0116 Determination 5 boundary</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a>   ruling). Supersession, refinement and derivation *as connective meaning*</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a>   are relationships; Derived From and Supersedes as Assertion *fields* remain</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a>   Lattice-owned lineage records. The two representations are complementary:</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a>   fields record lineage on the artefact; relationships express lineage as</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a>   traversable meaning.</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> </span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> #### Supersedes and status-evolution alignment</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> </span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> - **Supersession vocabulary values are reserved to CAND-0120** (core set</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a>   includes `supersedes`, F:3 §9). This ADR ratifies the semantics: a</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a>   supersession relationship records that one structure replaces another,</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a>   preserving the lineage chain.</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> - Supersession events affecting an Assertion&#39;s Fact Status are</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a>   **status-evolution events** and inherit ADR-0117 Determination 4&#39;s</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a>   recording discipline: reasons recorded, no rung skipping, status history</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a>   preserved. The supersession vocabulary shall remain aligned with the</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a>   status-evolution event classes (promotion, demotion, challenge, review</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a>   outcome).</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> - **Status Split alignment** (ADR-0117 Determination 4&#39;s &quot;Status Split&quot;</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a>   review outcome): when review splits one Assertion&#39;s concern into multiple</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a>   Assertions, the split lineage is expressed through the supersession and</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a>   refinement relationship family — the split Assertions record their</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a>   relationship to the original and to each other as fabric structure.</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a>   CAND-0119 authors this expressiveness; ADR-0117 claims it not.</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> </span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> ### Determination 10 — Provenance, Evidence and Fabric Participation</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> </span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> #### Provenance (resolves A.7 at architectural grade)</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> </span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> Relationship provenance is **mandatory metadata** recording:</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> </span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> ```text</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> Origin class:</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a>     Content Derived · Understanding Derived · Synaptic Derived · User Created</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> </span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> Classification actor:</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a>     Human Classified · AI Classified</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> ```</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> </span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> (Addendum B Provenance; F:3 §4). Provenance is the load-bearing discipline</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> for relationship authority and admissibility: acceptance consideration</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> consumes provenance (Determination 8), and promotion-pipeline traceability</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> consumes it (Determination 9). Record structure and serialisation are</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> successor concerns.</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a> </span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> #### Evidence</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> </span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> Relationship Evidence comprises the supporting Assertions, Relationships or</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> Engrams for the connection (Addendum B Evidence). Evidence is relationship</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> state, not Knowledge (F3-D5). This complements, and does not contradict,</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> ADR-0116&#39;s &quot;Evidence is Knowledge&quot; ruling: an Assertion&#39;s own evidence field</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> records its Knowledge basis (ADR-0116 Determination 5); where evidential</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a> support between structures is modelled as traversable fabric structure, that</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a> structure is a Relationship whose evidence is Synaptic state. The two</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> evidence notions are therefore nested, not competing:</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> </span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a> ```text</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> Assertion Evidence      — the Assertion&#39;s recorded Knowledge basis (Lattice)</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> Relationship Evidence   — the connection&#39;s recorded support basis (Synaptic)</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> ```</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> </span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> #### Fabric participation, correlation and persistence</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> </span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> - The relationship fabric is **traversable independently of original</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a>   content** (F3-D7): traversal, correlation and reasoning may operate over</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a>   relationships without resolving participant content.</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> - Relationships are **fabric-wide**: they may span Collections, Domains and</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a>   Mesh Nodes (F:3 §13).</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> - **Fabric-wide correlation is the preferred architectural direction**</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a>   (F3-D10, carried at its provisionally-accepted grade). Correlation results</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a>   are Synaptic state, not Knowledge (F3-D5); correlation visibility and</span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a>   escalation for consequential acceptance are governance policy, reserved to</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a>   CAND-0126 (bounded resolution of A.5).</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a> - **Relationships must persist** (F:12 Tier-1 — bounded resolution of A.6).</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a>   Per-relationship persistence strategy (materialisation, aggregation,</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a>   caching) is reserved to CAND-0121; Relationship Aggregates remain</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a>   operational optimisation structures that never alter the conceptual model</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a>   (F:3.13, F:3.14).</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> </span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a> ### Non-Goals</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a> </span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a> This ADR does not define:</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> </span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a> - **Relationship vocabulary values, the layered vocabulary model, vocabulary</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a>   governance or naming authority** — CAND-0120 (F:3 §9; A.3).</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a> - **Fact Status semantics, the Fact Status ladder, status assignment for</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a>   Assertions, challenge workflows for Assertions** — ADR-0117 (immutable</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a>   inputs; refined, never redefined).</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a> - **Storage representation, aggregates, materialisation strategy or</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a>   persistence technology** — CAND-0121 (F:3 Addendum B Relationship</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a>   Aggregates; F3-OQ10).</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a> - **Perspective semantics, Perspective Confidence or interpretation models**</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a>   — CAND-0122 (Perspectives contribute relationship context here; they own</span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a>   nothing of the relationship model).</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a> - **Engram structure, Engram lifecycle or Understanding Confidence** —</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a>   CAND-0123, CAND-0124 (Engram participation is ratified here as</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a>   participants; Engram internals are not).</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a> - **Governance policy models, RBAC, governance workflows or per-relationship</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a>   governance policy** — CAND-0126 / the GOV programme set (F3-FC1); this ADR</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a>   ratifies the acceptance-state concept and the proposal/acceptance split</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a>   only.</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> - **Collection membership, visibility or collection acceptance rules** —</span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a>   CAND-0128.</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a> - **Discovery behaviour or discovery provider architecture** — CAND-0130</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a>   (discovery/classification separation is ratified here; discovery mechanics</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a>   are not).</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a> - **Mesh contradiction resolution, re-evaluation placement or exchange</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a>   behaviour** — CAND-0137 and the exchange ADR family.</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a> - **Implementation design** — data structures, serialisation, storage</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a>   engines, query mechanisms, scaling.</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a> </span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a> ## Consequences</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a> </span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a> **Benefits**</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a> </span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a> - The Knowledge Fabric is now fully defined at the conceptual grade:</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a>   Assertions (ADR-0116) and Relationships (this ADR) together compose the</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a>   fabric (F:1 §12), with a ratified steward for each.</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> - Every Wave 2–4 dependent (CAND-0120/0121/0123/0128/0130/0137) may author</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a>   against a ratified relationship model instead of an open working document.</span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> - The Derived From / Supersedes handoffs from ADR-0116 close: lineage fields</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a>   have ratified semantics, the promotion pipeline has a ratified entry path</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a>   and admission status, and the &quot;Status Split&quot; review outcome has a ratified</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a>   lineage representation.</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> - The Addendum B &quot;Fact Status&quot; owner conflict is resolved without touching</span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a>   ADR-0117: relationships carry Relationship Acceptance State, a distinct</span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a>   ladder with a distinct owner and subject.</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> - The independence principle gives the fabric its central flexibility:</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a>   meaning evolves without mutating knowledge, preserving canonicality</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a>   (ADR-0116) and status integrity (ADR-0117) simultaneously.</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a> </span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a> **Costs and trade-offs**</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> </span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> - Service-mediated structure is a permanent indirection: no consumer obtains</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a>   an Assertion&#39;s relationships without Synaptic mediation (the ADR-0116</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a>   trade-off now extends fully to the relationship side).</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a> - Two ladders with lexically aligned rungs (Fact Status, Relationship</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a>   Acceptance State) impose a permanent terminology-discipline burden on</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a>   authors and implementers; drift between them is the most likely future</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a>   defect.</span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> - Candidate-state relationships mean the fabric must reason over uncertain</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a>   connections: consumers encounter Proposed/Supposed relationships and must</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a>   handle them (filtering, weighting, display) rather than receiving only</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a>   accepted structure.</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a> - Contradiction-as-state means the fabric deliberately retains unresolved</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a>   conflict rather than converging on a single view — a cost paid for</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a>   explainability and perspective fidelity (F:3 §11).</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a> </span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> **Risks**</span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> </span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> - **Ladder conflation** — implementations treating Relationship Acceptance</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a>   State as Fact Status would violate ADR-0117&#39;s canonical scope. Mitigation:</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a>   the Determination 8 boundary table; successor ADRs cite the table by</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a>   reference.</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a> - **Confidence leakage** — relationship confidence (or strength) influencing</span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a>   Fact Status directly. Mitigation: ADR-0117&#39;s immovable ruling, restated in</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a>   Determinations 4 and 6.</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a> - **Promotion-pipeline abuse** — promoted Assertions entering above Supposed</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a>   on the strength of relationship confidence. Mitigation: Determination 9&#39;s</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a>   admission rule (confidence does not pre-assign status).</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a> - **Vocabulary divergence** — ad-hoc relationship types outside CAND-0120&#39;s</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a>   layered model. Mitigation: type values reserved to CAND-0120; this ADR</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a>   ratifies mechanism only.</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a> - **Governance vacuum** — acceptance policy is governance-owned but the GOV</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a>   set is future work; interim acceptance operates on the F:7 §8 / F:7.2</span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a>   split at concept grade. Mitigation: bounded resolution recorded here;</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a>   CAND-0126 consumes the concept by reference.</span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> </span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> ## Risks</span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a> </span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> The significant risks are enumerated in the preceding section with</span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> mitigations. Residual architectural risks after mitigation:</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a> </span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a> - The relationship ladder&#39;s authored-semantics grade (rung definitions beyond</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a>   Proposed/Accepted are commissioned-ratified working values) may require</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a>   refinement by CAND-0126; this is recorded as expected refinement, not a</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a>   defect.</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a> - Fabric-wide correlation is carried at F3-D10&#39;s provisionally-accepted</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a>   grade; a future programme may revise the direction without invalidating</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a>   this ADR&#39;s per-relationship model.</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a> </span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a> ## Alternatives Rejected</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> </span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> - **Option B — Assertion-embedded relationships.** Coupled lifecycles</span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a>   ADR-0116 already rejected; would force Assertion mutation on every</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a>   relationship evolution, violating F3-D4 and the canonicality principle</span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a>   (one Assertion, many interpretations — a mutated assertion cannot serve</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a>   as the stable canonical unit under evolving meaning).</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a> - **Option C — On-demand derived views.** Relationships would have no</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a>   persistent identity, no lifecycle state, and no traversability independent</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a>   of content (F3-D7) — contradicting F:12 Tier-1 and reducing the</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a>   relationship fabric to a query-time computation. Contradiction modelling</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a>   (first-class state, Determination 6) is impossible without persistence.</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a> - **Option D — Synaptic as a standalone graph store.** Would create a second</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a>   knowledge authority, breaking ADR-0115&#39;s single-steward decomposition and</span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a>   F3-D5&#39;s state-not-Knowledge ruling; the &quot;Synaptic is not a graph database&quot;</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a>   framing (F:3 §3) encodes exactly this rejection.</span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a> - **Option E — Assertion-only participants.** Would forfeit the Engram-level</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a>   abstraction rationale (F:1.8, F:1.10, F:5.8): sprawl reduction,</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a>   explainability, perspective-specific reasoning and divergence modelling all</span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a>   depend on Engram-level and above-Assertion relationships.</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a> - **Confidence-only auto-acceptance (A.2).** Treats a numeric epistemic state</span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a>   as an acceptance decision, collapsing the admissibility/acceptance split</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a>   (F:7.2) and ignoring F:3 §5&#39;s warning that candidate-stage meaning may be</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a>   uncertain regardless of correlation strength.</span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> - **Governance approval for every relationship (A.2).** Unscalable against</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a>   F:3 §13&#39;s fabric-wide correlation direction and unnecessary under F:3 §10&#39;s</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a>   escalation-only-where-insufficient discipline.</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a> - **Ratifying the Addendum B &quot;Fact Status&quot; field verbatim.** Would either</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a>   redefine ADR-0117&#39;s ratified Fact Status scope (Assertions, Lattice,</span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a>   global/singular/canonical) or strand relationship standing without an</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a>   owner. Resolved instead as Relationship Acceptance State (Determination 8),</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a>   faithful to the source&#39;s own annotation (&quot;Relationship acceptance state&quot;).</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a> </span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a> ## Follow-On Considerations</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a> </span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a> - **CAND-0120 (Layered Relationship Vocabulary)** authors immediately against</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a>   this ADR: it owns the type values (core, extended, emergent), the epistemic</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a>   set (Contradicts, Challenges, Supports, Corroborates, Supersedes, Refines),</span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a>   vocabulary governance (A.3) and the supersession vocabulary values, aligned</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a>   with the status-evolution event classes per Determination 9.</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a> - **CAND-0121 (Relationship Storage Representation and Aggregates)** owns</span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a>   persistence materialisation (F3-OQ10, F12-OQ2) within the F:12 Tier-1</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a>   persist requirement (Determination 10).</span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a> - **CAND-0123 (Engram Model)** authors Engram internals against this ADR&#39;s</span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a>   participant model (Determination 2) and ADR-0117&#39;s confidence classes; it</span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a>   must not redefine relationship behaviour.</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a> - **CAND-0126 (Governance Stewardship Model)** consumes the Relationship</span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a>   Acceptance State concept and the proposal/acceptance split by reference and</span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a>   owns per-relationship governance policy; refinements to the relationship</span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a>   ladder&#39;s rung semantics route there without amendment to this ADR.</span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a> - **Relationship Behaviour class alignment.** The Behaviour field&#39;s</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a>   relationship lifecycle disciplines (Static / Governed / Adaptive /</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a>   Experiential, Addendum B) are distinct from ADR-0117&#39;s ratified Assertion</span>
+<span id="L851"><a href="#L851" aria-label="Line 851">851</a>   behaviour profiles (Deterministic / Governed / Experiential / Adaptive).</span>
+<span id="L852"><a href="#L852" aria-label="Line 852">852</a>   Alignment or reconciliation of the two behaviour-class families is owned by</span>
+<span id="L853"><a href="#L853" aria-label="Line 853">853</a>   CAND-0126 (governance of lifecycle disciplines); neither family redefines</span>
+<span id="L854"><a href="#L854" aria-label="Line 854">854</a>   the other.</span>
+<span id="L855"><a href="#L855" aria-label="Line 855">855</a> - **CAND-0128 (Collection Model)** owns collection-level acceptance rules and</span>
+<span id="L856"><a href="#L856" aria-label="Line 856">856</a>   visibility over the single canonical acceptance state (Determination 8).</span>
+<span id="L857"><a href="#L857" aria-label="Line 857">857</a> - **CAND-0130 (Discovery Model)** consumes the discovery/classification</span>
+<span id="L858"><a href="#L858" aria-label="Line 858">858</a>   separation (F3-D9) and the promotion pipeline&#39;s Discovery-facing inputs.</span>
+<span id="L859"><a href="#L859" aria-label="Line 859">859</a> - **CAND-0137 (Mesh Re-Evaluation and Contradiction Model)** authors mesh</span>
+<span id="L860"><a href="#L860" aria-label="Line 860">860</a>   contradiction resolution against Determination 6&#39;s model and challenge</span>
+<span id="L861"><a href="#L861" aria-label="Line 861">861</a>   surfaces.</span>
+<span id="L862"><a href="#L862" aria-label="Line 862">862</a> - **CAND-0130 / future reasoning ADRs** own reasoning-over-relationships</span>
+<span id="L863"><a href="#L863" aria-label="Line 863">863</a>   promotion (A.9&#39;s open remainder beyond the pipeline resolved in</span>
+<span id="L864"><a href="#L864" aria-label="Line 864">864</a>   Determination 9).</span>
+<span id="L865"><a href="#L865" aria-label="Line 865">865</a> - **Future GOV programme set (F3-FC1)** owns the formal relationship</span>
+<span id="L866"><a href="#L866" aria-label="Line 866">866</a>   governance framework (A.1&#39;s open remainder beyond the bounded resolutions</span>
+<span id="L867"><a href="#L867" aria-label="Line 867">867</a>   here).</span>
+<span id="L868"><a href="#L868" aria-label="Line 868">868</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-8134b9d423f7cff5c750.html#L1">chorais/docs/adr/ADR-0118-relationship-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-8134b9d423f7cff5c750&quot;,
+  &quot;title&quot;: &quot;ADR-0118-relationship-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-8134b9d423f7cff5c750&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-8134b9d423f7cff5c750&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-8134b9d423f7cff5c750&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

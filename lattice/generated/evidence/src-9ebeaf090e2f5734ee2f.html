@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-07-second-implementation-feasibility-assessment-2026-11.md — Draft.">
+<title>ECOS-F-07-second-implementation-feasibility-assessment-2026-11.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-9ebeaf090e2f5734ee2f","title":"ECOS-F-07-second-implementation-feasibility-assessment-2026-11.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-9ebeaf090e2f5734ee2f"],"source_passages":[{"source_id":"src-9ebeaf090e2f5734ee2f","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-9ebeaf090e2f5734ee2f","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-07-second-implementation-feasibility-assessment-2026-11.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>4774e639555a3e12ddb35bd9c5da0b69d9ae76474253a18dea7f4561879be0db</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-07 — Second Implementation Feasibility Assessment Report</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Act:** Second Implementation Feasibility Assessment — Post-Architecture-Completion Assessment (ECOS-F Architecture Authority, 2026-11-13)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Executed:** 2026-11-13</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Nature:** Advisory, non-authoritative, non-binding. Assesses the ratified corpus for implementation feasibility and produces structured inputs for the future Platform Architecture Readiness process. Creates no authority, no doctrine, no ownership, no technology selection, no roadmap.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Method note:** Every structural claim below is traceable to determination text with line citations verified by full reads of the cited records (ADR-0139 L1–1355; ADR-0140 L1–1408; ADR-0141 L1–2110; ADR-0142 L1–1476; ADR-0143 L1–1789; ADR-0144 L1–1806). Engineering judgements are tagged *(Inference)*. No architectural claim is asserted beyond what the records state.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Inputs consumed:**</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ```text</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> Ratified corpus ADR-0115 – ADR-0144</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a>   focused: ADR-0139, ADR-0140, ADR-0141,</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>            ADR-0142, ADR-0143, ADR-0144</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> First Implementation Feasibility Report</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   (.fugue/history/ECOS-ecosystem-expansion/ECOS-F/</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>    lattice-implementation-feasibility-report.md)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ECOS-F-06 Register Reconciliation Report 2026-11</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> Canonical Contract Register (class level)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ECOS-F-01 ADR Candidate Register</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ```</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> ---</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> # Part 1 — Implementation Feasibility Assessment</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> ## Section 1 — Executive Assessment</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> ### Overall result</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ```text</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> IMPLEMENTATION READY</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> WITH PLATFORM DECISIONS PENDING</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ```</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> The condition that made the corpus &quot;BUILDABLE WITH GAPS&quot; at the first assessment — the unratified Distributed Fabric seam — no longer exists. ADR-0142 (fabric foundations), ADR-0143 (membership) and ADR-0144 (placement) are ratified, and the first report&#39;s only architecture-blocking dependency is discharged. Every layer of the corpus is now either SUFFICIENT or PARTIAL-with-recorded-supply-routing; no layer is INSUFFICIENT.</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> Two conditions qualify the verdict:</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 1. **Mechanics remain unratified by design.** The invariant/mechanics splits of ADR-0142 D-10 (L1108–1116), ADR-0143 D-10 (L1269–1327) and ADR-0144 D-10 (L1228–1281) deliberately leave lease timers, failure detectors, discovery wiring, policy engines, schedulers and telemetry pipelines to implementation. This is not a gap; it is the corpus&#39;s contract with its implementers. It does mean the operational risk concentrates in exactly those mechanics.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 2. **Platform decisions are pending and unowned.** Authentication/identity provision and the governance deployment form (F7-FC2) are the two questions ADR-0141 explicitly hands to the platform phase (D-9, F-5 at L1651–1658, L2080–2088). Storage engines, transports, schedulers, messaging and AI orchestration are silent across the corpus by recorded non-goal. The Platform Architecture Readiness Interview is the designed destination for these (Part 1, PA section below).</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> ### Principal strengths (relative to the first assessment)</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - The distributed seam is now specified at behaviour grade with closed sets: five capabilities (ADR-0142 D-2), seven lifecycle states (ADR-0143 D-2), four discovery modes (ADR-0143 D-4), allowed and prohibited placement inputs (ADR-0144 D-2), seven policy categories and a six-step precedence order (ADR-0144 D-6). These are directly encodable as conformance tests.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - Composition boundaries are ratified as negations, not prose: Membership ≠ Authority/Trust (ADR-0143 D-6/D-7), Placement ≠ Authority/Trust/Membership/Visibility/Governance (ADR-0144 D-9), Fabric routes but does not decide (ADR-0142 D-3). An implementer knows exactly what the distributed layer may never do.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> - Governance execution is now fully formed: ADR-0141 ratifies the act model, seven act types, record classes and authority representation, and states that &quot;nothing required for multi-actor governance is left to invention except the technology itself&quot; (IN-6, L1591–1603). The first assessment&#39;s R-1 (governance mechanics vacuum) is resolved at architecture grade.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - The contract surface is closed and auditable: FF-A, FF-B, FF-C exist; FF-D is verified not to exist (ECOS-F-06 WP-08); ADR-0140 remains sole contract authority.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> ### Principal risks (summary; detail in IA-07)</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> - **R-H1** — Distributed coordination mechanics (leases, failure detection, discovery wiring) are greenfield with high operational consequence.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> - **R-H2** — The field-level Canonical Contract Register (ADR-0140 F-4) is a gating prerequisite for all record implementation and is outstanding.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> - **R-H3** — The placement execution loop (declarative policy + telemetry + continuous evaluation in the mesh control plane) is the largest new machinery in the corpus and has no ratified syntax or representation (ADR-0144 D-10).</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> - **R-M1** — Platform decisions (authn/identity, deployment form, messaging, storage) will otherwise be made ad hoc during build — the same failure mode the first assessment flagged as R-5, still unowned.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - **R-M2** — Serialisation and validation discipline (YAML profile Y-1…Y-7, references-never-embeddings IR-3/IR-4, no silent coercion Y-5) is enforceable only by tooling; drift risk is continuous.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> ---</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ## IA-01 — Implementation Completeness</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ```text</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> COMPLETE</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> ```</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> The first assessment found exactly one architecture-blocking seam: &quot;Multi-node Lattice … Blocked in ratified terms&quot; pending DF-A/B/C. That seam is now ratified:</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> - Fabric identity and capability advertisement: ADR-0142 D-4, D-8.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> - Membership standing, lifecycle, discovery, sleep/dormancy: ADR-0143 D-1…D-5.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> - Placement doctrine, locality, policy framework, traversal budgets: ADR-0144 D-1…D-8.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> - F10-OQ2, F10-OQ7, F10-OQ3, F10-OQ4, F10-OQ5, F10-OQ6, F9-FC9, F9-FC10 all RESOLVED; ADR-0142 MN-3 discharged (ECOS-F-06 WP-04/05/07).</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> Residual items are not completeness failures:</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> - **ADR-0140 F-4** (field-level contract register) is a ratified post-ratification obligation, derivable mechanically per ADR-0140 D-2/D-3 — an implementation prerequisite, not an architectural gap.</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> - **F10-OQ1 / F10-FC8** (identity issuance / bootstrap registry venue) is preserved deferred with unchanged ownership; ADR-0142 records issuance as &quot;operational provisioning until a registry venue exists&quot; (L1237–1239) and ADR-0143 likewise (L1311–1319). Implementable without it; the venue decision is a preserved authority concern.</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ---</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> ## IA-02 — Implementation Surface</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> The major implementation capabilities that must exist to realise the corpus (architecture-derived; each maps to its owning records):</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> | # | Capability | Owning doctrine | What must be built |</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> |---|---|---|---|</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | 1 | **Contract conformance &amp; validation** | ADR-0140 D-3/D-4/D-5 | Four-layer validation (schema/semantic/governance/runtime), typed cross-reference integrity (IR-4/IR-5), closed-enum checks, open-vocabulary registry resolution (D-6) |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | 2 | **Canonical serialisation &amp; interchange** | ADR-0140 D-7, D-9 | Canonical YAML profile with deterministic representation (Y-4), prohibited-construct enforcement (Y-3), no silent coercion (Y-5), lossless format mapping (M-3) |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | 3 | **Storage &amp; persistence** | ADR-0120, ADR-0136 D-2/D-3 | Tier-1 persistence, lifecycle tiers/grades, storage-rejects-reserved-values, identity/reference integrity |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | 4 | **Relationship management &amp; aggregates** | ADR-0118/0119, ADR-0139 | 16-field records, 12-type registry; aggregate machinery — materialised views, six-field responsibility structure, rebuild determinism, staleness detection, regeneration recording (ADR-0139 D-3/D-6/D-8) |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | 5 | **Governance execution** | ADR-0124, ADR-0141 D-3/D-4 | Seven act types, six authority classes / four instruments, Role/Permission/Delegation records, matter lifecycle (Initiated→Admissible→Reviewed→Resolved→Recorded), dual attribution for delegated acts (AR-5) |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | 6 | **Governance validation** | ADR-0141 D-5 (CC-3) | Authorisation checking distinct from schema conformance — &quot;conformant ≠ authorised&quot; |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | 7 | **Visibility evaluation** | ADR-0133, ADR-0141 D-6 | Evaluation-at-access, no caching (VT-2), fail-closed denial taxonomy |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> | 8 | **Discovery pipeline** | ADR-0126/0127/0128 | 5-stage pipeline, 6 context classes, 9 ranking surfaces, R-1…R-5 provenance, V-1…V-4 |</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> | 9 | **Understanding** | ADR-0121/0122/0123 | Understanding Events, Engrams, replay, determinism profiles; strategies/providers greenfield (F6-FC1) |</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> | 10 | **Fabric participation** | ADR-0142, ADR-0143 | FF-A identity fields; FF-B advertisement machinery (Active/Withdrawn recorded acts, whole-MCD granularity); FF-C membership records; bootstrap validation of seven dependency classes (ADR-0143 L446–451); join/withdraw/reconnect processes (L465–539); lease machinery; three failure-detection families (L1300–1303) |</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> | 11 | **Distributed discovery** | ADR-0129, ADR-0143 D-4 | Four discovery modes with invariants (no broadcast dependence, confers nothing, fail-closed); mode selection operational |</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> | 12 | **Sleep/dormancy runtime** | ADR-0143 D-5 | Pausable background work with state retention, reduced replication, wake-as-re-participation, pause-is-not-cancel discipline (L848–854) |</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | 13 | **Placement enforcement** | ADR-0144 D-1…D-8 | Policy framework (declarative, no ratified syntax), allowed-input consumption (a–g) with prohibited-input rejection (x–z), four locality dimensions, hydration/caching/replication as distinct mechanisms with replication-set management (min/preferred/max, L801–811), traversal budget machinery (hop/cost/termination, provenance-complete marking, degrade-or-suspend L1107–1116), re-evaluation carriage with carriage≠causation (L754–759), placement decision records (L980–986), invariant checks rejecting semantic partitions (L1266–1268) |</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> | 14 | **Preservation &amp; recovery** | ADR-0137, ADR-0136 D-8 | Seven snapshot layers, backup package, exact recovery ordering, fail-closed partials, never-recomputes; aggregates restore last, never recovery inputs (ADR-0139 D-8) |</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | 15 | **Operational governance &amp; health** (optional capability) | ADR-0138, ADR-0131 | Metric families, operation classes, observation records; &quot;health is a capability, not an obligation&quot; |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | 16 | **Exchange &amp; trust (vestigial standalone; active federated)** | ADR-0130/0134/0135 | XB-1…XB-6 gates, provenance floor, trust/alignment record classes, bridge posture |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> *(Inference on build ordering and effort weighting only; each capability&#39;s existence requirement is architecture-derived.)*</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ---</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> ## IA-03 — Contract Surface</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> </span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> ```text</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> FF-A  present (no stored record class)</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> FF-B  present (Capability Advertisement Record)</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> FF-C  present (Membership Record)</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> FF-D  verified NOT TO EXIST</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> ```</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> Per the Canonical Contract Register (ECOS-F-06 WP-06/WP-08) and the owning records:</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> - **FF-A Fabric Identity** — grants structure/semantics to Fabric Id and Node Id identifier fields consumed by trust, bridge, exchange and FF-B/FF-C records; no stored record class; issuance mechanics unratified (ADR-0142 L904–912).</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> - **FF-B Capability Advertisement Record** — contract grade on ADR-0136&#39;s load-bearing-history criterion (partition dependency), not the governance-default rule (ADR-0142 L914–924). State set Active/Withdrawn, state changes as new recorded acts, never silent replacement (L943–947). Whole-MCD granularity only (L583–596). Advertisement lifecycle ratified in ADR-0143 (L1226–1239).</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> - **FF-C Membership Record** — one per (Fabric Id, Node Id); fields: Membership Record Id, Fabric Id, Node Id, Membership State (closed seven-state set, recorded-act changes), Advertisement Reference (reference never embedded copy), provenance, operational metadata (ADR-0143 L1160–1214). **The lease is explicitly not contract grade** — operational material only (L1216–1224).</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> **Implementation obligations:**</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 1. **Field-level production of the Canonical Contract Register** (ADR-0140 F-4, L1058–1068) — mechanical derivation per Determinations 2–7. Until produced, contracts are &quot;authoritative but not yet field-level operational&quot; (ADR-0140 C-2, L1222–1227) and per-field types remain abstract (C-5, L1237–1242). This is the gating prerequisite for IA-02 capabilities 1–4 and 10.</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 2. **Governance record classes enter the same register** (ADR-0141 D-5, CC-1; F-2 at L2054–2060) — Policy, Authority Representation, Execution Record and Workflow forms (GF-A…GF-D, L444–511).</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 3. **No FF-D dependency exists.** ADR-0144 AF-10 records FF-D not required; no locality class, no budget class (ECOS-F-06 WP-08). Placement policy representation is deliberately not a contract class — declarative semantics are ratified at behaviour grade only, &quot;no syntax, serialisation format or schema is ratified&quot; (ADR-0144 L1256–1259).</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 4. ADR-0140 remains sole contract authority; governance consumes contracts, never authors them (ADR-0141 CC-2); contract conformance never authorises (CC-3).</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> ---</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> ## IA-04 — Distributed Fabric Feasibility</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> ```text</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> IMPLEMENTABLE AS RATIFIED</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> (behaviour grade; mechanics greenfield)</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> ```</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> Assessed as a single composed system:</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> - **Identity** — FF-A fields are implementable immediately; issuance is operational provisioning until the F10-OQ1 venue exists (ADR-0142 L1237–1239; ADR-0143 L1311–1319). No composition blocker.</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> - **Advertisement** — FF-B with Active/Withdrawn recorded acts and whole-MCD granularity composes with the lifecycle: created at join, held/renewed in Operating, reduced availability in Sleeping, Withdrawn in Dormant/retirement (ADR-0143 L1226–1239).</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> - **Membership** — FF-C plus the closed seven-state machine, lease-as-indicator discipline (expiry marks Unreachable, never terminates standing — L649–660), only-retirement-terminates (L616–618), and the ratified mesh-admission trigger (L662–681).</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> - **Availability** — membership standing supplies the availability side of ADR-0129&#39;s partition conjunction (ADR-0143 L620–631); the previously half-open ADR-0129 composition is now complete in ratified terms.</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> - **Placement** — consumes exactly the D-2 allowed inputs (a–g), is bound by the D-9 negations, and produces recorded placement decisions citable to policy and evidence (ADR-0144 L980–986). The trust/visibility/authority exclusions (x–z) are composition-safe: placement cannot become the governance, trust or visibility substrate.</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> - **Cross-layer doctrine is pre-reconciled:** ADR-0132&#39;s floor is preserved through placement (carriage ≠ causation, ADR-0144 L754–759); sleep pauses re-evaluation without cancelling triggers (ADR-0143 L848–854); wake semantics defer to ADR-0132 consumed unchanged (L873–876).</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> **One noted closure:** ADR-0139 recorded distributed aggregate-instance convergence as &quot;an open operational concern until DF-A/B/C ratification&quot; (L1253–1260). That ratification now exists; convergence falls under ADR-0144&#39;s replication doctrine (D-5) and locality evaluation (D-3) as an operational-placement matter, not an architectural gap. *(Inference — the composition placement is mine; both records&#39; text is as cited.)*</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> **Composition risk:** the mechanics beneath the composed system (lease timers, heartbeats, failure detection, discovery wiring, replication transport, reconciliation algorithms, drain/transfer protocols — ADR-0143 L1295–1298) are unratified and must be built to satisfy the ratified invariants. See IA-07 R-H1.</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> ---</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> ## IA-05 — Operational Feasibility</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> </span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> ```text</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> SUFFICIENT DOCTRINE — IMPLEMENTABLE</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> ```</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> | Operation | Doctrine sufficiency | Basis |</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> |---|---|---|</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> | Lifecycle management | **High** — closed seven-state set, transition disciplines, bootstrap validation, progressive withdrawal, reconciliation-before-resumption all ratified | ADR-0143 D-2 (L444–575) |</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> | Recovery | **High** — exact ordering, fail-closed partials, never-recomputes; &quot;the most fully specified operational path in the corpus&quot; (first assessment, unchanged) | ADR-0137 D5, ADR-0136 D8 |</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> | Hydration | **High at doctrine grade** — distinct acquisition mechanism with distinct triggers, transition conditions, integrity floor; mechanisms unratified by design | ADR-0144 D-5 (L767–854) |</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> | Caching | **High** — distinct from hydration and replication; &quot;caching never determines replication&quot; | ADR-0144 D-5 |</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> | Replication | **High** — replication-set management with min/preferred/max per artefact class; internal mechanism, explicitly not a KDN resolution (F10-FC3 preserved) | ADR-0144 D-5 (L801–811), D-11 |</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> | Traversal budgeting | **High** — budgets as policy constructs; hop/cost/termination machinery; degrade-or-suspend, never silent truncation; absence-is-safe | ADR-0144 D-8 (L1079–1152) |</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> | Sleep/dormancy/unreachable | **High** — distinct states, pause-is-not-cancel, wake-as-re-participation, mesh-sleep doctrine | ADR-0143 D-5 (L824–947) |</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> | Re-evaluation carriage | **Sufficient** — carrier selection, partition-based distribution, sleep pause/resumption policies; placement never schedules, extends triggers or initiates recovery re-evaluation | ADR-0144 D-4 (L694–765) |</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> </span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> ---</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> </span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> ## IA-06 — Governance Feasibility</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> ```text</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> SUFFICIENT — NO ARCHITECTURAL AMENDMENT REQUIRED</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> ```</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> - **Authority execution** — ADR-0141 D-3 ratifies the act model: every governance act is a discrete, attributable, recorded exercise of one of six authority classes through one of four instruments; seven act types; disciplines GE-1…GE-6; five-stage matter lifecycle. Execution never mutates knowledge (GE-6); governance returns resolutions to owning subsystems.</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> - **Governance distribution** — one logical governance surface, many physical locations (DD-5, L267–271); realisable in any topology; ADR-0142 D-5 composes (governance executes over the fabric; the fabric never executes governance); no cross-mesh governance authority is created (L1630–1633).</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> - **Decision recording** — all act types produce contract-grade persistent records; governance history never pruned; replaying or re-computing governance state from stored records prohibited — &quot;current governance state is what current records record&quot; (LC-3, L1090–1098).</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> - **Remaining deferrals are platform-phase, not architectural:** the deployment form (F7-FC2, deferred and re-anchored to the platform phase, L1403–1430) and identity provision/authentication (S-5/F-5, L1651–1658). Policy precedence mechanics have a routed successor with the destination venue uncommissioned (F7-OQ1 remainder, Routing Label Note L1250–1267) — recorded, preserved, non-blocking for implementation at human-governance and policy-execution grade.</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> - ADR-0141 IN-6 is the governing sufficiency statement: &quot;nothing required for multi-actor governance is left to invention except the technology itself&quot; (L1591–1603).</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> </span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> ---</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> ## IA-07 — Implementation Risk Assessment</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> *(Inference throughout — risk weighting is engineering judgement; the underlying facts are cited.)*</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> </span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> **High risks**</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> - **R-H1 — Distributed coordination mechanics.** Lease timers/protocols, heartbeat vs lease-expiry vs capability-loss detection, discovery wiring per mode, reconciliation and drain/transfer protocols are unratified mechanics (ADR-0143 L1295–1298) carrying the highest operational consequence: membership standing, availability and ADR-0129&#39;s partition conjunction all depend on them behaving exactly as the invariants require. Failure modes (silent standing loss, premature advertisement withdrawal) are precisely what the doctrine forbids.</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> - **R-H2 — Field-level contract register as gating prerequisite.** All record-class implementation (capabilities 1–4, 10) needs ADR-0140 F-4 produced first; per-field types are abstract until then (ADR-0140 C-5). Sequencing risk: starting record implementation before the register exists invites schema rework.</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> - **R-H3 — Placement execution machinery.** A declarative policy framework with telemetry/evidence pipeline and a continuous placement-evaluation loop in the mesh control plane (ADR-0144 L1262–1265), with no ratified syntax or representation (L1256–1259). Largest single new build; correctness bounds (prohibited inputs x–z, semantic-partition rejection L1266–1268, carriage ≠ causation) must be enforced in code.</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> - **R-H4 — Governance execution automation boundary.** Policy-driven automation of governance acts (ADR-0141 D-3 automation case, L762–775; F7-OQ5 resolved at form grade) must implement exactly-once-authorised execution with full attribution; an automation defect here creates unauthoritative state — the corpus&#39;s most prohibited outcome class.</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> **Medium risks**</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> </span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> - **R-M1 — Platform decisions made ad hoc.** Authn/identity provision and deployment form are ADR-0141&#39;s named platform-phase questions; storage, messaging, transports and AI orchestration are unowned by any record. Without the Platform Architecture Readiness process, these get decided during build without architectural anchor (first assessment R-5, still open).</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> - **R-M2 — Serialisation/validation discipline erosion.** The YAML profile (Y-3 prohibited constructs, Y-4 canonical representation, Y-5 no silent coercion), references-never-embeddings (IR-3/IR-4) and registry-owns-meaning precedence (ADR-0140 L801–812) are enforceable only by tooling and negative fixtures (R-2, L1278–1283). Continuous drift risk.</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> - **R-M3 — Evaluation-at-access performance discipline.** Visibility evaluation must never be cached past the access event (ADR-0141 VT-2); accidental memoisation is a compliance bug class (first assessment, unchanged).</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> - **R-M4 — Aggregate rebuild determinism at scale.** Derivation determinism (same canonical set → same aggregate modulo representation, ADR-0139 L704–709) plus canonical-fallback correctness (L793–800) must hold under concurrent canonical mutation; multi-instance convergence now resolves through placement doctrine but the rebuild path remains hot.</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> - **R-M5 — Sleep pause/resume correctness.** Pausable re-evaluation with state retention and unchanged-doctrine resumption (pause-is-not-cancel, ADR-0143 L848–854) is easy to violate subtly (dropping deferred work, weakening gates on wake).</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> **Low risks**</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> - Fixture/conformance generation — mechanically derivable from contracts, no semantic authority (ADR-0140 D-10).</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> - Vestigial standalone trust/bridge/exchange classes — inert types reserve the seams cheaply (first assessment Section 4).</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> - Analytics and health (optional capabilities) — safe to defer entirely; prohibitions bind only once metrics exist (ADR-0138).</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> </span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> ---</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> </span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> ## IA-08 — Gap Assessment</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> ```text</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> NONE</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> ```</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> </span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> No implementation blocker remains that requires a new ADR, ADR amendment, new contract authority or new architecture work.</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> </span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> ```text</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> New ADR required            NONE</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> ADR amendment required      NONE</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> New contract authority      NONE (ADR-0140 sole authority; FF-D verified absent)</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> New architecture work       NONE</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> ```</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> Justification:</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> 1. Every previously-blocking seam is ratified (IA-01). The eight resolved concerns and the discharged MN-3 route are recorded in ECOS-F-06 WP-04/05/07.</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> 2. The field-level contract register is a **ratified obligation**, not a gap — its production is commissioned work under existing authority (ADR-0140 F-4).</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> 3. Identity issuance (F10-OQ1/F10-FC8) is preserved with unchanged ownership and explicitly implementable as operational provisioning meanwhile (ADR-0142 L1237–1239).</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> 4. All preserved concerns (Part 2 inventory) are recorded deferred with unchanged ownership; none is an implementation blocker at the layer that owns it.</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> 5. Platform concerns are, by the corpus&#39;s own recorded non-goals, outside architecture — they route to the Platform Architecture Readiness process (PA section), not to architecture work.</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> </span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> ---</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> </span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> # Dedicated Platform Architecture Section</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> </span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> *(Descriptive only. The act prohibits technology, library, framework, database and language recommendations; nothing below selects any.)*</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> ## PA-01 — Required Capability Groups</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> </span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> Implementation capability groups requiring future platform decisions, each justified by the corpus:</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> </span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> | Capability group | Corpus justification |</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> |---|---|</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> | **Storage** | Tier-1 persistence, lifecycle tiers, snapshot layers, FF-B/FF-C durability (ADR-0120/0136/0137, ADR-0142 D-8, ADR-0143 D-9) |</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> | **Search / graph traversal** | 5-stage discovery pipeline, relationship traversal, aggregate rebuild, multi-hop candidate construction (ADR-0126–0128, ADR-0139) |</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> | **Policy execution** | Governance acts, placement policies, visibility evaluation-at-access (ADR-0141 D-3, ADR-0144 D-6, ADR-0133) |</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> | **Scheduling** | Lifecycle signal processing, lease renewal, re-evaluation carriage, snapshot schedules, budget enforcement (ADR-0136, ADR-0143 D-2, ADR-0144 D-4/D-8, ADR-0137 D11) |</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> | **Messaging / eventing** | Subscription delivery behaviour, discovery coordination, membership recorded-act propagation (ADR-0137 D11, ADR-0143 D-4; delivery behaviour ratified, transport never) |</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> | **Identity** | Actor identity for governance attribution (references only — AR-1), Fabric Id/Node Id provisioning (FF-A) |</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> | **Observability** | Metric families, health indicators, placement evidence pipeline (ADR-0138, ADR-0144 D-6 evidence layer) |</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> | **AI orchestration** | Understanding strategies/providers, Engram generation, engram locality (ADR-0122/0123, ADR-0144 D-7) |</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> | **Distributed coordination** | Leases, failure detection, discovery wiring, reconciliation, drain/transfer (ADR-0143 D-2/D-3/D-10) |</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> | **Serialisation tooling** | Canonical YAML profile enforcement, import/export transformations, fixture derivation (ADR-0140 D-7/D-10) |</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> </span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> ## PA-02 — Technology-Neutral Constraints</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> </span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> Requirements imposed by the ADRs — constraints, not solutions:</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> </span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> ```text</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> C-1   Must support global artefact addressability regardless of</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>       placement (R-1, ADR-0142 L434–440).</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> C-2   Must preserve semantic invariance under topology change;</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>       a deployment requiring semantic change to change topology</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>       is outside the ratified model (ADR-0142 L1118–1125).</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> C-3   Must support the closed seven-state membership lifecycle with</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       recorded-act state changes and no silent termination</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>       (ADR-0143 D-2/D-3).</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> C-4   Must support availability recording: FF-B Active/Withdrawn</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>       recorded acts, whole-MCD granularity, never silent</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>       replacement (ADR-0142 D-8; ADR-0143 L1226–1239).</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> C-5   Must support contract-grade records with one canonical</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>       identifier per grade, typed references never embeddings,</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>       and canonical-records-win integrity (IR-1/IR-3/IR-4/IR-6,</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>       ADR-0140 D-4).</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> C-6   Must support governance traceability: per-act provenance,</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>       matter lifecycle, never-pruned history, no state replay</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>       (ADR-0141 D-3, LC-3/LC-6).</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> C-7   Must support evaluation-at-access for visibility with no</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>       caching past the event (VT-2).</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> C-8   Must support policy-driven placement consuming exactly the</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>       allowed inputs and rejecting the prohibited inputs, with</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>       governance precedence (ADR-0144 D-2/D-6).</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> C-9   Must support degrade-or-suspend behaviour on budget exhaustion</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>       and replay-preferred degradation generally — never silent</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>       truncation, never weakened gates (ADR-0144 D-8; ADR-0142</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>       L1127–1135).</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> C-10  Must support pause-and-resume of background work with state</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a>       retention and unchanged doctrine (pause-is-not-cancel,</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a>       ADR-0143 D-5).</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> C-11  Must reproduce exact recovery ordering with fail-closed</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a>       partials and never-recomputes (ADR-0137 D5, ADR-0136 D-8).</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> C-12  Must support canonical deterministic serialisation with no</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>       silent coercion and no prohibited constructs (Y-3/Y-4/Y-5),</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>       plus lossless format mapping for any adopted format</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>       (ADR-0140 D-7/D-9).</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> C-13  Must remain complete without Chord (C-3, ADR-0140 L907–911)</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>       and express every contracted structure losslessly in any</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>       adoptable format (M-3).</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> C-14  Must support one logical governance surface across many</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a>       physical locations without embedding divergent governance</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>       semantics in deployment form (DD-5; ADR-0141 L1421–1426).</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> ```</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> ## PA-03 — Architecture-To-Platform Hand-Off Matrix</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> | Implementation surface | Architecture says | Platform must decide |</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> |---|---|---|</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> | Governance execution | Act model, record classes, authority representation, matter lifecycle fully ratified (ADR-0141 D-3/D-4) | Deployment form (library/service/capability — F7-FC2); policy-engine technology; identity/authn provision; workflow runtime |</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> | Membership &amp; lifecycle | Seven states, lease-as-indicator, admission trigger, reconciliation-before-resumption (ADR-0143 D-2/D-3) | Lease timers/protocols; heartbeat and failure detectors; join/withdraw orchestration tooling |</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> | Discovery | Four modes with invariants; confers nothing; fail-closed (ADR-0143 D-4) | Registry/rendezvous implementation; transports; introducer wiring; mode-selection operation |</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> | Advertisement | FF-B semantics and state discipline (ADR-0142 D-8) | Storage/propagation of advertisement records; renewal mechanics |</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> | Placement | Inputs, locality dimensions, hierarchy, precedence, categories, actions, budget semantics (ADR-0144 D-1…D-8) | Policy representation syntax (none ratified); scheduler/queue technology; telemetry pipeline; evaluation-loop implementation |</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> | Knowledge movement | Hydration/caching/replication distinctions, triggers, integrity floor (ADR-0144 D-5) | Replication transport; cache technology; hydration mechanisms; replication-set mechanics |</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> | Records &amp; schema | Field-level contracts (pending F-4); four-layer validation; canonical YAML posture (ADR-0140) | Storage engine; indexing; per-field physical encoding; schema-evolution tooling |</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> | Preservation &amp; recovery | Snapshot layers, manifest, exact recovery ordering (ADR-0137) | Encryption/signing schemes; schedules; backup media; verification tooling |</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> | Understanding | Event/Engram contracts, determinism profiles, replay (ADR-0122/0123) | AI orchestration platform; provider framework; strategy execution runtime |</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> | Exchange &amp; federation | XB gates, provenance floor, bridge posture (ADR-0130/0134/0135) | Transport protocols; agreed fabric contracts (ADR-0142 F-7); agreement-artefact medium once F11-OQ2 has its venue |</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> | Observability &amp; health | Metric families, operation classes, AI posture gates (ADR-0138) | Metrics stack; dashboards; alerting (exemplars only, never doctrine) |</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> </span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> ## PA-04 — Platform Decision Inventory</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> </span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> Descriptive inventory of decisions that remain outside architecture:</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> </span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> ```text</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> P-01  Data storage engine(s) and physical layout</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> P-02  Graph/traversal technology for discovery and aggregates</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> P-03  Messaging/queueing/eventing infrastructure</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> P-04  Search/index technology</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> P-05  Governance policy-engine representation and runtime</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> P-06  Placement policy representation syntax and evaluation engine</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> P-07  Scheduler/queue technology for lifecycle, leases, budgets</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> P-08  Identity provision and authentication technology</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> P-09  Secrets/key management and backup encryption/signing schemes</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> P-10  Observability stack</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> P-11  AI orchestration platform and Understanding provider framework</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> P-12  Deployment architecture and runtime topology</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> P-13  Network transports and discovery wiring</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> P-14  Governance deployment form (F7-FC2: shared library vs</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>       shared service vs independent capability)</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> P-15  Serialisation tooling and schema-evolution mechanics</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> P-16  Agreed fabric contracts for cross-estate interoperability</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>       (ADR-0142 F-7; ADR-0143 F-8)</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> ```</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> </span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> ## PA-05 — Questions For Platform Architecture Readiness</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> </span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> Usable directly as interview input:</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> </span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> 1. **Identity &amp; authentication.** What provisions actor identity for governance attribution (references only — ADR-0141 AR-1) and Node Id/Fabric Id provisioning (FF-A) until the F10-OQ1 registry venue exists? What authn model fronts the governance act surface?</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> 2. **Governance deployment form (F7-FC2).** Shared library, shared service, or independent capability — with the constraint that no form may embed divergent governance semantics (ADR-0141 L1421–1426)?</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> 3. **Storage.** Which storage engine(s) honour C-1…C-6, C-11 (invariants above): independent addressability, rebuildable derived forms, storage-rejects-reserved-values, contract-grade record durability, exact recovery ordering?</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> 4. **Policy representation.** What declarative syntax satisfies both governance policies (form/content split, IN-2) and placement policies (behaviour grade only, ADR-0144 L1256–1259), keeping schema ≠ serialisation (Y-2)?</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> 5. **Distributed coordination mechanics.** Which lease, heartbeat and failure-detection mechanics satisfy lease-as-indicator (expiry never terminates standing), and which discovery transports satisfy the no-broadcast-dependence and fail-closed invariants per deployment?</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> 6. **Messaging/eventing.** What infrastructure delivers the ratified delivery *behaviour* (rates, quotas, batching, retry — ADR-0137 D11) and propagates membership recorded acts without introducing semantics?</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> 7. **Placement execution.** What telemetry pipeline and evaluation-loop implementation supports the evidence layer without letting evidence decide (evidence informs policy execution — ADR-0144 L880–885)?</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> 8. **AI orchestration.** What platform executes Understanding strategies/providers and Engram generation under the determinism profiles, with engram-locality optimisation (ADR-0144 D-7)?</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> 9. **Preservation.** Which encryption/signing schemes and schedules fill ADR-0137&#39;s named-but-free fields?</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> 10. **Deployment topology.** What runtime topology preserves semantic invariance under topology change (C-2) and supports one-logical-surface governance distribution (C-14)?</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> 11. **Serialisation tooling.** What enforces the canonical YAML profile (Y-3/Y-4/Y-5) and generates fixtures/conformance suites mechanically (D-10)?</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> 12. **Cross-estate interoperability.** What form will agreed fabric contracts take (ADR-0142 F-7), and what transport realises XB gates without carrying governance?</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> ## Platform Anti-Pattern Statement</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> </span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> ```text</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> REJECTED BY THE ACT AND UPHELD HERE:</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> Technology As Architecture, Library As Architecture,</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> Product As Architecture, Vendor As Architecture,</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> Framework As Architecture, Architecture By Tool Choice.</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> </span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> Nothing in this report selects, recommends or excludes any</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> technology. Every platform item above is a decision the</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> Platform Architecture Readiness process must make against</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> the constraints recorded in PA-02.</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> ```</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> </span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> ---</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> </span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> # Part 2 — Future Concern And Programme Allocation Assessment</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> </span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> *(Advisory only. Per FCA-01: recommendations, never assignments. No concern is owned, assigned, scheduled or approved by appearing here. Future authority acts remain required.)*</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> </span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> ## FCA-04 — Open Concern Inventory</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> </span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> All preserved concerns remaining after ADR-0144 (ledger: 5 resolved / 0 routed / 27 preserved — ADR-0144 D-11; recorded in ECOS-F-06 WP-09). Statuses are as their owning records leave them; ownership is unchanged everywhere.</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> </span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> | Concern | Subject (per register/owning records) | Status | Owner | Architectural relationship |</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> |---|---|---|---|---|</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> | F10-OQ1 | Identity issuance / bootstrap registry venue | Deferred, open | Unowned (venue decision owed) | Feeds FF-A issuance mechanics; ADR-0142 L1237–1239 permits operational provisioning meanwhile |</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> | F10-OQ8 | Distributed governance integration | Deferred, open | Preserved, unchanged | Governance × distribution composition beyond ADR-0141 DD-5 |</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> | F10-FC1 | Cross-mesh governance (multi-lattice) | Deferred | Preserved | Cross-mesh governance futures family (with F7-FC1/FC4/FC5/FC6, F10-FC11) |</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> | F10-FC2 | Global placement optimisation | Preserved by name (ADR-0144 D-11) | Preserved, unchanged | Placement optimisation beyond per-mesh policy; would require amendment to activate |</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> | F10-FC3 | Knowledge distribution networks (KDN) | Preserved by name (ADR-0144 D-11) | Preserved, unchanged | Replication-set doctrine (ADR-0144 D-5) explicitly is not a KDN resolution |</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> | F10-FC4 | Autonomous mesh placement | Preserved by name (ADR-0144 D-11) | Preserved, unchanged | Continuous rebalancing here is policy-executed; autonomous placement categorically distinct; formal amendment required |</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> | F10-FC5 | Specialised node classes | Deferred | Preserved | Deployment patterns only (register) |</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> | F10-FC6 | Large-scale fabric operation | Deferred | Preserved | Scale phase (pairs with F12-FC3) |</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> | F10-FC7 | Knowledge lifecycle analytics | Deferred | Preserved | Operational maturity (pairs with knowledge-health metrics) |</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> | F10-FC8 | Bootstrap registry dependency / RegistryHub shared ecosystem fabric | Deferred, open | Preserved | Registry ownership model; pairs with F10-OQ1 |</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> | F10-FC9 | Distributed understanding meshes (understanding farms, reasoning pools) | Deferred | Preserved | Distributed maturity |</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> | F10-FC10 | Distributed knowledge stewardship (delegation, elections) | Deferred | Preserved | Operational modelling of governance semantics |</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> | F10-FC11 | Cross-mesh governance | Deferred | Preserved | Cross-mesh governance futures family |</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> | F7-FC1 | Cross-mesh governance (multi-lattice governance) | Deferred | Preserved | ADR-0141 Non-Goals (L1774–1798) |</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> | F7-FC4 | Cross-mesh governance future | Deferred | Preserved | ADR-0141 Non-Goals |</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> | F7-FC5 | Cross-mesh governance future | Deferred | Preserved | ADR-0141 Non-Goals |</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> | F7-FC6 | Cross-mesh governance future | Deferred | Preserved | ADR-0141 Non-Goals |</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> | F7-FC2 | Governance Framework deployment form | **Deferred — re-anchored to platform phase** (ADR-0141 D-9, L1403–1430) | Platform phase successor (S-5) | The one governance concern that routes to Platform Architecture Readiness |</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> | F7-OQ1 (remainder) | Governance policy conflict-resolution precedence | Routed per ADR-0124 F-3; **destination venue uncommissioned and unassigned** (ADR-0141 Routing Label Note, L1250–1267) | Venue assignment owed at next Register Reconciliation Act | Policy precedence mechanics |</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> | F11-OQ2 | Exchange/bridge agreement artefact venue | Open; flagged three times in the ratified corpus | Unowned; authority venue decision precedes authoring | Blocks agreement artefact authoring; federation-only |</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> | F12-OQ1 | Perspective-specific confidence | Open | Unowned (jointly held through CAND-0143/CAND-0144 lineage per ADR-0141 D-9) | Understanding-layer refinement |</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> | F12-OQ4 | Governance profile templates | Open | Unowned (same lineage) | Reusable governance profiles |</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> | DA-FC1 | Analytics-informed configuration feedback | Deferred | ECOS-F Architecture Authority (F-4 amendment path) | Automation from metrics; feedback prohibited by default |</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> | CAND-0144-NQ1 | Formal drift-comparison standards | Deferred, unowned | Unowned (&quot;Not A Metric Claim&quot; protection, ADR-0138 D6/D11) | Matters only if Engram regeneration is used |</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> | F6-OQ1 | Reasoning Goal data model | Open | Unowned | Understanding-layer data model (with F6-OQ2) |</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> | F4-OQ4 | Paradigm | Deferred | Deferred by source | Perspective-model exploration |</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> | F4-FC4 | Chord representation — perspectives | Open | Preserved | Declaration-language future (ADR-0140 D-8 boundary) |</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> | F5-FC8 | Chord representation — engrams | Open | Preserved | Declaration-language future |</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> </span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> **Implementation-derived obligations** (not concerns in the ledger, but outstanding work with programme relevance):</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> </span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> ```text</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> ADR-0140 F-4    Field-level Canonical Contract Register production</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> ADR-0141 F-5    Platform phase inherits F7-FC2 and</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>                 identity provision/authentication</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> ADR-0142 F-7 /  Agreed fabric contracts (cross-estate</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> ADR-0143 F-8    interoperability), platform phase</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> ADR-0143 F-7    Identity-issuance composition (consumes F10-OQ1 outcome)</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> ADR-0139 F-1    CAND-0150 field-level aggregate schema successor</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>                 (uncommissioned; authoring requires its own act)</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> ```</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> </span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> ## FCA-05 — Programme Recommendation Matrix</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> </span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> Programme boundaries per the act&#39;s definitions. Confidence: HIGH / MEDIUM / LOW.</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> </span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> | Concern | Suggested programme | Confidence | Why best fit | Why others less suitable |</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> |---|---|---|---|---|</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> | F10-OQ1 identity issuance venue | **GOV** (venue/decision-rights) then Lattice-Implementation (mechanics) | MEDIUM | The open question is a rights/venue decision — who may issue identities — which is governance territory; mechanics follow the decision | Lattice-Implementation first would build issuance machinery with no ratified venue; RC adds nothing — the question is settled in kind, only unassigned |</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> | F10-OQ8 distributed governance integration | **GOV** | HIGH | Governance semantics across distributed surfaces is squarely authority/decision-rights | Lattice-Implementation would risk inventing governance mechanics; the corpus&#39;s own discipline routes governance to GOV |</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> | F10-FC1, F10-FC11 cross-mesh governance | **GOV** | MEDIUM | Same family as F10-OQ8; cross-fabric authority questions | ECOS-F-Lattice-Implementation premature until federation exists; DX/RC irrelevant |</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> | F7-FC1, F7-FC4, F7-FC5, F7-FC6 cross-mesh governance futures | **GOV** | HIGH | ADR-0141 records them as governance futures beyond its boundary (Non-Goals) | They are governance semantics, not execution mechanics |</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> | F7-FC2 deployment form | **Platform phase** (as ADR-0141 itself re-anchored it) | HIGH | The owning record moved it there explicitly (D-9) | Any other programme would contradict the recorded routing |</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> | F7-OQ1 remainder (precedence mechanics) | **GOV** | HIGH | Policy precedence is policy mechanics within the governance programme&#39;s recorded handoff | Lattice-Implementation would implement precedence before it is settled |</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> | F10-FC2 global placement optimisation | **ECOS-F-Lattice-Implementation** | MEDIUM | Operational optimisation over ratified placement doctrine; trigger-gated to the operational-optimisation phase | GOV wrong — it is optimisation, not authority; RC wrong — doctrine already exists |</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> | F10-FC3 knowledge distribution networks | **ECOS-F-Lattice-Implementation** | MEDIUM | Distribution mechanics over the ratified replication trio; ADR-0144 D-11 preserved it exactly for this | GOV/RC less suitable — mechanics, not semantics |</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> | F10-FC4 autonomous mesh placement | **RC** | MEDIUM | Would require formal amendment (ADR-0144 D-11 records the categorical distinction); premature for implementation | Lattice-Implementation would either violate the amendment requirement or drift into it silently |</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> | F10-FC5 specialised node classes | **ECOS-F-Lattice-Implementation** | LOW | Deployment-pattern concern; low urgency | RC unnecessary — the concept is understood; no governance content |</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> | F10-FC6 large-scale fabric operation | **ECOS-F-Lattice-Implementation** | MEDIUM | Scale-phase execution concern (with F12-FC3) | Governance content absent |</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> | F10-FC7 knowledge lifecycle analytics | **ECOS-F-Lattice-Implementation** | LOW | Operational-maturity observation capability; pairs with ADR-0138 health metrics | GOV/RC not indicated |</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> | F10-FC8 RegistryHub shared ecosystem fabric | **ECOS-F-Lattice-Implementation** (build) with **GOV** (ownership-model decision) | MEDIUM | The registry ownership decision is governance; the shared-fabric build is implementation | Either alone half-covers it; RC wrong — the trigger (F:10–F:12 completion) is already satisfied |</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> | F10-FC9 distributed understanding meshes | **RC** | MEDIUM | Understanding farms/reasoning pools are future-state investigation; implementation premature | Lattice-Implementation would build on the greenfield provider layer (F6-FC1) first |</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> | F10-FC10 distributed knowledge stewardship | **GOV** | MEDIUM | Delegation and elections are governance semantics | Lattice-Implementation would model authority without authority doctrine |</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> | F11-OQ2 agreement artefact venue | **ECOS-F-Lattice-Implementation** (artefact authoring) after an authority venue decision | MEDIUM | Cross-fabric exchange mechanics live with the distributed programme; the venue decision itself is an authority act | GOV could own the venue decision but the artefact is exchange doctrine; RC wrong — the concern is well understood, only unvenued |</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> | F12-OQ1 perspective-specific confidence | **ECOS-F-Lattice-Implementation** | MEDIUM | Understanding-execution refinement; needs an authority claim to be owned first | GOV/RC not indicated; DX irrelevant |</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> | F12-OQ4 governance profile templates | **GOV** | HIGH | Reusable governance profiles are governance-form content | Lattice-Implementation would template authority without governance ownership |</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> | DA-FC1 analytics-informed configuration feedback | **GOV** | MEDIUM | Requires an authority amendment (F-4 path) to permit automation from metrics; the decision is governance even though the mechanism is operational | Lattice-Implementation cannot self-authorise the feedback loop; RC unnecessary |</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> | CAND-0144-NQ1 drift-comparison standards | **RC** | MEDIUM | Investigation-grade; matters only if regeneration is used; protected from metric claims | Lattice-Implementation premature; no governance content |</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> | F6-OQ1 Reasoning Goal data model | **ECOS-F-Lattice-Implementation** | MEDIUM | Understanding-layer data model needed when the Understanding layer is built | GOV/RC not indicated |</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> | F4-OQ4 Paradigm | **RC** | HIGH | Explicitly deferred exploration by its source | All others premature |</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> | F4-FC4, F5-FC8 Chord representation (perspectives/engrams) | **DX** | MEDIUM | Declaration-language representation is authoring/declaration tooling — developer- and authoring-facing; ADR-0140 D-8 fixes the boundary (Chord optional) | Lattice-Implementation wrong — Chord-less estates are complete; RC unnecessary — representability is established |</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> | ADR-0140 F-4 field-level contract register | **ECOS-F-Lattice-Implementation** | HIGH | Mechanical derivation from ratified contracts; first build prerequisite | GOV/RC/DX not indicated |</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> | Agreed fabric contracts (ADR-0142 F-7/ADR-0143 F-8) | **ECOS-F-Lattice-Implementation** with platform phase | HIGH | Federation boundary definition consumed by exchange/bridge implementation | Governance already fixed the boundary semantics; only the contract form remains |</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> </span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> ## FCA-06 — Future Tranche Suggestions</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> </span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> *(Advisory groupings only. Dependency chains explained; nothing scheduled.)*</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> </span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> ```text</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> Tranche A — Contract &amp; Governance Foundation</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>   Scope:   ADR-0140 F-4 field-level contract register;</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>            governance record classes + act machinery</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a>            (ADR-0141); F12-OQ4 and F7-OQ1 remainder</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>            resolution feed policy-form content.</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>   Depends on: nothing architectural (all doctrine ratified).</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>   Unblocks: every record-class implementation; all other</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>            tranches consume contracts.</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> </span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> Tranche B — Fabric Participation</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a>   Scope:   FF-A identity fields + provisioning; FF-B</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a>            advertisement machinery; FF-C membership records;</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>            lifecycle/lease/failure-detection/discovery</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a>            mechanics; agreed fabric contracts (with platform).</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a>   Depends on: Tranche A (contract field-levels);</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>            platform decisions P-01/P-03/P-08/P-13;</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a>            F10-OQ1 venue outcome (or documented</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>            operational-provisioning posture).</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a>   Unblocks: any multi-node deployment; Tranches C and D.</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> </span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> Tranche C — Placement &amp; Knowledge Movement</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>   Scope:   Placement policy engine + evaluation loop;</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a>            hydration/caching/replication mechanisms;</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a>            traversal budget enforcement; re-evaluation</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>            carriage; aggregate-convergence posture.</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a>   Depends on: Tranche B (membership + advertisement to place</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>            against); platform decisions P-06/P-07.</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a>   Unblocks: operational optimisation phase; eventual</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>            F10-FC2/F10-FC3 trigger evaluation.</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> </span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> Tranche D — Federation &amp; Cross-Mesh</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>   Scope:   F11-OQ2 venue decision then agreement artefact;</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>            F10-OQ8 distributed governance integration;</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>            cross-mesh governance futures (F7-FC1/FC4/FC5/FC6,</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>            F10-FC1/FC10/FC11) as authority acts mature them.</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   Depends on: Tranche B (fabric identity + exchange seams);</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>            separate authority venue acts throughout.</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>   Unblocks: multi-estate federation; bridge operationalisation.</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> </span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> Exploratory set (RC; no tranche):</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a>   F4-OQ4, F10-FC4, F10-FC9, CAND-0144-NQ1,</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a>   and the trigger-gated F12 futures (F12-FC1…FC6).</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> ```</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> </span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> **Why these groupings:** each tranche shares a single dependency gate (contracts → participation → placement → federation) and each later tranche consumes only ratified doctrine from earlier ones, preserving the corpus&#39;s own layering (fabric → membership → placement). Tranche A has no architectural dependency at all — it is pure derivation plus governance-form implementation.</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> </span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> ## FCA-07 — Platform Readiness Relationship</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> </span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> For each concern, its relationship to the Platform Architecture Readiness process:</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> </span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> | Relationship | Concerns |</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> |---|---|</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> | **Not relevant to platform** | F4-OQ4, F4-FC4, F5-FC8 (declaration-language futures); F12-OQ1 (understanding refinement); F10-FC7 (lifecycle analytics — capability, not platform) |</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> | **Provides platform constraints** | ADR-0140 F-4 (field-level contracts constrain storage/serialisation choices); F10-FC2/F10-FC3 (bound what optimisation may later demand); F11-OQ2 (agreement artefact will bound exchange platform); C-1…C-14 in PA-02 generally |</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> | **Requires platform decisions** | F7-FC2 (deployment form); F10-OQ1/F10-FC8 mechanics-side (identity provisioning technology); agreed fabric contracts (transport/contract form); F7-OQ1 remainder&#39;s eventual mechanics (policy-engine technology) |</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> | **Blocked on platform decisions** | F10-FC5 (specialised node classes — meaningful only once deployment patterns exist); F10-FC6 (scale operation — depends on runtime topology decisions); F10-FC9 (distributed understanding meshes — depends on AI-orchestration platform); F10-FC4 (autonomous placement — blocked first on amendment authority, then on operational telemetry platform) |</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> </span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> ## Recommended Sequencing Notes</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> </span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> 1. **Tranche A first, unconditionally** — it has zero architectural dependency and every other tranche consumes its output.</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> 2. **Run the Platform Architecture Readiness Interview using PA-05** before Tranche B begins; identity/authn (question 1) and deployment form (question 2) are the two questions ADR-0141 itself hands over, and they gate governance and fabric participation respectively.</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> 3. **Record ownership for the unowned items** (F12-OQ1, F12-OQ4, F6-OQ1, F11-OQ2 venue, F10-OQ1 venue, F7-OQ1 destination) even if only to confirm they stay unowned — silent ownership drift is the recorded failure mode.</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> 4. **Federation work waits for Tranche B and the F11-OQ2 venue decision** — the corpus flags the agreement artefact as the single largest open item in the exchange family.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> 5. **The exploratory set waits for its recorded triggers** — completing architecture has not created new triggers, and the register&#39;s own futures discipline says they &quot;await their recorded trigger&quot;.</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> </span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> ---</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> </span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> # Non-Authority Statement</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> </span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> ```text</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> This assessment is advisory, non-authoritative and non-binding.</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> </span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> It creates no authority, no doctrine, no ownership, no venue,</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> no roadmap, no technology selection and no programme commitment.</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> </span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> No concern is owned, assigned, scheduled or approved solely</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> because it appears here.</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> </span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> Architecture remains authoritative. Registers and assessments</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> follow the ADRs. Never the reverse.</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> </span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> Future authority acts remain required for every ownership,</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> venue and commissioning decision referenced above.</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> ```</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> </span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> ---</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> </span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> # Assessment Verdict</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> </span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> ```text</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> SECOND IMPLEMENTATION FEASIBILITY ASSESSMENT</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> </span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> IA-01  COMPLETE</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> IA-02  16 implementation capabilities identified</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> IA-03  FF-A / FF-B / FF-C present; FF-D absent;</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a>        F-4 field-level register outstanding</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> IA-04  Distributed fabric implementable as ratified</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> IA-05  Operational doctrine sufficient</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> IA-06  Governance doctrine sufficient (form grade)</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> IA-07  4 high / 5 medium / 3 low risks recorded</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> IA-08  NO GAP requiring architecture work</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> </span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> Platform section: PA-01…PA-05 produced</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> Programme section: FCA-04…FCA-07 produced</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> </span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> VERDICT:</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> IMPLEMENTATION READY</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> WITH PLATFORM DECISIONS PENDING</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> </span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> Next expected process:</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> Platform Architecture Readiness Interview</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> ```</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-9ebeaf090e2f5734ee2f.html#L1">chorais/.fugue/work/adr-extraction/ECOS-F-07-second-implementation-feasibility-assessment-2026-11.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-9ebeaf090e2f5734ee2f&quot;,
+  &quot;title&quot;: &quot;ECOS-F-07-second-implementation-feasibility-assessment-2026-11.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-9ebeaf090e2f5734ee2f&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9ebeaf090e2f5734ee2f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9ebeaf090e2f5734ee2f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

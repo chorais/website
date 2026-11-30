@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. lattice-implementation-feasibility-report.md — Draft.">
+<title>lattice-implementation-feasibility-report.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-d9f61f8f9aef59adc124","title":"lattice-implementation-feasibility-report.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d9f61f8f9aef59adc124"],"source_passages":[{"source_id":"src-d9f61f8f9aef59adc124","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d9f61f8f9aef59adc124","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>lattice-implementation-feasibility-report.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>59e1749dd242323330c31eec87cc1fd11c8800fa69356e8197545c4ae856397f</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F Lattice — Implementation Feasibility Report</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Prepared for:** ECOS-F Architecture Authority</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Scope:** Ratified corpus ADR-0115 → ADR-0138 (24 ADRs), shared-understanding sources (F:1–F:12), register state (ECOS-F-01…05)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Activity class:** Architecture analysis only — no drafting, no ratification text, no open-question resolution</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Method note:** Statements are tagged *(Ratified — ADR-xxxx)*, *(Shared Understanding — F:x)*, *(Open Question)*, or *(Inference)* where I extrapolate beyond recorded material. Confidence in every extraction below is high; all three ADR clusters were read in full.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ---</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## Section 1 — Executive Assessment</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ### Overall implementation readiness status</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> **BUILDABLE WITH GAPS.**</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> A standalone, single-node / single-estate Lattice implementation **can be built today** from the ratified corpus. This is not a concession — it is the corpus&#39;s own design: the ADRs ratify *responsibility-grade* models (structures, state machines, field envelopes, invariants, fail-closed disciplines, prohibitions) and explicitly exclude mechanics, storage engines, serialisation and deployment from doctrine (Non-Goals in ADR-0115 N:3, ADR-0120, ADR-0137, ADR-0138). ADR-0129 states in its own terms that the single-node degenerate case &quot;is exactly the ADR-0126 model&quot;; ADR-0130&#39;s Exchange Directive defaults to &quot;No Directive&quot;; ADR-0134&#39;s &quot;no record = None, fail-closed&quot; makes cross-fabric trust a no-op when there is no other fabric. The distributed seam is **reserved, not missing**.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> The gaps are of three kinds, and they must not be conflated:</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 1. **Mechanics gaps (by design, estate-policy-bound).** Scoring functions for the nine ranking surfaces (ADR-0128), lifecycle signal computation (&quot;deliberately informal&quot;, ADR-0136 F-5), snapshot serialisation formats, backup signing/encryption schemes (fields named, schemes free — ADR-0137 D4), metric thresholds (&quot;no universal health standard&quot;, ADR-0138). The implementer must design these; the corpus constrains but does not supply them.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> 2. **Ratified-doctrine gaps (real, but scoped outside standalone).** The entire Distributed Fabric layer — fabric identity, node/mesh membership, placement policy (DF-A/B/C) — is unratified. Multi-node and multi-estate builds are **blocked in ratified terms**; ADR-0129&#39;s capability advertisement names DF-A as its owning successor, and F10-OQ3 (deployment model) is recorded *Deferred Unassigned*.</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> 3. **Platform gaps (never intended for the corpus).** Authentication, secrets, deployment, APIs, tenant-isolation mechanics, ops tooling and migration procedures are silent across all 24 ADRs (Section 10). These are implementation-programme concerns, not unfinished architecture — but an authority deciding to build must know the corpus will not carry them.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ### Confidence level</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> **High (≈85%)** for the standalone-buildability conclusion. The corpus was read in full; every build-blocking structure cited below was verified in determination text. Residual uncertainty: (a) no reference implementation exists to falsify the &quot;responsibility-grade is sufficient&quot; claim; (b) cross-ADR composition has been review-tested for contradiction but never for implementability under load *(Inference)*.</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ### Principal risks</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> - **R-1 — Governance mechanics vacuum.** ADR-0124 ratifies the authority model but formal RBAC, policy schemas, precedence mechanics and workflows are deferred to the GOV programme (F7-OQ1…OQ5, F7-FC2). An implementer must invent a policy engine that honours six authority classes and four instruments without a ratified representation format.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> - **R-2 — Understanding layer is structure without supply.** ADR-0123 ratifies the Understanding Event contract but F6-FC1 explicitly warns &quot;No successor may assume a standard strategy exists&quot; — every Understanding Strategy and Provider is greenfield.</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> - **R-3 — Distributed seam retrofit cost.** The seams (five provenance classes, XB-1…XB-6, trust record classes, bridge lifecycle) are cheap to reserve now and costly to retrofit *(Inference — grounded in CAND-0135-NQ1: a sixth provenance class would require an authority act)*.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> - **R-4 — Threshold vacuum in lifecycle.** Decay thresholds, vitality scoring (F12-FC2) and retention schedules are estate policy; inconsistent estate choices across future estates become a governance-alignment problem *(Inference)*.</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> - **R-5 — Platform concerns arriving late.** Because no ADR covers auth/identity issuance, an implementation programme will make security decisions with no architectural anchor — the exact failure mode the corpus&#39;s discipline exists to prevent.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ### Principal strengths</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> - **Invariant density is implementation-ready.** Exact state names, field envelopes (14-field Assertion, 16-field Relationship, 19-field Understanding Event), closed sets (12 vocabulary types, 9 ranking surfaces, 5 triggers, 4 operation classes, 7 negations ×3), and fail-closed defaults are quoted normatively — an implementer can encode them as tests.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> - **Recovery-state doctrine is unambiguous.** The never-recomputes list, restoration ordering and partial-recovery posture (ADR-0136 D8, ADR-0137 D5) remove entire categories of design ambiguity.</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> - **Technology neutrality is deliberate and consistent.** No ADR selects a store, format or language; fit assessments (Sections 5–6) are therefore about team/scale, not compliance.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> - **Degenerate-case honesty.** The corpus states exactly what collapses in single-node rather than leaving it to inference.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> ---</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ## Section 2 — Architecture Coverage Assessment</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> Grades: **COMPLETE / SUFFICIENT / PARTIAL / INSUFFICIENT**.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | Layer | ADRs | Architecture Maturity | Implementation Readiness | Remaining Dependencies | Outstanding Questions |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> |---|---|---|---|---|---|</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | **Knowledge** | 0115, 0116, 0117 | **SUFFICIENT** | High — 14-field envelope, Fact ladder, 6 review outcomes, 4 behaviour profiles all normative | Serialisation/storage (implementation concern by design) | Status-history record format; confidence scales *(implementation)* |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | **Relationships** | 0118, 0119, 0120 | **SUFFICIENT** | High — 16-field record, 12-type registry, 4 storage classes, ASSERT-01-REL pattern | Aggregate model detail (F12-OQ2 → CAND-0121); strength value-grade semantics *(implementation)* | F8-OQ4 (`contains` collection semantics — Moderate) |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | **Collections** | 0125 | **SUFFICIENT** | High — membership record fields, governance profile, lifecycle, hierarchy all named | Eventing model (F8-OQ3 → optional candidate) | F8-OQ3 only; build proceeds without it |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | **Understanding** | 0121, 0122, 0123 | **PARTIAL** | Medium — record/event structures complete; **no strategy set, no provider framework, thin determinism semantics** | Provider architecture (F9-FC6/F6-FC2); standard strategies (F6-FC1 — explicitly none may be assumed) | F4-OQ4 (Paradigm), F6-FC1–FC8 |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | **Governance** | 0124, 0133 | **PARTIAL** | Medium — authority classes, instruments, audit tiers, visibility taxonomy complete; **no RBAC, no policy schema, no workflows** | GOV programme (F7-OQ1…OQ5, F7-FC2) | F7-OQ3 is the largest single governance gap |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | **Discovery** | 0126, 0127, 0128 | **SUFFICIENT** | High — 5-stage pipeline, 6 context classes, composition order, R-1…R-5, V-1…V-4, 9 surfaces | Scoring/fusion functions (implementer designs within rules) | F9-FC6 (provider architecture), F9-OQ1 (goal convergence) |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | **Exchange** | 0130, 0135 (partial) | **PARTIAL** | Low for federation / n/a standalone — XB rules and gates normative; **agreement artefact itself unratified** | F11-OQ2 (agreement venue — flagged three times), DF-A fabric identity | F11-OQ2/3/4/5/7; CAND-0135-NQ1–NQ4 |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | **Trust** | 0134 | **PARTIAL** | Medium — record classes, 5-level scale, alignment levels 0–3, event taxonomy complete; **policy content undefined** | DF-A (fabric identity); F11-OQ2 | What evidence moves which level *(open, F11-OQ8 resolved only in principle)* |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | **Bridge** | 0135 | **PARTIAL** | Low standalone — 4-leg posture, two-boundary discipline, lifecycle complete; wholly multi-estate | Second estate; CAND-0141-NQ1 (chaining, unowned) | None blocking standalone |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> | **Lifecycle** | 0136 | **SUFFICIENT** | High — 7 states, 4 signal families, 5 tiers, 3 grades, default precedence, dark-tier records | Signal computation informal by design (F12-FC2 standards deferred) | F12-OQ1, F12-OQ4 (Moderate) |</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> | **Preservation** | 0137 | **SUFFICIENT** | High — 7 snapshot layers, 5 manifest fields, 7 backup contents, exact recovery ordering, fail-closed gates | Serialisation format, encryption/signing schemes, schedules *(all estate policy / implementation)* | CAND-0144-NQ1 (drift standards — unowned) |</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> | **Operational Governance** | 0138 | **SUFFICIENT** | Medium-High — 5 metric families, 4 operation classes, AI posture gates, health indicators | All thresholds/weights estate policy; transport/tooling exemplars only | F12-FC2 (vitality standards — load-bearing deferral) |</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> **Reading:** ten of twelve layers are SUFFICIENT for standalone build; Understanding and Governance are PARTIAL — not because doctrine is missing but because their *supply side* (strategies, providers, policy mechanics) was deliberately routed to deferred programme work.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> ---</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> ## Section 3 — Standalone Lattice Feasibility</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> Single-node / single-estate assessment. &quot;Can Build Now?&quot; means from ratified doctrine without inventing new architecture (mechanics design is always required; that is not a gap).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> | Capability | Can Build Now? | Enabling ADRs | Assumptions Remaining |</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> |---|---|---|---|</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | **Storage** | **Yes** | 0120 (4 storage classes, identity/reference integrity, Tier-1 persistence), 0136 D2/D3 (tiers, grades) | Engine choice entirely free; must honour: independent addressability, rebuildable derived forms, storage-rejects-reserved-values *(Ratified invariants; engine is Inference)* |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> | **Knowledge persistence** | **Yes** | 0116 (14-field envelope), 0117 (status + history) | Admit-at-Supposed minimal mode is doctrine-compliant; promotion machinery can be staged *(Inference from 0117 assignment matrix)* |</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | **Governance** | **Yes (minimal)** | 0124 (admissibility vs acceptance, 6 authority classes, audit tiers), 0133 (visibility evaluation) | Human actors perform governance directly; attribution fields captured; no RBAC (F7-OQ3). Formal policy engine is post-build work |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> | **Lifecycle** | **Yes** | 0136 D1/D2/D3 (states, signals, tiers, grades, dark records) | Minimal signal computation (timestamps, review age) suffices; decay thresholds are estate policy |</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | **Preservation** | **Yes** | 0137 D2/D3/D4 (persistence envelope, snapshot layers, backup package) | Hash-based verification satisfies &quot;verification data&quot;; compression/encryption scheme free; no schedule mandated |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | **Recovery** | **Yes** | 0137 D5 (exact ordering, fail-closed partials, never-recomputes) + 0136 D8 | None of substance — the most fully specified operational path in the corpus |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | **Discovery** | **Yes** | 0126/0127/0128 (pipeline, context, ranking structures) | Scoring functions custom within R-1…R-5; collections optional; fail-closed denial normative |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> | **Trust** | **Yes (vestigial)** | 0134 record classes | No other fabric ⇒ gates trivially pass; implement record classes as inert types to avoid schema migration later *(Inference — grounded in CAND-0140&#39;s expectation that classes exist)* |</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> | **Visibility** | **Yes** | 0133 (3-layer taxonomy, evaluation-at-access, fail-closed denial taxonomy, union/intersection rules) | Policy representation format is an implementation decision; evaluation discipline is fully normative |</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> | **Operational health** | **Yes — and deferrable** | 0138 | &quot;Health is a capability, not an obligation&quot; — no computation doctrine-required; prohibitions bind only once metrics exist. Safe to defer entirely |</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> **Conclusion:** every standalone capability is buildable now. The two PARTIAL layers (Understanding, Governance) degrade gracefully: a knowledge-store + discovery + preservation build is fully doctrine-compliant without Engram generation or formal governance mechanics.</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> ---</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> </span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> ## Section 4 — Distributed-Fabric Dependency Assessment</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> </span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> ### Standalone Build Impact</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> **None blocking.** Verified in the ADRs&#39; own terms:</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> - ADR-0129: single-node &quot;is exactly the ADR-0126 model&quot;; partitions, capability advertisement (F9-FC9 → DF-A), Federated Traversal and cross-node materialisation all defer wholesale. Residual local value: degrade-or-suspend failure semantics and contribution provenance *(Ratified)*.</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> - ADR-0130: &quot;No Directive&quot; default means XB-1…XB-6 never fire locally; the five provenance classes and the Discovery-Execution boundary seam should still be reserved in code *(Inference — justified by CAND-0135-NQ1 retrofit cost)*.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - ADR-0134/0135: wholly cross-fabric; nothing breaks if omitted; vestigial record classes recommended.</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> ### Distributed Fabric Impact</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> </span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | Build target | DF-A (fabric identity, foundations) | DF-B (node/mesh membership) | DF-C (placement policy) | Verdict |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> |---|---|---|---|---|</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | **Single-node Lattice** | Not needed | Not needed | Not needed | **Unblocked** |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> | **Multi-node Lattice** | **Blocking** — node identity, capability advertisement granularity (F9-FC9 owner: DF-A), mesh semantics | **Blocking** — membership, leases | **Blocking** — locality/traversal budgeting (F9-FC10 owner: placement register) | **Blocked in ratified terms** |</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> | **Multi-estate Federations** | **Blocking** (fabric identity underpins every trust record and bridge leg) | Blocking | Blocking | **Blocked**, additionally by F11-OQ2 (agreement artefact unratified — &quot;the single largest open item in the exchange family&quot; per ADR-0134) |</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> | **Full ECOS-F** | Blocking | Blocking | Blocking | **Blocked**; also F10-OQ3 (deployment model) recorded Deferred **Unassigned** — no successor may treat an architectural floor as a deployment decision *(Ratified — ADR-0132)* |</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> The DF cluster is the only place where ratified architecture explicitly names an **unratified prerequisite**. ADR-0129, 0134 and 0135 are complete *relative to their own boundaries* but cannot be operationalised across nodes without DF-A/B/C.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> ---</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> </span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> ## Section 5 — Python Implementation Feasibility</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> </span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> *(Inference throughout — the corpus is deliberately technology-neutral; these are engineering judgements against the ratified structures.)*</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> | Dimension | Advantages | Disadvantages | Architectural Risks |</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> |---|---|---|---|</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> | **Architecture fit** | Record/schema-heavy, rule-evaluation, state-machine corpus maps cleanly to Python dataclasses/enums/protocols; fast iteration on estate policy; typing discipline (mypy/pydantic) can encode field envelopes and closed sets as compile-time-ish checks | Dynamic typing invites silent invariant erosion (e.g., storing an unadmitted vocabulary value) unless typing is enforced | Weakest-link risk: the corpus&#39;s strength is its invariant density; Python&#39;s looseness is the inverse profile |</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> | **Storage suitability** | Engine-neutral corpus; mature Python clients for Postgres/graph stores; ADR-0120&#39;s derived/rebuildable pattern is easy to express | Traversal-heavy relationship graph (ADR-0118/0126) is slow in pure Python at scale | ASSERT-01-REL aggregate rebuild and multi-hop discovery traversal dominate cost; pushing traversal into the store is required at scale |</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> | **Governance engine suitability** | Excellent — policy objects, evaluator pipelines, conflict modes (ADR-0121 six modes) are natural Python | Rule performance at volume | Policy representation is an F7-OQ3 vacuum — Python flexibility masks the missing architecture rather than exposing it |</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> | **Rule execution** | Fail-closed disciplines (V-1…V-4, XB gates, denial taxonomy) are simple predicate logic | GIL constrains concurrent evaluation; multiprocessing complexity | Evaluation-at-access (ADR-0133) must never be cached past event — accidental memoisation is a compliance bug class |</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> | **Lifecycle processing** | Schedulers + state machines trivial | None significant | Signal computation is informal by design — no risk |</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> | **Discovery processing** | Pipeline staging, monotonic narrowing, provenance classes all natural | Pure-Python traversal/scoring slow at scale | Ranking fusion (R-1…R-5) must be provenance-complete — easy to get wrong dynamically |</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> | **Observability** | **Best-in-class fit** — ADR-0138 names OpenTelemetry/Prometheus/Grafana as exemplars; Python support is first-class | Metric overhead | Metrics-as-derived-never-authoritative is easy to violate via dashboard-driven decisions (DA-FC1 hazard) |</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | **Operational simplicity** | Highest — rapid standalone build, rich ecosystem for the two PARTIAL layers (LLM providers for Understanding strategies are predominantly Python-first) | Weaker single-binary deployment story | — |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> **Final assessment: GOOD FIT.** Fastest credible path to a doctrine-compliant standalone Lattice; the Understanding layer&#39;s provider work (F6-FC1 vacuum) is materially easier in Python; scale limits arrive at multi-node, which is doctrine-blocked anyway.</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> ---</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> ## Section 6 — Go Implementation Feasibility</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> </span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> *(Inference — same neutrality caveat.)*</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> </span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> | Dimension | Advantages | Disadvantages | Architectural Risks |</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> |---|---|---|---|</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> | **Architecture fit** | Static types encode record grades, state machines and closed sets structurally; &quot;storage rejects rather than silently permits&quot; (ADR-0120 D8) maps to type-level enforcement; concurrency for pipeline/recovery is native | More boilerplate for the corpus&#39;s many enumerated taxonomies; slower iteration on estate-policy representations | The corpus will keep evolving (optional candidates, GOV programme) — Go&#39;s change cost is higher |</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> | **Storage suitability** | Same neutrality; strong clients; recovery ordering (7-stage, ADR-0137 D5) with goroutines and strict sequencing is clean | Graph traversal libraries thinner than Python/Java ecosystems | — |</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> | **Governance engine suitability** | Deterministic, testable evaluators | Policy-as-data required (no dynamic evaluation ergonomics) | F7-OQ3 vacuum again unexposed |</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> | **Rule execution** | Excellent — V-1…V-4, XB gates, fail-closed defaults as pure functions; no memoisation-by-accident | Verbose for conflict-mode combinatorics (ADR-0121) | — |</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> | **Lifecycle processing** | Native schedulers, backpressure primitives align with ADR-0137 D11 (rates, quotas, batching, retry) | — | — |</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> | **Discovery processing** | **Excellent** — traversal, candidate-set construction and scoring at scale is Go&#39;s home turf | Scoring iteration slower to tune | — |</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> | **Observability** | Excellent — OTel native, Prometheus heritage | Dashboard/tooling glue more manual | — |</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> | **Operational simplicity** | Single static binary; deployment story is the corpus&#39;s missing platform layer partially self-solved | Development velocity | — |</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> **Final assessment: GOOD FIT** — trending **Excellent** specifically for the scale-critical paths (discovery traversal, aggregate rebuild, recovery) and for multi-node futures. Python is the better *first-build* choice; Go the better *scale* choice. Neither is doctrine-preferred, and no ADR constrains the choice *(Ratified neutrality — ADR-0120/0137 Non-Goals)*.</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> ---</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> ## Section 7 — ADR Coverage Matrix</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> Status values: **DC** = Direct Capability, **SC** = Supporting Constraint, **OD** = Operational Doctrine, **GD** = Governance Doctrine, **ObsD** = Observational Doctrine.</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> | ADR | Title | Primary Concern | Implementation Impact | Criticality | Build Required? | Status | Standalone Dependency | Open Implementation Questions? |</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> |---|---|---|---|---|---|---|---|---|</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> | 0115 | Ontology &amp; Stewardship Foundations | Vocabulary, 7-service seams | Bounds every module boundary | **FOUNDATIONAL** | Yes (as constraint) | SC | Yes — semantic | None blocking |</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> | 0116 | Knowledge Assertion Model | Primary data model | Core record: 14-field envelope | **CORE** | Yes | DC | Yes | Serialisation format *(impl.)* |</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> | 0117 | Fact Status &amp; Behaviour Profiles | Epistemic state | Status ladder + history + profiles | **CORE** | Yes (minimal: Supposed-only compliant) | DC | Yes | History record format *(impl.)* |</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> | 0118 | Relationship Model | Fabric structure | 16-field record, lifecycle, provenance classes | **CORE** | Yes | DC | Yes | Strength value-grade *(impl.)*; decay thresholds *(estate)* |</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> | 0119 | Relationship Vocabulary | Typed meaning | 12-type registry, pipeline, fallback discipline | **CORE** | Yes (12 core types suffice) | DC | Yes | Extended-type admission criteria *(qualitative only)* |</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> | 0120 | Relationship Storage Representation | Storage invariants | Identity, integrity, rebuildability, Tier-1, recovery order | **CORE** | Yes (as constraints) | SC | Yes | None — engine free by design |</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> | 0121 | Perspective &amp; Lens Registry | Interpretation config | Registry artefacts, versioning, conflict classes/modes | IMPORTANT | If Understanding built | DC | Conditional | Registry storage *(impl.)*; Paradigm (F4-OQ4) |</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> | 0122 | Engram Model | Understanding artefact | 16-field envelope, trust metadata correction, preservation modes | IMPORTANT | If Understanding built | DC | Conditional | Reconstitution policy (→ 0124) |</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> | 0123 | Understanding Model | Reasoning process | Understanding Event, replay, determinism taxonomy | IMPORTANT | If Understanding built | DC | Conditional | **No standard strategies (F6-FC1)**; provider framework (F6-FC2) |</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> | 0124 | Governance Stewardship Model | Authority fabric | Admissibility/acceptance, 6 classes, 4 instruments, audit tiers | **CORE** | Yes (minimal: human governance) | GD | Yes | **RBAC/policies/workflows — F7-OQ1…OQ5 (GOV programme)** |</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> | 0125 | Collection Model | Organisation &amp; scope | Membership records, governance profile, hierarchy | IMPORTANT | Recommended (cheap) | DC | No (deferrable) | F8-OQ3 eventing (optional candidate) |</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> | 0126 | Discovery Model &amp; Boundary | Candidate construction | 5-stage pipeline, request/result schemas, fail-closed | **CORE** | Yes (if discovery) | DC | Yes | Matching algorithms per goal *(impl.)* |</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> | 0127 | Discovery Context Model | Accumulated state | 6 context classes, composition order, decay modes | **CORE** | Yes (if discovery) | DC | Yes | Attenuation functions *(impl.)* |</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> | 0128 | Ranking Strategy Model | Ordering discipline | Registry strategies, R-1…R-5, subscriptions, V-1…V-4 | **CORE** | Yes (if discovery) | DC | Yes | Scoring/fusion functions *(impl.)* |</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> | 0129 | Distributed Discovery Model | Node-local partition | Collapses to 0126 single-node | SUPPORTING | No (standalone) | OD | No | F9-FC9/FC10 (→ DF-A/DF-C) |</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> | 0130 | Federated Discovery Exchange | Cross-fabric boundary | XB-1…XB-6, participation gates, provenance floor | SUPPORTING | No (standalone) | GD | No | F11-OQ2; CAND-0135-NQ1–NQ4 |</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> | 0131 | Discovery Analytics | Read-only observation | Observation records, V-A…V-D, prohibited aggregations | IMPORTANT | No (optional capability) | ObsD | No | DA-FC1 preserved; metric formulas *(impl.)* |</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> | 0132 | Mesh Re-Evaluation &amp; Contradiction | Event-driven reassessment | 5 triggers, 4 passes (mechanics open), 5 outcomes | IMPORTANT | Partially (import-trigger path) | OD | Partial | Pass mechanics (MC-FC2); F10-OQ3 unassigned |</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> | 0133 | Visibility Model | Governed seeing | 3-layer taxonomy, at-access evaluation, denial taxonomy | **CORE** | Yes | GD | Yes | Policy language *(impl.)* |</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> | 0134 | Federation Trust &amp; Alignment | Per-fabric trust | Trust/Alignment records, 5-level scale, events | IMPORTANT | No (vestigial classes) | GD | No | Trust policy content *(open)*; DF-A identity |</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> | 0135 | Bridge Lattice Pattern | Cross-estate exchange | 4-leg posture, boundary discipline, lifecycle | SUPPORTING | No | GD | No | CAND-0141-NQ1 chaining (unowned) |</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> | 0136 | Knowledge Lifecycle &amp; Storage Tiering | Lifecycle, tiers, grades, recovery-state | States, signals, tiers, grades, dark records, never-recomputes | **CORE** | Yes | OD | Yes | Signal computation *(deliberately informal)*; F12-OQ1/OQ4 |</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> | 0137 | Preservation, Snapshot, Backup, Recovery | Durability mechanics | Snapshot layers/manifest, backup package, recovery ordering, retention, rehydration | **CORE** | Yes | OD | Yes | Serialisation/crypto schemes *(impl.)*; CAND-0144-NQ1 |</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> | 0138 | Operational Governance &amp; Knowledge Health | Observation doctrine | Metric families, operation classes, AI gates, health records | IMPORTANT | No (capability, not obligation) | ObsD | No | All thresholds *(estate policy)*; F12-FC2 |</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> **Matrix reading:** 10 ADRs are build-required for a doctrine-compliant standalone system (0115–0120, 0124-minimal, 0126–0128, 0133, 0136, 0137); 6 are conditional (Understanding cluster, Collections); 8 defer cleanly (distribution seam, analytics, health, bridge, trust-except-vestigial, re-evaluation-partial).</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> ---</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> ## Section 8 — Remaining Candidate Analysis</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> </span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> | Candidate | Purpose | Architectural Value | Implementation Value | Priority | Gap Closed | Classification |</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> |---|---|---|---|---|---|---|</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> | **CAND-0116** Chord Declaration/Storage/Execution Independence | Fix declaration-surface boundaries | Medium — positions Chord as declaration language | Low for standalone Lattice | Low–Medium | Declaration≠Storage≠Execution boundary | **Medium Value** |</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> | **CAND-0121** Relationship Storage Representation &amp; Aggregates | Materialisation decision (F3-OQ10), full aggregate model | High — completes the ADR-0120 family | **High** — ASSERT-01-REL is named but unelaborated; F12-OQ2 closes here | **High** | F12-OQ2; aggregate maintenance mechanics | **High Value** |</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> | **Chord Knowledge Representation** | Assertions as first-class Chord artefacts | Medium | Low until declaration language adopted | Low | F:2.10 future | **Low Value** (standalone) |</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> | **Collection Subscription and Eventing** | F8-OQ3 eventing model | Medium — pairs with F11-OQ5 subscription taxonomy | Medium once subscriptions are live | Medium | F8-OQ3 | **Medium Value** |</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> | **RegistryHub Shared Ecosystem Fabric** | Cross-fabric registry ownership (F10-OQ1/FC8) | Medium-High for federation | Low standalone | Medium | Registry ownership model | **Medium Value** |</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> | **Governance Framework Implementation Form** | F7-FC2 — shared library vs service vs capability; formal RBAC (F7-OQ3) | **High** — the corpus&#39;s largest deferred mechanism | **High** — every multi-actor governance surface consumes it | **High** | F7-OQ1…OQ5, F7-FC2 | **High Value** (Essential for multi-actor) |</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> | **DF-A** Distributed Fabric Foundations | Fabric identity, foundations | **Essential** — named prerequisite of ADR-0129/0134/0135 | Zero until multi-node; total beyond | **Essential** (for distributed) | F9-FC9, F10-OQ3 context, fabric-identity lineage | **Essential** |</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> | **DF-B** Node and Mesh Membership | Membership, leases | Essential for multi-node | Zero standalone | **Essential** (for distributed) | Membership semantics | **Essential** |</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> | **DF-C** Placement Policy Framework | Locality, traversal budgets (F9-FC10) | Essential for multi-node | Zero standalone | **Essential** (for distributed) | Placement/locality | **Essential** |</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> </span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> **Highest single implementation value:** for a *standalone* build, **CAND-0121** (it converts a named-but-unelaborated aggregate pattern into a buildable model and closes F12-OQ2); for the *programme*, **DF-A** (everything distributed hangs from it).</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> </span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> ---</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> </span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> ## Section 9 — Open Question Assessment</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> | Item | Subject | Architecture Impact | Implementation Impact | Build Without? | Likely Owning Candidate | Closure Dependency | Severity |</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> |---|---|---|---|---|---|---|---|</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> | **F12-OQ1** | Perspective-specific confidence | Low — refinement of confidence profiles | Interpretation thresholds per perspective | Yes | None (unowned; jointly &quot;CAND-0143/0144&quot; recorded with **no claim**) | Authority claim required | **Moderate** |</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> | **F12-OQ2** | Relationship aggregate model | Medium | Aggregate maintenance design | Yes (minimal ASSERT-01-REL) | CAND-0121 | CAND-0121 authoring | **Moderate** |</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> | **F12-OQ4** | Governance profile templates | Medium | Reusable governance profiles | Yes | None (unowned) | Authority claim | **Moderate** |</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> | **CAND-0144-NQ1** | Formal drift-comparison standards | Low (drift observation discipline ratified; only standards missing) | Only matters if Engram regeneration is used | Yes — record drift observations, route to review | **Unowned** (protected: &quot;Not A Metric Claim&quot;, ADR-0138 D6/D11) | Explicit claim | **Minor** |</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> | **DA-FC1** | Analytics-informed configuration feedback | Medium if automation desired | Blocks auto-tuning from metrics | Yes — feedback prohibited by default | ECOS-F Architecture Authority (F-4 amendment path) | Authority act | **Moderate** (Significant if automation is a goal) |</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> | **F12-FC1** | Autonomous lifecycle management | High if pursued | Autonomous lifecycle loop | Yes | None | Trigger recorded, no owner | **Moderate** |</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> | **F12-FC2** | Knowledge vitality standards | **High** — the &quot;honest deferral&quot;; thresholds vacuum is real | Vitality scoring, decay models | Yes (estate policy per estate) | None | Future-concern trigger | **Significant** |</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> | **F12-FC3** | Large-scale fabric operation | High at scale | Sharding/scale behaviour | Yes (standalone) | None | — | **Moderate** |</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> | **F12-FC4** | Knowledge tier optimisation | Low–Medium | Tier migration algorithms | Yes | None | — | **Minor** |</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> | **F12-FC5** | Historical understanding preservation | Low–Medium | Understanding-snapshot depth | Yes | None | — | **Minor** |</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> | **F12-FC6** | Operational digital preservation | Low–Medium | Decades-long regulated retention | Yes | None | — | **Minor** |</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> | **F7-OQ3** | Formal RBAC &amp; policy mechanics | **High** | Blocks formal governance automation | Yes — human governance | GOV programme / Governance Framework Implementation Form | GOV programme | **Significant** |</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> | **F6-FC1** | Standard Understanding Strategy set | **High for Understanding layer** | &quot;No successor may assume a standard strategy exists&quot; | Yes — but every strategy is greenfield | None | — | **Significant** |</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> | **F11-OQ2** | Exchange/bridge agreement artefact | **High for federation** | Blocks agreement authoring | Yes (standalone) | CAND-0139 (flagged 3× for authority) | Authority venue decision | **Blocking** *(federation only)* |</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> | **F10-OQ3** | Distributed deployment model | High for multi-node | Runtime topology | Yes (standalone) | **Unassigned** — needs recommissioning | DF cluster | **Significant** |</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> | **F8-OQ3** | Collection subscription eventing | Medium | Eventing delivery | Yes | Optional Eventing candidate | — | **Moderate** |</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> | **F9-FC6** | Discovery/understanding provider architecture | Medium | Provider framework | Yes | None | — | **Moderate** |</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> | **F1-OQ1/OQ2** | Paradigms, Heuristics | Low | — | Yes | Deferred | — | **Minor** |</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> | **F3-FC1** | Governance framework (relationship-side) | — | — | Yes | GOV programme | — | **Minor** |</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> </span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> **Auto-closure check (Q4):** completing the remaining register would close **F12-OQ2** (CAND-0121), **F8-OQ3** (Eventing candidate), **F7-OQ1…OQ5/F7-FC2** (Governance Framework Implementation Form), **F9-FC9/F10-OQ3-adjacent** (DF-A), and the DF dependency chain. It would **not** close: F12-OQ1/OQ4 (unowned, require explicit claims), CAND-0144-NQ1 (unowned), DA-FC1 (authority-owned), F12-FC2 (trigger-gated), F11-OQ2 (venue decision precedes candidate authoring). Several register completions are therefore necessary-but-not-sufficient; four items need authority acts, not candidates.</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> </span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> ---</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> </span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> ## Section 10 — Architectural Gap Analysis</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> Concerns necessary for implementation that are **not represented anywhere in the corpus** (no ADR, candidate, OQ, or FC). Evidence: full-corpus read plus keyword scan across all 24 ADRs.</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> </span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> | Concern | Coverage | Evidence |</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> |---|---|---|</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> | **Authentication** | **Not Covered** | Silent across all 24 ADRs. Actor identity exists only as attribution fields (Created By, Approved By, Requested By…) and role names; no issuance, verification, or session doctrine. (The pre-ECOS corpus has registry security ADRs 0007/0018–0022, but those govern the RegistryHub/plugin estate, not the Lattice knowledge estate.) |</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> | **Actor identity** | **Partially Covered** | Roles recognised architecturally (ADR-0124: Curator, Reviewer, Approver, …); identity *recording* ratified; identity *establishment* absent |</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> | **Secrets / Key Management** | **Not Covered** | ADR-0137 D4 names `signatures` and `encryption metadata` as backup-package *fields* — no algorithm, no KMS, no rotation, no trust anchor |</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> | **Deployment / Runtime Architecture** | **Not Covered** | ADR-0115 N:3 explicit non-goal; ADR-0137/0138 silent on processes/schedulers; F10-OQ3 (deployment model) recorded **Deferred Unassigned** |</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> | **API Contracts / Wire Formats** | **Not Covered** | Uniformly silent; ADR-0128&#39;s Notification Contract is semantics (V-1…V-4), not transport; ADR-0137 D11 governs delivery *behaviour*, not protocol |</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> | **Versioning (schema/protocol)** | **Partially Covered** | Registry artefacts versioned (ADR-0121/0123); snapshot manifest carries recorded-state versions (ADR-0137 D3); no schema-evolution or wire-version doctrine |</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> | **Tenant Isolation** | **Partially Covered** | Lattice/estate boundary asserted (ADR-0136 &quot;estate-level doctrine&quot;); visibility model + V-A…V-D constrain information flow — but no isolation *mechanics* (namespacing, resource partitioning) |</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> | **Security Model (beyond visibility)** | **Partially Covered** | Fail-closed disciplines are ratified everywhere (0128/0130/0133/0134/0137); the primitives beneath them (authn, crypto, audit transport) are not |</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> | **Operations Tooling** | **Not Covered** | ADR-0138 names OpenTelemetry/Prometheus/Grafana as &quot;implementation exemplars, never doctrine&quot;; tooling explicitly a Non-Goal |</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> | **Data Migration** | **Partially Covered** | Estate-onboarding posture ratified (ADR-0137 D12: classify-at-adoption, first verified backup = recovery baseline); ADR-0120: &quot;migration… no semantic effect&quot; — but no procedure, tooling, or rolling-upgrade doctrine |</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> | **Concurrency / transaction semantics** | **Partially Covered** *(Inference — surfacing a gap the corpus does not name)* | Event immutability, evaluation-at-access and never-recomputes imply strong consistency requirements, but no ADR addresses concurrent mutation of interdependent records (e.g., relationship confidence update vs assertion review in flight) |</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> | **Cost / quota governance (general)** | **Partially Covered** | ADR-0137 D11 covers subscription delivery only; no general capacity doctrine |</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> </span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> **Critical observation:** none of these gaps is a *defect* — the corpus&#39;s scope was architectural doctrine, and it consistently excluded platform concerns by recorded Non-Goals. But an authority authorising a build must recognise that a Lattice implementation programme will carry an entire unwritten platform architecture (authn, deployment, APIs, KMS, tooling) with **zero ratified anchor**. That is the largest unmanaged surface in the programme.</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> </span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> ---</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> </span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> ## Section 11 — Roadmap Assessment</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> | | **Path A — Build Lattice Now** (standalone; reserve seams) | **Path B — Complete DF-A/B/C Before Build** | **Path C — Complete Entire Register Before Build** |</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> |---|---|---|---|</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> | **Benefits** | Immediate value; corpus is explicitly single-node-degenerate; early implementation feedback tests the responsibility-grade thesis; seams (provenance classes, XB rules, vestigial trust/bridge classes) preserved cheaply | Distributed build proceeds on ratified ground; fabric identity exists before trust/bridge records accumulate; avoids retrofit | Maximum confidence; every routed contract and open question with an owning candidate closed |</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> | **Risks** | Platform gaps (auth/deployment/APIs) decided without architectural anchor; mechanics divergence across future estates; retrofit risk if seams are skipped *(Inference)* | Delays all value by the full DF authoring cycle (3 commissions × authoring/review/readiness/disposition); DF design without implementation feedback risks the same untested-doctrine problem | Longest delay; much of the register (eventing, Chord, RegistryHub fabric) has low standalone value — effort spent before evidence of need; violates the programme&#39;s own trigger-gated futures discipline *(Ratified — futures &quot;await their recorded trigger&quot;)* |</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> | **Time-to-Implementation** | Shortest — build can start immediately; the two PARTIAL layers stage in (Understanding last) | Medium-long — 3 serial commissions before any build | Longest — 3 DF + 2 reserved + 4 optional candidates, each through full serial commissioning |</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> | **Architectural Confidence** | High for standalone; moderate for distributed-future | High for distributed; untested for core mechanics | Highest on paper; **false confidence** — completeness of ADRs has never implied implementability, and the corpus&#39;s own standard (review-tested doctrine, not tested mechanics) wouldn&#39;t improve for optional candidates |</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> </span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> **Assessment:** Path A dominates unless multi-node is an immediate requirement. Path B is correct *only if* federated deployment is the near-term goal. Path C is not recommended — it contradicts the register&#39;s own trigger-gated design and adds confidence in precisely the areas (optional candidates) where confidence is already adequate.</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> </span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> ---</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> </span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> ## Section 12 — Final Authority Recommendations</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> </span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> **1. Is Lattice buildable today?**</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> **Yes — with the classified caveats.** A standalone single-estate Lattice implementing knowledge, relationships, collections, discovery, visibility, lifecycle, preservation and recovery is fully supported by ratified doctrine. It will be BUILDABLE WITH GAPS in exactly three respects: mechanics the corpus deliberately leaves to estate policy, the distributed seam (irrelevant standalone), and platform concerns the corpus never scoped.</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> </span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> **2. Minimum additional architecture required before implementation?**</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> Strictly for standalone: **none** — no further ADR is a precondition. The minimum *pre-implementation* work is not ADR authoring but three recorded decisions the corpus cannot make: (a) estate policy pack (retention policy, decay thresholds, verification scheme, snapshot schedules — each has a ratified default of fail-closed/retain, so a minimal v1 policy suffices); (b) platform architecture for authn/identity, deployment, and API surfaces — currently **unowned by anything in the corpus** and the most dangerous unmanaged surface; (c) a seam-reservation checklist (five provenance classes, XB boundary, vestigial trust/bridge/alignment record classes, R-2 act-record pattern) so the standalone build does not foreclose federation. *(The first two are implementation-programme items, not architecture candidates — I flag them, I do not propose them.)*</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> </span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> **3. What remaining candidate provides the highest implementation value?**</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> **DF-A (Distributed Fabric Foundations)** — it is the named prerequisite of three ratified ADRs (0129, 0134, 0135) and every distributed capability hangs from it; its absence is the only place the corpus explicitly depends on unratified work. For a *standalone-first* programme, **CAND-0121** (Relationship Storage Representation and Aggregates) is the highest-value authorable candidate, closing F12-OQ2 and elaborating the ASSERT-01-REL pattern. If multi-actor governance automation is planned, the **Governance Framework Implementation Form** (F7-FC2/F7-OQ3) ranks alongside DF-A.</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> </span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> **4. Single greatest remaining architectural risk?**</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> **The governance mechanics vacuum compounded by the platform gap.** ADR-0124 ratifies *what* governance is but defers *how it executes* to the GOV programme (F7-OQ1…OQ5), while authentication, identity issuance and policy enforcement have no owner anywhere in the corpus. Every record in the system carries governance-provenance fields that presuppose authenticated actors and enforceable policy — the corpus ratifies the fields and none of the machinery beneath them. An implementation that invents this layer ad hoc will make the corpus&#39;s most consequential unrecorded decisions.</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> **5. What should the authority do next?**</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> In priority order:</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> 1. **Authorise the standalone build (Path A)** — the corpus supports it and implementation feedback is the only remaining test of the responsibility-grade thesis.</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> 2. **Commission DF-A** in parallel (or immediately after first build milestone) — it unblocks the largest ratified-but-inoperable surface.</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> 3. **Record ownership for the four unowned items** that no candidate will close — F12-OQ1, F12-OQ4, CAND-0144-NQ1, and F10-OQ3 — even if only to confirm they stay unowned; silent ownership drift is the failure mode the corpus itself guards against.</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> 4. **Decide the venue for F11-OQ2** (agreement artefact) before any federation work, as flagged three times in the ratified corpus.</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> 5. **Commission platform-gap analysis** (authn/identity, deployment, API contracts, key management) — as analysis or commissioning, at the authority&#39;s discretion — since Section 10 shows these are the corpus&#39;s true blind spot, and it is better recorded as a known gap than discovered during build.</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> </span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> ---</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> </span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> *Analysis basis: full reads of ADR-0115–0138; register files ECOS-F-01/03/04; shared-understanding F:12 (operational model) and provenance-recorded source summaries within the ratified ADRs. All language-fit and feasibility judgements in Sections 5–6 and the roadmap timings are marked inference; every structural claim is traceable to determination text.*</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d9f61f8f9aef59adc124.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/lattice-implementation-feasibility-report.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-d9f61f8f9aef59adc124&quot;,
+  &quot;title&quot;: &quot;lattice-implementation-feasibility-report.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-d9f61f8f9aef59adc124&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d9f61f8f9aef59adc124&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d9f61f8f9aef59adc124&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

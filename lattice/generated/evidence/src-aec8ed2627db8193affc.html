@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. path.go — Draft.">
+<title>path.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-aec8ed2627db8193affc","title":"path.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-aec8ed2627db8193affc"],"source_passages":[{"source_id":"src-aec8ed2627db8193affc","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-aec8ed2627db8193affc","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>path.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>064387616b33ee2282bae2795141b4d1ce621318e14ff6162fa71d70207f11eb</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Package assertion implements the WP-06 assertion persistence path: the</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> // typed FA-ASSERTION record lifecycle over a WP-05 persistence provider,</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> // completing the Tranche A first-milestone chain</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> //</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> //	contract → generated type → provider → persist → retrieve →</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> //	identity behaviour → update behaviour → contract preservation</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> //</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> // Layering (ADR-0140 D-5 discipline):</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> //</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> //	contract layer (internal/contract/gen) — the only conformance authority</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> //	provider layer (internal/store, internal/store/fs) — storage and the</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> //	                                             ET-1/ET-2 error taxonomy</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> //	path layer (this package)              — assertion lifecycle policies:</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> //	                                             identity admission (TA-05 D-6</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> //	                                             AQ-1), update semantics</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> //	                                             (AQ-3)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> //</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> // The path adds no contract semantics. It never reinterprets or extends the</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> // FA-ASSERTION contract surface: its admission policies are operational</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> // policies of the assertion lifecycle, dispositioned under TA-05 D-6 and</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> // recorded in the WP-06 execution record.</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> package assertion</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> import (</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> 	gen &quot;github.com/chorais/lattice/internal/contract/gen&quot;</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> 	&quot;github.com/chorais/lattice/internal/identity&quot;</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> 	&quot;github.com/chorais/lattice/internal/store&quot;</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> 	&quot;gopkg.in/yaml.v3&quot;</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> )</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> // ClassAssertion is the FA-ASSERTION contract class identifier.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> const ClassAssertion = &quot;FA-ASSERTION&quot;</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> // Path is the assertion persistence path over a provider (IA-01 §14.1: the</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> // provider is consumed through its declared surface, store.Store).</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> type Path struct {</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> 	store            store.Store</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 	registerRevision int</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> }</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> // New constructs an assertion persistence path over the given provider. The</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> // register revision is the Canonical Contract Register revision in force; it</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> // must be sourced from the Register (contracts/register.yaml), never</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> // invented.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> func New(s store.Store, registerRevision int) (*Path, error) {</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 	if s == nil {</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 		return nil, store.ET1(&quot;new&quot;, &quot;&quot;, &quot;&quot;, &quot;provider must not be nil&quot;)</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> 	}</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> 	if registerRevision &lt;= 0 {</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> 		return nil, store.ET1(&quot;new&quot;, &quot;&quot;, &quot;&quot;, &quot;register revision must be sourced from the Canonical Contract Register&quot;)</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> 	}</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> 	return &amp;Path{store: s, registerRevision: registerRevision}, nil</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> }</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> // Persist admits a new assertion through the canonical named admission</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> // pipeline concerns (ADR-0154 D-2; the typed pre-admission stages, with the</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> // raw document pipeline inside the provider admission gate):</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> //</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> //  1. coerce stage — identity-preserving rendering-posture normalisation</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> //     (coerceCanonicalForm; &quot;present at admission, may be empty&quot; — ADR-0116</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> //     D-3);</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> //  2. arbitrate stage, path layer — identity admission policy (TA-05 D-6</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> //     AQ-1): the assertion identity and every identity it references must be</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> //     canonical ULIDs (IA-01 §2.2);</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> //  3. construct stage (typed) — the coerced assertion is rendered into a</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> //     canonical contract-envelope document (renderEnvelope);</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> //  4. validate/arbitrate stages, raw layer — contract conformance and the</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> //     duplicate-identity fail-closed discipline, enforced exclusively by the</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> //     generated validator and the provider gate (IA-01 §9.3).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> //</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> // Any failure is ET-1: nothing is admitted and nothing is partially written.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> func (p *Path) Persist(a gen.Assertion) (store.RecordRef, error) {</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 	a = coerceCanonicalForm(a)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> 	if err := checkIdentity(a); err != nil {</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 		return store.RecordRef{}, err</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 	}</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 	return p.persist(a)</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> }</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> // Retrieve resolves a persisted assertion by identity and decodes it into the</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> // generated contract type. Absence is ET-2 explicit degradation (resolution</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> // is an availability discipline, ACA-10 D-4); a stored record that fails</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> // contract validation is ET-1 and is never returned (provider discipline).</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> //</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> // Retrieval is not identity-policy gated: a non-ULID identity simply cannot</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> // exist as an admitted record and degrades to ET-2 (not-found).</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> func (p *Path) Retrieve(id string) (gen.Assertion, error) {</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 	data, err := p.store.Retrieve(store.RecordRef{Class: ClassAssertion, ID: id})</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 	if err != nil {</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 		return gen.Assertion{}, err</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 	}</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 	return decodeEnvelope(data)</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> }</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> // Exists reports whether an assertion is present, without validation</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> // (presence is a resolution concern, not a conformance concern).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> func (p *Path) Exists(id string) (bool, error) {</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 	return p.store.Exists(store.RecordRef{Class: ClassAssertion, ID: id})</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> }</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> // Supersede expresses an assertion update (TA-05 D-6 AQ-3 disposition):</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> // admitted assertions are immutable. An update is a NEW assertion record</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> // whose Supersedes reference includes the prior record. The prior record is</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> // never mutated or destroyed (IA-01 §11.1 historical preservation; the</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> // provider&#39;s duplicate-identity fail-closed discipline guarantees no silent</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> // overwrite).</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> //</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> // Supersede applies the full admission policy to the successor, plus the</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> // update-path policy: the prior record must be present (absence is ET-2</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> // degradation, never success) and the successor must reference it.</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> func (p *Path) Supersede(priorID string, successor gen.Assertion) (store.RecordRef, error) {</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> 	prior := store.RecordRef{Class: ClassAssertion, ID: priorID}</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> 	present, err := p.store.Exists(prior)</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> 	if err != nil {</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 		return store.RecordRef{}, err</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 	}</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 	if !present {</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 		return store.RecordRef{}, store.ET2(&quot;supersede&quot;, &quot;prior assertion not found: &quot;+prior.String())</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 	}</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 	successor = coerceCanonicalForm(successor)</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 	if err := checkIdentity(successor); err != nil {</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 		return store.RecordRef{}, err</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 	}</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 	if !referencesRecord(successor.Supersedes, priorID) {</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 		return store.RecordRef{}, store.ET1(&quot;supersede&quot;, &quot;&quot;, &quot;Supersedes&quot;,</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 			&quot;successor must reference the prior assertion it supersedes: &quot;+prior.String())</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 	}</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 	return p.persist(successor)</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> }</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> func (p *Path) persist(a gen.Assertion) (store.RecordRef, error) {</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	data, err := renderEnvelope(a, p.registerRevision)</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 	if err != nil {</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 		return store.RecordRef{}, err</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 	}</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 	return p.store.Persist(data)</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> }</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> // checkIdentity is the typed path&#39;s arbitrate-stage admission policy</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> // (ADR-0154 D-2), the AQ-1 ULID admission policy (TA-05 D-6): every admitted</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> // assertion identity, and every record identity it references (IR-1:</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> // references identify records), must be a canonical ULID (IA-01 §2.2).</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> //</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> // This is a path-layer admission policy, not a contract rule: the generated</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> // contract layer constrains identifier structure only, and the WP-04 fixture</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> // corpus uses placeholder identities for conformance demonstration (those</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> // fixtures remain admissible at the provider surface).</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> func checkIdentity(a gen.Assertion) error {</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 	if !identity.IsULID(a.Id) {</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 		return store.ET1(&quot;admit&quot;, &quot;&quot;, &quot;Id&quot;, &quot;assertion identity is not a canonical ULID (IA-01 §2.2): &quot;+a.Id)</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 	}</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> 	for _, group := range []struct {</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 		field string</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 		refs  []gen.RecordReference</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 	}{</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 		{&quot;Evidence&quot;, a.Evidence},</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 		{&quot;Derived From&quot;, a.DerivedFrom},</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 		{&quot;Supersedes&quot;, a.Supersedes},</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 		{&quot;Contradictions&quot;, a.Contradictions},</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 	} {</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 		for _, r := range group.refs {</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> 			if !identity.IsULID(r.Identifier) {</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> 				return store.ET1(&quot;admit&quot;, &quot;&quot;, group.field,</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 					&quot;referenced identity is not a canonical ULID (IA-01 §2.2): &quot;+r.Identifier)</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 			}</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 		}</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 	}</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 	return nil</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> }</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> </span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> // referencesRecord reports whether refs identify the given FA-ASSERTION</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> // record.</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> func referencesRecord(refs []gen.RecordReference, id string) bool {</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 	for _, r := range refs {</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 		if r.TargetClass == ClassAssertion &amp;&amp; r.Identifier == id {</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 			return true</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 		}</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 	}</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 	return false</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> }</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> // coerceCanonicalForm is the typed path&#39;s coerce stage: identity-preserving</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> // rendering-posture normalisation only, never content. Nil map and slice</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> // contract fields become empty containers (&quot;present at admission, may be</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> // empty&quot; — ADR-0116 D-3); nothing is coerced into validity — invalid input</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> // degrades fail-closed at the downstream gates. It mirrors the WP-05</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> // provider typed-path coercion exactly; the cross-surface byte-equality test</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> // in path_test.go guards the two renderings against drift.</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> func coerceCanonicalForm(a gen.Assertion) gen.Assertion {</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 	if a.PerspectiveConfidenceProfiles == nil {</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 		a.PerspectiveConfidenceProfiles = map[string]any{}</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 	}</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 	if a.Authority == nil {</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 		a.Authority = map[string]any{}</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> 	}</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 	if a.Behaviour == nil {</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 		a.Behaviour = map[string]any{}</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 	}</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> 	if a.Metadata == nil {</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> 		a.Metadata = map[string]any{}</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 	}</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 	if a.Evidence == nil {</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 		a.Evidence = []gen.RecordReference{}</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 	}</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> 	if a.PerspectiveInterpretations == nil {</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> 		a.PerspectiveInterpretations = []map[string]any{}</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> 	}</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 	if a.DerivedFrom == nil {</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 		a.DerivedFrom = []gen.RecordReference{}</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	}</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 	if a.Supersedes == nil {</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 		a.Supersedes = []gen.RecordReference{}</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 	}</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 	if a.Contradictions == nil {</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> 		a.Contradictions = []gen.RecordReference{}</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 	}</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 	return a</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> }</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> </span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> // envelopeDocument mirrors the WP-04 canonical interchange envelope. Field</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> // order is canonical: revision, type, object. Envelope keys are closed</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> // (ADR-0140): the IA-01 Record Envelope extension is deliberately NOT</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> // introduced here (TA-05 D-6 AQ-2 disposition — see the WP-06 execution</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> // record).</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> type envelopeDocument struct {</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 	Revision int           `yaml:&quot;revision&quot;`</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 	Type     string        `yaml:&quot;type&quot;`</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 	Object   gen.Assertion `yaml:&quot;object&quot;`</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> }</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> </span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> // renderEnvelope renders the assertion into a canonical contract-envelope</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> // document for admission through the provider&#39;s validated raw path.</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> func renderEnvelope(a gen.Assertion, revision int) ([]byte, error) {</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 	data, err := yaml.Marshal(envelopeDocument{Revision: revision, Type: ClassAssertion, Object: a})</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> 	if err != nil {</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> 		return nil, store.ET1(&quot;render&quot;, &quot;&quot;, &quot;&quot;, &quot;render assertion envelope: &quot;+err.Error())</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> 	}</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 	return data, nil</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> }</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> // decodeEnvelope decodes a validated persisted document into the generated</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> // contract type. The document has already passed contract validation at</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> // retrieval (provider); decoding is mechanical. Malformed structure and</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> // non-assertion payloads are ET-1.</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> func decodeEnvelope(data []byte) (gen.Assertion, error) {</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 	var env envelopeDocument</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 	if err := yaml.Unmarshal(data, &amp;env); err != nil {</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 		return gen.Assertion{}, store.ET1(&quot;decode&quot;, &quot;&quot;, &quot;&quot;, &quot;stored record is not decodable: &quot;+err.Error())</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 	}</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 	if env.Type != ClassAssertion {</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 		return gen.Assertion{}, store.ET1(&quot;decode&quot;, &quot;&quot;, &quot;type&quot;, &quot;stored record is not an assertion: &quot;+env.Type)</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> 	}</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 	return env.Object, nil</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> }</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-aec8ed2627db8193affc.html#L1">lattice/internal/assertion/path.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-aec8ed2627db8193affc&quot;,
+  &quot;title&quot;: &quot;path.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-aec8ed2627db8193affc&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-aec8ed2627db8193affc&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-aec8ed2627db8193affc&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

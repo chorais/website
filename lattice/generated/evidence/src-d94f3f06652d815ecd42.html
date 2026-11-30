@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. engine.go — Draft.">
+<title>engine.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-d94f3f06652d815ecd42","title":"engine.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d94f3f06652d815ecd42"],"source_passages":[{"source_id":"src-d94f3f06652d815ecd42","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d94f3f06652d815ecd42","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>engine.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>d123bf3e7b6134f05526276f063d5f6b6fc86069e7c557efc1664e0e6680effd</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> package semantic</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> import (</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> 	&quot;fmt&quot;</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> 	&quot;regexp&quot;</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> 	&quot;strings&quot;</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> 	&quot;time&quot;</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> 	&quot;gopkg.in/yaml.v3&quot;</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> 	gen &quot;github.com/chorais/lattice/internal/contract/gen&quot;</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> 	&quot;github.com/chorais/lattice/internal/registergen&quot;</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> )</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> // Engine is the ECOS-F:5:1 Layer-2 semantic-invariant evaluation engine</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> // (chartered work unit ECOS-F:5:1, behaviour inventory entry B-1).</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> //</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> // Authority posture (ADR-0140 D-5; G-7 Layer-2 Validation Posture</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> // Amendment):</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> //</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> //   - the engine evaluates meaning over realised, contract-conformant</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> //     records; it presupposes layer-1 conformance and fails closed when</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> //     conformance cannot be established;</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> //   - every outcome is a proposal or observation. The engine grants no</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> //     governance outcome, changes no status, confers no trust or</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> //     visibility, and never alters register truth;</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> //   - layer-1 admission policy is never altered: gate refusals are</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> //     recorded, not corrected.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> type Engine struct {</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 	corpus *Corpus</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> }</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> // New builds an engine over the Canonical Contract Register corpus.</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> func New() (*Engine, error) {</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 	c, err := LoadCorpus()</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 	if err != nil {</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> 		return nil, err</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> 	}</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 	return &amp;Engine{corpus: c}, nil</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> }</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> // Corpus exposes the loaded invariant corpus.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> func (e *Engine) Corpus() *Corpus { return e.corpus }</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> // Evaluate evaluates one document against the corpus and, when supplied,</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> // the realised-record view. Evaluation order is deterministic: engine</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> // gates, routed field surfaces (register field order), per-invariant</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> // direct evaluators (register invariant order), ghost-identifier</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> // observations (register field order). Identical inputs produce identical</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> // evaluations (T-5 determinism discipline).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> func (e *Engine) Evaluate(doc []byte, view *CorpusView) (*Evaluation, error) {</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> 	if e == nil || e.corpus == nil {</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> 		return nil, fmt.Errorf(&quot;semantic: engine has no corpus&quot;)</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> 	}</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 	eval := &amp;Evaluation{}</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> 	// Gate 1: envelope parse. Evaluation presupposes a realised record;</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 	// refusal is recorded, never silent.</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> 	var root yaml.Node</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> 	if err := yaml.Unmarshal(doc, &amp;root); err != nil {</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 		return e.refusal(eval, &quot;&quot;, Outcome{</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> 			Surface:     &quot;engine-gate/envelope&quot;,</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 			Rule:        &quot;ENGINE-GATE-ENVELOPE&quot;,</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 			Kind:        OutcomeFailClosed,</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 			Disposition: DispEngineGate,</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> 			Detail:      fmt.Sprintf(&quot;document is not parseable YAML: %v&quot;, err),</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 		}), nil</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 	}</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 	env := documentRoot(&amp;root)</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 	if env == nil {</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> 		return e.refusal(eval, &quot;&quot;, Outcome{</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> 			Surface:     &quot;engine-gate/envelope&quot;,</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 			Rule:        &quot;ENGINE-GATE-ENVELOPE&quot;,</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 			Kind:        OutcomeFailClosed,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> 			Disposition: DispEngineGate,</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 			Detail:      &quot;document is not a mapping envelope (revision / type / object)&quot;,</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 		}), nil</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 	}</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 	declaredType := firstScalarValue(env, &quot;type&quot;)</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> 	eval.Class = declaredType</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> 	// Gate 2: layer-1 conformance precondition. The engine never weakens,</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 	// substitutes or re-runs layer-1 admission policy; it refuses to</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 	// evaluate records layer-1 has not accepted.</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 	if ok, violations := gen.ValidateLatticeDocument(doc); !ok {</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 		detail := &quot;layer-1 conformance could not be established&quot;</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> 		if len(violations) &gt; 0 {</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> 			detail = fmt.Sprintf(&quot;layer-1 rejection: %s&quot;, violations[0].Error())</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 		}</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 		return e.refusal(eval, declaredType, Outcome{</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 			Surface:     &quot;engine-gate/layer-1-conformance&quot;,</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 			Rule:        &quot;LAYER-1-CONFORMANCE&quot;,</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 			Kind:        OutcomeFailClosed,</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> 			Disposition: DispEngineGate,</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> 			Detail:      detail,</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> 		}), nil</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> 	}</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 	// Gate 3: the declared class must be a corpus class. A register/corpus</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 	// divergence is impossible by construction (both load the Canonical</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 	// Contract Register); the gate is defensive and fails closed.</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 	ce, err := e.corpus.Class(declaredType)</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> 	if err != nil {</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 		return e.refusal(eval, declaredType, Outcome{</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> 			Surface:     &quot;engine-gate/known-class&quot;,</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> 			Rule:        &quot;ENGINE-GATE-UNKNOWN-CLASS&quot;,</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> 			Kind:        OutcomeFailClosed,</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 			Disposition: DispEngineGate,</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> 			Detail:      err.Error(),</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> 		}), nil</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> 	}</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> 	obj := envelopeMapping(env, &quot;object&quot;)</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> 	idField := ce.IdentityField()</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> 	eval.Identity = lastScalarValue(obj, idField.Name)</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 	eval.Layer1Conformant = true</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 	// Routed field surfaces (register field order).</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 	e.evaluateTemporalInstants(eval, ce, obj)</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 	e.evaluateClosedEnumSequences(eval, ce, obj)</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 	// Per-invariant direct evaluators (register invariant order).</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 	for i := range ce.Invariants {</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 		entry := ce.Invariants[i]</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 		switch entry.Kind {</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 		case KindIdentity:</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 			e.evaluateIdentity(eval, ce, entry, obj)</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 		case KindRefNoEmbed:</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 			e.evaluateReferencesNeverEmbed(eval, ce, entry, obj)</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 		case KindEpistemicKey:</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 			e.evaluateEpistemicKey(eval, ce, entry, obj)</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 		case KindMinimumRefs:</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 			e.evaluateMinimumRefs(eval, ce, entry, obj)</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 		case KindCorpusUnique:</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 			e.evaluateCorpusUnique(eval, ce, entry, obj, view)</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 		default:</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 			// Doctrine-bound invariants are corpus-level acknowledgements</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 			// (D-2 execution matrix); they are never evaluated per record.</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 		}</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 	}</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 	// Ghost-identifier observations (OBS-V-01-D posture), only against a</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 	// supplied view. Reference tallies are applied after the outcome</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 	// summary is recomputed (the summary is outcome-derived).</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 	refsEvaluated, refsUnresolved := e.evaluateGhosts(eval, ce, obj, view)</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 	eval.summarise()</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 	eval.Summary.ReferencesEvaluated = refsEvaluated</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 	eval.Summary.ReferencesUnresolved = refsUnresolved</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 	return eval, nil</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> }</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> // refusal terminates an evaluation with a single fail-closed gate outcome.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> func (e *Engine) refusal(eval *Evaluation, class string, o Outcome) *Evaluation {</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 	eval.Class = class</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 	eval.add(o)</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 	eval.summarise()</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 	return eval</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> }</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> // evaluateTemporalInstants implements the TemporalInstant routed obligation</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> // (ECOS-F:5:0 D-3): a temporal instant is an ISO-8601 instant with an</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> // explicit offset. Ambiguous or unanchored time values are semantic</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> // violations; layer-1 carriage is untouched.</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> func (e *Engine) evaluateTemporalInstants(eval *Evaluation, ce *ClassEntry, obj *yaml.Node) {</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 	for i := range ce.Fields {</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 		f := &amp;ce.Fields[i]</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 		if f.Type != &quot;TemporalInstant&quot; {</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 			continue</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 		}</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 		node, present := fieldValueNode(obj, f.Name)</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> 		if !present {</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 			continue</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 		}</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 		o := Outcome{</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 			Surface:     fmt.Sprintf(&quot;field/%s&quot;, f.Name),</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 			Rule:        &quot;TEMPORAL-INSTANT&quot;,</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 			Field:       f.Name,</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 			Disposition: DispRouted,</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 			OwningADR:   fieldADR(f, ce.OwningADR),</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 		}</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> 		switch {</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> 		case isNull(node):</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> 			o.Kind, o.Detail = OutcomePass, &quot;explicit null; permitted by field cardinality&quot;</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> 		case node.Kind != yaml.ScalarNode:</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> 			o.Kind, o.Detail = OutcomeViolation, &quot;temporal instant is not a scalar string&quot;</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> 		case parseTemporalInstant(node.Value):</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 			o.Kind, o.Detail = OutcomePass, fmt.Sprintf(&quot;explicit-offset ISO-8601 instant: %s&quot;, node.Value)</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 		default:</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 			o.Kind, o.Detail = OutcomeViolation,</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 				fmt.Sprintf(&quot;value does not record an explicit-offset ISO-8601 instant: %q&quot;, node.Value)</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 		}</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 		eval.add(o)</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 	}</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> }</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> // parseTemporalInstant accepts only instants with an explicit offset: the</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> // RFC3339 grammar requires it, so &quot;2026-01-01T00:00:00Z&quot; holds and</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> // &quot;2026-01-01T00:00:00&quot; or &quot;yesterday&quot; do not.</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> func parseTemporalInstant(v string) bool {</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> 	_, err := time.Parse(time.RFC3339, v)</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 	return err == nil</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> }</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> // evaluateClosedEnumSequences implements the reconciled OBS-4:3-C /</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> // OBS-4:4-C obligation (single obligation per ECOS-F:5:0 D-3): every</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> // element of a Sequence-of-ClosedEnumValue field must record a ratified</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> // closed-set member.</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> func (e *Engine) evaluateClosedEnumSequences(eval *Evaluation, ce *ClassEntry, obj *yaml.Node) {</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 	for i := range ce.Fields {</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 		f := &amp;ce.Fields[i]</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 		if f.Type != &quot;Sequence&quot; || f.ElementType != &quot;ClosedEnumValue&quot; {</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 			continue</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 		}</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 		node, present := fieldValueNode(obj, f.Name)</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> 		if !present {</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 			continue</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 		}</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 		o := Outcome{</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 			Surface:     fmt.Sprintf(&quot;field/%s&quot;, f.Name),</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 			Rule:        &quot;OBS-4:3-C&quot;,</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 			Field:       f.Name,</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 			Disposition: DispRouted,</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> 			OwningADR:   fieldADR(f, ce.OwningADR),</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> 			Detail:      &quot;reconciled obligation OBS-4:3-C / OBS-4:4-C (ECOS-F:5:0 D-3 §2); elements must record ratified closed-set members&quot;,</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 		}</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 		o.Kind = enumSequenceOutcome(node, f)</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 		eval.add(o)</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 	}</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> }</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> </span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> // enumSequenceOutcome aggregates element semantics deterministically:</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> // any VIOLATION dominates, then any NOT-EVALUABLE, else PASS.</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> func enumSequenceOutcome(node *yaml.Node, f *registergen.Field) OutcomeKind {</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 	if isNull(node) {</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> 		return OutcomePass</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> 	}</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> 	if node.Kind != yaml.SequenceNode {</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 		return OutcomeViolation</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> 	}</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 	if len(f.Enum) == 0 {</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> 		return OutcomeNotEvaluable</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> 	}</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 	sawNotEvaluable := false</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 	for _, el := range node.Content {</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 		switch elementOutcome(el, f) {</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 		case OutcomeViolation:</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 			return OutcomeViolation</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 		case OutcomeNotEvaluable:</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 			sawNotEvaluable = true</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 		}</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 	}</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> 	if sawNotEvaluable {</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 		return OutcomeNotEvaluable</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> 	}</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> 	return OutcomePass</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> }</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> </span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> // elementOutcome applies the locked element semantics: scalar → member</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> // check; mapping with exactly one scalar value → member check; mapping</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> // with no scalar value → violation; mapping with two or more → not</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> // evaluable (no ratified element key).</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> func elementOutcome(el *yaml.Node, f *registergen.Field) OutcomeKind {</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> 	switch el.Kind {</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> 	case yaml.ScalarNode:</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 		if isMember(el.Value, f.Enum) {</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> 			return OutcomePass</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 		}</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> 		return OutcomeViolation</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 	case yaml.MappingNode:</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> 		var scalars []string</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 		for i := 1; i &lt; len(el.Content); i += 2 {</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 			if el.Content[i].Kind == yaml.ScalarNode &amp;&amp; !isNull(el.Content[i]) {</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> 				scalars = append(scalars, el.Content[i].Value)</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 			}</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> 		}</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> 		switch {</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> 		case len(scalars) == 1:</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 			if isMember(scalars[0], f.Enum) {</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> 				return OutcomePass</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 			}</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> 			return OutcomeViolation</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> 		case len(scalars) == 0:</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> 			return OutcomeViolation</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> 		default:</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> 			return OutcomeNotEvaluable</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> 		}</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> 	default:</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> 		return OutcomeViolation</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> 	}</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> }</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> </span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> func isMember(v string, enum []string) bool {</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> 	for _, m := range enum {</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> 		if v == m {</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> 			return true</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> 		}</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> 	}</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> 	return false</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> }</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> </span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> // evaluateIdentity implements IR-1 identity invariants node-level: the</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> // register-marked identity field must occur exactly once with a non-null</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> // value. Duplicate keys are invisible to map decoding (last wins) but are</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> // genuine Layer-2 semantic detections.</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> func (e *Engine) evaluateIdentity(eval *Evaluation, ce *ClassEntry, entry InvariantEntry, obj *yaml.Node) {</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> 	o := Outcome{</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 		Surface:     invariantSurface(ce, entry),</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 		Rule:        entry.ID,</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> 		Field:       ce.IdentityField().Name,</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> 		Kind:        OutcomePass,</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> 		Disposition: DispDirect,</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> 		OwningADR:   entry.OwningADR,</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> 	}</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> 	count, value := 0, &quot;&quot;</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> 	for i := 0; i+1 &lt; len(obj.Content); i += 2 {</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> 		if obj.Content[i].Value == ce.IdentityField().Name {</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> 			count++</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> 			if obj.Content[i+1].Kind == yaml.ScalarNode {</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> 				value = strings.TrimSpace(obj.Content[i+1].Value)</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> 			}</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> 		}</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> 	}</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> 	switch {</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> 	case count == 0:</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> 		o.Kind, o.Detail = OutcomeViolation, &quot;identity field absent&quot;</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> 	case count &gt; 1:</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> 		o.Kind, o.Detail = OutcomeViolation,</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> 			fmt.Sprintf(&quot;identity key recorded %d times at node level (duplicate keys are layer-2 detections; map decoding accepts them)&quot;, count)</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> 	case isNullScalar(value):</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 		o.Kind, o.Detail = OutcomeViolation, &quot;identity value is null or empty&quot;</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> 	default:</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 		o.Kind, o.Detail = OutcomePass, fmt.Sprintf(&quot;single canonical identity: %s&quot;, value)</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> 	}</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> 	eval.add(o)</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> }</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> </span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> // evaluateReferencesNeverEmbed implements IR-3-lineage invariants: every</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> // declared reference field carries RecordReference mappings only.</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> func (e *Engine) evaluateReferencesNeverEmbed(eval *Evaluation, ce *ClassEntry, entry InvariantEntry, obj *yaml.Node) {</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> 	for i := range ce.Fields {</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> 		f := &amp;ce.Fields[i]</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> 		if !isReferenceField(f) {</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> 			continue</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> 		}</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> 		node, present := fieldValueNode(obj, f.Name)</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> 		if !present {</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> 			continue</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> 		}</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> 		o := Outcome{</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> 			Surface:     invariantSurface(ce, entry),</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> 			Rule:        entry.ID,</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> 			Field:       f.Name,</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> 			Disposition: DispDirect,</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> 			OwningADR:   entry.OwningADR,</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> 		}</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> 		o.Kind, o.Detail = referenceCarriageOutcome(node)</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> 		eval.add(o)</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> 	}</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> }</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> </span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> // referenceCarriageOutcome classifies one declared reference value:</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> // null is permitted by cardinality; a {target_class, identifier} mapping</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> // is a typed reference; anything else embeds content the register does</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> // not carry.</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> func referenceCarriageOutcome(node *yaml.Node) (OutcomeKind, string) {</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> 	if isNull(node) {</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> 		return OutcomePass, &quot;explicit null; permitted by field cardinality&quot;</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> 	}</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> 	switch node.Kind {</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> 	case yaml.MappingNode:</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> 		if isReferenceMapping(node) {</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> 			return OutcomePass, fmt.Sprintf(&quot;typed reference: %s/%s&quot;,</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> 				scalarChild(node, &quot;target_class&quot;), scalarChild(node, &quot;identifier&quot;))</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> 		}</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> 		return OutcomeViolation, &quot;declared reference field carries a mapping that is not a RecordReference&quot;</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> 	case yaml.SequenceNode:</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> 		for _, el := range node.Content {</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> 			if isNull(el) {</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> 				continue</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> 			}</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> 			if el.Kind != yaml.MappingNode || !isReferenceMapping(el) {</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> 				return OutcomeViolation, &quot;declared reference set carries a non-reference element&quot;</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> 			}</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> 		}</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> 		return OutcomePass, fmt.Sprintf(&quot;typed reference set of %d references&quot;, len(node.Content))</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> 	default:</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> 		return OutcomeViolation, &quot;declared reference field carries embedded scalar content&quot;</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> 	}</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> }</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> </span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> func isReferenceField(f *registergen.Field) bool {</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> 	return f.Type == &quot;RecordReference&quot; || f.Type == &quot;RecordReferenceSet&quot;</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> }</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> </span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> func isReferenceMapping(m *yaml.Node) bool {</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> 	tc := scalarChild(m, &quot;target_class&quot;)</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> 	id := scalarChild(m, &quot;identifier&quot;)</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> 	return tc != &quot;&quot; &amp;&amp; id != &quot;&quot;</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> }</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> </span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> // evaluateEpistemicKey implements epistemic-key prohibitions: the</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> // prohibited key must not occur in the object tree, except where the class</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> // contract itself declares it as a top-level field (FA-ASSERTION</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> // legitimately carries Fact Status; the boundary invariants do not).</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> func (e *Engine) evaluateEpistemicKey(eval *Evaluation, ce *ClassEntry, entry InvariantEntry, obj *yaml.Node) {</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> 	o := Outcome{</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> 		Surface:     invariantSurface(ce, entry),</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> 		Rule:        entry.ID,</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> 		Field:       &quot;Fact Status&quot;,</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> 		Kind:        OutcomePass,</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> 		Disposition: DispDirect,</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> 		OwningADR:   entry.OwningADR,</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> 	}</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> 	const prohibited = &quot;Fact Status&quot;</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> 	declaredTopLevel := false</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> 	for i := range ce.Fields {</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> 		if ce.Fields[i].Name == prohibited {</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> 			declaredTopLevel = true</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> 			break</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> 		}</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> 	}</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> 	var hits []string</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> 	walkMappings(obj, func(m *yaml.Node, path string, isRoot bool) {</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> 		for i := 0; i+1 &lt; len(m.Content); i += 2 {</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> 			if m.Content[i].Value != prohibited {</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> 				continue</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> 			}</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> 			if isRoot &amp;&amp; declaredTopLevel {</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> 				continue</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> 			}</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> 			hits = append(hits, path+&quot;/&quot;+prohibited)</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> 		}</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> 	})</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> 	if len(hits) &gt; 0 {</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> 		o.Kind, o.Detail = OutcomeViolation,</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> 			fmt.Sprintf(&quot;prohibited epistemic key %q recorded at: %s&quot;, prohibited, strings.Join(hits, &quot;; &quot;))</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> 	} else {</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> 		o.Kind, o.Detail = OutcomePass,</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> 			fmt.Sprintf(&quot;prohibited epistemic key %q absent from the object tree&quot;, prohibited)</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> 	}</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> 	eval.add(o)</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> }</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> </span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> // walkMappings visits every mapping node of the tree in deterministic</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> // order, including the root.</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> func walkMappings(node *yaml.Node, visit func(m *yaml.Node, path string, isRoot bool)) {</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> 	var walk func(n *yaml.Node, path string, isRoot bool)</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> 	walk = func(n *yaml.Node, path string, isRoot bool) {</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> 		if n == nil {</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> 			return</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> 		}</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> 		if n.Kind == yaml.MappingNode {</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> 			visit(n, path, isRoot)</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> 			for i := 0; i+1 &lt; len(n.Content); i += 2 {</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> 				walk(n.Content[i+1], path+&quot;/&quot;+n.Content[i].Value, false)</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> 			}</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> 			return</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> 		}</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> 		if n.Kind == yaml.SequenceNode {</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> 			for j, el := range n.Content {</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> 				walk(el, fmt.Sprintf(&quot;%s[%d]&quot;, path, j), false)</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> 			}</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> 		}</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> 	}</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> 	walk(node, &quot;&quot;, true)</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> }</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> </span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> var minRefsPattern = regexp.MustCompile(`references its (.+?) at minimum`)</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> </span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> // evaluateMinimumRefs implements &quot;Minimum surfaces&quot; invariants: the record</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> // must reference its declared minimum reference set. The set is parsed</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> // from the register rule text; an unparseable rule is recorded</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> // doctrine-bound (deterministic), never guessed.</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> func (e *Engine) evaluateMinimumRefs(eval *Evaluation, ce *ClassEntry, entry InvariantEntry, obj *yaml.Node) {</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> 	o := Outcome{</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> 		Surface:     invariantSurface(ce, entry),</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> 		Rule:        entry.ID,</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> 		Disposition: DispDirect,</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> 		OwningADR:   entry.OwningADR,</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> 	}</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> 	m := minRefsPattern.FindStringSubmatch(entry.Rule)</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> 	if m == nil {</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> 		o.Kind = OutcomeNotEvaluable</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> 		o.Disposition = DispDoctrineBound</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> 		o.Detail = &quot;minimum reference set not mechanically parseable from rule text; recorded doctrine-bound&quot;</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> 		eval.add(o)</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> 		return</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> 	}</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> 	fields := splitFieldList(m[1])</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> 	var missing, unbound []string</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> 	for _, name := range fields {</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> 		node, present := fieldValueNode(obj, name)</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> 		declared := false</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> 		for i := range ce.Fields {</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> 			if ce.Fields[i].Name == name {</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> 				declared = true</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> 				break</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> 			}</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> 		}</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> 		if !declared {</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> 			// Rule prose names no declared field (e.g. &quot;Supporting</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> 			// Evidence&quot;, which the register text itself resolves as a</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> 			// combination of supporting surfaces). Binding would be</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> 			// guessing; the surface is withheld, never violated.</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> 			unbound = append(unbound, name)</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> 			continue</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> 		}</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> 		if !present || isNull(node) {</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> 			missing = append(missing, name)</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> 		}</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> 	}</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> 	switch {</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> 	case len(missing) &gt; 0:</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> 		o.Kind, o.Detail = OutcomeViolation,</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> 			fmt.Sprintf(&quot;minimum reference surfaces absent or null: %s&quot;, strings.Join(missing, &quot;, &quot;))</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> 	case len(unbound) &gt; 0:</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> 		o.Kind = OutcomeNotEvaluable</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> 		o.Detail = fmt.Sprintf(&quot;minimum-surfaces prose names with no declared field are not mechanically bindable: %s (combination semantics; evaluation withheld, recorded, never guessed)&quot;,</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> 			strings.Join(unbound, &quot;, &quot;))</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> 	default:</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> 		o.Kind, o.Detail = OutcomePass,</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> 			fmt.Sprintf(&quot;minimum reference surfaces present: %s&quot;, strings.Join(fields, &quot;, &quot;))</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> 	}</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> 	eval.add(o)</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> }</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> </span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> // splitFieldList parses &quot;Subject, Supporting Evidence, Reason and</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> // Evaluation Window&quot; into field names.</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> func splitFieldList(s string) []string {</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> 	s = strings.ReplaceAll(s, &quot;, and &quot;, &quot;, &quot;)</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> 	s = strings.ReplaceAll(s, &quot; and &quot;, &quot;, &quot;)</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> 	var out []string</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> 	for _, part := range strings.Split(s, &quot;, &quot;) {</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> 		if p := strings.TrimSpace(part); p != &quot;&quot; {</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> 			out = append(out, p)</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> 		}</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> 	}</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> 	return out</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> }</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> </span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> var corpusUniquePattern = regexp.MustCompile(`^One record per \(([^)]+)\)`)</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> </span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> // evaluateCorpusUnique implements &quot;One record per (…)&quot; invariants: the</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> // composite key must identify at most one realised record in the supplied</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> // view. Order-independent: every record sharing the key receives a</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> // violation when evaluated. Without a view the surface is not evaluable.</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> func (e *Engine) evaluateCorpusUnique(eval *Evaluation, ce *ClassEntry, entry InvariantEntry, obj *yaml.Node, view *CorpusView) {</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> 	o := Outcome{</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> 		Surface:     invariantSurface(ce, entry),</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> 		Rule:        entry.ID,</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> 		Disposition: DispCorpus,</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> 		OwningADR:   entry.OwningADR,</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> 	}</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> 	m := corpusUniquePattern.FindStringSubmatch(strings.Split(entry.Rule, &quot;\n&quot;)[0])</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> 	if m == nil {</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> 		o.Kind = OutcomeNotEvaluable</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> 		o.Disposition = DispDoctrineBound</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> 		o.Detail = &quot;composite key not mechanically parseable from rule text; recorded doctrine-bound&quot;</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> 		eval.add(o)</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> 		return</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> 	}</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> 	if view == nil {</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> 		o.Kind, o.Detail = OutcomeNotEvaluable, &quot;no corpus view supplied; composite uniqueness not evaluated&quot;</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> 		eval.add(o)</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> 		return</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> 	}</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> 	keys := splitFieldList(m[1])</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> 	self := compositeKey(obj, keys)</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> 	duplicates := 0</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> 	for _, vd := range view.Documents(ce.ID) {</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> 		if compositeKey(vd.Object, keys) == self {</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> 			duplicates++</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> 		}</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> 	}</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> 	o.Field = strings.Join(keys, &quot;, &quot;)</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> 	if duplicates &gt;= 2 {</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> 		o.Kind, o.Detail = OutcomeViolation,</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> 			fmt.Sprintf(&quot;composite key (%s) is shared by %d realised records in the corpus view&quot;, self, duplicates)</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> 	} else {</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> 		o.Kind, o.Detail = OutcomePass,</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> 			fmt.Sprintf(&quot;composite key (%s) identifies exactly one realised record&quot;, self)</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> 	}</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> 	eval.add(o)</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> }</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> </span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> // compositeKey renders the ordered field-name=value key of a mapping.</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> func compositeKey(m *yaml.Node, keys []string) string {</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> 	parts := make([]string, 0, len(keys))</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> 	for _, k := range keys {</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> 		parts = append(parts, k+&quot;=&quot;+lastScalarValue(m, k))</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> 	}</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> 	return strings.Join(parts, &quot;, &quot;)</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> }</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> </span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> // evaluateGhosts implements the OBS-V-01-D posture: against a supplied</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> // view, every typed reference is resolved; unresolved targets are observed</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> // as proposals (Engines Propose, Governance Decides; G-7 A-3). The engine</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> // never corrects, never alters layer-1 admission, and mandates no semantic</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> // outcome. Without a view the surface is skipped (summary counts zero).</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> func (e *Engine) evaluateGhosts(eval *Evaluation, ce *ClassEntry, obj *yaml.Node, view *CorpusView) (evaluated, unresolved int) {</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> 	if view == nil {</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> 		return 0, 0</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> 	}</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> 	for i := range ce.Fields {</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> 		f := &amp;ce.Fields[i]</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> 		if !isReferenceField(f) {</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> 			continue</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> 		}</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> 		node, present := fieldValueNode(obj, f.Name)</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> 		if !present || isNull(node) {</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> 			continue</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> 		}</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> 		var refs []*yaml.Node</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> 		switch node.Kind {</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> 		case yaml.MappingNode:</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> 			if isReferenceMapping(node) {</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> 				refs = append(refs, node)</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> 			}</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> 		case yaml.SequenceNode:</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> 			for _, el := range node.Content {</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> 				if !isNull(el) &amp;&amp; el.Kind == yaml.MappingNode &amp;&amp; isReferenceMapping(el) {</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> 					refs = append(refs, el)</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> 				}</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> 			}</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> 		}</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> 		for j, ref := range refs {</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> 			target := scalarChild(ref, &quot;target_class&quot;)</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> 			identifier := scalarChild(ref, &quot;identifier&quot;)</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> 			evaluated++</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> 			if view.Resolved(target, identifier) {</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> 				continue</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> 			}</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> 			unresolved++</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> 			eval.add(Outcome{</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> 				Surface:     fmt.Sprintf(&quot;ghost/%s[%d]&quot;, f.Name, j),</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> 				Rule:        &quot;OBS-V-01-D&quot;,</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> 				Field:       f.Name,</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> 				Kind:        OutcomeObservation,</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> 				Disposition: DispObservation,</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> 				OwningADR:   fieldADR(f, ce.OwningADR),</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> 				Detail: fmt.Sprintf(</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> 					&quot;typed reference %s/%s resolves to no realised record in the supplied corpus view; recorded as a proposal (Engines Propose, Governance Decides; G-7 A-3); layer-1 admission unchanged&quot;,</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> 					target, identifier),</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> 			})</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> 		}</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> 	}</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> 	return evaluated, unresolved</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> }</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> </span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> // fieldValueNode returns the value node for a top-level object key.</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> func fieldValueNode(obj *yaml.Node, key string) (*yaml.Node, bool) {</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> 	for i := 0; i+1 &lt; len(obj.Content); i += 2 {</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> 		if obj.Content[i].Value == key {</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> 			return obj.Content[i+1], true</span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> 		}</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> 	}</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> 	return nil, false</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> }</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> </span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a> // scalarChild returns a direct scalar child value of a mapping node.</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> func scalarChild(m *yaml.Node, key string) string {</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> 	return lastScalarValue(m, key)</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> }</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> </span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> func isNull(n *yaml.Node) bool {</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> 	return n != nil &amp;&amp; n.Kind == yaml.ScalarNode &amp;&amp; n.Tag == &quot;!!null&quot;</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> }</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a> </span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a> func isNullScalar(v string) bool { return v == &quot;&quot; }</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> </span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> func invariantSurface(ce *ClassEntry, entry InvariantEntry) string {</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a> 	return fmt.Sprintf(&quot;invariant/%s/%s&quot;, ce.ID, entry.ID)</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> }</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> </span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> // fieldADR carries the field&#39;s own register ADR lineage when present,</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> // falling back to the class owning ADR (several routed-obligation fields —</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> // e.g. Act Recorded At, Roles — carry their lineage at class level).</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> func fieldADR(f *registergen.Field, classADR string) string {</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> 	if f.OwningADR != &quot;&quot; {</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> 		return f.OwningADR</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> 	}</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> 	return classADR</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> }</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d94f3f06652d815ecd42.html#L1">lattice/internal/semantic/engine.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-d94f3f06652d815ecd42&quot;,
+  &quot;title&quot;: &quot;engine.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-d94f3f06652d815ecd42&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d94f3f06652d815ecd42&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d94f3f06652d815ecd42&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

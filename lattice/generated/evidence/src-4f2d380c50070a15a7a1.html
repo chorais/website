@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-8-8-d5-validation-readiness-review.md — Draft.">
+<title>ECOS-F-8-8-d5-validation-readiness-review.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-4f2d380c50070a15a7a1","title":"ECOS-F-8-8-d5-validation-readiness-review.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-4f2d380c50070a15a7a1"],"source_passages":[{"source_id":"src-4f2d380c50070a15a7a1","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-4f2d380c50070a15a7a1","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-8-8-d5-validation-readiness-review.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>1ba56895527e7acce3aad642453199715d0b2f101a8a538a8be1ef1f00b85d07</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:8:8 — D-5 Validation Readiness Review</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:8:8** — Specification Sufficiency &amp; Realisation</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Readiness Review (review commission). Commission:</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; **AUTHORITY-ECOS-F-8-8-COMMISSION-01** (verbatim at this directory:</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; `ECOS-F-8-8-commission-authority-act.md`). Date: 2026-11-27.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt;</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; **REVIEW COMMISSION — REVIEW ONLY.** This deliverable performs</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; assessment only: it implements no runtime machinery and no</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; Understanding capability; it alters no replay, trust or provenance</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; doctrine, no Registry Architecture, no accepted ECOS-F:8 output, no</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; ADR and no D-CON register (commission §6). Settled authority</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; positions are consumed by citation, never reinterpreted. It scopes</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; nothing implicitly: ownership transfers and pathway selections are</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> &gt; recommendations for Authority determination only.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> &gt; **D-5-specific disclaimer:** the readiness verdict below is advisory</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> &gt; evidence for the Authority&#39;s successor determination (commission §9);</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> &gt; it commissions no validation work package, re-scopes no :8:V-01</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> &gt; charter, and does not open, defer or redefine any validation</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> &gt; activity. Routed concerns are cited as routed and are never resolved</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> &gt; here.</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> ---</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## 1. Commission question answered</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> This deliverable answers commission §4 **Q6** (&quot;Is Independent</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> Validation possible today? — Evaluate whether ECOS-F:8:V-01 can</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> meaningfully validate the accepted estate in its present form&quot;). It</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> serves acceptance criterion **AC-8-8-5** (Validation readiness</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> determined), formal criterion **C-3** (All closure pathways evaluated —</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> in the specific sense that the validation gate of every pathway is</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> assessed), and success conditions **S-4** (Validation readiness is</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> explicit) and **S-6** (the Authority can determine whether :8:V-01 is</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> the next activity) (commission §7, §8).</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> ## 2. What :8:V-01 is, per the record</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> - The work-package definition reserves `ECOS-F:8:V-01` as &quot;Independent</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>   Validation&quot; — &quot;Independent validation of the tranche claims and</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>   certification package, **per the ECOS-F:7 precedent**&quot;</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>   (work-package-definition §2, §1). The :7 precedent validated a</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   realised, CP-4-certified estate: the claims :8:V-01 exists to</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>   validate are claims about **capability**, not merely about documents.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - The accepted record sequences V-01 after a certification package:</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>   the wave review §7 (:8:8 then :8:V-01), :8:7 review §5 (L337–347),</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>   :8:5 review §6, and :8:6 review §6 (L414–417: :8:8 &quot;is expected to</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   prepare ECOS-F:8:V-01&quot;) all position :8:V-01 downstream of</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   Certification Evidence Assembly consuming produced evidence.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - :8:1 D-7&#39;s evidence-integrity rule fixes the division of labour:</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   &quot;no claim made by the matrix — **:8:8 assembles, :8:V-01 validates**.&quot;</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ## 3. The estate in its present form (consumed posture)</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> The tranche&#39;s accepted posture is specification-complete and</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> zero-code:</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> - :8:0..:8:7 all COMPLETE · ACCEPTED; the closure-critical sequence is</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   &quot;complete **at specification grade**&quot; with &quot;final certification</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>   reserved to later stages&quot; (:8:6 review AD-9, L335–351).</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> - Zero code files amended; Lattice at certified commit 68f3ae6; no code</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   implementation authorised or accepted under ECOS-F:8 (wave review</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   RF-8; :8:6 review §5 L377).</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> - M6-4/M6-5/M6-6/M6-8 hold **accepted preparatory evidence only**,</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   with &quot;Final milestone certification remains future work&quot; (wave</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   review AD-5, L229–241).</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> - M6-10 has both evidence halves **defined**: replay half E-1..E-5</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   (adopted :8:5 review AD-7) and Engram half EB-1..EB-8 (adopted :8:6</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   review AD-6) — but both models state the evidence is</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   &quot;Obligation recorded — behavioural demonstration grade&quot;, not</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   produced (:8:5 D-7 §5; :8:6 D-7 §6).</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> - CP4-C1..C8 floor intact; no CP-5 introduced (:8:6 review RF-9,</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>   L158–190).</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> - Lattice check (D-4 §2): no Understanding production machinery, no</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>   `ecos/understanding` namespace, no provider framework in the</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>   certified estate; Understanding is a recorded standing-pause surface</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>   in the FA contract file (`fa-knowledge.yaml` L10–14, L708–712,</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>   L843–859).</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> ## 4. Q6 — Verdict: :8:V-01 is **not ready** in the present form</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> **Verdict: NOT READY — Independent Validation of the tranche claims is</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> not meaningful today.** RECOMMENDATION — AUTHORITY DETERMINES. Four</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> grounds, all record-cited:</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 1. **There is no behaviour to validate.** The tranche claims M6-1..M6-10</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>    make are claims about realised capability (class deterministic,</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>    admission-governed, provenance-carried, replay-demonstrated,</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>    boundary-integrity demonstrated). The certified estate contains no</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>    instance of the Understanding Artefact class and no machinery that</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>    could produce one (D-4 §2, §3 UUC-1). A :7-precedent validation</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>    over this estate would validate **documents** — the specification</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>    estate&#39;s internal coherence — not behaviour. That is a different</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>    activity from the V-01 of record (§2 above).</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> 2. **The certification package V-01 exists to validate does not exist.**</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>    :8:V-01 validates &quot;the tranche claims **and certification package**&quot;</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>    (WPD §2). The certification-evidence assembly (the original :8:8</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>    activity) was displaced by this commission&#39;s re-scope and is not yet</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>    executed (D-4 §3 UUC-4); :8:6 review §6 expected :8:8 to consume</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>    &quot;E‑1..E‑5 replay evidence, EB‑1..EB‑8 boundary evidence&quot; — none of</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>    which has been produced (:8:5 D-7 §5; :8:6 D-7 §6). Running V-01 now</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>    would invert the recorded sequence (assemble → validate) into</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>    (validate → nothing assembled).</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 3. **M6-10 is expressly uncertifiable until its evidence exists.**</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>    :8:5 review AB-2: &quot;M6-10 cannot yet be certified&quot; pending :8:6</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>    completion and evidence; :8:6 review AB-3: &quot;M6-10 cannot yet achieve</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>    final certification until evidence assembly and validation complete.&quot;</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>    Both reviews mark this &quot;a tranche-level closure dependency.&quot; The</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>    dependency ordering is evidence-production → assembly → validation;</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>    validation cannot precede its own input.</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> 4. **The routed-concern posture makes premature validation</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>    evidence-unsafe**, not merely incomplete (§5 below): the</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>    carriage-shape ambiguity is &quot;designated for demonstration-stage</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>    evaluation&quot; (:8:5 review AB-1, AD-9) — the demonstration stage has</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>    not run — and RC-8-6-1&#39;s disposition is &quot;recommended before or</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>    during :8:8&quot; (:8:6 review AB-1), i.e. before the assembly V-01 would</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>    validate.</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> ### 4.1 What the routed concerns imply for validation evidence</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> | Routed concern | Recorded posture (cited, never resolved) | Implication for :8:V-01 |</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> |---|---|---|</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> | **RC-8-6-1** boundary-claim labelling divergence (DP-6-5 rows vs AD-4 B-1..B-5 labels) | Routed under D-CON-1 CR-3; non-blocking for evidence production and assembly (:8:6 review AB-1, AD-8); the evidence model covers the union of both texts (:8:6 D-7 §3–§4); disposition &quot;recommended before or during :8:8&quot; (:8:6 review AB-1) | Validation of B-1..B-5 claims is labelling-independent if the EB-union corpus is produced, but an **undisposed labelling divergence inside a certification package** handed to an independent validator is avoidable ambiguity — disposition before assembly keeps the validated claims unambiguous |</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> | **Replay-input carriage-shape ambiguity** | Routed under CR-3; &quot;designated for demonstration-stage evaluation&quot;; &quot;the ambiguity affects future behavioural demonstration&quot; but not the accepted replay definitions (:8:5 review AB-1 L204–227; AD-9 L315–321) | The ambiguity is scoped **to the demonstration stage** — the very stage whose absence makes V-01 premature. E-1..E-5 evidence (byte-identity replay, pinned-input carriage) is exactly the activity it affects; validation before the demonstration stage would validate against an unexercised ambiguity |</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | **Serialisation format NOT adopted** (RC-3 semantic-only posture; ADR-0157 D-11 &quot;explicit and permanent for this ADR&quot;; :8:2 D-1 §6) | No serialisation, envelope or transport format is adopted or recommended anywhere in the accepted estate; the specification is semantic-only (ADR-0151 D-8 semantic conformance) | E-1&#39;s byte-identity replay demonstration (&quot;verified by canonical-digest comparison&quot;, :8:5 D-7 §3 E-1) presupposes a canonical representation of the artefact at demonstration time. With no format adopted, the realisation/evidence work must either adopt a demonstration-scoped canonical representation (an Authority-visible decision, since the corpus posture is &quot;no corpus format adopted&quot;, :8:0 D-9 RC-6) or re-scope byte-identity to the semantic-equivalence surface. This is an evidence-design question the Authority should see before V-01; it is flagged, not resolved |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> | **AC-08-2 / ADR-C11 bar** (RC-4, :8:1 D-8 register; standing per wave review AN-3) | Discovery-materialisation, visibility-scope, retrieval-ranking and discoverability-policy work is barred; &quot;no F:8 work proceeds against it&quot; | V-01&#39;s scope must inherit the bar: independent validation must not contact the barred territory, and any validation finding that pulls it toward that territory routes (CR-3), never proceeds |</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> ### 4.2 Could a specification-grade validation be meaningful?</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> </span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> For completeness (C-3): the Authority *could* commission an</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> independent validation scoped to the **specification estate** — e.g.</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> coherence of the accepted specifications against ADR-0151..0159 and the</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> D-CON models, invariant-catalogue completeness, dependency-chain</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> consistency. The record supports the estate&#39;s specification quality</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> (all :8 work units accepted; DP chains adopted as governing, :8:7</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> review AD-7/AD-8), so such a validation is *possible*. But it would not</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> be the V-01 of record (which validates &quot;the tranche claims and</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> certification package, per the ECOS-F:7 precedent&quot;, WPD §2) and would</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> require an explicit Authority re-scoping act. This review records the</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> option for completeness without recommending it as a substitute for</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> behavioural validation of the M6 family — that judgement is the</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> Authority&#39;s (commission §9).</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> </span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> ## 5. Validation prerequisites (what would make :8:V-01 meaningful)</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> In recorded order (consumed from the accepted sequence; full</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> prerequisites catalogue with closure/implementation/evidence split is</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> D-6 §7):</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 1. Behavioural evidence corpora produced at certified grade:</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>    **E-1..E-5** (DP-5-5-a..e realised) and **EB-1..EB-8** (DP-6-5 rows</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>    realised) — including certified-grade re-realisation of</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>    demonstration machinery (AP-6) and evidence entering through the</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>    admission pipeline (:8:5 D-7 §4; :8:6 D-7 §5).</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 2. The certification package assembled (the original :8:8 activity:</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>    CP4-C1..C8 floor re-demonstration + Understanding Capability</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>    Extension, M6-9 three-provider equivalence preserved; no new</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>    certification family, no CP-5 — :8:6 review RF-9).</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 3. Routed-concern dispositions the Authority elects to require before</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>    validation: RC-8-6-1 (recommended before/during :8:8, :8:6 review</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>    AB-1); the carriage-shape ambiguity (must be exercised and resolved</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>    by, or during, the demonstration stage it is designated for — :8:5</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>    review AD-9); a canonical-representation decision for byte-identity</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>    evidence consistent with the RC-3 semantic-only posture.</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 4. F9-FC6 provider-framework disposition where realisation exercises</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>    providers (E-5 provider-independence evidence needs an owner of</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>    record — D-4 §4 UUC-5).</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 5. :8:V-01 commissioned per the :7 precedent, with scope inheriting the</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>    AC-08-2/ADR-C11 bar (§4.1) and the thirteen pauses untouched.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> </span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> ## 6. Summary determination (recommendation posture)</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> </span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> **:8:V-01 is NOT READY.** The estate is specification-complete and</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> zero-code; both M6-10 evidence halves are defined but unproduced; the</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> certification package V-01 exists to validate has not been assembled;</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> the routed concerns that govern evidence quality (carriage shape,</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> RC-8-6-1, serialisation posture) are all anchored to the demonstration</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> or assembly stages that have not yet run. Validation today would be</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> validation of documents under the name of a validation-of-behaviour.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> The readiness gap is closable — the prerequisites are catalogued and</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> trace to adopted, binding evidence models — but closing it is</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> realisation work (D-4 UUC-1..UUC-4; pathway analysis in D-6). This</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> verdict is evidence for the Authority&#39;s determination; it commissions</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> nothing (commission §9).</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> ## 7. Acceptance-criteria mapping</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> | Criterion | Status | Evidence |</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> |---|---|---|</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> | AC-8-8-5 Validation readiness determined | **SATISFIED** | §4 verdict (NOT READY) with four record-cited grounds; §4.1 routed-concern implications; §5 prerequisites |</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> | C-3 All closure pathways evaluated (validation gate of each) | **SATISFIED** | §4.2 (specification-grade validation option recorded for completeness); §4–§6 (validation gate assessed for the present estate); pathway-level evaluation itself is D-6&#39;s subject, cross-referenced |</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> | S-4 Validation readiness is explicit | **SATISFIED** | §4, §6 |</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> | S-6 Authority can determine whether :8:V-01 is the next activity | **SATISFIED** | §4 verdict + §5 prerequisites; S-6&#39;s alternative (&quot;:8:9+ realisation work&quot;) analysed in D-6 |</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> *End of D-5.*</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-4f2d380c50070a15a7a1.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-8-Understanding-Services/ECOS-F-8-8-d5-validation-readiness-review.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-4f2d380c50070a15a7a1&quot;,
+  &quot;title&quot;: &quot;ECOS-F-8-8-d5-validation-readiness-review.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-4f2d380c50070a15a7a1&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-4f2d380c50070a15a7a1&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-4f2d380c50070a15a7a1&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

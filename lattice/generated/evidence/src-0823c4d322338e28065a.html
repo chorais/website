@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0093-engine-boundary-architecture-and-protocol.md — Ratified.">
+<title>ADR-0093-engine-boundary-architecture-and-protocol.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/json" id="page-metadata">{"id":"source:src-0823c4d322338e28065a","title":"ADR-0093-engine-boundary-architecture-and-protocol.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-0823c4d322338e28065a"],"source_passages":[{"source_id":"src-0823c4d322338e28065a","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-0823c4d322338e28065a","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0093-engine-boundary-architecture-and-protocol.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified — HITL-3 / Batch M, ADR-0093 authoring directive (Authority: fig, tech lead), 2026-10-01 — tech-lead ratification ruling 2026-10-01 (registry amendment accepted; full-ADR ratification confirmed). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>af976bad1aa2b15521c62b1713d5fe31d172144775ceaf1197458de13f175d8c</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR-0093: Engine Boundary Architecture and Protocol (EBA-P)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Status:** Ratified — HITL-3 / Batch M, ADR-0093 authoring directive (Authority: fig, tech lead), 2026-10-01 — tech-lead ratification ruling 2026-10-01 (registry amendment accepted; full-ADR ratification confirmed)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Date:** 2026-10-01</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Anchor:** M.4 Final Acceptance Assessment (reports 1–8) and the M.4.0 → M.4.4 evidence chain</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Tranche:** HITL-3 / Batch M — post-M.4-closure architecture authoring (Batch M remains open)</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Related:** [ADR-0092: Ownership Boundaries and Cognition Delegation](./ADR-0092-ownership-boundaries-and-cognition-delegation.md) (Ratified, 2026-09-29) — the cognition instance of this architecture</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Supporting evidence:** [ADR-0093 Supporting Evidence Report](./ADR-0093-supporting-evidence.md)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Amendment history:** 2026-10-01 — surgical amendment (registry ownership) applied and ACCEPTED by tech-lead ruling 2026-10-01 (Registry = Host-owned authority; capability registry, capability discovery, capability admission, entity lookup and entity precedence are registry concerns; no fourth architecture layer created; host/boundary/engine model preserved). Review: [ADR-0093 Amendment Review — Registry Ownership](./ADR-0093-amendment-review-registry-ownership.md). Full-ADR ratification confirmed by tech-lead ruling, 2026-10-01.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> **Mode:** Architecture authoring only. No production code changes, no test changes, no behavioural changes, no implementation work.</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; **Path convention.** Package-relative paths as used by the governing M.4 documents</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; (`chorais/runtime/persona_executor.py` denotes `chorais/chorais/runtime/persona_executor.py`;</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &gt; `cognition/...` is repo-root resident). All code anchors verified 2026-10-01.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> ---</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ## Context</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ADR-0092 ratified the ownership model and the Chorais ↔ Cognition delegation boundary.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> M.4 (stages S1–S8, sequencing S1→S2→S3→S6→S4→S7→S5→S8) implemented and validated that</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> boundary. The M.4 Final Acceptance Assessment</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> (`docs/design/cognition/m4-final-acceptance-assessment.md`) then produced implementation,</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ownership, transport, replayability, identity, retirement, and connectivity evidence,</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> concluding **M.4 COMPLETE WITH RECORDED DEFERREDS** (ratified 2026-10-01).</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> The ratified findings that motivate this ADR:</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> 1. **The bridge is real and demonstrable.** One delegation crossing exists —</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>    `CognitionEngineRuntime.execute_delegation` (`cognition/engine/runtime.py:182`), defined</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>    once, with exactly two production callers (workflow seam</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>    `chorais/runtime/persona_executor.py:723-733`; Mode B CLI shared core</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>    `chorais/cli/cognition_integration.py:160`). Every other reference in the tree is</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    test-side capture or patching.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 2. **The ownership model is realised.** Chorais owns orchestration, identity, policy,</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>    materialisation, persistence and audit; Cognition owns actor resolution, cognition</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    execution and response production. The engine facade never imports `chorais`</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    (`runtime.py:172-180`; S1 import-direction guard).</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 3. **The execution path is connected end to end** on two ingress modes (workflow</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    delegation and Mode B CLI), which converge on the same single bridge, with the real</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>    response envelope returned to the caller unmodified.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 4. **The authority model is coherent.** All retirements (S5 pseudo-envelope, S8</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    provider-invoker authority, S7 fabricated CLI pipelines) are verified by absence.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>    Provider authority, registry resolution, and delegation policy are each singular.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 5. **Identity determinism is verified for the infrastructure layer.** Identical inputs</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>    produce identical bridge identities and identity-bearing replay artefacts regardless</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>    of execution time (D-8 wall-clock exclusion; Final Acceptance §3.2).</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> Strip the cognition vocabulary from what M.4 proved and a general architecture remains:</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> a **host** that owns authority, a **boundary** that owns translation, an **engine** that</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> owns capability — joined by one bridge crossing per engine family, NATOS boundary</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> representation, host-issued identity with echo carriage, loud boundary validation,</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> policy-gated admission, and recorded-artefact replay.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> This ADR codifies that proven pattern as the normative architecture and protocol for</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> **all future engine integration** within Chorais: cognition, ECOS, plugin engines,</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> analysis engines, simulation engines, planning engines, and future runtime families.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> It derives; it does not invent. Every rule below is annotated with the M.4 evidence</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> that demonstrates it works. The full evidence mapping, assumptions, exclusions and</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> deferred concerns are recorded in the supporting evidence report.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> Standing rules in force for everything this ADR touches: **M-S8** (no rename without</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ownership proof), **M-S9** (no silent semantic degradation), **M-S10** (extension beats</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> creation), **C-Q1/AF-6** (boundary contracts are not IR), the **standing retirement</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> principle**, and the **§16.25.2 cluster deferral**. The M.4.2 ownership review remains</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> authoritative: implementation friction extends the authoritative owner rather than</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> creating a new owner; any new ownership surface requires a fresh tech-lead ruling.</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> This ADR authorises no code mutation.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ## Decision</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> Ratify the three-layer **Engine Boundary Architecture** and the **Engine Boundary</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> Protocol (EBA-P)** defined below. EBA-P is engine-family-neutral: an *engine* is any</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> capability authority reachable across a delegation boundary (cognitive, ECOS, plugin,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> analysis, simulation, planning, external runtime). ADR-0092&#39;s Chorais ↔ Cognition</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> boundary is the first, proven instance.</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ### 1. The Engine Boundary Model</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> Three layers, three ownership domains, one crossing per engine family:</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ```mermaid</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> flowchart TD</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>     H[&quot;HOST — owns authority: identity, governance, orchestration, persistence, replay storage, audit, transport initiation, policy, registry&quot;]</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>     B[&quot;BOUNDARY — owns translation: contracts, validation, materialisation/dematerialisation, transport, versioning, compatibility&quot;]</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>     E[&quot;ENGINE — owns capability: resolution, execution, transformation, engine-specific behaviour (engine-native internals)&quot;]</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>     H --&gt;|&quot;consults policy, issues identity, builds request&quot;| B</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>     B --&gt;|&quot;NATOS boundary envelope (loud validation)&quot;| E</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>     E --&gt;|&quot;NATOS response envelope (echoes identity)&quot;| B</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>     B --&gt;|&quot;verifies echoes, dematerialises, persists, audits&quot;| H</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> ```</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> | Layer | Owns | Must never own |</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> |---|---|---|</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> | **Host** | Authority (§2) | Capability |</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> | **Boundary** | Translation (§3) | Execution, orchestration, governance |</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> | **Engine** | Capability (§4) | Authority |</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> **The single-crossing rule.** For each engine family there is exactly one bridge</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> ingress. Evidence: the M.4 census — `execute_delegation` defined once</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> (`cognition/engine/runtime.py:182`), exactly two production callers, all other</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> references test-side (Final Acceptance §1.4, §6.2). &quot;One bridge&quot; was an explicit M.4</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> acceptance criterion and is here promoted from acceptance evidence to normative rule.</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ### 2. Host Responsibilities — &quot;Host owns authority&quot;</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> The host owns the following authorities. Each row states the M.4 realisation and the</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> evidence that it works.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> | Host authority | Meaning | M.4 realisation | Evidence |</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> |---|---|---|---|</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> | **Identity** | Issuance of execution-scoped, time-independent delegation identity and counters | `compute_delegation_identity` (`chorais/natos/execution_identity.py:262-272`); per-scena-execution counter (`persona_executor.py:662-689`; DR-1) | D-8 (fully ratified); S4 |</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> | **Governance** | Admission gating and governance posture | X.9 gate precedes delegation (`persona_executor.py:341-383`); `DelegationProfile` consult gates the crossing (`:549-563`); governance travels read-only (D-5) | R4; DR-S3 |</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> | **Orchestration** | Stage progression, workflow state, retries, scheduling | `PersonaExecutor` + stage executor own the flow; the engine never advances a stage | D-1; ADR-0092 §1 |</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> | **Persistence** | Memory persistence, execution records, stores | Values-in-context (D-4); engine `memory_outputs` are declarations the host persists (`contracts.py:55-60`) | D-4 |</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> | **Replay storage** | Recorded artefacts, sealing, replay validation | Replay re-validates recorded artefacts; never re-executes (D-7; S4 test with bridge monkeypatched to raise) | D-7 |</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> | **Audit** | Full-fidelity records of delegated exchanges | Full response dict carried for audit (`persona_executor.py:780-811`); session-log records | S3 |</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> | **Transport initiation** | The host materialises the boundary envelope and initiates the crossing | `_materialise_delegation_request` (`persona_executor.py:691-720`) → `_invoke_cognition_delegation` (`:723-733`) | Q-M4-1 Option C |</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> | **Policy** | Delegation policy ownership | `DelegationProfile` (`chorais/runtime/orchestration/identity_governance.py:597-607`, embedded in `GovernanceProfile` `:775-785`) is the sole policy owner; the bridge consults it | R4 |</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> | **Registry** | Entity and capability registry: reference ownership, entity lookup and discovery, precedence, version compatibility, admissibility, routing, distributed registry participation | `RuntimeRegistryHub` — one immutable, unified registry facade over category registries (providers, memory, safety, ingress, governors, personas, clusters, pipes, pipe_chains, workspace, scenas, plus an extension point; `chorais/execution/hub.py:190-245`; ADR-0001); the bridge resolves through the host-supplied hub (`persona_executor.py:723-733`; `cognition/registry/resolve.py:159-175,289-295`) | R5; ADR-0001 |</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> **Why these remain outside engines** — derived from M.4 evidence:</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> - *Identity:* engine-side derivation would couple identity to engine wall-clock and</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>   internal state, destroying replay determinism. D-8&#39;s wall-clock exclusion</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>   (`execution_identity.py:178-183,233-247` — lifecycle stamps normalised to a</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>   `1970-01-01T00:00:00Z` sentinel in the hash representation only) exists precisely</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   because identity must be time-independent; only the host can guarantee that, because</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>   only the host scopes the counter lifecycle (per scena execution, DR-1).</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> - *Policy:* a second policy owner creates conflicting admission decisions. M.4 proved</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>   the inverse pattern works: policy is consulted (`_delegation_authorised`,</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>   DR-S3 semantics) and never duplicated (R4). Default-green is preserved — an</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>   unauthorised or policy-less request stays on the host&#39;s existing path</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>   (`persona_executor.py:511-521`: &quot;None means no authored policy … in-process&quot;).</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> - *Registry:* if an engine owned lookup, discovery, precedence or admissibility, every</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   engine would maintain its own answer to &quot;what exists, where, and what is admissible&quot; —</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>   the exact defect ADR-0001 was written to eliminate (two incompatible provider registry</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>   surfaces forced compatibility branches into every consumer). M.4 enforced the inverse:</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>   the bridge receives the host&#39;s hub and resolves through it (R5 — no parallel</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>   registry-resolution path), and S7 retired fabricated registry output.</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> - *Persistence:* engine ownership of persistence would split the Memory authority.</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>   D-4&#39;s values-in-context keeps the engine a reader and declarative suggester.</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> - *Replay storage:* engine-side replay recreates the fabrication class retired at S5</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>   (pseudo-envelope and fabricated replay paths; Final Acceptance §6.1) and violates</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>   D-7 (replay does not re-delegate).</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> **What goes wrong when engines attempt to own authority** — the M.4 retirements are the</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> evidence:</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> | Engine-claimed authority | Failure observed | M.4 disposition |</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> |---|---|---|</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> | Provider execution (`cognition/invocation/provider_invoker.py`) | Would-be second provider-routing authority inside cognition; simulated execution filled the gap | Retired S8 (R2/R3); provider authority remains `chorais/runtime/provider_runtime.py::invoke_provider` (X.9-gated, `:239`) |</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> | Replay/pseudo-envelope surfaces (`cognition/execution_integration.py`) | Fabricated transport and replay behaviour duplicated host authority and misled tooling | Retired S5 (D-10) |</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> | Runtime command surfaces (stale CLI handlers/registry output) | Engine-owned command logic fabricated runtime behaviour the host already owned | Replaced S7 (R6/R7/R8/R9); one registered Mode B surface |</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> ### 3. Boundary Responsibilities — &quot;Boundary owns translation&quot;</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> The boundary owns translation between the host&#39;s representation and the engine&#39;s</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> representation. It is **not** an execution layer, **not** an orchestration layer, and</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> **not** a governance layer.</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> | Translation duty | Meaning | M.4 realisation | Evidence |</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> |---|---|---|---|</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> | **Contracts** | Explicit two-sided contract family owned at the boundary | `cognition/delegation/contracts.py` — boundary-owned contract family, physically engine-resident (D-3 caveat, `:1-8`), 100% stdlib, sole approved M.4 creation | D-3; S1 |</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> | **Validation** | Loud, boundary-local rejection of malformed crossings | `TypeError` for type violations, `ValueError` for structurally-valid-but-semantically-invalid values; unknown keys rejected; query stored verbatim, never mutated | S1 secondary defaults (tech-lead-approved); M-S9 |</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> | **Transport** | Boundary = NATOS; internals = native | NATOS begins at delegation materialisation (host) and ends at cognition boundary handling (engine facade); cognition internals remain NATOS-free | Q-M4-1 Option C; `natos_envelope.py:67-74`; `runtime.py:172-180` |</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> | **Materialisation / dematerialisation** | Host wraps contract → envelope at egress; host unwraps response envelope → contract at ingress, with echo verification | `_materialise_delegation_request` (`persona_executor.py:691-720`); `_dematerialise_delegation_response` (`:737-778`) | S3 |</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> | **Versioning** | Transport versioning on a single taxonomy | NATOS V1 carries the delegation kinds/types (`natos_envelope.py:24-34,67-74`); V2 exists for version detection/verification, not as a competing representation (R1: extend V1, never V2, no V3) | R1; S2 |</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> | **Compatibility** | Envelope fidelity across the host SDK surface | `EnvelopeHydrator` fidelity; real bridge envelopes round-trip through JSON | S3/S7 integration tests |</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> </span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> **Execution versus transport — the distinction the boundary must never blur:**</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> </span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> - *Transport* is the movement of meaning across the seam: wrap, validate, carry,</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a>   unwrap, verify echoes.</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> - *Execution* is the production of capability: resolution, reasoning, transformation.</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> - The boundary validates what crosses and translates between representations; it never</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>   produces capability. Evidence: the cognition facade validates and translates</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>   (`_delegation_execution_context`, `runtime.py:278-288`) and then hands to the</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>   orchestrator (`runtime.py:227-228`) — the facade itself performs no cognition.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> A boundary that executes is a second engine; a boundary that orchestrates is a second</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> host; a boundary that governs is a second policy owner. Each recreates an anti-pattern</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> M.4 retired (§7).</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> ### 4. Engine Responsibilities — &quot;Engine owns capability&quot;</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> </span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> The engine owns capability: execution, resolution, transformation, and engine-specific</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> behaviour (reasoning, simulation, analytics, planning).</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> </span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> | Capability | Cognition realisation (the proven instance) | Evidence |</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> |---|---|---|</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> | Execution | Orchestrator persona execution behind the facade | `cognition/engine/orchestrator.py`; `runtime.py:227-228` |</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> | Resolution | Registry-hub actor resolution — the single resolution path | `cognition/registry/resolve.py::resolve_reference` (R5 activation; hub passed through, `runtime.py:214-221`) |</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> | Transformation | Context translation and prompt construction | `runtime.py:278-288` (query → `user_intent`, DR-S6-2); `cognition/prompt_builder/persona.py` |</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> | Engine-specific behaviour | Cognitive governance evaluation, trace generation | `runtime.py:92-99` (governance metadata); `cognition/trace/engine.py:74-108` (hash-chained traces) |</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> **Registry versus resolution.** The engine&#39;s *resolution* capability must not be</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> confused with *registry* ownership. The registry (host-owned, §2) answers: *what</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> exists? where is it? is it admissible? how is it referenced?* Resolution (engine</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> capability) answers: *turn an admissible reference into executable capability.* The M.4</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> evidence is consistent with this split: the bridge resolves actor references through</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> `cognition/registry/resolve.py::resolve_reference` (`:289-295`), which consults the</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> host-supplied runtime hub first (`_resolve_from_runtime_hub`, `:159-175`) and</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> materialises the entity into an engine-native model; the engine never answers what</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> exists or what is admissible on its own authority — it receives the host&#39;s registries</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> via the hub (`runtime.py:214-221`) and fails loudly when a reference is invalid or</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> absent (`InvalidReferenceError` / `ArtifactNotFoundError`). The boundary supports the</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> split by carrying actors *by reference, never by expanded definition* (D-2): reference</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> ownership stays with the host registry; the engine expands a reference only at</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> resolution time.</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> </span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> **What engines SHOULD NOT own** (normative):</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> </span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> | Forbidden ownership | Rationale | Evidence |</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> |---|---|---|</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> | Orchestration | Workflow state and stage progression are host authority | D-1; ADR-0092 §2 |</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> | Identity issuance | Identity must be time-independent and host-scoped; the engine echoes, never derives | D-8; echo-or-produce rule (`contracts.py:73-79`) |</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> | Policy ownership | Single policy owner (R4); the bridge consults, never duplicates | R4; DR-S3 |</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> | Persistence ownership | Memory and execution persistence are host authority; engine effects are declarations | D-4 |</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> | Governance widening | Engine may narrow, annotate, recommend — never widen; outcomes are advisory-to-host | D-5 (`contracts.py:61-65`) |</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> | Duplicate authority of any host-owned concern | Each duplicate authority recreates a retired anti-pattern | §7; M.4.2 duplicate-intent matrix |</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> | Registry ownership (entity/capability lookup, discovery, precedence, admissibility, admission authority) | Single registry authority (ADR-0001); the engine consumes the host&#39;s registry through resolution and never maintains its own | R5; S7; ADR-0001 |</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> </span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> *Scope note on capability authorities:* EBA-P states the general rule — the engine owns</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> its declared capability and never owns host authorities. Where a capability requires its</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> own authority owner within the host (e.g. provider dispatch under the Chorais runtime),</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> that assignment is an ADR-0092 six-authority question, not an EBA-P question. EBA-P adds</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> no new authorities.</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> ### 5. The Engine Boundary Protocol</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> </span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> An engine family **complies with EBA-P** when every mandatory requirement holds, no</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> prohibited pattern exists, and optional capabilities are declared present or absent.</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> </span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> **Mandatory requirements**</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> </span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> | # | Requirement | Statement | Proven by |</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> |---|---|---|---|</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> | M1 | Single bridge ingress | One facade crossing per engine family, provable by census and capture test | One-bridge census; S5/S8 `test_response_originates_from_the_one_bridge` |</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> | M2 | Explicit boundary contract family | Two-sided (request/response) boundary-owned contracts; never a reuse of an unrelated envelope family (C-2 class) | S1 contract family; ADR-0092 five-family envelope scopes preserved |</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> | M3 | NATOS boundary representation | Boundary = NATOS, internals = native; single taxonomy; kind/type pairs allocated in V1; no second representation, no parallel taxonomy | Q-M4-1 Option C; R1; S2 |</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> | M4 | Host-issued identity, echo carriage | Host computes identity and counters; the engine echoes verbatim in designated fields and never re-derives; response identity fields carry stable data only | D-8; echo block (`runtime.py:230-235`); double enforcement (`persona_executor.py:737-778`) |</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> | M5 | Loud boundary validation | Unknown, missing, and mistyped fields fail loudly (`TypeError`/`ValueError`); no silent dropping; no defaulted identity | S1 rulings; `runtime.py:197-212`; `contracts.py:193-215`; materialisation loud-identity check (`persona_executor.py:698-701`) |</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> | M6 | Policy-gated, registry-informed admission | Host policy consult precedes the crossing; entity and capability admissibility are answered by the host-owned registry (§2); unauthorised requests remain on the host&#39;s existing path (default-green); the bridge never self-authorises | R4; DR-S3; R5; `persona_executor.py:341-383,511-563,723-733` |</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> | M7 | Recorded-artefact replay | Replay re-validates recorded artefacts; no re-delegation; no fresh engine execution | D-7; S4 `test_recording_validates_without_redelegation` |</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> | M8 | Ownership separation | The engine does not import host authority; the engine→host crossing set is frozen at onboarding, may shrink, and may not grow without an explicit ruling | S1 import-direction guard (tech-lead ruling: baseline = what exists); `contracts.py:10-21` |</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> | M9 | Governance read-only carriage | Governance metadata travels read-only; engine governance outcomes are advisory-to-host and audited host-side | D-5 |</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> </span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> **Optional capabilities** (declared per family; absence is compliant)</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> </span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> | # | Capability | Statement | Cognition status |</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> |---|---|---|---|</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> | O1 | Contract-level schema versioning | Explicit version field in the contract family; not required while transport versioning suffices; required consideration when multiple families coexist | Absent — recorded architectural debt (Final Acceptance §7) |</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> | O2 | SDK hydration participation | Envelopes hydrate faithfully through the host SDK | Present (`EnvelopeHydrator`, `chorais/sdk/hydration.py:47-76`) |</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> | O3 | Harness mode | A clean-room developer ingress executing the same engine runtime in isolation (execution-context distinction, not a second implementation) | Present (Mode A, `cognition/cli/main.py`; R6/R7/R8) |</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> | O4 | Determinism seed carriage | Engine-internal randomness seeded from host execution identity | Present (`determinism_seed` defaults to `execution_id`, `runtime.py:278-288`) |</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> </span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> **Prohibited patterns** — enumerated with evidence in §7.</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> </span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> ### 6. Mandatory Properties (evaluated)</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> The authoring directive posed nine candidate properties. Each is evaluated against M.4</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> evidence; all nine are REQUIRED in EBA-P.</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> </span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> | Property | Status | Rationale (evidence) |</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> |---|---|---|</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> | Single authoritative identity owner | REQUIRED | D-8 verified: identity is time-independent only because it is host-owned; echo is double-enforced (facade assembles; host verifies `echoes(request)` + replay-echo) |</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> | Single policy owner | REQUIRED | R4; DR-S3 default-green proven in production seam; a second policy system is prohibited by the M.4.2 ownership review |</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> | Single registry owner | REQUIRED | ADR-0001 eliminated duplicated registry surfaces by unifying them in the hub; R5 ruled the bridge resolves through the host-supplied hub with no parallel registry path; the engine-side resolver is a resolution capability, not a registry owner (§4) |</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> | Explicit contracts | REQUIRED | Frozen-slot contracts with loud `from_dict`; the retired pseudo-envelope (S5) demonstrates implicit dicts fail quietly |</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> | Loud validation | REQUIRED | M-S9; S1 secondary defaults (`TypeError`/`ValueError`; unknown keys rejected; query verbatim, never mutated) |</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> | Deterministic identity lifecycle | REQUIRED | D-8 fully ratified; wall-clock exclusion implemented and test-pinned (`execution_identity.py:178-183,233-247`) |</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> | Replayability | REQUIRED | D-7; replay-without-re-delegation test-pinned (S4) |</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> | Transport versioning | REQUIRED (transport level) | NATOS `envelope_version` + the V1/V2 relationship (R1); contract-level versioning is optional (O1) |</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> | Boundary-local validation | REQUIRED | Validation at both boundary mouths (facade ingress; dematerialiser egress); nothing is validated only inside engine internals |</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> | Engine-native execution forms | REQUIRED | Q-M4-1 Option C: NATOS at the boundary, native internals — avoids both &quot;NATOS everywhere&quot; and &quot;one custom representation per authority&quot;, the two failure modes the ruling eliminated |</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> </span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> ### 7. Anti-Patterns</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> </span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> Derived from the M.4 retirements and the M.4.2 duplicate-intent matrix. Each pattern is</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> prohibited under EBA-P.</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> </span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> | # | Anti-pattern | Why prohibited | M.4 evidence |</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> |---|---|---|---|</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> | P1 | Duplicated authority | Two owners of one authority produce conflicting decisions; one of them is always wrong | S8 retired `provider_invoker.py` (would-be second provider authority); R2/R3 |</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> | P2 | Duplicated execution paths | Parallel paths diverge silently; fabrication fills the gaps | S7 replaced fabricated CLI pipelines; M.4.2 WS E matrix |</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> | P3 | Duplicated bridges | A second crossing escapes the single-ingress guarantee (M1) | One-bridge census; capture tests |</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> | P4 | Host importing engine internals (bypassing the facade) | The bypass escapes boundary validation and identity echo; the crossing becomes unauditable | The seam calls the facade only (`persona_executor.py:723-733`); S5/S8 tests assert the response originates from the one bridge |</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> | P5 | Engines importing host authority | The engine reaches back into identity/policy/persistence, inverting ownership | S1 import-direction guard; frozen crossing baseline (`contracts.py:10-21`) |</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> | P6 | Fabricated transport layers | Pseudo-envelopes mimic boundary forms without boundary authority | S5 retired the pseudo-envelope surface (D-10) |</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> | P7 | Fabricated replay paths | Engine-side replay recreates a host authority; replay must re-validate, never re-execute | S5 retirements; D-7 |</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> | P8 | Fabricated registry paths | Parallel resolution diverges from the authoritative registry | S7 replacement; R5 single resolution path |</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> | P9 | Bridge bypass | Invoking engine internals directly skips the policy gate, identity carriage, and validation | DR-S3 ordering: X.9 gate → policy consult → bridge |</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> | P10 | Duplicate or shadow registries — parallel lookup paths, engine-local capability ownership, engine-owned admission authority | Multiple registries answer &quot;what exists and what is admissible&quot; differently; admissibility conflicts; every consumer re-encodes compatibility branches | ADR-0001 (two incompatible provider registry surfaces unified into the hub); R5 (&quot;no parallel registry-resolution path shall be introduced&quot;); S7 (fabricated registry output retired); Final Acceptance §6.2 (one registry path) |</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> Standing guidance: retirement of *working* code follows the standing retirement</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> principle — callers/connections/purpose evidence for and against, decided by the tech</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> lead; dormancy alone is not sufficient grounds. Dormant duplicate-intent families</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> (`cognition/e2e_envelope/`, `cognition/crc/`, `cognition/replay/`, the</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> `cognition/engine/__init__.py` stub family, the adapter skeleton) are not violations of</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> this ADR; they are recorded debt awaiting disposition under that principle (Final</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> Acceptance §6.3).</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> </span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> ### 8. Engine Onboarding Model</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> </span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> The architectural workflow for adding a new engine family under EBA-P. This is a</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> sequence of architectural commitments, not implementation instructions.</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> </span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> ```</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> 1. Engine capability identified and registered</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a>        (declared within the ADR-0092 authority model — no new authority without a ruling;</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a>         the capability and its references are registered with the host registry, so that</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a>         discovery, precedence and admissibility are answered host-side)</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> 2. Contract boundary defined</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a>        (boundary-owned two-sided contract family; D-3 caveat documented;</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>         import-direction constraint established)</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> 3. Transport integrated</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>        (NATOS kind/type allocated in the single taxonomy (V1);</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a>         materialisation/dematerialisation host-side)</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> 4. Identity carriage integrated</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>        (host identity computation extended; counter lifecycle scoped;</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a>         echo discipline pinned)</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> 5. Validation integrated</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>        (loud boundary-local validation at both mouths; unknown-key rejection;</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>         import-direction guard frozen)</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> 6. Policy gate integrated</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>        (host policy consult precedes crossing; default-green preserved)</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> 7. Registry admission and resolution admitted</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>        (the host registry answers discovery and admissibility for the family&#39;s</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>         references; the family&#39;s authoritative resolver is activated through the host&#39;s</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>         routing — the runtime hub — with no parallel registry path)</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> 8. Runtime admitted</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a>        (single facade ingress registered; census + capture tests pin the one-bridge property)</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> 9. Replay integrated</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a>        (recorded-artefact replay against identity-stable artefact ids; no re-execution)</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> ```</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> </span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> **Is the cognition bridge a valid reference implementation? Yes**, with two recorded</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> caveats (Final Acceptance §7):</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> </span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> - *Facade translation is per-engine by design.* The boundary pattern (contracts,</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>   validation, transport, identity, policy, replay) is shared; the translation to</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>   engine-native forms is family-specific (each family brings its own facade entry).</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>   Acceptable under this ADR; to be tracked as the family count grows.</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> - *Host-layout parameterisation.* The `repo_root` / `runtime_hub` crossing parameters</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>   currently assume the Chorais repository layout. A multi-host or external-runtime</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>   future needs this parameterised — recorded as a consideration, not a proposal.</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> </span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> ### 9. Identity and Replay Model (D-8/D-7 codified)</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> </span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> **Identity:**</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> </span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> | Question | EBA-P ruling |</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> |---|---|</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> | Who owns identity? | The host. |</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> | Who may derive identity? | The host only. |</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> | Who may echo identity? | The engine (verbatim, in designated echo fields) and the host (for verification). |</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> | Who may validate identity? | The host, at both boundary mouths; the engine may check presence loudly at ingress. |</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> | Who may never derive identity? | The engine — never from wall-clock, internal counters, or engine state. |</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> </span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> Evidence anchors: host computation (`execution_identity.py:262-272`), echo discipline</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> (`contracts.py:73-79`; `runtime.py:230-235`), double enforcement</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> (`persona_executor.py:737-778`), wall-clock exclusion (`:178-183,233-247`).</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> </span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> **Counter semantics** (DR-1 + S4 ratifications, binding):</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> per-scena-execution scope; per-attempt issue (ordinals are consumed when issued —</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> failure consumes the ordinal; retry receives a new ordinal); loud `TypeError` on</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> corrupt counter state; harness/CLI ingress = fresh execution (counter 1).</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> </span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> **Replay:**</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> </span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> | Question | EBA-P ruling |</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> |---|---|</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> | Who owns replay? | The host — recorded artefacts, replay storage, sealing. |</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> | What does replay do? | Re-validates the recorded artefact. |</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> | What does replay never do? | Re-delegate; perform fresh engine execution; re-derive identity. |</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> | What makes artefacts replay-stable? | Identity-derived envelope ids (`delegation-request-{identity}` / `delegation-response-{identity}`); echo discipline; wall-clock excluded from identity. |</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> </span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> **Determinism scope statement** (from Final Acceptance §3.2, carried forward as</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> normative): EBA-P guarantees the deterministic *infrastructure* layer — identities,</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> counters, envelope ids, trace hashes and echo artefacts are reproducible for identical</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> inputs regardless of execution time. EBA-P does **not** guarantee engine response-content</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> determinism: where an engine&#39;s capability is probabilistic (e.g. model-mediated</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> cognition once provider execution is wired, M.5), response content is probabilistic by</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> nature and the deterministic claim applies to infrastructure only. This distinction was</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> ratified with D-8 and becomes load-bearing when M.5 lands.</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> </span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> ### 10. Protocol Name Review</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> </span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> Assessed against alternatives:</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> </span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> | Candidate | Assessment |</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> |---|---|</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> | **EBA-P** — Engine Boundary Architecture and Protocol | **Retained.** Names both normative halves of this ADR: the architecture (host/boundary/engine layers, ownership domains) and the protocol (M1–M9 compliance). Unambiguous, greppable abbreviation. |</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> | EBP — Engine Boundary Protocol | Weaker: drops the architecture. The layer model is normative, not incidental. |</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> | EIA — Engine Integration Architecture | Weaker: &quot;integration&quot; connotes coupling; EBA-P is about separation. |</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> | ABEA — Authority-Boundary-Engine Architecture | Accurate but unwieldy in registers and prose. |</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> | EBAP — Engine Boundary Architecture Protocol | Ambiguous: reads as though the protocol is the whole artefact. |</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> </span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> **Decision: retain EBA-P.** No materially stronger name was found.</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> </span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> ### 11. Suitability for ECOS and Future Engine Families</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> </span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> Assessment only — no implementation proposals.</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> </span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> **Strengths (evidence-backed):**</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> </span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> - *Transport abstraction is proven extensible.* The boundary is keyed on NATOS</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>   kind/type pairs over plain dicts; S2 added the delegation family to V1 without schema</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>   upheaval; V2 remains a version-detection capability, not a competing representation.</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>   A future engine family adds boundary types in the same taxonomy — no second bridge.</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> - *Ownership separation is enforced and testable.* The engine facade never imports the</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>   host (S1 guard, enforced by test); the contract family is stdlib-only. An engine</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>   behind the boundary cannot reach back into host authority.</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> - *Identity lifecycle and replay model are portable properties,* not cognition-specific</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>   ones. D-8 (host-assigned counter, wall-clock exclusion, echo discipline) and D-7</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>   (recorded-artefact replay) apply to any family unchanged.</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> - *NATOS alignment keeps the boundary inspectable* by SDK consumers (hydration fidelity</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a>   proven for real bridge envelopes).</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> </span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> **Limitations:**</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> </span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> - Facade translation is per-engine by design; boundary code grows with the family count.</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> - Crossing parameters assume the host repository layout (multi-host/external runtimes</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>   need parameterisation).</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> - The contract family carries no explicit schema-version field; versioning rides on</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>   NATOS `envelope_version`. Workable for one family; the principal architectural debt</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>   for a multi-family future (O1).</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> - The single-crossing property is enforced socially (rulings) and evidentially (census,</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>   capture tests) rather than mechanically. If engine families multiply, a static</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>   crossing guard extending the S1 import-direction pattern is the natural future</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a>   hardening — noted as a future option only.</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> </span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> **Scaling concerns:** taxonomy governance for kind/type allocation across families</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> (name-collision discipline in the single V1 taxonomy); facade growth; policy-surface</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> multiplication (each family needs its host policy-consult pattern — the</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> `DelegationProfile` pattern generalises).</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> </span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> **Future considerations:** ECOS engine families and external runtimes should be</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> admitted through the §8 onboarding model; dormant duplicate-intent families must not be</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> revived as engine bridges without the standing retirement principle (a &quot;quick win&quot;</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> revival would recreate the duplicate-intent problem M.4.2 eliminated).</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> </span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> *Capability discovery scales within the Host-owned registry architecture.* Future</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> capability discovery — including ecosystem-scale catalogues (an ECOS-scale family is</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> used here strictly as a validation test; ECOS itself remains unauthorised and</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> undesigned) — is expressible entirely within the Host-owned registry: the registry</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> answers what exists / where / admissible / how referenced (§4), resolution turns an</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> admissible reference into capability, and **no fourth EBA-P layer is required**.</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> Evidence: the `RuntimeRegistryHub` already routes capability surfaces (providers,</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> memory, safety, personas, clusters, pipes, workspace, scenas) as category registries</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> under one immutable facade (ADR-0001; `hub.py:190-245`), the provider/capability</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> catalogue (ADR-0068) is documentation-layer metadata over the same reference</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> discipline, and the bridge already receives resolution through the host hub (R5).</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> </span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> ## Out of Scope</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> This ADR does **not**:</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> </span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> - redesign cognition, NATOS, replay, governance, memory, providers, arbitration, or</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>   contract internals (R11 / M.5 boundaries hold);</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> - authorise implementation of any future engine family, including ECOS;</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> - change the cognition bridge, which is implemented, validated and ratified;</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> - decide cluster semantics (§16.25.2 deferral remains binding);</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> - decide DR-S7-1 (CLI governance-ingress design) or LC-M4-S6-INGRESS (canonical</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>   `user_intent` convergence) — each requires a future ruling;</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> - create IR types (C-Q1/AF-6 — boundary contracts are not IR);</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> - rename anything (M-S8);</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> - authorise any code mutation.</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> </span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> ## Alternatives Considered</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> </span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> 1. **Treat the M.4 bridge as cognition-specific plumbing; design future engines ad hoc.**</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a>    Rejected: the Final Acceptance §7 assessment shows the pattern&#39;s properties (transport</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>    abstraction, ownership separation, identity lifecycle, replay model) are portable;</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>    ad hoc integration would recreate the duplicate-intent problem M.4.2 spent an entire</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>    workstream eliminating.</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> 2. **Extend ADR-0092 in place instead of authoring a new ADR.** Rejected: ADR-0092 is</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a>    ratified and scoped to ownership boundaries plus cognition delegation; reopening it</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a>    would re-litigate settled decisions. ADR-0093 references it as the first instance and</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a>    changes nothing it decided.</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> 3. **Mandate NATOS internals for engines (&quot;NATOS everywhere&quot;).** Rejected: explicitly</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a>    ruled against (Q-M4-1 Option C) and implemented as boundary-only; forcing NATOS</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a>    internally would violate the engine-native-forms property M.4 validated.</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> 4. **One custom representation per authority.** Rejected: the M.4.0 evidence showed this</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>    becomes increasingly problematic at ECOS scale; Option C eliminated it.</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> 5. **Alternative protocol names.** Assessed in §10; EBA-P retained.</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> </span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> ## Consequences</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> </span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> **Positive**</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> </span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> - Future engine integration gains a proven checklist — nine mandatory requirements, an</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a>   onboarding workflow, and an anti-pattern register — instead of rediscovering boundary</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>   discipline per family.</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> - The one-bridge, one-policy, one-identity, one-resolver properties become normative</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>   and reviewable, not merely historical evidence.</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> - The retired authorities (pseudo-envelope, provider-invoker authority, fabricated CLI</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>   pipelines) are codified as anti-patterns, making their revival a governed decision.</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> - ECOS readiness: identity, replay and transport infrastructure is reusable unchanged;</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a>   only family-specific contracts and facade translation are new work.</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> </span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> **Negative**</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> </span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> - The protocol is proven for exactly one engine family; multi-family operation is</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   designed for but not yet exercised.</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> - Per-engine facade translation means boundary code grows linearly with engine families</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>   (tracked concern, not a defect).</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> - Contract-level schema-versioning debt persists until a family requires O1.</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> </span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> **Risk**</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> </span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> - Implementers may read EBA-P as licence to create new ownership surfaces. The standing</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>   rule holds: friction extends the authoritative owner; new ownership requires a fresh</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a>   tech-lead ruling (the M.4.2 ownership review remains authoritative).</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> - Reviving dormant families as engine bridges would recreate duplicate intent (Final</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a>   Acceptance risk R-3); the standing retirement principle gates any such proposal.</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> </span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> ## What EBA-P Guarantees</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> </span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> 1. **One bridge per engine family** — a single, census-provable ingress crossing.</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> 2. **Host authority singularity** — identity, policy, orchestration, persistence, replay</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a>    storage, audit, governance and registry each have exactly one owner, outside every</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>    engine.</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> 3. **Explicit, loud boundary contracts** — two-sided, boundary-owned, validated loudly at</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a>    both boundary mouths; nothing crosses silently.</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> 4. **Deterministic identity infrastructure** — identical inputs yield identical bridge</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>    identities, counters, envelope ids, trace hashes and echo artefacts regardless of</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a>    execution time.</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> 5. **Replay without re-execution** — recorded artefacts re-validate; engines are never</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a>    re-invoked for replay.</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> 6. **Ownership separation** — engines cannot import host authority; the crossing set is</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>    frozen at onboarding and may only shrink without a ruling.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> 7. **Capability ownership** — engines own their capability in engine-native internal</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a>    forms; the boundary never executes, orchestrates, or governs.</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> </span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> ## What EBA-P Does Not Guarantee</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> </span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> 1. **Engine-internal quality.** Deficiencies inside an engine (e.g. the cognition</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a>    engine&#39;s M.5-class register) are outside the protocol; the boundary guarantees</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a>    truthful transport, not correct capability.</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> 2. **Response-content determinism.** Where capability is probabilistic, output is</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a>    probabilistic; only the infrastructure layer is deterministic (§9 scope statement).</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> 3. **Multi-family operation.** The pattern is assessed portable (§11) but exercised for</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a>    one family; the first multi-family integration requires its own governance review.</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> 4. **Behavioural correctness of delegated work.** The policy gate guarantees authorised</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a>    admission, not that the delegated capability produces the intended result.</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> 5. **Prompt-projection or persona-semantic architecture.** Task-input lineage (query →</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a>    `user_intent` → renderer) is as far as M.4 went; prompt-projection remains future</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a>    cognition design work.</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> </span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> ## Why M.4 Demonstrates EBA-P Is Viable</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> </span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> Every mandatory requirement of §5 is not merely specified by this ADR — it is</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> implemented, validated and evidenced on the current tree by the cognition instance:</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> </span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> - **M1** — one bridge, census-verified; capture tests prove the response originates from</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>   the one bridge (S5/S8).</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> - **M2** — the contract family exists as the sole approved creation, with the D-3 caveat</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>   documented in-code (`contracts.py:1-8`).</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> - **M3** — NATOS V1 carries the delegation kinds/types with the R1 ruling recorded</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>   in-code (`natos_envelope.py:67-74`); V2 verified untouched (zero delegation members).</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> - **M4** — host-issued identity with wall-clock exclusion, echo carriage, and double</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a>   enforcement; D-8 fully ratified.</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> - **M5** — loud validation at both boundary mouths; unknown-key rejection; loud identity</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a>   presence check at materialisation.</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> - **M6** — X.9 gate → `DelegationProfile` consult → bridge ordering in the production</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a>   seam; default-green preserved; DR-S3 sub-rulings implemented.</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> - **M7** — replay-without-re-delegation test-pinned (S4).</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> - **M8** — import-direction guard frozen at the corrected baseline (tech-lead ruling:</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a>   the guard asserts what exists, not what was assumed).</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> - **M9** — governance read-only carriage with sanctioned defaults (D-5).</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> </span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> Validation basis: the tranche aggregate `tests/results/HITL-3/Batch-M/testsuite-M4.json`</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> — **17,933 passed / 0 failed / 17 standing skips** across unit, integration, golden and</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> dark suites, plus the Final Acceptance Assessment&#39;s independent verification (censuses,</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> absence checks, direct file reads of every production surface).</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> </span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> The pattern survived the adversarial parts of M.4 deliberately: retirements (S5, S7, S8)</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> removed the fabricated authorities that would have violated it; the ownership review</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> (M.4.2) proved by elimination which surfaces own which intents; and the two ingress</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> modes (workflow and CLI) converge on the same bridge without duplicating cognition</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> logic (R7/R8). EBA-P is the codification of that proven shape.</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> </span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> ## References</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> </span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> ### Governing</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> </span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> - [ADR-0092: Ownership Boundaries and Cognition Delegation](./ADR-0092-ownership-boundaries-and-cognition-delegation.md) — ratified; the cognition instance of EBA-P</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> - `docs/design/cognition/delegation-boundary-design.md` — M.4.0 design package (rulings Q-M4-1, D-1…D-10)</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> - `docs/design/cognition/delegation-implementation-readiness.md` — M.4.1 readiness package</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> - `docs/design/cognition/implementation-surface-ownership-review.md` — M.4.2 ownership review (authoritative)</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> - `docs/design/cognition/m4-implementation-authorisation-package.md` — M.4.3 authorisation package</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> - [ADR-0001: Runtime Registry Hub Architecture](./0001-runtime-registry-hub-architecture.md) — the host registry-hub architecture (registry ownership anchor)</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> - [ADR-0068: Provider and Capability Catalogue](./0068-provider-capability-catalogue.md) — documentation-layer capability metadata over the registry reference discipline</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> </span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> ### M.4 implementation and review evidence</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> </span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> - `docs/design/cognition/s1-implementation-report.md` … `s8-implementation-report.md` — per-stage mutation inventories, validation, rollback records</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> - `docs/design/cognition/m4-final-acceptance-assessment.md` — primary evidence base (reports 1–8)</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> - `tests/results/HITL-3/Batch-M/testsuite-M4.json` — tranche validation aggregate (17,933 passed / 0 failed / 17 skips)</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> - `docs/design/cognition/cognition-entrypoint-analysis.md`, `duplicate-intent-matrix.md`, `m4-vs-m5-boundary-analysis.md` — M.4.2 companion analyses</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> </span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> ### Governance</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> </span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> - `.fugue/history/HITL-3/Batch-M/session-log.md` — §16 (M.4 execution record), §16.29 (final acceptance, ratification, closure), §17 (this authoring record)</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> </span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> ### Code anchors (verified 2026-10-01)</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> </span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> - `cognition/delegation/contracts.py:1-80` — boundary contract family; D-3 caveat; import-direction rule; ruling carriage (D-2/D-4/D-5/D-8/D-9); echo-or-produce rule</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> - `cognition/engine/runtime.py:172-180` — facade boundary statement (no `chorais` imports); `:182-196` — `execute_delegation` (the one bridge); `:197-212` — loud envelope validation; `:214-225` — R5 resolution; `:227-235` — orchestration handoff and echo block</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> - `chorais/natos/natos_envelope.py:24-34` — V1 kind taxonomy incl. `DELEGATION`; `:67-74` — `delegation.request`/`delegation.response` with R1 ruling comment</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> - `chorais/natos/execution_identity.py:178-183` — wall-clock hash sentinel; `:233-247` — `_stable_value` normalisation; `:262-272` — `compute_delegation_identity`</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> - `chorais/runtime/orchestration/identity_governance.py:597-607` — `DelegationProfile` (sole policy owner); `:775-785` — `GovernanceProfile` embeds it</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> - `chorais/runtime/persona_executor.py:341-383` — X.9-gated `_invoke_provider`; `:470-523` — `_execute_via_delegation`; `:511-521` — `_delegation_policy` (R4, default-green); `:549-563` — `_delegation_authorised` (DR-S3); `:662-689` — `_next_delegation_counter` (DR-1); `:691-720` — `_materialise_delegation_request` (loud identity); `:723-733` — `_invoke_cognition_delegation` (the crossing); `:737-778` — `_dematerialise_delegation_response` (loud + echo enforcement); `:780-811` — `ProviderResponse` wrap with audit fidelity</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> - `chorais/runtime/provider_runtime.py:239` — `invoke_provider` (sole provider authority, X.9-gated)</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> - `cognition/registry/resolve.py:289-295` — `resolve_reference` (single bridge resolution path, R5); `:159-175` — `_resolve_from_runtime_hub` (hub-first lookup); `:36-41` — loud resolution errors (`InvalidReferenceError` / `ArtifactNotFoundError`)</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> - `chorais/execution/hub.py:190-245` — `RuntimeRegistryHub` (unified, immutable host registry facade; category registries incl. providers, memory, safety, personas, clusters, pipes, workspace, scenas, plus `extra_registries` extension point)</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> - `cognition/trace/engine.py:74-108` — hash-chained trace canonicalisation</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> - `cognition/cli/main.py` — Mode A harness (preserved); `chorais/cli/main.py:822-826` + `chorais/cli/cognition_integration.py:160` — Mode B registered surface and shared core</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> - `chorais/sdk/hydration.py:47-76` — `EnvelopeHydrator` (O2 evidence)</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-0823c4d322338e28065a.html#L1">chorais/docs/adr/ADR-0093-engine-boundary-architecture-and-protocol.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-0823c4d322338e28065a&quot;,
+  &quot;title&quot;: &quot;ADR-0093-engine-boundary-architecture-and-protocol.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-0823c4d322338e28065a&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-0823c4d322338e28065a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-0823c4d322338e28065a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
+  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>
