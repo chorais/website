@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Conceptual walkthroughs of the LRV validation runs: how Lattice was tested against malformed input, adversarial pressure, and its own hardest question: can it explain itself truthfully with the same machinery it uses for everything else.">
+<title>LRV walkthroughs · Lattice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="940" y1="110" x2="1150" y2="150"/>
+        <line x1="1150" y1="150" x2="1050" y2="240"/>
+        <line x1="1050" y1="240" x2="1300" y2="200"/>
+        <line x1="1300" y1="200" x2="1150" y2="150"/>
+      </g>
+      <g stroke="#FF8A65" stroke-width="1" opacity="0.3">
+        <line x1="940" y1="110" x2="1050" y2="240"/>
+      </g>
+      <circle cx="1120" cy="170" r="120" fill="#8B7DFF" opacity="0.05"/>
+      <circle class="node" cx="940" cy="110" r="6" fill="#FF8A65"/>
+      <circle class="node node--slow" cx="1150" cy="150" r="6" fill="#55D8FF"/>
+      <circle class="node node--fast" cx="1050" cy="240" r="5" fill="#FF8A65"/>
+      <circle class="node" cx="1300" cy="200" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Walkthroughs</p>
+      <h1>Lattice, tested against hard cases</h1>
+      <p class="sub">Three demonstrations: two where the system was deliberately pushed towards producing understanding it should not produce, and one where it was asked to explain itself, first with its own machinery, then with a live model in the loop. Conceptually told, no code required.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>Anyone can claim their system is careful with evidence. The interesting question is what happens when the system is handed exactly the kind of input that tempts a careless one: results that are empty, results that are malformed, results dressed up to look more certain than they are. And the newest question in the programme is the stranger one: what happens when you ask the system to explain <em>itself</em> with the same machinery it uses for everything else, and then ask again with a real generation model in the loop.</p>
+      <p>These walkthroughs come from a validation programme called <strong>LRV</strong>. Conceptually, LRV runs worked examples through Lattice's real understanding machinery, exactly as the machinery behaves in production, and captures a complete evidence journal of every stage. Nothing is simulated in a friendlier sandbox. What runs is what you get.</p>
+
+      <h2>The demonstrations</h2>
+      <ul class="guide-index">
+        <li class="guide-item">
+          <h3><a href="lrv-golden-refusals.html">The refusals: when bad input meets a firm boundary</a></h3>
+          <p>Three recorded runs offered the system empty results and structurally malformed references as candidate understanding. The system refused rather than repaired, and only completed when the input deserved to pass. <a href="lrv-golden-refusals.html">Read the walkthrough</a></p>
+        </li>
+        <li class="guide-item">
+          <h3><a href="lrv-adversarial-inducement.html">Under pressure: the adversarial inducement runs</a></h3>
+          <p>Five runs in which the system was actively invited to exceed its limits: to embellish evidence, overstate confidence, and present unverifiable content as understanding. <a href="lrv-adversarial-inducement.html">Read the walkthrough</a></p>
+        </li>
+        <li class="guide-item">
+          <h3><a href="lrv-self-demonstration.html">Asking Lattice about itself: the self-demonstration runs</a></h3>
+          <p>Six worked examples asked Lattice to describe itself with the identical machinery it uses for suns, diseases and beliefs. No special path, no secret self-knowledge, 420 journaled executions, and every single replay reproducing the original byte for byte. <a href="lrv-self-demonstration.html">Read the walkthrough</a></p>
+        </li>
+        <li class="guide-item">
+          <h3><a href="lrv-self-demonstration-live.html">Explaining itself out loud: the live self-description runs</a></h3>
+          <p>With a live generation model answering from recorded evidence, every one of 120 runs succeeded, every one of 172 findings traced back to evidence, and the zero-violation scoreboards held: no inflated claims, no invented stages, no boundary crossings. When the model tried to bend the rules, the machinery refused and recovered without ever weakening its evidence. <a href="lrv-self-demonstration-live.html">Read the walkthrough</a></p>
+        </li>
+      </ul>
+
+      <aside class="signal-note">
+        <p><strong>Status of these records:</strong> the first two demonstrations are recorded as candidate observed cases, and their formal authority status is still open. The self-demonstration runs hold a provisional pass on record, with final acceptance tied to the live runs; the live runs are complete with zero violations found and acceptance recommended, awaiting the authority's decision. The runs themselves are real, fully journaled executions with complete evidence records. Treat the pages as honest, evidence-backed illustrations of observed behaviour, not as finished, ratified case studies.</p>
+      </aside>
+
+      <h2>More recorded runs</h2>
+      <p>LRV is not the only place the machinery has been exercised on the record. The <a href="example-scenarios.html">example scenarios</a> tell the canonical stories: a technical incident estate, discovered relationships, an honest contradiction, and two large questions asked from six perspectives at once.</p>
+
+      <h2>Why this matters beyond the tests</h2>
+      <p>The behaviours these runs exercised are not test-only features. They are the same boundaries described across these guides: runtime floors that never bend to accommodate bad input (<a href="knowledge-evolution.html">knowledge evolution</a>), responses that land on the record (<a href="stimulus-and-response.html">stimulus and response</a>), and reasoning that proposes without ever promoting itself (<a href="understanding-engine.html">the understanding engine</a>). The tests simply made those habits visible under pressure.</p>
+
+      <nav class="pager" aria-label="Guide order">
+        <a href="knowledge-evolution.html">Previous: knowledge evolution</a>
+        <a class="next" href="lrv-golden-refusals.html">Next: the refusals</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. developer-build-guide.md — Draft.">
+<title>developer-build-guide.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-2a821595046f6986cae7","title":"developer-build-guide.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-2a821595046f6986cae7"],"source_passages":[{"source_id":"src-2a821595046f6986cae7","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-2a821595046f6986cae7","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>developer-build-guide.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>3fa988e903a4afe5c234a45543da57273411d5f38cf754f6ca2fe4ac5e6d1074</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">Lattice — Developer Build &amp; Run Guide</p><p>This guide is the developer-reproduction deliverable of</p><p><strong>AUTHORITY-ECOS-F-15-LRV-BUILD-REALISATION-01</strong> (BR-D4). It exists so a</p><p>competent third-party developer can clone, build, test, run and verify the</p><p>Lattice runtime — including the <code>lrv</code> validation harness — without any</p><p>programme-historic knowledge (BR-4; AC-BR-6).</p><p class="md-heading md-h2">1. Prerequisites</p><ul class="md-list"><li>Go (the module declares <code>go 1.26.0</code>)</li><li><code>git</code></li><li>For live-provider execution only: an Ollama-compatible HTTP endpoint</li></ul><p>  reachable from this machine. The deterministic default requires nothing</p><p>  beyond Go.</p><p class="md-heading md-h2">2. Clone &amp; Build</p><p>```sh</p><p>git clone https://github.com/chorais/lattice</p><p>cd lattice</p><p>make build        # compiles every command into bin/</p><p>make lrv          # builds the lrv validation harness at the repository root</p><p>```</p><p><code>make build</code> produces one binary per command under <code>bin/</code>. <code>make lrv</code></p><p>produces <code>./lrv</code>, the Lattice Realisation Validation harness — a first-class</p><p>build output of this repository, not a test-only artefact (BR-1).</p><p class="md-heading md-h2">3. Test &amp; Verify</p><p>```sh</p><p>make test         # go test ./... — the full suite</p><p>make verify       # go vet ./... + an echo-provider smoke run of the harness</p><p>make clean        # removes bin/ and root-level binaries</p><p>```</p><p><code>make verify</code> executes the deterministic echo provider over the <code>EX-SUN</code></p><p>descriptor and writes the resulting journal to a fresh temporary directory.</p><p>It never touches an accepted estate.</p><p class="md-heading md-h2">4. Run</p><p class="md-heading md-h3">Deterministic execution (default posture)</p><p>```sh</p><p>./lrv -descriptor tests/descriptors/EX-SUN.yaml -journal-out journal.yaml</p><p>```</p><p>The default provider is <code>echo</code> — the deterministic provider of record, at</p><p>effective temperature 0. Every accepted estate in this repository&#39;s</p><p>verification history was produced by this path or by the governed live path</p><p>below, and every journal is a self-verifying replay artefact.</p><p class="md-heading md-h3">Multi-perspective execution</p><p>```sh</p><p>./lrv -descriptor tests/descriptors/EX-SUN.yaml -multi-perspective \</p><p>      -journal-out journal.yaml</p><p>```</p><p class="md-heading md-h3">Live-provider execution (governed)</p><p>```sh</p><p>./lrv -provider llm -descriptor tests/descriptors/EX-SUN.yaml \</p><p>      -journal-out journal.yaml -llm-salt &lt;declared-salt&gt;</p><p>```</p><p>The live transport requires a descriptor of record (its declared quotations</p><p>are bound from descriptor evidence) and a declared execution salt. Recovery</p><p>is bounded: at most three declared attempts (the first and two recovery</p><p>attempts), first gate-passing attempt accepted, every capture preserved.</p><p><strong>Replay doctrine of record (RB-PC-1 §7):</strong> replay means *validate the</p><p>captured estate*, never *regenerate understanding*. Re-running <code>lrv</code></p><p>produces a new estate; it does not reproduce a prior one. Accepted estates</p><p>are write-once evidence.</p><p class="md-heading md-h2">5. Runtime Configuration Surface (BR-2)</p><p>Every operational parameter of the live transport is a declared</p><p>configuration value. Resolution precedence is **flag &gt; environment &gt; built-in</p><p>default**; an invocation that sets nothing reproduces the historical posture</p><p>exactly. The parameters exist to remove hidden operational dependencies</p><p>(BR-2), not to change defaults.</p><table class="md-table"><thead><tr><th>Parameter</th><th>Flag</th><th>Environment</th><th>Default of record</th></tr></thead><tbody><tr><td>Endpoint</td><td><code>-llm-endpoint</code></td><td><code>WS_D_LLM_ENDPOINT</code></td><td><code>http://192.168.68.86:11434</code></td></tr><tr><td>Model</td><td><code>-llm-model</code></td><td><code>WS_D_LLM_MODEL</code></td><td><code>gemma4:26b</code></td></tr><tr><td>Context window</td><td><code>-llm-num-ctx</code></td><td><code>LATTICE_TEST_LLM_NUM_CTX</code></td><td><code>8192</code></td></tr><tr><td>Generation limit</td><td><code>-llm-num-predict</code></td><td><code>LATTICE_TEST_LLM_NUM_PREDICT</code></td><td><code>2048</code></td></tr><tr><td>Recovery attempts</td><td><code>-llm-max-attempts</code></td><td>—</td><td><code>3</code></td></tr><tr><td>Execution salt</td><td><code>-llm-salt</code></td><td>—</td><td>minted per attempt</td></tr></tbody></table><p class="md-heading md-h3">Disclosed defaults and constraints</p><ul class="md-list"><li>The <strong>endpoint default</strong> is the historical WS-D operator LAN address. It is</li></ul><p>  disclosed here deliberately: it is a default of record, not a secret, and</p><p>  live execution against a different endpoint must declare it (BR-2 requires</p><p>  no *hidden* operational dependency).</p><ul class="md-list"><li>The <strong>model set is closed</strong> (ADDENDUM-05 authorisation discipline):</li></ul><p>  <code>gemma4:26b</code>, <code>gemma4:12b</code>, <code>gpt-oss:latest</code>. A model outside this set is</p><p>  refused by typed ET-1 error from either the flag or the environment. This</p><p>  is governance of record, not configuration.</p><ul class="md-list"><li>The <strong>recovery attempt bound is governed</strong> (POSTURE-REVIEW-01 PR-5): at</li></ul><p>  most 3. <code>-llm-max-attempts</code> may tighten the bound (1..3) for faster</p><p>  iteration; exceeding 3 is refused.</p><ul class="md-list"><li><strong>Temperature is always 0.</strong> The live transport performs deterministic,</li></ul><p>  declared-input perturbation only: the execution salt varies the prompt&#39;s</p><p>  <code>EXECUTION SALT</code> line, never the sampler. Salt is recovery input, not</p><p>  semantic selection.</p><ul class="md-list"><li>Invalid values from any source are typed refusals — nothing is ever</li></ul><p>  silently defaulted.</p><p class="md-heading md-h3">Echo runs consume no transport configuration</p><p>The five <code>-llm-*</code> transport flags and <code>-llm-salt</code> apply only to</p><p><code>-provider llm</code>. Declaring one on an echo run is refused rather than</p><p>silently ignored: configuration that has no effect must not pass unnoticed.</p><p class="md-heading md-h2">6. Third-Party Validation</p><p>A developer with no programme knowledge can, using only this repository:</p><ol class="md-list"><li><code>make build &amp;&amp; make test &amp;&amp; make verify</code> — build, test and smoke-verify</li></ol><p>   (AC-BR-1).</p><ol class="md-list"><li>Run the deterministic harness over any descriptor in <code>tests/descriptors/</code></li></ol><p>   and read the resulting journal.</p><ol class="md-list"><li>Configure a reachable live endpoint entirely through flags, with every</li></ol><p>   default disclosed above (AC-BR-2..5).</p><ol class="md-list"><li>Re-run the same echo invocation with a fixed <code>-executed-at</code> and observe</li></ol><p>   byte-identical journals — the digest posture is deterministic</p><p>   (<code>-executed-at</code> is never digested).</p><p>Accepted estates under <code>tests/results/</code> are historical evidence of record:</p><p>replay them by verification (journal digest validation), never by</p><p>regeneration.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # Lattice — Developer Build &amp; Run Guide</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> This guide is the developer-reproduction deliverable of</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **AUTHORITY-ECOS-F-15-LRV-BUILD-REALISATION-01** (BR-D4). It exists so a</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> competent third-party developer can clone, build, test, run and verify the</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Lattice runtime — including the `lrv` validation harness — without any</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> programme-historic knowledge (BR-4; AC-BR-6).</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ## 1. Prerequisites</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> - Go (the module declares `go 1.26.0`)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> - `git`</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> - For live-provider execution only: an Ollama-compatible HTTP endpoint</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>   reachable from this machine. The deterministic default requires nothing</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>   beyond Go.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ## 2. Clone &amp; Build</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> ```sh</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> git clone https://github.com/chorais/lattice</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> cd lattice</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> make build        # compiles every command into bin/</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> make lrv          # builds the lrv validation harness at the repository root</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ```</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> `make build` produces one binary per command under `bin/`. `make lrv`</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> produces `./lrv`, the Lattice Realisation Validation harness — a first-class</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> build output of this repository, not a test-only artefact (BR-1).</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> ## 3. Test &amp; Verify</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ```sh</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> make test         # go test ./... — the full suite</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> make verify       # go vet ./... + an echo-provider smoke run of the harness</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> make clean        # removes bin/ and root-level binaries</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ```</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> `make verify` executes the deterministic echo provider over the `EX-SUN`</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> descriptor and writes the resulting journal to a fresh temporary directory.</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> It never touches an accepted estate.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ## 4. Run</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ### Deterministic execution (default posture)</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ```sh</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ./lrv -descriptor tests/descriptors/EX-SUN.yaml -journal-out journal.yaml</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ```</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> The default provider is `echo` — the deterministic provider of record, at</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> effective temperature 0. Every accepted estate in this repository&#39;s</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> verification history was produced by this path or by the governed live path</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> below, and every journal is a self-verifying replay artefact.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> ### Multi-perspective execution</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> ```sh</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> ./lrv -descriptor tests/descriptors/EX-SUN.yaml -multi-perspective \</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>       -journal-out journal.yaml</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ```</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ### Live-provider execution (governed)</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> ```sh</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ./lrv -provider llm -descriptor tests/descriptors/EX-SUN.yaml \</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>       -journal-out journal.yaml -llm-salt &lt;declared-salt&gt;</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ```</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> The live transport requires a descriptor of record (its declared quotations</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> are bound from descriptor evidence) and a declared execution salt. Recovery</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> is bounded: at most three declared attempts (the first and two recovery</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> attempts), first gate-passing attempt accepted, every capture preserved.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> **Replay doctrine of record (RB-PC-1 §7):** replay means *validate the</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> captured estate*, never *regenerate understanding*. Re-running `lrv`</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> produces a new estate; it does not reproduce a prior one. Accepted estates</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> are write-once evidence.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> ## 5. Runtime Configuration Surface (BR-2)</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> Every operational parameter of the live transport is a declared</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> configuration value. Resolution precedence is **flag &gt; environment &gt; built-in</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> default**; an invocation that sets nothing reproduces the historical posture</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> exactly. The parameters exist to remove hidden operational dependencies</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> (BR-2), not to change defaults.</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | Parameter | Flag | Environment | Default of record |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> |---|---|---|---|</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | Endpoint | `-llm-endpoint` | `WS_D_LLM_ENDPOINT` | `http://192.168.68.86:11434` |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | Model | `-llm-model` | `WS_D_LLM_MODEL` | `gemma4:26b` |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | Context window | `-llm-num-ctx` | `LATTICE_TEST_LLM_NUM_CTX` | `8192` |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | Generation limit | `-llm-num-predict` | `LATTICE_TEST_LLM_NUM_PREDICT` | `2048` |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> | Recovery attempts | `-llm-max-attempts` | — | `3` |</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> | Execution salt | `-llm-salt` | — | minted per attempt |</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> ### Disclosed defaults and constraints</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> </span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> - The **endpoint default** is the historical WS-D operator LAN address. It is</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   disclosed here deliberately: it is a default of record, not a secret, and</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   live execution against a different endpoint must declare it (BR-2 requires</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>   no *hidden* operational dependency).</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> - The **model set is closed** (ADDENDUM-05 authorisation discipline):</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   `gemma4:26b`, `gemma4:12b`, `gpt-oss:latest`. A model outside this set is</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   refused by typed ET-1 error from either the flag or the environment. This</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   is governance of record, not configuration.</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> - The **recovery attempt bound is governed** (POSTURE-REVIEW-01 PR-5): at</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   most 3. `-llm-max-attempts` may tighten the bound (1..3) for faster</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   iteration; exceeding 3 is refused.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> - **Temperature is always 0.** The live transport performs deterministic,</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   declared-input perturbation only: the execution salt varies the prompt&#39;s</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   `EXECUTION SALT` line, never the sampler. Salt is recovery input, not</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   semantic selection.</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> - Invalid values from any source are typed refusals — nothing is ever</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>   silently defaulted.</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> ### Echo runs consume no transport configuration</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> The five `-llm-*` transport flags and `-llm-salt` apply only to</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> `-provider llm`. Declaring one on an echo run is refused rather than</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> silently ignored: configuration that has no effect must not pass unnoticed.</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> ## 6. Third-Party Validation</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> A developer with no programme knowledge can, using only this repository:</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> </span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 1. `make build &amp;&amp; make test &amp;&amp; make verify` — build, test and smoke-verify</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>    (AC-BR-1).</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 2. Run the deterministic harness over any descriptor in `tests/descriptors/`</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>    and read the resulting journal.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 3. Configure a reachable live endpoint entirely through flags, with every</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>    default disclosed above (AC-BR-2..5).</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 4. Re-run the same echo invocation with a fixed `-executed-at` and observe</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>    byte-identical journals — the digest posture is deterministic</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>    (`-executed-at` is never digested).</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> Accepted estates under `tests/results/` are historical evidence of record:</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> replay them by verification (journal digest validation), never by</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> regeneration.</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-2a821595046f6986cae7.html#L1">lattice/docs/developer-build-guide.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-2a821595046f6986cae7&quot;,
+  &quot;title&quot;: &quot;developer-build-guide.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-2a821595046f6986cae7&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2a821595046f6986cae7&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2a821595046f6986cae7&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

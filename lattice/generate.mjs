@@ -1,10 +1,12 @@
 import fs from 'node:fs/promises';
+import {readdirSync} from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {renderPage} from './templates.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ASSETS_DIR = path.join(HERE, 'assets');
 const VERSION = 'docs-v1.1';
 export const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const json = value => `${JSON.stringify(value, null, 2)}\n`;
@@ -16,6 +18,42 @@ const allowedEdges = new Set(['supports', 'challenges', 'depends_on', 'demonstra
 async function exists(name) {
   try { await fs.access(name); return true; }
   catch (error) { if (error.code === 'ENOENT') return false; throw error; }
+}
+
+// Static brand assets live outside the generated output (website/lattice/assets/)
+// and are copied verbatim into generated/assets/ at build time so a deployed
+// generated/ tree is self-contained. They are not corpus sources and never render.
+let cachedAssetNames = null;
+// Sync, cached listing used as the validator default so plain two-argument
+// validateRendered/validateLinks calls resolve asset references correctly.
+export function assetNames() {
+  if (cachedAssetNames) return cachedAssetNames;
+  const set = new Set(['assets/site.css', 'assets/site.js']);
+  const collect = rel => {
+    let entries;
+    try { entries = readdirSync(path.join(ASSETS_DIR, rel), {withFileTypes: true}); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; return; }
+    for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
+      if (entry.isSymbolicLink()) continue;
+      const name = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) collect(name);
+      else set.add(`assets/${name}`);
+    }
+  };
+  collect('');
+  return cachedAssetNames = set;
+}
+
+async function readAssets(dir) {
+  if (!await exists(dir)) return [];
+  const result = [];
+  for (const entry of (await fs.readdir(dir, {withFileTypes: true})).sort((a, b) => a.name.localeCompare(b.name, 'en'))) {
+    if (entry.isSymbolicLink()) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) result.push(...(await readAssets(full)).map(([name, data]) => [`${entry.name}/${name}`, data]));
+    else result.push([entry.name, await fs.readFile(full)]);
+  }
+  return result;
 }
 
 async function walk(dir, extensions) {
@@ -145,6 +183,8 @@ export async function acquire({workspace = path.resolve(HERE, '../..')} = {}) {
     ...await walk(path.join(roots.chorais, 'docs/adr'), new Set(['.md'])),
     path.join(lattice, 'README.md'),
     path.join(lattice, 'topology-evidence-report.md'), path.join(lattice, 'topology-relationship-evidence-report.md'),
+    path.join(roots.chorais, '.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-CEM-all.md'),
+    path.join(roots.chorais, '.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md'),
   ].filter(name => !name.startsWith(path.join(lattice, 'design-concerns/generated/docs-v1') + path.sep));
   for (const name of [...new Set(paths)].sort()) await add(name);
   const discovery = 'lattice/design-concerns/generated/';
@@ -159,7 +199,7 @@ export async function acquire({workspace = path.resolve(HERE, '../..')} = {}) {
   }
   const refreshed = {};
   for (const name of ['discovered-concepts', 'discovered-patterns', 'discovered-journeys', 'discovered-stories', 'discovered-audiences', 'discovered-reference-surfaces', 'evidence-register']) {
-    refreshed[name] = read(`docs-discover-02/${name}.json`);
+    refreshed[name] = read(`docs-discover-06/${name}.json`);
   }
   const referenceSeeds = [...Object.values(inventories), ...Object.values(refreshed)];
   const referenceGaps = [];
@@ -226,6 +266,35 @@ export function compile(acquired, {timestamp} = {}) {
     while (end < lines.length && !(new RegExp(`^#{1,${level}}\\s`).test(lines[end]))) end++;
     return linesClaim(source, start + 1, end, label, state);
   };
+  const splitMatrixRow = line => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('|') || !trimmed.endsWith('|')) throw new Error(`Matrix row lacks leading/trailing cell delimiters: ${trimmed.slice(0, 60)}`);
+    return trimmed.slice(1, -1).split('|').map(cell => cell.trim());
+  };
+  const matrixRows = (source, headerRegex, label, fromLine = 1) => {
+    const lines = source.content.split('\n');
+    const start = lines.findIndex((line, i) => i + 1 >= fromLine && headerRegex.test(line));
+    if (start < 0) throw new Error(`Required matrix table missing (${label}): ${source.path}`);
+    let cursor = start + 1;
+    while (cursor < lines.length && /^\|\s*-/.test(lines[cursor])) cursor++;
+    const headers = splitMatrixRow(lines[start]);
+    const rows = [];
+    while (cursor < lines.length && lines[cursor].trimStart().startsWith('|')) {
+      const cells = splitMatrixRow(lines[cursor]);
+      if (cells.length !== headers.length) throw new Error(`Matrix row cell-count mismatch (${label}, row ${cells[0]}): ${cells.length} cells against ${headers.length} headers`);
+      rows.push({id: cells[0], line: cursor + 1, cells, text: lines[cursor]});
+      cursor++;
+    }
+    if (!rows.length) throw new Error(`Matrix table has no rows (${label}): ${source.path}`);
+    return {source_path: source.path, headers, rows, header_line: start + 1, end_line: cursor, text: lines.slice(start, cursor).join('\n')};
+  };
+  // One grouped claim per matrix table: the value is the exact cited line span (header,
+  // separator and all rows) so the byte-equality validator holds, and renderMarkdown
+  // turns it into a proper table on claim-bearing pages.
+  const matrixRowClaims = (source, table, label) => [{
+    label: `${label} — ${table.rows.length} rows (source lines ${table.header_line}–${table.end_line}; carried verbatim)`, state: 'Draft', value: table.text,
+    sources: [{source_id: source.id, line: table.header_line, end_line: table.end_line}],
+  }];
   const gaps = [...sources.values()].sort((a, b) => a.path.localeCompare(b.path, 'en')).flatMap(extractGaps).concat(acquired.referenceGaps);
   const nodes = [];
   const makeNode = (record, source, pointer, type) => ({
@@ -253,6 +322,16 @@ export function compile(acquired, {timestamp} = {}) {
     });
   }
   const conceptIDs = new Set(nodes.filter(n => n.type === 'Concept').map(n => n.record_id));
+  const reverseRelated = new Map();
+  for (const n of nodes) {
+    if ((n.type !== 'Journey' && n.type !== 'Pattern') || !Array.isArray(n.record.related)) continue;
+    for (const rid of n.record.related) {
+      if (!conceptIDs.has(rid)) continue;
+      if (!reverseRelated.has(rid)) reverseRelated.set(rid, {journeys: [], patterns: []});
+      reverseRelated.get(rid)[n.type === 'Journey' ? 'journeys' : 'patterns'].push({
+        id: n.record_id, source_id: n.record_source, pointer: `${n.record_pointer}/related`});
+    }
+  }
   const relationships = inventories['discovered-concepts'].data.relationship_evidence.map((r, i) => {
     if (!allowedEdges.has(r.type) || !conceptIDs.has(r.from) || !conceptIDs.has(r.to)) throw new Error('Invalid existing relationship evidence');
     return {from: r.from, to: r.to, type: r.type, basis: r.basis, confidence: r.confidence, status: 'Draft',
@@ -261,6 +340,7 @@ export function compile(acquired, {timestamp} = {}) {
   const candidates = 'lattice/design-concerns/candidates/';
   const top = get(`${candidates}interview-sessions/topology-session.md`);
   const ten = get(`${candidates}interview-sessions/INTERVIEW-CLOSURE-TEN-01.md`);
+  const tenR2 = get(`${candidates}interview-sessions/INTERVIEW-CLOSURE-TEN-R2.md`);
   const auth = get(`${candidates}auth-01/candidate-interviews/auth-01.json`);
   const sig = get(`${candidates}sig-01/candidate-interviews/sig-01.json`);
   const a = JSON.parse(auth.content), s = JSON.parse(sig.content);
@@ -269,6 +349,8 @@ export function compile(acquired, {timestamp} = {}) {
       record: top.path, closure_record: null, hold_record: null},
     {id: 'TEN', title: 'Tension', status: /Level 2 retained as accepted working position/.test(ten.content) ? 'WorkingPosition' : 'Draft',
       lifecycle: lifecycleText(ten.content), source_id: ten.id, record: ten.path, closure_record: ten.path, hold_record: null},
+    {id: 'TENR2', title: 'Tension (Reopened)', status: /Draft working position retained/.test(tenR2.content) ? 'WorkingPosition' : 'Draft',
+      lifecycle: lifecycleText(tenR2.content), source_id: tenR2.id, record: tenR2.path, closure_record: tenR2.path, hold_record: null},
     {id: 'AUTH', title: 'Authority & Governance', status: /hold/i.test(a.hold_status) ? 'Held' : 'Draft',
       lifecycle: /hold/i.test(a.hold_status) ? 'Held' : a.status === 'Closed' ? 'Closed' : 'Active', source_id: auth.id,
       record: auth.path, closure_record: null, hold_record: `${candidates}auth-01/interview-sessions/AUTH-HOLD-01.md`, underlying_state: a.status},
@@ -314,16 +396,28 @@ export function compile(acquired, {timestamp} = {}) {
     let sections = [];
     if (node.type === 'Concept') {
       const idx = node.record_pointer;
+      const rev = reverseRelated.get(node.record_id);
+      const revSection = (kind, title, label) => {
+        const entries = rev?.[kind] ?? [];
+        return section(title, entries.map(e => ({
+          label: `${label} — ${e.id}`, state: 'Draft',
+          value: atPointer(JSON.parse([...sources.values()].find(x => x.id === e.source_id).content), e.pointer),
+          sources: [{source_id: e.source_id, pointer: e.pointer}],
+        })));
+      };
       sections = [
         section('Meaning', [claimField(source, `${idx}/definition`, 'Discovery-recorded description; scoped and not a canonical lexicon promotion', node.record.definition === null ? 'Unknown' : 'Draft')]),
         section('Why It Matters', node.record.boundary ? [claimField(source, `${idx}/boundary`, 'Recorded scope and boundary')] : []),
         section('Related Concepts', node.record.related?.length ? [claimField(source, `${idx}/related`, 'Candidate navigation associations, not confirmed semantic edges')] : []),
-        section('Related Patterns'), section('Related Journeys'), section('Open Questions', [
+        revSection('patterns', 'Related Patterns', 'Derived from recorded pattern associations; candidate navigation, not confirmed semantic edges'),
+        revSection('journeys', 'Related Journeys', 'Derived from recorded journey associations; candidate navigation, not confirmed semantic edges'),
+        section('Open Questions', [
           claimField(source, `${idx}/definition_status`, 'Recorded definition status; not a new semantic determination'),
           claimField(source, `${idx}/lexicon_entry_state`, 'Recorded lexicon standing'),
         ]),
         section('Evidence Gaps', node.record.missing_material ? [claimField(source, `${idx}/missing_material`, 'Recorded missing material', 'MissingEvidence')] : []),
-        section('Examples'), section('Diagram', node.record.missing_material ? [claimField(source, `${idx}/missing_material`, 'Canonical diagram and example standing remain as recorded', 'MissingEvidence')] : []),
+        section('Examples', node.record.example_evidence?.length ? [claimField(source, `${idx}/example_evidence`, 'Recorded corpus-example associations of record (LRV canonical-support rule); candidate navigation, not canonical example promotion')] : []),
+        section('Diagram', node.record.missing_material ? [claimField(source, `${idx}/missing_material`, 'Canonical diagram and example standing remain as recorded', 'MissingEvidence')] : []),
       ];
       if (node.record_id === 'topology') {
         sections.unshift(section('Captured candidate wording', [matchingSection(top, /^## TOP-01$/, 'TOP-01 testimony; authority and canonical meaning remain unresolved')]));
@@ -333,6 +427,7 @@ export function compile(acquired, {timestamp} = {}) {
         const response = get(`${candidates}interview-sessions/tension-response-002.md`);
         sections.unshift(section('Accepted Level 2 working position', [matchingSection(response, /Submitted working-position/, 'Accepted working level only; semantic material remains Draft', 'WorkingPosition')]));
         sections.push(section('Closure and retained unresolved outcomes', [linesClaim(ten, 1, ten.content.split('\n').length, 'Closed with unresolved outcomes; not final semantics')]));
+        sections.push(section('Reopened interview — Draft umbrella working position (TEN R2)', [matchingSection(tenR2, /## Summary Outcome/, 'Draft umbrella working position of record per the reopened interview and INTERVIEW-AUTHORITY-TEN-R2-01; not canonical semantics; no causal tension→resolution flow is recorded (solidity note N-2)', 'WorkingPosition')]));
       }
       if (node.record_id === 'signal') {
         const er = get(`${candidates}sig-01/evidence-register.md`);
@@ -359,13 +454,30 @@ export function compile(acquired, {timestamp} = {}) {
         'Evidence Gaps': node.record.unresolved !== undefined ? 'unresolved' : 'missing_material',
       };
       sections = policy.templates[template].filter(t => t !== 'Status').map(title => {
-        const key = fields[title];
-        return section(title, Object.hasOwn(node.record, key) ? [claimField(source, `${node.record_pointer}/${key}`,
-          node.type === 'Journey' ? 'Source-scoped title/technical sequence, not an observed adoption journey'
+        const relatedUsable = title === 'Related Concepts' && !Object.hasOwn(node.record, 'participating_concepts') && node.record.related?.length;
+      const gapUsable = title === 'Evidence Gaps' && node.type === 'Journey' && !Object.hasOwn(node.record, 'missing_material') && !Object.hasOwn(node.record, 'unresolved') && node.record.gap;
+      const key = node.type === 'Story' && title === 'Outcome' && !Object.hasOwn(node.record, 'outcome') && Object.hasOwn(node.record, 'resolution') ? 'resolution'
+        : relatedUsable ? 'related' : gapUsable ? 'gap' : fields[title];
+      const scope = relatedUsable ? 'Candidate navigation associations, not confirmed semantic edges'
+        : gapUsable ? 'Recorded journey evidence gap'
+        : node.type === 'Journey' ? 'Source-scoped title/technical sequence, not an observed adoption journey'
             : node.type === 'Story' ? 'Recorded narrative field; absent scenarios remain missing'
-              : 'Recorded inventory field; not semantic approval',
+              : 'Recorded inventory field; not semantic approval';
+        return section(title, Object.hasOwn(node.record, key) ? [claimField(source, `${node.record_pointer}/${key}`, scope,
           node.record[key] === null ? 'MissingEvidence' : 'Draft')] : []);
       });
+      if (node.type === 'Journey' && node.record.related?.length) {
+        const relSection = section('Related Concepts', [claimField(source, `${node.record_pointer}/related`,
+          'Candidate navigation associations, not confirmed semantic edges')]);
+        const at = sections.findIndex(s => s.title === 'Evidence Gaps');
+        if (at >= 0) sections.splice(at, 0, relSection); else sections.push(relSection);
+      }
+      if (node.type === 'Journey' && node.record.validation_evidence) {
+        const valSection = section('Validation Evidence', [claimField(source, `${node.record_pointer}/validation_evidence`,
+          'Ratified corpus validation of record; classification, not runtime proof')]);
+        const at = sections.findIndex(s => s.title === 'Evidence Gaps');
+        if (at >= 0) sections.splice(at, 0, valSection); else sections.push(valSection);
+      }
       sections.push(section('Source classification and boundaries', nodeClaims(node)));
     }
     if (node.refresh_source) sections.push(section('Latest discovery qualification', [{
@@ -390,15 +502,16 @@ export function compile(acquired, {timestamp} = {}) {
   for (const i of interviews) {
     const source = get(i.record);
     const claims = source.format === '.json' ? [claimField(source, '', 'Current controlling machine record', i.status)]
-      : [linesClaim(source, 1, Math.min(source.content.split('\n').length, i.id === 'TEN' ? 10000 : 38), 'Controlling lifecycle record; semantic status remains separately recorded', i.status)];
+      : [linesClaim(source, 1, Math.min(source.content.split('\n').length, i.id === 'TEN' || i.id === 'TENR2' ? 10000 : 38), 'Controlling lifecycle record; semantic status remains separately recorded', i.status)];
     const p = page(`interview:${i.id}`, `${i.id} — ${i.title}`, 'interview', i.status, `interviews/${i.id.toLowerCase()}.html`, [
       section('Purpose and Findings', claims), section('Unresolved Items'),
-      section('Closure Decision', i.id === 'TEN' ? [linesClaim(source, 1, 30, 'Closed, not ratified; Level 2 retained and Level 3 deferred', 'WorkingPosition')] : []),
+      section('Closure Decision', i.id === 'TEN' ? [linesClaim(source, 1, 30, 'Closed, not ratified; Level 2 retained and Level 3 deferred', 'WorkingPosition')]
+        : i.id === 'TENR2' ? [linesClaim(source, 1, 30, 'Closed, not ratified; Draft umbrella working position retained; authority determination recorded (INTERVIEW-AUTHORITY-TEN-R2-01)', 'WorkingPosition')] : []),
     ], [{source_id: source.id, ...(source.format === '.json' ? {pointer: ''} : {line: 1})}], i.lifecycle);
     p.metadata.interview_set = i.id; p.metadata.closure_record = i.closure_record; p.metadata.hold_record = i.hold_record;
     p.metadata.question_ids = [...new Set(source.content.match(new RegExp(`\\b${i.id}-\\d{2}\\b`, 'g')) ?? [])];
     const relevant = [...sources.values()].filter(s => i.id === 'TOP' ? /topology/.test(s.path)
-      : i.id === 'TEN' ? /tension|INTERVIEW-CLOSURE-TEN/.test(s.path)
+      : i.id === 'TEN' || i.id === 'TENR2' ? /tension|INTERVIEW-CLOSURE-TEN/.test(s.path)
         : i.id === 'AUTH' ? /candidates\/auth-01/.test(s.path) : /candidates\/sig-01/.test(s.path));
     p.gaps = gaps.filter(g => relevant.some(s => s.id === g.source_id));
     p.cards = relevant.map(s => ({title: s.path.split('/').at(-1), path: `evidence/${s.id}.html`, status: s.status}));
@@ -444,6 +557,118 @@ export function compile(acquired, {timestamp} = {}) {
   examples.cards = nodes.filter(n => n.type === 'Story' || n.type === 'Journey').map(n => ({
     title: n.title, path: `${n.type === 'Story' ? 'stories' : 'journeys'}/${n.record_id}.html`, status: n.status,
   }));
+  const cem = get('chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-CEM-all.md');
+  const cv = get('chorais/.fugue/work/tranche-candidates/ECOS-F-15/LRV/LRV-S12-CV-all.md');
+  const lineageA = matrixRows(cem, /^\| # \| Capability \/ Claim \|/, 'CEM-D1 lineage Section A');
+  const lineageB = matrixRows(cem, /^\| # \| Capability \/ Claim \|/, 'CEM-D1 lineage Section B', lineageA.rows.at(-1).line + 1);
+  const ledgerA = matrixRows(cv, /^\| ID \| Capability \| Coverage Status \| Strength \| Canonical support \| Evidence basis \(act · verification · replay\) \| Justification \|/, 'CV-D1 ledger Section A');
+  const ledgerB = matrixRows(cv, /^\| ID \| Capability \| Coverage Status \| Strength \| Canonical support \| Evidence basis \(act · verification · replay\/execution\) \|/, 'CV-D1 ledger Section B');
+  const densityA = matrixRows(cv, /^\| ID \| Capability \| Evidence sources \(estate-level\) \|/, 'CV-D2 density Section A');
+  const densityB = matrixRows(cv, /^\| ID \| Capability \| Evidence sources \| Single-Evidence Dependency \|/, 'CV-D2 density Section B', densityA.rows.at(-1).line + 1);
+  const ledgerTotals = matrixRows(cv, /^\| Status \| Count \| IDs \|/, 'CV-D1 ledger totals');
+  const strengthRows = matrixRows(cv, /^\| Strength \| Count \| IDs \|/, 'CV-D1 strength distribution');
+  const gapItems = matrixRows(cv, /^\| ID \| Item \| CV class \| Disposition \| Destination \|/, 'CV-D3 coverage gaps');
+  const closureItems = matrixRows(cv, /^\| Item \| Substance \| Why open \| Effect on validation \|/, 'CV-D3 programme-governance closure items');
+  const classFindings = matrixRows(cv, /^\| Class \| Items \| Summary \|/, 'CV-D3 findings by class');
+  const lineageObservations = matrixRows(cem, /^\| # \| Observation \| Class \| Why non-blocking \| Destination \|/, 'CEM-D2 lineage observations');
+  const audiences = matrixRows(cem, /^\| Audience \| Readiness \| Basis \| Caveats \|/, 'CEM-D3 audience readiness');
+  const canonical = matrixRows(cv, /^\| CAN \| Example \| Primary concept/, 'CV-D4 canonical corpus coverage');
+  const enrichment = matrixRows(cv, /^\| # \| Missing capability-dedicated canonical concept/, 'CV-D4 enrichment candidates');
+  const statusKeys = ['FULLY', 'PARTIALLY', 'INSUFFICIENTLY', 'FUTURE'];
+  const statusLabel = {FULLY: 'FULLY COVERED', PARTIALLY: 'PARTIALLY COVERED', INSUFFICIENTLY: 'INSUFFICIENTLY COVERED', FUTURE: 'FUTURE WORKSTREAM ITEM'};
+  const statusOf = cell => {
+    const value = cell.replace(/\*/g, '');
+    const key = statusKeys.find(k => statusLabel[k] === value);
+    if (!key) throw new Error(`Unrecognised coverage status cell in CV-D1 ledger: ${cell}`);
+    return key;
+  };
+  const derivedTotals = Object.fromEntries(statusKeys.map(k => [k, 0]));
+  for (const r of [...ledgerA.rows, ...ledgerB.rows]) derivedTotals[statusOf(r.cells[2])]++;
+  const recordedTotals = Object.fromEntries(ledgerTotals.rows
+    .filter(r => statusKeys.some(k => r.cells[0].replace(/\*/g, '') === statusLabel[k]))
+    .map(r => [statusKeys.find(k => r.cells[0].replace(/\*/g, '') === statusLabel[k]), Number(r.cells[1].replace(/\*/g, ''))]));
+  if (statusKeys.some(k => recordedTotals[k] === undefined)) throw new Error('CV-D1 recorded totals table does not carry all four coverage statuses');
+  if (JSON.stringify(derivedTotals) !== JSON.stringify(recordedTotals)) throw new Error('CV-D1 ledger rows disagree with the recorded totals table');
+  const strengthKeys = ['E5', 'E4', 'E3', 'E1/E2'];
+  const strengthOf = cell => {
+    const value = cell.replace(/\*/g, '');
+    if (!strengthKeys.includes(value)) throw new Error(`Unrecognised strength cell in CV-D1 ledger: ${cell}`);
+    return value;
+  };
+  const derivedStrength = Object.fromEntries(strengthKeys.map(k => [k, 0]));
+  for (const r of [...ledgerA.rows, ...ledgerB.rows]) derivedStrength[strengthOf(r.cells[3])]++;
+  const recordedStrength = Object.fromEntries(strengthRows.rows.map(r => {
+    const key = strengthKeys.find(k => r.cells[0].startsWith(k));
+    if (!key) throw new Error(`Unrecognised strength row in the recorded strength table: ${r.cells[0]}`);
+    return [key, Number(r.cells[1].replace(/\*/g, ''))];
+  }));
+  if (strengthKeys.some(k => recordedStrength[k] === undefined)) throw new Error('CV-D1 recorded strength table does not carry all four strength bands');
+  if (JSON.stringify(derivedStrength) !== JSON.stringify(recordedStrength)) throw new Error('CV-D1 ledger strengths disagree with the recorded strength distribution');
+  const matrixTable = (source, t) => ({source_path: source.path, headers: t.headers, rows: t.rows});
+  const capability_coverage = {
+    status: 'Draft',
+    doctrine: 'Verbatim carriage of the two candidate LRV coverage matrices (LRV-CEM-all and LRV-S12-CV-all) as commissioned evidence for the Lattice lexicon and features; no cross-reference resolution and no classification authority asserted. Both matrices carry CANDIDATE status awaiting Authority disposition, and every row is cited to its recorded source line.',
+    sources: [cem, cv].map(({id, path, sha256, original_status}) => ({source_id: id, path, sha256, original_status})),
+    parsing: 'Mechanical pipe-delimited split of verbatim source lines at their recorded line numbers; "as A3" and similar cross-reference cells are carried verbatim, never resolved.',
+    totals: recordedTotals,
+    classified: [...ledgerA.rows, ...ledgerB.rows].length,
+    strength_distribution: recordedStrength,
+    tables: {
+      ledger_section_a: matrixTable(cv, ledgerA), ledger_section_b: matrixTable(cv, ledgerB),
+      lineage_section_a: matrixTable(cem, lineageA), lineage_section_b: matrixTable(cem, lineageB),
+      density_section_a: matrixTable(cv, densityA), density_section_b: matrixTable(cv, densityB),
+      ledger_totals: matrixTable(cv, ledgerTotals), strength_distribution_rows: matrixTable(cv, strengthRows),
+      coverage_gaps: matrixTable(cv, gapItems), programme_governance_closure_items: matrixTable(cv, closureItems),
+      findings_by_cv_class: matrixTable(cv, classFindings), lineage_observations: matrixTable(cem, lineageObservations),
+      audience_readiness: matrixTable(cem, audiences), canonical_corpus_coverage: matrixTable(cv, canonical),
+      canonical_enrichment_candidates: matrixTable(cv, enrichment),
+    },
+  };
+  const coveragePage = page('capability-coverage', 'Capability coverage — LRV CEM and CV matrices', 'review', 'Draft', 'reference/capability-coverage.html', [
+    section('Commissioned matrices and status of record', [
+      linesClaim(cem, 1, 7, 'LRV-CEM commission header and CANDIDATE status of record'),
+      linesClaim(cv, 1, 6, 'LRV-S12-CV commission header and CANDIDATE status of record'),
+    ]),
+    section('Classification rule and disclosed postures', [
+      matchingSection(cv, /1\. Classification rule of record/, 'Canonical Support rule and evidence-strength scale of record (CV-D1)'),
+      matchingSection(cem, /Lineage postures of record/, 'Disclosed lineage postures applying across CEM rows'),
+    ]),
+    section('Coverage ledger — Section A: semantic and epistemic capabilities', matrixRowClaims(cv, ledgerA, 'CV-D1')),
+    section('Coverage ledger — Section B: runtime realisation capabilities', matrixRowClaims(cv, ledgerB, 'CV-D1')),
+    section('Evidence lineage — Section A: semantic and epistemic capabilities', matrixRowClaims(cem, lineageA, 'CEM-D1')),
+    section('Evidence lineage — Section B: runtime realisation capabilities', matrixRowClaims(cem, lineageB, 'CEM-D1')),
+    section('Evidence density — Section A: semantic and epistemic capabilities', matrixRowClaims(cv, densityA, 'CV-D2')),
+    section('Evidence density — Section B: runtime realisation capabilities', matrixRowClaims(cv, densityB, 'CV-D2')),
+    section('Ledger totals and strength distribution', [
+      ...matrixRowClaims(cv, ledgerTotals, 'CV-D1 totals'),
+      ...matrixRowClaims(cv, strengthRows, 'CV-D1 strength'),
+      linesClaim(cv, 75, 75, 'Scope-boundary note for WS-F, WS-S and LRV2 classifications'),
+    ]),
+    section('Coverage gaps of record (CV-D3)', [
+      ...matrixRowClaims(cv, gapItems, 'CV-D3'),
+      ...matrixRowClaims(cv, closureItems, 'CV-D3 programme-governance closure item'),
+      ...matrixRowClaims(cv, classFindings, 'CV-D3 findings by class'),
+      matchingSection(cv, /5\. Bottom line for S13/, 'CV-D3 bottom line for S13'),
+    ]),
+    section('Non-blocking lineage observations (CEM-D2)', [
+      matchingSection(cem, /1\. Determination/, 'CEM-D2 determination: no blocking lineage gaps'),
+      ...matrixRowClaims(cem, lineageObservations, 'CEM-D2 observation'),
+    ]),
+    section('Canonical corpus coverage and enrichment candidates (CV-D4)', [
+      ...matrixRowClaims(cv, canonical, 'CV-D4 canonical coverage'),
+      ...matrixRowClaims(cv, enrichment, 'CV-D4 enrichment candidate'),
+    ]),
+    section('Documentation generation readiness (CEM-D3)', [
+      ...matrixRowClaims(cem, audiences, 'CEM-D3 audience readiness'),
+      matchingSection(cem, /2\. Generation-readiness tests/, 'CEM-D3 generation-readiness tests'),
+      matchingSection(cem, /4\. Determination/, 'CEM-D3 documentation generation readiness determination'),
+    ]),
+    section('Coverage validation bottom line (CV-D6)', [
+      matchingSection(cv, /8\. Bottom line — RECOMMEND ACCEPTANCE/, 'CV-D6 bottom line — RECOMMEND ACCEPTANCE; READY FOR S13'),
+    ]),
+  ], [{source_id: cem.id, line: 1}, {source_id: cv.id, line: 1}]);
+  coveragePage.gaps = gaps.filter(g => g.source_id === cem.id || g.source_id === cv.id);
+  archPage.cards.unshift({title: 'Capability coverage matrices', path: 'reference/capability-coverage.html', status: 'Draft'});
   for (const [area, title, file, type] of policy.areas) {
     if (pages.some(p => p.path === file)) continue;
     const p = page(area, title, type, 'Draft', file);
@@ -493,6 +718,7 @@ export function compile(acquired, {timestamp} = {}) {
   }
   return {schema_version: '1.0', generated_by: 'docs-graph', status: 'Draft', timestamp, graph_revision: revision,
     sources: sourceArray, nodes, relationships, gaps, interviews, pages, policy, navigation: policy.areas,
+    capability_coverage,
     source_reference_issues: acquired.referencesMissing, reference_gaps: acquired.referenceGaps,
     graph_health: {orphan_nodes: nodes.filter(n => n.type === 'Concept' && !relationships.some(r => r.from === n.record_id || r.to === n.record_id)).map(n => n.id),
       relationship_count: relationships.length, connectivity_policy: 'Sparse evidence retained; no inferred edges to meet a density target'}};
@@ -542,7 +768,8 @@ export function validateGraph(graph, schema) {
     ids.add(p.metadata.id); paths.add(p.path);
     validateSchema(p.metadata, schema);
     const expectedStatus = p.source ? publicationStatus(originalStatus(p.source.content))
-      : ['concept:tension', 'interview:TEN'].includes(p.metadata.id) ? graph.interviews.find(i => i.id === 'TEN').status
+      : p.metadata.id === 'concept:tension' ? graph.interviews.find(i => i.id === 'TEN').status
+        : p.metadata.id.startsWith('interview:TEN') ? graph.interviews.find(i => i.id === p.metadata.id.slice('interview:'.length)).status
         : ['governance', 'interview:AUTH'].includes(p.metadata.id) ? 'Held'
           : p.metadata.id === 'questions' ? 'Unknown' : 'Draft';
     if (p.metadata.status !== expectedStatus) throw new Error(`Page publication-state escalation: ${p.metadata.id}`);
@@ -581,7 +808,7 @@ export function validateGraph(graph, schema) {
     }
   }
   const states = Object.fromEntries(graph.interviews.map(i => [i.id, i.lifecycle]));
-  if (JSON.stringify(states) !== JSON.stringify({TOP: 'Complete', TEN: 'Closed', AUTH: 'Held', SIG: 'Active'})) throw new Error('Controlling interview states changed; review source transition before generating this V1 snapshot');
+  if (JSON.stringify(states) !== JSON.stringify({TOP: 'Complete', TEN: 'Closed', TENR2: 'Closed', AUTH: 'Held', SIG: 'Active'})) throw new Error('Controlling interview states changed; review source transition before generating this V1 snapshot');
   for (const i of graph.interviews) {
     const source = sources.get(i.source_id);
     const actual = source.format === '.json' ? JSON.parse(source.content) : null;
@@ -589,6 +816,7 @@ export function validateGraph(graph, schema) {
       : i.id === 'SIG' ? (actual.status === 'Open' ? 'Active' : actual.status === 'Closed' ? 'Closed' : 'Held') : lifecycleText(source.content);
     if (i.lifecycle !== lifecycle) throw new Error('Interview registry differs from controlling source');
     if (i.id === 'TEN' && i.status !== (/Level 2 retained as accepted working position/.test(source.content) ? 'WorkingPosition' : 'Draft')) throw new Error('Unproven working position');
+    if (i.id === 'TENR2' && i.status !== (/Draft working position retained/.test(source.content) ? 'WorkingPosition' : 'Draft')) throw new Error('Unproven reopened working position');
   }
   return true;
 }
@@ -602,6 +830,7 @@ export function render(graph) {
   files.set('metadata/concept-registry.json', json(graph.nodes.filter(n => n.type === 'Concept')));
   files.set('metadata/document-classification-index.json', json(graph.sources.map(({content, ...rest}) => rest)));
   files.set('metadata/knowledge-metadata-graph.json', json({nodes: graph.nodes, relationships: graph.relationships}));
+  files.set('metadata/capability-coverage.json', json(graph.capability_coverage));
   files.set('metadata/evidence-registry.json', json(graph.pages.flatMap(p => p.sections.flatMap(s => s.claims))));
   files.set('metadata/site-model.json', json(graph.pages.map(p => ({path: p.path, id: p.metadata.id, status: p.metadata.status}))));
   files.set('navigation/navigation-model.json', json(graph.navigation));
@@ -612,7 +841,7 @@ export function render(graph) {
   return files;
 }
 
-export function validateRendered(graph, files) {
+export function validateRendered(graph, files, knownAssets = assetNames()) {
   const results = [];
   const pass = (id, ok, detail) => { if (!ok) throw new Error(`${id} failed: ${detail}`); results.push({id, status: 'Pass', detail}); };
   pass('AT-01', graph.policy.areas.every(a => files.has(a[2])), 'All eight required areas generated');
@@ -623,19 +852,25 @@ export function validateRendered(graph, files) {
   pass('AT-05', recomputed.filter(g => /unknown/i.test(g.text)).every(g => graph.gaps.some(x => x.id === g.id && x.text === g.text)), 'Unknown source units retained');
   pass('AT-06', graph.pages.filter(p => p.metadata.page_type === 'concept').every(p => files.get(p.path).includes('Evidence Gaps')), 'Concept evidence-gap sections present');
   pass('AT-07', graph.interviews.every(i => graph.pages.some(p => p.metadata.id === `interview:${i.id}` && p.metadata.lifecycle_state === i.lifecycle)), 'Controlling lifecycle metadata retained');
-  const linkCount = validateLinks(graph, files);
+  const linkCount = validateLinks(graph, files, knownAssets);
   pass('AT-08', graph.pages.every(p => p.sections.every(s => s.claims.every(c => c.sources.length && c.sources.every(r => graph.sources.some(x => x.id === r.source_id))))), `Every projected claim attributed; ${linkCount} local links/assets/anchors resolve`);
   pass('AT-09', graph.pages.every(p => ['owner', 'steward', 'review_owner', 'approval_authority'].every(k => Object.hasOwn(p.metadata, k) && p.metadata[k] === null)), 'Authority fields distinct; no assignments inferred');
   pass('AT-10', [...render(graph)].every(([name, text]) => files.get(name) === text), 'Independent render reproduces identical bytes');
   pass('AT-11', json(recomputed) === json(graph.gaps) && files.get('metadata/gap-register.json') === json(recomputed), `${graph.gaps.length} source uncertainty units preserved exactly; not unique semantic issues`);
-  pass('AT-12', graph.interviews.find(i => i.id === 'TEN').lifecycle === 'Closed' && graph.interviews.find(i => i.id === 'AUTH').lifecycle === 'Held' && graph.interviews.find(i => i.id === 'SIG').lifecycle === 'Active', 'TEN Closed; AUTH Held; SIG Active; sources checked before writing');
+  pass('AT-12', graph.interviews.find(i => i.id === 'TEN').lifecycle === 'Closed' && graph.interviews.find(i => i.id === 'TENR2').lifecycle === 'Closed' && graph.interviews.find(i => i.id === 'AUTH').lifecycle === 'Held' && graph.interviews.find(i => i.id === 'SIG').lifecycle === 'Active', 'TEN Closed; TENR2 Closed; AUTH Held; SIG Active; sources checked before writing');
   pass('AT-13', ![...files.keys()].some(n => /\.(?:svg|png|mmd)$/.test(n)), 'No canonical diagram or replacement illustration generated');
   pass('AT-14', graph.pages.every(p => p.metadata.schema_version === '1.0'), 'Metadata schema validated before rendering');
   pass('AT-15', graph.pages.every(p => JSON.parse(files.get(p.path).match(/id="page-metadata">([\s\S]*?)<\/script>/)[1]).status === p.metadata.status), 'Rendered publication states equal graph states');
+  const coverage = graph.capability_coverage;
+  pass('AT-16', !!coverage && coverage.sources.length === 2 && coverage.totals.FULLY === 27 && coverage.totals.PARTIALLY === 10
+    && coverage.totals.INSUFFICIENTLY === 0 && coverage.totals.FUTURE === 0 && coverage.classified === 37
+    && coverage.tables.ledger_section_a.rows.length === 18 && coverage.tables.ledger_section_b.rows.length === 19
+    && graph.pages.some(p => p.path === 'reference/capability-coverage.html') && files.has('reference/capability-coverage.html'),
+    'LRV CEM and CV matrices ingested verbatim; 37 capability rows at recorded line numbers; recorded totals reproduced');
   return results;
 }
 
-export function validateLinks(graph, files) {
+export function validateLinks(graph, files, knownAssets = assetNames()) {
   const pages = new Map(graph.pages.map(p => [p.path, p]));
   const anchors = new Map();
   const lineCounts = new Map();
@@ -647,7 +882,9 @@ export function validateLinks(graph, files) {
       if (/^[a-z]+:/i.test(target) || target.startsWith('//')) throw new Error(`Unexpected external resource: ${target}`);
       const [name, fragment] = target.split('#');
       const resolved = name ? path.posix.normalize(path.posix.join(path.posix.dirname(file), name)) : file;
-      if (!files.has(resolved) && !['assets/site.css', 'assets/site.js'].includes(resolved)) throw new Error(`Broken local link: ${file} -> ${target}`);
+      // '../index.html' is the sidebar brand's target — the site homepage,
+      // which lives outside the generated tree (website/lattice/index.html).
+      if (!files.has(resolved) && !knownAssets.has(resolved) && resolved !== '../index.html') throw new Error(`Broken local link: ${file} -> ${target}`);
       if (fragment) {
         const source = pages.get(resolved)?.source;
         if (source && /^L\d+$/.test(fragment)) {
@@ -688,8 +925,10 @@ export async function build({workspace, output = path.join(HERE, 'generated'), g
   const schema = JSON.parse(await fs.readFile(path.join(HERE, 'page-metadata.schema.json'), 'utf8'));
   validateGraph(graph, schema);
   const files = render(graph);
-  const results = validateRendered(graph, files);
+  const assets = await readAssets(ASSETS_DIR);
+  const results = validateRendered(graph, files, assetNames());
   for (const file of ['site.css', 'site.js']) files.set(`assets/${file}`, await fs.readFile(path.join(HERE, file), 'utf8'));
+  for (const [name, data] of assets) files.set(`assets/${name}`, data);
   files.set('metadata/page-metadata.schema.json', json(schema));
   files.set('metadata/validation-report.json', json({status: 'Pass', semantic_correctness_certified: false, results}));
   files.set('metadata/regeneration-report.json', json({status: 'Pass', method: 'Two independent renders of the same graph compared byte-for-byte',
@@ -698,7 +937,7 @@ export async function build({workspace, output = path.join(HERE, 'generated'), g
     generator_version: VERSION, generated_at: graph.timestamp, timestamp: graph.timestamp, graph_revision: graph.graph_revision,
     page_count: graph.pages.length, inputs: graph.sources.map(s => ({path: s.path, sha256: s.sha256})),
     outputs: [...files.keys(), 'generation-manifest.json'].sort(), source_reference_issues: graph.source_reference_issues,
-    release_gate: 'Pass — AT-01 through AT-15; no semantic correctness or authority certification'}));
+    release_gate: 'Pass — AT-01 through AT-16; no semantic correctness or authority certification'}));
   for (const source of graph.sources) {
     const slash = source.path.indexOf('/');
     const repository = source.path.slice(0, slash);
@@ -723,7 +962,7 @@ export async function build({workspace, output = path.join(HERE, 'generated'), g
       `# Documentation graph health\n\nDraft projection; no semantic or governance approval.\n\n- Nodes: ${graph.nodes.length}\n- Concepts: ${concepts.length}\n- Recorded edges: ${graph.relationships.length}\n- Orphan concepts: ${graph.graph_health.orphan_nodes.length}\n- Mean concept degree: ${(2 * graph.relationships.length / concepts.length).toFixed(3)}\n- Clusters: not established from the sparse source graph.\n- Pattern, audience, journey and story coverage: retained in the corresponding maps and node records, with source qualifications. No observed journey, audience demand or story-to-concept mapping is invented to satisfy density targets.\n`);
   }
   await writeFiles(output, files);
-  console.log(`Generated ${graph.pages.length} pages, ${graph.nodes.filter(n => n.type === 'Concept').length} concepts, ${graph.gaps.length} source uncertainty units. AT-01–AT-15 Pass.`);
+  console.log(`Generated ${graph.pages.length} pages, ${graph.nodes.filter(n => n.type === 'Concept').length} concepts, ${graph.gaps.length} source uncertainty units. AT-01–AT-16 Pass.`);
   if (graph.source_reference_issues.length) console.warn(`${graph.source_reference_issues.length} unavailable referenced paths retained in generation-manifest.json; no content invented.`);
   return {graph, results, output};
 }

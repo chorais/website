@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-10-3-d1-configuration-realisation.md — Draft.">
+<title>ECOS-F-10-3-d1-configuration-realisation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-c123c93e5d5b1acd4bce","title":"ECOS-F-10-3-d1-configuration-realisation.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-c123c93e5d5b1acd4bce"],"source_passages":[{"source_id":"src-c123c93e5d5b1acd4bce","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-c123c93e5d5b1acd4bce","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-10-3-d1-configuration-realisation.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>c693f2fd2e94b711ab0787f0288bc13cdbe564eb8d3b33b1437c63fa8a1371e9</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:10:3 — D-1 Configuration Realisation (PS-2)</p><p>Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:10 — Platform Surfaces</p><p>Work Unit: ECOS-F:10:3 · Deliverable: D-1</p><p>Executor: Fugue · Status: REALISED · Verified (build, vet, uncached tests, REGENERATION GATE PASS)</p><p class="md-heading md-h2">1. Scope</p><p>Realises the ratified Configuration Specification (ECOS-F-10-2-d1) — surface PS-2, requirements CFG-1..CFG-18 — in <code>lattice/internal/platform/config.go</code>, preserving PB-1..PB-12 (cornerstones PB-2..PB-5 priority treatment) and serving M8-2 (formalised, governed configuration) with G-2 grounds.</p><p class="md-heading md-h2">2. Realisation Map</p><table class="md-table"><thead><tr><th>Requirement</th><th>Realised by</th><th>Posture</th></tr></thead><tbody><tr><td>CFG-1</td><td><code>Schema</code>/<code>Document</code> — declarative, versioned document validated against schema; never imperative state</td><td>Configuration is not governance state (PB-8)</td></tr><tr><td>CFG-2</td><td><code>SchemaVersion</code>, <code>SchemaV1</code> — version identity on every schema and document; unknown/missing version typed-refused (<code>ClassUnknownSchemaVersion</code>, <code>ClassMissingSchemaVersion</code>)</td><td>closed</td></tr><tr><td>CFG-3</td><td><code>ConfigKey</code> with <code>KeyFamily</code> (CF-E, CF-O, CF-V) and <code>ValueDomain</code> (path, interval, enum); out-of-domain values unrepresentable (<code>validateValue</code>)</td><td>typed</td></tr><tr><td>CFG-4</td><td><code>ConfigKey.Default</code>/<code>DefaultDeclared</code> — optional keys require schema-resident defaults; absence-sentinel defaults (e.g. <code>estate.evidence.read.path</code>) are explicitly declared, never implicit</td><td>no implicit behaviour</td></tr><tr><td>CFG-5</td><td><code>NewSchema</code> — closed catalogue; construction is the specification boundary; change is an Authority-dispositioned spec change, never an implementation opportunity (F10-R-6)</td><td>closed</td></tr><tr><td>CFG-6</td><td><code>RegistrySchema()</code> — ratified V1 inventory; evolution additive-by-default only</td><td>Authority-routed</td></tr><tr><td>CFG-7</td><td><code>secretOrIdentityConflict</code> — no key may reference/embed/fingerprint secret or credential material (X-3); refused at construction (<code>ClassSecretMaterial</code>)</td><td>structural</td></tr><tr><td>CFG-8</td><td>identity-semantics screening — no key carries identity semantics (PB-3); refused at construction</td><td>structural</td></tr><tr><td>CFG-9</td><td><code>Schema.Validate</code> — typed acceptance/refusal; no warnings</td><td>typed</td></tr><tr><td>CFG-10</td><td><code>Validate</code>/<code>Apply</code> — all-or-nothing; a failing document is never partially applied</td><td>fail-closed</td></tr><tr><td>CFG-11</td><td><code>Validate</code> (OC-2/A-5 read-only posture) and <code>ProvenanceLog.Records</code> (read-only inspection; nothing mutates)</td><td>read-only</td></tr><tr><td>CFG-12</td><td><code>Apply</code> — unprovenanced or schema-version-mismatched configuration cannot take effect (<code>ClassProvenanceAbsent</code>)</td><td>provenance-required</td></tr><tr><td>CFG-13</td><td>typed denial corpus (a) unknown key <code>ClassUnknownKey</code>; (b) out-of-domain <code>ClassOutOfDomain</code>; (c) unknown version; (d) missing version; (e) frozen-kernel reference <code>ClassFrozenKernel</code> (X-2); (f) provenance refused at Apply, not Validate</td><td>every class typed</td></tr><tr><td>CFG-14</td><td><code>ConfigProvenance</code>/<code>NewProvenance</code> — who (authenticated role), what (key set + CFG-16 fingerprints), when, under which authority record, which schema version</td><td>record contract</td></tr><tr><td>CFG-15</td><td><code>AppliedConfig</code>, <code>ConfigProvenance</code> — operational-plane artefacts (PB-8, PB-11)</td><td>plane-bounded</td></tr><tr><td>CFG-16</td><td><code>fingerprintValue</code> — deterministic SHA-256 over non-secret projections only; <code>SecretMaterial.Fingerprint</code> is a hard refusal (SEC-7), so no secret-derived artefact can exist</td><td>redaction-disciplined</td></tr><tr><td>CFG-17</td><td><code>ProvenanceLog.Append</code>/<code>Supersede</code> — append-only; supersession references prior sequence; correction impossible</td><td>append-only</td></tr><tr><td>CFG-18</td><td><code>Apply</code> linkage, <code>BindConfig</code> (deploy.go), <code>SettingString</code> (audit rendering: fingerprints only) — configuration supplies parameters to deployed instances; never governance</td><td>S-class supply</td></tr></tbody></table><p class="md-heading md-h2">3. Frozen-Kernel Structural Posture (X-2, CFG-13(e))</p><p><code>frozenKernelDomains</code> screens construction and validation against: admissibility/stimulus (RI-5), fail-closed/nil-resolver postures, replay pinning/digests (REQ-9-08), progression/monotonic rules, grant/authority semantics (REQ-9-05; PB-9), trust evaluation (PB-2), pause territory (OB-6), Register Revision / REGENERATION GATE behaviour (PB-12). Screening is name-based and deliberately over-inclusive: ambiguity is eliminated at schema construction, never resolved at validation time. Verified by <code>TestFrozenKernelUnrepresentableAtAnySchemaVersion</code> — such keys cannot exist at any schema version.</p><p class="md-heading md-h2">4. Verification Evidence</p><ul class="md-list"><li><code>TestConfigurationAcceptsValidDocumentAndMaterialisesDefaults</code> — CFG-1/4/9/10; defaults materialised (<code>ops.health.interval</code> = 30s, <code>config.schema.strictness</code> = schema-internal); evidence-visibility absence-sentinel materialised as declared-empty (visibility disabled, never broadened — OPS-3/OC-6).</li><li><code>TestConfigurationDenyByDefaultCorpus</code> — CFG-13(a)..(e): ten-case typed-denial table; nothing warned.</li><li><code>TestFrozenKernelUnrepresentableAtAnySchemaVersion</code> — CFG-13(e)/X-2 dark posture (DX-2 structural grounds).</li><li><code>TestConfigurationProvenanceAndApplication</code> — CFG-12/14/16/17; fingerprint leak check; mismatched-provenance refusal; append-only supersession.</li><li>All pass under <code>go build ./...</code>, <code>go vet ./...</code>, uncached <code>go test ./...</code>; REGENERATION GATE PASS (empty diff).</li></ul><p class="md-heading md-h2">5. Boundary Preservation</p><p>No governance-equivalent record is produced by any configuration path (PB-8, PB-11); <code>Apply</code> produces no authority mutation, no grant, no executed flag (PB-9/M8-11 — structurally verified by <code>TestZeroGrantStructural</code>); validation is read-only (OC-2/A-5); no identity semantics exist (PB-3); no secret material can enter a schema, value, fingerprint or record (PB-2/CFG-7/SEC-5).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:10:3 — D-1 Configuration Realisation (PS-2)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:10 — Platform Surfaces</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Work Unit: ECOS-F:10:3 · Deliverable: D-1</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Executor: Fugue · Status: REALISED · Verified (build, vet, uncached tests, REGENERATION GATE PASS)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Scope</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Realises the ratified Configuration Specification (ECOS-F-10-2-d1) — surface PS-2, requirements CFG-1..CFG-18 — in `lattice/internal/platform/config.go`, preserving PB-1..PB-12 (cornerstones PB-2..PB-5 priority treatment) and serving M8-2 (formalised, governed configuration) with G-2 grounds.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 2. Realisation Map</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> | Requirement | Realised by | Posture |</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> |---|---|---|</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> | CFG-1 | `Schema`/`Document` — declarative, versioned document validated against schema; never imperative state | Configuration is not governance state (PB-8) |</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> | CFG-2 | `SchemaVersion`, `SchemaV1` — version identity on every schema and document; unknown/missing version typed-refused (`ClassUnknownSchemaVersion`, `ClassMissingSchemaVersion`) | closed |</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> | CFG-3 | `ConfigKey` with `KeyFamily` (CF-E, CF-O, CF-V) and `ValueDomain` (path, interval, enum); out-of-domain values unrepresentable (`validateValue`) | typed |</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> | CFG-4 | `ConfigKey.Default`/`DefaultDeclared` — optional keys require schema-resident defaults; absence-sentinel defaults (e.g. `estate.evidence.read.path`) are explicitly declared, never implicit | no implicit behaviour |</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> | CFG-5 | `NewSchema` — closed catalogue; construction is the specification boundary; change is an Authority-dispositioned spec change, never an implementation opportunity (F10-R-6) | closed |</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> | CFG-6 | `RegistrySchema()` — ratified V1 inventory; evolution additive-by-default only | Authority-routed |</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | CFG-7 | `secretOrIdentityConflict` — no key may reference/embed/fingerprint secret or credential material (X-3); refused at construction (`ClassSecretMaterial`) | structural |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | CFG-8 | identity-semantics screening — no key carries identity semantics (PB-3); refused at construction | structural |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | CFG-9 | `Schema.Validate` — typed acceptance/refusal; no warnings | typed |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | CFG-10 | `Validate`/`Apply` — all-or-nothing; a failing document is never partially applied | fail-closed |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | CFG-11 | `Validate` (OC-2/A-5 read-only posture) and `ProvenanceLog.Records` (read-only inspection; nothing mutates) | read-only |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | CFG-12 | `Apply` — unprovenanced or schema-version-mismatched configuration cannot take effect (`ClassProvenanceAbsent`) | provenance-required |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | CFG-13 | typed denial corpus (a) unknown key `ClassUnknownKey`; (b) out-of-domain `ClassOutOfDomain`; (c) unknown version; (d) missing version; (e) frozen-kernel reference `ClassFrozenKernel` (X-2); (f) provenance refused at Apply, not Validate | every class typed |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | CFG-14 | `ConfigProvenance`/`NewProvenance` — who (authenticated role), what (key set + CFG-16 fingerprints), when, under which authority record, which schema version | record contract |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | CFG-15 | `AppliedConfig`, `ConfigProvenance` — operational-plane artefacts (PB-8, PB-11) | plane-bounded |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | CFG-16 | `fingerprintValue` — deterministic SHA-256 over non-secret projections only; `SecretMaterial.Fingerprint` is a hard refusal (SEC-7), so no secret-derived artefact can exist | redaction-disciplined |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | CFG-17 | `ProvenanceLog.Append`/`Supersede` — append-only; supersession references prior sequence; correction impossible | append-only |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | CFG-18 | `Apply` linkage, `BindConfig` (deploy.go), `SettingString` (audit rendering: fingerprints only) — configuration supplies parameters to deployed instances; never governance | S-class supply |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ## 3. Frozen-Kernel Structural Posture (X-2, CFG-13(e))</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> `frozenKernelDomains` screens construction and validation against: admissibility/stimulus (RI-5), fail-closed/nil-resolver postures, replay pinning/digests (REQ-9-08), progression/monotonic rules, grant/authority semantics (REQ-9-05; PB-9), trust evaluation (PB-2), pause territory (OB-6), Register Revision / REGENERATION GATE behaviour (PB-12). Screening is name-based and deliberately over-inclusive: ambiguity is eliminated at schema construction, never resolved at validation time. Verified by `TestFrozenKernelUnrepresentableAtAnySchemaVersion` — such keys cannot exist at any schema version.</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ## 4. Verification Evidence</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> - `TestConfigurationAcceptsValidDocumentAndMaterialisesDefaults` — CFG-1/4/9/10; defaults materialised (`ops.health.interval` = 30s, `config.schema.strictness` = schema-internal); evidence-visibility absence-sentinel materialised as declared-empty (visibility disabled, never broadened — OPS-3/OC-6).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> - `TestConfigurationDenyByDefaultCorpus` — CFG-13(a)..(e): ten-case typed-denial table; nothing warned.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> - `TestFrozenKernelUnrepresentableAtAnySchemaVersion` — CFG-13(e)/X-2 dark posture (DX-2 structural grounds).</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - `TestConfigurationProvenanceAndApplication` — CFG-12/14/16/17; fingerprint leak check; mismatched-provenance refusal; append-only supersession.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - All pass under `go build ./...`, `go vet ./...`, uncached `go test ./...`; REGENERATION GATE PASS (empty diff).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ## 5. Boundary Preservation</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> No governance-equivalent record is produced by any configuration path (PB-8, PB-11); `Apply` produces no authority mutation, no grant, no executed flag (PB-9/M8-11 — structurally verified by `TestZeroGrantStructural`); validation is read-only (OC-2/A-5); no identity semantics exist (PB-3); no secret material can enter a schema, value, fingerprint or record (PB-2/CFG-7/SEC-5).</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-c123c93e5d5b1acd4bce.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-10-Platform-Surfaces/ECOS-F-10-3-d1-configuration-realisation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-c123c93e5d5b1acd4bce&quot;,
+  &quot;title&quot;: &quot;ECOS-F-10-3-d1-configuration-realisation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-c123c93e5d5b1acd4bce&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c123c93e5d5b1acd4bce&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c123c93e5d5b1acd4bce&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

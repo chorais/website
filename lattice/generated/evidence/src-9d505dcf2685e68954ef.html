@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-10-3-d3-deployment-realisation.md — Draft.">
+<title>ECOS-F-10-3-d3-deployment-realisation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-9d505dcf2685e68954ef","title":"ECOS-F-10-3-d3-deployment-realisation.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-9d505dcf2685e68954ef"],"source_passages":[{"source_id":"src-9d505dcf2685e68954ef","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-9d505dcf2685e68954ef","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-10-3-d3-deployment-realisation.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>3438dc93bda85389a15b4a87c5e81aca144ef178186456e6393ea138af1b7aac</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:10:3 — D-3 Deployment Realisation (PS-1)</p><p>Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:10 — Platform Surfaces</p><p>Work Unit: ECOS-F:10:3 · Deliverable: D-3</p><p>Executor: Fugue · Status: REALISED · Verified (build, vet, uncached tests, REGENERATION GATE PASS)</p><p class="md-heading md-h2">1. Scope</p><p>Realises the ratified Deployment Specification (ECOS-F-10-2-d3) — surface PS-1, requirements DEP-1..DEP-16 — in <code>lattice/internal/platform/deploy.go</code>, preserving SI-1 (single-node), PB-7, OC-5 and the Class-X bindings X-8/X-9.</p><p class="md-heading md-h2">2. Realisation Map</p><table class="md-table"><thead><tr><th>Requirement</th><th>Realised by</th><th>Posture</th></tr></thead><tbody><tr><td>DEP-1</td><td><code>Instance</code> — installed single-node estate instance; records package digest, provenance, seams, configuration; no multi-node/coordinated/distributed deployment form exists</td><td>single-node (SI-1)</td></tr><tr><td>DEP-2</td><td><code>Deploy</code> — consumes verified packaged state only; <code>VerifyPackage</code> gate (DST-3-equivalent digest + RT-6 provenance); unverifiable artefact typed-refused (<code>ClassUnverifiable</code>)</td><td>fail-closed</td></tr><tr><td>DEP-3</td><td><code>Deploy</code> — acts on already-certified capability state; never constructs, re-derives or re-validates capability semantics (PB-1; F10-R-1)</td><td>consumption-only</td></tr><tr><td>DEP-4</td><td><code>DeploymentRecord</code> — operational-plane record of the deployment act (O-1/O-4 posture), SP-4 marker</td><td>recorded</td></tr><tr><td>DEP-5</td><td><code>SeamRefs</code> — no topology fields; no field names multiple execution targets, coordinators or peer estates; topology is unrepresentable in the type (AE-3: estate-relative addressing awareness permitted, execution awareness prohibited)</td><td>structural</td></tr><tr><td>DEP-6</td><td><code>Deploy</code> — declarative and recorded; the deployment record is the only trace; no ad hoc environment mutation</td><td>declarative</td></tr><tr><td>DEP-7</td><td><code>VerifyDeployment</code>/<code>seamResponsive</code> — read-only verification: digest equivalence, provenance match, seam responsiveness (path exists and is readable)</td><td>read-only</td></tr><tr><td>DEP-8</td><td><code>VerifyDeployment</code> — reads recorded state only; never re-executes capability behaviour to determine correctness (the health check that re-runs engine outcomes is the canonical F10-R-1 creep vector and is prohibited; X-8)</td><td>no recomputation</td></tr><tr><td>DEP-9</td><td><code>VerifyDeployment</code> — failed verification is typed (<code>ClassSeamUnresponsive</code>) and event-recorded; never silently retried (PB-10)</td><td>typed failure</td></tr><tr><td>DEP-10</td><td><code>Rollback</code> — restores a prior certified packaged state; instance digest equals the target package digest</td><td>provenance-verified restore</td></tr><tr><td>DEP-11</td><td><code>Rollback</code> — never rewrites capability state: no lineage, progression, register or evidence record is modified, appended or recomputed (PB-6; M8-8); only platform-plane deployment history is touched</td><td>structural</td></tr><tr><td>DEP-12</td><td><code>Rollback</code> — audited deployment-class act; <code>DeploymentRecord.RestoredDigest</code> names the restored provenance</td><td>audited</td></tr><tr><td>DEP-13</td><td><code>Rollback</code> — rollback to a provenance-unverifiable prior state typed-refused (<code>ClassUnverifiable</code>); fail-closed</td><td>fail-closed</td></tr><tr><td>DEP-14</td><td><code>Restart</code> — OC-5 restart purity invariant: reads recorded outcomes only; <code>recordedOutcomeRef</code> mandatory; no re-execution closure exists because recomputation is unrepresentable in the signature (F10-R-9)</td><td>purity invariant</td></tr><tr><td>DEP-15</td><td><code>RestartReport</code> — generalises the demonstrated <code>cmd/restartcheck</code> posture; names the recorded-outcome basis</td><td>demonstrated posture</td></tr><tr><td>DEP-16</td><td><code>RestartReport</code> — <code>RecomputedOutcomes</code> and <code>StimulusInjected</code> are structurally always-false invariants; restart never becomes a stimulus source (imports nothing from the lifecycle estate; no admission path; RI-5 posture)</td><td>always-false invariants</td></tr></tbody></table><p class="md-heading md-h2">3. Configuration Linkage</p><p><code>BindConfig</code> attaches an <code>AppliedConfig</code> (CFG-12/CFG-18) to an instance — S-class supply: configuration supplies operational parameters; the configuration plane is not governance state (PB-8).</p><p class="md-heading md-h2">4. Verification Evidence</p><p><code>TestDeploymentChainWithRollbackAndRestartPurity</code> exercises the full chain (DEP-1..DEP-16; G-3 serving M8-1/M8-9; G-6 serving M8-7; DX-8 grounds; I-1 chain anchor):</p><ol class="md-list"><li>Deploy under OP-DEPLOY (A-1); deployment record carries the SP-4 marker.</li><li>Deployment of a provenance-tampered artefact refused (DEP-2).</li><li>Read-only verification against live relative seam fixtures — both CF-E seams created and responsive (DEP-7..DEP-9 positive path).</li><li>Verification against absent seams → typed <code>ClassSeamUnresponsive</code> (DEP-9).</li><li>Rollback to a provenance-verified prior package; record names the restored digest (DEP-10..DEP-12).</li><li>Rollback to an unverifiable prior state typed-refused (DEP-13).</li><li>Restart with a recorded-outcome basis; report confirms <code>RecomputedOutcomes=false</code>, <code>StimulusInjected=false</code> and carries the SP-4 marker (DEP-14..DEP-16; OC-5).</li><li>Restart without a recorded-outcome basis refused (DEP-14).</li></ol><p class="md-heading md-h2">5. Boundary Preservation</p><p>No certified-surface bypass exists (PB-5/X-9/OB-5); no deploy/restart recomputation path exists (X-8); no authority mutation path exists (PB-9/M8-11); single-node posture is structural, not conventional (SI-1/PB-7/DEP-1/DEP-5).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:10:3 — D-3 Deployment Realisation (PS-1)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:10 — Platform Surfaces</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Work Unit: ECOS-F:10:3 · Deliverable: D-3</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Executor: Fugue · Status: REALISED · Verified (build, vet, uncached tests, REGENERATION GATE PASS)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Scope</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Realises the ratified Deployment Specification (ECOS-F-10-2-d3) — surface PS-1, requirements DEP-1..DEP-16 — in `lattice/internal/platform/deploy.go`, preserving SI-1 (single-node), PB-7, OC-5 and the Class-X bindings X-8/X-9.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 2. Realisation Map</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> | Requirement | Realised by | Posture |</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> |---|---|---|</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> | DEP-1 | `Instance` — installed single-node estate instance; records package digest, provenance, seams, configuration; no multi-node/coordinated/distributed deployment form exists | single-node (SI-1) |</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> | DEP-2 | `Deploy` — consumes verified packaged state only; `VerifyPackage` gate (DST-3-equivalent digest + RT-6 provenance); unverifiable artefact typed-refused (`ClassUnverifiable`) | fail-closed |</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> | DEP-3 | `Deploy` — acts on already-certified capability state; never constructs, re-derives or re-validates capability semantics (PB-1; F10-R-1) | consumption-only |</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> | DEP-4 | `DeploymentRecord` — operational-plane record of the deployment act (O-1/O-4 posture), SP-4 marker | recorded |</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> | DEP-5 | `SeamRefs` — no topology fields; no field names multiple execution targets, coordinators or peer estates; topology is unrepresentable in the type (AE-3: estate-relative addressing awareness permitted, execution awareness prohibited) | structural |</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> | DEP-6 | `Deploy` — declarative and recorded; the deployment record is the only trace; no ad hoc environment mutation | declarative |</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | DEP-7 | `VerifyDeployment`/`seamResponsive` — read-only verification: digest equivalence, provenance match, seam responsiveness (path exists and is readable) | read-only |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | DEP-8 | `VerifyDeployment` — reads recorded state only; never re-executes capability behaviour to determine correctness (the health check that re-runs engine outcomes is the canonical F10-R-1 creep vector and is prohibited; X-8) | no recomputation |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | DEP-9 | `VerifyDeployment` — failed verification is typed (`ClassSeamUnresponsive`) and event-recorded; never silently retried (PB-10) | typed failure |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | DEP-10 | `Rollback` — restores a prior certified packaged state; instance digest equals the target package digest | provenance-verified restore |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | DEP-11 | `Rollback` — never rewrites capability state: no lineage, progression, register or evidence record is modified, appended or recomputed (PB-6; M8-8); only platform-plane deployment history is touched | structural |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | DEP-12 | `Rollback` — audited deployment-class act; `DeploymentRecord.RestoredDigest` names the restored provenance | audited |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | DEP-13 | `Rollback` — rollback to a provenance-unverifiable prior state typed-refused (`ClassUnverifiable`); fail-closed | fail-closed |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | DEP-14 | `Restart` — OC-5 restart purity invariant: reads recorded outcomes only; `recordedOutcomeRef` mandatory; no re-execution closure exists because recomputation is unrepresentable in the signature (F10-R-9) | purity invariant |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | DEP-15 | `RestartReport` — generalises the demonstrated `cmd/restartcheck` posture; names the recorded-outcome basis | demonstrated posture |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | DEP-16 | `RestartReport` — `RecomputedOutcomes` and `StimulusInjected` are structurally always-false invariants; restart never becomes a stimulus source (imports nothing from the lifecycle estate; no admission path; RI-5 posture) | always-false invariants |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ## 3. Configuration Linkage</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> `BindConfig` attaches an `AppliedConfig` (CFG-12/CFG-18) to an instance — S-class supply: configuration supplies operational parameters; the configuration plane is not governance state (PB-8).</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ## 4. Verification Evidence</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> `TestDeploymentChainWithRollbackAndRestartPurity` exercises the full chain (DEP-1..DEP-16; G-3 serving M8-1/M8-9; G-6 serving M8-7; DX-8 grounds; I-1 chain anchor):</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 1. Deploy under OP-DEPLOY (A-1); deployment record carries the SP-4 marker.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 2. Deployment of a provenance-tampered artefact refused (DEP-2).</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 3. Read-only verification against live relative seam fixtures — both CF-E seams created and responsive (DEP-7..DEP-9 positive path).</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 4. Verification against absent seams → typed `ClassSeamUnresponsive` (DEP-9).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 5. Rollback to a provenance-verified prior package; record names the restored digest (DEP-10..DEP-12).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 6. Rollback to an unverifiable prior state typed-refused (DEP-13).</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 7. Restart with a recorded-outcome basis; report confirms `RecomputedOutcomes=false`, `StimulusInjected=false` and carries the SP-4 marker (DEP-14..DEP-16; OC-5).</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 8. Restart without a recorded-outcome basis refused (DEP-14).</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ## 5. Boundary Preservation</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> No certified-surface bypass exists (PB-5/X-9/OB-5); no deploy/restart recomputation path exists (X-8); no authority mutation path exists (PB-9/M8-11); single-node posture is structural, not conventional (SI-1/PB-7/DEP-1/DEP-5).</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-9d505dcf2685e68954ef.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-10-Platform-Surfaces/ECOS-F-10-3-d3-deployment-realisation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-9d505dcf2685e68954ef&quot;,
+  &quot;title&quot;: &quot;ECOS-F-10-3-d3-deployment-realisation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-9d505dcf2685e68954ef&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9d505dcf2685e68954ef&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9d505dcf2685e68954ef&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-10-0-d4-f10-f12-separation-review.md — Draft.">
+<title>ECOS-F-10-0-d4-f10-f12-separation-review.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-8dfab948574423e61134","title":"ECOS-F-10-0-d4-f10-f12-separation-review.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-8dfab948574423e61134"],"source_passages":[{"source_id":"src-8dfab948574423e61134","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-8dfab948574423e61134","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-10-0-d4-f10-f12-separation-review.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>baa3f3275f407dc1ea402fb3fd006bf33f4fd4939cad1952d6a387501a94fb09</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:10:0 — D-4: F:10 / F:12 Separation Review</p><blockquote><p>Deliverable of ECOS-F:10:0 — Platform Surface Definition Review</p><p>(commission AUTHORITY-ECOS-F-10-0-COMMISSION-01 §4 D-4; review only).</p><p>Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</p><p>Commission question served: Q6 (AC-10-0-4).</p><p>Governing frame: AUTHORITY-ECOS-F-12-MANDATE-REVISION-01 (F:12 =</p><p>Foundational Completion Review Domain; L2-R-1..L2-R-4 risk register;</p><p>Mesh Capability ≠ Distributed Execution).</p></blockquote><p class="md-heading md-h2">1. Method</p><p>Each commission-named concern (Identity, Snapshot Runtime, Sub-Lattice</p><p>Realisation, Concurrency, Sharding, B-13) is classified against the</p><p>four-value scheme mandated by the commission (F:10 / F:12 / Future /</p><p>Out-of-Scope), using three tests:</p><ol class="md-list"><li><strong>Operational test:</strong> can the concern be delivered purely as an</li></ol><p>   operator-facing surface over the validated estate (→ F:10 territory)?</p><ol class="md-list"><li><strong>Foundational test:</strong> does the concern&#39;s absence create a Lattice</li></ol><p>   2.0-class retrofit dependency per L2-R-1..L2-R-4 (→ F:12 territory)?</p><ol class="md-list"><li><strong>Doctrine test:</strong> is the concern pause-gated or excluded by a</li></ol><p>   standing doctrine (SI-1, BX-9, SR, standing pauses → not F:10)?</p><p>Where a concern has both an operational facet and an architectural</p><p>facet, the facets are <strong>split explicitly</strong> — the operational facet may</p><p>be F:10, the architectural facet stays F:12. F:10 may identify</p><p>interactions with F:12 candidates but may never realise them</p><p>(opening act §8; mandate revision).</p><p class="md-heading md-h2">2. Classification</p><p class="md-heading md-h3">2.1 Identity — <strong>F:12</strong> (architectural facet) · F:10 operational facet only</p><ul class="md-list"><li><strong>Split:</strong> *Platform authentication* (PS-3: operator legitimacy for</li></ul><p>  administrative actions) is an F:10 surface obligation. *Identity</p><p>  architecture* (attested, portable identity across estates; identity as</p><p>  a first-class capability input) is the F:12 F12-A candidate.</p><ul class="md-list"><li><strong>Rationale:</strong> the mandate revision lists Identity as a first-class</li></ul><p>  F:12 review candidate; F10-R-3 (opening act §7) prohibits</p><p>  authentication expansion into identity architecture. If F:10 realised</p><p>  identity, it would (a) pre-empt the F:12 foundational review and</p><p>  (b) risk L2-R-4 architectural lock-in by baking identity assumptions</p><p>  into certified surfaces before they are reviewed.</p><ul class="md-list"><li><strong>F:10 carries:</strong> the *boundary* — authentication ≠ identity (PB-3) —</li></ul><p>  and the obligation to record where identity would later attach, as</p><p>  interaction identifications only.</p><ul class="md-list"><li><strong>Interaction identifications (permitted, not realisation):</strong></li></ul><p>  packaging/distribution may later require signed-artefact provenance</p><p>  (an identity-adjacent need); recorded as an F:12 handoff note, not</p><p>  implemented.</p><p class="md-heading md-h3">2.2 Snapshot Runtime — <strong>F:12</strong></p><ul class="md-list"><li><strong>Rationale:</strong> the mandate revision lists Snapshot Runtime in F12-A</li></ul><p>  (potentially core to long-term platform viability; retrofit-expensive</p><p>  after CP-F per L2-R-1). A snapshot *runtime* is capability behaviour</p><p>  (state capture/restore semantics over the Store seam), not an</p><p>  operator surface. F:10&#39;s PS-5/PS-6 packaging/distribution concern</p><p>  <strong>artefacts</strong>, not runtime state capture; conflating the two would</p><p>  create exactly the L2-R-4 retrofit risk the mandate revision exists</p><p>  to prevent.</p><ul class="md-list"><li><strong>F:10 carries:</strong> the packaging discipline that keeps artefact state</li></ul><p>  reproducible, which *preserves the option* of a future snapshot</p><p>  runtime without prejudging its design.</p><p class="md-heading md-h3">2.3 Sub-Lattice Realisation — <strong>F:12</strong> (realisation) · interaction identification only in F:10</p><ul class="md-list"><li><strong>Rationale:</strong> the mandate revision §5 defines Sub-Lattice as a</li></ul><p>  candidate foundational capability spanning identity, discovery,</p><p>  lineage, trust, replay and consumption between lattice estates —</p><p>  squarely F12-B. The governing distinction (mandate revision §6) is</p><p>  preserved: *mesh capability may be required; distributed execution</p><p>  remains pause-gated*. F:10 must not realise any Sub-Lattice concern.</p><ul class="md-list"><li><strong>F:10 carries:</strong> deployment/config/packaging surfaces must be</li></ul><p>  designed so they do not foreclose estate-relative addressing (i.e.,</p><p>  surfaces must not assume &quot;the lattice&quot; is a singleton estate in any</p><p>  way that would require certified-surface retrofit). This is a design</p><p>  constraint, not a capability.</p><ul class="md-list"><li><strong>Interaction identifications:</strong> distribution integrity records may</li></ul><p>  later need estate-scoped naming; recorded as an F:12 handoff note.</p><p class="md-heading md-h3">2.4 Concurrency — <strong>F:12</strong> (F12-C) · operational configuration facet only in F:10</p><ul class="md-list"><li><strong>Split:</strong> *Concurrency architecture* (execution-model semantics,</li></ul><p>  parallel estate operation) is F12-C — recognised as potentially</p><p>  valuable but &quot;not presently assumed to be foundational&quot;. *Operational</p><p>  concurrency controls* (safe single-node operation of surfaces —</p><p>  e.g. ensuring two packaging runs or CLI invocations do not corrupt</p><p>  operational records) is ordinary platform-engineering hygiene within</p><p>  F:10&#39;s PS-1..PS-8 realisation, and requires no architectural work.</p><ul class="md-list"><li><strong>Rationale:</strong> F:10 realising concurrency architecture would exceed</li></ul><p>  the operational mandate and drift toward runtime scale concerns that</p><p>  the mandate revision explicitly parked in F12-C.</p><p class="md-heading md-h3">2.5 Sharding — <strong>F:12</strong> (F12-C)</p><ul class="md-list"><li><strong>Rationale:</strong> sharding is a scale/operational extension (F12-C</li></ul><p>  candidate member verbatim). It presumes a partitionable state model —</p><p>  an architectural property — and is therefore outside the single-node,</p><p>  consume-only F:10 perimeter. F:10&#39;s SI-1 posture forbids it; the</p><p>  mandate revision&#39;s L2-R-3 (ineffective scaling) concern is exactly</p><p>  why it is parked in F:12 review rather than silently dropped.</p><p class="md-heading md-h3">2.6 B-13 — <strong>F:12</strong> (G-8 gated)</p><ul class="md-list"><li><strong>Grounding:</strong> B-13 is a residual boundary item explicitly routed to</li></ul><p>  ECOS-F:12 at gate G-8 in the F:6 estate</p><p>  (<code>ECOS-F-6-0-d6-successor-input-reconciliation.md</code> SI-1 residual</p><p>  table: &quot;B-13 | ECOS-F:12 (G-8) | Preserved; no wiring&quot;; ownership</p><p>  preserved through the F:6 opening readiness review). The mandate</p><p>  revision lists B-13 among F12-A candidates &quot;subject to future</p><p>  Authority review&quot;.</p><ul class="md-list"><li><strong>F:10 carries:</strong> nothing except the routing preservation — no wiring,</li></ul><p>  no realisation, no reclassification. The routing is recorded here so</p><p>  the F:10 boundary estate does not disturb the G-8 gate.</p><p class="md-heading md-h3">2.7 Summary matrix</p><table class="md-table"><thead><tr><th>Concern</th><th>Classification</th><th>Facet split</th><th>F:10 obligation</th><th>L2-R linkage</th></tr></thead><tbody><tr><td>Identity</td><td><strong>F:12</strong> (F12-A)</td><td>Auth (F:10 PS-3) ≠ Identity (F:12)</td><td>Authentication surface only; boundary PB-3; handoff note</td><td>L2-R-1, L2-R-4</td></tr><tr><td>Snapshot Runtime</td><td><strong>F:12</strong> (F12-A)</td><td>none</td><td>Artefact reproducibility preserves the option</td><td>L2-R-1</td></tr><tr><td>Sub-Lattice Realisation</td><td><strong>F:12</strong> (F12-B)</td><td>none</td><td>Estate-relative-safe surface design; handoff note</td><td>L2-R-1, L2-R-3</td></tr><tr><td>Concurrency</td><td><strong>F:12</strong> (F12-C)</td><td>op-controls (F:10) vs architecture (F:12)</td><td>Single-node operational hygiene only</td><td>L2-R-3</td></tr><tr><td>Sharding</td><td><strong>F:12</strong> (F12-C)</td><td>none</td><td>none (SI-1)</td><td>L2-R-3</td></tr><tr><td>B-13</td><td><strong>F:12</strong> (G-8)</td><td>none</td><td>Routing preservation only</td><td>—</td></tr></tbody></table><p><strong>No concern classifies as Future or Out-of-Scope:</strong> every</p><p>commission-named concern has a live F:12 routing (F12-A, F12-B, F12-C</p><p>or G-8), which is the correct disposition under the mandate revision —</p><p>they are neither abandoned (L2-R-2) nor silently absorbed into F:10</p><p>(F10-R-1).</p><p class="md-heading md-h2">3. Anti-expansion findings</p><p>AE-1 — The split-facet approach (§2.1, §2.4) is the general defence</p><p>against F10-R-1 (operational surface creep): each creep attempt is</p><p>met by asking which facet the work belongs to.</p><p>AE-2 — F:10&#39;s obligations toward F:12 candidates are all of the form</p><p>&quot;do not foreclose&quot; (design constraints, handoff notes, routing</p><p>preservation) — never &quot;partially implement&quot;.</p><p>AE-3 — The mesh/distributed-execution distinction (mandate revision §6)</p><p>is carried verbatim: no F:10 surface design may reason about</p><p>multi-estate *execution*; estate-relative *addressing* in deployment</p><p>and packaging records is the only permitted multi-estate awareness, and</p><p>it creates no execution path.</p><p class="md-heading md-h2">4. Adoption recommendation</p><p>The Authority is asked to adopt the §2.7 matrix as the authoritative</p><p>F:10/F:12 separation record for the tranche, with the handoff notes</p><p>(collected in D-8 §5) forwarded to the F:12 review domain as</p><p>interaction identifications — not capability obligations.</p><p>*End of D-4.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:10:0 — D-4: F:10 / F:12 Separation Review</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Deliverable of ECOS-F:10:0 — Platform Surface Definition Review</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; (commission AUTHORITY-ECOS-F-10-0-COMMISSION-01 §4 D-4; review only).</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Commission question served: Q6 (AC-10-0-4).</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Governing frame: AUTHORITY-ECOS-F-12-MANDATE-REVISION-01 (F:12 =</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; Foundational Completion Review Domain; L2-R-1..L2-R-4 risk register;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; Mesh Capability ≠ Distributed Execution).</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 1. Method</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Each commission-named concern (Identity, Snapshot Runtime, Sub-Lattice</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> Realisation, Concurrency, Sharding, B-13) is classified against the</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> four-value scheme mandated by the commission (F:10 / F:12 / Future /</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> Out-of-Scope), using three tests:</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> 1. **Operational test:** can the concern be delivered purely as an</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>    operator-facing surface over the validated estate (→ F:10 territory)?</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 2. **Foundational test:** does the concern&#39;s absence create a Lattice</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>    2.0-class retrofit dependency per L2-R-1..L2-R-4 (→ F:12 territory)?</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> 3. **Doctrine test:** is the concern pause-gated or excluded by a</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>    standing doctrine (SI-1, BX-9, SR, standing pauses → not F:10)?</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> Where a concern has both an operational facet and an architectural</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> facet, the facets are **split explicitly** — the operational facet may</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> be F:10, the architectural facet stays F:12. F:10 may identify</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> interactions with F:12 candidates but may never realise them</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> (opening act §8; mandate revision).</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ## 2. Classification</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> ### 2.1 Identity — **F:12** (architectural facet) · F:10 operational facet only</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> - **Split:** *Platform authentication* (PS-3: operator legitimacy for</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>   administrative actions) is an F:10 surface obligation. *Identity</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>   architecture* (attested, portable identity across estates; identity as</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>   a first-class capability input) is the F:12 F12-A candidate.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> - **Rationale:** the mandate revision lists Identity as a first-class</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>   F:12 review candidate; F10-R-3 (opening act §7) prohibits</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>   authentication expansion into identity architecture. If F:10 realised</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>   identity, it would (a) pre-empt the F:12 foundational review and</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   (b) risk L2-R-4 architectural lock-in by baking identity assumptions</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>   into certified surfaces before they are reviewed.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - **F:10 carries:** the *boundary* — authentication ≠ identity (PB-3) —</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>   and the obligation to record where identity would later attach, as</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>   interaction identifications only.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - **Interaction identifications (permitted, not realisation):**</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   packaging/distribution may later require signed-artefact provenance</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>   (an identity-adjacent need); recorded as an F:12 handoff note, not</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   implemented.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ### 2.2 Snapshot Runtime — **F:12**</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> - **Rationale:** the mandate revision lists Snapshot Runtime in F12-A</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>   (potentially core to long-term platform viability; retrofit-expensive</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   after CP-F per L2-R-1). A snapshot *runtime* is capability behaviour</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   (state capture/restore semantics over the Store seam), not an</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   operator surface. F:10&#39;s PS-5/PS-6 packaging/distribution concern</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>   **artefacts**, not runtime state capture; conflating the two would</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   create exactly the L2-R-4 retrofit risk the mandate revision exists</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   to prevent.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> - **F:10 carries:** the packaging discipline that keeps artefact state</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   reproducible, which *preserves the option* of a future snapshot</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   runtime without prejudging its design.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ### 2.3 Sub-Lattice Realisation — **F:12** (realisation) · interaction identification only in F:10</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> - **Rationale:** the mandate revision §5 defines Sub-Lattice as a</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   candidate foundational capability spanning identity, discovery,</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   lineage, trust, replay and consumption between lattice estates —</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   squarely F12-B. The governing distinction (mandate revision §6) is</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>   preserved: *mesh capability may be required; distributed execution</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>   remains pause-gated*. F:10 must not realise any Sub-Lattice concern.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> - **F:10 carries:** deployment/config/packaging surfaces must be</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>   designed so they do not foreclose estate-relative addressing (i.e.,</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>   surfaces must not assume &quot;the lattice&quot; is a singleton estate in any</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>   way that would require certified-surface retrofit). This is a design</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>   constraint, not a capability.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> - **Interaction identifications:** distribution integrity records may</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>   later need estate-scoped naming; recorded as an F:12 handoff note.</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> ### 2.4 Concurrency — **F:12** (F12-C) · operational configuration facet only in F:10</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> - **Split:** *Concurrency architecture* (execution-model semantics,</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   parallel estate operation) is F12-C — recognised as potentially</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   valuable but &quot;not presently assumed to be foundational&quot;. *Operational</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>   concurrency controls* (safe single-node operation of surfaces —</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   e.g. ensuring two packaging runs or CLI invocations do not corrupt</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   operational records) is ordinary platform-engineering hygiene within</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   F:10&#39;s PS-1..PS-8 realisation, and requires no architectural work.</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> - **Rationale:** F:10 realising concurrency architecture would exceed</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>   the operational mandate and drift toward runtime scale concerns that</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   the mandate revision explicitly parked in F12-C.</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> ### 2.5 Sharding — **F:12** (F12-C)</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> </span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> - **Rationale:** sharding is a scale/operational extension (F12-C</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   candidate member verbatim). It presumes a partitionable state model —</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   an architectural property — and is therefore outside the single-node,</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>   consume-only F:10 perimeter. F:10&#39;s SI-1 posture forbids it; the</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   mandate revision&#39;s L2-R-3 (ineffective scaling) concern is exactly</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   why it is parked in F:12 review rather than silently dropped.</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ### 2.6 B-13 — **F:12** (G-8 gated)</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> - **Grounding:** B-13 is a residual boundary item explicitly routed to</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   ECOS-F:12 at gate G-8 in the F:6 estate</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   (`ECOS-F-6-0-d6-successor-input-reconciliation.md` SI-1 residual</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   table: &quot;B-13 | ECOS-F:12 (G-8) | Preserved; no wiring&quot;; ownership</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   preserved through the F:6 opening readiness review). The mandate</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   revision lists B-13 among F12-A candidates &quot;subject to future</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   Authority review&quot;.</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> - **F:10 carries:** nothing except the routing preservation — no wiring,</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   no realisation, no reclassification. The routing is recorded here so</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>   the F:10 boundary estate does not disturb the G-8 gate.</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> ### 2.7 Summary matrix</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> </span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> | Concern | Classification | Facet split | F:10 obligation | L2-R linkage |</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> |---|---|---|---|---|</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> | Identity | **F:12** (F12-A) | Auth (F:10 PS-3) ≠ Identity (F:12) | Authentication surface only; boundary PB-3; handoff note | L2-R-1, L2-R-4 |</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> | Snapshot Runtime | **F:12** (F12-A) | none | Artefact reproducibility preserves the option | L2-R-1 |</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> | Sub-Lattice Realisation | **F:12** (F12-B) | none | Estate-relative-safe surface design; handoff note | L2-R-1, L2-R-3 |</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | Concurrency | **F:12** (F12-C) | op-controls (F:10) vs architecture (F:12) | Single-node operational hygiene only | L2-R-3 |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> | Sharding | **F:12** (F12-C) | none | none (SI-1) | L2-R-3 |</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> | B-13 | **F:12** (G-8) | none | Routing preservation only | — |</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> **No concern classifies as Future or Out-of-Scope:** every</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> commission-named concern has a live F:12 routing (F12-A, F12-B, F12-C</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> or G-8), which is the correct disposition under the mandate revision —</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> they are neither abandoned (L2-R-2) nor silently absorbed into F:10</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> (F10-R-1).</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> </span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> ## 3. Anti-expansion findings</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> AE-1 — The split-facet approach (§2.1, §2.4) is the general defence</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> against F10-R-1 (operational surface creep): each creep attempt is</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> met by asking which facet the work belongs to.</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> AE-2 — F:10&#39;s obligations toward F:12 candidates are all of the form</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> &quot;do not foreclose&quot; (design constraints, handoff notes, routing</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> preservation) — never &quot;partially implement&quot;.</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> AE-3 — The mesh/distributed-execution distinction (mandate revision §6)</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> is carried verbatim: no F:10 surface design may reason about</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> multi-estate *execution*; estate-relative *addressing* in deployment</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> and packaging records is the only permitted multi-estate awareness, and</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> it creates no execution path.</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> ## 4. Adoption recommendation</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> The Authority is asked to adopt the §2.7 matrix as the authoritative</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> F:10/F:12 separation record for the tranche, with the handoff notes</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> (collected in D-8 §5) forwarded to the F:12 review domain as</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> interaction identifications — not capability obligations.</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> *End of D-4.*</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-8dfab948574423e61134.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-10-Platform-Surfaces/ECOS-F-10-0-d4-f10-f12-separation-review.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-8dfab948574423e61134&quot;,
+  &quot;title&quot;: &quot;ECOS-F-10-0-d4-f10-f12-separation-review.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-8dfab948574423e61134&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-8dfab948574423e61134&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-8dfab948574423e61134&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

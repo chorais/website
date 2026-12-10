@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ADR-0149-mesh-architecture-and-the-federation-seam.md — Ratified.">
+<title>ADR-0149-mesh-architecture-and-the-federation-seam.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-f859a4e7621197f348db","title":"ADR-0149-mesh-architecture-and-the-federation-seam.md","page_type":"index","status":"Ratified","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-f859a4e7621197f348db"],"source_passages":[{"source_id":"src-f859a4e7621197f348db","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"Publish","draft_notice":false,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-f859a4e7621197f348db","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ADR-0149-mesh-architecture-and-the-federation-seam.md</h1><span class="badge Ratified">Ratified</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Ratified — AUTHORITY-ADR-CONVERGENCE-REVIEW-01 (AD-CONV-8, 2026-12-02); published under AUTHORITY-ADR-CONVERGENCE-01 (convergence publication). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>234552d42313065e95ed9a9e5e3adcab4f7b1f92ad6b8e7ac6dd0d93697b0e2a</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p>CONV-05</p><p>Mesh Architecture and the Federation Seam</p><p>Status: Ratified — AUTHORITY-ADR-CONVERGENCE-REVIEW-01 (AD-CONV-8, 2026-12-02); published under AUTHORITY-ADR-CONVERGENCE-01 (convergence publication)</p><p>Ratification: AUTHORITY-ADR-CONVERGENCE-REVIEW-01 — RATIFIED (2026-12-02)</p><p> Date: 2026-12-02</p><p> Category: Architecture Convergence Doctrine — Mesh and the Federation Seam</p><p> Depends On: ADR-0145 (Authority-Boundary Topology of Lattice 1.0 — convergence predecessor); ADR-0148 (Collaboration and Federation Across Authority Boundaries — convergence predecessor); ADR-0124 (Governance Stewardship Model); ADR-0132 (Mesh Re-Evaluation and Contradiction Model); ADR-0134 (Federation Trust and Governance Alignment Model); ADR-0141 (Governance Framework Implementation Form); ADR-0142 (Distributed Fabric Foundations); ADR-0143 (Node and Mesh Membership Model); ADR-0155 (Federation Architecture Model)</p><p> Blocks: None</p><p> Commission: AUTHORITY-ADR-CONVERGENCE-01</p><p> Numbering: ADR-0149 reserved by AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 (AD-NR-2)</p><p><strong>Provenance:</strong></p><p>  Origin: authority-act (ECOS — ECOS-ecosystem-expansion)</p><p>  Source Refs:</p><ul class="md-list"><li>AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 (ECOS Programme Authority, 2026-12-02) — reserves ADR-0145..ADR-0150 (AD-NR-2); maps ADR-0149 = CONV-05 Mesh Architecture and the Federation Seam</li><li>AUTHORITY-ADR-CONVERGENCE-01 (ECOS Programme Authority, 2026-12-02) — commissions this ADR with acceptance criteria AC-CONV-05-1..7</li><li><code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-7-REVIEW-01.md</code> — the review act accepting the promoted estate (RF-12-7-3..RF-12-7-11; AD-12-7-R1..R3; estate acceptance AD-12-7-R11; tranche completion AD-12-7-R12)</li><li><code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d1-mesh-definition.md</code> — source of MD-1..MD-5</li><li><code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d2-mesh-authority-analysis.md</code> — source of MA-1..MA-4</li><li><code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d3-federation-mesh-comparison.md</code> — source of MF-1..MF-4</li><li><code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d4-trust-and-mesh-analysis.md</code> — source of MT-1..MT-4</li><li><code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d5-contradiction-and-tension-disposition.md</code> — source of the C-3, TR-1 and TR-2 dispositions</li></ul><hr><p class="md-heading md-h2">1. Purpose</p><p>This record is a convergence publication: it promotes the accepted mesh determinations of ECOS-F:12:7 (Mesh Determination), work unit ECOS-F:12:7 of tranche ECOS-F:12, into the promoted ADR corpus as ADR-0149 (CONV-05). It introduces no new doctrine, terminology, architecture, authority surface or construct. Every determination below is either the verbatim text of the accepted F:12:7 deliverables or a short quote-with-citation from them.</p><p>The record exists so that the mesh architecture of Lattice 1.0 — the operational coordination context of a single logical fabric instance, existing below both the authority boundary and the trust boundary and exercising no authority — and the mesh/federation seam are available in the promoted corpus, mapped against the legacy mesh doctrine (ADR-0132, ADR-0142, ADR-0143), without modification or supersession of any legacy file.</p><p class="md-heading md-h2">2. Authority Basis</p><ul class="md-list"><li><strong>Commission:</strong> AUTHORITY-ADR-CONVERGENCE-01 (ECOS Programme Authority, 2026-12-02) — commissions the convergence ADRs ADR-0145..ADR-0150, including CONV-05, with acceptance criteria AC-CONV-05-1..7.</li><li><strong>Numbering reservation:</strong> AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 (ECOS Programme Authority, 2026-12-02) — AD-NR-2 reserves ADR-0145..ADR-0150 for the Architecture Convergence programme and maps ADR-0149 = CONV-05 Mesh Architecture and the Federation Seam.</li><li><strong>Accepting review act:</strong> AUTHORITY-ECOS-F-12-7-REVIEW-01 (<code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-7-REVIEW-01.md</code>), Effect: EFFECTUAL UPON ISSUE. It records AC-12-7-1..AC-12-7-10 SATISFIED (RF-12-7-1), accepts MD-1..MD-4 (RF-12-7-3..RF-12-7-6), MA-2 (RF-12-7-7), MA-1/MA-3/MA-4 (RF-12-7-8), MF-1 (RF-12-7-9), MF-2/MF-3/MF-4 (RF-12-7-10), MT-1..MT-4 (RF-12-7-11), determines C-3 RESOLVED-BY-PLANE-SEPARATION (AD-12-7-R1), TR-1 RESOLVED-NEGATIVE (AD-12-7-R2), TR-2 RESOLVED (AD-12-7-R3), and accepts the whole Mesh determination estate (AD-12-7-R11) with ECOS-F:12:7 COMPLETE ACCEPTED (AD-12-7-R12).</li><li><strong>Tranche state:</strong> ECOS-F:12 is CLOSED; work units ECOS-F:12:1..ECOS-F:12:8 are all COMPLETE and ACCEPTED.</li></ul><p class="md-heading md-h2">3. Accepted Inputs</p><p>The promoted estate accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, all under base path <code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/</code>:</p><ul class="md-list"><li><code>ECOS-F-12-7-d1-mesh-definition.md</code> — MD-1..MD-5</li><li><code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> — MA-1..MA-4</li><li><code>ECOS-F-12-7-d3-federation-mesh-comparison.md</code> — MF-1..MF-4</li><li><code>ECOS-F-12-7-d4-trust-and-mesh-analysis.md</code> — MT-1..MT-4</li><li><code>ECOS-F-12-7-d5-contradiction-and-tension-disposition.md</code> — dispositions C-3, TR-1, TR-2 (among others)</li><li><code>AUTHORITY-ECOS-F-12-7-REVIEW-01.md</code> — the accepting review act</li></ul><p>Legacy ratified doctrine consumed as determination grounds (unchanged, cited by the deliverables): ADR-0124, ADR-0132, ADR-0134, ADR-0141, ADR-0142, ADR-0143, ADR-0155; the :12:6 accepted estate (FD-1..FD-4, FP-1..FP-5, FE-1..FE-4); IA-09 (implementation-architecture candidate, consumed as review subject); F:10 distributed-fabric-model (candidate-grade, corroboration only).</p><p class="md-heading md-h2">4. Promoted Determinations</p><p>Each determination below is the verbatim text of the cited deliverable section (reproduced without alteration, including the source record&#39;s line wrapping). No wording has been added, removed or paraphrased.</p><p class="md-heading md-h3">4.1 Mesh Definition (MD-1..MD-5)</p><p class="md-heading md-h4">MD-1 — What Mesh Is</p><p>```</p><p>MD-1  MESH is the OPERATIONAL COORDINATION CONTEXT of a single</p><p>      logical fabric instance: the intra-fabric plane within which</p><p>      membership standing (ADR-0143), participation and capability</p><p>      advertisement (ADR-0142 FF-B), mesh discovery (ADR-0143 D-4),</p><p>      stewardship responsibility (ADR-0143 D-2: &quot;Responsibilities</p><p>      belong to the mesh&quot;) and mesh re-evaluation (ADR-0132)</p><p>      operate — strictly BELOW the authority boundary and BELOW the</p><p>      trust boundary, exercising NO authority of any class.</p><p>      Determination grounds:</p><p>      (a) RATIFIED DEFINITION. ADR-0142 D-4 (ratified): &quot;The mesh</p><p>          is the operational coordination context within which</p><p>          nodes participate and responsibilities are exercised.&quot;</p><p>          Mesh semantics &quot;never fragment fabric identity&quot; — there</p><p>          is one logical Knowledge Fabric regardless of how many</p><p>          mesh contexts a deployment defines.</p><p>      (b) INTRA-FABRIC BOUNDING. Membership attaches per</p><p>          (Fabric Id, Node Id) to the fabric instance, never per</p><p>          mesh (ADR-0143 D-3; AR-8 rejected per-mesh membership).</p><p>          Trust relations exist between fabric instances only</p><p>          (ADR-0134; ADR-0143 D-7): there is no node-level or</p><p>          mesh-level trust relation. The mesh plane therefore sits</p><p>          below both boundaries that federation (:12:6) governs.</p><p>      (c) NIL AUTHORITY. Every ratified mesh-layer construct</p><p>          carries an explicit non-conferral discipline:</p><p>          membership confers nothing (ADR-0143 D-1/D-6);</p><p>          discovery confers nothing (ADR-0143 D-4: &quot;It finds; it</p><p>          does not admit, authorise, trust or place&quot;); the fabric</p><p>          routes and never decides (ADR-0142 D-3); re-evaluation</p><p>          outcomes carry no authority (ADR-0132 D-10). The mesh</p><p>          exercises no ADR-0124 authority class and holds no</p><p>          instrument.</p><p>      (d) WHAT REMAINS FOR MESH AFTER FEDERATION (MQ-2). With</p><p>          federation determined (:12:6) as the governed</p><p>          interaction ACROSS authority boundaries, the mesh layer</p><p>          retains exactly the intra-fabric coordination</p><p>          responsibility: standing and lifecycle, participation</p><p>          and advertisement, locator processes, movement of</p><p>          mesh-owned responsibilities between nodes, and event-</p><p>          driven reassessment. None of it is authority-bearing.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d1-mesh-definition.md</code> §1 &quot;What Mesh Is (MD-1 — answers MQ-1, MQ-2)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-3.</p><p class="md-heading md-h4">MD-2 — What Mesh Is Not</p><p>```</p><p>MD-2  MESH IS NOT — ratified and adopted negations:</p><p>      MD-2.1  NOT an authority. The mesh exercises no ADR-0124</p><p>              authority class, holds no instrument, is never an</p><p>              escalation destination, reviewer, approver or</p><p>              delegated authority (ADR-0142 D-5; ADR-0143 D-6).</p><p>      MD-2.2  NOT an authority surface (MQ-3: NO). No mesh-layer</p><p>              record, state, event or capability grants, gates or</p><p>              widens anything (ADR-0142 D-3/D-6; ADR-0143 D-3/D-7).</p><p>      MD-2.3  NOT an Authority Domain and NOT a topology node</p><p>              (authority-boundary sense). DT-2 admits only</p><p>              Authority Domains as nodes (:12:1); the mesh is a</p><p>              coordination context within one fabric instance.</p><p>      MD-2.4  NOT a federation participant (MQ-6). FP-1 admits</p><p>              Authority Domains only; meshes are implementation-</p><p>              class deployment shapes (ADR-0155: &quot;hub, mesh, bridge</p><p>              and proxy are implementation-class shapes&quot;).</p><p>      MD-2.5  NOT a trust surface and NOT a trust scope (MQ-7).</p><p>              Trust is inter-fabric (ADR-0134); the mesh holds no</p><p>              Trust Posture Record and no Alignment Record</p><p>              (ADR-0142 D-6); membership state cannot become a</p><p>              trust proxy (ADR-0143 D-7).</p><p>      MD-2.6  NOT a membership scope. Membership attaches per</p><p>              (Fabric Id, Node Id), never per mesh (ADR-0143 D-3,</p><p>              AR-8).</p><p>      MD-2.7  NOT a fabric class. &quot;Mesh as a distinct fabric</p><p>              class&quot; is a rejected alternative (ADR-0142 AR-6):</p><p>              treating meshes as separate fabrics would fragment</p><p>              the single-logical-fabric doctrine and multiply</p><p>              per-fabric trust surfaces without authority.</p><p>      MD-2.8  NOT governance, NOT conflict resolution, NOT</p><p>              acceptance, NOT visibility, NOT understanding, NOT</p><p>              analytics, NOT ranking input (ADR-0132 Determination</p><p>              1 seven negations; ADR-0143 D-6).</p><p>      MD-2.9  NOT a transfer mechanism (MQ-9: YES — mesh exists</p><p>              without introducing authority transfer, ownership</p><p>              transfer or trust transfer). &quot;No outcome transfers,</p><p>              inherits or federates authority, trust or acceptance&quot;</p><p>              (ADR-0132 D-8); membership standing in one estate</p><p>              &quot;confers nothing in another estate&quot; (ADR-0143 D-3).</p><p>      MD-2.10 NOT a new first-class architectural construct</p><p>              (MQ-12: NO — see MD-4).</p><p>      MD-2.11 NOT a deployment doctrine. Intra-fabric mechanics</p><p>              (lease timers, discovery wiring, placement policy,</p><p>              re-evaluation deployment) are implementation or</p><p>              deferred-policy concerns (ADR-0142 D-10; ADR-0143</p><p>              D-10; F10-OQ3 Deferred/Unassigned).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d1-mesh-definition.md</code> §2 &quot;What Mesh Is Not (MD-2 — answers MQ-3, MQ-5, MQ-9, MQ-11, MQ-12 partially)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-4 (which records: &quot;Mesh is not: An Authority Domain / A Trust Surface / A Federation Participant / An Authority Surface / A Topology Node&quot;).</p><p class="md-heading md-h4">MD-3 — The Mesh-Scope Boundary (the Mesh/Federation Seam)</p><p>```</p><p>MD-3  THE MESH-SCOPE BOUNDARY (the FED-4 mirror):</p><p>      Mesh doctrine applies WITHIN a fabric instance, wherever NO</p><p>      authority boundary is crossed. Where an authority boundary</p><p>      IS crossed, federation doctrine governs (FD-1..FP-5, :12:6</p><p>      accepted) and mesh doctrine does not extend.</p><p>      Determination grounds:</p><p>      (a) FD-3 (:12:6, accepted via AD-12-6-R1): federation</p><p>          applies only when an Authority Boundary is crossed;</p><p>          where no boundary is crossed, federation doctrine does</p><p>          not apply. MD-3 supplies the complementary half: what</p><p>          DOES govern the no-crossing case — the mesh layer.</p><p>      (b) TR-2&#39;s recorded open question was &quot;the CONTENT boundary</p><p>          (what mesh is when no boundary is crossed)&quot;. MD-1/MD-2/</p><p>          MD-3 answer it: the mesh layer is the intra-fabric</p><p>          coordination doctrine — standing, participation,</p><p>          locator processes, stewardship responsibility movement</p><p>          and re-evaluation — none of it authority-bearing.</p><p>      (c) ESTATE CONFIRMATION. ADR-0143&#39;s advertisement ∧</p><p>          availability membership mechanics operate below any</p><p>          authority-boundary crossing; ADR-0155&#39;s federation test</p><p>          is authority-boundary crossing, not mesh shape. Both</p><p>          were recorded as TR-2 evidence; both are consumed and</p><p>          ratified here as determination grounds.</p><p>      (d) TR-10 authority-axis consequence: the boundary is</p><p>          itself an authority statement — NO authority exists on</p><p>          either side of the mesh/federation seam: the mesh side</p><p>          exercises none (MD-1); the federation side exercises</p><p>          only the declaring Authority Domain&#39;s own authority</p><p>          (AD-12-6-R1 estate, FP-2/FP-3).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d1-mesh-definition.md</code> §3 &quot;The Mesh-Scope Boundary (MD-3 — answers MQ-2, MQ-6; completes TR-2)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-5 (which records the seam rule verbatim: &quot;No authority boundary crossed → Mesh doctrine applies. Authority boundary crossed → Federation doctrine applies.&quot;).</p><p class="md-heading md-h4">MD-4 — First-Class Construct Determination (Non-Elevation)</p><p>```</p><p>MD-4  MESH IS NOT ELEVATED. The DP-12-5-7 elevation test is run</p><p>      explicitly and fails on all three questions:</p><p>      (1) Why does the existing composition fail? It does not.</p><p>          The ratified DF cluster already provides every mesh-layer</p><p>          construct the estate requires: fabric identity and the</p><p>          coordination-context boundary (ADR-0142 D-4), membership</p><p>          standing and the seven-state lifecycle (ADR-0143),</p><p>          capability advertisement (ADR-0142 FF-B), mesh discovery</p><p>          (ADR-0143 D-4), re-evaluation with its closed trigger</p><p>          and outcome sets (ADR-0132).</p><p>      (2) What new capability would elevation add? None. Every</p><p>          mesh-layer behaviour is already determined at</p><p>          behaviour/architecture grade; elevation would add only</p><p>          a name.</p><p>      (3) What contradiction becomes impossible to resolve</p><p>          without elevation? None. C-3 resolves by plane</p><p>          separation (MA-2), not by creating a mesh construct;</p><p>          TR-1 resolves by disproving reduction; TR-2 resolves by</p><p>          the MD-3 boundary.</p><p>      CONSEQUENCE. &quot;Mesh&quot; is determined as a DESIGNATION over</p><p>      ratified constructs — the name of the intra-fabric</p><p>      coordination context (ADR-0142 D-4) — not a new primitive,</p><p>      not a record class, not a participant class, not an</p><p>      authority surface. This parallels the Addressable Knowledge</p><p>      Space posture (:12:3 AKS-2, :12:5 AD-12-5-R2): exists as a</p><p>      composition; elevation rejected.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d1-mesh-definition.md</code> §4 &quot;First-Class Construct Determination (MD-4 — answers MQ-12)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-6 (which records: &quot;The elevation test is satisfied and failed. Mesh is not elevated into a first-class architectural construct.&quot;).</p><p class="md-heading md-h4">MD-5 — Vocabulary Disposition</p><p>```</p><p>MD-5  TERMINOLOGY DISCIPLINE FOR ALL F:12 RECORDS FROM :12:7</p><p>      ONWARD:</p><p>      (a) &quot;Mesh&quot; shall be used only in the MD-1 sense (the</p><p>          intra-fabric operational coordination context). Mesh as</p><p>          deployment shape remains implementation-class vocabulary</p><p>          (ADR-0155) and shall be marked as such when used.</p><p>      (b) &quot;Mesh-authoritative&quot; and &quot;Authority belongs to the</p><p>          Fabric / The Mesh remains authoritative&quot; (IA-09 §1.4;</p><p>          F:10.3) shall be written or read ONLY as stewardship-</p><p>          responsibility attribution within the fabric plane (MA-2)</p><p>          — never as authority-class conferral. Where the un-</p><p>          qualified wording must be quoted, it shall be annotated:</p><p>          &quot;mesh-authoritative (responsibility plane — MA-2)&quot;.</p><p>      (c) The bare word &quot;topology&quot; remains governed by Annex D v2</p><p>          (authority-boundary sense unless qualified); TD-7R</p><p>          Sub-Lattice discipline continues to apply.</p><p>      (d) &quot;Mesh trust&quot; is not estate vocabulary: trust objects at</p><p>          the mesh layer belong to Vocabulary A (fabric-plane,</p><p>          ADR-0134) under the trust-object mapping M-1..M-4 (MT-2).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d1-mesh-definition.md</code> §5 &quot;Vocabulary Disposition (MD-5 — Annex D v2 discipline)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01 at estate level: &quot;The Mesh determination estate is accepted&quot; (AD-12-7-R11; AD-12-7-R12 records ECOS-F:12:7 COMPLETE ACCEPTED). MD-5 is not named by an individual RF item in the review act.</p><p class="md-heading md-h3">4.2 Mesh Authority Posture (MA-1..MA-4)</p><p class="md-heading md-h4">MA-1 — The Four-Part Authority-Axis Statement for the Mesh Layer</p><p>```</p><p>MA-1  AUTHORITY-AXIS STATEMENT — MESH LAYER (DP-12-5-10, full form):</p><p>      (i)   WHERE AUTHORITY DOES NOT LIVE: not at the mesh layer;</p><p>            not in membership standing, advertisement records,</p><p>            locator processes, lease indicators, stewardship</p><p>            responsibilities, re-evaluation triggers or re-</p><p>            evaluation outcomes; not in any mesh-shaped deployment</p><p>            (ADR-0155 implementation-class shapes); not in the</p><p>            fabric-as-coordination-context.</p><p>      (ii)  WHERE AUTHORITY DOES LIVE: in Authority Domains alone</p><p>            (DT-2, :12:1), role-based with identity-based</p><p>            attribution (ADR-0124), exercised as Recorded</p><p>            Exercises Of Ratified Authority (ADR-0141: &quot;Records</p><p>            carry state. Records never confer authority&quot;). This is</p><p>            unchanged by every determination in :12:7.</p><p>      (iii) WHAT AUTHORITY IS EXERCISED at the mesh layer: NONE.</p><p>            No ADR-0124 authority class is exercised by the mesh</p><p>            plane, by mesh-layer records, or by any mesh-layer</p><p>            capability (MD-1(c), MD-2.1/MD-2.2).</p><p>      (iv)  WHAT AUTHORITY IS PROHIBITED at the mesh layer:</p><p>            every conferral, transfer, acceptance, gating and</p><p>            widening act; every escalation-destination, reviewer,</p><p>            approver or delegated-authority role (ADR-0142 D-5;</p><p>            ADR-0143 D-6); every trust-posture holding (ADR-0142</p><p>            D-6; ADR-0134); every verdict import across mesh</p><p>            contexts (ADR-0132 D-8).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> §1 &quot;The Four-Part Authority-Axis Statement for the Mesh Layer (MA-1 — answers MQ-8, MQ-10, MQ-11)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-8.</p><p class="md-heading md-h4">MA-2 — C-3: The Three-Plane Separation</p><p>```</p><p>MA-2  C-3 (AUTHORITY LOCUS) IS RESOLVED BY THREE-PLANE SEPARATION.</p><p>      The recorded contradiction (:12:0-d1): IA-01 §1.1 &quot;Lattice is</p><p>      Record Authoritative&quot; versus IA-09 §1.4 &quot;Authority belongs to</p><p>      the Fabric… The Mesh remains authoritative&quot;. T-1 assessed it a</p><p>      true contradiction; T-3 assessed an authority-layer secondary.</p><p>      The determination: the two claims are TRUE ON DIFFERENT</p><p>      PLANES, and neither is an authority-source claim:</p><p>      PLANE 1 — STATE PLANE. IA-01&#39;s &quot;Record Authoritative&quot; is</p><p>      authoritative for STATE: records are the authoritative carrier</p><p>      of what is the case. Ratified doctrine supports exactly this:</p><p>      &quot;Records carry state. Records never confer authority&quot;</p><p>      (ADR-0141 AF-04). The state-plane claim makes no conferral.</p><p>      PLANE 2 — RESPONSIBILITY PLANE. IA-09 §1.4 and F:10.3&#39;s</p><p>      &quot;Authority belongs to the Fabric / The Mesh remains</p><p>      authoritative&quot; are stewardship-RESPONSIBILITY attribution</p><p>      within the fabric plane: the ratified form is ADR-0142 D-2</p><p>      (the fabric &quot;assumes responsibility for stewardship and</p><p>      evaluation&quot; from admission onward) and ADR-0143 D-2</p><p>      (&quot;Responsibilities belong to the mesh&quot;). Responsibility is a</p><p>      duty to perform coordination work — it is not an ADR-0124</p><p>      authority class, holds no instrument, and confers nothing.</p><p>      PLANE 3 — AUTHORITY PLANE. Authority lives in Authority</p><p>      Domains alone (DT-2), role-based with identity-based</p><p>      attribution (ADR-0124), exercised as recorded exercises of</p><p>      ratified authority (ADR-0141). Six accepted determinations</p><p>      (:12:1..:12:6) each fixed a plane where authority does NOT</p><p>      live; none relocated it.</p><p>      WHY THIS IS NOT VOCABULARY-ONLY (AD-12-C-4 test): the</p><p>      separation rests on ratified negative doctrine (ADR-0142 D-2/</p><p>      D-3, ADR-0143 D-1/D-2/D-6, ADR-0132 Determination 1 and D-10,</p><p>      ADR-0141 AF-04) and on the six accepted :12:1..:12:6</p><p>      determinations fixing where authority lives. It is a binding</p><p>      interpretation of IA-09 within F:12 scope: within the</p><p>      programme, §1.4/§4.2/N2/AC2 wordings shall be read only as</p><p>      responsibility-plane attribution (MD-5(b)).</p><p>      DOCTRINE SAFETY: no determination here violates DT-1, DT-2,</p><p>      DT-6, AA-1..AA-6, DM-1..DM-10, REG-10, CB-3 or FD-2. The</p><p>      authority plane is untouched; the state plane is preserved</p><p>      unchanged; the responsibility plane is named for what it</p><p>      already was in ratified doctrine.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> §2 &quot;C-3 — The Three-Plane Separation (MA-2 — answers MQ-8 fully; disposes the Authority Locus contradiction)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-7.</p><p class="md-heading md-h4">MA-3 — What the Mesh Layer Holds</p><p>```</p><p>MA-3  COMPLETE INVENTORY OF MESH-LAYER HOLDINGS — all</p><p>      behaviour/standing grade, NONE authority-bearing:</p><p>      FF-C membership records and the seven-state lifecycle</p><p>      (ADR-0143) — standing evidence, confers nothing (D-1/D-6).</p><p>      Participation and capability advertisement (ADR-0142 FF-B) —</p><p>      availability declaration, not authorisation (D-4).</p><p>      Mesh discovery, four modes (ADR-0143 D-4) — &quot;It finds; it</p><p>      does not admit, authorise, trust or place.&quot;</p><p>      Lease indicators — liveness evidence, not permission.</p><p>      Stewardship responsibilities (ADR-0143 D-2) — duties of</p><p>      coordination; stewardship ≠ authority (MA-2 plane 2).</p><p>      Re-evaluation triggers and outcomes (ADR-0132 D-4/D-10) —</p><p>      closed sets; &quot;Outcomes carry no authority.&quot;</p><p>      Event-driven reassessment (ADR-0132 D-8) — local evaluation</p><p>      only; never verdict import.</p><p>      Each holding is a record of state or a duty to act. Under</p><p>      ADR-0141 AF-04 none can confer authority; under MA-1 none</p><p>      exercises it.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> §3 &quot;What the Mesh Layer Holds (MA-3 — completes MA-1)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-8.</p><p class="md-heading md-h4">MA-4 — TR-10 at the Mesh Layer</p><p>```</p><p>MA-4  POSITIVE-AUTHORITY-ATTRIBUTION INVENTORY — MESH LAYER</p><p>      COMPONENT DETERMINED; TR-10 MESH-LAYER COMPONENT CLOSED.</p><p>      :12:1..:12:6 each produced a plane-by-plane positive</p><p>      statement of where authority lives and what it is exercised</p><p>      by. :12:7 completes the final architectural plane:</p><p>      At the mesh layer, the positive attribution is EMPTY BY</p><p>      DETERMINATION: no authority is exercised (MA-1(iii)), no</p><p>      authority-bearing record exists (MA-3), and the only</p><p>      positive language in the estate (&quot;Authority belongs to the</p><p>      Fabric&quot;, IA-09 §1.4) is determined to be responsibility-</p><p>      plane attribution (MA-2), never authority-class conferral.</p><p>      CONSEQUENCE FOR TR-10: the gap is now closed AT EVERY</p><p>      ARCHITECTURAL PLANE of Lattice 1.0 — topology (:12:1),</p><p>      sub-lattice/posture (:12:2), addressing/discovery (:12:3),</p><p>      registry (:12:4), collaboration/cross-estate (:12:5),</p><p>      federation (:12:6), mesh (:12:7). What remains of TR-10 is</p><p>      NOT architectural: it is the GOV-owned mechanics of</p><p>      assignments, mandates and authorisation instruments</p><p>      (AUTH-HOLD-01; TEN-03 governance workstream). TR-10&#39;s</p><p>      architectural component is determined; the tension itself</p><p>      REMAINS OPEN, routed to GOV (see d5).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> §4 &quot;TR-10 at the Mesh Layer (MA-4 — the final F:12 plane of the positive-attribution inventory)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-8.</p><p class="md-heading md-h3">4.3 The Federation Seam (MF-1..MF-4)</p><p class="md-heading md-h4">MF-1 — Plane Comparison</p><p>```</p><p>MF-1  MESH AND FEDERATION OCCUPY ADJACENT, NON-OVERLAPPING PLANES:</p><p>      MESH: intra-fabric. Operates within one logical fabric</p><p>      instance (ADR-0142 D-4), strictly BELOW the authority</p><p>      boundary and BELOW the trust boundary. Membership attaches</p><p>      per (Fabric Id, Node Id) to the fabric instance (ADR-0143</p><p>      D-3); trust relations exist between fabric instances only</p><p>      (ADR-0134; ADR-0143 D-7).</p><p>      FEDERATION: cross-boundary. Governed interaction among</p><p>      independent Authority Domains ACROSS an authority boundary</p><p>      via recorded instruments (FD-1), admitted only where the</p><p>      FED-4 engagement test is met (FD-3/AD-12-6-R1).</p><p>      SEAM CONFIRMATION (both sides): MD-3 (this work unit)</p><p>      supplies the no-crossing half — mesh doctrine governs</p><p>      wherever no authority boundary is crossed. FD-3 (:12:6)</p><p>      supplies the crossing half — federation doctrine governs</p><p>      wherever one is. The two doctrines are jointly exhaustive</p><p>      and mutually exclusive; neither intrudes on the other.</p><p>      CONSEQUENCE (MQ-3, MQ-5): the relationship requires NO new</p><p>      concept on either side. Federation was determined without</p><p>      mesh (:12:6); mesh is determined without federation</p><p>      concepts beyond the seam location (MD-3).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d3-federation-mesh-comparison.md</code> §1 &quot;Plane Comparison (MF-1 — answers MQ-6 first part)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-9 (&quot;Mesh and Federation are adjacent but non-overlapping planes.&quot;).</p><p class="md-heading md-h4">MF-2 — Participant Comparison</p><p>```</p><p>MF-2  PARTICIPANT MODELS ARE DIFFERENT IN KIND:</p><p>      MESH participants: nodes and participants holding membership</p><p>      standing (ADR-0143) — a standing-and-lifecycle model.</p><p>      Membership confers nothing (D-1/D-6); it is evidence of</p><p>      availability and lifecycle position, never permission.</p><p>      FEDERATION participants: Authority Domains ONLY (FP-1),</p><p>      admitted through the three-gate model — Instrument Gate,</p><p>      Alignment Gate, Evaluation Gate (FP-2) — with the Crossing</p><p>      Ledger and Never-Transfer Set adopted unchanged (FP-3) and</p><p>      participation implying nothing (FP-4/FP-5, fail-closed).</p><p>      NO CONVERSION PATH: no amount of membership standing</p><p>      aggregates into federation eligibility. Federation admission</p><p>      is an act of the participating Authority Domains via</p><p>      recorded instruments; mesh standing is not an input to any</p><p>      gate. ADR-0155 confirms meshes are implementation-class</p><p>      shapes, never participant classes.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d3-federation-mesh-comparison.md</code> §2 &quot;Participant Comparison (MF-2 — answers MQ-6 second part)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-10.</p><p class="md-heading md-h4">MF-3 — Registry Relationship</p><p>```</p><p>MF-3  REGISTRIES PARTICIPATE IN MESH AS ARTEFACTS, NEVER AS</p><p>      AUTHORITY SOURCES:</p><p>      A Registry is the governed meaning-plane surface of an</p><p>      Authority Domain (REG-1, :12:4); Registry Authority is an</p><p>      Exercise Point, not an Authority Source (AD-12-4-R3);</p><p>      registry architecture introduces NO NEW AUTHORITY SURFACE</p><p>      (REG-10).</p><p>      In the mesh plane, registry artefacts (holdings, entries,</p><p>      families) are exactly what MA-3&#39;s inventory classifies:</p><p>      records of state and capabilities subject to advertisement</p><p>      and discovery — participating as mesh-layer artefacts with</p><p>      nil authority. Mesh discovery may surface registry</p><p>      artefacts (ADR-0143 D-4 four-mode discovery); the surfacing</p><p>      confers nothing.</p><p>      IA-09 §3.3 (registry ownership authoritative for entry</p><p>      semantics) is PRESERVED UNCHANGED: the owning Authority</p><p>      Domain&#39;s registry governs meaning; the mesh plane neither</p><p>      interprets nor re-authorises it. Registry Federation</p><p>      remains a composed behaviour, not a mechanism (FE-2), and</p><p>      no distinct authority surface (AD-12-6-R2) — unchanged by</p><p>      mesh determination.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d3-federation-mesh-comparison.md</code> §3 &quot;Registry Relationship (MF-3 — answers MQ-6 third part)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-10.</p><p class="md-heading md-h4">MF-4 — The Crossing Ledger at the Mesh Layer</p><p>```</p><p>MF-4  NOTHING CROSSES VIA THE MESH.</p><p>      The mesh layer transfers: no authority (MD-2.9, ADR-0132</p><p>      D-8), no ownership, no trust (MD-2.5, ADR-0134), no</p><p>      acceptance, no visibility grant, no verdicts between mesh</p><p>      contexts (ADR-0132 D-8), no membership standing between</p><p>      estates (ADR-0143 D-3).</p><p>      Everything that crosses an authority boundary crosses under</p><p>      federation/exchange doctrine (:12:6) via recorded</p><p>      instruments with a Declaring Authority Domain (AD-12-5-R1).</p><p>      The mesh plane contains no instrument class and therefore</p><p>      no crossing capability.</p><p>      MQ-9 ANSWER: YES — mesh exists entirely without introducing</p><p>      authority transfer, ownership transfer or trust transfer;</p><p>      the Never-Transfer Set (AB-3) is trivially satisfied at the</p><p>      mesh layer because nothing is transferable there at all.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d3-federation-mesh-comparison.md</code> §4 &quot;The Crossing Ledger at the Mesh Layer (MF-4 — answers MQ-9)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-10.</p><p class="md-heading md-h3">4.4 Trust at the Mesh Layer (MT-1..MT-4)</p><p class="md-heading md-h4">MT-1 — No Trust Posture at the Mesh Layer; the Evidence Contract</p><p>```</p><p>MT-1  THE MESH LAYER HOLDS NO TRUST POSTURE.</p><p>      Trust relations exist between fabric instances only</p><p>      (ADR-0134; ADR-0143 D-7): there is no node-level trust</p><p>      relation, no mesh-level trust relation, and no mesh-held</p><p>      Trust Posture Record or Alignment Record (ADR-0142 D-6).</p><p>      Membership state cannot become a trust proxy (ADR-0143 D-7).</p><p>      The one-way contract (ADR-0143 D-7) is preserved verbatim:</p><p>      membership evidence MAY be consumed by governance as</p><p>      CANDIDATE EVIDENCE in a trust evaluation; the evaluation</p><p>      itself is performed by the competent governance authority;</p><p>      and the consumption never runs backwards — trust is never</p><p>      inferred INTO membership, and membership standing is never</p><p>      an output of trust.</p><p>      MQ-7 ANSWER: the relationship between Mesh and Trust is an</p><p>      EVIDENCE relationship, one-directional, from mesh-layer</p><p>      standing records to governance trust evaluation — never an</p><p>      authority or posture relationship.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d4-trust-and-mesh-analysis.md</code> §1 &quot;No Trust Posture at the Mesh Layer; the Evidence Contract (MT-1 — answers MQ-7)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11.</p><p class="md-heading md-h4">MT-2 — Trust-Object Mapping Applied at the Mesh Layer</p><p>```</p><p>MT-2  M-1..M-4 (AD-12-6-R3, BINDING) APPLIED:</p><p>      M-1 NAME THE PLANE: mesh-layer trust vocabulary belongs to</p><p>      Vocabulary A — the fabric-plane vocabulary of ADR-0134</p><p>      (fabric-to-fabric trust). &quot;Mesh trust&quot; is NOT estate</p><p>      vocabulary (MD-5(d)).</p><p>      M-2 NEVER MERGE: the fabric plane (Vocabulary A) and the</p><p>      governance plane (Alignment/trust-object vocabulary, :12:6)</p><p>      remain separate; no mesh-layer construct merges them.</p><p>      M-3 MAP BY TRUST OBJECT: the only trust objects at the mesh</p><p>      layer are fabric-instance trust relations and their</p><p>      candidate-evidence inputs (MT-1); membership standing,</p><p>      advertisement and lease indicators are EVIDENCE objects,</p><p>      never trust objects.</p><p>      M-4 PRESERVE VOCABULARY SEPARATION: where :12:7 records</p><p>      speak of trust near the mesh, they shall name the plane —</p><p>      &quot;fabric trust (Vocabulary A)&quot; or &quot;governance trust</p><p>      evaluation&quot; — never an unqualified &quot;mesh trust&quot;.</p><p>      EFFECT: the TR-6 resolution chain (:12:5 reclassification →</p><p>      :12:6 resolution via trust-object mapping) is completed at</p><p>      its final architectural plane. No new trust vocabulary is</p><p>      created; none is needed.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d4-trust-and-mesh-analysis.md</code> §2 &quot;Trust-Object Mapping Applied at the Mesh Layer (MT-2 — TR-6 chain completed at the mesh plane)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11 (&quot;The trust-object mapping is successfully applied to the mesh layer. No mesh-specific trust vocabulary is required.&quot;).</p><p class="md-heading md-h4">MT-3 — Cross-Mesh Behaviour</p><p>```</p><p>MT-3  CROSS-MESH REASSESSMENT ONLY — NEVER VERDICT IMPORT.</p><p>      Where multiple mesh contexts exist within one fabric</p><p>      instance (permitted; ADR-0142 D-4 — mesh semantics never</p><p>      fragment fabric identity), each mesh performs LOCAL</p><p>      event-driven reassessment of its own members (ADR-0132 D-8)</p><p>      and reaches its own outcomes; outcomes carry no authority</p><p>      (D-10). A mesh NEVER imports another mesh&#39;s verdicts (D-8)</p><p>      — there is no verdict-transfer channel, and none may be</p><p>      created at this plane.</p><p>      CONSEQUENCE: the mesh layer is structurally incapable of</p><p>      becoming a distributed authority — coordination without</p><p>      adjudication. This is the trust-side twin of MF-4&#39;s null</p><p>      crossing inventory.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d4-trust-and-mesh-analysis.md</code> §3 &quot;Cross-Mesh Behaviour (MT-3)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11.</p><p class="md-heading md-h4">MT-4 — Trust-Plane Authority-Axis Statement</p><p>```</p><p>MT-4  AUTHORITY-AXIS STATEMENT — TRUST DIMENSION OF THE MESH</p><p>      LAYER (DP-12-5-10, full form):</p><p>      (i)   WHERE AUTHORITY DOES NOT LIVE: not in mesh-layer</p><p>            standing, evidence or reassessment; not in &quot;mesh</p><p>            trust&quot; (no such object exists); not in cross-mesh</p><p>            observation.</p><p>      (ii)  WHERE AUTHORITY DOES LIVE: in the competent</p><p>            governance of Authority Domains (DT-2), which grants</p><p>            and aligns trust locally, non-transitively (FT-3),</p><p>            via recorded exercises (ADR-0141).</p><p>      (iii) WHAT AUTHORITY IS EXERCISED at the mesh layer over</p><p>            trust: NONE.</p><p>      (iv)  WHAT AUTHORITY IS PROHIBITED: trust granting,</p><p>            alignment, evaluation, import, aggregation, proxy</p><p>            formation and posture holding at the mesh plane.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d4-trust-and-mesh-analysis.md</code> §4 &quot;Trust-Plane Authority-Axis Statement (MT-4 — completes the DP-12-5-10 requirement for the trust dimension)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11.</p><p class="md-heading md-h3">4.5 Contradiction and Tension Dispositions (C-3, TR-1, TR-2)</p><p class="md-heading md-h4">C-3 — Authority Locus: RESOLVED-BY-PLANE-SEPARATION</p><p>```</p><p>C-3 DISPOSITION (RECOMMENDED): RESOLVED-BY-PLANE-SEPARATION.</p><p>    The recorded contradiction (IA-01 §1.1 &quot;Lattice is Record</p><p>    Authoritative&quot; vs IA-09 §1.4 &quot;Authority belongs to the</p><p>    Fabric… The Mesh remains authoritative&quot;) is resolved by MA-2:</p><ul class="md-list"><li>STATE PLANE: records authoritative for STATE (IA-01,</li></ul><p>      preserved; ADR-0141 AF-04 — records never confer authority).</p><ul class="md-list"><li>RESPONSIBILITY PLANE: &quot;mesh-authoritative&quot; = stewardship-</li></ul><p>      responsibility attribution (ADR-0142 D-2; ADR-0143 D-2),</p><p>      bound by MD-5(b) vocabulary discipline.</p><ul class="md-list"><li>AUTHORITY PLANE: Authority Domains alone (DT-2), unchanged.</li></ul><p>    Each claim is true on its own plane; neither is an</p><p>    authority-source claim; the separation rests on ratified</p><p>    doctrine and the six accepted :12:1..:12:6 determinations</p><p>    (not vocabulary convenience — AD-12-C-4 satisfied).</p><p>    EFFECT: C-3 was the LAST open true contradiction in the</p><p>    register (C-2 closed :12:2; C-4..C-10 closed :12:4..:12:6).</p><p>    On acceptance, C-1..C-11 are ALL CLOSED; C-12 (routed to</p><p>    :12:8) remains the register&#39;s only open entry.</p><p>    No determination in :12:7 violates DT-1, DT-2, DT-6, AA-1..</p><p>    AA-6, DM-1..DM-10, REG-10, CB-3 or FD-2 (commission §12</p><p>    compliance stated in d6 §7).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d5-contradiction-and-tension-disposition.md</code> §1 &quot;C-3 — Authority Locus (disposes commission ownership item)&quot; — determined by AUTHORITY-ECOS-F-12-7-REVIEW-01, AD-12-7-R1: &quot;C-3 RESOLVED-BY-PLANE-SEPARATION. The contradiction register entry is closed.&quot; (AD-12-7-R7 records C-3 CLOSED.)</p><p class="md-heading md-h4">TR-1 — Mesh Reduction Hypothesis: RESOLVED-NEGATIVE</p><p>```</p><p>TR-1 DISPOSITION (RECOMMENDED): RESOLVED-NEGATIVE — DISPROVEN.</p><p>    The refined hypothesis (AD-12-1-R2): &quot;Mesh is reducible to</p><p>    node concerns lifted across trust boundaries.&quot;</p><p>    DISPROOF, three independent grounds:</p><p>    (1) BOUNDARY MISLOCATION. Trust relations exist between</p><p>        fabric instances only (ADR-0134; ADR-0143 D-7); mesh is</p><p>        intra-fabric (MD-1). There IS no trust boundary inside a</p><p>        fabric instance for node concerns to be lifted across;</p><p>        the hypothesis&#39;s operative boundary does not exist at</p><p>        the mesh plane.</p><p>    (2) SUBJECT-MATTER MISLOCATION. The &quot;node concerns&quot; the</p><p>        hypothesis pointed at (sub-lattice nodehood) were</p><p>        determined NEGATIVE at :12:2 (AC-2; SL-2: no candidate</p><p>        satisfies the N-2 Node Test; Authority Domains remain</p><p>        the sole admitted topology nodes). There are no</p><p>        sub-lattice node concerns to lift.</p><p>    (3) INDEPENDENT DETERMINATION SUCCEEDED. MQ-2&#39;s question —</p><p>        what remains for mesh after federation is determined —</p><p>        is fully answered by MD-1/MD-3 and the MA/MF/MT estates</p><p>        WITHOUT the reduction hypothesis: intra-fabric standing,</p><p>        participation, locator processes, stewardship-responsibility</p><p>        movement and re-evaluation. Reduction is unnecessary as</p><p>        well as false.</p><p>    MQ-4 ANSWER: NO — mesh cannot exist entirely as node</p><p>    concerns lifted across trust boundaries.</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d5-contradiction-and-tension-disposition.md</code> §2 &quot;TR-1 — Mesh Reduction Hypothesis (disposes the AD-12-1-R2 refined hypothesis)&quot; — determined by AUTHORITY-ECOS-F-12-7-REVIEW-01, AD-12-7-R2: &quot;TR-1 RESOLVED-NEGATIVE. The mesh-reduction hypothesis is disproven.&quot;</p><p class="md-heading md-h4">TR-2 — Intra-Fabric Mesh Without Federation: RESOLVED</p><p>```</p><p>TR-2 DISPOSITION (RECOMMENDED): RESOLVED.</p><p>    The sharpened question (:12:6): the CONTENT boundary — what</p><p>    mesh IS when no authority boundary is crossed.</p><p>    ANSWERED BY MD-1/MD-2/MD-3: the mesh layer IS the intra-</p><p>    fabric operational coordination context — standing and</p><p>    lifecycle, participation and advertisement, locator</p><p>    processes, stewardship-responsibility movement, re-</p><p>    evaluation — none of it authority-bearing; MD-3 supplies the</p><p>    governing rule (mesh doctrine governs wherever no authority</p><p>    boundary is crossed; federation doctrine wherever one is).</p><p>    Joint exhaustiveness with FD-3 confirmed (MF-1); the seam is</p><p>    authority-axis-complete on both sides (MD-3(d), MF-1).</p><p>```</p><p><strong>Citation:</strong> <code>ECOS-F-12-7-d5-contradiction-and-tension-disposition.md</code> §3 &quot;TR-2 — Intra-Fabric Mesh Without Federation (disposes the sharpened open tension)&quot; — determined by AUTHORITY-ECOS-F-12-7-REVIEW-01, AD-12-7-R3: &quot;TR-2 RESOLVED. The content boundary between Mesh and Federation is now explicit.&quot;</p><p class="md-heading md-h2">5. Superseded Sources</p><p>No legacy file is overwritten, edited or superseded. This record maps legacy mesh doctrine into the convergence corpus by pointer; every legacy ADR below remains ratified and unmodified, and remains the authority for its own determinations. The F:12:7 deliverables are the accepted determination records consolidated here verbatim.</p><table class="md-table"><thead><tr><th>Legacy source</th><th>Relationship</th><th>Pointer</th></tr></thead><tbody><tr><td>ADR-0132 (Mesh Re-Evaluation and Contradiction Model, ratified)</td><td>Consumed as determination grounds — mesh re-evaluation doctrine confirmed at the mesh layer (MD-1(a), MD-2.8, MD-2.9, MA-3, MF-4, MT-3); not superseded, not modified</td><td><code>docs/adr/ADR-0132-mesh-re-evaluation-and-contradiction-model.md</code>; cited clauses D-1, D-4, D-8, D-10</td></tr><tr><td>ADR-0142 (Distributed Fabric Foundations, ratified)</td><td>Consumed as determination grounds — the ratified mesh definition D-4 is the foundation of MD-1; D-2/D-3/D-5/D-6, FF-B, AR-6 load-bearing throughout; not superseded, not modified</td><td><code>docs/adr/ADR-0142-distributed-fabric-foundations.md</code></td></tr><tr><td>ADR-0143 (Node and Mesh Membership Model, ratified)</td><td>Consumed as determination grounds — membership standing, seven-state lifecycle, discovery, one-way evidence contract (MD-1(a)/(b), MD-2.5/2.6, MA-3, MT-1); not superseded, not modified</td><td><code>docs/adr/ADR-0143-node-and-mesh-membership-model.md</code>; cited clauses D-1..D-4, D-6, D-7, D-11</td></tr><tr><td>ADR-0134 (Federation Trust and Governance Alignment Model, ratified)</td><td>Consumed as determination grounds — inter-fabric-only trust relations underpin MD-1(b), MD-2.5, MT-1, MT-2 (Vocabulary A); not superseded, not modified</td><td><code>docs/adr/ADR-0134-federation-trust-and-governance-alignment-model.md</code></td></tr><tr><td>ADR-0155 (Federation Architecture Model, ratified)</td><td>Consumed as determination grounds — meshes as implementation-class deployment shapes (MD-2.4, MF-2); federation test = authority-boundary crossing (MD-3(c)); not superseded, not modified</td><td><code>docs/adr/ADR-0155-federation-architecture-model.md</code></td></tr><tr><td>ADR-0124 (Governance Stewardship Model, ratified)</td><td>Consumed as authority-plane doctrine — role-based authority with identity-based attribution; the authority-class taxonomy the mesh layer is measured against (MA-1(ii)/(iii), MA-2 plane 3); not superseded, not modified</td><td><code>docs/adr/ADR-0124-governance-stewardship-model.md</code></td></tr><tr><td>ADR-0141 (Governance Framework Implementation Form, ratified)</td><td>Consumed as authority-plane doctrine — &quot;Records carry state. Records never confer authority&quot; (AF-04), load-bearing in MA-2 and MA-3; not superseded, not modified</td><td><code>docs/adr/ADR-0141-governance-framework-implementation-form.md</code></td></tr><tr><td>F:12:7 deliverables d1–d5 (paths under §3 Accepted Inputs)</td><td>Accepted determination records consolidated verbatim into §4 of this record; they remain the authoritative source record for their own text</td><td>ECOS-F-12-7-d1..d5 under <code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/</code></td></tr><tr><td>AUTHORITY-ECOS-F-12-7-REVIEW-01</td><td>The review act accepting the promoted estate; the acceptance of every determination in §4 rests on it and on nothing else</td><td><code>.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-7-REVIEW-01.md</code></td></tr><tr><td>IA-09 (implementation-architecture candidate)</td><td>Interpreted within F:12 scope by MD-5(b) and MA-2: §1.4/§4.2/N2/AC2 wordings read only as responsibility-plane attribution; §3.3 preserved unchanged (MF-3). IA-09 remains a candidate; nothing here ratifies it</td><td>Consumed per d1 §6, d2 §5, d3 §5</td></tr></tbody></table><p class="md-heading md-h2">6. Authority Axis</p><p>The four-part authority-axis statement for the mesh layer is MA-1 (quoted verbatim in §4.2), completed for the trust dimension by MT-4 (quoted verbatim in §4.4). The four explicit answers, verbatim from the promoted estate:</p><ul class="md-list"><li><strong>Where authority does not live:</strong> &quot;not at the mesh layer; not in membership standing, advertisement records, locator processes, lease indicators, stewardship responsibilities, re-evaluation triggers or re-evaluation outcomes; not in any mesh-shaped deployment (ADR-0155 implementation-class shapes); not in the fabric-as-coordination-context.&quot; (MA-1(i), <code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> §1)</li><li><strong>Where authority does live:</strong> &quot;in Authority Domains alone (DT-2, :12:1), role-based with identity-based attribution (ADR-0124), exercised as Recorded Exercises Of Ratified Authority (ADR-0141: &#39;Records carry state. Records never confer authority&#39;). This is unchanged by every determination in :12:7.&quot; (MA-1(ii), same source)</li><li><strong>What authority is exercised</strong> at the mesh layer: &quot;NONE. No ADR-0124 authority class is exercised by the mesh plane, by mesh-layer records, or by any mesh-layer capability (MD-1(c), MD-2.1/MD-2.2).&quot; (MA-1(iii), same source)</li><li><strong>What authority is prohibited</strong> at the mesh layer: &quot;every conferral, transfer, acceptance, gating and widening act; every escalation-destination, reviewer, approver or delegated-authority role (ADR-0142 D-5; ADR-0143 D-6); every trust-posture holding (ADR-0142 D-6; ADR-0134); every verdict import across mesh contexts (ADR-0132 D-8).&quot; (MA-1(iv), same source)</li></ul><p>In short, per the review act itself (RF-12-7-8): &quot;The mesh layer exercises no authority and introduces no authority source.&quot; Where authority does live is unchanged by every determination promoted here.</p><p class="md-heading md-h2">7. Non-Responsibilities</p><p>Verbatim from the promoted estate, the mesh layer is determined NOT to be (MD-2, <code>ECOS-F-12-7-d1-mesh-definition.md</code> §2; accepted RF-12-7-4):</p><ul class="md-list"><li>NOT an authority; NOT an authority surface (MD-2.1, MD-2.2).</li><li>NOT an Authority Domain and NOT a topology node (authority-boundary sense) (MD-2.3).</li><li>NOT a federation participant (MD-2.4).</li><li>NOT a trust surface and NOT a trust scope; holds no Trust Posture Record and no Alignment Record; membership state cannot become a trust proxy (MD-2.5; MT-1).</li><li>NOT a membership scope (MD-2.6).</li><li>NOT a fabric class (MD-2.7).</li><li>NOT governance, NOT conflict resolution, NOT acceptance, NOT visibility, NOT understanding, NOT analytics, NOT ranking input (MD-2.8).</li><li>NOT a transfer mechanism (MD-2.9; MF-4: &quot;NOTHING CROSSES VIA THE MESH&quot;).</li><li>NOT a new first-class architectural construct (MD-2.10; MD-4: &quot;MESH IS NOT ELEVATED&quot;).</li><li>NOT a deployment doctrine (MD-2.11).</li></ul><p>This record itself additionally: introduces no new authority surface, no new record class, no new participant class, no new trust vocabulary (&quot;No mesh-specific trust vocabulary is required&quot;, RF-12-7-11), no new doctrine, and does not elevate the mesh (MD-4). It does not modify any legacy ADR.</p><p class="md-heading md-h2">8. Successor Direction</p><p>Quoted verbatim from the accepting review act (<code>AUTHORITY-ECOS-F-12-7-REVIEW-01.md</code>):</p><ul class="md-list"><li>SD-12-7-R1: &quot;The next eligible Authority activity shall be: AUTHORITY-ECOS-F-12-8-COMMISSION-01.&quot;</li><li>SD-12-7-R2: &quot;Lattice 1.0 Completeness and Terminal-State Determination shall explicitly consume: C-12, F12-RFC-REG-01, TR-10 residual, Deferred Concern Inventory, F10-OQ3, F10-OQ1, F10-OQ8, DF-C.&quot;</li><li>SD-12-7-R3: &quot;No further architectural determination work units remain after :12:8.&quot;</li></ul><p>Quoted verbatim from d5 (<code>ECOS-F-12-7-d5-contradiction-and-tension-disposition.md</code> §4), the TR-10 residual routing this record inherits as context: &quot;What remains of TR-10 is NOT architectural: it is the GOV-owned mechanics of assignments, mandates and authorisation instruments (AUTH-HOLD-01; TEN-03 governance workstream). TR-10&#39;s architectural component is determined; the tension itself REMAINS OPEN, routed to GOV&quot; (MA-4, <code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> §4); and AD-12-7-R4 of the review act: &quot;The positive-authority-attribution problem is resolved at the architectural layer. The remaining residual is: Governance Mechanisms / Assignments / Mandates / Authorisation Instruments. Route remains: GOV.&quot;</p><p>Successor consumers of this record: the remaining convergence ADRs of the Architecture Convergence programme (ADR-0145..ADR-0150, per AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 AD-NR-2), and any successor completeness or terminal-state determination that consumes the mesh/federation seam doctrine.</p><p class="md-heading md-h2">9. Acceptance Criteria Self-Check</p><p>Mirrors the acceptance criteria of AUTHORITY-ADR-CONVERGENCE-01 for CONV-05:</p><table class="md-table"><thead><tr><th>AC</th><th>Criterion</th><th>Result</th><th>Evidence</th></tr></thead><tbody><tr><td>AC-CONV-05-1</td><td>Mesh definition promoted</td><td>Satisfied</td><td>MD-1, MD-2 and MD-5 promoted verbatim in §4.1 from <code>ECOS-F-12-7-d1-mesh-definition.md</code> §1, §2, §5; acceptance RF-12-7-3, RF-12-7-4 (MD-5 at estate level AD-12-7-R11/R12)</td></tr><tr><td>AC-CONV-05-2</td><td>Mesh authority posture promoted</td><td>Satisfied</td><td>MA-1..MA-4 promoted verbatim in §4.2 from <code>ECOS-F-12-7-d2-mesh-authority-analysis.md</code> §1–§4, including the three-plane separation (MA-2); acceptance RF-12-7-7, RF-12-7-8</td></tr><tr><td>AC-CONV-05-3</td><td>Mesh/federation seam promoted</td><td>Satisfied</td><td>MD-3 (§4.1) and MF-1..MF-4 (§4.3) promoted verbatim; the seam rule recorded verbatim by the review act at RF-12-7-5; acceptance RF-12-7-5, RF-12-7-9, RF-12-7-10</td></tr><tr><td>AC-CONV-05-4</td><td>C-3 resolution captured</td><td>Satisfied</td><td>C-3 disposition RESOLVED-BY-PLANE-SEPARATION captured verbatim in §4.5 from <code>ECOS-F-12-7-d5-contradiction-and-tension-disposition.md</code> §1, with MA-2 in §4.2; determination AD-12-7-R1, closure AD-12-7-R7</td></tr><tr><td>AC-CONV-05-5</td><td>TR-1 disposition captured</td><td>Satisfied</td><td>TR-1 RESOLVED-NEGATIVE (disproven, three grounds) captured verbatim in §4.5 from d5 §2; determination AD-12-7-R2</td></tr><tr><td>AC-CONV-05-6</td><td>TR-2 disposition captured</td><td>Satisfied</td><td>TR-2 RESOLVED captured verbatim in §4.5 from d5 §3; determination AD-12-7-R3</td></tr><tr><td>AC-CONV-05-7</td><td>No new doctrine introduced</td><td>Satisfied</td><td>Every promoted determination in §4 is the verbatim text of the cited F:12:7 deliverable section (source line wrapping preserved) or a verbatim quote-with-citation from the review act (§2, §6, §8); no new doctrine, terminology, architecture, authority surface or construct appears in this record; all cited legacy ADRs remain unmodified per §5</td></tr></tbody></table><p>All seven acceptance criteria: <strong>Satisfied.</strong></p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> CONV-05</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> Mesh Architecture and the Federation Seam</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Status: Ratified — AUTHORITY-ADR-CONVERGENCE-REVIEW-01 (AD-CONV-8, 2026-12-02); published under AUTHORITY-ADR-CONVERGENCE-01 (convergence publication)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Ratification: AUTHORITY-ADR-CONVERGENCE-REVIEW-01 — RATIFIED (2026-12-02)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>  Date: 2026-12-02</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>  Category: Architecture Convergence Doctrine — Mesh and the Federation Seam</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a>  Depends On: ADR-0145 (Authority-Boundary Topology of Lattice 1.0 — convergence predecessor); ADR-0148 (Collaboration and Federation Across Authority Boundaries — convergence predecessor); ADR-0124 (Governance Stewardship Model); ADR-0132 (Mesh Re-Evaluation and Contradiction Model); ADR-0134 (Federation Trust and Governance Alignment Model); ADR-0141 (Governance Framework Implementation Form); ADR-0142 (Distributed Fabric Foundations); ADR-0143 (Node and Mesh Membership Model); ADR-0155 (Federation Architecture Model)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>  Blocks: None</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a>  Commission: AUTHORITY-ADR-CONVERGENCE-01</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a>  Numbering: ADR-0149 reserved by AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 (AD-NR-2)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> **Provenance:**</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a>   Origin: authority-act (ECOS — ECOS-ecosystem-expansion)</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>   Source Refs:</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     - AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 (ECOS Programme Authority, 2026-12-02) — reserves ADR-0145..ADR-0150 (AD-NR-2); maps ADR-0149 = CONV-05 Mesh Architecture and the Federation Seam</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     - AUTHORITY-ADR-CONVERGENCE-01 (ECOS Programme Authority, 2026-12-02) — commissions this ADR with acceptance criteria AC-CONV-05-1..7</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-7-REVIEW-01.md` — the review act accepting the promoted estate (RF-12-7-3..RF-12-7-11; AD-12-7-R1..R3; estate acceptance AD-12-7-R11; tranche completion AD-12-7-R12)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d1-mesh-definition.md` — source of MD-1..MD-5</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d2-mesh-authority-analysis.md` — source of MA-1..MA-4</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d3-federation-mesh-comparison.md` — source of MF-1..MF-4</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d4-trust-and-mesh-analysis.md` — source of MT-1..MT-4</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>     - `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-7-d5-contradiction-and-tension-disposition.md` — source of the C-3, TR-1 and TR-2 dispositions</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ---</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ## 1. Purpose</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> This record is a convergence publication: it promotes the accepted mesh determinations of ECOS-F:12:7 (Mesh Determination), work unit ECOS-F:12:7 of tranche ECOS-F:12, into the promoted ADR corpus as ADR-0149 (CONV-05). It introduces no new doctrine, terminology, architecture, authority surface or construct. Every determination below is either the verbatim text of the accepted F:12:7 deliverables or a short quote-with-citation from them.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> The record exists so that the mesh architecture of Lattice 1.0 — the operational coordination context of a single logical fabric instance, existing below both the authority boundary and the trust boundary and exercising no authority — and the mesh/federation seam are available in the promoted corpus, mapped against the legacy mesh doctrine (ADR-0132, ADR-0142, ADR-0143), without modification or supersession of any legacy file.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ## 2. Authority Basis</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> - **Commission:** AUTHORITY-ADR-CONVERGENCE-01 (ECOS Programme Authority, 2026-12-02) — commissions the convergence ADRs ADR-0145..ADR-0150, including CONV-05, with acceptance criteria AC-CONV-05-1..7.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> - **Numbering reservation:** AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 (ECOS Programme Authority, 2026-12-02) — AD-NR-2 reserves ADR-0145..ADR-0150 for the Architecture Convergence programme and maps ADR-0149 = CONV-05 Mesh Architecture and the Federation Seam.</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> - **Accepting review act:** AUTHORITY-ECOS-F-12-7-REVIEW-01 (`.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-7-REVIEW-01.md`), Effect: EFFECTUAL UPON ISSUE. It records AC-12-7-1..AC-12-7-10 SATISFIED (RF-12-7-1), accepts MD-1..MD-4 (RF-12-7-3..RF-12-7-6), MA-2 (RF-12-7-7), MA-1/MA-3/MA-4 (RF-12-7-8), MF-1 (RF-12-7-9), MF-2/MF-3/MF-4 (RF-12-7-10), MT-1..MT-4 (RF-12-7-11), determines C-3 RESOLVED-BY-PLANE-SEPARATION (AD-12-7-R1), TR-1 RESOLVED-NEGATIVE (AD-12-7-R2), TR-2 RESOLVED (AD-12-7-R3), and accepts the whole Mesh determination estate (AD-12-7-R11) with ECOS-F:12:7 COMPLETE ACCEPTED (AD-12-7-R12).</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> - **Tranche state:** ECOS-F:12 is CLOSED; work units ECOS-F:12:1..ECOS-F:12:8 are all COMPLETE and ACCEPTED.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> ## 3. Accepted Inputs</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> The promoted estate accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, all under base path `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/`:</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - `ECOS-F-12-7-d1-mesh-definition.md` — MD-1..MD-5</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - `ECOS-F-12-7-d2-mesh-authority-analysis.md` — MA-1..MA-4</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - `ECOS-F-12-7-d3-federation-mesh-comparison.md` — MF-1..MF-4</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - `ECOS-F-12-7-d4-trust-and-mesh-analysis.md` — MT-1..MT-4</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> - `ECOS-F-12-7-d5-contradiction-and-tension-disposition.md` — dispositions C-3, TR-1, TR-2 (among others)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - `AUTHORITY-ECOS-F-12-7-REVIEW-01.md` — the accepting review act</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> Legacy ratified doctrine consumed as determination grounds (unchanged, cited by the deliverables): ADR-0124, ADR-0132, ADR-0134, ADR-0141, ADR-0142, ADR-0143, ADR-0155; the :12:6 accepted estate (FD-1..FD-4, FP-1..FP-5, FE-1..FE-4); IA-09 (implementation-architecture candidate, consumed as review subject); F:10 distributed-fabric-model (candidate-grade, corroboration only).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ## 4. Promoted Determinations</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> Each determination below is the verbatim text of the cited deliverable section (reproduced without alteration, including the source record&#39;s line wrapping). No wording has been added, removed or paraphrased.</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> ### 4.1 Mesh Definition (MD-1..MD-5)</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> #### MD-1 — What Mesh Is</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ```</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> MD-1  MESH is the OPERATIONAL COORDINATION CONTEXT of a single</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>       logical fabric instance: the intra-fabric plane within which</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>       membership standing (ADR-0143), participation and capability</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>       advertisement (ADR-0142 FF-B), mesh discovery (ADR-0143 D-4),</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>       stewardship responsibility (ADR-0143 D-2: &quot;Responsibilities</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>       belong to the mesh&quot;) and mesh re-evaluation (ADR-0132)</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>       operate — strictly BELOW the authority boundary and BELOW the</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>       trust boundary, exercising NO authority of any class.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>       Determination grounds:</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>       (a) RATIFIED DEFINITION. ADR-0142 D-4 (ratified): &quot;The mesh</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>           is the operational coordination context within which</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>           nodes participate and responsibilities are exercised.&quot;</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>           Mesh semantics &quot;never fragment fabric identity&quot; — there</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>           is one logical Knowledge Fabric regardless of how many</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>           mesh contexts a deployment defines.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>       (b) INTRA-FABRIC BOUNDING. Membership attaches per</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>           (Fabric Id, Node Id) to the fabric instance, never per</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>           mesh (ADR-0143 D-3; AR-8 rejected per-mesh membership).</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>           Trust relations exist between fabric instances only</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>           (ADR-0134; ADR-0143 D-7): there is no node-level or</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>           mesh-level trust relation. The mesh plane therefore sits</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>           below both boundaries that federation (:12:6) governs.</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>       (c) NIL AUTHORITY. Every ratified mesh-layer construct</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>           carries an explicit non-conferral discipline:</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>           membership confers nothing (ADR-0143 D-1/D-6);</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>           discovery confers nothing (ADR-0143 D-4: &quot;It finds; it</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>           does not admit, authorise, trust or place&quot;); the fabric</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>           routes and never decides (ADR-0142 D-3); re-evaluation</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>           outcomes carry no authority (ADR-0132 D-10). The mesh</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>           exercises no ADR-0124 authority class and holds no</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>           instrument.</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>       (d) WHAT REMAINS FOR MESH AFTER FEDERATION (MQ-2). With</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>           federation determined (:12:6) as the governed</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>           interaction ACROSS authority boundaries, the mesh layer</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>           retains exactly the intra-fabric coordination</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>           responsibility: standing and lifecycle, participation</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>           and advertisement, locator processes, movement of</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>           mesh-owned responsibilities between nodes, and event-</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>           driven reassessment. None of it is authority-bearing.</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ```</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> **Citation:** `ECOS-F-12-7-d1-mesh-definition.md` §1 &quot;What Mesh Is (MD-1 — answers MQ-1, MQ-2)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-3.</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> </span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> #### MD-2 — What Mesh Is Not</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> </span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> ```</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> MD-2  MESH IS NOT — ratified and adopted negations:</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> </span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>       MD-2.1  NOT an authority. The mesh exercises no ADR-0124</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>               authority class, holds no instrument, is never an</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>               escalation destination, reviewer, approver or</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>               delegated authority (ADR-0142 D-5; ADR-0143 D-6).</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>       MD-2.2  NOT an authority surface (MQ-3: NO). No mesh-layer</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>               record, state, event or capability grants, gates or</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>               widens anything (ADR-0142 D-3/D-6; ADR-0143 D-3/D-7).</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>       MD-2.3  NOT an Authority Domain and NOT a topology node</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>               (authority-boundary sense). DT-2 admits only</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>               Authority Domains as nodes (:12:1); the mesh is a</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>               coordination context within one fabric instance.</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>       MD-2.4  NOT a federation participant (MQ-6). FP-1 admits</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>               Authority Domains only; meshes are implementation-</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>               class deployment shapes (ADR-0155: &quot;hub, mesh, bridge</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>               and proxy are implementation-class shapes&quot;).</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>       MD-2.5  NOT a trust surface and NOT a trust scope (MQ-7).</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>               Trust is inter-fabric (ADR-0134); the mesh holds no</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>               Trust Posture Record and no Alignment Record</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>               (ADR-0142 D-6); membership state cannot become a</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>               trust proxy (ADR-0143 D-7).</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>       MD-2.6  NOT a membership scope. Membership attaches per</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>               (Fabric Id, Node Id), never per mesh (ADR-0143 D-3,</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>               AR-8).</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>       MD-2.7  NOT a fabric class. &quot;Mesh as a distinct fabric</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>               class&quot; is a rejected alternative (ADR-0142 AR-6):</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>               treating meshes as separate fabrics would fragment</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>               the single-logical-fabric doctrine and multiply</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>               per-fabric trust surfaces without authority.</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>       MD-2.8  NOT governance, NOT conflict resolution, NOT</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>               acceptance, NOT visibility, NOT understanding, NOT</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>               analytics, NOT ranking input (ADR-0132 Determination</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>               1 seven negations; ADR-0143 D-6).</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>       MD-2.9  NOT a transfer mechanism (MQ-9: YES — mesh exists</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>               without introducing authority transfer, ownership</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>               transfer or trust transfer). &quot;No outcome transfers,</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>               inherits or federates authority, trust or acceptance&quot;</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>               (ADR-0132 D-8); membership standing in one estate</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>               &quot;confers nothing in another estate&quot; (ADR-0143 D-3).</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>       MD-2.10 NOT a new first-class architectural construct</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>               (MQ-12: NO — see MD-4).</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>       MD-2.11 NOT a deployment doctrine. Intra-fabric mechanics</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>               (lease timers, discovery wiring, placement policy,</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>               re-evaluation deployment) are implementation or</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>               deferred-policy concerns (ADR-0142 D-10; ADR-0143</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>               D-10; F10-OQ3 Deferred/Unassigned).</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> ```</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> **Citation:** `ECOS-F-12-7-d1-mesh-definition.md` §2 &quot;What Mesh Is Not (MD-2 — answers MQ-3, MQ-5, MQ-9, MQ-11, MQ-12 partially)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-4 (which records: &quot;Mesh is not: An Authority Domain / A Trust Surface / A Federation Participant / An Authority Surface / A Topology Node&quot;).</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> #### MD-3 — The Mesh-Scope Boundary (the Mesh/Federation Seam)</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> ```</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> MD-3  THE MESH-SCOPE BOUNDARY (the FED-4 mirror):</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>       Mesh doctrine applies WITHIN a fabric instance, wherever NO</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>       authority boundary is crossed. Where an authority boundary</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>       IS crossed, federation doctrine governs (FD-1..FP-5, :12:6</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>       accepted) and mesh doctrine does not extend.</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> </span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>       Determination grounds:</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> </span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>       (a) FD-3 (:12:6, accepted via AD-12-6-R1): federation</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>           applies only when an Authority Boundary is crossed;</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>           where no boundary is crossed, federation doctrine does</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>           not apply. MD-3 supplies the complementary half: what</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>           DOES govern the no-crossing case — the mesh layer.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>       (b) TR-2&#39;s recorded open question was &quot;the CONTENT boundary</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>           (what mesh is when no boundary is crossed)&quot;. MD-1/MD-2/</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>           MD-3 answer it: the mesh layer is the intra-fabric</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>           coordination doctrine — standing, participation,</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>           locator processes, stewardship responsibility movement</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>           and re-evaluation — none of it authority-bearing.</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>       (c) ESTATE CONFIRMATION. ADR-0143&#39;s advertisement ∧</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>           availability membership mechanics operate below any</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>           authority-boundary crossing; ADR-0155&#39;s federation test</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>           is authority-boundary crossing, not mesh shape. Both</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>           were recorded as TR-2 evidence; both are consumed and</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>           ratified here as determination grounds.</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>       (d) TR-10 authority-axis consequence: the boundary is</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>           itself an authority statement — NO authority exists on</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>           either side of the mesh/federation seam: the mesh side</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>           exercises none (MD-1); the federation side exercises</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>           only the declaring Authority Domain&#39;s own authority</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>           (AD-12-6-R1 estate, FP-2/FP-3).</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> ```</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> </span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> **Citation:** `ECOS-F-12-7-d1-mesh-definition.md` §3 &quot;The Mesh-Scope Boundary (MD-3 — answers MQ-2, MQ-6; completes TR-2)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-5 (which records the seam rule verbatim: &quot;No authority boundary crossed → Mesh doctrine applies. Authority boundary crossed → Federation doctrine applies.&quot;).</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> #### MD-4 — First-Class Construct Determination (Non-Elevation)</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> ```</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> MD-4  MESH IS NOT ELEVATED. The DP-12-5-7 elevation test is run</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>       explicitly and fails on all three questions:</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> </span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>       (1) Why does the existing composition fail? It does not.</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>           The ratified DF cluster already provides every mesh-layer</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>           construct the estate requires: fabric identity and the</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>           coordination-context boundary (ADR-0142 D-4), membership</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>           standing and the seven-state lifecycle (ADR-0143),</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>           capability advertisement (ADR-0142 FF-B), mesh discovery</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>           (ADR-0143 D-4), re-evaluation with its closed trigger</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>           and outcome sets (ADR-0132).</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>       (2) What new capability would elevation add? None. Every</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>           mesh-layer behaviour is already determined at</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>           behaviour/architecture grade; elevation would add only</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>           a name.</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> </span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>       (3) What contradiction becomes impossible to resolve</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>           without elevation? None. C-3 resolves by plane</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>           separation (MA-2), not by creating a mesh construct;</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a>           TR-1 resolves by disproving reduction; TR-2 resolves by</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a>           the MD-3 boundary.</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> </span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>       CONSEQUENCE. &quot;Mesh&quot; is determined as a DESIGNATION over</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>       ratified constructs — the name of the intra-fabric</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>       coordination context (ADR-0142 D-4) — not a new primitive,</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>       not a record class, not a participant class, not an</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>       authority surface. This parallels the Addressable Knowledge</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>       Space posture (:12:3 AKS-2, :12:5 AD-12-5-R2): exists as a</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>       composition; elevation rejected.</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> ```</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> </span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> **Citation:** `ECOS-F-12-7-d1-mesh-definition.md` §4 &quot;First-Class Construct Determination (MD-4 — answers MQ-12)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-6 (which records: &quot;The elevation test is satisfied and failed. Mesh is not elevated into a first-class architectural construct.&quot;).</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> #### MD-5 — Vocabulary Disposition</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> </span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> ```</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> MD-5  TERMINOLOGY DISCIPLINE FOR ALL F:12 RECORDS FROM :12:7</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>       ONWARD:</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> </span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>       (a) &quot;Mesh&quot; shall be used only in the MD-1 sense (the</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>           intra-fabric operational coordination context). Mesh as</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>           deployment shape remains implementation-class vocabulary</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>           (ADR-0155) and shall be marked as such when used.</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> </span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>       (b) &quot;Mesh-authoritative&quot; and &quot;Authority belongs to the</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>           Fabric / The Mesh remains authoritative&quot; (IA-09 §1.4;</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a>           F:10.3) shall be written or read ONLY as stewardship-</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>           responsibility attribution within the fabric plane (MA-2)</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>           — never as authority-class conferral. Where the un-</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>           qualified wording must be quoted, it shall be annotated:</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>           &quot;mesh-authoritative (responsibility plane — MA-2)&quot;.</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> </span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a>       (c) The bare word &quot;topology&quot; remains governed by Annex D v2</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>           (authority-boundary sense unless qualified); TD-7R</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a>           Sub-Lattice discipline continues to apply.</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> </span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>       (d) &quot;Mesh trust&quot; is not estate vocabulary: trust objects at</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a>           the mesh layer belong to Vocabulary A (fabric-plane,</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>           ADR-0134) under the trust-object mapping M-1..M-4 (MT-2).</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> ```</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> </span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> **Citation:** `ECOS-F-12-7-d1-mesh-definition.md` §5 &quot;Vocabulary Disposition (MD-5 — Annex D v2 discipline)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01 at estate level: &quot;The Mesh determination estate is accepted&quot; (AD-12-7-R11; AD-12-7-R12 records ECOS-F:12:7 COMPLETE ACCEPTED). MD-5 is not named by an individual RF item in the review act.</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> </span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> ### 4.2 Mesh Authority Posture (MA-1..MA-4)</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> </span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> #### MA-1 — The Four-Part Authority-Axis Statement for the Mesh Layer</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> </span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> ```</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> MA-1  AUTHORITY-AXIS STATEMENT — MESH LAYER (DP-12-5-10, full form):</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> </span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>       (i)   WHERE AUTHORITY DOES NOT LIVE: not at the mesh layer;</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>             not in membership standing, advertisement records,</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>             locator processes, lease indicators, stewardship</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>             responsibilities, re-evaluation triggers or re-</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>             evaluation outcomes; not in any mesh-shaped deployment</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>             (ADR-0155 implementation-class shapes); not in the</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>             fabric-as-coordination-context.</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> </span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>       (ii)  WHERE AUTHORITY DOES LIVE: in Authority Domains alone</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>             (DT-2, :12:1), role-based with identity-based</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>             attribution (ADR-0124), exercised as Recorded</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>             Exercises Of Ratified Authority (ADR-0141: &quot;Records</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>             carry state. Records never confer authority&quot;). This is</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a>             unchanged by every determination in :12:7.</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> </span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>       (iii) WHAT AUTHORITY IS EXERCISED at the mesh layer: NONE.</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a>             No ADR-0124 authority class is exercised by the mesh</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>             plane, by mesh-layer records, or by any mesh-layer</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>             capability (MD-1(c), MD-2.1/MD-2.2).</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> </span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>       (iv)  WHAT AUTHORITY IS PROHIBITED at the mesh layer:</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>             every conferral, transfer, acceptance, gating and</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>             widening act; every escalation-destination, reviewer,</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>             approver or delegated-authority role (ADR-0142 D-5;</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a>             ADR-0143 D-6); every trust-posture holding (ADR-0142</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a>             D-6; ADR-0134); every verdict import across mesh</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a>             contexts (ADR-0132 D-8).</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> ```</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> **Citation:** `ECOS-F-12-7-d2-mesh-authority-analysis.md` §1 &quot;The Four-Part Authority-Axis Statement for the Mesh Layer (MA-1 — answers MQ-8, MQ-10, MQ-11)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-8.</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> #### MA-2 — C-3: The Three-Plane Separation</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> </span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> ```</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> MA-2  C-3 (AUTHORITY LOCUS) IS RESOLVED BY THREE-PLANE SEPARATION.</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> </span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a>       The recorded contradiction (:12:0-d1): IA-01 §1.1 &quot;Lattice is</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a>       Record Authoritative&quot; versus IA-09 §1.4 &quot;Authority belongs to</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a>       the Fabric… The Mesh remains authoritative&quot;. T-1 assessed it a</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a>       true contradiction; T-3 assessed an authority-layer secondary.</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> </span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a>       The determination: the two claims are TRUE ON DIFFERENT</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a>       PLANES, and neither is an authority-source claim:</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> </span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a>       PLANE 1 — STATE PLANE. IA-01&#39;s &quot;Record Authoritative&quot; is</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a>       authoritative for STATE: records are the authoritative carrier</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a>       of what is the case. Ratified doctrine supports exactly this:</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>       &quot;Records carry state. Records never confer authority&quot;</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>       (ADR-0141 AF-04). The state-plane claim makes no conferral.</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> </span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>       PLANE 2 — RESPONSIBILITY PLANE. IA-09 §1.4 and F:10.3&#39;s</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>       &quot;Authority belongs to the Fabric / The Mesh remains</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a>       authoritative&quot; are stewardship-RESPONSIBILITY attribution</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a>       within the fabric plane: the ratified form is ADR-0142 D-2</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a>       (the fabric &quot;assumes responsibility for stewardship and</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a>       evaluation&quot; from admission onward) and ADR-0143 D-2</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a>       (&quot;Responsibilities belong to the mesh&quot;). Responsibility is a</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a>       duty to perform coordination work — it is not an ADR-0124</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a>       authority class, holds no instrument, and confers nothing.</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> </span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>       PLANE 3 — AUTHORITY PLANE. Authority lives in Authority</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a>       Domains alone (DT-2), role-based with identity-based</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>       attribution (ADR-0124), exercised as recorded exercises of</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>       ratified authority (ADR-0141). Six accepted determinations</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>       (:12:1..:12:6) each fixed a plane where authority does NOT</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>       live; none relocated it.</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> </span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>       WHY THIS IS NOT VOCABULARY-ONLY (AD-12-C-4 test): the</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a>       separation rests on ratified negative doctrine (ADR-0142 D-2/</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a>       D-3, ADR-0143 D-1/D-2/D-6, ADR-0132 Determination 1 and D-10,</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a>       ADR-0141 AF-04) and on the six accepted :12:1..:12:6</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>       determinations fixing where authority lives. It is a binding</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a>       interpretation of IA-09 within F:12 scope: within the</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a>       programme, §1.4/§4.2/N2/AC2 wordings shall be read only as</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a>       responsibility-plane attribution (MD-5(b)).</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> </span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>       DOCTRINE SAFETY: no determination here violates DT-1, DT-2,</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>       DT-6, AA-1..AA-6, DM-1..DM-10, REG-10, CB-3 or FD-2. The</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>       authority plane is untouched; the state plane is preserved</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>       unchanged; the responsibility plane is named for what it</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>       already was in ratified doctrine.</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> ```</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> </span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> **Citation:** `ECOS-F-12-7-d2-mesh-authority-analysis.md` §2 &quot;C-3 — The Three-Plane Separation (MA-2 — answers MQ-8 fully; disposes the Authority Locus contradiction)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-7.</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> #### MA-3 — What the Mesh Layer Holds</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> ```</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> MA-3  COMPLETE INVENTORY OF MESH-LAYER HOLDINGS — all</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>       behaviour/standing grade, NONE authority-bearing:</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> </span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>       FF-C membership records and the seven-state lifecycle</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>       (ADR-0143) — standing evidence, confers nothing (D-1/D-6).</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a>       Participation and capability advertisement (ADR-0142 FF-B) —</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a>       availability declaration, not authorisation (D-4).</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a>       Mesh discovery, four modes (ADR-0143 D-4) — &quot;It finds; it</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>       does not admit, authorise, trust or place.&quot;</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a>       Lease indicators — liveness evidence, not permission.</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>       Stewardship responsibilities (ADR-0143 D-2) — duties of</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>       coordination; stewardship ≠ authority (MA-2 plane 2).</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a>       Re-evaluation triggers and outcomes (ADR-0132 D-4/D-10) —</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a>       closed sets; &quot;Outcomes carry no authority.&quot;</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a>       Event-driven reassessment (ADR-0132 D-8) — local evaluation</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a>       only; never verdict import.</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> </span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a>       Each holding is a record of state or a duty to act. Under</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a>       ADR-0141 AF-04 none can confer authority; under MA-1 none</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>       exercises it.</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> ```</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> </span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> **Citation:** `ECOS-F-12-7-d2-mesh-authority-analysis.md` §3 &quot;What the Mesh Layer Holds (MA-3 — completes MA-1)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-8.</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> </span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> #### MA-4 — TR-10 at the Mesh Layer</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> </span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> ```</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> MA-4  POSITIVE-AUTHORITY-ATTRIBUTION INVENTORY — MESH LAYER</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a>       COMPONENT DETERMINED; TR-10 MESH-LAYER COMPONENT CLOSED.</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> </span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a>       :12:1..:12:6 each produced a plane-by-plane positive</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>       statement of where authority lives and what it is exercised</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>       by. :12:7 completes the final architectural plane:</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> </span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a>       At the mesh layer, the positive attribution is EMPTY BY</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>       DETERMINATION: no authority is exercised (MA-1(iii)), no</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>       authority-bearing record exists (MA-3), and the only</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>       positive language in the estate (&quot;Authority belongs to the</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a>       Fabric&quot;, IA-09 §1.4) is determined to be responsibility-</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>       plane attribution (MA-2), never authority-class conferral.</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> </span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>       CONSEQUENCE FOR TR-10: the gap is now closed AT EVERY</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>       ARCHITECTURAL PLANE of Lattice 1.0 — topology (:12:1),</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>       sub-lattice/posture (:12:2), addressing/discovery (:12:3),</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a>       registry (:12:4), collaboration/cross-estate (:12:5),</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a>       federation (:12:6), mesh (:12:7). What remains of TR-10 is</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a>       NOT architectural: it is the GOV-owned mechanics of</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a>       assignments, mandates and authorisation instruments</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a>       (AUTH-HOLD-01; TEN-03 governance workstream). TR-10&#39;s</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a>       architectural component is determined; the tension itself</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a>       REMAINS OPEN, routed to GOV (see d5).</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> ```</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> </span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> **Citation:** `ECOS-F-12-7-d2-mesh-authority-analysis.md` §4 &quot;TR-10 at the Mesh Layer (MA-4 — the final F:12 plane of the positive-attribution inventory)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-8.</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> </span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> ### 4.3 The Federation Seam (MF-1..MF-4)</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> </span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> #### MF-1 — Plane Comparison</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> </span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> ```</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> MF-1  MESH AND FEDERATION OCCUPY ADJACENT, NON-OVERLAPPING PLANES:</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> </span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>       MESH: intra-fabric. Operates within one logical fabric</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>       instance (ADR-0142 D-4), strictly BELOW the authority</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a>       boundary and BELOW the trust boundary. Membership attaches</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a>       per (Fabric Id, Node Id) to the fabric instance (ADR-0143</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a>       D-3); trust relations exist between fabric instances only</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>       (ADR-0134; ADR-0143 D-7).</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> </span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>       FEDERATION: cross-boundary. Governed interaction among</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a>       independent Authority Domains ACROSS an authority boundary</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>       via recorded instruments (FD-1), admitted only where the</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a>       FED-4 engagement test is met (FD-3/AD-12-6-R1).</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> </span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>       SEAM CONFIRMATION (both sides): MD-3 (this work unit)</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a>       supplies the no-crossing half — mesh doctrine governs</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a>       wherever no authority boundary is crossed. FD-3 (:12:6)</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>       supplies the crossing half — federation doctrine governs</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>       wherever one is. The two doctrines are jointly exhaustive</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a>       and mutually exclusive; neither intrudes on the other.</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> </span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a>       CONSEQUENCE (MQ-3, MQ-5): the relationship requires NO new</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>       concept on either side. Federation was determined without</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>       mesh (:12:6); mesh is determined without federation</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>       concepts beyond the seam location (MD-3).</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> ```</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> </span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> **Citation:** `ECOS-F-12-7-d3-federation-mesh-comparison.md` §1 &quot;Plane Comparison (MF-1 — answers MQ-6 first part)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-9 (&quot;Mesh and Federation are adjacent but non-overlapping planes.&quot;).</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> </span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> #### MF-2 — Participant Comparison</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> </span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> ```</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> MF-2  PARTICIPANT MODELS ARE DIFFERENT IN KIND:</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> </span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>       MESH participants: nodes and participants holding membership</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a>       standing (ADR-0143) — a standing-and-lifecycle model.</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a>       Membership confers nothing (D-1/D-6); it is evidence of</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>       availability and lifecycle position, never permission.</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> </span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>       FEDERATION participants: Authority Domains ONLY (FP-1),</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a>       admitted through the three-gate model — Instrument Gate,</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a>       Alignment Gate, Evaluation Gate (FP-2) — with the Crossing</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a>       Ledger and Never-Transfer Set adopted unchanged (FP-3) and</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a>       participation implying nothing (FP-4/FP-5, fail-closed).</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> </span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>       NO CONVERSION PATH: no amount of membership standing</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a>       aggregates into federation eligibility. Federation admission</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a>       is an act of the participating Authority Domains via</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>       recorded instruments; mesh standing is not an input to any</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>       gate. ADR-0155 confirms meshes are implementation-class</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>       shapes, never participant classes.</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> ```</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> </span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> **Citation:** `ECOS-F-12-7-d3-federation-mesh-comparison.md` §2 &quot;Participant Comparison (MF-2 — answers MQ-6 second part)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-10.</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> </span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> #### MF-3 — Registry Relationship</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> </span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> ```</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> MF-3  REGISTRIES PARTICIPATE IN MESH AS ARTEFACTS, NEVER AS</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a>       AUTHORITY SOURCES:</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> </span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>       A Registry is the governed meaning-plane surface of an</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a>       Authority Domain (REG-1, :12:4); Registry Authority is an</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>       Exercise Point, not an Authority Source (AD-12-4-R3);</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a>       registry architecture introduces NO NEW AUTHORITY SURFACE</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>       (REG-10).</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> </span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a>       In the mesh plane, registry artefacts (holdings, entries,</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>       families) are exactly what MA-3&#39;s inventory classifies:</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a>       records of state and capabilities subject to advertisement</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a>       and discovery — participating as mesh-layer artefacts with</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a>       nil authority. Mesh discovery may surface registry</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>       artefacts (ADR-0143 D-4 four-mode discovery); the surfacing</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a>       confers nothing.</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> </span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>       IA-09 §3.3 (registry ownership authoritative for entry</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>       semantics) is PRESERVED UNCHANGED: the owning Authority</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>       Domain&#39;s registry governs meaning; the mesh plane neither</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>       interprets nor re-authorises it. Registry Federation</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>       remains a composed behaviour, not a mechanism (FE-2), and</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>       no distinct authority surface (AD-12-6-R2) — unchanged by</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>       mesh determination.</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> ```</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> </span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> **Citation:** `ECOS-F-12-7-d3-federation-mesh-comparison.md` §3 &quot;Registry Relationship (MF-3 — answers MQ-6 third part)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-10.</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> </span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> #### MF-4 — The Crossing Ledger at the Mesh Layer</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> </span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> ```</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> MF-4  NOTHING CROSSES VIA THE MESH.</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> </span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a>       The mesh layer transfers: no authority (MD-2.9, ADR-0132</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a>       D-8), no ownership, no trust (MD-2.5, ADR-0134), no</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a>       acceptance, no visibility grant, no verdicts between mesh</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a>       contexts (ADR-0132 D-8), no membership standing between</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a>       estates (ADR-0143 D-3).</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> </span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>       Everything that crosses an authority boundary crosses under</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a>       federation/exchange doctrine (:12:6) via recorded</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a>       instruments with a Declaring Authority Domain (AD-12-5-R1).</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>       The mesh plane contains no instrument class and therefore</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a>       no crossing capability.</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> </span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a>       MQ-9 ANSWER: YES — mesh exists entirely without introducing</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a>       authority transfer, ownership transfer or trust transfer;</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a>       the Never-Transfer Set (AB-3) is trivially satisfied at the</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>       mesh layer because nothing is transferable there at all.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> ```</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> </span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> **Citation:** `ECOS-F-12-7-d3-federation-mesh-comparison.md` §4 &quot;The Crossing Ledger at the Mesh Layer (MF-4 — answers MQ-9)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-10.</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> </span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> ### 4.4 Trust at the Mesh Layer (MT-1..MT-4)</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> </span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> #### MT-1 — No Trust Posture at the Mesh Layer; the Evidence Contract</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> </span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> ```</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> MT-1  THE MESH LAYER HOLDS NO TRUST POSTURE.</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> </span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a>       Trust relations exist between fabric instances only</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a>       (ADR-0134; ADR-0143 D-7): there is no node-level trust</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a>       relation, no mesh-level trust relation, and no mesh-held</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a>       Trust Posture Record or Alignment Record (ADR-0142 D-6).</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a>       Membership state cannot become a trust proxy (ADR-0143 D-7).</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> </span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a>       The one-way contract (ADR-0143 D-7) is preserved verbatim:</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a>       membership evidence MAY be consumed by governance as</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a>       CANDIDATE EVIDENCE in a trust evaluation; the evaluation</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a>       itself is performed by the competent governance authority;</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a>       and the consumption never runs backwards — trust is never</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a>       inferred INTO membership, and membership standing is never</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>       an output of trust.</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> </span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a>       MQ-7 ANSWER: the relationship between Mesh and Trust is an</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>       EVIDENCE relationship, one-directional, from mesh-layer</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a>       standing records to governance trust evaluation — never an</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>       authority or posture relationship.</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> ```</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> </span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> **Citation:** `ECOS-F-12-7-d4-trust-and-mesh-analysis.md` §1 &quot;No Trust Posture at the Mesh Layer; the Evidence Contract (MT-1 — answers MQ-7)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11.</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> </span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> #### MT-2 — Trust-Object Mapping Applied at the Mesh Layer</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> </span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> ```</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> MT-2  M-1..M-4 (AD-12-6-R3, BINDING) APPLIED:</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> </span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a>       M-1 NAME THE PLANE: mesh-layer trust vocabulary belongs to</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a>       Vocabulary A — the fabric-plane vocabulary of ADR-0134</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a>       (fabric-to-fabric trust). &quot;Mesh trust&quot; is NOT estate</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a>       vocabulary (MD-5(d)).</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> </span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a>       M-2 NEVER MERGE: the fabric plane (Vocabulary A) and the</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a>       governance plane (Alignment/trust-object vocabulary, :12:6)</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a>       remain separate; no mesh-layer construct merges them.</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> </span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>       M-3 MAP BY TRUST OBJECT: the only trust objects at the mesh</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a>       layer are fabric-instance trust relations and their</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>       candidate-evidence inputs (MT-1); membership standing,</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a>       advertisement and lease indicators are EVIDENCE objects,</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a>       never trust objects.</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> </span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>       M-4 PRESERVE VOCABULARY SEPARATION: where :12:7 records</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a>       speak of trust near the mesh, they shall name the plane —</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a>       &quot;fabric trust (Vocabulary A)&quot; or &quot;governance trust</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a>       evaluation&quot; — never an unqualified &quot;mesh trust&quot;.</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> </span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a>       EFFECT: the TR-6 resolution chain (:12:5 reclassification →</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a>       :12:6 resolution via trust-object mapping) is completed at</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a>       its final architectural plane. No new trust vocabulary is</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a>       created; none is needed.</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> ```</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> </span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> **Citation:** `ECOS-F-12-7-d4-trust-and-mesh-analysis.md` §2 &quot;Trust-Object Mapping Applied at the Mesh Layer (MT-2 — TR-6 chain completed at the mesh plane)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11 (&quot;The trust-object mapping is successfully applied to the mesh layer. No mesh-specific trust vocabulary is required.&quot;).</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> </span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> #### MT-3 — Cross-Mesh Behaviour</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> </span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> ```</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> MT-3  CROSS-MESH REASSESSMENT ONLY — NEVER VERDICT IMPORT.</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> </span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a>       Where multiple mesh contexts exist within one fabric</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a>       instance (permitted; ADR-0142 D-4 — mesh semantics never</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a>       fragment fabric identity), each mesh performs LOCAL</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a>       event-driven reassessment of its own members (ADR-0132 D-8)</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a>       and reaches its own outcomes; outcomes carry no authority</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a>       (D-10). A mesh NEVER imports another mesh&#39;s verdicts (D-8)</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a>       — there is no verdict-transfer channel, and none may be</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a>       created at this plane.</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> </span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a>       CONSEQUENCE: the mesh layer is structurally incapable of</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a>       becoming a distributed authority — coordination without</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a>       adjudication. This is the trust-side twin of MF-4&#39;s null</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a>       crossing inventory.</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> ```</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> </span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> **Citation:** `ECOS-F-12-7-d4-trust-and-mesh-analysis.md` §3 &quot;Cross-Mesh Behaviour (MT-3)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11.</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> </span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> #### MT-4 — Trust-Plane Authority-Axis Statement</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> </span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> ```</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> MT-4  AUTHORITY-AXIS STATEMENT — TRUST DIMENSION OF THE MESH</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a>       LAYER (DP-12-5-10, full form):</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> </span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a>       (i)   WHERE AUTHORITY DOES NOT LIVE: not in mesh-layer</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a>             standing, evidence or reassessment; not in &quot;mesh</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a>             trust&quot; (no such object exists); not in cross-mesh</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a>             observation.</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a>       (ii)  WHERE AUTHORITY DOES LIVE: in the competent</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a>             governance of Authority Domains (DT-2), which grants</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a>             and aligns trust locally, non-transitively (FT-3),</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a>             via recorded exercises (ADR-0141).</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a>       (iii) WHAT AUTHORITY IS EXERCISED at the mesh layer over</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a>             trust: NONE.</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a>       (iv)  WHAT AUTHORITY IS PROHIBITED: trust granting,</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a>             alignment, evaluation, import, aggregation, proxy</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a>             formation and posture holding at the mesh plane.</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> ```</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> </span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> **Citation:** `ECOS-F-12-7-d4-trust-and-mesh-analysis.md` §4 &quot;Trust-Plane Authority-Axis Statement (MT-4 — completes the DP-12-5-10 requirement for the trust dimension)&quot; — accepted by AUTHORITY-ECOS-F-12-7-REVIEW-01, RF-12-7-11.</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> </span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> ### 4.5 Contradiction and Tension Dispositions (C-3, TR-1, TR-2)</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> </span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> #### C-3 — Authority Locus: RESOLVED-BY-PLANE-SEPARATION</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> </span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> ```</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> C-3 DISPOSITION (RECOMMENDED): RESOLVED-BY-PLANE-SEPARATION.</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> </span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a>     The recorded contradiction (IA-01 §1.1 &quot;Lattice is Record</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a>     Authoritative&quot; vs IA-09 §1.4 &quot;Authority belongs to the</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a>     Fabric… The Mesh remains authoritative&quot;) is resolved by MA-2:</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> </span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a>     - STATE PLANE: records authoritative for STATE (IA-01,</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a>       preserved; ADR-0141 AF-04 — records never confer authority).</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a>     - RESPONSIBILITY PLANE: &quot;mesh-authoritative&quot; = stewardship-</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a>       responsibility attribution (ADR-0142 D-2; ADR-0143 D-2),</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a>       bound by MD-5(b) vocabulary discipline.</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a>     - AUTHORITY PLANE: Authority Domains alone (DT-2), unchanged.</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> </span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a>     Each claim is true on its own plane; neither is an</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a>     authority-source claim; the separation rests on ratified</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a>     doctrine and the six accepted :12:1..:12:6 determinations</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a>     (not vocabulary convenience — AD-12-C-4 satisfied).</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> </span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a>     EFFECT: C-3 was the LAST open true contradiction in the</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a>     register (C-2 closed :12:2; C-4..C-10 closed :12:4..:12:6).</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a>     On acceptance, C-1..C-11 are ALL CLOSED; C-12 (routed to</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a>     :12:8) remains the register&#39;s only open entry.</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> </span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a>     No determination in :12:7 violates DT-1, DT-2, DT-6, AA-1..</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a>     AA-6, DM-1..DM-10, REG-10, CB-3 or FD-2 (commission §12</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a>     compliance stated in d6 §7).</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> ```</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> </span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> **Citation:** `ECOS-F-12-7-d5-contradiction-and-tension-disposition.md` §1 &quot;C-3 — Authority Locus (disposes commission ownership item)&quot; — determined by AUTHORITY-ECOS-F-12-7-REVIEW-01, AD-12-7-R1: &quot;C-3 RESOLVED-BY-PLANE-SEPARATION. The contradiction register entry is closed.&quot; (AD-12-7-R7 records C-3 CLOSED.)</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> </span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> #### TR-1 — Mesh Reduction Hypothesis: RESOLVED-NEGATIVE</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> </span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> ```</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> TR-1 DISPOSITION (RECOMMENDED): RESOLVED-NEGATIVE — DISPROVEN.</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> </span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a>     The refined hypothesis (AD-12-1-R2): &quot;Mesh is reducible to</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a>     node concerns lifted across trust boundaries.&quot;</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> </span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a>     DISPROOF, three independent grounds:</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a> </span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a>     (1) BOUNDARY MISLOCATION. Trust relations exist between</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a>         fabric instances only (ADR-0134; ADR-0143 D-7); mesh is</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a>         intra-fabric (MD-1). There IS no trust boundary inside a</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a>         fabric instance for node concerns to be lifted across;</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a>         the hypothesis&#39;s operative boundary does not exist at</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a>         the mesh plane.</span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a> </span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a>     (2) SUBJECT-MATTER MISLOCATION. The &quot;node concerns&quot; the</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a>         hypothesis pointed at (sub-lattice nodehood) were</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a>         determined NEGATIVE at :12:2 (AC-2; SL-2: no candidate</span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a>         satisfies the N-2 Node Test; Authority Domains remain</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a>         the sole admitted topology nodes). There are no</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a>         sub-lattice node concerns to lift.</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a> </span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a>     (3) INDEPENDENT DETERMINATION SUCCEEDED. MQ-2&#39;s question —</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a>         what remains for mesh after federation is determined —</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a>         is fully answered by MD-1/MD-3 and the MA/MF/MT estates</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a>         WITHOUT the reduction hypothesis: intra-fabric standing,</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a>         participation, locator processes, stewardship-responsibility</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a>         movement and re-evaluation. Reduction is unnecessary as</span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a>         well as false.</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a> </span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a>     MQ-4 ANSWER: NO — mesh cannot exist entirely as node</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a>     concerns lifted across trust boundaries.</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a> ```</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a> </span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a> **Citation:** `ECOS-F-12-7-d5-contradiction-and-tension-disposition.md` §2 &quot;TR-1 — Mesh Reduction Hypothesis (disposes the AD-12-1-R2 refined hypothesis)&quot; — determined by AUTHORITY-ECOS-F-12-7-REVIEW-01, AD-12-7-R2: &quot;TR-1 RESOLVED-NEGATIVE. The mesh-reduction hypothesis is disproven.&quot;</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a> </span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> #### TR-2 — Intra-Fabric Mesh Without Federation: RESOLVED</span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> </span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a> ```</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a> TR-2 DISPOSITION (RECOMMENDED): RESOLVED.</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a> </span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a>     The sharpened question (:12:6): the CONTENT boundary — what</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a>     mesh IS when no authority boundary is crossed.</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a> </span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a>     ANSWERED BY MD-1/MD-2/MD-3: the mesh layer IS the intra-</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a>     fabric operational coordination context — standing and</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a>     lifecycle, participation and advertisement, locator</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a>     processes, stewardship-responsibility movement, re-</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a>     evaluation — none of it authority-bearing; MD-3 supplies the</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a>     governing rule (mesh doctrine governs wherever no authority</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a>     boundary is crossed; federation doctrine wherever one is).</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a> </span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a>     Joint exhaustiveness with FD-3 confirmed (MF-1); the seam is</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a>     authority-axis-complete on both sides (MD-3(d), MF-1).</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> ```</span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> </span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a> **Citation:** `ECOS-F-12-7-d5-contradiction-and-tension-disposition.md` §3 &quot;TR-2 — Intra-Fabric Mesh Without Federation (disposes the sharpened open tension)&quot; — determined by AUTHORITY-ECOS-F-12-7-REVIEW-01, AD-12-7-R3: &quot;TR-2 RESOLVED. The content boundary between Mesh and Federation is now explicit.&quot;</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a> </span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a> ## 5. Superseded Sources</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> </span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> No legacy file is overwritten, edited or superseded. This record maps legacy mesh doctrine into the convergence corpus by pointer; every legacy ADR below remains ratified and unmodified, and remains the authority for its own determinations. The F:12:7 deliverables are the accepted determination records consolidated here verbatim.</span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> </span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> | Legacy source | Relationship | Pointer |</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a> | --- | --- | --- |</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a> | ADR-0132 (Mesh Re-Evaluation and Contradiction Model, ratified) | Consumed as determination grounds — mesh re-evaluation doctrine confirmed at the mesh layer (MD-1(a), MD-2.8, MD-2.9, MA-3, MF-4, MT-3); not superseded, not modified | `docs/adr/ADR-0132-mesh-re-evaluation-and-contradiction-model.md`; cited clauses D-1, D-4, D-8, D-10 |</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a> | ADR-0142 (Distributed Fabric Foundations, ratified) | Consumed as determination grounds — the ratified mesh definition D-4 is the foundation of MD-1; D-2/D-3/D-5/D-6, FF-B, AR-6 load-bearing throughout; not superseded, not modified | `docs/adr/ADR-0142-distributed-fabric-foundations.md` |</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a> | ADR-0143 (Node and Mesh Membership Model, ratified) | Consumed as determination grounds — membership standing, seven-state lifecycle, discovery, one-way evidence contract (MD-1(a)/(b), MD-2.5/2.6, MA-3, MT-1); not superseded, not modified | `docs/adr/ADR-0143-node-and-mesh-membership-model.md`; cited clauses D-1..D-4, D-6, D-7, D-11 |</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> | ADR-0134 (Federation Trust and Governance Alignment Model, ratified) | Consumed as determination grounds — inter-fabric-only trust relations underpin MD-1(b), MD-2.5, MT-1, MT-2 (Vocabulary A); not superseded, not modified | `docs/adr/ADR-0134-federation-trust-and-governance-alignment-model.md` |</span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> | ADR-0155 (Federation Architecture Model, ratified) | Consumed as determination grounds — meshes as implementation-class deployment shapes (MD-2.4, MF-2); federation test = authority-boundary crossing (MD-3(c)); not superseded, not modified | `docs/adr/ADR-0155-federation-architecture-model.md` |</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a> | ADR-0124 (Governance Stewardship Model, ratified) | Consumed as authority-plane doctrine — role-based authority with identity-based attribution; the authority-class taxonomy the mesh layer is measured against (MA-1(ii)/(iii), MA-2 plane 3); not superseded, not modified | `docs/adr/ADR-0124-governance-stewardship-model.md` |</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a> | ADR-0141 (Governance Framework Implementation Form, ratified) | Consumed as authority-plane doctrine — &quot;Records carry state. Records never confer authority&quot; (AF-04), load-bearing in MA-2 and MA-3; not superseded, not modified | `docs/adr/ADR-0141-governance-framework-implementation-form.md` |</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a> | F:12:7 deliverables d1–d5 (paths under §3 Accepted Inputs) | Accepted determination records consolidated verbatim into §4 of this record; they remain the authoritative source record for their own text | ECOS-F-12-7-d1..d5 under `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/` |</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a> | AUTHORITY-ECOS-F-12-7-REVIEW-01 | The review act accepting the promoted estate; the acceptance of every determination in §4 rests on it and on nothing else | `.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/AUTHORITY-ECOS-F-12-7-REVIEW-01.md` |</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a> | IA-09 (implementation-architecture candidate) | Interpreted within F:12 scope by MD-5(b) and MA-2: §1.4/§4.2/N2/AC2 wordings read only as responsibility-plane attribution; §3.3 preserved unchanged (MF-3). IA-09 remains a candidate; nothing here ratifies it | Consumed per d1 §6, d2 §5, d3 §5 |</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> </span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> ## 6. Authority Axis</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a> </span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a> The four-part authority-axis statement for the mesh layer is MA-1 (quoted verbatim in §4.2), completed for the trust dimension by MT-4 (quoted verbatim in §4.4). The four explicit answers, verbatim from the promoted estate:</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a> </span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a> - **Where authority does not live:** &quot;not at the mesh layer; not in membership standing, advertisement records, locator processes, lease indicators, stewardship responsibilities, re-evaluation triggers or re-evaluation outcomes; not in any mesh-shaped deployment (ADR-0155 implementation-class shapes); not in the fabric-as-coordination-context.&quot; (MA-1(i), `ECOS-F-12-7-d2-mesh-authority-analysis.md` §1)</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> - **Where authority does live:** &quot;in Authority Domains alone (DT-2, :12:1), role-based with identity-based attribution (ADR-0124), exercised as Recorded Exercises Of Ratified Authority (ADR-0141: &#39;Records carry state. Records never confer authority&#39;). This is unchanged by every determination in :12:7.&quot; (MA-1(ii), same source)</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a> - **What authority is exercised** at the mesh layer: &quot;NONE. No ADR-0124 authority class is exercised by the mesh plane, by mesh-layer records, or by any mesh-layer capability (MD-1(c), MD-2.1/MD-2.2).&quot; (MA-1(iii), same source)</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a> - **What authority is prohibited** at the mesh layer: &quot;every conferral, transfer, acceptance, gating and widening act; every escalation-destination, reviewer, approver or delegated-authority role (ADR-0142 D-5; ADR-0143 D-6); every trust-posture holding (ADR-0142 D-6; ADR-0134); every verdict import across mesh contexts (ADR-0132 D-8).&quot; (MA-1(iv), same source)</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> </span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> In short, per the review act itself (RF-12-7-8): &quot;The mesh layer exercises no authority and introduces no authority source.&quot; Where authority does live is unchanged by every determination promoted here.</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> </span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a> ## 7. Non-Responsibilities</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a> </span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a> Verbatim from the promoted estate, the mesh layer is determined NOT to be (MD-2, `ECOS-F-12-7-d1-mesh-definition.md` §2; accepted RF-12-7-4):</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a> </span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a> - NOT an authority; NOT an authority surface (MD-2.1, MD-2.2).</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a> - NOT an Authority Domain and NOT a topology node (authority-boundary sense) (MD-2.3).</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a> - NOT a federation participant (MD-2.4).</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a> - NOT a trust surface and NOT a trust scope; holds no Trust Posture Record and no Alignment Record; membership state cannot become a trust proxy (MD-2.5; MT-1).</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a> - NOT a membership scope (MD-2.6).</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a> - NOT a fabric class (MD-2.7).</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a> - NOT governance, NOT conflict resolution, NOT acceptance, NOT visibility, NOT understanding, NOT analytics, NOT ranking input (MD-2.8).</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a> - NOT a transfer mechanism (MD-2.9; MF-4: &quot;NOTHING CROSSES VIA THE MESH&quot;).</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a> - NOT a new first-class architectural construct (MD-2.10; MD-4: &quot;MESH IS NOT ELEVATED&quot;).</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a> - NOT a deployment doctrine (MD-2.11).</span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a> </span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a> This record itself additionally: introduces no new authority surface, no new record class, no new participant class, no new trust vocabulary (&quot;No mesh-specific trust vocabulary is required&quot;, RF-12-7-11), no new doctrine, and does not elevate the mesh (MD-4). It does not modify any legacy ADR.</span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> </span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> ## 8. Successor Direction</span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a> </span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> Quoted verbatim from the accepting review act (`AUTHORITY-ECOS-F-12-7-REVIEW-01.md`):</span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> </span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a> - SD-12-7-R1: &quot;The next eligible Authority activity shall be: AUTHORITY-ECOS-F-12-8-COMMISSION-01.&quot;</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a> - SD-12-7-R2: &quot;Lattice 1.0 Completeness and Terminal-State Determination shall explicitly consume: C-12, F12-RFC-REG-01, TR-10 residual, Deferred Concern Inventory, F10-OQ3, F10-OQ1, F10-OQ8, DF-C.&quot;</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a> - SD-12-7-R3: &quot;No further architectural determination work units remain after :12:8.&quot;</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> </span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a> Quoted verbatim from d5 (`ECOS-F-12-7-d5-contradiction-and-tension-disposition.md` §4), the TR-10 residual routing this record inherits as context: &quot;What remains of TR-10 is NOT architectural: it is the GOV-owned mechanics of assignments, mandates and authorisation instruments (AUTH-HOLD-01; TEN-03 governance workstream). TR-10&#39;s architectural component is determined; the tension itself REMAINS OPEN, routed to GOV&quot; (MA-4, `ECOS-F-12-7-d2-mesh-authority-analysis.md` §4); and AD-12-7-R4 of the review act: &quot;The positive-authority-attribution problem is resolved at the architectural layer. The remaining residual is: Governance Mechanisms / Assignments / Mandates / Authorisation Instruments. Route remains: GOV.&quot;</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a> </span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a> Successor consumers of this record: the remaining convergence ADRs of the Architecture Convergence programme (ADR-0145..ADR-0150, per AUTHORITY-ADR-NUMBERING-RECONCILIATION-01 AD-NR-2), and any successor completeness or terminal-state determination that consumes the mesh/federation seam doctrine.</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a> </span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a> ## 9. Acceptance Criteria Self-Check</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a> </span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> Mirrors the acceptance criteria of AUTHORITY-ADR-CONVERGENCE-01 for CONV-05:</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> </span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> | AC | Criterion | Result | Evidence |</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> | --- | --- | --- | --- |</span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a> | AC-CONV-05-1 | Mesh definition promoted | Satisfied | MD-1, MD-2 and MD-5 promoted verbatim in §4.1 from `ECOS-F-12-7-d1-mesh-definition.md` §1, §2, §5; acceptance RF-12-7-3, RF-12-7-4 (MD-5 at estate level AD-12-7-R11/R12) |</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a> | AC-CONV-05-2 | Mesh authority posture promoted | Satisfied | MA-1..MA-4 promoted verbatim in §4.2 from `ECOS-F-12-7-d2-mesh-authority-analysis.md` §1–§4, including the three-plane separation (MA-2); acceptance RF-12-7-7, RF-12-7-8 |</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a> | AC-CONV-05-3 | Mesh/federation seam promoted | Satisfied | MD-3 (§4.1) and MF-1..MF-4 (§4.3) promoted verbatim; the seam rule recorded verbatim by the review act at RF-12-7-5; acceptance RF-12-7-5, RF-12-7-9, RF-12-7-10 |</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a> | AC-CONV-05-4 | C-3 resolution captured | Satisfied | C-3 disposition RESOLVED-BY-PLANE-SEPARATION captured verbatim in §4.5 from `ECOS-F-12-7-d5-contradiction-and-tension-disposition.md` §1, with MA-2 in §4.2; determination AD-12-7-R1, closure AD-12-7-R7 |</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a> | AC-CONV-05-5 | TR-1 disposition captured | Satisfied | TR-1 RESOLVED-NEGATIVE (disproven, three grounds) captured verbatim in §4.5 from d5 §2; determination AD-12-7-R2 |</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a> | AC-CONV-05-6 | TR-2 disposition captured | Satisfied | TR-2 RESOLVED captured verbatim in §4.5 from d5 §3; determination AD-12-7-R3 |</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a> | AC-CONV-05-7 | No new doctrine introduced | Satisfied | Every promoted determination in §4 is the verbatim text of the cited F:12:7 deliverable section (source line wrapping preserved) or a verbatim quote-with-citation from the review act (§2, §6, §8); no new doctrine, terminology, architecture, authority surface or construct appears in this record; all cited legacy ADRs remain unmodified per §5 |</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a> </span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a> All seven acceptance criteria: **Satisfied.**</span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-f859a4e7621197f348db.html#L1">chorais/docs/adr/ADR-0149-mesh-architecture-and-the-federation-seam.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-f859a4e7621197f348db&quot;,
+  &quot;title&quot;: &quot;ADR-0149-mesh-architecture-and-the-federation-seam.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Ratified&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-f859a4e7621197f348db&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f859a4e7621197f348db&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;Publish&quot;,
+  &quot;draft_notice&quot;: false,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f859a4e7621197f348db&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

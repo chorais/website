@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Input perturbations in Lattice: the execution salt, a declared and recorded nudge to the request bytes for recovery from deterministic failure paths.">
+<title>Input perturbations · Lattice concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#F5C85A" stroke-width="1" opacity="0.28">
+        <line x1="960" y1="130" x2="1110" y2="170"/>
+        <line x1="1110" y1="170" x2="1240" y2="120"/>
+      </g>
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="1110" y1="170" x2="1120" y2="250"/>
+        <line x1="1120" y1="250" x2="1260" y2="220"/>
+        <line x1="960" y1="130" x2="1120" y2="250"/>
+      </g>
+      <circle cx="1100" cy="170" r="120" fill="#F5C85A" opacity="0.04"/>
+      <circle class="node" cx="960" cy="130" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1110" cy="170" r="7" fill="#8B7DFF"/>
+      <circle class="node node--fast" cx="1240" cy="120" r="5" fill="#F5C85A"/>
+      <circle class="node" cx="1120" cy="250" r="5" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1260" cy="220" r="5" fill="#DCE8F0"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Concepts and decisions · input variation</p>
+      <h1>Input perturbations</h1>
+      <p class="sub">The execution salt: a nudge to the side of the machine, declared in advance, recorded in full, and never a way to shop for answers.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>Picture a pinball machine. The ball has settled into a pocket it cannot escape from, and no amount of skilled flipping will free it. Every player knows the move: a small bump of the hip against the cabinet, enough to deflect the ball a fraction, not enough to change the game. The <a href="determinism-and-replay.html">previous page</a> described Lattice's frozen, deterministic path. This page is about the sanctioned hip bump.</p>
+
+      <h2>Why a nudge is ever needed</h2>
+      <p>Determinism cuts both ways. The same inputs always produce the same journey, which is what makes replay possible. But if those inputs ever steer the reasoning into a genuine dead end, determinism will faithfully steer it into the same dead end every time. Re-running harder will not help; the path is frozen. The system needs a way to change the input, slightly, and get a different honest result, without giving up any of the discipline that made the record trustworthy.</p>
+
+      <h2>The execution salt</h2>
+      <p>Lattice's answer is the <strong>execution salt</strong>: a small, declared variation added to the request. In practice it is a short line appended to the prompt, sitting outside the semantic and evidence regions, the reasoning content of the request, in a clearly labelled metadata slot. It changes the bytes of the declared request and nothing else: the model's generation settings stay frozen at temperature zero, exactly as described in the <a href="determinism-and-replay.html">determinism page</a>.</p>
+      <p>The salt is the <strong>only permitted difference</strong> between the prompts of successive bounded attempts. And crucially, it is not improvised at the moment of temptation. It is declared in advance, recorded in the capture, mechanically triggered, and bounded: a small number of attempts, each one on the record, not an endless shuffle of nudges until something palatable appears.</p>
+
+      <h2>What the salt is not</h2>
+      <p>The boundary around the salt is as deliberate as the salt itself. It is not:</p>
+      <ul>
+        <li><strong>Randomness re-enabled.</strong> The sampler stays frozen. The variation lives entirely in the declared input bytes, on Lattice's side of the line.</li>
+        <li><strong>Answer shopping.</strong> Nudging repeatedly until you like the answer, and keeping only that one, is exactly what the bounded, recorded attempts exist to prevent. Every attempt's result is evidence, whichever way it lands.</li>
+        <li><strong>Perspective manufacturing.</strong> The salt never picks a point of view or tilts the reasoning towards a preferred reading. It deflects the ball; it does not aim it.</li>
+        <li><strong>Quiet variance.</strong> There is no silent version of this. An unpinned model conversation wobbles invisibly; a salted attempt wobbles on the record, with the wobble itself captured as evidence.</li>
+      </ul>
+
+      <h2>Why this keeps the record intact</h2>
+      <p>Here is the part that makes the nudge safe. Because the salt lives inside the declared input, it is part of the run's lineage: prompt and salt are both captured verbatim, so a replay leg executed with the recorded salt reproduces the prompt and the response byte for byte, just as an unsalted replay does. The nudge does not break determinism; it <em>parameterises</em> it. Each recorded nudge is its own deterministic run, complete and reproducible.</p>
+      <p>Its accepted purpose is narrow and worth restating: <strong>recovery from deterministic failure paths</strong>. When a frozen path dead-ends, the salt offers a slightly different honest attempt rather than either faking success or abandoning the run. If the salted attempt succeeds, the capture shows exactly which nudge was applied and what it produced. If it fails again, that failure is evidence too. Nothing about the mechanism hides anything.</p>
+
+      <h2>The principle underneath</h2>
+      <p>The salt is a good example of how Lattice handles pressure in general. The instinct of most systems, facing a stuck process, is either to hide the variance (retry invisibly until it works) or to abandon discipline (unfreeze the sampler and hope). Lattice does neither: it makes the variance <em>declared, recorded, bounded and replayable</em>. The player may bump the machine, but the bump is written into the machine's own log, and the log plays back exactly.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> a nudge is allowed when it is declared, recorded and bounded, and it never reaches the sampler. Input wobbles on the record; the game rules never do.</p>
+      </div>
+
+      <nav class="pager" aria-label="Guide order">
+        <a href="determinism-and-replay.html">Previous: determinism and replay</a>
+        <a class="next" href="understanding-engine.html">Related: the understanding engine</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

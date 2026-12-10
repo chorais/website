@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-10-3-d2-packaging-distribution-realisation.md — Draft.">
+<title>ECOS-F-10-3-d2-packaging-distribution-realisation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-2c516014add5be24aaf2","title":"ECOS-F-10-3-d2-packaging-distribution-realisation.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-2c516014add5be24aaf2"],"source_passages":[{"source_id":"src-2c516014add5be24aaf2","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-2c516014add5be24aaf2","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-10-3-d2-packaging-distribution-realisation.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>fa6a70d1acc83de2ac7f80a8a8b6cd5e074667e6330e0e38a8c0c10af19b3448</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:10:3 — D-2 Packaging &amp; Distribution Realisation (PS-5/PS-6)</p><p>Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:10 — Platform Surfaces</p><p>Work Unit: ECOS-F:10:3 · Deliverable: D-2</p><p>Executor: Fugue · Status: REALISED · Verified (build, vet, uncached tests, REGENERATION GATE PASS)</p><p class="md-heading md-h2">1. Scope</p><p>Realises the ratified Packaging &amp; Distribution Specification (ECOS-F-10-2-d2) — surfaces PS-5 and PS-6, requirements PKG-1..PKG-10, RT-1..RT-9 (SP-3 Repository-Truth Posture, the normative response to F10-R-5 Packaging-Truth Divergence) and DST-1..DST-6 — in <code>lattice/internal/platform/package.go</code>. PS-5 and PS-6 are distinct failure domains: artefact construction and integrity-preserving transport never share a code path (D-2 §1).</p><p class="md-heading md-h2">2. Packaging Realisation Map (PS-5)</p><table class="md-table"><thead><tr><th>Requirement</th><th>Realised by</th><th>Posture</th></tr></thead><tbody><tr><td>PKG-1</td><td><code>canonicalInput</code>/<code>canonicalBytes</code>/<code>BuildPackage</code> — deterministic canonical bytes (contents, commit, gate result, diff status, revision, estate digests; volatile provenance excluded) + SHA-256 digest</td><td>determinism demonstrated, not asserted</td></tr><tr><td>PKG-2</td><td><code>GateRunner</code>/<code>ExecGateRunner</code> — REGENERATION GATE executed (<code>go run ./cmd/registergen -verify</code> in repo root); packaging generalises the demonstrated gate discipline</td><td>gate-based (DX-5)</td></tr><tr><td>PKG-3</td><td><code>BuildPackage</code> — gate failure produces <strong>no artefact</strong>, typed <code>ClassGateNonEmptyDiff</code>, with an event and an RT-9 machinery finding routed per OB-4</td><td>fail-closed</td></tr><tr><td>PKG-4</td><td><code>BuildPackage</code> estate collection — all-or-nothing; any missing artefact (<code>ClassEstateArtefactMissing</code>) produces no artefact</td><td>complete</td></tr><tr><td>PKG-5</td><td><code>EstateProvenance</code> — per-estate namespace, pinned revision, artefact digest; all three estates mandatorily present</td><td>per-estate provenance</td></tr><tr><td>PKG-6</td><td><code>VerifyPackage</code>/<code>VerificationRecord</code> — A-7 read-only verification: RT-6 completeness then RT-7 divergence recomputation</td><td>read-only</td></tr><tr><td>PKG-7</td><td><code>PackageProvenance</code> — operational-plane record (PB-8, PB-11)</td><td>plane-bounded</td></tr><tr><td>PKG-8</td><td><code>Package</code> structurally excludes secret/credential material — contents are generated certified contract documents only</td><td>structural</td></tr><tr><td>PKG-9</td><td><code>Package</code> excludes identity/federation semantics — no field can carry them</td><td>structural</td></tr><tr><td>PKG-10</td><td><code>Package</code>/<code>DeploymentRecord</code> — single-node estate package (SI-1; PB-7)</td><td>single-node</td></tr></tbody></table><p class="md-heading md-h2">3. Repository-Truth Posture (SP-3 — RT-1..RT-9)</p><table class="md-table"><thead><tr><th>Requirement</th><th>Realised by</th><th>Posture</th></tr></thead><tbody><tr><td>RT-1</td><td><code>VerifyRepositoryTruth</code> — <code>git status --porcelain</code> must be empty; uncommitted state refuses to produce artefacts (<code>ClassRepositoryDirty</code>)</td><td>clean-state requirement</td></tr><tr><td>RT-2</td><td>commit identity mandatorily recorded via <code>git rev-parse HEAD</code>; absent identity is <code>ClassCommitUnrecorded</code></td><td>commit-state requirement</td></tr><tr><td>RT-3</td><td>dirty tree / unrecorded commit → typed refusal, no artefact (PB-10)</td><td>fail-closed</td></tr><tr><td>RT-4</td><td><code>PackageProvenance.GatePassed</code>/<code>GateDiffStatus</code>/<code>RegisterRevision</code> — gate result, diff status and Register Revision identity mandatorily recorded; revision read read-only from certified <code>registryseam.RegisterRevision</code> (never modified — PB-12)</td><td>gate-based provenance</td></tr><tr><td>RT-5</td><td><code>BuildPackage</code> provenance — commit, artefact digest, build role, timestamp; volatile fields recorded but excluded from the canonical artefact</td><td>recorded, excluded</td></tr><tr><td>RT-6</td><td><code>PackageProvenance.complete</code> + <code>VerifyPackage</code> — provenance lacking gate result or Register Revision identity is unverifiable; completeness checked before divergence assessment (an incomplete record cannot even be assessed; fail-closed either way)</td><td>unverifiable posture</td></tr><tr><td>RT-7</td><td><code>VerifyPackage</code> recomputation mismatch → typed <code>ClassDigestMismatch</code> divergence failure; <code>BuildPackage</code> gate failure → typed divergence, never a warning, never auto-repair</td><td>typed divergence</td></tr><tr><td>RT-8</td><td>fail-closed both directions: <code>Distribute</code> refuses divergent/unverifiable artefacts (build-side); <code>ReceiveDistribution</code> refuses unverified receipts (receipt-side)</td><td>both directions</td></tr><tr><td>RT-9</td><td><code>BuildPackage</code> gate failure appends a machinery finding (<code>machinery/build-package</code>, OB-4 routing); resolving divergence is an Authority-routed process matter, never an operator repair</td><td>Authority-routed</td></tr></tbody></table><p class="md-heading md-h2">4. Distribution Realisation Map (PS-6)</p><table class="md-table"><thead><tr><th>Requirement</th><th>Realised by</th><th>Posture</th></tr></thead><tbody><tr><td>DST-1</td><td><code>Distribute</code>/<code>ReceiveDistribution</code> — artefact moves unmodified; receipt never re-derives content</td><td>integrity-preserving</td></tr><tr><td>DST-2</td><td><code>DistributionRecord</code> — origin provenance, digest, target, role, time; SP-4 marker (OBS-1)</td><td>recorded</td></tr><tr><td>DST-3</td><td><code>ReceiveDistribution</code> — mandatory digest verification against the record and provenance verification against RT-4/RT-6; typed refusals (<code>ClassDigestMismatch</code>, <code>ClassUnverifiable</code>)</td><td>fail-closed</td></tr><tr><td>DST-4</td><td><code>DistributionRecord</code> — operational-plane record (PB-8, PB-11)</td><td>plane-bounded</td></tr><tr><td>DST-5</td><td>structurally absent — distribution introduces no identity, discovery, trust-boundary, lineage or replay semantics between estates (F12-B territory excluded)</td><td>non-scope preserved</td></tr><tr><td>DST-6</td><td>structurally absent — no capability or authority mutation (PB-9/M8-11)</td><td>zero grant</td></tr></tbody></table><p class="md-heading md-h2">5. Verification Evidence</p><ul class="md-list"><li><code>TestPackagingDeterminism</code> — PKG-1/2, RT-5: two builds from two independent fixture repositories with identical truth produce byte-identical canonical bytes and digests while provenance timestamps differ. Fixture commits are date-pinned so the two repositories are genuinely identical truth (commit identity is part of the canonical basis).</li><li><code>TestPackagingMandatoryProvenance</code> — RT-4/RT-5, PKG-5: gate result, diff status, Register Revision 14, commit, digest, role, timestamp; three estates with per-estate digests and pinned revisions.</li><li><code>TestPackagingRefusals</code> — RT-3, PKG-3, RT-6, RT-7, RT-9, AUTH-1: gate failure → no artefact + one OB-4 finding; tampered digest → RT-7; incomplete provenance → RT-6 with <code>Verifiable=false</code>; unauthenticated build refused.</li><li><code>TestDistributionReceiptVerification</code> — DST-1/2/3, RT-8, RT-6, OBS-1: content unchanged in transit; tampered receipt refused; unverifiable artefact refused at distribution (RT-8 build-side).</li><li>All pass under uncached <code>go test ./...</code>; REGENERATION GATE PASS.</li></ul><p class="md-heading md-h2">6. Boundary Preservation</p><p>Platform packaging consumes the validated capability estate (generated certified contract documents) read-only and never redefines it (PB-5/PB-1; F10-R-1). No governance-equivalent record is produced (PB-8/PB-11); no authority mutation path exists (PB-9/M8-11); Register Revision is never modified (PB-12); single-node posture preserved (SI-1).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:10:3 — D-2 Packaging &amp; Distribution Realisation (PS-5/PS-6)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:10 — Platform Surfaces</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Work Unit: ECOS-F:10:3 · Deliverable: D-2</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Executor: Fugue · Status: REALISED · Verified (build, vet, uncached tests, REGENERATION GATE PASS)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Scope</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Realises the ratified Packaging &amp; Distribution Specification (ECOS-F-10-2-d2) — surfaces PS-5 and PS-6, requirements PKG-1..PKG-10, RT-1..RT-9 (SP-3 Repository-Truth Posture, the normative response to F10-R-5 Packaging-Truth Divergence) and DST-1..DST-6 — in `lattice/internal/platform/package.go`. PS-5 and PS-6 are distinct failure domains: artefact construction and integrity-preserving transport never share a code path (D-2 §1).</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 2. Packaging Realisation Map (PS-5)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> | Requirement | Realised by | Posture |</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> |---|---|---|</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> | PKG-1 | `canonicalInput`/`canonicalBytes`/`BuildPackage` — deterministic canonical bytes (contents, commit, gate result, diff status, revision, estate digests; volatile provenance excluded) + SHA-256 digest | determinism demonstrated, not asserted |</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> | PKG-2 | `GateRunner`/`ExecGateRunner` — REGENERATION GATE executed (`go run ./cmd/registergen -verify` in repo root); packaging generalises the demonstrated gate discipline | gate-based (DX-5) |</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> | PKG-3 | `BuildPackage` — gate failure produces **no artefact**, typed `ClassGateNonEmptyDiff`, with an event and an RT-9 machinery finding routed per OB-4 | fail-closed |</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> | PKG-4 | `BuildPackage` estate collection — all-or-nothing; any missing artefact (`ClassEstateArtefactMissing`) produces no artefact | complete |</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> | PKG-5 | `EstateProvenance` — per-estate namespace, pinned revision, artefact digest; all three estates mandatorily present | per-estate provenance |</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> | PKG-6 | `VerifyPackage`/`VerificationRecord` — A-7 read-only verification: RT-6 completeness then RT-7 divergence recomputation | read-only |</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | PKG-7 | `PackageProvenance` — operational-plane record (PB-8, PB-11) | plane-bounded |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | PKG-8 | `Package` structurally excludes secret/credential material — contents are generated certified contract documents only | structural |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | PKG-9 | `Package` excludes identity/federation semantics — no field can carry them | structural |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | PKG-10 | `Package`/`DeploymentRecord` — single-node estate package (SI-1; PB-7) | single-node |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ## 3. Repository-Truth Posture (SP-3 — RT-1..RT-9)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | Requirement | Realised by | Posture |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> |---|---|---|</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | RT-1 | `VerifyRepositoryTruth` — `git status --porcelain` must be empty; uncommitted state refuses to produce artefacts (`ClassRepositoryDirty`) | clean-state requirement |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | RT-2 | commit identity mandatorily recorded via `git rev-parse HEAD`; absent identity is `ClassCommitUnrecorded` | commit-state requirement |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | RT-3 | dirty tree / unrecorded commit → typed refusal, no artefact (PB-10) | fail-closed |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | RT-4 | `PackageProvenance.GatePassed`/`GateDiffStatus`/`RegisterRevision` — gate result, diff status and Register Revision identity mandatorily recorded; revision read read-only from certified `registryseam.RegisterRevision` (never modified — PB-12) | gate-based provenance |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | RT-5 | `BuildPackage` provenance — commit, artefact digest, build role, timestamp; volatile fields recorded but excluded from the canonical artefact | recorded, excluded |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | RT-6 | `PackageProvenance.complete` + `VerifyPackage` — provenance lacking gate result or Register Revision identity is unverifiable; completeness checked before divergence assessment (an incomplete record cannot even be assessed; fail-closed either way) | unverifiable posture |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | RT-7 | `VerifyPackage` recomputation mismatch → typed `ClassDigestMismatch` divergence failure; `BuildPackage` gate failure → typed divergence, never a warning, never auto-repair | typed divergence |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | RT-8 | fail-closed both directions: `Distribute` refuses divergent/unverifiable artefacts (build-side); `ReceiveDistribution` refuses unverified receipts (receipt-side) | both directions |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | RT-9 | `BuildPackage` gate failure appends a machinery finding (`machinery/build-package`, OB-4 routing); resolving divergence is an Authority-routed process matter, never an operator repair | Authority-routed |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ## 4. Distribution Realisation Map (PS-6)</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | Requirement | Realised by | Posture |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> |---|---|---|</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> | DST-1 | `Distribute`/`ReceiveDistribution` — artefact moves unmodified; receipt never re-derives content | integrity-preserving |</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | DST-2 | `DistributionRecord` — origin provenance, digest, target, role, time; SP-4 marker (OBS-1) | recorded |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> | DST-3 | `ReceiveDistribution` — mandatory digest verification against the record and provenance verification against RT-4/RT-6; typed refusals (`ClassDigestMismatch`, `ClassUnverifiable`) | fail-closed |</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | DST-4 | `DistributionRecord` — operational-plane record (PB-8, PB-11) | plane-bounded |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | DST-5 | structurally absent — distribution introduces no identity, discovery, trust-boundary, lineage or replay semantics between estates (F12-B territory excluded) | non-scope preserved |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | DST-6 | structurally absent — no capability or authority mutation (PB-9/M8-11) | zero grant |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> ## 5. Verification Evidence</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> - `TestPackagingDeterminism` — PKG-1/2, RT-5: two builds from two independent fixture repositories with identical truth produce byte-identical canonical bytes and digests while provenance timestamps differ. Fixture commits are date-pinned so the two repositories are genuinely identical truth (commit identity is part of the canonical basis).</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> - `TestPackagingMandatoryProvenance` — RT-4/RT-5, PKG-5: gate result, diff status, Register Revision 14, commit, digest, role, timestamp; three estates with per-estate digests and pinned revisions.</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> - `TestPackagingRefusals` — RT-3, PKG-3, RT-6, RT-7, RT-9, AUTH-1: gate failure → no artefact + one OB-4 finding; tampered digest → RT-7; incomplete provenance → RT-6 with `Verifiable=false`; unauthenticated build refused.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - `TestDistributionReceiptVerification` — DST-1/2/3, RT-8, RT-6, OBS-1: content unchanged in transit; tampered receipt refused; unverifiable artefact refused at distribution (RT-8 build-side).</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> - All pass under uncached `go test ./...`; REGENERATION GATE PASS.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> ## 6. Boundary Preservation</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> Platform packaging consumes the validated capability estate (generated certified contract documents) read-only and never redefines it (PB-5/PB-1; F10-R-1). No governance-equivalent record is produced (PB-8/PB-11); no authority mutation path exists (PB-9/M8-11); Register Revision is never modified (PB-12); single-node posture preserved (SI-1).</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-2c516014add5be24aaf2.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-10-Platform-Surfaces/ECOS-F-10-3-d2-packaging-distribution-realisation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-2c516014add5be24aaf2&quot;,
+  &quot;title&quot;: &quot;ECOS-F-10-3-d2-packaging-distribution-realisation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-2c516014add5be24aaf2&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2c516014add5be24aaf2&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2c516014add5be24aaf2&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

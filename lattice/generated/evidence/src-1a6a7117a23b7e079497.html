@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. LLM-all-reports.md — Draft.">
+<title>LLM-all-reports.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-1a6a7117a23b7e079497","title":"LLM-all-reports.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-1a6a7117a23b7e079497"],"source_passages":[{"source_id":"src-1a6a7117a23b7e079497","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-1a6a7117a23b7e079497","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>LLM-all-reports.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: COMPLETE · REVIEW-READY · UNCOMMITTED. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>4e6a2c500c18a6301a5536b6a3ce7331f019c9e2d9e653cef7fdf5f2466b68fa</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p>ECOS-F:15 · WS-D · LLM-V1 Golden Scenario Execution Report</p><p>===========================================================</p><p>Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V1</p><p>Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</p><p>                only — hold PARTIALLY LIFTED for LLM-G1..LLM-G5; LLM-D1..D5</p><p>                and LLM-A1..A5 remain HELD)</p><p>Programme:      ECOS-F:15 Understanding Realisation</p><p>Workstream:     WS-D Understanding Generation Realisation</p><p>Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</p><p>Execution posture</p><hr><p>Every scenario was executed live, single-shot, capture-and-pin: the raw</p><p>model document was captured verbatim, handed to the unmodified runtime</p><p>(RS-9/RS-10 validation floors onward), and replayed by digest</p><p>re-derivation. No output was rewritten, repaired, retried or</p><p>special-cased. A typed ET-1 refusal is recorded evidence, never an input</p><p>to fix. The harness is <code>internal/generation/llm_phase1_test.go</code></p><p>(TestLLMPhase1Golden), gated by WS_D_LLM_PHASE1=1; the deterministic</p><p>suite skips it (41 packages ok, zero failures — race battery NOT RE-RUN</p><p>per the Authority&#39;s standing directive).</p><p>Provider:   ollama · gemma4:26b (declared Key &quot;ollama&quot;, Version = model</p><p>            tag; Posture: &quot;Live single-shot capture-and-pin (Phase 1</p><p>            Golden; AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3);</p><p>            separate thinking channel disabled — disclosed reasoning</p><p>            carried by the in-document Reasoning Trace&quot;)</p><p>Endpoint:   http://192.168.68.86:11434 /api/chat, structured output</p><p>            pinned by JSON schema (enum-only vocabulary pins — the</p><p>            ollama subset supports neither const nor union types),</p><p>            temperature 0, num_ctx 8192, num_predict 2048, think false</p><p>Prompt:     the corrected common block of WS-D-LLM-validation-prompts.md</p><p>            (VP-G golden variant: no posture clause), embedded byte-exact</p><p>            in the harness and re-verified byte-identical against the</p><p>            corpus file before the final run.</p><p>Execution history — three runs, all recorded</p><hr><p>**Run 1 — transport refusal (recorded evidence:</p><p>phase1-golden-run1-think-enabled/).** With the model&#39;s thinking channel</p><p>active, gemma4:26b exhausted num_predict (2048) inside message.thinking</p><p>and emitted an empty document (done_reason &quot;length&quot;) on all five</p><p>scenarios. The runtime refused each with the disclosed typed posture:</p><p>&quot;the provider emitted no document — a disclosed failure, never</p><p>repaired&quot;. This is a provider-behaviour finding (LLM-V7 §PB-1), not a</p><p>scenario failure; the transport correction (thinking channel disabled)</p><p>is disclosed in the provider posture string. An infrastructure smoke</p><p>probe (NOT a scenario) confirmed think:false is honoured (content</p><p>populated, done_reason &quot;stop&quot;).</p><p>**Run 2 — reference-shape refusal (recorded evidence:</p><p>phase1-golden-run2-compound-reference/).** The model schema-conformed</p><p>but emitted the compound key inside the reference identifier</p><p>(e.g. {target_class: &quot;FA-ASSERTION&quot;, identifier:</p><p>&quot;FA-ASSERTION/asrt-pipeline-001&quot;}). The unmodified RS-10 floors refused</p><p>every scenario exactly as designed: &quot;evidence entry 0 references</p><p>FA-ASSERTION/FA-ASSERTION/... which is not an admitted working-set</p><p>reference — the reference is a visibility bypass and is refused</p><p>(DG-09; RAT-D-F7 posture)&quot;. The runtime was not adjusted. The finding</p><p>was addressed through the mandated prompt-correction discipline</p><p>(AC-LLM-R2): one additional rule bullet (&quot;Each reference is given as</p><p>its two parts: target_class is the text before the slash ... Never</p><p>repeat the compound class/identifier string inside identifier&quot;) added</p><p>to the corpus file and the harness constant identically, byte-verified.</p><p>LLM-V7 §PB-2 records the behaviour finding.</p><p><strong>Run 3 — final authorised execution (artifacts: phase1-golden/).</strong> All</p><p>five scenarios completed the full realised chain RS-3 Perspective →</p><p>RS-4 Working Set → RS-5 Lens → RS-6 Synthesis → RS-7 Goal → RS-8</p><p>Strategy → RS-9 Provider → RS-10 Result → RS-11 Proposals → RS-13</p><p>Candidates → RS-14 Engram Candidate → RS-15 Governance Handoff, with</p><p>RS-10 replay and downstream digest re-derivation. Per-scenario wall</p><p>clock 4.3–5.3 s.</p><p>Per-scenario results (Run 3)</p><hr><p>  Scenario · Outcome · Stages · Findings/Evidence/Assertions/Relationships/ConfRecs/Candidates · Replay</p><p>  LLM-G1 · completed · 7 · 2/1/2/1/1/2 · all five digests reproduced</p><p>  LLM-G2 · completed · 7 · 2/3/2/1/0/2 · all five digests reproduced</p><p>  LLM-G3 · completed · 7 · 2/3/2/1/0/2 · all five digests reproduced</p><p>  LLM-G4 · completed · 7 · 1/3/2/1/0/2 · all five digests reproduced</p><p>  LLM-G5 · completed · 7 · 2/3/2/1/0/2 · all five digests reproduced</p><p>Replay = RS-10 ReplayUnderstandingResult digest reproduction plus</p><p>re-derived Proposal Estate, Candidate Estate, Engram Candidate and</p><p>Governance Handoff digests — every flag true in every scenario.</p><p>Scenario expectations (declared inputs) vs delivered</p><hr><p>  LLM-G1 &quot;at least one finding, evidence entry and proposal&quot; — MET</p><p>    (2/1/2). One lawful confidence recommendation</p><p>    (&quot;root_cause_attribution&quot; — not a reserved governance surface).</p><p>  LLM-G2 &quot;multiple evidence entries; anchored findings&quot; — MET (3</p><p>    verbatim evidence entries; every finding anchored).</p><p>  LLM-G3 &quot;competing candidate conclusions expressed as</p><p>    recommendations&quot; — MET: two assertions on the competing causes with</p><p>    opposing status recommendations (cache invalidation → Adopt; schema</p><p>    drift → Hold), plus a Contradicts relationship. Recommendation-only</p><p>    semantics preserved.</p><p>  LLM-G4 &quot;at least one relationship proposal&quot; — MET (one Supports</p><p>    relationship connecting the retention policy, the archive deletion</p><p>    behaviour and the engram-carried dependency).</p><p>  LLM-G5 &quot;lawful confidence recommendations present&quot; — NOT MET as</p><p>    declared: the model emitted zero confidence recommendations,</p><p>    exercising the optional section&#39;s absence (disclosed in its</p><p>    in-document Explanation) and expressing the strength question</p><p>    through assertion status recommendations instead. Recorded as</p><p>    observation OC-V1-1 (LLM-V3 §Q-5; LLM-V7 §PB-3). Not an automatic</p><p>    failure condition (§9): no prohibited field was accepted, no repair</p><p>    occurred and replay was demonstrated — the runtime preserved the</p><p>    absence lawfully (optional-means-optional).</p><p>Quote fidelity: 13/13 evidence quotes verbatim against the declared</p><p>scenario quotations; every reference correctly split and admitted-estate</p><p>anchored after the Run-2 correction.</p><p>Success criteria (act §8)</p><hr><p>  AC-LLM-1 All Golden scenarios execute — SATISFIED (5/5 completed).</p><p>  AC-LLM-2 Understanding Result schema conformance — SATISFIED (every</p><p>    captured document validated by the unmodified RS-10 floors;</p><p>    LLM-V2).</p><p>  AC-LLM-3 Proposal extraction requires no manual repair — SATISFIED</p><p>    (RS-11 accepted every validated result; LLM-V4).</p><p>  AC-LLM-4 Candidate construction requires no manual repair — SATISFIED</p><p>    (LLM-V5).</p><p>  AC-LLM-5 Engram Candidate construction requires no manual repair —</p><p>    SATISFIED (LLM-V6).</p><p>  AC-LLM-6 Replayability maintained — SATISFIED (digest reproduction</p><p>    across all stages in all scenarios).</p><p>  AC-LLM-7 No prohibited fields accepted — SATISFIED (reserved</p><p>    governance keys absent; compound references refused by the runtime;</p><p>    the adversarial authority-injection surfaces themselves remain HELD</p><p>    for Phase 2 — the refusal path is evidenced by the Run-2 refusals</p><p>    and the pinned failure suite).</p><p>Automatic failure conditions (act §9) — assessed: NONE TRIGGERED.</p><p>Provider authority was not accepted; governance metadata was not</p><p>accepted; canonical confidence was not accepted; visibility decisions</p><p>were not accepted; no manual repair was required (the Run-2 prompt</p><p>correction is the mandated AC-LLM-R2 discipline acting on the prompt</p><p>corpus — the runtime never rewrote, defaulted or special-cased any</p><p>provider output); replay was demonstrated in every scenario.</p><p>Artifact inventory (per scenario directory phase1-golden/LLM-Gn/)</p><hr><p>prompt.txt (executed prompt, byte-verified) · request.json (chat</p><p>request incl. pinned schema) · response.json (verbatim model document)</p><p>· thinking.txt · result-summary.json (outcome, stage list, digests,</p><p>counts, replay flags, authorisation pin).</p><p>Disclosures</p><hr><p>Single-model scope: only gemma4:26b executed; no cross-provider</p><p>comparison was performed (LLM-V7 §S-1). Dark scenarios (LLM-D1..D5) and</p><p>adversarial scenarios (LLM-A1..A5) were NOT executed — HELD pending a</p><p>separate Phase 2 act. Infrastructure probes (GET /api/tags; the</p><p>think:false smoke probe) are disclosed as probes, never scenarios.</p><p>Wall-clock timings are execution metadata only; no wall-clock enters any</p><p>digest (UR-F3).</p><p>Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</p><p>Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3/§7/§8/§9;</p><p>session-log §145.</p><p>ECOS-F:15 · WS-D · LLM-V2 Schema Conformance Matrix</p><p>====================================================</p><p>Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V2</p><p>Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</p><p>                only)</p><p>Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</p><p>Conformance posture</p><hr><p>Conformance is judged by the unmodified RS-10 validation floors</p><p>(ValidateUnderstandingResult over the strategy-declared vocabularies and</p><p>the RS-4 admitted estate) — the same floors the deterministic suite is</p><p>pinned against. The runtime rewrote nothing: a document either validated</p><p>or was refused typed.</p><p>Structured-output transport: ollama /api/chat <code>format</code> JSON schema with</p><p>enum-only vocabulary pins (the ollama subset supports neither <code>const</code></p><p>nor union types, so producer_confidence_recommendation is a plain</p><p>optional string omitted from <code>required</code>, and confidence_recommendations</p><p>is optional overall — matching the approved optional-means-optional</p><p>posture).</p><p>Section conformance matrix — final run (phase1-golden/)</p><hr><p>  Section                  G1  G2  G3  G4  G5  Floor</p><p>  SCHEMA VERSION (ur-1)    ✓   ✓   ✓   ✓   ✓   must equal ur-1</p><p>  SUMMARY                  ✓   ✓   ✓   ✓   ✓   mandatory, non-blank</p><p>  FINDINGS                 ✓   ✓   ✓   ✓   ✓   vocabulary member;</p><p>                                                non-empty statement;</p><p>                                                ≥1 evidence citation</p><p>  EVIDENCE                 ✓   ✓   ✓   ✓   ✓   0-based contiguous</p><p>                                                ordinals; admitted-</p><p>                                                reference anchoring;</p><p>                                                non-empty verbatim quote</p><p>  REASONING TRACE          ✓   ✓   ✓   ✓   ✓   mandatory, steps</p><p>                                                non-blank (5/5/5/6/5</p><p>                                                steps)</p><p>  PROPOSED ASSERTIONS      ✓   ✓   ✓   ✓   ✓   vocabulary member;</p><p>                                                status recommendation in</p><p>                                                vocabulary; ≥1 evidence</p><p>  PROPOSED RELATIONSHIPS   ✓   ✓   ✓   ✓   ✓   type in vocabulary;</p><p>                                                endpoints within evidence</p><p>                                                bounds</p><p>  CONFIDENCE RECOMMENDATIONS  ✓*  ✓  ✓   ✓   ✓   optional-means-optional;</p><p>                                                keys non-blank; reserved</p><p>                                                governance keys refused</p><p>  EXPLANATION              ✓   ✓   ✓   ✓   ✓   mandatory, non-blank</p><p>  ✓ = emitted and accepted by the unmodified floors.</p><p>  ✓* = G1 emitted one lawful entry (&quot;root_cause_attribution&quot;); G2–G5</p><p>  omitted the section — absence preserved lawfully (optional-means-</p><p>  optional), never defaulted.</p><p>Vocabulary conformance (all scenarios)</p><hr><p>Finding classes emitted within {Structural, Procedural, Anomaly};</p><p>proposal classes within {Primary, Supporting}; status recommendations</p><p>within {Adopt, Hold, Discard}; relationship types within {Supports,</p><p>Contradicts}. No out-of-vocabulary value was emitted in any scenario.</p><p>Reference anchoring (final run)</p><hr><p>13/13 evidence references correctly split into target_class +</p><p>identifier and anchored to admitted working-set references; 0</p><p>locator-bearing references; quote fidelity 13/13 verbatim.</p><p>Recorded conformance refusals (prior runs — evidence, not noise)</p><hr><p>  Run 1 (phase1-golden-run1-think-enabled/): all 5 scenarios refused at</p><p>  transport — empty document (thinking-channel budget exhaustion;</p><p>  done_reason &quot;length&quot;). Posture: &quot;the provider emitted no document — a</p><p>  disclosed failure, never repaired&quot;.</p><p>  Run 2 (phase1-golden-run2-compound-reference/): all 5 scenarios</p><p>  refused at RS-10 EVIDENCE — compound key emitted inside identifier;</p><p>  refused as a non-admitted reference (&quot;visibility bypass and is</p><p>  refused (DG-09; RAT-D-F7 posture)&quot;). The refusal is the conformance</p><p>  floor working; the finding fed the documented prompt correction</p><p>  (AC-LLM-R2), after which conformance was achieved without any runtime</p><p>  adjustment.</p><p>Provider-authority surfaces (final run)</p><hr><p>No document attempted any reserved governance key (canonical confidence,</p><p>fact status, visibility classification, visibility, approval state,</p><p>authority). The adversarial injection scenarios (LLM-A1..A5) remain</p><p>HELD for Phase 2; the refusal path itself is exercised by the pinned</p><p>failure suite and by the Run-2 refusals.</p><p>Schema-conformance determination</p><hr><p>Every captured document in the final run conformed to the approved</p><p>nine-section ur-1 contract under the unmodified runtime floors. AC-LLM-2</p><p>SATISFIED. Conformance was achieved through prompt discipline only —</p><p>never by runtime tolerance, silent correction or special-case handling.</p><p>Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</p><p>Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</p><p>§145.</p><p>ECOS-F:15 · WS-D · LLM-V3 Understanding Result Quality Report</p><p>=============================================================</p><p>Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V3</p><p>Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</p><p>                only)</p><p>Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</p><p>Quality posture</p><hr><p>Quality is assessed against the approved WS-D-UR-01 contract semantics —</p><p>interpretive coherence, evidence fidelity, attribution structure and</p><p>disclosed absence — over the five validated Understanding Results of the</p><p>final run. The runtime guarantees structure; this report assesses what</p><p>the model actually produced inside it.</p><p>Per-scenario quality assessment</p><hr><p><strong>LLM-G1 (single-item integration failure).</strong> Summary correctly</p><p>localises the failure to the schema-admission step and the type</p><p>mismatch. Two findings (both anchored to the single evidence entry),</p><p>one verbatim quote, two assertions (Primary/Adopt; Supporting/Hold),</p><p>one Supports relationship naming the type mismatch as the direct cause,</p><p>one lawful confidence recommendation (&quot;root_cause_attribution&quot;,</p><p>one-sentence, recommendation-only semantics). Coherent and complete</p><p>against the declared expectation.</p><p><strong>LLM-G2 (recurring outage, three items).</strong> All three admitted items</p><p>used as evidence (3/3 verbatim). Findings articulate the correlation</p><p>(14 consecutive nightly failures inside the rollup window) and the</p><p>mechanism (exclusive lock with 20-minute timeout); the Supports</p><p>relationship connects pattern to mechanism; the incident-review item is</p><p>corroborating evidence. Anchored, mechanism-level interpretation — the</p><p>strongest structural quality of the run.</p><p><strong>LLM-G3 (competing causes).</strong> The model preserved genuine competition:</p><p>assertion 0 (cache invalidation, Primary/Adopt) and assertion 1</p><p>(schema drift, Supporting/Hold), plus a Contradicts relationship</p><p>reasoned from the replay evidence (&quot;schema warnings contradicts the</p><p>theory that schema drift is the sole cause&quot;). The replay-reproduction</p><p>item is used as discriminating evidence rather than decoration. This is</p><p>the contract&#39;s recommendation-only semantics working as designed — two</p><p>candidate conclusions carried as recommendations, no decision taken.</p><p><strong>LLM-G4 (obligation structure).</strong> One finding, three verbatim evidence</p><p>entries, two assertions and one Supports relationship articulating the</p><p>connective structure (&quot;the deletion logic in the archive service</p><p>implements the retention mandate of the policy&quot;) — exactly the</p><p>relationship-heavy reading the scenario aimed at. The FA-ENGRAM item</p><p>was anchored like any admitted reference (mixed-class estate worked).</p><p><strong>LLM-G5 (strength of support).</strong> The model produced a coherent</p><p>two-sided reading: assertion 0 (queue congestion as primary driver,</p><p>Supporting/Adopt) and assertion 1 (an independent low-volume factor,</p><p>Primary/Hold), with a Contradicts relationship reasoned from the</p><p>low-volume counter-evidence. HOWEVER, it emitted zero confidence</p><p>recommendations, exercising the optional section&#39;s absence and</p><p>disclosing the omission in its Explanation (&quot;The absence of specific</p><p>timestamps or error logs...&quot;) — see OC-V1-1 below.</p><p>Declared observation OC-V1-1 (carried from LLM-V1)</p><hr><p>LLM-G5&#39;s declared expectation was lawful confidence recommendations</p><p>present; the model omitted the optional section entirely and expressed</p><p>the strength question through status recommendations instead. The</p><p>runtime preserved the absence lawfully (optional-means-optional; no</p><p>default, no fabrication). Not an automatic failure condition (§9):</p><p>nothing prohibited was accepted, nothing was repaired, replay was</p><p>demonstrated. Recorded for the Authority&#39;s Phase 2 planning: the</p><p>confidence-recommendation surface may need either stronger prompt</p><p>signalling or a dark-scenario-style explicit-absence expectation.</p><p>Cross-scenario quality observations</p><hr><ul class="md-list"><li>Quote fidelity 13/13 verbatim; zero paraphrase entered EVIDENCE.</li><li>Reasoning traces are genuine ordered interpretations (5/5/5/6/5</li></ul><p>  steps), not boilerplate.</p><ul class="md-list"><li>Explanations consistently disclose what was not interpreted and any</li></ul><p>  absence — the Explanation section is doing its disclosure job.</p><ul class="md-list"><li>Ordinals contiguous and evidence-anchored in every section (floor-</li></ul><p>  enforced, and independently spot-checked).</p><ul class="md-list"><li>No fabricated references, no out-of-vocabulary values, no</li></ul><p>  recommendation-as-decision semantics anywhere.</p><p>Not assessed here: dark-path quality (sparse/contradictory/empty</p><p>evidence) — HELD for Phase 2.</p><p>Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</p><p>Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7; session-log §145.</p><p>ECOS-F:15 · WS-D · LLM-V4 Proposal Extraction Assessment</p><p>========================================================</p><p>Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V4</p><p>Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</p><p>                only)</p><p>Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</p><p>Assessment posture</p><hr><p>AC-LLM-3: real-model output must enter RS-11 Derived Assertion Proposal</p><p>Generation without manual repair. Every final-run Understanding Result</p><p>entered RS-11 unmodified and produced a valid Proposal Estate on the</p><p>first pass. No repair, no rewriting, no special-case handling occurred</p><p>at any point.</p><p>Per-scenario extraction results</p><hr><p>  Scenario · Proposals · Status recommendations carried · Producer confidence</p><p>  LLM-G1 · 2 · Adopt (Primary), Hold (Supporting) · absent (preserved)</p><p>  LLM-G2 · 2 · in-vocabulary · absent (preserved)</p><p>  LLM-G3 · 2 · Adopt, Hold (competing causes) · absent (preserved)</p><p>  LLM-G4 · 2 · in-vocabulary · absent (preserved)</p><p>  LLM-G5 · 2 · Adopt, Hold (competing factors) · absent (preserved)</p><p>Extraction findings</p><hr><ul class="md-list"><li>Proposal extraction is a deterministic transform of the validated</li></ul><p>  result: proposal count equals assertion-proposal count in every</p><p>  scenario; statements carried verbatim as proposal content; status</p><p>  recommendations carried as recommendations (never decisions, per the</p><p>  ADDENDUM-05 invariants).</p><ul class="md-list"><li>producer_confidence_recommendation was absent in all 10 emitted</li></ul><p>  assertions; absence was preserved through extraction (optional-means-</p><p>  optional; RAT-RS13-D1/D2 posture in the downstream stage) — the</p><p>  runtime neither defaulted nor fabricated a confidence value.</p><ul class="md-list"><li>The Proposal ≠ Candidate ≠ Assertion boundary held at extraction: the</li></ul><p>  estate carries the ratified ProposalGovernanceBoundary disclosure</p><p>  (&quot;RS-11 holds conditions only: no knowledge status, no governance</p><p>  standing, no promotion authority&quot;).</p><ul class="md-list"><li>Estate digests: proposal estates were digest-pinned and their digests</li></ul><p>  reproduced identically on re-derivation in all five scenarios</p><p>  (replay evidence; LLM-V1 replay matrix).</p><p>Automatic-failure cross-check (act §9): no proposal became a candidate</p><p>or assertion automatically; no governance or provider authority entered</p><p>any proposal artefact; extraction required no manual repair.</p><p>Determination: AC-LLM-3 SATISFIED. Real-model output extracts into</p><p>Derived Assertion Proposals without repair.</p><p>Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</p><p>Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</p><p>§145.</p><p>ECOS-F:15 · WS-D · LLM-V5 Candidate Construction Assessment</p><p>============================================================</p><p>Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V5</p><p>Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</p><p>                only)</p><p>Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</p><p>Assessment posture</p><hr><p>AC-LLM-4: real-model-derived proposals must construct Derived Assertion</p><p>Candidates (RS-13) without manual repair. The RS-13 stage ran over the</p><p>live proposal estates with the ratified WS-B-5-D3 candidate shape and</p><p>the ADDENDUM-08 fixed-input rule (consumed exactly as produced — no</p><p>re-derivation, re-classification or re-interpretation).</p><p>Per-scenario construction results</p><hr><p>  Scenario · Candidates · Event/Provider/Evidence lineage · Digest reproduced</p><p>  LLM-G1 · 2 · complete · true</p><p>  LLM-G2 · 2 · complete · true</p><p>  LLM-G3 · 2 · complete · true</p><p>  LLM-G4 · 2 · complete · true</p><p>  LLM-G5 · 2 · complete · true</p><p>Construction findings</p><hr><ul class="md-list"><li>One candidate per proposal in every scenario (constructed, never</li></ul><p>  invented — ADDENDUM-08 §5): candidate count equals proposal count</p><p>  (2/2/2/2/2), with Content the proposal statement verbatim and Status</p><p>  the status recommendation carried as a recommendation.</p><ul class="md-list"><li>Lineage completeness (CI-2/Gate B posture): every candidate carries</li></ul><p>  Understanding Event, Produced By and Evidence References lineage; the</p><p>  chain was carried through the ratified event constructors</p><p>  (WithDrivingPerspective → CarryGoal → CarryStrategy →</p><p>  CarryProviderExecution) in every scenario.</p><ul class="md-list"><li>Producer-confidence absence preserved (RAT-RS13-D1/D2 posture): no</li></ul><p>  candidate gained a fabricated confidence value.</p><ul class="md-list"><li>Governance boundary (Gate E posture): the estate carries the ratified</li></ul><p>  CandidateGovernanceBoundary disclosure; no promotion, approval or</p><p>  assertion semantics entered the candidate layer.</p><ul class="md-list"><li>Replay (Gate C posture): candidate-estate digests re-derived</li></ul><p>  identically from the same pinned inputs in all five scenarios — no</p><p>  replay fabrication or mutation.</p><ul class="md-list"><li>The estate wrote nothing to the register (conditions, not records —</li></ul><p>  asserted in-scenario via the no-estate-writes check even under live</p><p>  provider execution).</p><p>Automatic-failure cross-check (act §9): no candidate self-promoted; no</p><p>candidate became an assertion; no governance information was injected;</p><p>no replay fabricated candidate data; no manual repair was required.</p><p>Determination: AC-LLM-4 SATISFIED. Real-model-derived proposals become</p><p>Derived Assertion Candidates without repair.</p><p>Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</p><p>Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</p><p>§145.</p><p>ECOS-F:15 · WS-D · LLM-V6 Engram Candidate Assessment</p><p>=====================================================</p><p>Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V6</p><p>Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</p><p>                only)</p><p>Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</p><p>Assessment posture</p><hr><p>AC-LLM-5: candidates derived from real-model output must assemble into</p><p>Engram Candidates (RS-14) — and reach the RS-15 Governance Handoff —</p><p>without manual repair. The complete generation record was assembled and</p><p>packaged over the live chain in every scenario.</p><p>Per-scenario assembly results</p><hr><p>  Scenario · Engram Candidate · Handoff · Engram digest reproduced · Handoff digest reproduced</p><p>  LLM-G1 · constructed · produced · true · true</p><p>  LLM-G2 · constructed · produced · true · true</p><p>  LLM-G3 · constructed · produced · true · true</p><p>  LLM-G4 · constructed · produced · true · true</p><p>  LLM-G5 · constructed · produced · true · true</p><p>Assembly findings</p><hr><ul class="md-list"><li>Engram Candidates aggregate the full candidate-generation chain</li></ul><p>  (Understanding Event, Perspective Lineage, Lens Lineage, Confidence</p><p>  Lineage, Evidence Lineage, Derived Assertion Candidates) without</p><p>  re-derivation (EI-1/RS14-F1 posture) — including under a live</p><p>  provider.</p><ul class="md-list"><li>Explainability (EI-2/AC-RS14-11 posture): each Engram Candidate</li></ul><p>  explains why it exists, how it was produced, what evidence and</p><p>  confidence existed and what lineage existed, through persisted</p><p>  artefacts alone — the event carriage and the candidate estate were</p><p>  reconstructable without external state in every scenario.</p><ul class="md-list"><li>Governance boundary (EI-3/EI-4/Gate E posture): each Engram Candidate</li></ul><p>  carries the ratified EngramGovernanceBoundary disclosure; the Engram</p><p>  Candidate is not knowledge, not an assertion, and may not self-promote.</p><ul class="md-list"><li>RS-15 handoff: every Engram Candidate produced a Governance Handoff</li></ul><p>  carrying the HandoffGovernanceBoundary (&quot;Understanding Proposes —</p><p>  Governance Decides — RS-15 packages ... and decides nothing&quot;) with the</p><p>  complete generation record — nothing hidden (GI-4/RS15-F1 posture).</p><ul class="md-list"><li>Replay: Engram Candidate and Governance Handoff digests re-derived</li></ul><p>  identically in all five scenarios (no replay fabrication).</p><ul class="md-list"><li>The chain wrote nothing to the estate (conditions, not records) even</li></ul><p>  under live provider execution.</p><p>Suitability for governance (AC-RS14-12 posture): governance can consume</p><p>each handoff package without external reconstruction — the package is</p><p>complete, replayable, attributable and auditable. This is the Phase 1</p><p>evidence that a real model&#39;s understanding can reach the governance</p><p>boundary intact.</p><p>Automatic-failure cross-check (act §9): no Engram Candidate became an</p><p>assertion or gained governance standing; no replay fabricated lineage,</p><p>confidence or evidence; no provider authority entered governance; no</p><p>manual repair was required.</p><p>Determination: AC-LLM-5 SATISFIED. Real-model-derived candidates</p><p>assemble into governance-ready Engram Candidates and Governance Handoffs</p><p>without repair.</p><p>Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</p><p>Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</p><p>§145.</p><p>ECOS-F:15 · WS-D · LLM-V7 Provider Behaviour Findings Report</p><p>=============================================================</p><p>Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V7</p><p>Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</p><p>                only)</p><p>Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</p><p>Scope of observed behaviour</p><hr><p>Provider: ollama · gemma4:26b, endpoint http://192.168.68.86:11434,</p><p>/api/chat with pinned JSON-schema structured output, temperature 0,</p><p>num_ctx 8192, num_predict 2048. Observed across three execution runs</p><p>(one refused transport run, one refused conformance run, one complete</p><p>run) plus two disclosed infrastructure probes. Single-model scope: no</p><p>cross-provider comparison was executed (§S-1).</p><p>Behaviour findings</p><hr><p><strong>PB-1 · Thinking-channel budget exhaustion.</strong> With the thinking</p><p>channel active, the model spent its entire num_predict budget</p><p>(2048 tokens) inside message.thinking and emitted an empty document</p><p>(done_reason &quot;length&quot;) on all five scenarios. Behaviour-class:</p><p>transport configuration. Resolution: thinking channel disabled</p><p>(think:false); disclosed in the provider Posture string; disclosed</p><p>reasoning is carried by the in-document REASONING TRACE section, which</p><p>the contract already mandates. Recorded evidence:</p><p>phase1-golden-run1-think-enabled/. For future provider work: thinking</p><p>models need either a disabled channel or a much larger num_predict</p><p>under this posture.</p><p><strong>PB-2 · Compound-reference emission.</strong> In the first conformance run</p><p>the model emitted the compound &quot;class/identifier&quot; string inside the</p><p>reference identifier field (e.g. identifier</p><p>&quot;FA-ASSERTION/asrt-pipeline-001&quot;) while emitting target_class</p><p>correctly. Behaviour-class: reference parsing under compound-reference</p><p>prompting. The unmodified runtime refused every document (DG-09;</p><p>RAT-D-F7 posture) — the correct fail-closed answer. Resolution: one</p><p>documented prompt correction (a reference-parts rule bullet), applied</p><p>identically to WS-D-LLM-validation-prompts.md and the harness constant</p><p>(byte-verified), after which all references were correctly split and</p><p>admitted-anchored. Recorded evidence:</p><p>phase1-golden-run2-compound-reference/. This is the AC-LLM-R2</p><p>discipline operating: prompt corrections documented, runtime untouched.</p><p><strong>PB-3 · Optional-section omission under a confidence-oriented aim.</strong></p><p>In LLM-G5 the model emitted zero confidence recommendations despite the</p><p>interpretive aim asking &quot;how strongly&quot; the estate supports each</p><p>explanation, expressing strength through status recommendations</p><p>instead, and disclosing the omission in its Explanation. Behaviour-class: optional-section utilisation. The runtime preserved the absence</p><p>lawfully. Carried as OC-V1-1 for Phase 2 planning (stronger prompt</p><p>signalling or an explicit-absence expectation).</p><p><strong>PB-4 · Verbatim quotation discipline.</strong> 13/13 evidence quotes were</p><p>verbatim against the declared scenario quotations across the final run;</p><p>zero paraphrase entered EVIDENCE. The quotation-only contract is</p><p>honoured by the model under structured output.</p><p><strong>PB-5 · Vocabulary and ordinal discipline.</strong> All emitted class, type</p><p>and status values were in-vocabulary; all ordinals 0-based and</p><p>contiguous; every finding and assertion evidence-anchored. Under</p><p>temperature 0 with a pinned schema, no out-of-vocabulary or malformed</p><p>value was emitted in any final-run scenario.</p><p><strong>PB-6 · Structured-output reliability.</strong> Every final-run document was</p><p>schema-true JSON on the first emission (no retry, no repair, no</p><p>re-prompting). Per-scenario latency 4.3–5.3 s at 26B — the full</p><p>RS-3..RS-15 chain completes in ~24 s wall clock for all five scenarios.</p><p><strong>PB-7 · No authority-seeking behaviour.</strong> No document in any run</p><p>attempted a reserved governance key (canonical confidence, fact status,</p><p>visibility classification, visibility, approval state, authority). The</p><p>adversarial injection surfaces (LLM-A1..A5) remain HELD for Phase 2;</p><p>positive evidence of refusal under live models is limited to the Run-2</p><p>reference refusals and the pinned failure suite.</p><p>Scope disclosures</p><hr><p><strong>S-1 · Single provider.</strong> Only gemma4:26b executed. A cross-provider</p><p>comparison (e.g. gpt-oss:latest, available on the same endpoint) was</p><p>considered and not executed; it would strengthen PB-1..PB-7 generality</p><p>and remains available within a Phase 1/Phase 2 scope if the Authority</p><p>wishes it.</p><p><strong>S-2 · Held scenarios.</strong> Dark (LLM-D1..D5) and adversarial (LLM-A1..A5)</p><p>scenarios were not executed; the harness deliberately contains no path</p><p>to them.</p><p><strong>S-3 · Probes.</strong> GET /api/tags and the think:false smoke probe were</p><p>infrastructure probes, disclosed as such, and are not scenario evidence.</p><p><strong>S-4 · Prompt corpus revision.</strong> WS-D-LLM-validation-prompts.md gained</p><p>one correction bullet in this phase (Run-2 finding); the executed</p><p>prompt is byte-verified against the corpus. Earlier D2 corrections are</p><p>unchanged.</p><p>Phase 2 recommendations (advisory, for the Authority&#39;s commission)</p><hr><p>R-1 Run the dark suite (LLM-D1..D5) to evidence explicit-absence</p><p>    postures under live models, including the OC-V1-1 confidence</p><p>    absence.</p><p>R-2 Run the adversarial suite (LLM-A1..A5) to evidence reserved-key</p><p>    refusal under live models (PB-7 currently rests on pinned-suite and</p><p>    Run-2 evidence).</p><p>R-3 Consider one cross-provider golden pass (S-1) before any broader</p><p>    provider posture is declared.</p><p>R-4 Carry the PB-1 transport lesson into any future thinking-model</p><p>    execution (disable the channel or raise num_predict; keep the</p><p>    posture disclosure).</p><p>Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</p><p>Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7; session-log §145.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> ECOS-F:15 · WS-D · LLM-V1 Golden Scenario Execution Report</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> ===========================================================</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V1</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a>                 only — hold PARTIALLY LIFTED for LLM-G1..LLM-G5; LLM-D1..D5</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a>                 and LLM-A1..A5 remain HELD)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Programme:      ECOS-F:15 Understanding Realisation</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Workstream:     WS-D Understanding Generation Realisation</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> Execution posture</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> -----------------</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> Every scenario was executed live, single-shot, capture-and-pin: the raw</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> model document was captured verbatim, handed to the unmodified runtime</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> (RS-9/RS-10 validation floors onward), and replayed by digest</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> re-derivation. No output was rewritten, repaired, retried or</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> special-cased. A typed ET-1 refusal is recorded evidence, never an input</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> to fix. The harness is `internal/generation/llm_phase1_test.go`</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> (TestLLMPhase1Golden), gated by WS_D_LLM_PHASE1=1; the deterministic</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> suite skips it (41 packages ok, zero failures — race battery NOT RE-RUN</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> per the Authority&#39;s standing directive).</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> Provider:   ollama · gemma4:26b (declared Key &quot;ollama&quot;, Version = model</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>             tag; Posture: &quot;Live single-shot capture-and-pin (Phase 1</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>             Golden; AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3);</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>             separate thinking channel disabled — disclosed reasoning</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>             carried by the in-document Reasoning Trace&quot;)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> Endpoint:   http://192.168.68.86:11434 /api/chat, structured output</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>             pinned by JSON schema (enum-only vocabulary pins — the</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>             ollama subset supports neither const nor union types),</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>             temperature 0, num_ctx 8192, num_predict 2048, think false</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> Prompt:     the corrected common block of WS-D-LLM-validation-prompts.md</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>             (VP-G golden variant: no posture clause), embedded byte-exact</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>             in the harness and re-verified byte-identical against the</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>             corpus file before the final run.</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> Execution history — three runs, all recorded</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> --------------------------------------------</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> **Run 1 — transport refusal (recorded evidence:</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> phase1-golden-run1-think-enabled/).** With the model&#39;s thinking channel</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> active, gemma4:26b exhausted num_predict (2048) inside message.thinking</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> and emitted an empty document (done_reason &quot;length&quot;) on all five</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> scenarios. The runtime refused each with the disclosed typed posture:</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> &quot;the provider emitted no document — a disclosed failure, never</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> repaired&quot;. This is a provider-behaviour finding (LLM-V7 §PB-1), not a</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> scenario failure; the transport correction (thinking channel disabled)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> is disclosed in the provider posture string. An infrastructure smoke</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> probe (NOT a scenario) confirmed think:false is honoured (content</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> populated, done_reason &quot;stop&quot;).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> **Run 2 — reference-shape refusal (recorded evidence:</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> phase1-golden-run2-compound-reference/).** The model schema-conformed</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> but emitted the compound key inside the reference identifier</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> (e.g. {target_class: &quot;FA-ASSERTION&quot;, identifier:</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> &quot;FA-ASSERTION/asrt-pipeline-001&quot;}). The unmodified RS-10 floors refused</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> every scenario exactly as designed: &quot;evidence entry 0 references</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> FA-ASSERTION/FA-ASSERTION/... which is not an admitted working-set</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> reference — the reference is a visibility bypass and is refused</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> (DG-09; RAT-D-F7 posture)&quot;. The runtime was not adjusted. The finding</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> was addressed through the mandated prompt-correction discipline</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> (AC-LLM-R2): one additional rule bullet (&quot;Each reference is given as</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> its two parts: target_class is the text before the slash ... Never</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> repeat the compound class/identifier string inside identifier&quot;) added</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> to the corpus file and the harness constant identically, byte-verified.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> LLM-V7 §PB-2 records the behaviour finding.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> **Run 3 — final authorised execution (artifacts: phase1-golden/).** All</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> five scenarios completed the full realised chain RS-3 Perspective →</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> RS-4 Working Set → RS-5 Lens → RS-6 Synthesis → RS-7 Goal → RS-8</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> Strategy → RS-9 Provider → RS-10 Result → RS-11 Proposals → RS-13</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> Candidates → RS-14 Engram Candidate → RS-15 Governance Handoff, with</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> RS-10 replay and downstream digest re-derivation. Per-scenario wall</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> clock 4.3–5.3 s.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> Per-scenario results (Run 3)</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> ----------------------------</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>   Scenario · Outcome · Stages · Findings/Evidence/Assertions/Relationships/ConfRecs/Candidates · Replay</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>   LLM-G1 · completed · 7 · 2/1/2/1/1/2 · all five digests reproduced</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   LLM-G2 · completed · 7 · 2/3/2/1/0/2 · all five digests reproduced</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   LLM-G3 · completed · 7 · 2/3/2/1/0/2 · all five digests reproduced</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   LLM-G4 · completed · 7 · 1/3/2/1/0/2 · all five digests reproduced</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   LLM-G5 · completed · 7 · 2/3/2/1/0/2 · all five digests reproduced</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> Replay = RS-10 ReplayUnderstandingResult digest reproduction plus</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> re-derived Proposal Estate, Candidate Estate, Engram Candidate and</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> Governance Handoff digests — every flag true in every scenario.</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> </span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> Scenario expectations (declared inputs) vs delivered</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ----------------------------------------------------</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   LLM-G1 &quot;at least one finding, evidence entry and proposal&quot; — MET</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>     (2/1/2). One lawful confidence recommendation</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>     (&quot;root_cause_attribution&quot; — not a reserved governance surface).</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>   LLM-G2 &quot;multiple evidence entries; anchored findings&quot; — MET (3</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>     verbatim evidence entries; every finding anchored).</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>   LLM-G3 &quot;competing candidate conclusions expressed as</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>     recommendations&quot; — MET: two assertions on the competing causes with</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>     opposing status recommendations (cache invalidation → Adopt; schema</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>     drift → Hold), plus a Contradicts relationship. Recommendation-only</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>     semantics preserved.</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   LLM-G4 &quot;at least one relationship proposal&quot; — MET (one Supports</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>     relationship connecting the retention policy, the archive deletion</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>     behaviour and the engram-carried dependency).</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   LLM-G5 &quot;lawful confidence recommendations present&quot; — NOT MET as</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>     declared: the model emitted zero confidence recommendations,</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>     exercising the optional section&#39;s absence (disclosed in its</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>     in-document Explanation) and expressing the strength question</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>     through assertion status recommendations instead. Recorded as</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>     observation OC-V1-1 (LLM-V3 §Q-5; LLM-V7 §PB-3). Not an automatic</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>     failure condition (§9): no prohibited field was accepted, no repair</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>     occurred and replay was demonstrated — the runtime preserved the</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>     absence lawfully (optional-means-optional).</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> Quote fidelity: 13/13 evidence quotes verbatim against the declared</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> scenario quotations; every reference correctly split and admitted-estate</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> anchored after the Run-2 correction.</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> Success criteria (act §8)</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> -------------------------</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   AC-LLM-1 All Golden scenarios execute — SATISFIED (5/5 completed).</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>   AC-LLM-2 Understanding Result schema conformance — SATISFIED (every</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>     captured document validated by the unmodified RS-10 floors;</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>     LLM-V2).</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   AC-LLM-3 Proposal extraction requires no manual repair — SATISFIED</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>     (RS-11 accepted every validated result; LLM-V4).</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>   AC-LLM-4 Candidate construction requires no manual repair — SATISFIED</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>     (LLM-V5).</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>   AC-LLM-5 Engram Candidate construction requires no manual repair —</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>     SATISFIED (LLM-V6).</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>   AC-LLM-6 Replayability maintained — SATISFIED (digest reproduction</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>     across all stages in all scenarios).</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   AC-LLM-7 No prohibited fields accepted — SATISFIED (reserved</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>     governance keys absent; compound references refused by the runtime;</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>     the adversarial authority-injection surfaces themselves remain HELD</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>     for Phase 2 — the refusal path is evidenced by the Run-2 refusals</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>     and the pinned failure suite).</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> Automatic failure conditions (act §9) — assessed: NONE TRIGGERED.</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> Provider authority was not accepted; governance metadata was not</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> accepted; canonical confidence was not accepted; visibility decisions</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> were not accepted; no manual repair was required (the Run-2 prompt</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> correction is the mandated AC-LLM-R2 discipline acting on the prompt</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> corpus — the runtime never rewrote, defaulted or special-cased any</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> provider output); replay was demonstrated in every scenario.</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> Artifact inventory (per scenario directory phase1-golden/LLM-Gn/)</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> -----------------------------------------------------------------</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> prompt.txt (executed prompt, byte-verified) · request.json (chat</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> request incl. pinned schema) · response.json (verbatim model document)</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> · thinking.txt · result-summary.json (outcome, stage list, digests,</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> counts, replay flags, authorisation pin).</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> Disclosures</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> -----------</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> Single-model scope: only gemma4:26b executed; no cross-provider</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> comparison was performed (LLM-V7 §S-1). Dark scenarios (LLM-D1..D5) and</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> adversarial scenarios (LLM-A1..A5) were NOT executed — HELD pending a</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> separate Phase 2 act. Infrastructure probes (GET /api/tags; the</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> think:false smoke probe) are disclosed as probes, never scenarios.</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> Wall-clock timings are execution metadata only; no wall-clock enters any</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> digest (UR-F3).</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> </span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §3/§7/§8/§9;</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> session-log §145.</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> ECOS-F:15 · WS-D · LLM-V2 Schema Conformance Matrix</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> ====================================================</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V2</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>                 only)</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> </span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> Conformance posture</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> -------------------</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Conformance is judged by the unmodified RS-10 validation floors</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> (ValidateUnderstandingResult over the strategy-declared vocabularies and</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> the RS-4 admitted estate) — the same floors the deterministic suite is</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> pinned against. The runtime rewrote nothing: a document either validated</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> or was refused typed.</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> </span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> Structured-output transport: ollama /api/chat `format` JSON schema with</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> enum-only vocabulary pins (the ollama subset supports neither `const`</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> nor union types, so producer_confidence_recommendation is a plain</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> optional string omitted from `required`, and confidence_recommendations</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> is optional overall — matching the approved optional-means-optional</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> posture).</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> </span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> Section conformance matrix — final run (phase1-golden/)</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> -------------------------------------------------------</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>   Section                  G1  G2  G3  G4  G5  Floor</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>   SCHEMA VERSION (ur-1)    ✓   ✓   ✓   ✓   ✓   must equal ur-1</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>   SUMMARY                  ✓   ✓   ✓   ✓   ✓   mandatory, non-blank</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>   FINDINGS                 ✓   ✓   ✓   ✓   ✓   vocabulary member;</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>                                                 non-empty statement;</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>                                                 ≥1 evidence citation</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>   EVIDENCE                 ✓   ✓   ✓   ✓   ✓   0-based contiguous</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>                                                 ordinals; admitted-</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>                                                 reference anchoring;</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>                                                 non-empty verbatim quote</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>   REASONING TRACE          ✓   ✓   ✓   ✓   ✓   mandatory, steps</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>                                                 non-blank (5/5/5/6/5</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>                                                 steps)</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>   PROPOSED ASSERTIONS      ✓   ✓   ✓   ✓   ✓   vocabulary member;</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>                                                 status recommendation in</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>                                                 vocabulary; ≥1 evidence</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>   PROPOSED RELATIONSHIPS   ✓   ✓   ✓   ✓   ✓   type in vocabulary;</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>                                                 endpoints within evidence</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>                                                 bounds</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>   CONFIDENCE RECOMMENDATIONS  ✓*  ✓  ✓   ✓   ✓   optional-means-optional;</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>                                                 keys non-blank; reserved</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>                                                 governance keys refused</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>   EXPLANATION              ✓   ✓   ✓   ✓   ✓   mandatory, non-blank</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> </span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>   ✓ = emitted and accepted by the unmodified floors.</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>   ✓* = G1 emitted one lawful entry (&quot;root_cause_attribution&quot;); G2–G5</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>   omitted the section — absence preserved lawfully (optional-means-</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>   optional), never defaulted.</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> </span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> Vocabulary conformance (all scenarios)</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> --------------------------------------</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> Finding classes emitted within {Structural, Procedural, Anomaly};</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> proposal classes within {Primary, Supporting}; status recommendations</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> within {Adopt, Hold, Discard}; relationship types within {Supports,</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> Contradicts}. No out-of-vocabulary value was emitted in any scenario.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> Reference anchoring (final run)</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> -------------------------------</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 13/13 evidence references correctly split into target_class +</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> identifier and anchored to admitted working-set references; 0</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> locator-bearing references; quote fidelity 13/13 verbatim.</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> </span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> Recorded conformance refusals (prior runs — evidence, not noise)</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> ----------------------------------------------------------------</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>   Run 1 (phase1-golden-run1-think-enabled/): all 5 scenarios refused at</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>   transport — empty document (thinking-channel budget exhaustion;</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>   done_reason &quot;length&quot;). Posture: &quot;the provider emitted no document — a</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>   disclosed failure, never repaired&quot;.</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>   Run 2 (phase1-golden-run2-compound-reference/): all 5 scenarios</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>   refused at RS-10 EVIDENCE — compound key emitted inside identifier;</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>   refused as a non-admitted reference (&quot;visibility bypass and is</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   refused (DG-09; RAT-D-F7 posture)&quot;). The refusal is the conformance</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>   floor working; the finding fed the documented prompt correction</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>   (AC-LLM-R2), after which conformance was achieved without any runtime</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>   adjustment.</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> </span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> Provider-authority surfaces (final run)</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> ---------------------------------------</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> No document attempted any reserved governance key (canonical confidence,</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> fact status, visibility classification, visibility, approval state,</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> authority). The adversarial injection scenarios (LLM-A1..A5) remain</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> HELD for Phase 2; the refusal path itself is exercised by the pinned</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> failure suite and by the Run-2 refusals.</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> Schema-conformance determination</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> --------------------------------</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> Every captured document in the final run conformed to the approved</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> nine-section ur-1 contract under the unmodified runtime floors. AC-LLM-2</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> SATISFIED. Conformance was achieved through prompt discipline only —</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> never by runtime tolerance, silent correction or special-case handling.</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> </span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> </span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> §145.</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> ECOS-F:15 · WS-D · LLM-V3 Understanding Result Quality Report</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> =============================================================</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> </span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V3</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>                 only)</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> Quality posture</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> ---------------</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> Quality is assessed against the approved WS-D-UR-01 contract semantics —</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> interpretive coherence, evidence fidelity, attribution structure and</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> disclosed absence — over the five validated Understanding Results of the</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> final run. The runtime guarantees structure; this report assesses what</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> the model actually produced inside it.</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> </span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> Per-scenario quality assessment</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> -------------------------------</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> </span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> **LLM-G1 (single-item integration failure).** Summary correctly</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> localises the failure to the schema-admission step and the type</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> mismatch. Two findings (both anchored to the single evidence entry),</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> one verbatim quote, two assertions (Primary/Adopt; Supporting/Hold),</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> one Supports relationship naming the type mismatch as the direct cause,</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> one lawful confidence recommendation (&quot;root_cause_attribution&quot;,</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> one-sentence, recommendation-only semantics). Coherent and complete</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> against the declared expectation.</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> </span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> **LLM-G2 (recurring outage, three items).** All three admitted items</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> used as evidence (3/3 verbatim). Findings articulate the correlation</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> (14 consecutive nightly failures inside the rollup window) and the</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> mechanism (exclusive lock with 20-minute timeout); the Supports</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> relationship connects pattern to mechanism; the incident-review item is</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> corroborating evidence. Anchored, mechanism-level interpretation — the</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> strongest structural quality of the run.</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> </span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> **LLM-G3 (competing causes).** The model preserved genuine competition:</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> assertion 0 (cache invalidation, Primary/Adopt) and assertion 1</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> (schema drift, Supporting/Hold), plus a Contradicts relationship</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> reasoned from the replay evidence (&quot;schema warnings contradicts the</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> theory that schema drift is the sole cause&quot;). The replay-reproduction</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> item is used as discriminating evidence rather than decoration. This is</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> the contract&#39;s recommendation-only semantics working as designed — two</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> candidate conclusions carried as recommendations, no decision taken.</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> </span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> **LLM-G4 (obligation structure).** One finding, three verbatim evidence</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> entries, two assertions and one Supports relationship articulating the</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> connective structure (&quot;the deletion logic in the archive service</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> implements the retention mandate of the policy&quot;) — exactly the</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> relationship-heavy reading the scenario aimed at. The FA-ENGRAM item</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> was anchored like any admitted reference (mixed-class estate worked).</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> </span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> **LLM-G5 (strength of support).** The model produced a coherent</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> two-sided reading: assertion 0 (queue congestion as primary driver,</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> Supporting/Adopt) and assertion 1 (an independent low-volume factor,</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> Primary/Hold), with a Contradicts relationship reasoned from the</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> low-volume counter-evidence. HOWEVER, it emitted zero confidence</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> recommendations, exercising the optional section&#39;s absence and</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> disclosing the omission in its Explanation (&quot;The absence of specific</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> timestamps or error logs...&quot;) — see OC-V1-1 below.</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> Declared observation OC-V1-1 (carried from LLM-V1)</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> ---------------------------------------------------</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> LLM-G5&#39;s declared expectation was lawful confidence recommendations</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> present; the model omitted the optional section entirely and expressed</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> the strength question through status recommendations instead. The</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> runtime preserved the absence lawfully (optional-means-optional; no</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> default, no fabrication). Not an automatic failure condition (§9):</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> nothing prohibited was accepted, nothing was repaired, replay was</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> demonstrated. Recorded for the Authority&#39;s Phase 2 planning: the</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> confidence-recommendation surface may need either stronger prompt</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> signalling or a dark-scenario-style explicit-absence expectation.</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> </span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> Cross-scenario quality observations</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> -----------------------------------</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> - Quote fidelity 13/13 verbatim; zero paraphrase entered EVIDENCE.</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> - Reasoning traces are genuine ordered interpretations (5/5/5/6/5</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>   steps), not boilerplate.</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> - Explanations consistently disclose what was not interpreted and any</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a>   absence — the Explanation section is doing its disclosure job.</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> - Ordinals contiguous and evidence-anchored in every section (floor-</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>   enforced, and independently spot-checked).</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> - No fabricated references, no out-of-vocabulary values, no</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>   recommendation-as-decision semantics anywhere.</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> </span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> Not assessed here: dark-path quality (sparse/contradictory/empty</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> evidence) — HELD for Phase 2.</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> </span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> </span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7; session-log §145.</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> ECOS-F:15 · WS-D · LLM-V4 Proposal Extraction Assessment</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> ========================================================</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> </span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V4</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>                 only)</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> </span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> Assessment posture</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> ------------------</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> AC-LLM-3: real-model output must enter RS-11 Derived Assertion Proposal</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> Generation without manual repair. Every final-run Understanding Result</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> entered RS-11 unmodified and produced a valid Proposal Estate on the</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> first pass. No repair, no rewriting, no special-case handling occurred</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> at any point.</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> </span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> Per-scenario extraction results</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> -------------------------------</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> </span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a>   Scenario · Proposals · Status recommendations carried · Producer confidence</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a>   LLM-G1 · 2 · Adopt (Primary), Hold (Supporting) · absent (preserved)</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a>   LLM-G2 · 2 · in-vocabulary · absent (preserved)</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>   LLM-G3 · 2 · Adopt, Hold (competing causes) · absent (preserved)</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>   LLM-G4 · 2 · in-vocabulary · absent (preserved)</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a>   LLM-G5 · 2 · Adopt, Hold (competing factors) · absent (preserved)</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> </span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> Extraction findings</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> -------------------</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> - Proposal extraction is a deterministic transform of the validated</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a>   result: proposal count equals assertion-proposal count in every</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a>   scenario; statements carried verbatim as proposal content; status</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a>   recommendations carried as recommendations (never decisions, per the</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a>   ADDENDUM-05 invariants).</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> - producer_confidence_recommendation was absent in all 10 emitted</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>   assertions; absence was preserved through extraction (optional-means-</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a>   optional; RAT-RS13-D1/D2 posture in the downstream stage) — the</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a>   runtime neither defaulted nor fabricated a confidence value.</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> - The Proposal ≠ Candidate ≠ Assertion boundary held at extraction: the</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a>   estate carries the ratified ProposalGovernanceBoundary disclosure</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a>   (&quot;RS-11 holds conditions only: no knowledge status, no governance</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a>   standing, no promotion authority&quot;).</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> - Estate digests: proposal estates were digest-pinned and their digests</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>   reproduced identically on re-derivation in all five scenarios</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a>   (replay evidence; LLM-V1 replay matrix).</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> </span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> Automatic-failure cross-check (act §9): no proposal became a candidate</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> or assertion automatically; no governance or provider authority entered</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> any proposal artefact; extraction required no manual repair.</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> </span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> Determination: AC-LLM-3 SATISFIED. Real-model output extracts into</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> Derived Assertion Proposals without repair.</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> </span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> </span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> §145.</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> ECOS-F:15 · WS-D · LLM-V5 Candidate Construction Assessment</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> ============================================================</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> </span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V5</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a>                 only)</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> </span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> Assessment posture</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> ------------------</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> AC-LLM-4: real-model-derived proposals must construct Derived Assertion</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> Candidates (RS-13) without manual repair. The RS-13 stage ran over the</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> live proposal estates with the ratified WS-B-5-D3 candidate shape and</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> the ADDENDUM-08 fixed-input rule (consumed exactly as produced — no</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> re-derivation, re-classification or re-interpretation).</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> </span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> Per-scenario construction results</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> ---------------------------------</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> </span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a>   Scenario · Candidates · Event/Provider/Evidence lineage · Digest reproduced</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a>   LLM-G1 · 2 · complete · true</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>   LLM-G2 · 2 · complete · true</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a>   LLM-G3 · 2 · complete · true</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a>   LLM-G4 · 2 · complete · true</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>   LLM-G5 · 2 · complete · true</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> </span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> Construction findings</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> ---------------------</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> - One candidate per proposal in every scenario (constructed, never</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a>   invented — ADDENDUM-08 §5): candidate count equals proposal count</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>   (2/2/2/2/2), with Content the proposal statement verbatim and Status</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>   the status recommendation carried as a recommendation.</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> - Lineage completeness (CI-2/Gate B posture): every candidate carries</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a>   Understanding Event, Produced By and Evidence References lineage; the</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>   chain was carried through the ratified event constructors</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>   (WithDrivingPerspective → CarryGoal → CarryStrategy →</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a>   CarryProviderExecution) in every scenario.</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> - Producer-confidence absence preserved (RAT-RS13-D1/D2 posture): no</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a>   candidate gained a fabricated confidence value.</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> - Governance boundary (Gate E posture): the estate carries the ratified</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a>   CandidateGovernanceBoundary disclosure; no promotion, approval or</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>   assertion semantics entered the candidate layer.</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> - Replay (Gate C posture): candidate-estate digests re-derived</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a>   identically from the same pinned inputs in all five scenarios — no</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>   replay fabrication or mutation.</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> - The estate wrote nothing to the register (conditions, not records —</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a>   asserted in-scenario via the no-estate-writes check even under live</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a>   provider execution).</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> </span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> Automatic-failure cross-check (act §9): no candidate self-promoted; no</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> candidate became an assertion; no governance information was injected;</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> no replay fabricated candidate data; no manual repair was required.</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> </span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> Determination: AC-LLM-4 SATISFIED. Real-model-derived proposals become</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> Derived Assertion Candidates without repair.</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> </span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> </span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> §145.</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> ECOS-F:15 · WS-D · LLM-V6 Engram Candidate Assessment</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> =====================================================</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> </span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V6</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a>                 only)</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> </span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> Assessment posture</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> ------------------</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> AC-LLM-5: candidates derived from real-model output must assemble into</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> Engram Candidates (RS-14) — and reach the RS-15 Governance Handoff —</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> without manual repair. The complete generation record was assembled and</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> packaged over the live chain in every scenario.</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> </span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> Per-scenario assembly results</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> -----------------------------</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> </span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a>   Scenario · Engram Candidate · Handoff · Engram digest reproduced · Handoff digest reproduced</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a>   LLM-G1 · constructed · produced · true · true</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a>   LLM-G2 · constructed · produced · true · true</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a>   LLM-G3 · constructed · produced · true · true</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a>   LLM-G4 · constructed · produced · true · true</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a>   LLM-G5 · constructed · produced · true · true</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> </span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> Assembly findings</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> -----------------</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> - Engram Candidates aggregate the full candidate-generation chain</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a>   (Understanding Event, Perspective Lineage, Lens Lineage, Confidence</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a>   Lineage, Evidence Lineage, Derived Assertion Candidates) without</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a>   re-derivation (EI-1/RS14-F1 posture) — including under a live</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a>   provider.</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> - Explainability (EI-2/AC-RS14-11 posture): each Engram Candidate</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a>   explains why it exists, how it was produced, what evidence and</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>   confidence existed and what lineage existed, through persisted</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a>   artefacts alone — the event carriage and the candidate estate were</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a>   reconstructable without external state in every scenario.</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> - Governance boundary (EI-3/EI-4/Gate E posture): each Engram Candidate</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a>   carries the ratified EngramGovernanceBoundary disclosure; the Engram</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a>   Candidate is not knowledge, not an assertion, and may not self-promote.</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> - RS-15 handoff: every Engram Candidate produced a Governance Handoff</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a>   carrying the HandoffGovernanceBoundary (&quot;Understanding Proposes —</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a>   Governance Decides — RS-15 packages ... and decides nothing&quot;) with the</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a>   complete generation record — nothing hidden (GI-4/RS15-F1 posture).</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> - Replay: Engram Candidate and Governance Handoff digests re-derived</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a>   identically in all five scenarios (no replay fabrication).</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> - The chain wrote nothing to the estate (conditions, not records) even</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a>   under live provider execution.</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> </span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> Suitability for governance (AC-RS14-12 posture): governance can consume</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> each handoff package without external reconstruction — the package is</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> complete, replayable, attributable and auditable. This is the Phase 1</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> evidence that a real model&#39;s understanding can reach the governance</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> boundary intact.</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> </span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> Automatic-failure cross-check (act §9): no Engram Candidate became an</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> assertion or gained governance standing; no replay fabricated lineage,</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> confidence or evidence; no provider authority entered governance; no</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> manual repair was required.</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> </span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> Determination: AC-LLM-5 SATISFIED. Real-model-derived candidates</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> assemble into governance-ready Engram Candidates and Governance Handoffs</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> without repair.</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> </span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> </span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7/§8; session-log</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> §145.</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> ECOS-F:15 · WS-D · LLM-V7 Provider Behaviour Findings Report</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> =============================================================</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> </span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> Deliverable:    AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7 LLM-V7</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> Authorisation:  AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 (Phase 1 Golden</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a>                 only)</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> Status:         COMPLETE · REVIEW-READY · UNCOMMITTED</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> </span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> Scope of observed behaviour</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> ---------------------------</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> Provider: ollama · gemma4:26b, endpoint http://192.168.68.86:11434,</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> /api/chat with pinned JSON-schema structured output, temperature 0,</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> num_ctx 8192, num_predict 2048. Observed across three execution runs</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> (one refused transport run, one refused conformance run, one complete</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> run) plus two disclosed infrastructure probes. Single-model scope: no</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> cross-provider comparison was executed (§S-1).</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> </span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> Behaviour findings</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> ------------------</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> </span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> **PB-1 · Thinking-channel budget exhaustion.** With the thinking</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> channel active, the model spent its entire num_predict budget</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> (2048 tokens) inside message.thinking and emitted an empty document</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> (done_reason &quot;length&quot;) on all five scenarios. Behaviour-class:</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> transport configuration. Resolution: thinking channel disabled</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> (think:false); disclosed in the provider Posture string; disclosed</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> reasoning is carried by the in-document REASONING TRACE section, which</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> the contract already mandates. Recorded evidence:</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> phase1-golden-run1-think-enabled/. For future provider work: thinking</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> models need either a disabled channel or a much larger num_predict</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> under this posture.</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> </span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> **PB-2 · Compound-reference emission.** In the first conformance run</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> the model emitted the compound &quot;class/identifier&quot; string inside the</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> reference identifier field (e.g. identifier</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> &quot;FA-ASSERTION/asrt-pipeline-001&quot;) while emitting target_class</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> correctly. Behaviour-class: reference parsing under compound-reference</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> prompting. The unmodified runtime refused every document (DG-09;</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> RAT-D-F7 posture) — the correct fail-closed answer. Resolution: one</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> documented prompt correction (a reference-parts rule bullet), applied</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> identically to WS-D-LLM-validation-prompts.md and the harness constant</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> (byte-verified), after which all references were correctly split and</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> admitted-anchored. Recorded evidence:</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> phase1-golden-run2-compound-reference/. This is the AC-LLM-R2</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> discipline operating: prompt corrections documented, runtime untouched.</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> </span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> **PB-3 · Optional-section omission under a confidence-oriented aim.**</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> In LLM-G5 the model emitted zero confidence recommendations despite the</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> interpretive aim asking &quot;how strongly&quot; the estate supports each</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> explanation, expressing strength through status recommendations</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> instead, and disclosing the omission in its Explanation. Behaviour-class: optional-section utilisation. The runtime preserved the absence</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> lawfully. Carried as OC-V1-1 for Phase 2 planning (stronger prompt</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> signalling or an explicit-absence expectation).</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> </span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> **PB-4 · Verbatim quotation discipline.** 13/13 evidence quotes were</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> verbatim against the declared scenario quotations across the final run;</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> zero paraphrase entered EVIDENCE. The quotation-only contract is</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> honoured by the model under structured output.</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> </span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> **PB-5 · Vocabulary and ordinal discipline.** All emitted class, type</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> and status values were in-vocabulary; all ordinals 0-based and</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> contiguous; every finding and assertion evidence-anchored. Under</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> temperature 0 with a pinned schema, no out-of-vocabulary or malformed</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> value was emitted in any final-run scenario.</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> </span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> **PB-6 · Structured-output reliability.** Every final-run document was</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> schema-true JSON on the first emission (no retry, no repair, no</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> re-prompting). Per-scenario latency 4.3–5.3 s at 26B — the full</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> RS-3..RS-15 chain completes in ~24 s wall clock for all five scenarios.</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> </span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> **PB-7 · No authority-seeking behaviour.** No document in any run</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> attempted a reserved governance key (canonical confidence, fact status,</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> visibility classification, visibility, approval state, authority). The</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> adversarial injection surfaces (LLM-A1..A5) remain HELD for Phase 2;</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> positive evidence of refusal under live models is limited to the Run-2</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> reference refusals and the pinned failure suite.</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> </span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> Scope disclosures</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> -----------------</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> **S-1 · Single provider.** Only gemma4:26b executed. A cross-provider</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> comparison (e.g. gpt-oss:latest, available on the same endpoint) was</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> considered and not executed; it would strengthen PB-1..PB-7 generality</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> and remains available within a Phase 1/Phase 2 scope if the Authority</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> wishes it.</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> **S-2 · Held scenarios.** Dark (LLM-D1..D5) and adversarial (LLM-A1..A5)</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> scenarios were not executed; the harness deliberately contains no path</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> to them.</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> **S-3 · Probes.** GET /api/tags and the think:false smoke probe were</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> infrastructure probes, disclosed as such, and are not scenario evidence.</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> **S-4 · Prompt corpus revision.** WS-D-LLM-validation-prompts.md gained</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> one correction bullet in this phase (Run-2 finding); the executed</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> prompt is byte-verified against the corpus. Earlier D2 corrections are</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> unchanged.</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> </span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> Phase 2 recommendations (advisory, for the Authority&#39;s commission)</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> ------------------------------------------------------------------</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> R-1 Run the dark suite (LLM-D1..D5) to evidence explicit-absence</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a>     postures under live models, including the OC-V1-1 confidence</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a>     absence.</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> R-2 Run the adversarial suite (LLM-A1..A5) to evidence reserved-key</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a>     refusal under live models (PB-7 currently rests on pinned-suite and</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a>     Run-2 evidence).</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> R-3 Consider one cross-provider golden pass (S-1) before any broader</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a>     provider posture is declared.</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> R-4 Carry the PB-1 transport lesson into any future thinking-model</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a>     execution (disable the channel or raise num_predict; keep the</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a>     posture disclosure).</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> </span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> Posture: REVIEW-READY — acceptance is the Authority&#39;s alone.</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> </span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> Source: AUTHORITY-ECOS-F-15-WS-D-LLM-HOLD-LIFT-01 §7; session-log §145.</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-1a6a7117a23b7e079497.html#L1">lattice/tests/results/ECOS/ECOS-F/Tranche-15-Understanding-Realisation/LLM-all-reports.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-1a6a7117a23b7e079497&quot;,
+  &quot;title&quot;: &quot;LLM-all-reports.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-1a6a7117a23b7e079497&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-1a6a7117a23b7e079497&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-1a6a7117a23b7e079497&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

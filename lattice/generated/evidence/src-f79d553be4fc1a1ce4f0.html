@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-12-2-d2-node-test-assessment.md — Draft.">
+<title>ECOS-F-12-2-d2-node-test-assessment.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-f79d553be4fc1a1ce4f0","title":"ECOS-F-12-2-d2-node-test-assessment.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-f79d553be4fc1a1ce4f0"],"source_passages":[{"source_id":"src-f79d553be4fc1a1ce4f0","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-f79d553be4fc1a1ce4f0","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-12-2-d2-node-test-assessment.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>06ac2772ab3c788b015657c1193ae4353431607fd631b9f4e84473a022afafa0</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-12-2-d2 — Node Test Assessment</p><p class="md-heading md-h2">Sub-Lattice Determination Work Unit · ECOS-F:12:2</p><p>Tranche: ECOS-F:12 — Topology, Authority and Knowledge-System Architecture</p><p>Deliverable: D-2 of 7</p><p>Record class: <strong>Work-unit determination record — review-ready.</strong> Evaluates every candidate sub-lattice interpretation against the Node Test (N-2), satisfying AC-12-2-4 (&quot;no candidate may bypass the node test&quot;) and determining open assumption AC-2. Ineffective until AUTHORITY-ECOS-F-12-2-REVIEW-01 accepts it (charter §5.3).</p><hr><p class="md-heading md-h2">1. The Instrument</p><p>N-2 (accepted :12:1), the governing F:12 admission discipline:</p><p>```text</p><p>Node Test (N-2)</p><p>  &quot;Would the construct survive any reasonable</p><p>   implementation change?&quot;</p><p>A construct enters the topology plane (as a node, per</p><p>N-1: node = authority domain) only if it is invariant</p><p>across implementation choices. Constructs that depend</p><p>on a mechanism, store, runtime shape or placement</p><p>belong to the mechanism plane (N-4 layer discipline).</p><p>```</p><p>AC-12-2-4 requires this test be applied to <strong>every</strong> candidate sub-lattice interpretation. Six candidates exist across the estate. None bypasses the test.</p><hr><p class="md-heading md-h2">2. Candidate Evaluation Table</p><table class="md-table"><thead><tr><th>#</th><th>Candidate</th><th>Source plane</th><th>N-2 outcome</th><th>Plane verdict</th></tr></thead><tbody><tr><td>K-1</td><td>Sub-lattice as runtime boundary</td><td>Mechanism (instances, stores, process domains)</td><td><strong>FAIL</strong> — a runtime boundary is an implementation fact; a reasonable implementation change (re-sharding, re-hosting, store consolidation) erases or redraws it</td><td>Mechanism plane; must not appear in identifiers (RIA-04 posture — locator/naming layer never encodes runtime partitioning as if structural; recorded as :12:3 input, recommendation-grade)</td></tr><tr><td>K-2</td><td>Sub-lattice as nested ownership domain</td><td>Authority plane <strong>iff</strong> recorded act</td><td><strong>PASS — as a topology node, not as a sub-lattice.</strong> It passes *because* it is an authority domain (N-1) established by a recorded authority act (nested-lattice condition 2b; ADR-0152 D-G); without the act it is presentation only and fails N-2</td><td>Topology plane, under existing node vocabulary + N-5 nesting discipline; the &quot;sub-lattice&quot; word is retired (TD-7)</td></tr><tr><td>K-3</td><td>Sub-lattice as locality partition</td><td>Locator/placement plane</td><td><strong>FAIL</strong> — locality is placement- and locator-layer (ADR-0152 D-F; ADR-0144); a reasonable implementation change re-places the data</td><td>Locator/placement plane; :12:3 input (W-1, recommendation-grade)</td></tr><tr><td>K-4</td><td>Registry family as sub-lattice</td><td>Record/family plane</td><td><strong>FAIL — by ratified negation.</strong> ADR-0159 §8/D-2: &quot;a family forms neither a lattice nor a sub-lattice in the authority sense&quot;; FFM-06 DISCHARGED</td><td>Family structural participation (ADR-0159 §5); outside topology</td></tr><tr><td>K-5</td><td>Bridge as sub-lattice</td><td>Deployment pattern</td><td><strong>FAIL — by ratified negation.</strong> ADR-0135: &quot;Not A Topology Construct&quot;; the bridge is a deployment pattern over the ratified exchange doctrine</td><td>Deployment pattern; :12:6/:12:7 handoff estate</td></tr><tr><td>K-6</td><td>Collection as sub-lattice</td><td>Reference-structure plane</td><td><strong>FAIL</strong> — a collection is a governed reference structure (C-R1/ADR-0125), not an authority domain; it holds no authority to be invariant about, and its hierarchy is organisational, never authority structure (d4 §5)</td><td>Reference-structure plane; :12:5 collaboration-surface candidate</td></tr></tbody></table><hr><p class="md-heading md-h2">3. Determination SL-2 — No Sub-Lattice Reading Passes N-2 as a Sub-Lattice</p><p>```text</p><p>SL-2  Node-test evaluation outcome:</p><ul class="md-list"><li>No candidate sub-lattice interpretation satisfies</li></ul><p>        N-2 *as a sub-lattice*.</p><ul class="md-list"><li>The only candidate that satisfies N-2 at all (K-2)</li></ul><p>        does so because it is an authority domain — i.e.</p><p>        it enters the topology plane as a topology node</p><p>        under a recorded authority act, not as a</p><p>        &quot;sub-lattice&quot;.</p><ul class="md-list"><li>K-1, K-3, K-4, K-5, K-6 all FAIL N-2 and are</li></ul><p>        re-homed to their own planes (mechanism, locator/</p><p>        placement, family, deployment, reference-</p><p>        structure respectively).</p><p>      Consequence: the topology plane requires no</p><p>      &quot;sub-lattice&quot; vocabulary. Existing node vocabulary</p><p>      (DT-2, N-1..N-6) plus the recorded-act nesting</p><p>      discipline (N-5) is complete.</p><p>```</p><p><strong>AC-12-2-4 compliance:</strong> all six candidates evaluated; none bypassed.</p><hr><p class="md-heading md-h2">4. Open Assumption AC-2 Determined</p><p>AC-2 (:12:1 assumptions register): *&quot;Sub-lattices are valid topology nodes.&quot;* Status was UNDETERMINED, routed to :12:2. Per SD-12-1-R3, downstream work may not assume it true; :12:2 must determine it.</p><p>```text</p><p>AC-2 — DETERMINED: NEGATIVE.</p><p>  A sub-lattice is not a topology node.</p><p>  No construct named &quot;sub-lattice&quot; qualifies for node</p><p>  admission. Where nested authority lawfully exists, the</p><p>  construct that is the topology node is the authority</p><p>  domain itself (DT-2/N-1) — the &quot;sub-lattice&quot; label</p><p>  contributes nothing and is retired (TD-7).</p><p>  AC-2 does not remain open. It is discharged by</p><p>  determination, review-ready, effective on Authority</p><p>  acceptance.</p><p>```</p><p>This is the strongest form of the challenge the commission demanded (§8, AC-12-2-11): the assumption was not assumed, softened or deferred — it was evaluated against the ratified admission instrument and rejected.</p><hr><p class="md-heading md-h2">5. TR-10 Statement</p><p>Where authority does <strong>not</strong> live: in any candidate that failed N-2 — none of K-1, K-3, K-4, K-5, K-6 holds authority, and no node admission occurs without it. Where authority <strong>does</strong> live: in the authority domain whose recorded act establishes K-2&#39;s nesting — the node plane, through governance. Node admission is an authority phenomenon, never a naming or structural phenomenon.</p><hr><p class="md-heading md-h2">6. Boundaries Observed</p><ul class="md-list"><li>No addressing, discovery, registry, federation or mesh determination performed; K-1/K-3 plane verdicts are recorded as :12:3 inputs at recommendation grade only (AC-12-2-9 satisfied).</li><li>No implementation, no new record classes, no Register mutation (RM-12), no pause lifted.</li><li>DT-1/DT-2/DT-6 consistency held (AC-12-2-7): nothing here contradicts the accepted :12:1 estate; SL-2 *operationalises* it.</li><li>Protected concept Topology untouched (TR-7/TD-1); C-3 untouched (:12:7).</li><li>Zero code change; Lattice <code>56e0536</code> clean; Register Revision 14; thirteen standing pauses UNLIFTED.</li></ul></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-12-2-d2 — Node Test Assessment</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> ## Sub-Lattice Determination Work Unit · ECOS-F:12:2</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Tranche: ECOS-F:12 — Topology, Authority and Knowledge-System Architecture</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Deliverable: D-2 of 7</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Record class: **Work-unit determination record — review-ready.** Evaluates every candidate sub-lattice interpretation against the Node Test (N-2), satisfying AC-12-2-4 (&quot;no candidate may bypass the node test&quot;) and determining open assumption AC-2. Ineffective until AUTHORITY-ECOS-F-12-2-REVIEW-01 accepts it (charter §5.3).</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ---</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ## 1. The Instrument</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> N-2 (accepted :12:1), the governing F:12 admission discipline:</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> ```text</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> Node Test (N-2)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   &quot;Would the construct survive any reasonable</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>    implementation change?&quot;</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> A construct enters the topology plane (as a node, per</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> N-1: node = authority domain) only if it is invariant</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> across implementation choices. Constructs that depend</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> on a mechanism, store, runtime shape or placement</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> belong to the mechanism plane (N-4 layer discipline).</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> ```</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> AC-12-2-4 requires this test be applied to **every** candidate sub-lattice interpretation. Six candidates exist across the estate. None bypasses the test.</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ---</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> ## 2. Candidate Evaluation Table</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | # | Candidate | Source plane | N-2 outcome | Plane verdict |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> |---|---|---|---|---|</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | K-1 | Sub-lattice as runtime boundary | Mechanism (instances, stores, process domains) | **FAIL** — a runtime boundary is an implementation fact; a reasonable implementation change (re-sharding, re-hosting, store consolidation) erases or redraws it | Mechanism plane; must not appear in identifiers (RIA-04 posture — locator/naming layer never encodes runtime partitioning as if structural; recorded as :12:3 input, recommendation-grade) |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | K-2 | Sub-lattice as nested ownership domain | Authority plane **iff** recorded act | **PASS — as a topology node, not as a sub-lattice.** It passes *because* it is an authority domain (N-1) established by a recorded authority act (nested-lattice condition 2b; ADR-0152 D-G); without the act it is presentation only and fails N-2 | Topology plane, under existing node vocabulary + N-5 nesting discipline; the &quot;sub-lattice&quot; word is retired (TD-7) |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | K-3 | Sub-lattice as locality partition | Locator/placement plane | **FAIL** — locality is placement- and locator-layer (ADR-0152 D-F; ADR-0144); a reasonable implementation change re-places the data | Locator/placement plane; :12:3 input (W-1, recommendation-grade) |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | K-4 | Registry family as sub-lattice | Record/family plane | **FAIL — by ratified negation.** ADR-0159 §8/D-2: &quot;a family forms neither a lattice nor a sub-lattice in the authority sense&quot;; FFM-06 DISCHARGED | Family structural participation (ADR-0159 §5); outside topology |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | K-5 | Bridge as sub-lattice | Deployment pattern | **FAIL — by ratified negation.** ADR-0135: &quot;Not A Topology Construct&quot;; the bridge is a deployment pattern over the ratified exchange doctrine | Deployment pattern; :12:6/:12:7 handoff estate |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | K-6 | Collection as sub-lattice | Reference-structure plane | **FAIL** — a collection is a governed reference structure (C-R1/ADR-0125), not an authority domain; it holds no authority to be invariant about, and its hierarchy is organisational, never authority structure (d4 §5) | Reference-structure plane; :12:5 collaboration-surface candidate |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ---</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ## 3. Determination SL-2 — No Sub-Lattice Reading Passes N-2 as a Sub-Lattice</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ```text</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> SL-2  Node-test evaluation outcome:</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>       - No candidate sub-lattice interpretation satisfies</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>         N-2 *as a sub-lattice*.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>       - The only candidate that satisfies N-2 at all (K-2)</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>         does so because it is an authority domain — i.e.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>         it enters the topology plane as a topology node</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>         under a recorded authority act, not as a</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>         &quot;sub-lattice&quot;.</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>       - K-1, K-3, K-4, K-5, K-6 all FAIL N-2 and are</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>         re-homed to their own planes (mechanism, locator/</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>         placement, family, deployment, reference-</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>         structure respectively).</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>       Consequence: the topology plane requires no</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>       &quot;sub-lattice&quot; vocabulary. Existing node vocabulary</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>       (DT-2, N-1..N-6) plus the recorded-act nesting</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>       discipline (N-5) is complete.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> ```</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> </span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> **AC-12-2-4 compliance:** all six candidates evaluated; none bypassed.</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> ---</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> ## 4. Open Assumption AC-2 Determined</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> AC-2 (:12:1 assumptions register): *&quot;Sub-lattices are valid topology nodes.&quot;* Status was UNDETERMINED, routed to :12:2. Per SD-12-1-R3, downstream work may not assume it true; :12:2 must determine it.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> ```text</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> AC-2 — DETERMINED: NEGATIVE.</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   A sub-lattice is not a topology node.</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   No construct named &quot;sub-lattice&quot; qualifies for node</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   admission. Where nested authority lawfully exists, the</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   construct that is the topology node is the authority</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   domain itself (DT-2/N-1) — the &quot;sub-lattice&quot; label</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>   contributes nothing and is retired (TD-7).</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   AC-2 does not remain open. It is discharged by</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>   determination, review-ready, effective on Authority</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>   acceptance.</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> ```</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> This is the strongest form of the challenge the commission demanded (§8, AC-12-2-11): the assumption was not assumed, softened or deferred — it was evaluated against the ratified admission instrument and rejected.</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> ---</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> ## 5. TR-10 Statement</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> </span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> Where authority does **not** live: in any candidate that failed N-2 — none of K-1, K-3, K-4, K-5, K-6 holds authority, and no node admission occurs without it. Where authority **does** live: in the authority domain whose recorded act establishes K-2&#39;s nesting — the node plane, through governance. Node admission is an authority phenomenon, never a naming or structural phenomenon.</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> ---</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ## 6. Boundaries Observed</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> - No addressing, discovery, registry, federation or mesh determination performed; K-1/K-3 plane verdicts are recorded as :12:3 inputs at recommendation grade only (AC-12-2-9 satisfied).</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> - No implementation, no new record classes, no Register mutation (RM-12), no pause lifted.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> - DT-1/DT-2/DT-6 consistency held (AC-12-2-7): nothing here contradicts the accepted :12:1 estate; SL-2 *operationalises* it.</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> - Protected concept Topology untouched (TR-7/TD-1); C-3 untouched (:12:7).</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> - Zero code change; Lattice `56e0536` clean; Register Revision 14; thirteen standing pauses UNLIFTED.</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-f79d553be4fc1a1ce4f0.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-2-d2-node-test-assessment.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-f79d553be4fc1a1ce4f0&quot;,
+  &quot;title&quot;: &quot;ECOS-F-12-2-d2-node-test-assessment.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-f79d553be4fc1a1ce4f0&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f79d553be4fc1a1ce4f0&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f79d553be4fc1a1ce4f0&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

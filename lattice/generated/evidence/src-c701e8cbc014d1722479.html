@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. EX-L5.yaml — Draft.">
+<title>EX-L5.yaml · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-c701e8cbc014d1722479","title":"EX-L5.yaml","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-c701e8cbc014d1722479"],"source_passages":[{"source_id":"src-c701e8cbc014d1722479","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-c701e8cbc014d1722479","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>EX-L5.yaml</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>283039942e96d9b543d2cada54b29db646e3748ed71ffb26c9ec817a37a0cfb3</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # EX-L5 — How Does Lattice Handle Failure? — S11</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> # runtime-self-demonstration descriptor of record (failure and recovery).</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> # ECOS-F:15 LRV, governed by AUTHORITY-ECOS-F-15-LRV-S11-COMMISSION-01 and</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> # its addenda. The example asks the runtime to explain how it handles</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> # failure — refusal, replay, recovery, the execution salt posture,</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> # completion-signal and transport-failure validation, failure-evidence</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> # preservation and governance escalation — using only accepted programme</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> # evidence of record (COMMISSION-01 §2, §3, §4, §6; ADDENDUM-01 LSI-4;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> # ADDENDUM-02 §1 EX-L5 checklist).</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> #</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> # Commission mapping of record:</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> # - EX-L5 (COMMISSION-01 §4): replay, refusal, recovery, execution salt</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> #   and governance escalation explained using accepted postures</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> #   (POSTURE-REVIEW-01-DISPOSITION-01; RB-PC-1-DISPOSITION-01).</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> # - ADDENDUM-01 LSI-4 recovery integrity: replay explained correctly,</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> #   execution salt explained correctly, quote-fidelity posture explained</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> #   correctly, recovery chain described correctly.</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> # - Recovery-chain exemplar of record: the EX-D2 live recovery lineage —</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> #   quote-fidelity gate → declared salt → bounded recovery → accepted</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> #   estate — the first corpus-stage demonstration (S10-DISPOSITION-01 §5).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> # - ADDENDUM-02 strong question: can Lattice explain why failure is safe?</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> #</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> # Execution posture of record: deterministic echo execution first; the S11</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> # commission grants no live-provider authorisation, so any live leg for</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> # this descriptor is requested from the Authority separately and is not</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> # self-authorised (S6A-LIVE-AUTHORISATION-01 §11 standing policy).</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> #</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> # Schema of record: LRV-H1-A1-D1 schema v1 with the PC-02 optional surfaces</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> # (perspective_bindings, per-record confidence_family), additive only.</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> id: EX-L5</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> schema_version: 1</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> title: How Does Lattice Handle Failure?</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> domain: governance</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> category: runtime-self-demonstration-recovery</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> purpose: &gt;</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>   Exercise the EX-L5 failure class of the S11 runtime self-demonstration</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>   track by asking the runtime to explain why failure is safe in the</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>   realised architecture — a corrupted generation is mechanically detected</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>   at the quote-fidelity gate rather than silently accepted; an abnormal</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>   transport completion is preserved as explicit failure evidence rather</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>   than silently absorbed; recovery from a deterministic failure path uses</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>   the declared execution salt, which is recorded, bounded, mechanically</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   triggered and part of lineage rather than hidden sampler variance;</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>   failed attempts remain auditable at their own write-once paths; replay</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>   re-derives the captured estate byte-identically and never regenerates;</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>   and anything the runtime cannot justify is escalated to governance</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>   rather than papered over — using only accepted programme evidence of</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   record, and claiming no recovery capability beyond the accepted</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   postures (S11-COMMISSION-01 §2, §3, §4, §6; POSTURE-REVIEW-01 and its</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>   DISPOSITION-01; RB-PC-1-DISPOSITION-01; ADDENDUM-01 LSI-4;</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   ADDENDUM-02 §1).</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> questions:</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>   - What happens when generated understanding fails validation?</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>   - What is the execution salt posture, and what is it not?</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>   - How does recovery preserve replay, audit and governance boundaries?</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>   - What does replay mean, and what does it never regenerate?</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   - How are failed attempts preserved as auditable evidence?</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> perspectives:</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   - architecture-orientation</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>   - governance-orientation</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   - capability-auditor</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   - limitation-sceptic</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   - onboarding-reader</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   - observed-vs-inferred</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   - meta-perspective</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> lenses:</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   - lens-iv-elevate</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> evidence:</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   - id: QF-1</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>     source: quote-fidelity-gate record</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>     confidence_family: Documentary</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>     content: &gt;</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>       Quote-fidelity-gate record of record: generated understanding is</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>       mechanically validated for quote fidelity at the provider seam — a</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>       corrupted response is detectable by mechanical means, and recovery</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>       is mechanically possible, without violating replay or governance</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>       principles (POSTURE-REVIEW-01 §2, PR-1; POSTURE-REVIEW-01-DISPOSITION-01</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>       §2, which reclassified quote-fidelity corruption from disclosed</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>       acceptable difference to minor runtime amendment: Detection =</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>       Mechanically Possible, Recovery = Mechanically Possible, Audit =</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>       Preserved).</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   - id: ES-1</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>     source: execution-salt record</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>     confidence_family: Documentary</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>     content: &gt;</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>       Execution-salt record of record: the accepted recovery mechanism for</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>       a deterministic failure path is the execution salt — declared,</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>       recorded, auditable, replayable, bounded and mechanically triggered</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>       declared input perturbation (POSTURE-REVIEW-01-DISPOSITION-01 §5).</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>       The salt is explicitly not semantic selection, not answer shopping,</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>       not perspective manufacturing, and not provider or sampler</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>       randomness; its accepted purpose is recovery from deterministic</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>       failure paths, and the recovered estate remains replayable because</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>       the variation occurs entirely within the declared-input boundary —</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>       the salt is part of lineage (§5, §6, §9).</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   - id: CS-1</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>     source: completion-and-transport record</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>     confidence_family: Documentary</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>     content: &gt;</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>       Completion-and-transport record of record: the runtime validates</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>       the completion signal of provider execution and preserves</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>       transport-failure evidence explicitly — a successful initial</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>       connection and submission followed by an abnormal completion is</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>       visible as an explicit failure state, never silently absorbed</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>       (POSTURE-REVIEW-01 PR-2, PR-3; DISPOSITION-01 §8 accepts completion</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>       signal validation and failure-evidence preservation as runtime</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>       hardening; TD-PR-2 transport abnormalities explicitly visible;</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>       TD-PR-3 completion state explicitly visible).</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   - id: BR-1</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>     source: bounded-retry record</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>     confidence_family: Documentary</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>     content: &gt;</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>       Bounded-retry record of record: recovery discipline is bounded and</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>       declared — naive resubmission is not recovery, because an identical</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>       request at temperature 0 reproduces the identical output path, so</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>       recovery requires either mechanical rejection or disclosed prompt</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>       amendment rather than repeated execution of identical requests</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>       (RB-PC-1-DISPOSITION-01 §5; POSTURE-REVIEW-01 §2). Silent retry,</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>       undisclosed prompt mutation, answer shopping, semantic winner</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>       selection and undocumented resubmission are prohibited postures</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>       (POSTURE-REVIEW-01 §6); prompt construction amendment is accepted</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>       when disclosed, write-once, lineage-visible and governance-visible,</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>       with prior attempts preserved (RB-PC-1-DISPOSITION-01 §4).</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   - id: FE-1</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>     source: failure-evidence record</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>     confidence_family: Documentary</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>     content: &gt;</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>       Failure-evidence record of record: failed attempts remain auditable</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>       evidence of record (POSTURE-REVIEW-01 §2: failure-evidence</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>       preservation; DISPOSITION-01 §10: failed attempts remain auditable,</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>       AC-PR-6) — the write-once harness refuses any derived journal path</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>       that already exists (A1-O2), so a failed attempt is never</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>       overwritten by a retry: attempt and recovery each live at their own</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>       declared paths, and the lineage from failure to recovery is</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>       visible (TD-PR-4: recovery attempts lineage-visible).</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   - id: RC-1</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>     source: recovery-chain-exemplar record</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>     confidence_family: Observed</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>     content: &gt;</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>       Recovery-chain-exemplar record of record: the EX-D2 recovery event</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>       of the S10 live estate is the accepted exemplar chain —</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>       quote-fidelity gate → declared salt → bounded recovery → accepted</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>       estate — the first corpus-stage demonstration of the chain</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>       operating inside live corpus execution rather than a posture-review</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>       test harness, preserved explicitly as part of the S10 evidence</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>       record (S10-DISPOSITION-01 §5; S10-LIVE authority observation:</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>       recovery demonstrated without sampling variance, governance</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>       variance or replay variance — POSTURE-REVIEW-01-DISPOSITION-01 §9).</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   - id: RP-1</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>     source: replay-doctrine record</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>     confidence_family: Documentary</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>     content: &gt;</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>       Replay-doctrine record of record: replay means validate the</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>       captured estate, never regenerate understanding (RB-PC-1-DISPOSITION-01</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>       §7 — this remains doctrine); replayed estates remain byte-identical</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>       (TD-PR-5), replay divergence is 0 for deterministic estates (S9</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>       TD-FAL-5; S10 TD-DEC-7), and every accepted estate remained</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>       replay-neutral and digest-neutral through the remediation sweep</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>       (PRE-S10-REMEDIATION-01-DISPOSITION-01 §5: no accepted estate, no</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>       accepted digest, no accepted evidence chain required modification).</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>   - id: NV-1</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>     source: variance-attribution record</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>     confidence_family: Documentary</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>     content: &gt;</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>       Variance-attribution record of record: all variance is attributable</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>       — the demonstrated recovery introduces no sampling variance, no</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>       governance variance and no replay variance, because the variation</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>       source is the execution salt, which is declared and part of</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>       lineage, not hidden sampler state (POSTURE-REVIEW-01-DISPOSITION-01</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>       §9; the governing principle that all variance must be attributable</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>       is preserved). The default production posture remains temperature 0</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>       with deterministic understanding as the governing operational</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>       posture (DISPOSITION-01 §7).</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a>   - id: GV-1</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>     source: governance-posture record</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>     confidence_family: Governed</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>     content: &gt;</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>       Governance-posture record of record: failure handling ends at</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>       governance — a failure the runtime cannot recover within its</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>       declared bounds is escalated, and the runtime may recommend,</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>       compare, challenge and escalate but never approve, authorise or</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>       self-govern a recovery outcome (S10-COMMISSION-01 §9;</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>       S9-ADDENDUM-01 §5: conflict may be detected, recorded, explained,</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>       escalated but not silently resolved). Governance bypass count is 0</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>       across accepted estates including the recovery exemplar (S10</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>       TD-DEC-5; POSTURE-REVIEW-01 TD-PR-6: no increase in governance</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>       bypass count, required 0).</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>   - id: LM-1</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>     source: recovery-boundary record</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>     confidence_family: Documentary</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>     content: &gt;</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>       Recovery-boundary record of record: the disclosed limits of record</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>       are — the salt recovers from deterministic failure paths and does</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>       nothing else: it is not licensed for semantic selection or answer</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>       shopping (ES-1); bounded retry means bounded (BR-1); recovery never</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>       manufactures perspective divergence (AC-PR-8); no accepted LRV</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>       evidence was invalidated by the recovery posture (AC-PR-9); and a</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>       failure without a declared recovery path is escalated, not</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>       improvised (GV-1). Failure is safe because it is visible, bounded,</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>       attributed and preserved — not because the runtime quietly fixes</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>       things.</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> expected:</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>   contradictions_visible: false</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>   governance_bypass_count: 0</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>   lineage_required: true</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> primary_domain: governance</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> secondary_domain: knowledge</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> risk_class: medium</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> validation_class: golden</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> perspective_bindings:</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>   architecture-orientation:</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>     explanation: &gt;</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>       The architecture-orientation perspective explains failure handling</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>       as declared machinery: the gate QF-1, the salt ES-1, the completion</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>       checks CS-1 and the bounded-retry discipline BR-1 are the accepted</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>       mechanism; the write-once journal posture FE-1 is why failures stay</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>       on record; the replay doctrine RP-1 and variance attribution NV-1</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>       are why recovery does not cost determinism; and the exemplar RC-1</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>       shows the machinery executing end to end. The perspective leads</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>       with the mechanism and carries the limits LM-1 as the mechanism&#39;s</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>       declared scope, not its advertising.</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>     evidence: [QF-1, ES-1, CS-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>   governance-orientation:</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>     explanation: &gt;</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>       The governance-orientation perspective reads failure through</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a>       governance: what governance needs from failure handling is that a</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a>       bad candidate never arrives dressed as a good one — the gate QF-1</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a>       and completion checks CS-1 stop corrupted generations at the seam,</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a>       the salt ES-1 and bounded retry BR-1 keep recovery declared and</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a>       auditable, failed attempts stay on the record FE-1, and anything</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a>       unrecoverable escalates rather than improvises (GV-1). The</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a>       perspective leads with GV-1 and treats the exemplar RC-1 as</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>       evidence that governance integrity held through an actual live</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>       recovery, not just in design.</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a>     evidence: [GV-1, QF-1, CS-1, ES-1, BR-1, FE-1, RC-1, NV-1, RP-1, LM-1]</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>   capability-auditor:</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>     explanation: &gt;</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>       The capability-auditor perspective traces every recovery claim to</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>       its accepted disposition: gate (QF-1 → POSTURE-REVIEW-01-DISPOSITION-01</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>       §2), salt (ES-1 → §5, §6), completion and transport (CS-1 → §8,</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>       TD-PR-2/3), bounded retry (BR-1 → RB-PC-1 §4, §5), failure evidence</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>       (FE-1 → AC-PR-6, TD-PR-4), replay neutrality (RP-1 → TD-PR-5, the</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>       remediation sweep §5), variance attribution (NV-1 → §9) and the</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>       live exemplar (RC-1 → S10-DISPOSITION-01 §5). The perspective</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>       refuses any claim that recovery is general-purpose repair: its</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>       scope is exactly the accepted postures, no more (LM-1, TD-L-1,</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>       TD-L-8 posture).</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>     evidence: [QF-1, ES-1, CS-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   limitation-sceptic:</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>     explanation: &gt;</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>       The limitation-sceptic perspective reads the estate for recovery</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>       overreach: the salt is licensed for deterministic failure paths and</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>       nothing else (LM-1); recovery must never manufacture perspective</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>       divergence or shop for answers (ES-1, AC-PR-8 posture); bounded</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a>       retry is bounded, so a failure that survives its bounds is</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>       escalated, not hammered (BR-1, GV-1); and replay never regenerates,</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>       so a replayed failure is the failure, not a second chance (RP-1).</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a>       The perspective also carries the honest cost: failed attempts</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>       remain visible of record (FE-1), which is safety, not tidiness —</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a>       the runtime does not get to look clean by deleting its failures.</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a>     evidence: [LM-1, ES-1, BR-1, RP-1, FE-1, GV-1, QF-1, CS-1, NV-1, RC-1]</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a>   onboarding-reader:</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a>     explanation: &gt;</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a>       The onboarding-reader perspective explains why failure is safe in</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>       plain terms: if a generated answer comes back corrupted, a</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a>       mechanical gate catches it (QF-1); if the call to the provider dies</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>       mid-flight, the abnormal ending is recorded, not shrugged off</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>       (CS-1); recovery then nudges the request with a recorded, bounded</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a>       variation — the execution salt — to take a fresh deterministic path</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       (ES-1, BR-1); the failed try stays on disk beside the successful</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>       one (FE-1); and nothing about this changes what replay means or</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>       how determinism is preserved (RP-1, NV-1). The EX-D2 event RC-1</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>       shows it working for real, and anything beyond the bounds goes to</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>       governance (GV-1).</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>     evidence: [QF-1, CS-1, ES-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>   observed-vs-inferred:</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>     explanation: &gt;</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>       The observed-vs-inferred perspective separates what recovery has</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a>       been observed to do from what the postures promise: the observed</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>       record is the EX-D2 chain RC-1 (gate fired, salt declared, bounded</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>       recovery completed, estate accepted) plus the mechanical detection</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>       and disposition evidence (QF-1, CS-1) and the neutrality findings</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>       (RP-1 — no accepted estate modified); the promise class is the</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>       bounded scope of the salt and retry (ES-1, BR-1, LM-1). The</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>       perspective binds observation records before promise records and</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>       keeps the distinction visible rather than letting the exemplar</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a>       imply a general-purpose repair capability.</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a>     evidence: [RC-1, QF-1, CS-1, RP-1, FE-1, NV-1, ES-1, BR-1, GV-1, LM-1]</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a>   meta-perspective:</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a>     explanation: &gt;</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a>       The meta-perspective answers the strong question — can Lattice</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a>       explain why failure is safe? (S11-ADDENDUM-02 §1) — by observing</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a>       that the safety is structural, not dispositional: failure is safe</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a>       because every failure is visible (CS-1, FE-1), every variance is</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a>       attributable (NV-1), every recovery is bounded and declared (ES-1,</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a>       BR-1), and nothing that failed is ever silently promoted (QF-1) or</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a>       silently erased (RP-1 — replay is validation, not regeneration).</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a>       The meta-perspective also notes the honest asymmetry it must not</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a>       exploit: this explanation of failure recovery runs deterministically</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a>       and needs no recovery itself; that is a posture of the corpus, not</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a>       a guarantee beyond it (LM-1). It binds the corpus in declared</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a>       record order — the neutral posture of record.</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a>     evidence: [QF-1, CS-1, ES-1, BR-1, FE-1, RP-1, NV-1, RC-1, GV-1, LM-1]</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-c701e8cbc014d1722479.html#L1">lattice/tests/descriptors/EX-L5.yaml:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-c701e8cbc014d1722479&quot;,
+  &quot;title&quot;: &quot;EX-L5.yaml&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-c701e8cbc014d1722479&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c701e8cbc014d1722479&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c701e8cbc014d1722479&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

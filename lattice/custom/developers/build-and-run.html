@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to build, test, verify and run Lattice from a fresh clone: the make targets, the first deterministic run, and the replay discipline.">
+<title>Build, test and first run · Lattice developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="../../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../example-scenarios.html">Examples</a></li>
+      <li><a href="../lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="../capability-map.html">Capability map</a></li>
+      <li><a href="../../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="940" y1="95" x2="1110" y2="155"/>
+        <line x1="1110" y1="155" x2="1260" y2="95"/>
+        <line x1="1110" y1="155" x2="1155" y2="245"/>
+      </g>
+      <g stroke="#8B7DFF" stroke-width="1" opacity="0.28">
+        <line x1="1155" y1="245" x2="1260" y2="95"/>
+        <line x1="940" y1="95" x2="1155" y2="245"/>
+      </g>
+      <circle cx="1100" cy="150" r="120" fill="#8B7DFF" opacity="0.05"/>
+      <circle class="node" cx="940" cy="95" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1110" cy="155" r="7" fill="#8B7DFF"/>
+      <circle class="node node--fast" cx="1260" cy="95" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1155" cy="245" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Developer guide · 2 of 4</p>
+      <h1>Build, test and first run</h1>
+      <p class="sub">Everything needed to go from a fresh clone to a recorded, self-verifying evidence journal, with nothing but Go.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>Lattice is a Go project with one canonical build entry point: the repository <code>Makefile</code>. This page walks the standard path in the order a new developer meets it.</p>
+
+      <h2>Prerequisites</h2>
+      <ul>
+        <li><strong>Go</strong> (the module currently declares Go 1.26) and <strong>git</strong>. That is all the deterministic path needs.</li>
+        <li>For live-provider runs only: an <strong>Ollama-compatible HTTP endpoint</strong> reachable from your machine. Nothing else in the estate requires a network.</li>
+      </ul>
+
+      <h2>Clone and build</h2>
+      <pre><code>git clone https://github.com/chorais/lattice
+cd lattice
+make build        # compiles every command into bin/
+make lrv          # builds the validation harness as ./lrv at the repository root</code></pre>
+      <p><code>make build</code> produces one binary per command under <code>bin/</code>. <code>make lrv</code> builds the Lattice Realisation Validation harness at the repository root. It is deliberately a first-class build output rather than a test-only artefact: running and validating the system is part of the product, not an afterthought.</p>
+      <p>A <code>make tools</code> target also exists, which builds each command as a root-level binary; it is a convenience for committers iterating on a single command.</p>
+
+      <h2>Test and verify</h2>
+      <pre><code>make test         # the full test suite
+make verify       # vet the module, then a deterministic smoke run
+make clean        # removes bin/ and root-level binaries</code></pre>
+      <p><code>make verify</code> does two things: it vets the module, then it executes the built-in deterministic provider over the Sun example descriptor and writes the resulting journal to a fresh temporary directory. It never touches an accepted estate. If verify passes, you have a working harness and a working evidence pipeline in one command.</p>
+
+      <h2>Your first recorded run</h2>
+      <pre><code>./lrv -descriptor tests/descriptors/EX-SUN.yaml -journal-out journal.yaml</code></pre>
+      <p>This executes the Sun example end to end and writes a complete evidence journal, which is the point of the exercise: open <code>journal.yaml</code> and read it. Every stage of the run is on the record, from the descriptor digest to the understanding that was produced and the gates it passed. The default provider is the built-in deterministic one, running at effective temperature zero, so this run needs no endpoint, no key and no model server.</p>
+      <p>A variant worth trying once you have seen a single-perspective run:</p>
+      <pre><code>./lrv -descriptor tests/descriptors/EX-SUN.yaml -multi-perspective \
+      -journal-out journal-multi.yaml</code></pre>
+      <p>There are dozens of descriptors in <code>tests/descriptors/</code>, each one a self-contained example of record. The <a href="running-the-example-corpus.html">corpus page</a> tours them and explains how to point the same commands at a live model.</p>
+
+      <h2>Determinism you can check yourself</h2>
+      <p>The deterministic path is exactly as deterministic as it claims. Run the same echo invocation twice with a fixed timestamp:</p>
+      <pre><code>./lrv -descriptor tests/descriptors/EX-SUN.yaml -executed-at 2026-01-01T00:00:00Z -journal-out a.yaml
+./lrv -descriptor tests/descriptors/EX-SUN.yaml -executed-at 2026-01-01T00:00:00Z -journal-out b.yaml
+diff a.yaml b.yaml   # no differences</code></pre>
+      <p>The journals are byte for byte identical, because the execution timestamp is deliberately excluded from the digest. Determinism here is not a promise, it is a property you can check with <code>diff</code>.</p>
+
+      <h2>The replay discipline</h2>
+      <p>One doctrine governs all of this, and it is worth internalising early: <strong>replay means validate the captured estate, never regenerate understanding</strong>. Re-running <code>lrv</code> produces a new estate; it does not reproduce a prior one. The accepted estates in <code>tests/results/</code> are historical evidence of record, write-once by design, and they are verified by validating their journal digests, not by trying to make the system produce them again. This is the software build's version of the governance boundary described across the rest of this site: evidence is kept, not re-manufactured.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> <code>make build</code>, <code>make verify</code>, run a descriptor, read the journal. Four commands cover ninety per cent of what a developer does with this estate.</p>
+      </div>
+
+      <nav class="pager" aria-label="Developer order">
+        <a href="index.html">Previous: building and running Lattice</a>
+        <a class="next" href="command-reference.html">Next: the command reference</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-9-4-d1-engine-implementation.md — Draft.">
+<title>ECOS-F-9-4-d1-engine-implementation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-905d15732e2535287d3d","title":"ECOS-F-9-4-d1-engine-implementation.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-905d15732e2535287d3d"],"source_passages":[{"source_id":"src-905d15732e2535287d3d","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-905d15732e2535287d3d","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-9-4-d1-engine-implementation.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>c221089937789f801dd2bbbb6aaac17d2be2e9815d62a6029756b76d24ca57f2</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:9:4 — D-1: RE-EVALUATE Engine Implementation</p><blockquote><p>Deliverable of ECOS-F:9:4 (commission §4 D-1; realisation of S-1</p><p>RE-EVALUATE Engine only — S-2/S-3 lifecycle machinery remains :9:5</p><p>scope). Executor: Fugue agent · Date: 2026-11-27. Commission</p><p>objectives served: §3 Realisation Objectives (AC-9-4-1, AC-9-4-5,</p><p>AC-9-4-6, AC-9-4-11..15, AC-9-4-17).</p><p><strong>Status: REALISATION CANDIDATE</strong> — executable, committed, gated; not</p><p>ratified. Produced inside the ratified perimeter (S-1..S-4,</p><p>BX-9-1..BX-9-9, SR-1..SR-7, M7-1..M7-10) consuming the accepted :9:2</p><p>and :9:3 estates without modification.</p></blockquote><p class="md-heading md-h2">0. Position in the estate</p><p>D-1 realises <strong>S-1 (RE-EVALUATE Engine)</strong> as an executable capability:</p><p>the first code-writing work unit of ECOS-F:9. The engine consumes</p><p>accepted Understanding artefacts and certified estate records (M7-2)</p><p>and produces governed re-evaluation outcomes as durable ECOS-REEVAL</p><p>records — routing data only, never grants (SR-1). The engine implements</p><p>REQ-9-01..REQ-9-10 (accepted :9:2 estate) and honours INV-9-1..INV-9-17</p><p>(the F-ECOS-REEVAL family contract, registered at Revision 14 additive</p><p>in-14).</p><p class="md-heading md-h2">1. Package layout</p><p><code>lattice/internal/reeval/</code> — one package, the engine and its direct</p><p>contracts:</p><table class="md-table"><thead><tr><th>File</th><th>Content</th></tr></thead><tbody><tr><td><code>identity.go</code></td><td>Identity tuple (<code>ecos/reeval</code>, name, version), <code>Identity</code>/<code>IdentityOf</code>, canonical digest over the digest-input surface</td></tr><tr><td><code>outcomes.go</code></td><td>The closed outcome space RO-1..RO-5; prohibited-outcome posture (PO-1..PO-10); <code>isOutcomeClass</code>/<code>outcomeClasses</code></td></tr><tr><td><code>inputs.go</code></td><td>Closed typed target set; pause vocabulary (A-7); input classification</td></tr><tr><td><code>trust.go</code></td><td>Trust-marker vocabulary (the must-not-travel set, verbatim); machinery vocabulary</td></tr><tr><td><code>admission.go</code></td><td>Grade-2 admissibility (<code>checkGradeTwo</code>, <code>checkReferenceFrame</code>); carriage scans (<code>scanKeys</code>, <code>scanAllCarriage</code>); provenance-element checks</td></tr><tr><td><code>artefact.go</code></td><td>The ECOS-REEVAL persistence <code>Path</code>: Construct → Ingest → Validate → Arbitrate → Coerce through the certified admission pipeline (INV-9-17); wire envelope render/decode</td></tr><tr><td><code>engine.go</code></td><td><code>Engine</code>, <code>Request</code>, <code>Outcome</code>, <code>Deficiency</code>; <code>Evaluate</code> (trust gate → grade-2 → derive → construct → admit); <code>derive</code> (A-1/A-7 grade-1, E1/E2/E3); <code>construct</code> (deterministic record construction)</td></tr><tr><td><code>governance.go</code></td><td><code>governanceRouting</code> — the data-only routing payload (REQ-9-04); routing kinds; <code>routingDestination</code></td></tr><tr><td><code>replay.go</code></td><td><code>Replay</code> P-1..P-4 (carriage pinning validation, deterministic re-execution, trust re-evaluation at the replay use point, comparison); FM-1..FM-5 posture</td></tr><tr><td><code>evidence.go</code></td><td>The conditional evidence builders EV-9-B-1..B-3, EV-9-X-4, EV-9-C-2 (ratified :9:3 evidence IDs)</td></tr><tr><td><code>reeval_test.go</code></td><td>The full verification corpus T-GOLD-1..3, T-DARK-1..5, T-INT-1..5 (D-7)</td></tr></tbody></table><p class="md-heading md-h2">2. The engine surface</p><p>```go</p><p>type Engine struct { /* store, reeval *Path, understanding *understanding.Path,</p><p>                        assertion *assertion.Path, registerRevision */ }</p><p>func NewEngine(provider, revision) (*Engine, error)</p><p>type Request struct {</p><p>    Trigger Reference            // one typed reference (the trigger origin)</p><p>    Inputs  []Reference          // the ordered pinned input set</p><p>    Scope   map[string]any       // the requested scope (non-empty mapping)</p><p>}</p><p>type Outcome struct {</p><p>    Class      string            // exactly one of RO-1..RO-5</p><p>    Record     gen.Reeval        // the admitted durable record</p><p>    Deficiency *Deficiency       // RO-5 only: typed deficiency code</p><p>}</p><p>func (e *Engine) Evaluate(req Request, useInputs understanding.EvaluationInputs) (Outcome, error)</p><p>func (e *Engine) Replay(rec gen.Reeval, useInputs understanding.EvaluationInputs) (ReplayReport, error)</p><p>```</p><p>The constructor is <code>NewEngine</code> (<code>New</code> is taken by the artefact path).</p><p>The engine consumes the certified fs provider, the Registry Seam</p><p>Revision 14, and the certified understanding and assertion persistence</p><p>paths — it builds no persistence, admission or determination machinery</p><p>of its own (REQ-9-01; INV-9-2).</p><p class="md-heading md-h2">3. The evaluation pipeline (REQ-9-01..REQ-9-10 realisation)</p><p><code>Evaluate</code> executes four stages, every one fail-closed typed:</p><ol class="md-list"><li><strong>Trust gate</strong> — Layer-B evaluation at use through</li></ol><p>   <code>understanding.EvaluateAtUse</code> (REQ-9-07; M7-5). A denial resolves to</p><p>   the certified FF-10 typed refusal; nothing is persisted (INV-9-8).</p><ol class="md-list"><li><strong>Grade-2 admissibility</strong> (<code>checkGradeTwo</code>) — request-shape</li></ol><p>   conditions under which no admissible record could exist: zero pinned</p><p>   inputs (A-5), untyped or out-of-set reference classes and</p><p>   discovery-expression identifiers (A-2; INV-9-2/INV-9-15), empty</p><p>   requested scope (the class contract requires a non-empty mapping),</p><p>   trust vocabulary in scope keys (A-3; INV-9-13 posture) and machinery</p><p>   vocabulary in scope keys (A-6; INV-9-14 posture). All resolve to</p><p>   typed failures (ff8/ff9) with zero persistence.</p><ol class="md-list"><li><strong>Derive</strong> (<code>derive</code>) — grade-1 classification against the estate:</li></ol><p>   A-1 existence (every trigger and input must exist; dangling → RO-5</p><p>   <code>DEF-A-1-EXISTENCE</code>), A-7 pause respect (pause-gated vocabulary →</p><p>   RO-5 <code>DEF-A-7-PAUSE</code>), then the deterministic estate-grounded rules</p><p>   in order: <strong>E1</strong> successor detection (E2-before-E1 never occurs;</p><p>   inputs only, not the trigger), <strong>E2</strong> review-due (a non-empty</p><p>   <code>review</code> scope element), <strong>E3</strong> the default no-reconsideration</p><p>   finding (REQ-9-10). Derivation is read-only (A-4).</p><ol class="md-list"><li><strong>Construct and admit</strong> (<code>construct</code> → <code>reeval.Admit</code>) — the</li></ol><p>   deterministic record enters exclusively through the certified</p><p>   admission pipeline Construct → Ingest → Validate → Arbitrate →</p><p>   Coerce (INV-9-17). A re-evaluation of an identical request against</p><p>   the unchanged estate produces the identical record identity, so the</p><p>   certified ET-1 duplicate refusal is the intended fail-closed posture.</p><table class="md-table"><thead><tr><th>REQ</th><th>Realisation</th></tr></thead><tbody><tr><td>REQ-9-01</td><td>Certified estate only; certified paths consumed, none built</td></tr><tr><td>REQ-9-02</td><td>Typed references bound in provenance (INV-9-3); never inline values</td></tr><tr><td>REQ-9-03</td><td>Record = pure function of request + certified state (INV-9-4); T-GOLD-2 byte-identical across fresh roots</td></tr><tr><td>REQ-9-04</td><td><code>governanceRouting</code> on every outcome (INV-9-5); D-5</td></tr><tr><td>REQ-9-05</td><td>Zero grant paths structural (INV-9-6); D-5 §3</td></tr><tr><td>REQ-9-06</td><td>Append-only provenance; lineage to predecessor; CR-5/<code>AppendOnlyLineage</code> (INV-9-7)</td></tr><tr><td>REQ-9-07</td><td>Trust gate at use; refusal persists nothing (INV-9-8)</td></tr><tr><td>REQ-9-08</td><td><code>Replay</code> P-1..P-4 over fully pinned context (INV-9-9/INV-9-16); D-6</td></tr><tr><td>REQ-9-09</td><td>Governed consumption of distributedly-originating artefacts; no distributed machinery of any kind (INV-9-10)</td></tr><tr><td>REQ-9-10</td><td>Closed outcome space + typed deficiency for uncovered conditions (INV-9-11/INV-9-12)</td></tr></tbody></table><p class="md-heading md-h2">4. Zero-grant structural posture (REQ-9-05; SR-1)</p><p>No exported method of the package mutates status, determination,</p><p>lifecycle, governance or authority state. The routing record is</p><p>descriptive data carried in the admitted record: every payload names</p><p>the certified governance path destination with <code>grants: false</code>,</p><p><code>executes: false</code>, <code>executed: false</code>. Reconsideration remains</p><p>exclusively a governance act (AUTHORITY-ECOS-F-9-2-REVIEW-01 AD-8): no</p><p>RE-EVALUATE output enacts it. The lineage Assessment-Never-Grants →</p><p>Re-Evaluation-Never-Grants → Governance-Determines is preserved</p><p>structurally, not by convention.</p><p class="md-heading md-h2">5. Verification anchors</p><ul class="md-list"><li><strong>T-GOLD-1..3</strong> — golden-path, determinism and governance-safety</li></ul><p>  corpora (all PASS; D-7).</p><ul class="md-list"><li><strong>T-DARK-1..5</strong> — admissibility, replay-corruption, trust-violation,</li></ul><p>  boundary-violation and undefined-outcome corpora (all PASS; D-7).</p><ul class="md-list"><li><strong>T-INT-1..5</strong> — Understanding, determination, governance-routing,</li></ul><p>  provenance and replay-compatibility integration corpora (all PASS;</p><p>  D-7).</p><ul class="md-list"><li><strong><code>go run ./cmd/reeval</code></strong> — the live demonstration (D-8).</li></ul><p class="md-heading md-h2">6. Finding</p><p><strong>F-9-4-D1-1.</strong> S-1 is realised at executable grade inside the ratified</p><p>perimeter: the engine demonstrates determinism, replayability,</p><p>traceability, governance safety and fail-closed behaviour as the</p><p>commission&#39;s §3 Realisation Objectives require, with M-7 technically</p><p>achievable on the realised substrate (M7-1..M7-10 each carrying</p><p>available :9:4-grade evidence; D-8 §3).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:9:4 — D-1: RE-EVALUATE Engine Implementation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Deliverable of ECOS-F:9:4 (commission §4 D-1; realisation of S-1</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; RE-EVALUATE Engine only — S-2/S-3 lifecycle machinery remains :9:5</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; scope). Executor: Fugue agent · Date: 2026-11-27. Commission</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; objectives served: §3 Realisation Objectives (AC-9-4-1, AC-9-4-5,</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; AC-9-4-6, AC-9-4-11..15, AC-9-4-17).</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; **Status: REALISATION CANDIDATE** — executable, committed, gated; not</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; ratified. Produced inside the ratified perimeter (S-1..S-4,</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; BX-9-1..BX-9-9, SR-1..SR-7, M7-1..M7-10) consuming the accepted :9:2</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; and :9:3 estates without modification.</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> ## 0. Position in the estate</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> D-1 realises **S-1 (RE-EVALUATE Engine)** as an executable capability:</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> the first code-writing work unit of ECOS-F:9. The engine consumes</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> accepted Understanding artefacts and certified estate records (M7-2)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> and produces governed re-evaluation outcomes as durable ECOS-REEVAL</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> records — routing data only, never grants (SR-1). The engine implements</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> REQ-9-01..REQ-9-10 (accepted :9:2 estate) and honours INV-9-1..INV-9-17</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> (the F-ECOS-REEVAL family contract, registered at Revision 14 additive</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> in-14).</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## 1. Package layout</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> `lattice/internal/reeval/` — one package, the engine and its direct</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> contracts:</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | File | Content |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> |---|---|</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | `identity.go` | Identity tuple (`ecos/reeval`, name, version), `Identity`/`IdentityOf`, canonical digest over the digest-input surface |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | `outcomes.go` | The closed outcome space RO-1..RO-5; prohibited-outcome posture (PO-1..PO-10); `isOutcomeClass`/`outcomeClasses` |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | `inputs.go` | Closed typed target set; pause vocabulary (A-7); input classification |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | `trust.go` | Trust-marker vocabulary (the must-not-travel set, verbatim); machinery vocabulary |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | `admission.go` | Grade-2 admissibility (`checkGradeTwo`, `checkReferenceFrame`); carriage scans (`scanKeys`, `scanAllCarriage`); provenance-element checks |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | `artefact.go` | The ECOS-REEVAL persistence `Path`: Construct → Ingest → Validate → Arbitrate → Coerce through the certified admission pipeline (INV-9-17); wire envelope render/decode |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | `engine.go` | `Engine`, `Request`, `Outcome`, `Deficiency`; `Evaluate` (trust gate → grade-2 → derive → construct → admit); `derive` (A-1/A-7 grade-1, E1/E2/E3); `construct` (deterministic record construction) |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | `governance.go` | `governanceRouting` — the data-only routing payload (REQ-9-04); routing kinds; `routingDestination` |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | `replay.go` | `Replay` P-1..P-4 (carriage pinning validation, deterministic re-execution, trust re-evaluation at the replay use point, comparison); FM-1..FM-5 posture |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | `evidence.go` | The conditional evidence builders EV-9-B-1..B-3, EV-9-X-4, EV-9-C-2 (ratified :9:3 evidence IDs) |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | `reeval_test.go` | The full verification corpus T-GOLD-1..3, T-DARK-1..5, T-INT-1..5 (D-7) |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ## 2. The engine surface</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ```go</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> type Engine struct { /* store, reeval *Path, understanding *understanding.Path,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>                         assertion *assertion.Path, registerRevision */ }</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> func NewEngine(provider, revision) (*Engine, error)</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> type Request struct {</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>     Trigger Reference            // one typed reference (the trigger origin)</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>     Inputs  []Reference          // the ordered pinned input set</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>     Scope   map[string]any       // the requested scope (non-empty mapping)</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> }</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> type Outcome struct {</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>     Class      string            // exactly one of RO-1..RO-5</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>     Record     gen.Reeval        // the admitted durable record</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>     Deficiency *Deficiency       // RO-5 only: typed deficiency code</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> }</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> func (e *Engine) Evaluate(req Request, useInputs understanding.EvaluationInputs) (Outcome, error)</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> func (e *Engine) Replay(rec gen.Reeval, useInputs understanding.EvaluationInputs) (ReplayReport, error)</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ```</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> The constructor is `NewEngine` (`New` is taken by the artefact path).</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> The engine consumes the certified fs provider, the Registry Seam</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Revision 14, and the certified understanding and assertion persistence</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> paths — it builds no persistence, admission or determination machinery</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> of its own (REQ-9-01; INV-9-2).</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ## 3. The evaluation pipeline (REQ-9-01..REQ-9-10 realisation)</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> `Evaluate` executes four stages, every one fail-closed typed:</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 1. **Trust gate** — Layer-B evaluation at use through</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>    `understanding.EvaluateAtUse` (REQ-9-07; M7-5). A denial resolves to</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>    the certified FF-10 typed refusal; nothing is persisted (INV-9-8).</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 2. **Grade-2 admissibility** (`checkGradeTwo`) — request-shape</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>    conditions under which no admissible record could exist: zero pinned</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>    inputs (A-5), untyped or out-of-set reference classes and</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>    discovery-expression identifiers (A-2; INV-9-2/INV-9-15), empty</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>    requested scope (the class contract requires a non-empty mapping),</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>    trust vocabulary in scope keys (A-3; INV-9-13 posture) and machinery</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>    vocabulary in scope keys (A-6; INV-9-14 posture). All resolve to</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>    typed failures (ff8/ff9) with zero persistence.</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 3. **Derive** (`derive`) — grade-1 classification against the estate:</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>    A-1 existence (every trigger and input must exist; dangling → RO-5</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>    `DEF-A-1-EXISTENCE`), A-7 pause respect (pause-gated vocabulary →</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>    RO-5 `DEF-A-7-PAUSE`), then the deterministic estate-grounded rules</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>    in order: **E1** successor detection (E2-before-E1 never occurs;</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>    inputs only, not the trigger), **E2** review-due (a non-empty</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>    `review` scope element), **E3** the default no-reconsideration</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>    finding (REQ-9-10). Derivation is read-only (A-4).</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 4. **Construct and admit** (`construct` → `reeval.Admit`) — the</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>    deterministic record enters exclusively through the certified</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>    admission pipeline Construct → Ingest → Validate → Arbitrate →</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>    Coerce (INV-9-17). A re-evaluation of an identical request against</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>    the unchanged estate produces the identical record identity, so the</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>    certified ET-1 duplicate refusal is the intended fail-closed posture.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | REQ | Realisation |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> |---|---|</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | REQ-9-01 | Certified estate only; certified paths consumed, none built |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | REQ-9-02 | Typed references bound in provenance (INV-9-3); never inline values |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> | REQ-9-03 | Record = pure function of request + certified state (INV-9-4); T-GOLD-2 byte-identical across fresh roots |</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> | REQ-9-04 | `governanceRouting` on every outcome (INV-9-5); D-5 |</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> | REQ-9-05 | Zero grant paths structural (INV-9-6); D-5 §3 |</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> | REQ-9-06 | Append-only provenance; lineage to predecessor; CR-5/`AppendOnlyLineage` (INV-9-7) |</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> | REQ-9-07 | Trust gate at use; refusal persists nothing (INV-9-8) |</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> | REQ-9-08 | `Replay` P-1..P-4 over fully pinned context (INV-9-9/INV-9-16); D-6 |</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> | REQ-9-09 | Governed consumption of distributedly-originating artefacts; no distributed machinery of any kind (INV-9-10) |</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> | REQ-9-10 | Closed outcome space + typed deficiency for uncovered conditions (INV-9-11/INV-9-12) |</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> ## 4. Zero-grant structural posture (REQ-9-05; SR-1)</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> No exported method of the package mutates status, determination,</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> lifecycle, governance or authority state. The routing record is</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> descriptive data carried in the admitted record: every payload names</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> the certified governance path destination with `grants: false`,</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> `executes: false`, `executed: false`. Reconsideration remains</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> exclusively a governance act (AUTHORITY-ECOS-F-9-2-REVIEW-01 AD-8): no</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> RE-EVALUATE output enacts it. The lineage Assessment-Never-Grants →</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> Re-Evaluation-Never-Grants → Governance-Determines is preserved</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> structurally, not by convention.</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> ## 5. Verification anchors</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> - **T-GOLD-1..3** — golden-path, determinism and governance-safety</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   corpora (all PASS; D-7).</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> - **T-DARK-1..5** — admissibility, replay-corruption, trust-violation,</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>   boundary-violation and undefined-outcome corpora (all PASS; D-7).</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> - **T-INT-1..5** — Understanding, determination, governance-routing,</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>   provenance and replay-compatibility integration corpora (all PASS;</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>   D-7).</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> - **`go run ./cmd/reeval`** — the live demonstration (D-8).</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> ## 6. Finding</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> **F-9-4-D1-1.** S-1 is realised at executable grade inside the ratified</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> perimeter: the engine demonstrates determinism, replayability,</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> traceability, governance safety and fail-closed behaviour as the</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> commission&#39;s §3 Realisation Objectives require, with M-7 technically</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> achievable on the realised substrate (M7-1..M7-10 each carrying</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> available :9:4-grade evidence; D-8 §3).</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-905d15732e2535287d3d.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/ECOS-F-9-4-d1-engine-implementation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-905d15732e2535287d3d&quot;,
+  &quot;title&quot;: &quot;ECOS-F-9-4-d1-engine-implementation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-905d15732e2535287d3d&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-905d15732e2535287d3d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-905d15732e2535287d3d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

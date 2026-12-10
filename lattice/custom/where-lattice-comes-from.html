@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Where Lattice has come from: the ecosystem of projects it was born into, how it relates to Chorais, Chord and the cognition engine, and the honest direction towards personas materialising against a governed knowledge fabric.">
+<title>Where Lattice has come from · Lattice concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="460" y1="150" x2="720" y2="90"/>
+        <line x1="720" y1="90" x2="980" y2="150"/>
+        <line x1="980" y1="150" x2="720" y2="220"/>
+      </g>
+      <g stroke="#8B7DFF" stroke-width="1" opacity="0.3">
+        <line x1="460" y1="150" x2="980" y2="150"/>
+        <line x1="720" y1="90" x2="720" y2="220"/>
+      </g>
+      <circle cx="720" cy="150" r="105" fill="#55D8FF" opacity="0.05"/>
+      <circle class="node" cx="460" cy="150" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="720" cy="90" r="5" fill="#8B7DFF"/>
+      <circle class="node node--fast" cx="980" cy="150" r="6" fill="#F5C85A"/>
+      <circle class="node" cx="720" cy="220" r="5" fill="#DCE8F0"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Concepts and decisions</p>
+      <h1>Where Lattice has come from</h1>
+      <p class="sub">Lattice did not appear out of nowhere. It was born into a small family of projects with a shared discipline, and it has a known direction of travel.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>Every system has an origin story, and Lattice's explains a lot about how it behaves. This page is about that story: the projects it grew up alongside, what each of them is for, and where the road is pointing.</p>
+
+      <h2>A system with a governance upbringing</h2>
+      <p>The unusual thing about Lattice is that its architecture was agreed before the first line of implementation was written. The design of the knowledge fabric, its record types, its governance rules and its confidence model were worked out, argued over and ratified in a body of design records, and only then was an implementation built to prove that the design could actually be delivered. Lattice's own charter describes it exactly that way: an independent system, separate from its siblings, whose purpose is to be the first real, production-quality realisation of that ratified architecture.</p>
+      <p>Those governance records live in the programme history that the family shares, which is why the projects are related by lineage even though they share no code, no build system and no deployment surface. The separation is deliberate: each sibling is free to choose its own technology, while the rules for how knowledge is represented and governed stay common. If you have read the <a href="determinism-and-replay.html">determinism page</a>, the family resemblance will be obvious: the same discipline, decided once, carried everywhere.</p>
+
+      <h2>The family, in one paragraph each</h2>
+      <ul>
+        <li><strong>Chord</strong> is the language: a way of writing down what a system should do, declaratively, as scenarios that can be compiled and checked before anything runs.</li>
+        <li><strong>Chorais</strong> is the engine that runs it: a governance-first, deterministic execution engine for Chord. It compiles scenarios, binds capabilities to providers, executes them under strict rules, and records everything well enough to replay exactly. It exists for the situations where "it worked" is not enough, and you need to know what ran, why, and how to prove it later.</li>
+        <li><strong>Lattice</strong> is where the knowledge lives: the fabric that holds what is known, from which points of view, on which evidence, with what confidence, and how it changes. Everything else on this site describes that.</li>
+      </ul>
+      <p>Three systems, one instinct: if a decision matters, it should be recorded, governed and reproducible. They are deliberately independent projects, so each can evolve at its own pace, but they are designed to fit together rather than merely coexist.</p>
+
+      <h2>The cognition engine, personas and persona-driven AI</h2>
+      <p>Inside Chorais sits the cognition engine: the part of the system that reasons. Its unit of reasoning is the <strong>persona</strong>. A persona is not a chatbot costume and not a pre-written prompt; it is a declared specification of how to reason: which perspectives, priorities, concerns and interpretive preferences a participant brings. When a scenario runs, the engine materialises the persona into its realised state for that run and constructs the prompt engine-side, from the specification. The persona stays a specification; the materialised state is the runtime rendering of it.</p>
+      <p>The wider ambition is often called persona-driven AI: instead of one monolithic intelligence, many personas, each reasoning from its own declared standpoint, contributing to a shared outcome without being forced into instant agreement. Taken further, congregations of personas can deliberate together, the way the six perspectives in the <a href="sun-scenario.html">Sun scenario</a> answer one question side by side.</p>
+
+      <h2>Where the two meet</h2>
+      <p>There is a natural division of labour between a persona and a <a href="perspectives-and-lenses.html">perspective</a>. A persona is a <em>who</em>: an actor that reasons. A perspective is a <em>how</em>: a vantage point from which knowledge is held. Chorais supplies the whos; Lattice holds the whats, each conditioned by its how.</p>
+      <p>Look at the Sun scenario again with that in mind. Six perspectives, each answering honestly from its own standpoint, each with evidence, confidence family and knowledge status, with disagreement preserved rather than averaged away. That is remarkably close to what a persona-driven system would want as the ground it reasons over: not a bag of undifferentiated text, but a governed map of what is known, from which viewpoints, with what support, and where the tension sits.</p>
+      <p>This is the direction of travel, and it is worth stating plainly: <strong>Lattice is designed to be a candidate input to persona materialisation</strong>. When Chorais materialises a persona for a run, what that persona reasons over today is whatever the scenario puts in front of it. A knowledge fabric that can supply an honest, evidence-aware, perspective-conditioned estate, replayable byte for byte, is an obvious candidate for becoming exactly that input. The ecosystem's own forward-looking work has sketched a future where personas and Lattice perspectives are addressable side by side in a shared registry, which is the ecosystem-scale version of the same idea.</p>
+
+      <h2>The honest boundary</h2>
+      <p>None of that integration exists yet, and this site does not pretend otherwise. Lattice today is a standalone system, deliberately so: the <a href="deployments.html">deployments page</a> records the honest order in which capabilities arrive, and the service, surface and security work that federation would rest on has not started. What exists today is a shared governance lineage, a shared discipline, and an architecture on each side designed with seams rather than walls. The connection to persona materialisation is a recorded direction, not a shipped feature, and it will be built the same way everything else here is: designed, ratified, then implemented, then proven.</p>
+
+      <h2>Why this matters to you</h2>
+      <p>Because origins predict behaviour. A system that was designed in the open, ratified before implementation, and born alongside an engine that treats "it worked" as insufficient, is a system that will keep insisting on evidence, provenance and replay. And if persona-driven AI is where you are heading, the question "who holds the knowledge these personas reason over, and can I trust how it got there?" has a clearer answer when the knowledge comes from a fabric that never let the machinery decide on its own.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> Chorais supplies the actors that reason, Lattice holds the knowledge they reason over, and neither pretends to be the other.</p>
+      </div>
+
+      <nav class="pager" aria-label="Concepts order">
+        <a href="deployments.html">Related: where Lattice is designed to live</a>
+        <a class="next" href="why-not-an-llm.html">Next: why Lattice is not an LLM</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

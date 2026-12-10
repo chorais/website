@@ -31,3 +31,21 @@ async function search() {
 }
 input.addEventListener('input', search);
 filter.addEventListener('change', search);
+
+// Markdown evidence sources: preview by default, raw source on toggle.
+// Deep links to line anchors (#Lnn) always reveal the raw view so claim
+// citations land on the verbatim lines they cite.
+const lineHash = /^#L\d+$/.test(location.hash);
+for (const view of document.querySelectorAll('.source-views')) {
+  const buttons = [...view.querySelectorAll('.view-btn')];
+  const set = mode => {
+    view.dataset.view = mode;
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.viewTarget === mode));
+  };
+  for (const b of buttons) b.addEventListener('click', () => set(b.dataset.viewTarget));
+  if (lineHash) set('raw');
+}
+window.addEventListener('hashchange', () => {
+  if (!/^#L\d+$/.test(location.hash)) return;
+  for (const view of document.querySelectorAll('.source-views')) view.dataset.view = 'raw';
+});

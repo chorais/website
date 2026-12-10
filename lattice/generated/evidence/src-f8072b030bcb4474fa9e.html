@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-14-DS-d10-aha-moment-user-walkthroughs.md — Draft.">
+<title>ECOS-F-14-DS-d10-aha-moment-user-walkthroughs.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-f8072b030bcb4474fa9e","title":"ECOS-F-14-DS-d10-aha-moment-user-walkthroughs.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-f8072b030bcb4474fa9e"],"source_passages":[{"source_id":"src-f8072b030bcb4474fa9e","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-f8072b030bcb4474fa9e","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-14-DS-d10-aha-moment-user-walkthroughs.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>8649478b3a0eeae79112ced4c51fba0a79e499e603b316dcc2e42ebc25ed9e43</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-14-DS — D10: Aha-Moment User Walkthroughs</p><p>Commission: AUTHORITY-ECOS-F-14-D-SCENARIOS-COMMISSION-01</p><p>Deliverable: F14-DS-D10 Aha-Moment User Walkthroughs</p><p>Companion artefacts: D1 scenario corpus (§5 aha statuses), D3 operator runbooks (R-1..R-7), D5 CLI demonstration scripts, D6 automated validation suite, execution record.</p><p>Status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01</p><hr><p class="md-heading md-h2">1. Purpose</p><p>The commission&#39;s design intent is that each canonical scenario produces a distinct</p><p>&quot;aha moment&quot; — the behavioural demonstration that separates Lattice from traditional</p><p>databases, document repositories, knowledge bases, search systems and single-source-of-truth</p><p>architectures (Commission §1).</p><p>This deliverable presents each aha moment as a <strong>user walkthrough</strong>: what a human operator</p><p>sees and does, in which mode (A: automated test, B: CLI script, C: human walkthrough),</p><p>with an explicit status that mirrors the D1 §5 aha-moment statuses. Where an aha moment</p><p>is <strong>not yet demonstrable</strong>, the honest outcome and its gap register entry (D1 §4, G-1..G-10)</p><p>are stated in operator-facing terms — no walkthrough is written as if the behaviour existed.</p><p class="md-heading md-h2">2. Aha-Moment Register (mirrors D1 §3/§5)</p><table class="md-table"><thead><tr><th>#</th><th>Scenario</th><th>Aha moment (commission §4/§5 wording)</th><th>Status</th><th>Basis</th></tr></thead><tbody><tr><td>W-1</td><td>LS-1 Delayed Project</td><td>Lattice preserves disagreement without destroying information</td><td><strong>DEMONSTRATED</strong> (preservation aha); perspective-influence aha NOT YET DEMONSTRABLE (G-1)</td><td>Both contradictory assertions remain ACTIVE and discoverable; typed <code>Contradictions</code>; ordering digest <code>9d8dd600…</code> identical before/after perspectives</td></tr><tr><td>W-2</td><td>LS-2 Corporate Reorganisation</td><td>Lattice remembers what was true</td><td><strong>DEMONSTRATED at the lineage/state plane</strong>; content plane withheld (G-3)</td><td>SUPERSEDED successor with predecessor retained; ACTIVE/RETIRED/TOMBSTONE enumerate rows; post-retirement discovery fails closed</td></tr><tr><td>W-3</td><td>LS-3 Product Strategy Conflict</td><td>Truth is not overwritten</td><td><strong>DEMONSTRATED</strong></td><td>Three mutually contradictory objectives all remain ACTIVE and queryable; pairwise typed Contradictions</td></tr><tr><td>W-4</td><td>LS-4 Family Memory</td><td>Understanding can improve without deleting alternatives</td><td><strong>DEMONSTRATED</strong> (coexistence aha); evidence-weighting aha NOT YET DEMONSTRABLE (G-5)</td><td>1998 (CC 0.55) and 2001 (CC 0.80) memories coexist with per-person confidence profiles; no confidence-selective retrieval operator exists</td></tr><tr><td>W-5</td><td>LS-5 Knowledge Evolution</td><td>Lattice explains why we changed our minds</td><td><strong>DEMONSTRATED for assertions</strong>; evolution beyond assertions typed-refused (G-6)</td><td>Three-version successor chain with rising confidence; <code>explain</code> legend; <code>perspective update</code> → UPS-9 refusal</td></tr><tr><td>W-6</td><td>LS-6 Chorais Understanding Formation</td><td>Understanding becomes a first-class object</td><td><strong>PARTIAL</strong></td><td>Engrams are first-class addressable records, but production is operator craft (G-2), content withheld (G-7), no Signal class (G-4)</td></tr><tr><td>W-7</td><td>LS-7 The Meaning of &quot;Customer&quot;</td><td>Lattice understands that definitions themselves are contextual</td><td><strong>DEMONSTRATED at the storage/query plane</strong>; perspective-scoped and confidence-selective retrieval NOT YET OPERABLE (G-1, G-5)</td><td>Four role definitions coexist and are independently discoverable; digests invariant across perspectives</td></tr></tbody></table><p><strong>Honesty rule applied throughout:</strong> an aha moment is DEMONSTRATED only where</p><p>executable evidence shows the *intended* behaviour; PARTIAL or NOT YET DEMONSTRABLE</p><p>is stated wherever the demonstration shows the substrate but not the behaviour.</p><p>This mirrors D1 §5 and the Mode A assertions, which encode the gaps as test expectations.</p><p class="md-heading md-h2">3. Walkthroughs</p><p>Each walkthrough references its D3 runbook (R-1..R-7) for the full command sequence,</p><p>its D5 demonstration script section for Mode B, and its D6 suite entry (<code>TestLS1</code>..<code>TestLS7</code>)</p><p>for Mode A. Mode C is the runbook itself performed by a human against a fresh estate.</p><p class="md-heading md-h3">W-1 — Delayed Project (R-1)</p><p><strong>Aha text for the operator:</strong></p><blockquote><p>You are looking at two teams that blame each other for the delay. In a database,</p><p>one of these rows would have overwritten the other. In Lattice, both assertions are</p><p>still ACTIVE, each one *names the other* as a contradiction, and both are discoverable.</p><p>Nothing was destroyed to make room for agreement.</p></blockquote><p><strong>What the operator sees (Mode B):</strong> two <code>registry create</code> commands with typed</p><p><code>Contradictions</code> cross-references; <code>registry enumerate</code> showing both ACTIVE; a DM-1</p><p>discovery chain (<code>lattice query</code> → <code>discover</code>) returning both candidates; the digest of</p><p>the discovery ordering printed twice — identical before and after the perspectives were</p><p>created. That second line is the honest boundary: **discovery does not yet vary by</p><p>perspective** (G-1). The engram over perspective+knowledge is created and verifies ACTIVE.</p><p><strong>Modes:</strong> A <code>TestLS1DelayedProject</code> PASS (asserts both coexistence *and* the digest</p><p>invariance). B transcript section LS-1. C runbook R-1.</p><p><strong>Status: DEMONSTRATED (preservation aha).</strong> The companion aha — that the *risk lens</p><p>changes what discovery returns* — is NOT YET DEMONSTRABLE and is recorded as G-1.</p><p class="md-heading md-h3">W-2 — Corporate Reorganisation (R-2)</p><p><strong>Aha text for the operator:</strong></p><blockquote><p>The company reorganised. The old design is not deleted — it is superseded. You can</p><p>enumerate the registry and see the whole story: the ACTIVE successor, the RETIRED</p><p>predecessor, the TOMBSTONE of the retired policy. The lineage is the memory.</p></blockquote><p><strong>What the operator sees (Mode B):</strong> <code>registry update</code> producing a SUPERSEDED tip;</p><p>predecessor history retained and addressable; <code>registry enumerate</code> showing the three</p><p>states; <code>lookup</code> listing active tips only. Then the honest boundary: asking discovery</p><p>to resolve through the retired chain <strong>fails closed</strong> with `estate inconsistency;</p><p>fail closed<code> rather than returning stale content, and retired </code>show` withholds content (G-3).</p><p>Lattice remembers *what was true and when it stopped being the tip* at the lineage/state</p><p>plane; the *content* of retired history is not retrievable through the CLI today.</p><p><strong>Modes:</strong> A <code>TestLS2CorporateReorganisation</code> PASS (asserts the fail-closed chain error).</p><p>B transcript section LS-2 (including the intended-failure NOTE banner). C runbook R-2.</p><p><strong>Status: DEMONSTRATED at the lineage/state plane; content plane withheld (G-3).</strong></p><p class="md-heading md-h3">W-3 — Product Strategy Conflict (R-3)</p><p><strong>Aha text for the operator:</strong></p><blockquote><p>Product wants speed, engineering wants stability, security wants hardening. Three</p><p>objectives, pairwise contradictions. Query the estate: all three are still there.</p><p>The conflict is *data*, not a bug to be resolved by last-write-wins.</p></blockquote><p><strong>What the operator sees (Mode B):</strong> three assertions created with pairwise typed</p><p><code>Contradictions</code>; three perspectives; a DM-1 discovery returning all three; the invariance</p><p>digest pair (<code>e929d81a…</code> identical) disclosing that the perspectives do not yet reorder</p><p>it (G-1). <code>registry validate</code> confirms all three remain ACTIVE.</p><p><strong>Modes:</strong> A <code>TestLS3ProductStrategyConflict</code> PASS. B transcript section LS-3. C runbook R-3.</p><p><strong>Status: DEMONSTRATED.</strong></p><p class="md-heading md-h3">W-4 — Family Memory (R-4)</p><p><strong>Aha text for the operator:</strong></p><blockquote><p>One memory from 1998, one from 2001, and they disagree. Both carry confidence: 0.55</p><p>and 0.80. Neither is deleted. The estate holds the *disagreement itself* as structure —</p><p>and the newer memory does not erase the older one, it simply carries more confidence.</p></blockquote><p><strong>What the operator sees (Mode B):</strong> two assertions with Canonical Confidence and</p><p>per-person Perspective Confidence Profiles; <code>registry show</code> confirming the stored</p><p>confidence values (asserted in Mode A); both discoverable. The honest boundary: asking</p><p>for &quot;the highest-confidence version&quot; has no operator — discovery is confidence-invariant (G-5).</p><p><strong>Modes:</strong> A <code>TestLS4FamilyMemory</code> PASS (asserts stored confidence). B transcript</p><p>section LS-4. C runbook R-4.</p><p><strong>Status: DEMONSTRATED (coexistence aha); evidence-weighting aha NOT YET DEMONSTRABLE (G-5).</strong></p><p class="md-heading md-h3">W-5 — Knowledge Evolution (R-5)</p><p><strong>Aha text for the operator:</strong></p><blockquote><p>The hypothesis was refined twice. Ask the chain: V1 is superseded by V2, V2 by V3,</p><p>each with rising confidence. Run <code>lattice explain</code> and the system walks you through</p><p>*why the current answer is the current answer*. Changing your mind left a trace.</p></blockquote><p><strong>What the operator sees (Mode B):</strong> <code>registry update</code> twice, producing the successor</p><p>chain (<code>ls5-hypothesis</code> → <code>-2</code> → <code>-2-2</code>, derive-from-tip naming disclosed as G-10);</p><p>tip authority in lookup; confidence rising 0.60 → 0.72 → 0.84 across the chain. The honest</p><p>boundary: attempting <code>perspective update</code> returns the typed UPS-9 refusal — evolution is</p><p>realised for the assertion class only (G-6).</p><p><strong>Modes:</strong> A <code>TestLS5KnowledgeEvolution</code> PASS (asserts the UPS-9 refusal). B transcript</p><p>section LS-5. C runbook R-5.</p><p><strong>Status: DEMONSTRATED for assertions; beyond-assertion evolution typed-refused (G-6).</strong></p><p class="md-heading md-h3">W-6 — Chorais Understanding Formation (R-6)</p><p><strong>Aha text for the operator:</strong></p><blockquote><p>A signal arrives. It becomes an assertion. Assertions gain a perspective. Perspectives</p><p>are viewed through a lens. Understanding is formed. Understanding crystallises into an</p><p>engram — a first-class object with its own address, that you can resolve and verify.</p></blockquote><p><strong>What the operator sees (Mode B):</strong> the intended signal step is refused — `IR-1: class</p><p>&quot;SIGNAL&quot; is not a declared register class` — and the signal enters as an operator-captured</p><p>assertion (G-4, NOTE-bannered). The remainder of the chain executes: assertions, perspective,</p><p>lens, the understanding demonstrator (<code>UNDERSTANDING: PASS</code>, evidence package preserved),</p><p>and engram creation with a resolvable, verifiable address. The honest boundary: the engram&#39;s</p><p>production is operator craft over a placeholder understanding-event reference (G-2), and its</p><p>content is withheld on every CLI surface (G-7).</p><p><strong>Modes:</strong> A <code>TestLS6UnderstandingFormation</code> PASS (asserts the IR-1 refusal). B transcript</p><p>section LS-6 (including the IR-1 NOTE banner). C runbook R-6.</p><p><strong>Status: PARTIAL</strong> — the chain exists as records; production machinery (G-2), content</p><p>visibility (G-7) and the Signal class (G-4) are recorded gaps.</p><p class="md-heading md-h3">W-7 — The Meaning of &quot;Customer&quot; (R-7)</p><p><strong>Aha text for the operator:</strong></p><blockquote><p>Ask &quot;who are our customers?&quot; and Finance, Sales, Support and Legal each have a different</p><p>definition — and all four live side by side, each tagged with how confident the *other*</p><p>functions are in it. The question has four true answers, and the estate knows it.</p></blockquote><p><strong>What the operator sees (Mode B):</strong> four definition assertions (Finance/Sales/Support/Legal),</p><p>each with cross-role Perspective Confidence Profiles (e.g. the finance definition carries</p><p><code>legal: 0.40</code>); four perspectives; a DM-1 discovery returning all four; the digest invariance</p><p>pair (<code>4c12e5f7…</code> identical) disclosing that perspective-scoped retrieval (&quot;using the Sales</p><p>perspective&quot;) and confidence-selective retrieval (&quot;highest confidence perspective&quot;) have no</p><p>operator today (G-1, G-5).</p><p><strong>Modes:</strong> A <code>TestLS7MeaningOfCustomer</code> PASS. B transcript section LS-7. C runbook R-7.</p><p>**Status: DEMONSTRATED at the storage/query plane; perspective-scoped and</p><p>confidence-selective retrieval NOT YET OPERABLE (G-1, G-5).**</p><p class="md-heading md-h2">4. Mode Equivalence Statement</p><p>Per Commission §8, every walkthrough is executable in the three modes:</p><table class="md-table"><thead><tr><th>Mode</th><th>Surface</th><th>Evidence</th></tr></thead><tbody><tr><td>A — Automated testing</td><td><code>lattice/tests/scenarios_test.go</code>, <code>TestLS1..TestLS7</code></td><td>7/7 PASS (<code>ECOS-F-14-DS-modeA-tests.log</code>); each test asserts working behaviour <strong>and</strong> the honest gap</td></tr><tr><td>B — CLI scripting</td><td><code>ECOS-F-14-DS-scenarios.sh</code> → <code>.log</code></td><td>97 commands, 94 exit-0, 3 intended honest failures, each NOTE-bannered</td></tr><tr><td>C — Human walkthrough</td><td>D3 runbooks R-1..R-7</td><td>Fresh estate per scenario; commands and expected outcomes documented operator-first</td></tr></tbody></table><p>The three modes demonstrate equivalent behaviour: Mode A asserts the same digests,</p><p>refusals (IR-1, UPS-9, fail-closed estate inconsistency) and confidence values that</p><p>Mode B transcripts capture and Mode C runbooks instruct.</p><p class="md-heading md-h2">5. Routing Note</p><p>The aha moments that are NOT YET DEMONSTRABLE (W-1 perspective influence, W-2 content</p><p>plane, W-4 evidence weighting, W-6 production machinery) reduce to the gap register</p><p>G-1, G-2, G-3, G-5 and G-7. These are routed — not fixed — consistent with the commission&#39;s</p><p>reconciliation requirement (§9) and the F:14:4 findings WTW-1/WTW-3/WTW-4 already before</p><p>the Authority. No implementation change is authorised within this work unit.</p><p>*End of F14-DS-D10.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-14-DS — D10: Aha-Moment User Walkthroughs</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Commission: AUTHORITY-ECOS-F-14-D-SCENARIOS-COMMISSION-01</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Deliverable: F14-DS-D10 Aha-Moment User Walkthroughs</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Companion artefacts: D1 scenario corpus (§5 aha statuses), D3 operator runbooks (R-1..R-7), D5 CLI demonstration scripts, D6 automated validation suite, execution record.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ---</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 1. Purpose</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> The commission&#39;s design intent is that each canonical scenario produces a distinct</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> &quot;aha moment&quot; — the behavioural demonstration that separates Lattice from traditional</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> databases, document repositories, knowledge bases, search systems and single-source-of-truth</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> architectures (Commission §1).</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> This deliverable presents each aha moment as a **user walkthrough**: what a human operator</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> sees and does, in which mode (A: automated test, B: CLI script, C: human walkthrough),</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> with an explicit status that mirrors the D1 §5 aha-moment statuses. Where an aha moment</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> is **not yet demonstrable**, the honest outcome and its gap register entry (D1 §4, G-1..G-10)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> are stated in operator-facing terms — no walkthrough is written as if the behaviour existed.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ## 2. Aha-Moment Register (mirrors D1 §3/§5)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | # | Scenario | Aha moment (commission §4/§5 wording) | Status | Basis |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> |---|---|---|---|---|</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | W-1 | LS-1 Delayed Project | Lattice preserves disagreement without destroying information | **DEMONSTRATED** (preservation aha); perspective-influence aha NOT YET DEMONSTRABLE (G-1) | Both contradictory assertions remain ACTIVE and discoverable; typed `Contradictions`; ordering digest `9d8dd600…` identical before/after perspectives |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | W-2 | LS-2 Corporate Reorganisation | Lattice remembers what was true | **DEMONSTRATED at the lineage/state plane**; content plane withheld (G-3) | SUPERSEDED successor with predecessor retained; ACTIVE/RETIRED/TOMBSTONE enumerate rows; post-retirement discovery fails closed |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | W-3 | LS-3 Product Strategy Conflict | Truth is not overwritten | **DEMONSTRATED** | Three mutually contradictory objectives all remain ACTIVE and queryable; pairwise typed Contradictions |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | W-4 | LS-4 Family Memory | Understanding can improve without deleting alternatives | **DEMONSTRATED** (coexistence aha); evidence-weighting aha NOT YET DEMONSTRABLE (G-5) | 1998 (CC 0.55) and 2001 (CC 0.80) memories coexist with per-person confidence profiles; no confidence-selective retrieval operator exists |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | W-5 | LS-5 Knowledge Evolution | Lattice explains why we changed our minds | **DEMONSTRATED for assertions**; evolution beyond assertions typed-refused (G-6) | Three-version successor chain with rising confidence; `explain` legend; `perspective update` → UPS-9 refusal |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | W-6 | LS-6 Chorais Understanding Formation | Understanding becomes a first-class object | **PARTIAL** | Engrams are first-class addressable records, but production is operator craft (G-2), content withheld (G-7), no Signal class (G-4) |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | W-7 | LS-7 The Meaning of &quot;Customer&quot; | Lattice understands that definitions themselves are contextual | **DEMONSTRATED at the storage/query plane**; perspective-scoped and confidence-selective retrieval NOT YET OPERABLE (G-1, G-5) | Four role definitions coexist and are independently discoverable; digests invariant across perspectives |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> **Honesty rule applied throughout:** an aha moment is DEMONSTRATED only where</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> executable evidence shows the *intended* behaviour; PARTIAL or NOT YET DEMONSTRABLE</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> is stated wherever the demonstration shows the substrate but not the behaviour.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> This mirrors D1 §5 and the Mode A assertions, which encode the gaps as test expectations.</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> ## 3. Walkthroughs</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> Each walkthrough references its D3 runbook (R-1..R-7) for the full command sequence,</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> its D5 demonstration script section for Mode B, and its D6 suite entry (`TestLS1`..`TestLS7`)</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> for Mode A. Mode C is the runbook itself performed by a human against a fresh estate.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ### W-1 — Delayed Project (R-1)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> **Aha text for the operator:**</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> &gt; You are looking at two teams that blame each other for the delay. In a database,</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> &gt; one of these rows would have overwritten the other. In Lattice, both assertions are</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> &gt; still ACTIVE, each one *names the other* as a contradiction, and both are discoverable.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> &gt; Nothing was destroyed to make room for agreement.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> **What the operator sees (Mode B):** two `registry create` commands with typed</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> `Contradictions` cross-references; `registry enumerate` showing both ACTIVE; a DM-1</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> discovery chain (`lattice query` → `discover`) returning both candidates; the digest of</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> the discovery ordering printed twice — identical before and after the perspectives were</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> created. That second line is the honest boundary: **discovery does not yet vary by</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> perspective** (G-1). The engram over perspective+knowledge is created and verifies ACTIVE.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> **Modes:** A `TestLS1DelayedProject` PASS (asserts both coexistence *and* the digest</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> invariance). B transcript section LS-1. C runbook R-1.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> **Status: DEMONSTRATED (preservation aha).** The companion aha — that the *risk lens</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> changes what discovery returns* — is NOT YET DEMONSTRABLE and is recorded as G-1.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> ### W-2 — Corporate Reorganisation (R-2)</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> **Aha text for the operator:**</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> &gt; The company reorganised. The old design is not deleted — it is superseded. You can</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> &gt; enumerate the registry and see the whole story: the ACTIVE successor, the RETIRED</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> &gt; predecessor, the TOMBSTONE of the retired policy. The lineage is the memory.</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> **What the operator sees (Mode B):** `registry update` producing a SUPERSEDED tip;</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> predecessor history retained and addressable; `registry enumerate` showing the three</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> states; `lookup` listing active tips only. Then the honest boundary: asking discovery</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> to resolve through the retired chain **fails closed** with `estate inconsistency;</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> fail closed` rather than returning stale content, and retired `show` withholds content (G-3).</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> Lattice remembers *what was true and when it stopped being the tip* at the lineage/state</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> plane; the *content* of retired history is not retrievable through the CLI today.</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> **Modes:** A `TestLS2CorporateReorganisation` PASS (asserts the fail-closed chain error).</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> B transcript section LS-2 (including the intended-failure NOTE banner). C runbook R-2.</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> **Status: DEMONSTRATED at the lineage/state plane; content plane withheld (G-3).**</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ### W-3 — Product Strategy Conflict (R-3)</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> **Aha text for the operator:**</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> &gt; Product wants speed, engineering wants stability, security wants hardening. Three</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> &gt; objectives, pairwise contradictions. Query the estate: all three are still there.</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> &gt; The conflict is *data*, not a bug to be resolved by last-write-wins.</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> **What the operator sees (Mode B):** three assertions created with pairwise typed</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> `Contradictions`; three perspectives; a DM-1 discovery returning all three; the invariance</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> digest pair (`e929d81a…` identical) disclosing that the perspectives do not yet reorder</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> it (G-1). `registry validate` confirms all three remain ACTIVE.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> **Modes:** A `TestLS3ProductStrategyConflict` PASS. B transcript section LS-3. C runbook R-3.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> **Status: DEMONSTRATED.**</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> ### W-4 — Family Memory (R-4)</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> **Aha text for the operator:**</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> &gt; One memory from 1998, one from 2001, and they disagree. Both carry confidence: 0.55</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> &gt; and 0.80. Neither is deleted. The estate holds the *disagreement itself* as structure —</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> &gt; and the newer memory does not erase the older one, it simply carries more confidence.</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> </span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> **What the operator sees (Mode B):** two assertions with Canonical Confidence and</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> per-person Perspective Confidence Profiles; `registry show` confirming the stored</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> confidence values (asserted in Mode A); both discoverable. The honest boundary: asking</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> for &quot;the highest-confidence version&quot; has no operator — discovery is confidence-invariant (G-5).</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> **Modes:** A `TestLS4FamilyMemory` PASS (asserts stored confidence). B transcript</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> section LS-4. C runbook R-4.</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> **Status: DEMONSTRATED (coexistence aha); evidence-weighting aha NOT YET DEMONSTRABLE (G-5).**</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> ### W-5 — Knowledge Evolution (R-5)</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> **Aha text for the operator:**</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> &gt; The hypothesis was refined twice. Ask the chain: V1 is superseded by V2, V2 by V3,</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> &gt; each with rising confidence. Run `lattice explain` and the system walks you through</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> &gt; *why the current answer is the current answer*. Changing your mind left a trace.</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> **What the operator sees (Mode B):** `registry update` twice, producing the successor</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> chain (`ls5-hypothesis` → `-2` → `-2-2`, derive-from-tip naming disclosed as G-10);</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> tip authority in lookup; confidence rising 0.60 → 0.72 → 0.84 across the chain. The honest</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> boundary: attempting `perspective update` returns the typed UPS-9 refusal — evolution is</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> realised for the assertion class only (G-6).</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> **Modes:** A `TestLS5KnowledgeEvolution` PASS (asserts the UPS-9 refusal). B transcript</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> section LS-5. C runbook R-5.</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> **Status: DEMONSTRATED for assertions; beyond-assertion evolution typed-refused (G-6).**</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> </span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> ### W-6 — Chorais Understanding Formation (R-6)</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> </span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> **Aha text for the operator:**</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> &gt; A signal arrives. It becomes an assertion. Assertions gain a perspective. Perspectives</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> &gt; are viewed through a lens. Understanding is formed. Understanding crystallises into an</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> &gt; engram — a first-class object with its own address, that you can resolve and verify.</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> **What the operator sees (Mode B):** the intended signal step is refused — `IR-1: class</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> &quot;SIGNAL&quot; is not a declared register class` — and the signal enters as an operator-captured</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> assertion (G-4, NOTE-bannered). The remainder of the chain executes: assertions, perspective,</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> lens, the understanding demonstrator (`UNDERSTANDING: PASS`, evidence package preserved),</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> and engram creation with a resolvable, verifiable address. The honest boundary: the engram&#39;s</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> production is operator craft over a placeholder understanding-event reference (G-2), and its</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> content is withheld on every CLI surface (G-7).</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> **Modes:** A `TestLS6UnderstandingFormation` PASS (asserts the IR-1 refusal). B transcript</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> section LS-6 (including the IR-1 NOTE banner). C runbook R-6.</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> **Status: PARTIAL** — the chain exists as records; production machinery (G-2), content</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> visibility (G-7) and the Signal class (G-4) are recorded gaps.</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> ### W-7 — The Meaning of &quot;Customer&quot; (R-7)</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> **Aha text for the operator:**</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> &gt; Ask &quot;who are our customers?&quot; and Finance, Sales, Support and Legal each have a different</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> &gt; definition — and all four live side by side, each tagged with how confident the *other*</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> &gt; functions are in it. The question has four true answers, and the estate knows it.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> **What the operator sees (Mode B):** four definition assertions (Finance/Sales/Support/Legal),</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> each with cross-role Perspective Confidence Profiles (e.g. the finance definition carries</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> `legal: 0.40`); four perspectives; a DM-1 discovery returning all four; the digest invariance</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> pair (`4c12e5f7…` identical) disclosing that perspective-scoped retrieval (&quot;using the Sales</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> perspective&quot;) and confidence-selective retrieval (&quot;highest confidence perspective&quot;) have no</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> operator today (G-1, G-5).</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> **Modes:** A `TestLS7MeaningOfCustomer` PASS. B transcript section LS-7. C runbook R-7.</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> **Status: DEMONSTRATED at the storage/query plane; perspective-scoped and</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> confidence-selective retrieval NOT YET OPERABLE (G-1, G-5).**</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> </span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> ## 4. Mode Equivalence Statement</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> Per Commission §8, every walkthrough is executable in the three modes:</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> | Mode | Surface | Evidence |</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> |---|---|---|</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> | A — Automated testing | `lattice/tests/scenarios_test.go`, `TestLS1..TestLS7` | 7/7 PASS (`ECOS-F-14-DS-modeA-tests.log`); each test asserts working behaviour **and** the honest gap |</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> | B — CLI scripting | `ECOS-F-14-DS-scenarios.sh` → `.log` | 97 commands, 94 exit-0, 3 intended honest failures, each NOTE-bannered |</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> | C — Human walkthrough | D3 runbooks R-1..R-7 | Fresh estate per scenario; commands and expected outcomes documented operator-first |</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> The three modes demonstrate equivalent behaviour: Mode A asserts the same digests,</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> refusals (IR-1, UPS-9, fail-closed estate inconsistency) and confidence values that</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> Mode B transcripts capture and Mode C runbooks instruct.</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> </span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> ## 5. Routing Note</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> The aha moments that are NOT YET DEMONSTRABLE (W-1 perspective influence, W-2 content</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> plane, W-4 evidence weighting, W-6 production machinery) reduce to the gap register</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> G-1, G-2, G-3, G-5 and G-7. These are routed — not fixed — consistent with the commission&#39;s</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> reconciliation requirement (§9) and the F:14:4 findings WTW-1/WTW-3/WTW-4 already before</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> the Authority. No implementation change is authorised within this work unit.</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> </span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> *End of F14-DS-D10.*</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-f8072b030bcb4474fa9e.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-DS-d10-aha-moment-user-walkthroughs.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-f8072b030bcb4474fa9e&quot;,
+  &quot;title&quot;: &quot;ECOS-F-14-DS-d10-aha-moment-user-walkthroughs.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-f8072b030bcb4474fa9e&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f8072b030bcb4474fa9e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-f8072b030bcb4474fa9e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

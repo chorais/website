@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. c12-fidelity-contract.md — Draft.">
+<title>c12-fidelity-contract.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-26199161431d669945cf","title":"c12-fidelity-contract.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-26199161431d669945cf"],"source_passages":[{"source_id":"src-26199161431d669945cf","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-26199161431d669945cf","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>c12-fidelity-contract.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-2-REVIEW-01. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>cd6f443da383b10cfd69bd5cf0ed1c6c9e877d4e5a9ee26abff45ce82862cd5a</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">C-12 Implementation-Grade Fidelity Contract</p><p>Tranche: ECOS-F:13 — Integration, Hardening and Certification</p><p>Work Unit: ECOS-F:13:2 — Conformance Remediation and Hardening (Work Package D)</p><p>Contract Realisation: <code>internal/fidelity</code> · <code>cmd/fidelitycheck</code> · <code>tests/fidelity_validation_test.go</code></p><p>Doctrine Inputs: ADR-0150 LD-3.3 · ECOS-F-12-8-d5-c12-determination.md (CX-1)</p><p>Status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-2-REVIEW-01</p><hr><p class="md-heading md-h2">1. Purpose</p><p>C-12 was dispositioned at the architectural layer (AUTHORITY-ECOS-F-12-8-REVIEW-01</p><p>AD-12-8-R2) as not a contradiction but a design obligation spanning:</p><ul class="md-list"><li>Stimulus Delivery</li><li>Evidence-Derived Maturity</li></ul><p>ECOS-F:13:1 recorded that the implementation-grade fidelity contract binding</p><p>these two obligations remained unspecified (RR-13-2 / GAP-5 / HR-5). This</p><p>document is that contract. It is a realisation of accepted doctrine, not new</p><p>doctrine: every obligation below is derived from an accepted F:12</p><p>determination and imposes no new architectural surface.</p><p class="md-heading md-h2">2. The Fidelity Obligation</p><p>The obligation the contract discharges is: a claim record that asserts or</p><p>carries maturity semantics must be able to demonstrate, at the record level</p><p>and by machine check, that</p><ol class="md-list"><li>the evidence it cites exists in the same estate,</li><li>its own provenance posture is present where its ratified contract</li></ol><p>   declares one,</p><ol class="md-list"><li>it carries no trust vocabulary masquerading as provenance,</li><li>its evidence relationships are append-only under admission,</li><li>and all of the above is checked against a closed, register-bounded walk</li></ol><p>   scope.</p><p>Stimulus Delivery supplies the claims; Evidence-Derived Maturity consumes</p><p>them. The fidelity contract is the seam discipline between the two: no</p><p>maturity claim may rest on evidence that cannot be resolved, and no claim</p><p>may smuggle trust semantics through its provenance carriage.</p><p class="md-heading md-h2">3. Contract Clauses</p><p class="md-heading md-h3">FID-1 — Evidence-Path Resolution Floor</p><p>Every reference carried by an <strong>evidence-path field</strong> of a walked claim</p><p>record must resolve to an existing record in the same store.</p><p>Evidence-path fields are the fields whose ratified contract type is</p><p><code>RecordReferenceSet</code> and whose semantics are evidential (they cite the</p><p>supporting estate of a claim). Designation references (identity pointers</p><p>consulting authority at read time) are explicitly NOT existence-checked —</p><p>see FID-2.</p><p>A reference that does not resolve is a <strong>typed orphan finding</strong>: fail-closed,</p><p>naming the record, field and target reference. FID-1 never repairs, never</p><p>silently skips and never degrades: an orphan is a finding for review.</p><p>Realisation: check <code>FID-1:&lt;class&gt;</code> per walked class.</p><p class="md-heading md-h3">FID-2 — Designation References Are Not Existence-Checked</p><p>Designation references (e.g. <code>Subject</code> on the FF maturity/dissonance claim</p><p>classes, <code>Trigger Origin</code> on ECOS-REEVAL) are identity pointers whose</p><p>resolution consults authority at read time, not evidential citations. Their</p><p>existence is not a fidelity obligation of the claim record.</p><p>FID-2 counts designation-shaped references encountered during the walk and</p><p>reports them informationally. It never fails on a phantom designation</p><p>target: doing so would elevate addressing into existence-assertion,</p><p>contrary to the accepted authority-axis doctrine (addressability ≠</p><p>authority; ADR-0146).</p><p>Realisation: report counter <code>designation_references_informational</code>.</p><p class="md-heading md-h3">FID-3 — Provenance Presence Where Declared</p><p>For a walked claim record whose ratified contract declares a <code>Provenance</code></p><p>field, the record&#39;s decoded object must carry a present, non-nil Provenance</p><p>value.</p><p>Within the closed walk scope this binds ECOS-UNDERSTANDING and ECOS-REEVAL</p><p>(their generated contracts declare <code>Provenance</code>, type <code>StructuredRecord</code>,</p><p>exactly-one). The FF maturity/dissonance claim classes declare no Provenance</p><p>field in the ratified register; FID-3 imposes none — the contract adds no</p><p>field the register does not carry (FID-6).</p><p>Layering note (honest posture): the generated contract layer already</p><p>enforces Provenance presence at admission (exactly-one, layer-1 ET-1).</p><p>FID-3 is defence-in-depth at the fidelity plane: it re-verifies decoded</p><p>presence for estates assembled outside this admission pipeline and for</p><p>walk-scope drift. A record that bypasses admission cannot reach the decoded</p><p>object at all — it fails retrieval revalidation first and is surfaced by</p><p>FID-WALK (§5).</p><p>Realisation: check <code>FID-3</code>.</p><p class="md-heading md-h3">FID-4 — No Trust Carriage in Claim Provenance</p><p>The provenance carriage of walked claim records must carry no trust</p><p>vocabulary: no key within the Provenance or Metadata maps may carry trust</p><p>verdicts, authority grants, trust interpretations or acceptance decisions</p><p>masquerading as provenance.</p><p>The scan vocabulary is the closed must-not-travel marker set realised by the</p><p>understanding admission gate (V-4 / INV-8-8,</p><p><code>internal/understanding/admission.go</code>). The vocabulary is replicated here —</p><p>closed and identical, substring match on lowercased keys, recursive over</p><p>nested map values — rather than exported from the understanding package,</p><p>keeping that accepted gate untouched (F:13:2 restriction §13).</p><p>Realisation: check <code>FID-4</code>.</p><p class="md-heading md-h3">FID-5 — Append-Only Evidence Relationships</p><p>Evidence relationships are append-only: an evidence-path reference chain</p><p>cannot be silently rewritten after admission. This clause is **carried, not</p><p>re-implemented**: it is enforced by the admission identity-collision</p><p>discipline (persist of an existing record identity fails closed — IA-01</p><p>§9.3), proven at the discovery chain by the re-execution identity-collision</p><p>evidence of Work Package B (DCV-3,</p><p><code>tests/discovery_chain_validation_test.go</code>). The fidelity validator is</p><p>read-only and asserts nothing here; the clause is recorded so the contract</p><p>is complete and its enforcement locus explicit.</p><p class="md-heading md-h3">FID-6 — Closed Walk Scope</p><p>The fidelity walk is bounded by a closed class list. The walk claims no</p><p>record outside it, introduces no class, amends no register and creates no</p><p>typed-target edge; it rides the register as data at Register Revision 14.</p><p>The walked claim classes and their evidence-path fields:</p><table class="md-table"><thead><tr><th>Class</th><th>Evidence-path fields (FID-1)</th><th>Designation fields (FID-2, informational)</th></tr></thead><tbody><tr><td>FF-MATURITY-CANDIDATE</td><td>Supporting Evidence</td><td>Subject</td></tr><tr><td>FF-MATURITY-EVIDENCE</td><td>Supporting Evolution Evidence</td><td>Subject</td></tr><tr><td>FF-DISSONANCE-CANDIDATE</td><td>Supporting Evidence</td><td>Subject</td></tr><tr><td>FF-DISSONANCE-EVIDENCE</td><td>Supporting Evolution Evidence; Supporting Engrams</td><td>Subject</td></tr><tr><td>ECOS-UNDERSTANDING</td><td>Evidence; Source Knowledge</td><td>—</td></tr><tr><td>ECOS-REEVAL</td><td>Pinned Inputs</td><td>Trigger Origin</td></tr></tbody></table><p>Realisation: check <code>FID-6</code> — a machine check that (a) every walked class is</p><p>a declared register contract class, (b) every walked class carries the</p><p>register identity field <code>Id</code>, (c) the mapped generated contract type exists</p><p>and declares each evidence-path field by canonical name, (d) each mapped</p><p>class&#39;s generated type declares Provenance exactly where FID-3 claims it</p><p>does. Scope drift between this contract, the walk table and the generated</p><p>contract layer is a failing check, never an assumption.</p><p class="md-heading md-h2">4. Check Surface</p><p><code>internal/fidelity</code> produces a report of machine-checkable verdicts:</p><table class="md-table"><thead><tr><th>Check</th><th>Clause</th><th>Fails when</th></tr></thead><tbody><tr><td>FID-6</td><td>Closed walk scope</td><td>Walk table diverges from register / generated contracts</td></tr><tr><td>FID-WALK</td><td>Walk integrity</td><td>A walked record fails retrieval revalidation, or its envelope type does not match the walked class</td></tr><tr><td>FID-1:&lt;class&gt;</td><td>Evidence-path resolution</td><td>Any evidence-path reference of any record of the class does not resolve (typed orphan)</td></tr><tr><td>FID-3</td><td>Provenance presence</td><td>A record of a Provenance-declaring class lacks present, non-nil Provenance</td></tr><tr><td>FID-4</td><td>No trust carriage</td><td>A trust marker key appears in the Provenance or Metadata carriage of a walked record</td></tr></tbody></table><p>Report counters (informational): classes walked, records walked, references</p><p>checked, designation references (FID-2), trust carriage surfaces scanned.</p><p>The validator is read-only: it opens the store, enumerates the closed walk</p><p>scope, retrieves and verifies. It persists nothing, mutates nothing and</p><p>repairs nothing.</p><p class="md-heading md-h2">5. Execution Errors vs Findings</p><ul class="md-list"><li>A check that evaluates and fails is a <strong>finding</strong> (report Pass = false).</li><li>An operational failure of the store surface itself (open failure,</li></ul><p>  enumeration ET-2/ET-1 on the provider surface) is an <strong>execution error</strong></p><p>  (CLI exit 2), not a finding.</p><p class="md-heading md-h2">6. Non-Responsibilities</p><p>This contract does not:</p><ul class="md-list"><li>impose Provenance on classes whose ratified contracts declare none,</li><li>existence-check designation references (FID-2),</li><li>evaluate trust or grant authority (the scan is vocabulary-based, V-4</li></ul><p>  posture — it never evaluates trust semantics),</p><ul class="md-list"><li>amend the register, the generated contract layer or any accepted</li></ul><p>  determination,</p><ul class="md-list"><li>repair orphans or trust carriage (fail-closed findings route to review),</li><li>extend the walk scope beyond the closed class list without a new</li></ul><p>  contract revision.</p><p class="md-heading md-h2">7. Verification</p><ul class="md-list"><li><code>tests/fidelity_validation_test.go</code> — integration: golden evidence chain</li></ul><p>  through real admission (all six classes, all references resolving), dark</p><p>  orphan via real admission, walk-integrity dark via raw record injection,</p><p>  scope-discipline assertions, empty-estate posture.</p><ul class="md-list"><li><code>internal/fidelity/fidelity_test.go</code> — unit: provenance-presence and</li></ul><p>  trust-carriage dark paths against synthetic decoded objects (the dark</p><p>  paths are unreachable through a conforming store, which is itself the</p><p>  layering evidence recorded in FID-3).</p><ul class="md-list"><li><code>go run ./cmd/fidelitycheck -store &lt;root&gt;</code> — CLI execution surface,</li></ul><p>  exit 0 (pass) / 1 (findings) / 2 (execution error), optional <code>-report</code></p><p>  machine-readable output.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # C-12 Implementation-Grade Fidelity Contract</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Tranche: ECOS-F:13 — Integration, Hardening and Certification</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Work Unit: ECOS-F:13:2 — Conformance Remediation and Hardening (Work Package D)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Contract Realisation: `internal/fidelity` · `cmd/fidelitycheck` · `tests/fidelity_validation_test.go`</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Doctrine Inputs: ADR-0150 LD-3.3 · ECOS-F-12-8-d5-c12-determination.md (CX-1)</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-2-REVIEW-01</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ---</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ## 1. Purpose</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> C-12 was dispositioned at the architectural layer (AUTHORITY-ECOS-F-12-8-REVIEW-01</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> AD-12-8-R2) as not a contradiction but a design obligation spanning:</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> - Stimulus Delivery</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> - Evidence-Derived Maturity</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ECOS-F:13:1 recorded that the implementation-grade fidelity contract binding</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> these two obligations remained unspecified (RR-13-2 / GAP-5 / HR-5). This</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> document is that contract. It is a realisation of accepted doctrine, not new</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> doctrine: every obligation below is derived from an accepted F:12</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> determination and imposes no new architectural surface.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ## 2. The Fidelity Obligation</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> The obligation the contract discharges is: a claim record that asserts or</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> carries maturity semantics must be able to demonstrate, at the record level</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> and by machine check, that</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 1. the evidence it cites exists in the same estate,</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 2. its own provenance posture is present where its ratified contract</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    declares one,</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 3. it carries no trust vocabulary masquerading as provenance,</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 4. its evidence relationships are append-only under admission,</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> 5. and all of the above is checked against a closed, register-bounded walk</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    scope.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> Stimulus Delivery supplies the claims; Evidence-Derived Maturity consumes</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> them. The fidelity contract is the seam discipline between the two: no</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> maturity claim may rest on evidence that cannot be resolved, and no claim</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> may smuggle trust semantics through its provenance carriage.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ## 3. Contract Clauses</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ### FID-1 — Evidence-Path Resolution Floor</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> Every reference carried by an **evidence-path field** of a walked claim</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> record must resolve to an existing record in the same store.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> Evidence-path fields are the fields whose ratified contract type is</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> `RecordReferenceSet` and whose semantics are evidential (they cite the</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> supporting estate of a claim). Designation references (identity pointers</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> consulting authority at read time) are explicitly NOT existence-checked —</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> see FID-2.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> A reference that does not resolve is a **typed orphan finding**: fail-closed,</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> naming the record, field and target reference. FID-1 never repairs, never</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> silently skips and never degrades: an orphan is a finding for review.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> Realisation: check `FID-1:&lt;class&gt;` per walked class.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> ### FID-2 — Designation References Are Not Existence-Checked</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Designation references (e.g. `Subject` on the FF maturity/dissonance claim</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> classes, `Trigger Origin` on ECOS-REEVAL) are identity pointers whose</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> resolution consults authority at read time, not evidential citations. Their</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> existence is not a fidelity obligation of the claim record.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> </span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> FID-2 counts designation-shaped references encountered during the walk and</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> reports them informationally. It never fails on a phantom designation</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> target: doing so would elevate addressing into existence-assertion,</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> contrary to the accepted authority-axis doctrine (addressability ≠</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> authority; ADR-0146).</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> Realisation: report counter `designation_references_informational`.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> ### FID-3 — Provenance Presence Where Declared</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> For a walked claim record whose ratified contract declares a `Provenance`</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> field, the record&#39;s decoded object must carry a present, non-nil Provenance</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> value.</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> Within the closed walk scope this binds ECOS-UNDERSTANDING and ECOS-REEVAL</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> (their generated contracts declare `Provenance`, type `StructuredRecord`,</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> exactly-one). The FF maturity/dissonance claim classes declare no Provenance</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> field in the ratified register; FID-3 imposes none — the contract adds no</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> field the register does not carry (FID-6).</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> </span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> Layering note (honest posture): the generated contract layer already</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> enforces Provenance presence at admission (exactly-one, layer-1 ET-1).</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> FID-3 is defence-in-depth at the fidelity plane: it re-verifies decoded</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> presence for estates assembled outside this admission pipeline and for</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> walk-scope drift. A record that bypasses admission cannot reach the decoded</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> object at all — it fails retrieval revalidation first and is surfaced by</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> FID-WALK (§5).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> Realisation: check `FID-3`.</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> </span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> ### FID-4 — No Trust Carriage in Claim Provenance</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> The provenance carriage of walked claim records must carry no trust</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> vocabulary: no key within the Provenance or Metadata maps may carry trust</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> verdicts, authority grants, trust interpretations or acceptance decisions</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> masquerading as provenance.</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> The scan vocabulary is the closed must-not-travel marker set realised by the</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> understanding admission gate (V-4 / INV-8-8,</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> `internal/understanding/admission.go`). The vocabulary is replicated here —</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> closed and identical, substring match on lowercased keys, recursive over</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> nested map values — rather than exported from the understanding package,</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> keeping that accepted gate untouched (F:13:2 restriction §13).</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> Realisation: check `FID-4`.</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ### FID-5 — Append-Only Evidence Relationships</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> Evidence relationships are append-only: an evidence-path reference chain</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> cannot be silently rewritten after admission. This clause is **carried, not</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> re-implemented**: it is enforced by the admission identity-collision</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> discipline (persist of an existing record identity fails closed — IA-01</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> §9.3), proven at the discovery chain by the re-execution identity-collision</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> evidence of Work Package B (DCV-3,</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> `tests/discovery_chain_validation_test.go`). The fidelity validator is</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> read-only and asserts nothing here; the clause is recorded so the contract</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> is complete and its enforcement locus explicit.</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> ### FID-6 — Closed Walk Scope</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> The fidelity walk is bounded by a closed class list. The walk claims no</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> record outside it, introduces no class, amends no register and creates no</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> typed-target edge; it rides the register as data at Register Revision 14.</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> </span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> The walked claim classes and their evidence-path fields:</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> | Class | Evidence-path fields (FID-1) | Designation fields (FID-2, informational) |</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> |---|---|---|</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> | FF-MATURITY-CANDIDATE | Supporting Evidence | Subject |</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> | FF-MATURITY-EVIDENCE | Supporting Evolution Evidence | Subject |</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> | FF-DISSONANCE-CANDIDATE | Supporting Evidence | Subject |</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> | FF-DISSONANCE-EVIDENCE | Supporting Evolution Evidence; Supporting Engrams | Subject |</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> | ECOS-UNDERSTANDING | Evidence; Source Knowledge | — |</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> | ECOS-REEVAL | Pinned Inputs | Trigger Origin |</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> Realisation: check `FID-6` — a machine check that (a) every walked class is</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> a declared register contract class, (b) every walked class carries the</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> register identity field `Id`, (c) the mapped generated contract type exists</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> and declares each evidence-path field by canonical name, (d) each mapped</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> class&#39;s generated type declares Provenance exactly where FID-3 claims it</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> does. Scope drift between this contract, the walk table and the generated</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> contract layer is a failing check, never an assumption.</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> ## 4. Check Surface</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> `internal/fidelity` produces a report of machine-checkable verdicts:</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> | Check | Clause | Fails when |</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> |---|---|---|</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> | FID-6 | Closed walk scope | Walk table diverges from register / generated contracts |</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> | FID-WALK | Walk integrity | A walked record fails retrieval revalidation, or its envelope type does not match the walked class |</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> | FID-1:&lt;class&gt; | Evidence-path resolution | Any evidence-path reference of any record of the class does not resolve (typed orphan) |</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> | FID-3 | Provenance presence | A record of a Provenance-declaring class lacks present, non-nil Provenance |</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> | FID-4 | No trust carriage | A trust marker key appears in the Provenance or Metadata carriage of a walked record |</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> </span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> Report counters (informational): classes walked, records walked, references</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> checked, designation references (FID-2), trust carriage surfaces scanned.</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> </span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> The validator is read-only: it opens the store, enumerates the closed walk</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> scope, retrieves and verifies. It persists nothing, mutates nothing and</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> repairs nothing.</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> </span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> ## 5. Execution Errors vs Findings</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> </span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> - A check that evaluates and fails is a **finding** (report Pass = false).</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> - An operational failure of the store surface itself (open failure,</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>   enumeration ET-2/ET-1 on the provider surface) is an **execution error**</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>   (CLI exit 2), not a finding.</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> </span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> ## 6. Non-Responsibilities</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> </span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> This contract does not:</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> </span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> - impose Provenance on classes whose ratified contracts declare none,</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> - existence-check designation references (FID-2),</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> - evaluate trust or grant authority (the scan is vocabulary-based, V-4</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>   posture — it never evaluates trust semantics),</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> - amend the register, the generated contract layer or any accepted</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>   determination,</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> - repair orphans or trust carriage (fail-closed findings route to review),</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> - extend the walk scope beyond the closed class list without a new</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>   contract revision.</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> </span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> ## 7. Verification</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> - `tests/fidelity_validation_test.go` — integration: golden evidence chain</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>   through real admission (all six classes, all references resolving), dark</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>   orphan via real admission, walk-integrity dark via raw record injection,</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>   scope-discipline assertions, empty-estate posture.</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> - `internal/fidelity/fidelity_test.go` — unit: provenance-presence and</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>   trust-carriage dark paths against synthetic decoded objects (the dark</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>   paths are unreachable through a conforming store, which is itself the</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>   layering evidence recorded in FID-3).</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> - `go run ./cmd/fidelitycheck -store &lt;root&gt;` — CLI execution surface,</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>   exit 0 (pass) / 1 (findings) / 2 (execution error), optional `-report`</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>   machine-readable output.</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-26199161431d669945cf.html#L1">lattice/docs/fidelity/c12-fidelity-contract.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-26199161431d669945cf&quot;,
+  &quot;title&quot;: &quot;c12-fidelity-contract.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-26199161431d669945cf&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-26199161431d669945cf&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-26199161431d669945cf&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-14-DS-d6-automated-validation-suite.md — Draft.">
+<title>ECOS-F-14-DS-d6-automated-validation-suite.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-e2771e9a89a11d70b893","title":"ECOS-F-14-DS-d6-automated-validation-suite.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-e2771e9a89a11d70b893"],"source_passages":[{"source_id":"src-e2771e9a89a11d70b893","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-e2771e9a89a11d70b893","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-14-DS-d6-automated-validation-suite.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>320a56b0eab0ef6bbfc9af0bd7fefff14f0993d343b6f8a55156feffccc6e361</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">F14-DS-D6 — Automated Validation Suite</p><p><strong>Commission:</strong> AUTHORITY-ECOS-F-14-D-SCENARIOS-COMMISSION-01 · Tranche ECOS-F:14</p><p><strong>Status:</strong> REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01</p><p class="md-heading md-h2">Deliverable form</p><ul class="md-list"><li><strong>Suite:</strong> <code>lattice/tests/scenarios_test.go</code> (package <code>tests</code>) — seven scenario tests,</li></ul><p>  <code>TestLS1DelayedProject</code> … <code>TestLS7MeaningOfCustomer</code>.</p><ul class="md-list"><li><strong>Evidence log:</strong> <code>lattice/tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-DS-modeA-tests.log</code></li><li><strong>Corroborating gates:</strong> <code>…/ECOS-F-14-DS-corroborating-gates.log</code></li></ul><p class="md-heading md-h2">Suite architecture</p><p>The suite drives the <strong>real certified machinery in-process</strong>, matching the Mode B CLI behaviour:</p><ul class="md-list"><li>Estate/session: <code>operator.Open</code> over <code>t.TempDir()</code> filesystem roots — one fresh estate per test,</li></ul><p>  mirroring the per-scenario estates of the Mode B driver.</p><ul class="md-list"><li>Discovery: <code>addressing.RunChain</code> — the same DM-1 chain execution the CLI discover operator drives,</li></ul><p>  including designation handoff, reference resolution and monotonic-narrowing checks.</p><ul class="md-list"><li>Lifecycle: <code>operator.Session</code> Create/Update/Retire/Status/Verify and <code>CreateDocument</code> for</li></ul><p>  full-fidelity assertions (typed Contradictions, Perspective Confidence Profiles, confidence,</p><p>  provenance) — the same envelope shape the Mode B <code>registry create</code> transcripts admit.</p><ul class="md-list"><li>Lookup: <code>Session.Resolver</code> address enumeration for registration/discoverability assertions.</li></ul><p class="md-heading md-h2">Assertion philosophy (Commission §10 — optimise for truth)</p><p>Each test asserts the working behaviour <strong>and</strong> the honest gap, so a future implementation that changes</p><p>either side fails loudly and the corpus forces a deliberate corpus update rather than silent drift:</p><table class="md-table"><thead><tr><th>Test</th><th>Working-behaviour assertions</th><th>Honest-gap assertions</th></tr></thead><tbody><tr><td>TestLS1DelayedProject</td><td>2 ACTIVE contradictory assertions; 2 resolved discovery results; engram ACTIVE + verified</td><td>Ordering digest identical before/after perspectives (G-1)</td></tr><tr><td>TestLS2CorporateReorganisation</td><td>UPS-2 successor ACTIVE; tombstone exists; retired status RETIRED; pre-retirement chain resolves</td><td>Post-retirement RunChain error contains &quot;estate inconsistency&quot; (G-3)</td></tr><tr><td>TestLS3ProductStrategyConflict</td><td>3 cross-contradicted assertions ACTIVE; 3 resolved results</td><td>Digest invariant (G-1)</td></tr><tr><td>TestLS4FamilyMemory</td><td>2 coexisting memories; Canonical Confidence + PCP strings present in stored documents</td><td>(G-5 documented: no confidence-selective retrieval operator exists to assert against)</td></tr><tr><td>TestLS5KnowledgeEvolution</td><td>3-version chain, predecessor records retained, tip ACTIVE</td><td>Perspective update error contains &quot;UPS-9&quot; (G-6)</td></tr><tr><td>TestLS6UnderstandingFormation</td><td>2 signal-capturing assertions ACTIVE; chain resolves; engram ACTIVE + verified</td><td>(G-2/G-4 documented: no Signal class; engram production is operator craft)</td></tr><tr><td>TestLS7MeaningOfCustomer</td><td>4 definitions ACTIVE; 4 resolved results before and after perspectives</td><td>Digest invariant across perspectives (G-1)</td></tr></tbody></table><p class="md-heading md-h2">Gate results</p><p>```text</p><p>$ go test ./tests/ -run TestLS -v</p><p>--- PASS: TestLS1DelayedProject        (0.07s)</p><p>--- PASS: TestLS2CorporateReorganisation (0.05s)</p><p>--- PASS: TestLS3ProductStrategyConflict (0.05s)</p><p>--- PASS: TestLS4FamilyMemory           (0.03s)</p><p>--- PASS: TestLS5KnowledgeEvolution     (0.02s)</p><p>--- PASS: TestLS6UnderstandingFormation (0.03s)</p><p>--- PASS: TestLS7MeaningOfCustomer      (0.06s)</p><p>ok  github.com/chorais/lattice/tests</p><p>```</p><p>Full repository suite: <code>go test ./...</code> → 36 packages ok, 0 failures. <code>go vet ./...</code> and <code>go build ./...</code></p><p>clean. <code>gofmt -l .</code> reports only the two pre-existing drift files, untouched. The suite adds</p><p><code>tests/scenarios_test.go</code> only — no production behaviour added or changed.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # F14-DS-D6 — Automated Validation Suite</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Commission:** AUTHORITY-ECOS-F-14-D-SCENARIOS-COMMISSION-01 · Tranche ECOS-F:14</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Status:** REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-D-SCENARIOS-REVIEW-01</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> ## Deliverable form</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> - **Suite:** `lattice/tests/scenarios_test.go` (package `tests`) — seven scenario tests,</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a>   `TestLS1DelayedProject` … `TestLS7MeaningOfCustomer`.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> - **Evidence log:** `lattice/tests/results/ECOS/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-DS-modeA-tests.log`</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> - **Corroborating gates:** `…/ECOS-F-14-DS-corroborating-gates.log`</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ## Suite architecture</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> The suite drives the **real certified machinery in-process**, matching the Mode B CLI behaviour:</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> - Estate/session: `operator.Open` over `t.TempDir()` filesystem roots — one fresh estate per test,</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   mirroring the per-scenario estates of the Mode B driver.</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> - Discovery: `addressing.RunChain` — the same DM-1 chain execution the CLI discover operator drives,</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   including designation handoff, reference resolution and monotonic-narrowing checks.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - Lifecycle: `operator.Session` Create/Update/Retire/Status/Verify and `CreateDocument` for</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   full-fidelity assertions (typed Contradictions, Perspective Confidence Profiles, confidence,</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>   provenance) — the same envelope shape the Mode B `registry create` transcripts admit.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> - Lookup: `Session.Resolver` address enumeration for registration/discoverability assertions.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ## Assertion philosophy (Commission §10 — optimise for truth)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> Each test asserts the working behaviour **and** the honest gap, so a future implementation that changes</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> either side fails loudly and the corpus forces a deliberate corpus update rather than silent drift:</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | Test | Working-behaviour assertions | Honest-gap assertions |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> |---|---|---|</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | TestLS1DelayedProject | 2 ACTIVE contradictory assertions; 2 resolved discovery results; engram ACTIVE + verified | Ordering digest identical before/after perspectives (G-1) |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | TestLS2CorporateReorganisation | UPS-2 successor ACTIVE; tombstone exists; retired status RETIRED; pre-retirement chain resolves | Post-retirement RunChain error contains &quot;estate inconsistency&quot; (G-3) |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | TestLS3ProductStrategyConflict | 3 cross-contradicted assertions ACTIVE; 3 resolved results | Digest invariant (G-1) |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | TestLS4FamilyMemory | 2 coexisting memories; Canonical Confidence + PCP strings present in stored documents | (G-5 documented: no confidence-selective retrieval operator exists to assert against) |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | TestLS5KnowledgeEvolution | 3-version chain, predecessor records retained, tip ACTIVE | Perspective update error contains &quot;UPS-9&quot; (G-6) |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | TestLS6UnderstandingFormation | 2 signal-capturing assertions ACTIVE; chain resolves; engram ACTIVE + verified | (G-2/G-4 documented: no Signal class; engram production is operator craft) |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | TestLS7MeaningOfCustomer | 4 definitions ACTIVE; 4 resolved results before and after perspectives | Digest invariant across perspectives (G-1) |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> ## Gate results</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> ```text</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> $ go test ./tests/ -run TestLS -v</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> --- PASS: TestLS1DelayedProject        (0.07s)</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> --- PASS: TestLS2CorporateReorganisation (0.05s)</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> --- PASS: TestLS3ProductStrategyConflict (0.05s)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> --- PASS: TestLS4FamilyMemory           (0.03s)</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> --- PASS: TestLS5KnowledgeEvolution     (0.02s)</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> --- PASS: TestLS6UnderstandingFormation (0.03s)</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> --- PASS: TestLS7MeaningOfCustomer      (0.06s)</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ok  github.com/chorais/lattice/tests</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ```</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> Full repository suite: `go test ./...` → 36 packages ok, 0 failures. `go vet ./...` and `go build ./...`</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> clean. `gofmt -l .` reports only the two pre-existing drift files, untouched. The suite adds</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> `tests/scenarios_test.go` only — no production behaviour added or changed.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-e2771e9a89a11d70b893.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-DS-d6-automated-validation-suite.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-e2771e9a89a11d70b893&quot;,
+  &quot;title&quot;: &quot;ECOS-F-14-DS-d6-automated-validation-suite.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-e2771e9a89a11d70b893&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e2771e9a89a11d70b893&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e2771e9a89a11d70b893&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

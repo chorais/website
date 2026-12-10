@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every command in the Lattice estate, what it does, and who needs it: the everyday runtime, the storage-provider validation estate, and the committer tooling.">
+<title>The command reference · Lattice developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="../../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../example-scenarios.html">Examples</a></li>
+      <li><a href="../lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="../capability-map.html">Capability map</a></li>
+      <li><a href="../../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="950" y1="85" x2="1120" y2="150"/>
+        <line x1="1120" y1="150" x2="1270" y2="85"/>
+        <line x1="1120" y1="150" x2="1165" y2="240"/>
+      </g>
+      <g stroke="#F5C85A" stroke-width="1" opacity="0.26">
+        <line x1="1165" y1="240" x2="1270" y2="85"/>
+        <line x1="950" y1="85" x2="1165" y2="240"/>
+      </g>
+      <circle cx="1110" cy="150" r="120" fill="#55D8FF" opacity="0.05"/>
+      <circle class="node" cx="950" cy="85" r="6" fill="#F5C85A"/>
+      <circle class="node node--slow" cx="1120" cy="150" r="7" fill="#55D8FF"/>
+      <circle class="node node--fast" cx="1270" cy="85" r="5" fill="#F5C85A"/>
+      <circle class="node" cx="1165" cy="240" r="6" fill="#8B7DFF"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Developer guide · 3 of 4</p>
+      <h1>The command reference</h1>
+      <p class="sub">Every command in the estate, what it is for, and which kind of contributor needs it. Thirteen commands, three honest groups.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>All of Lattice's tooling lives under <code>cmd/</code> and is built by <code>make build</code>. The commands fall into three groups, and the groups answer the question every new contributor asks first: which of these do I actually need?</p>
+
+      <h2>Group one: the everyday runtime</h2>
+      <p>These two are what a user of Lattice touches, and if you are here to run examples they may be all you ever need.</p>
+      <ul>
+        <li><code>lattice</code> <span class="state-tag state-tag--covered">Everyone</span> <strong>The runtime command.</strong> The fabric's own command line. It opens a provider location and operates on it: discovery, query, assess, propose, determine and foundation drive the understanding path; <code>persist</code> writes records; <code>enumerate</code> lists them; <code>registry</code>, <code>topology</code>, <code>address</code> and <code>node</code> expose the registry, topology, addressing and node-test surfaces; <code>provider</code> manages which storage provider is in use; and the <code>assertion</code>, <code>perspective</code>, <code>lens</code> and <code>engram</code> families give the full object lifecycle: create, show, query, list, update, retire, verify, export, import. Run it bare and it prints its own usage, which doubles as a guided tour.</li>
+        <li><code>lrv</code> <span class="state-tag state-tag--covered">Everyone</span> <strong>The validation harness.</strong> Executes a descriptor from the example corpus and writes a complete, self-verifying evidence journal. Deterministic by default; live-model capable by declaration. This is the command behind every recorded run described on this site, and the subject of the <a href="running-the-example-corpus.html">corpus page</a>.</li>
+      </ul>
+
+      <h2>Group two: the storage-provider estate</h2>
+      <p>These five matter when a persistence provider is being built, certified or cross-checked, which is committer or provider-author work. They are the machinery behind the <a href="../storage-providers.html">storage seam</a> page's promise that every provider behaves identically.</p>
+      <ul>
+        <li><code>conformance</code> <span class="state-tag state-tag--covered">Provider authors</span> Runs the full generated fixture corpus against one persistence provider through the storage seam and reports per-fixture verdicts, error classes and rule identities, measured against a generated index as the sole expectation source. With <code>-against</code>, it performs an equivalence comparison of a provider against a certified baseline, or a comma-separated list of baselines, and reports agreement.</li>
+        <li><code>certify</code> <span class="state-tag state-tag--covered">Provider authors</span> Executes the contract-validation certification matrix against the repository corpus and can write a machine-readable certification report. Certification is how a provider earns the right to sit behind the seam.</li>
+        <li><code>restartcheck</code> <span class="state-tag state-tag--covered">Provider authors</span> Restart and re-read validation. Each invocation is a separate operating-system process, so the persist phase and the verify phase are driven through distinct processes and the process boundary is a fact of the evidence, not an assumption. It validates across the certified providers.</li>
+        <li><code>fidelitycheck</code> <span class="state-tag state-tag--covered">Provider authors</span> Verifies that the claim records in a given estate satisfy the fidelity contract: evidence-path resolution, provenance present where declared, no trust carried inside the records, closed walk scope. Takes the provider root of the estate to verify.</li>
+        <li><code>absencecheck</code> <span class="state-tag state-tag--covered">Committer</span> The structural-absence gate: machine-checkable proof that the realised estate carries none of the constructs from the planes deliberately excluded from this release, such as federation and cross-estate collaboration. It proves the things that should not be there are not, which is as much a guarantee as anything that is.</li>
+      </ul>
+
+      <h2>Group three: the committer estate</h2>
+      <p>These six exist to keep the project's generated and evidenced artefacts honest. If you are not changing the register, the behavioural corpus or the governed lifecycles, you will rarely run them, but they are worth understanding because they explain how the repository polices itself.</p>
+      <ul>
+        <li><code>registergen</code> <span class="state-tag state-tag--covered">Committer</span> Regenerates all generated artefacts from the Canonical Contract Register. Its <code>-verify</code> mode is the regeneration gate: regenerate and require an empty diff, so generated files can never quietly drift from their source.</li>
+        <li><code>behaviourgen</code> <span class="state-tag state-tag--covered">Committer</span> Regenerates the behavioural corpus, mechanically, from its specification sources. Its <code>-verify</code> mode is the corpus gate: regenerate, require an empty diff, and require zero orphans.</li>
+        <li><code>semantic-matrix</code> <span class="state-tag state-tag--covered">Committer</span> Prints the deterministic invariant corpus classification produced by the semantic engine: every invariant in the register, its class, its disposition and its owning authority. The output is a pure function of the register, so reruns are byte-identical, and it evaluates nothing; it is a pure report.</li>
+        <li><code>lifecycle</code> <span class="state-tag state-tag--covered">Committer</span> Runs the governed lifecycle over the certified estate: trigger, schedule, stimulus consumption, review, projection, progression audit, replay. With <code>-evidence-out</code> it writes the reproducible behavioural evidence package for the lifecycle machinery.</li>
+        <li><code>reeval</code> <span class="state-tag state-tag--covered">Committer</span> Runs the governed re-evaluation lifecycle on live artefacts over the certified estate, including its trust refusals, and writes the reproducible behavioural evidence package for the re-evaluation engine. The <a href="../decay-and-strengthening.html">knowledge evolution pages</a> describe the behaviour this evidences.</li>
+        <li><code>understanding</code> <span class="state-tag state-tag--covered">Committer</span> Runs the full understanding-artefact lifecycle on live artefacts over the certified estate, from creation through admission, resolution, replay and use, and writes the reproducible behavioural evidence package for the understanding and engram machinery. The <a href="../understanding-engine.html">understanding engine page</a> and the <a href="../engrams.html">engram page</a> describe that behaviour conceptually.</li>
+      </ul>
+
+      <h2>How the generator gates work</h2>
+      <p>The regeneration discipline deserves a sentence of its own, because it is a small pattern with large consequences. Generated files in this repository are never edited by hand. Instead, the generator commands can be run in verify mode, which regenerates everything into a scratch space and demands that the result be identical to what is committed. If a committer changes a source of truth and forgets to regenerate, or edits a generated file directly, the gate fails with a non-empty diff. It is the same fail-closed instinct the runtime applies to governance records, applied to the build itself.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> two commands for everyday use, five for storage work, six for committing. Every command declares which group it belongs to by what it refuses to do quietly.</p>
+      </div>
+
+      <nav class="pager" aria-label="Developer order">
+        <a href="build-and-run.html">Previous: build, test and first run</a>
+        <a class="next" href="running-the-example-corpus.html">Next: running the example corpus</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

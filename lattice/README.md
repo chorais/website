@@ -5,6 +5,23 @@ deployable static subsite without changing the existing Chorais site,
 custom content, interview sources or governance records. Deployment to a
 remote host is not performed by the generator.
 
+## Quick start for developers
+
+With the website, lattice and chorais repositories checked out alongside one
+another, `lattice/docs.sh` wraps regeneration and serving:
+
+```sh
+website/lattice/docs.sh regenerate   # rebuild graph + static site
+website/lattice/docs.sh test         # run acceptance tests (AT-01..AT-16)
+website/lattice/docs.sh verify       # regenerate, then test
+website/lattice/docs.sh serve        # serve at http://127.0.0.1:8768/lattice/generated/
+website/lattice/docs.sh serve --fresh 9000   # regenerate, then serve on port 9000
+```
+
+`regenerate` passes any extra arguments through to `generate.mjs` (see the
+regeneration specification below). `serve` regenerates automatically if the
+site has not been generated yet; the default port is 8768.
+
 ## Generate
 
 Requires Node.js 18 or later; no packages or network access are required.
@@ -97,7 +114,7 @@ If the generated tree is absent, a complete source build recreates it.
 
 ## Acceptance and interpretation
 
-The build executes AT-01 through AT-15 before writing a successful release
+The build executes AT-01 through AT-16 before writing a successful release
 manifest. Tests also exercise negative cases: missing provenance, altered
 claims, authority escalation, missing Draft warnings and invalid metadata.
 These checks certify projection behaviour, not semantic correctness.

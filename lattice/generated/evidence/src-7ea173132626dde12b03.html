@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. handoff.go — Draft.">
+<title>handoff.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-7ea173132626dde12b03","title":"handoff.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-7ea173132626dde12b03"],"source_passages":[{"source_id":"src-7ea173132626dde12b03","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-7ea173132626dde12b03","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>handoff.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>044faf52ae1b86e8fa5523b1269097298618be92747fba4fb0bc23851dc65449</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> package generation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> import (</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> 	&quot;crypto/sha256&quot;</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> 	&quot;encoding/hex&quot;</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> 	&quot;strconv&quot;</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> 	&quot;strings&quot;</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> 	gen &quot;github.com/chorais/lattice/internal/contract/gen&quot;</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> 	&quot;github.com/chorais/lattice/internal/store&quot;</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> )</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> // HandoffGovernanceBoundary is the disclosed RS-15 boundary posture (GI-2/</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> // GI-5; RAT-RS15-F1/F2/F3): the handoff packages the complete generation</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> // record and decides nothing. Carried on every GovernanceHandoff — visible,</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> // replayable, enforceable.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> const HandoffGovernanceBoundary = &quot;Understanding Proposes — Governance Decides — RS-15 packages the complete generation record for governance and decides nothing: no approval, no promotion, no adoption, no assertion, no knowledge status, no governance outcome; the runtime may package, and only governance may decide&quot;</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> // GovernanceHandoff is the RS-15 condition: the complete generation record —</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> // the Engram Candidate consumed verbatim (GI-3/GI-4: nothing hidden, nothing</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> // modified) — packaged for governance with its full lineage, attribution and</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> // digest pins, under the disclosed Runtime ≠ Governance boundary (GI-5).</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> // The handoff is not an approval, promotion, adoption, assertion or knowledge</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> // status of any kind; it names no governance-decision surface, and governance</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> // happens only beyond it (ADDENDUM-10 §2). Condition, never record.</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> type GovernanceHandoff struct {</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> 	// UnderstandingEvent is the identity of the source Understanding Event</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> 	// (GI-3 Event Lineage) — the event the generation chain executed under.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> 	UnderstandingEvent string</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 	// Engram is the consumed RS-14 Engram Candidate, carried verbatim (GI-3/</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> 	// GI-4): the complete Understanding Record — Perspective, Lens, Signal</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 	// and Confidence lineage, evidence lineage, the Derived Assertion</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 	// Candidates and the provider provenance — is delivered to governance</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> 	// exactly as produced, without modification.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 	Engram EngramCandidate</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 	// EngramDigest pins the consumed Engram Candidate — the handoff is valid</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> 	// for exactly that record (GI-3; replay integrity).</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> 	EngramDigest string</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 	// ResultDigest / GoalDigest / StrategyDigest / WorkingSetDigest pin the</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 	// generation lineage (GI-3; one lineage throughout).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 	ResultDigest     string</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 	GoalDigest       string</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 	StrategyDigest   string</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 	WorkingSetDigest string</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 	// RequestedBy / ExecutedBy / KnowledgeState are the DP-ID-E attribution</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 	// inherited from the generation chain — one attribution throughout (GI-1).</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 	RequestedBy    string</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 	ExecutedBy     string</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> 	KnowledgeState string</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> 	// GovernanceBoundary is the disclosed boundary posture (GI-2/GI-5) —</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> 	// carried, never implied.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> 	GovernanceBoundary string</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> 	// Digest is the canonical Governance Handoff digest (deterministic,</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> 	// UR-F3; RAT-RS15-G4).</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 	Digest string</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> }</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> // Carriage renders the Governance Handoff into its self-explaining mapping</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> // (GI-1; Gate D): governance receives the complete generation record — the</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> // full Engram Candidate carriage rides nested verbatim, so the Event →</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> // Perspective → Lens → Result → Proposal → Candidate → Engram chain</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> // reconstructs from the handoff carriage plus the persisted event alone</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> // (AC-RS15-12). Disclosed absences are disclosed (&quot;absent&quot;), never</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> // fabricated. No top-level key names a governance-decision surface.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> func (h *GovernanceHandoff) Carriage() map[string]any {</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> 	return map[string]any{</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 		&quot;Understanding Event&quot;: h.UnderstandingEvent,</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 		&quot;Engram Candidate&quot;:    h.Engram.Carriage(),</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 		&quot;Engram Digest&quot;:       h.EngramDigest,</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 		&quot;Goal Digest&quot;:         h.GoalDigest,</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> 		&quot;Strategy Digest&quot;:     h.StrategyDigest,</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> 		&quot;Result Digest&quot;:       h.ResultDigest,</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 		&quot;Working Set Digest&quot;:  h.WorkingSetDigest,</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 		&quot;Requested By&quot;:        h.RequestedBy,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> 		&quot;Executed By&quot;:         h.ExecutedBy,</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 		&quot;Knowledge State&quot;:     h.KnowledgeState,</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 		&quot;Handoff Boundary&quot;:    h.GovernanceBoundary,</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 		&quot;Digest&quot;:              h.Digest,</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 	}</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> }</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> // GenerateGovernanceHandoff packages the RS-15 Governance Handoff from the</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> // consumed RS-14 Engram Candidate over the lineage the source Understanding</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> // Event carries (ADDENDUM-10 §2/§3: Governance Handoff Package · Handoff</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> // Attribution · Handoff Lineage · Handoff Replay · Handoff Auditability).</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> //</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> // The fixed inputs (ADDENDUM-10 §3) are consumed exactly as produced —</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> // without modification (GI-3): the event supplies the source identity, the</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> // lineage pins and the provider provenance; the Engram Candidate supplies</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> // the complete generation record, carried verbatim.</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> //</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> // Refusals (all typed ET-1, fail-closed):</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> //</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> //   - nil Engram Candidate — RS-15 packages the RS-14 record exactly as</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> //     produced; nothing is invented over a missing record.</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> //   - an Engram Candidate that does not disclose the ratified RS-14 boundary</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> //     — injected governance semantics are refused (RAT-RS15-F4).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> //   - an Engram Candidate that does not reproduce its own digest, or a</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> //     nested candidate that does not reproduce its pinned digest — a</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> //     fabricated record is refused, never packaged (RAT-RS15-F4/F1).</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> //   - an event that does not pin the Engram&#39;s lineage — the source</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> //     Understanding Event must be non-anonymous and carry the same</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> //     goal/strategy/working-set/result pins; a mismatched event is a</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> //     fabricated lineage and is refused (RAT-RS15-F4).</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> //   - governance metadata fabricated — an event attribution carrying</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> //     governance roles (Reviewed By / Approved By) is governance standing</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> //     fabricated inside the runtime and is refused (RAT-RS15-F4).</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> //   - provider authority leakage — a provider provenance mapping naming a</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> //     reserved governance surface is refused (RAT-RS15-F6; Provider ≠</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> //     Authority).</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> func GenerateGovernanceHandoff(event gen.UnderstandingEvent, engram *EngramCandidate) (*GovernanceHandoff, error) {</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> 	if engram == nil {</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Engram Candidate&quot;,</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> 			&quot;nil Engram Candidate — RS-15 packages the RS-14 record exactly as produced; nothing is invented over a missing record (ADDENDUM-10 §3)&quot;)</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> 	}</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 	// Governance boundary floor (RAT-RS15-F4): the consumed record must</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 	// disclose the ratified RS-14 boundary — a record claiming governance</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 	// semantics is fabricated governance metadata and is refused.</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 	if engram.GovernanceBoundary != EngramGovernanceBoundary {</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Governance Boundary&quot;,</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 			&quot;the consumed Engram Candidate does not disclose the ratified RS-14 Generation/Governance boundary — fabricated governance metadata is refused (GI-2/GI-5; RAT-RS15-F4)&quot;)</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 	}</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 	// Attribution floor: the DP-ID-E attribution is inherited from the</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 	// generation chain — no anonymous handoff exists (GI-1).</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 	if !trimNonEmpty(engram.RequestedBy) || !trimNonEmpty(engram.ExecutedBy) {</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Attribution&quot;,</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 			&quot;DP-ID-E attribution roles Requested By / Executed By are mandatory — no anonymous Governance Handoff (GI-1)&quot;)</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 	}</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 	// Record integrity floor: the consumed record must be the deterministic</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	// function of its declared inputs — a tampered Engram digest or a</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 	// fabricated per-candidate digest is refused, never packaged (GI-3:</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 	// preserved without modification).</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 	if engram.Digest != engramCandidateDigest(engram) {</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Engram Digest&quot;,</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 			&quot;the consumed Engram Candidate does not reproduce its own digest — a tampered record is refused; governance receives verified records only (RAT-RS15-F4)&quot;)</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 	}</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 	for i := range engram.DerivedAssertionCandidates {</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 		c := &amp;engram.DerivedAssertionCandidates[i]</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 		if c.Digest != candidateDigest(c) {</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 			return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Candidate Digest&quot;,</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 				&quot;consumed candidate &quot;+strconv.Itoa(i)+&quot; does not reproduce its pinned digest — a fabricated candidate is refused; governance receives verified records only (RAT-RS15-F4)&quot;)</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 		}</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 	}</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 	// Source Understanding Event floors: non-anonymous identity and pinned</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 	// lineage exactly as carried by the ratified constructors.</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 	if !trimNonEmpty(event.Id) {</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Understanding Event&quot;,</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 			&quot;the source Understanding Event carries no identity — handoff lineage is provenance-grade (GI-3); no anonymous packaging exists&quot;)</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> 	}</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 	if event.UnderstandingProvider[&quot;Result Digest&quot;] != engram.ResultDigest ||</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 		event.UnderstandingProvider[&quot;Goal Digest&quot;] != engram.GoalDigest ||</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 		event.UnderstandingProvider[&quot;Working Set Digest&quot;] != engram.WorkingSetDigest {</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Understanding Event Lineage&quot;,</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 			&quot;the source Understanding Event does not pin the generation lineage the Engram Candidate pins — a mismatched event is a fabricated lineage and is refused (GI-3; RAT-RS15-F4)&quot;)</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 	}</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 	if event.UnderstandingStrategy[&quot;Digest&quot;] != engram.StrategyDigest {</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Understanding Event Strategy&quot;,</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 			&quot;the source Understanding Event does not pin the resolved Understanding Strategy — a mismatched event is a fabricated lineage and is refused (GI-3; RAT-RS15-F4)&quot;)</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> 	}</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 	// Governance-metadata floor (RAT-RS15-F4): an event attribution carrying</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 	// governance roles carries governance standing fabricated inside the</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 	// runtime — the runtime may package and only governance may decide</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 	// (GI-5); no governance decision exists at or before the handoff.</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 	for _, role := range []string{&quot;Reviewed By&quot;, &quot;Approved By&quot;} {</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 		if v, ok := event.Attribution[role]; ok {</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 			if s, isStr := v.(string); isStr &amp;&amp; trimNonEmpty(s) {</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> 				return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, role,</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 					&quot;the source Understanding Event carries governance attribution role &quot;+role+&quot; — governance metadata is fabricated inside the runtime and is refused; the runtime may package and only governance may decide (GI-2/GI-5; RAT-RS15-F4)&quot;)</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 			}</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 		}</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 	}</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 	// Provider authority floor (RAT-RS15-F6): the consumed provider</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 	// provenance is provenance, never authority — a mapping naming a reserved</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 	// governance surface is refused (Provider != Authority).</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 	for key := range event.UnderstandingProvider {</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> 		if reservedGovernanceKeys[strings.ToLower(strings.TrimSpace(key))] {</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> 			return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Provider Provenance&quot;,</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> 				&quot;the source Understanding Event&#39;s provider provenance names the reserved governance surface &quot;+key+</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> 					&quot; — Provider != Authority; the provider confers nothing (RAT-RS15-F6)&quot;)</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> 		}</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> 	}</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 	// Confidence floor: the event-carried Understanding Confidence is</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 	// consumed as carried — present means non-empty; absent remains absent,</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 	// never defaulted (defence in depth over the RS-14 record).</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 	if event.UnderstandingConfidence != nil &amp;&amp; !trimNonEmpty(*event.UnderstandingConfidence) {</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 		return nil, store.ET1(&quot;governance-handoff&quot;, &quot;&quot;, &quot;Understanding Confidence&quot;,</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 			&quot;the source Understanding Event carries a blank Understanding Confidence — present means non-empty; absent remains absent (DP-UE-D)&quot;)</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 	}</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 	h := &amp;GovernanceHandoff{</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 		UnderstandingEvent: event.Id,</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 		Engram:             *engram,</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> 		EngramDigest:       engram.Digest,</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> 		ResultDigest:       engram.ResultDigest,</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 		GoalDigest:         engram.GoalDigest,</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 		StrategyDigest:     engram.StrategyDigest,</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 		WorkingSetDigest:   engram.WorkingSetDigest,</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 		RequestedBy:        engram.RequestedBy,</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> 		ExecutedBy:         engram.ExecutedBy,</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> 		KnowledgeState:     engram.KnowledgeState,</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> 		GovernanceBoundary: HandoffGovernanceBoundary,</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 	}</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 	h.Digest = handoffDigest(h)</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	return h, nil</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> }</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> </span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> // ReplayGovernanceHandoff replays the RS-15 Governance Handoff against a</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> // pinned digest: the handoff is regenerated deterministically from the</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> // consumed fixed inputs, and any divergence from the pinned digest is</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> // refused — replay drift is never silently repaired and no fabricated</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> // replay state is produced (RAT-RS15-D3/F5; AC-RS15-11; UR-F3).</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> func ReplayGovernanceHandoff(event gen.UnderstandingEvent, engram *EngramCandidate, pinnedDigest string) (*GovernanceHandoff, error) {</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 	h, err := GenerateGovernanceHandoff(event, engram)</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 	if err != nil {</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 		return nil, err</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 	}</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> 	if h.Digest != pinnedDigest {</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> 		return nil, store.ET1(&quot;governance-handoff-replay&quot;, &quot;&quot;, &quot;Digest&quot;,</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 			&quot;the replayed Governance Handoff does not reproduce the pinned digest — replay drift is refused; no fabricated replay state is produced (INV-8; UR-F3; RAT-RS15-F5)&quot;)</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 	}</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 	return h, nil</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> }</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> </span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> // handoffDigest digests the Governance Handoff over every GI-3 surface:</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> // the event identity, the pinned Engram digest (which canonically covers the</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> // complete generation record — Perspective/Lens/Signal/Confidence lineage,</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> // evidence lineage, consumed candidates, provider provenance and boundary),</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> // the lineage pins, the attribution, the knowledge state and the disclosed</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> // handoff boundary. Deterministic; no wall clock.</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> func handoffDigest(h *GovernanceHandoff) string {</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> 	d := sha256.New()</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 	writeDigestLine(d, &quot;understanding-event&quot;, h.UnderstandingEvent)</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> 	writeDigestLine(d, &quot;engram-digest&quot;, h.EngramDigest)</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 	writeDigestLine(d, &quot;result-digest&quot;, h.ResultDigest)</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> 	writeDigestLine(d, &quot;goal-digest&quot;, h.GoalDigest)</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> 	writeDigestLine(d, &quot;strategy-digest&quot;, h.StrategyDigest)</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 	writeDigestLine(d, &quot;working-set-digest&quot;, h.WorkingSetDigest)</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 	writeDigestLine(d, &quot;requested-by&quot;, h.RequestedBy)</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 	writeDigestLine(d, &quot;executed-by&quot;, h.ExecutedBy)</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 	writeDigestLine(d, &quot;knowledge-state&quot;, h.KnowledgeState)</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 	writeDigestLine(d, &quot;handoff-boundary&quot;, h.GovernanceBoundary)</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 	return hex.EncodeToString(d.Sum(nil))</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> }</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-7ea173132626dde12b03.html#L1">lattice/internal/generation/handoff.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-7ea173132626dde12b03&quot;,
+  &quot;title&quot;: &quot;handoff.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-7ea173132626dde12b03&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-7ea173132626dde12b03&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-7ea173132626dde12b03&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,711 @@
+/* ==========================================================================
+   Lattice end-user pages · human-authored, not generated
+   Theme: lattice/design-concerns/lattice-theme.md (LATTICE-THEME-01)
+   ========================================================================== */
+
+:root {
+  --void: #061326;          /* knowledge space */
+  --ocean: #0F2747;         /* structural depth */
+  --silver: #DCE8F0;        /* primary text */
+  --steel: #92A8BD;         /* secondary text, large sizes only */
+  --cyan: #55D8FF;          /* relationships, connectivity */
+  --violet: #8B7DFF;        /* emergence, synthesis */
+  --gold: #F5C85A;          /* high confidence */
+  --amber: #FF8A65;         /* cognitive tension, strain (not error) */
+  --line: rgba(220, 232, 240, 0.14);
+  --panel: rgba(15, 39, 71, 0.55);
+  --font-head: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, "Segoe UI", sans-serif;
+  --maxw: 72rem;
+  --measure: 68ch;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--silver);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Header / navigation
+   -------------------------------------------------------------------------- */
+
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem clamp(1.25rem, 4vw, 3rem);
+  background: rgba(6, 19, 38, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  flex-direction: row;
+  gap: 0.1rem;
+  text-decoration: none;
+  color: var(--silver);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
+}
+
+.brand.flex-justify {
+    flex-grow: 1;
+    top: -2px;
+    position: relative;
+    font-family: var(--font-head);
+}
+
+.brand small {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--steel);
+  letter-spacing: 0.02em;
+  flex-grow: 1;
+  top: -2px;
+  position: relative;
+  font-family: var(--font-head);
+}
+
+/* Shared brand image (website/lattice/assets/lattice-header.png), also used
+   by the generated documentation sidebar for visual consistency. */
+.brand .brand-logo {
+  display: inline;
+  height: 64px;
+  width:auto;
+  margin: 0 0 0.25rem;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  color: var(--steel);
+  font-family: var(--font-head);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--cyan);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--silver);
+  border-bottom: 2px solid var(--cyan);
+}
+
+/* --------------------------------------------------------------------------
+   Hero areas
+   -------------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 0%, rgba(139, 125, 255, 0.13), transparent 60%),
+    radial-gradient(ellipse 70% 70% at 85% 20%, rgba(85, 216, 255, 0.10), transparent 55%),
+    linear-gradient(180deg, var(--ocean) 0%, var(--void) 78%);
+}
+
+.hero--slim {
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.hero--slim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/hero-fabric.svg') no-repeat center;
+  background-size: min(720px, 72%);
+  opacity: 1.0;
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.hero h1,
+.hero h2 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); }
+.hero h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); }
+
+.hero .lede {
+  max-width: 56ch;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: var(--silver);
+  margin: 0 0 0.6rem;
+}
+
+.hero .sub {
+  max-width: 60ch;
+  color: var(--steel);
+  font-size: clamp(1rem, 1.8vw, 1.12rem);
+  margin: 0 0 2rem;
+}
+
+.hero-kicker {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--cyan);
+  margin: 0 0 1rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* The cognitive-fabric illustration sits behind the hero copy */
+.hero-fabric {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+/* Photographic hero backdrop (website/lattice/assets/lattice-hero.jpg) */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.hero:has(.hero-photo)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 19, 38, 0.2) 0%, rgba(6, 19, 38, 0.72) 82%);
+}
+
+/* --------------------------------------------------------------------------
+   Node pulse + relationship flow (permitted motion only)
+   -------------------------------------------------------------------------- */
+
+.node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pulse 7s ease-in-out infinite;
+}
+
+.node--slow { animation-duration: 11s; }
+.node--fast { animation-duration: 5s; }
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.35); }
+}
+
+.flow {
+  stroke-dasharray: 3 9;
+  animation: flow-drift 4s linear infinite;
+}
+
+@keyframes flow-drift {
+  to { stroke-dashoffset: -48; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .node, .flow { animation: none; }
+  .node { opacity: 0.85; }
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+
+main { display: block; }
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.wrap--narrow { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+.prose { max-width: var(--measure); }
+
+.prose > * + * { margin-top: 1.15rem; }
+
+.prose h2 {
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 2.75rem 0 0.9rem;
+  text-wrap: balance;
+}
+
+.prose h3 {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 2rem 0 0.6rem;
+  color: var(--silver);
+}
+
+.prose p, .prose ul, .prose ol { color: var(--silver); }
+
+.prose ul, .prose ol { padding-left: 1.3rem; }
+
+.prose li + li { margin-top: 0.45rem; }
+
+.prose a { color: var(--cyan); }
+
+.prose a:hover, .prose a:focus-visible { color: var(--silver); }
+
+.prose strong { color: var(--silver); }
+
+.prose code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  color: var(--cyan);
+  background: rgba(15, 39, 71, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.08em 0.35em;
+}
+
+.prose pre {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  background: rgba(6, 19, 38, 0.75);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  display: block;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--silver);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.prose pre code .c { color: var(--steel); }
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.prose th, .prose td {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: var(--font-head);
+  color: var(--silver);
+  font-weight: 600;
+}
+
+.prose td { color: var(--silver); }
+
+.prose td code, .prose th code { white-space: nowrap; }
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.9rem;
+  text-wrap: balance;
+}
+
+.section-intro {
+  max-width: 58ch;
+  color: var(--steel);
+  font-size: 1.08rem;
+  margin: 0 0 2.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   Home: narrative flow strip (design narrative visualised)
+   -------------------------------------------------------------------------- */
+
+.flowstrip {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 2.5rem;
+}
+
+ol.flowstrip{
+    list-style: none;
+}
+
+
+.flowstep {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--panel);
+}
+
+.flowstep h3 {
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  color: var(--cyan);
+}
+
+.flowstep:nth-child(3) h3 { color: var(--violet); }
+.flowstep:nth-child(4) h3 { color: var(--amber); }
+.flowstep:nth-child(5) h3 { color: var(--gold); }
+
+.flowstep p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--steel);
+}
+
+/* --------------------------------------------------------------------------
+   Guide index: varied rows, not an identical card grid
+   -------------------------------------------------------------------------- */
+
+.guide-index {
+  display: grid;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-item {
+  display: grid;
+  grid-template-columns: minmax(14rem, 18rem) 1fr;
+  gap: 0.4rem 2.5rem;
+  padding: 1.5rem 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--panel);
+}
+
+.guide-item h3 {
+  font-family: var(--font-head);
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.guide-item h3 a {
+  color: var(--silver);
+  text-decoration: none;
+}
+
+.guide-item h3 a:hover,
+.guide-item h3 a:focus-visible { color: var(--cyan); }
+
+.guide-item p {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.98rem;
+}
+
+.guide-item p a { color: var(--cyan); }
+
+/* --------------------------------------------------------------------------
+   Callout notes (strain semantics, never error semantics)
+   -------------------------------------------------------------------------- */
+
+.aside-note {
+  max-width: var(--measure);
+  margin: 2rem 0 0;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid rgba(255, 138, 101, 0.35);
+  border-radius: 0.6rem;
+  background: rgba(255, 138, 101, 0.07);
+}
+
+.aside-note p { margin: 0; color: var(--silver); font-size: 0.97rem; }
+
+.aside-note strong { color: var(--amber); }
+
+.signal-note {
+  max-width: var(--measure);
+  margin: 2rem 0 0;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid rgba(85, 216, 255, 0.3);
+  border-radius: 0.6rem;
+  background: rgba(85, 216, 255, 0.06);
+}
+
+.signal-note p { margin: 0; color: var(--silver); font-size: 0.97rem; }
+
+/* --------------------------------------------------------------------------
+   Concept diagram panels
+   -------------------------------------------------------------------------- */
+
+.diagram {
+  margin: 2.25rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background:
+    radial-gradient(ellipse 90% 100% at 50% 0%, rgba(15, 39, 71, 0.9), rgba(6, 19, 38, 0.4)),
+    var(--panel);
+}
+
+.diagram svg { display: block; width: 100%; height: auto; }
+
+.diagram figcaption {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--steel);
+  max-width: 60ch;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.45rem;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn--primary {
+  color: var(--void);
+  background: var(--cyan);
+  border: 1px solid var(--cyan);
+}
+
+.btn--primary:hover, .btn--primary:focus-visible {
+  background: var(--silver);
+  border-color: var(--silver);
+  color: var(--void);
+}
+
+.btn--ghost {
+  color: var(--silver);
+  background: transparent;
+  border: 1px solid rgba(220, 232, 240, 0.35);
+}
+
+.btn--ghost:hover, .btn--ghost:focus-visible {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+/* --------------------------------------------------------------------------
+   Story timeline blocks (LRV walkthroughs)
+   -------------------------------------------------------------------------- */
+
+.runlog {
+  margin: 1.75rem 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.runlog li {
+  padding: 1.15rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--panel);
+}
+
+.runlog h3 {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+  color: var(--cyan);
+}
+
+.runlog li.refused h3 { color: var(--amber); }
+.runlog li.complete h3 { color: var(--gold); }
+
+.runlog p { margin: 0; font-size: 0.98rem; }
+
+/* --------------------------------------------------------------------------
+   Prev / next pager and footer
+   -------------------------------------------------------------------------- */
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.pager a { color: var(--cyan); text-decoration: none; }
+.pager a:hover, .pager a:focus-visible { color: var(--silver); }
+.pager .next { margin-left: auto; text-align: right; }
+
+.site-foot {
+  padding: 2rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.site-foot .wrap {
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-foot p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--steel);
+}
+
+.site-foot a { color: var(--cyan); text-decoration: none; }
+.site-foot a:hover, .site-foot a:focus-visible { color: var(--silver); }
+
+/* --------------------------------------------------------------------------
+   Skip link
+   -------------------------------------------------------------------------- */
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--cyan);
+  color: var(--void);
+  border-radius: 0.35rem;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.skip:focus { left: 0.5rem; }
+
+/* --------------------------------------------------------------------------
+   Status tags (capability map)
+   -------------------------------------------------------------------------- */
+
+.state-tag {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--steel);
+}
+
+.state-tag--covered {
+  border-color: rgba(245, 200, 90, 0.45);
+  color: var(--gold);
+  background: rgba(245, 200, 90, 0.07);
+}
+
+.state-tag--partial {
+  border-color: rgba(139, 125, 255, 0.45);
+  color: var(--violet);
+  background: rgba(139, 125, 255, 0.08);
+}
+
+.state-tag--gap {
+  border-color: rgba(255, 138, 101, 0.45);
+  color: var(--amber);
+  background: rgba(255, 138, 101, 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   Focus visibility
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 60rem) {
+  .flowstrip { grid-template-columns: repeat(2, 1fr); }
+  .flowstep:last-child { grid-column: 1 / -1; }
+  .guide-item { grid-template-columns: 1fr; gap: 0.4rem; }
+}
+
+@media (max-width: 40rem) {
+  .site-head { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .flowstrip { grid-template-columns: 1fr; }
+  .pager { flex-direction: column; }
+  .pager .next { margin-left: 0; text-align: left; }
+}

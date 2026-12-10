@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Building and running Lattice: the developer section. Clone, build, test and run the command estate, and run the recorded example corpus against your own models.">
+<title>Building and running Lattice · Lattice developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="../../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../example-scenarios.html">Examples</a></li>
+      <li><a href="../lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="../capability-map.html">Capability map</a></li>
+      <li><a href="../../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="920" y1="80" x2="1090" y2="140"/>
+        <line x1="1090" y1="140" x2="1240" y2="80"/>
+        <line x1="1090" y1="140" x2="1140" y2="230"/>
+      </g>
+      <g stroke="#F5C85A" stroke-width="1" opacity="0.3">
+        <line x1="1140" y1="230" x2="1240" y2="80"/>
+        <line x1="920" y1="80" x2="1140" y2="230"/>
+      </g>
+      <circle cx="1080" cy="145" r="120" fill="#F5C85A" opacity="0.045"/>
+      <circle class="node" cx="920" cy="80" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1090" cy="140" r="7" fill="#F5C85A"/>
+      <circle class="node node--fast" cx="1240" cy="80" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1140" cy="230" r="6" fill="#8B7DFF"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Developer guide · 1 of 4</p>
+      <h1>Building and running Lattice</h1>
+      <p class="sub">From a fresh clone to a recorded run: what to build, what to run, and which parts of the command estate matter for which kind of contributor.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>This section is for people who want to run Lattice themselves. The rest of this site tells the system's story; these pages tell you how to make it run. Everything here is grounded in the repository's own build guide, which was written so that a developer with no prior knowledge of the project can clone, build, test, run and verify the whole estate.</p>
+
+      <h2>Two audiences, two amounts of estate</h2>
+      <p>The command estate is one codebase, but not all of it matters to everyone. The honest split is this:</p>
+      <ul>
+        <li><strong>If you want to use Lattice or run its examples</strong>, you need very little: a Go toolchain, <code>make build</code> (or just <code>make lrv</code>), and the <code>lrv</code> harness or the <code>lattice</code> command. The example corpus runs deterministically with no network, no keys and no model server at all, because the default provider is a built-in deterministic one.</li>
+        <li><strong>If you are a committer</strong> developing Lattice itself, more of the estate applies. Generator commands keep the contract register and behavioural corpus honest against their sources. The certification and conformance commands exist for anyone validating a persistence provider, which is a committer-shaped task. Several demonstration commands exist to produce reproducible evidence packages from the certified estate.</li>
+      </ul>
+      <p>The <a href="command-reference.html">command reference</a> marks every command with which audience needs it, so you can safely ignore the rest until it becomes relevant.</p>
+
+      <h2>The sixty-second version</h2>
+      <p>With Go installed:</p>
+      <pre><code>git clone https://github.com/chorais/lattice
+cd lattice
+make build        # every command compiled into bin/
+make lrv          # the validation harness, as ./lrv at the repository root
+make test         # the full test suite
+make verify       # vet the module, then a deterministic smoke run
+./lrv -descriptor tests/descriptors/EX-SUN.yaml -journal-out journal.yaml</code></pre>
+      <p>That last line is a real recorded run: it executes the Sun example through the deterministic provider and writes a complete evidence journal you can open and read. No model server, no endpoint, no credentials. The <a href="build-and-run.html">build and run page</a> takes this path slowly.</p>
+
+      <h2>Running the examples against your own model</h2>
+      <p>The deterministic default needs nothing but Go. But the same harness can execute the same examples through a live generation model, and the live transport speaks the Ollama HTTP protocol, so a locally running Ollama endpoint is enough. You point it at your own machine with a flag, and every operational parameter is declared rather than hidden. One governance constraint is worth knowing up front: the live model set is closed to three authorised models of record, so today "your own model" means one of those three running on your own endpoint. The <a href="running-the-example-corpus.html">corpus page</a> explains the whole picture, including that constraint and why it is there.</p>
+
+      <h2>What this section will not do</h2>
+      <p>Nothing in these pages touches an accepted evidence estate. Every smoke run writes to a fresh temporary directory, and the accepted estates in the repository's verification history are write-once records that are verified, never regenerated. That discipline is not ceremony; it is the same governance boundary the rest of this site describes, applied to the build.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> build with <code>make</code>, run with <code>lrv</code>, and read the journal it writes. Everything else in the estate serves those three habits or guards them.</p>
+      </div>
+
+      <nav class="pager" aria-label="Developer order">
+        <a class="next" href="build-and-run.html">Next: build, test and first run</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

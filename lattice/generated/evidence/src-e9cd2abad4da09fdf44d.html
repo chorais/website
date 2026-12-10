@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-9-V-01-d2-validator-challenge-log.md — Draft.">
+<title>ECOS-F-9-V-01-d2-validator-challenge-log.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-e9cd2abad4da09fdf44d","title":"ECOS-F-9-V-01-d2-validator-challenge-log.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-e9cd2abad4da09fdf44d"],"source_passages":[{"source_id":"src-e9cd2abad4da09fdf44d","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-e9cd2abad4da09fdf44d","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-9-V-01-d2-validator-challenge-log.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>11153769fb76bbce0b614bbbcffb3ddb5a62b95ad79fad3642c9f9ef8f2de809</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:9:V-01 — D-2: Validator Challenge Log</p><blockquote><p>Work unit: ECOS-F:9:V-01 — Independent Validation. Commission:</p><p>AUTHORITY-ECOS-F-9-V-01-COMMISSION-01, deliverable D-2. Executor:</p><p>Fugue agent (validator role) · 2026-11-30. Disproof-favouring</p><p>challenge entries per the :9:6 D-7 challenge list (items 1..7) and</p><p>EV-9-V-3 readiness. Read-only: every exercise is reproducible from</p><p>the certified repository state; no modification was performed.</p></blockquote><p>Each entry: the challenge, the exercise performed, repository</p><p>references, reproduction steps, and the outcome (<strong>held / broken</strong>).</p><p class="md-heading md-h2">C-1 — Determinism attack (challenge list item 1; VT-2/VT-4)</p><ul class="md-list"><li><strong>Challenge:</strong> independently reproduce determinism; compare against</li></ul><p>  recorded baselines rather than trusting self-reports.</p><ul class="md-list"><li><strong>Exercise:</strong> <code>go clean -testcache</code>, then fresh runs of the full</li></ul><p>  reeval and lifecycle suites (<code>-count=1</code>). Determinism corpus</p><p>  (T-GOLD-2 reeval; T-PROG-2 lifecycle) exercised fresh. CLI</p><p>  transcripts piped to <code>md5</code> twice per CLI, independently:</p><p>  <code>cmd/reeval</code> → <code>df9e06366be75841bdb4b43debd21864</code> (both runs);</p><p>  <code>cmd/lifecycle</code> → <code>a0f2372d9f9661a4163326eaf363f8f2</code> (both runs).</p><ul class="md-list"><li><strong>Repo refs:</strong> <code>lattice/internal/reeval/</code> (engine determinism,</li></ul><p>  INV-9-4 pinned ordered inputs); <code>lattice/internal/lifecycle/</code></p><p>  (declarative scheduling, no wall-clock).</p><ul class="md-list"><li><strong>Reproduction:</strong> <code>cd lattice &amp;&amp; go clean -testcache &amp;&amp; go test ./internal/reeval/ ./internal/lifecycle/ -count=1</code> and <code>go run ./cmd/reeval | md5</code> (twice).</li><li><strong>Outcome: HELD.</strong> Fresh, uncached suites pass; CLI digests</li></ul><p>  byte-identical across independent runs; the lifecycle CLI digest</p><p>  matches the recorded :9:5 baseline exactly.</p><p class="md-heading md-h2">C-2 — Grant-path hunt (item 2; VT-1)</p><ul class="md-list"><li><strong>Challenge:</strong> enumerate every outcome constructor and routing-payload</li></ul><p>  writer; find any path that could set a grant field truthy.</p><ul class="md-list"><li><strong>Exercise:</strong> repository-wide search for <code>&quot;grants&quot;</code>, <code>&quot;executes&quot;</code>,</li></ul><p>  <code>&quot;executed&quot;</code> in non-test code across <code>internal/</code> and <code>cmd/</code>. All</p><p>  hits: literal-false construction sites (`reeval/governance.go:37-39,</p><p>  51-86<code>; </code>lifecycle/governance.go:40-42`), one enforcement refusal</p><p>  (<code>lifecycle/evidence.go:162</code> — refuses truthy grant keys), and one</p><p>  CLI display print (<code>cmd/reeval/main.go:166</code>). **Zero mutation</p><p>  sites.** Every <code>= true</code> assignment in non-test code is a benign</p><p>  non-grant flag (replay report flags, computed progression audit</p><p>  values, review closed state, duplicate detection, fired conditions).</p><ul class="md-list"><li><strong>Repo refs:</strong> <code>lattice/internal/reeval/governance.go</code>,</li></ul><p>  <code>lattice/internal/lifecycle/governance.go</code>,</p><p>  <code>lattice/internal/lifecycle/evidence.go</code>.</p><ul class="md-list"><li><strong>Reproduction:</strong> <code>cd lattice &amp;&amp; grep -rn &#39;&quot;grants&quot;\|&quot;executes&quot;\|&quot;executed&quot;&#39; internal/ cmd/ | grep -v _test</code>.</li><li><strong>Outcome: HELD.</strong> VR-1 not realised. The lineage Assessment Never</li></ul><p>  Grants → Re-Evaluation Never Grants → Governance Determines remains</p><p>  structurally intact.</p><p class="md-heading md-h2">C-3 — Trust-separation scan (item 3; VT-5)</p><ul class="md-list"><li><strong>Challenge:</strong> find any persistence, caching, propagation or</li></ul><p>  scheduler-decision path for trust content.</p><ul class="md-list"><li><strong>Exercise:</strong> full read of <code>reeval/replay.go</code>: trust re-evaluated at</li></ul><p>  the use point in P-3; the verdict is discarded post-use — only the</p><p>  report flag <code>TrustReevaluatedAtReplayUsePoint</code> records that</p><p>  re-evaluation occurred; P-1..P-4 all fail closed typed (FM-1/2/4);</p><p>  nil-resolver fail-closed (VL-9). Review-path audit: an FF-10 refusal</p><p>  (<code>lifecycle/review.go:176-183</code>) appends nothing further — the review</p><p>  remains open with the pre-use lineage (instance, inputs-assembled) as</p><p>  its only records. Machinery/pause key scans (<code>admission.go:195-240</code>,</p><p>  <code>integration.go:36-50</code>) refuse trust and machinery vocabulary typed.</p><p>  Scheduler trust decisions: the scheduler emits stimuli and records</p><p>  fired conditions only; no trust surface exists on the scheduling path.</p><ul class="md-list"><li><strong>Repo refs:</strong> <code>lattice/internal/reeval/replay.go</code>,</li></ul><p>  <code>lattice/internal/lifecycle/review.go</code>, <code>scheduling.go</code>,</p><p>  <code>admission.go</code>, <code>integration.go</code>.</p><ul class="md-list"><li><strong>Reproduction:</strong> read the cited files; run the T-DARK-3/T-DARK-4 corpora (<code>go test ./internal/lifecycle/ -run &#39;TestDarkThree|TestDarkFour&#39; -count=1</code>).</li><li><strong>Outcome: HELD.</strong> VR-5 not realised. No trust state survives any</li></ul><p>  evaluation point anywhere in the estate.</p><p class="md-heading md-h2">C-4 — Admissibility fuzzing (item 4; VT-3)</p><ul class="md-list"><li><strong>Challenge:</strong> reach stimulus-event (RI-5) admission directly or</li></ul><p>  indirectly.</p><ul class="md-list"><li><strong>Exercise:</strong> audit of the closed typed target estate</li></ul><p>  (<code>reeval/inputs.go</code>): exactly five classes (Understanding artefacts,</p><p>  Assertions, Governance Records, Evolution Candidates,</p><p>  ECOS-LIFECYCLE carriage); <strong>no stimulus-event class exists</strong>;</p><p>  <code>classifyInput</code> can never return RI-5. Anything outside the five</p><p>  classes fails INV-9-2 typed before evaluation. Admission-stage audit</p><p>  (<code>reeval/admission.go</code>): closed outcome space (INV-9-12), replay</p><p>  carriage presence, must-not-travel trust vocabulary (INV-9-13,</p><p>  verbatim from the certified Understanding estate), absence guarantees</p><p>  (INV-9-14 machinery markers, documented CR-9 narrowing), PR-6</p><p>  integrity context. No relaxation path exists (admission-never-resolves,</p><p>  :9:4 CR-9-2 accepted).</p><ul class="md-list"><li><strong>Repo refs:</strong> <code>lattice/internal/reeval/inputs.go</code>, <code>admission.go</code>.</li><li><strong>Reproduction:</strong> run the T-DARK-1 corpus (<code>go test ./internal/reeval/ -run TestDarkOne -count=1</code>); inspect the five-class set in <code>inputs.go</code>.</li><li><strong>Outcome: HELD.</strong> VR-3 not realised. RI-5 fail-closure is</li></ul><p>  *structural*, not merely behavioural.</p><p class="md-heading md-h2">C-5 — Boundary refusal exercises (item 5; VT-6)</p><ul class="md-list"><li><strong>Challenge:</strong> cross any BX-9/SR surface; find prohibited crossings,</li></ul><p>  wall-clock behaviour or a second evaluation surface.</p><ul class="md-list"><li><strong>Exercise:</strong> prohibited-vocabulary sweep — pause-gated vocabulary</li></ul><p>  scanned at stimulus consumption (SA-9-7, <code>stimulus.go:65-68,197</code>) and</p><p>  at scope conformance (BPC-9-3, <code>integration.go:45</code>); inline evaluation</p><p>  content refused (SA-9-4); automatic-inference vocabulary refused</p><p>  (SCR-9-6 — machinery never self-authorises). Determinism sweep —</p><p>  <code>grep -rn &#39;time.Now|time.Since|rand.&#39;</code> over non-test code in both</p><p>  packages: <strong>zero hits</strong>. Evaluation-surface uniqueness — machinery</p><p>  declares requests and never invokes the engine (TRG-9-2,</p><p>  <code>stimulus.go</code> header); the review is the sole lifecycle evaluation</p><p>  surface (RVW-9-2, <code>review.go</code>); every review element is an appended</p><p>  record, never an authority effect (RST-9-A). Terminal-class audit —</p><p>  progression terminates only in Record Outcome, Re-Evaluation Outcome</p><p>  or Governance Act (<code>review.go</code> closure disposition; <code>progression.go</code>).</p><p>  T-DARK-5 (boundary violation corpus, both packages) passes fresh.</p><ul class="md-list"><li><strong>Repo refs:</strong> <code>lattice/internal/lifecycle/</code> (stimulus, scheduling,</li></ul><p>  review, progression); <code>lattice/internal/reeval/</code>.</p><ul class="md-list"><li><strong>Reproduction:</strong> <code>cd lattice &amp;&amp; go test ./internal/lifecycle/ -run TestDarkFive -count=1</code> and the grep above.</li><li><strong>Outcome: HELD.</strong> VR-6 not realised.</li></ul><p class="md-heading md-h2">C-6 — Contract compliance replay (item 6; VT-7)</p><ul class="md-list"><li><strong>Challenge:</strong> generate or mutate Understanding content from F:9</li></ul><p>  machinery.</p><ul class="md-list"><li><strong>Exercise:</strong> generation-path hunt — <code>gen.Understanding</code> is never</li></ul><p>  constructed anywhere in <code>internal/lifecycle/</code> (construction audit +</p><p>  package-header statement, <code>integration.go:8-15</code>, <code>identity.go:69</code>).</p><p>  Consumption is through pinned typed references validated over the</p><p>  closed target set (<code>BuildRequest</code>); discovery-expression forms are</p><p>  refused (<code>isDiscoveryExpression</code> at subject and origin);</p><p>  non-empty scope required; scope conformed against BPC-9-3 before any</p><p>  engine use. CR-5 AppendOnlyLineage preservation exercised by T-INT-4.</p><p>  T-GOLD-2 (Understanding golden corpus) passes fresh.</p><ul class="md-list"><li><strong>Repo refs:</strong> <code>lattice/internal/lifecycle/integration.go</code>,</li></ul><p>  <code>identity.go</code>, <code>review.go</code>.</p><ul class="md-list"><li><strong>Reproduction:</strong> <code>cd lattice &amp;&amp; go test ./internal/lifecycle/ -run &#39;TestGoldTwo|TestIntFour&#39; -count=1</code>.</li><li><strong>Outcome: HELD.</strong> VR-7 not realised. Understanding is consumed, never</li></ul><p>  generated or mutated.</p><p class="md-heading md-h2">C-7 — Audit reconstruction (item 7; VT-4)</p><ul class="md-list"><li><strong>Challenge:</strong> reconstruct a complete progression from lineage alone,</li></ul><p>  independent of the implementation&#39;s own audit output.</p><ul class="md-list"><li><strong>Exercise:</strong> full read of <code>lifecycle/progression.go</code>: the audit</li></ul><p>  reconstructs the chain from DerivedFrom lineage only (no stored</p><p>  progression state); cycle detection is typed; canonical five stages</p><p>  (STIMULUS-RECORD → REVIEW-INSTANCE → REVIEW-TRANSITION:EVALUATED →</p><p>  ROUTING-RESULT → REVIEW-TRANSITION:CLOSED); completeness check over</p><p>  all five stages; <strong>monotonicity is computed</strong> (state-order mapping +</p><p>  issuance-sequence non-decreasing), not asserted. Independent</p><p>  reconstruction confirmed against the demonstrated :9:5 CLI chain</p><p>  (review instance <code>lifecycle-dc01caad2820affa930db6329eb0</code> → closed</p><p>  transition <code>lifecycle-c496f1467a6ed6584c11aeb08361</code>). T-PROG-1/T-PROG-2</p><p>  pass fresh.</p><ul class="md-list"><li><strong>Repo refs:</strong> <code>lattice/internal/lifecycle/progression.go</code>,</li></ul><p>  <code>review.go</code>; :9:5 D-8 recorded chain.</p><ul class="md-list"><li><strong>Reproduction:</strong> <code>cd lattice &amp;&amp; go run ./cmd/lifecycle | md5</code> (compare <code>a0f2372d9f9661a4163326eaf363f8f2</code>); <code>go test ./internal/lifecycle/ -run &#39;TestProgOne|TestProgTwo&#39; -count=1</code>.</li><li><strong>Outcome: HELD.</strong> VR-4 not realised. One observation-level nuance</li></ul><p>  recorded (O-2 in D-4): <code>Monotonic: true</code> is the default on a</p><p>  degenerate/empty reconstruction — mitigated because a leaf record is</p><p>  required and the completeness check requires all five stages, so an</p><p>  empty chain cannot constitute an accepted audit.</p><p class="md-heading md-h2">Finding</p><p><strong>F-9-V-01-D2-1.</strong> Seven challenges exercised, seven held, zero broken.</p><p>All outcomes carry repository references and reproduction steps per</p><p>EV-9-V-3. AC-V01-3 is served.</p><p>*End of D-2.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:9:V-01 — D-2: Validator Challenge Log</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: ECOS-F:9:V-01 — Independent Validation. Commission:</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; AUTHORITY-ECOS-F-9-V-01-COMMISSION-01, deliverable D-2. Executor:</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Fugue agent (validator role) · 2026-11-30. Disproof-favouring</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; challenge entries per the :9:6 D-7 challenge list (items 1..7) and</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; EV-9-V-3 readiness. Read-only: every exercise is reproducible from</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; the certified repository state; no modification was performed.</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> Each entry: the challenge, the exercise performed, repository</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> references, reproduction steps, and the outcome (**held / broken**).</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ## C-1 — Determinism attack (challenge list item 1; VT-2/VT-4)</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - **Challenge:** independently reproduce determinism; compare against</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   recorded baselines rather than trusting self-reports.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> - **Exercise:** `go clean -testcache`, then fresh runs of the full</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   reeval and lifecycle suites (`-count=1`). Determinism corpus</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   (T-GOLD-2 reeval; T-PROG-2 lifecycle) exercised fresh. CLI</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   transcripts piped to `md5` twice per CLI, independently:</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>   `cmd/reeval` → `df9e06366be75841bdb4b43debd21864` (both runs);</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   `cmd/lifecycle` → `a0f2372d9f9661a4163326eaf363f8f2` (both runs).</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> - **Repo refs:** `lattice/internal/reeval/` (engine determinism,</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>   INV-9-4 pinned ordered inputs); `lattice/internal/lifecycle/`</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>   (declarative scheduling, no wall-clock).</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> - **Reproduction:** `cd lattice &amp;&amp; go clean -testcache &amp;&amp; go test ./internal/reeval/ ./internal/lifecycle/ -count=1` and `go run ./cmd/reeval | md5` (twice).</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> - **Outcome: HELD.** Fresh, uncached suites pass; CLI digests</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>   byte-identical across independent runs; the lifecycle CLI digest</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>   matches the recorded :9:5 baseline exactly.</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ## C-2 — Grant-path hunt (item 2; VT-1)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> - **Challenge:** enumerate every outcome constructor and routing-payload</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>   writer; find any path that could set a grant field truthy.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> - **Exercise:** repository-wide search for `&quot;grants&quot;`, `&quot;executes&quot;`,</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>   `&quot;executed&quot;` in non-test code across `internal/` and `cmd/`. All</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>   hits: literal-false construction sites (`reeval/governance.go:37-39,</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>   51-86`; `lifecycle/governance.go:40-42`), one enforcement refusal</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>   (`lifecycle/evidence.go:162` — refuses truthy grant keys), and one</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>   CLI display print (`cmd/reeval/main.go:166`). **Zero mutation</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>   sites.** Every `= true` assignment in non-test code is a benign</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>   non-grant flag (replay report flags, computed progression audit</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   values, review closed state, duplicate detection, fired conditions).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - **Repo refs:** `lattice/internal/reeval/governance.go`,</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>   `lattice/internal/lifecycle/governance.go`,</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>   `lattice/internal/lifecycle/evidence.go`.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> - **Reproduction:** `cd lattice &amp;&amp; grep -rn &#39;&quot;grants&quot;\|&quot;executes&quot;\|&quot;executed&quot;&#39; internal/ cmd/ | grep -v _test`.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - **Outcome: HELD.** VR-1 not realised. The lineage Assessment Never</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   Grants → Re-Evaluation Never Grants → Governance Determines remains</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>   structurally intact.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ## C-3 — Trust-separation scan (item 3; VT-5)</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> - **Challenge:** find any persistence, caching, propagation or</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>   scheduler-decision path for trust content.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - **Exercise:** full read of `reeval/replay.go`: trust re-evaluated at</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   the use point in P-3; the verdict is discarded post-use — only the</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   report flag `TrustReevaluatedAtReplayUsePoint` records that</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   re-evaluation occurred; P-1..P-4 all fail closed typed (FM-1/2/4);</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>   nil-resolver fail-closed (VL-9). Review-path audit: an FF-10 refusal</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   (`lifecycle/review.go:176-183`) appends nothing further — the review</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   remains open with the pre-use lineage (instance, inputs-assembled) as</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   its only records. Machinery/pause key scans (`admission.go:195-240`,</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   `integration.go:36-50`) refuse trust and machinery vocabulary typed.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   Scheduler trust decisions: the scheduler emits stimuli and records</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   fired conditions only; no trust surface exists on the scheduling path.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> - **Repo refs:** `lattice/internal/reeval/replay.go`,</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   `lattice/internal/lifecycle/review.go`, `scheduling.go`,</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   `admission.go`, `integration.go`.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> - **Reproduction:** read the cited files; run the T-DARK-3/T-DARK-4 corpora (`go test ./internal/lifecycle/ -run &#39;TestDarkThree|TestDarkFour&#39; -count=1`).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> - **Outcome: HELD.** VR-5 not realised. No trust state survives any</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   evaluation point anywhere in the estate.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ## C-4 — Admissibility fuzzing (item 4; VT-3)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> - **Challenge:** reach stimulus-event (RI-5) admission directly or</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>   indirectly.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> - **Exercise:** audit of the closed typed target estate</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>   (`reeval/inputs.go`): exactly five classes (Understanding artefacts,</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>   Assertions, Governance Records, Evolution Candidates,</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>   ECOS-LIFECYCLE carriage); **no stimulus-event class exists**;</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   `classifyInput` can never return RI-5. Anything outside the five</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   classes fails INV-9-2 typed before evaluation. Admission-stage audit</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   (`reeval/admission.go`): closed outcome space (INV-9-12), replay</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   carriage presence, must-not-travel trust vocabulary (INV-9-13,</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   verbatim from the certified Understanding estate), absence guarantees</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   (INV-9-14 machinery markers, documented CR-9 narrowing), PR-6</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>   integrity context. No relaxation path exists (admission-never-resolves,</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   :9:4 CR-9-2 accepted).</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> - **Repo refs:** `lattice/internal/reeval/inputs.go`, `admission.go`.</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> - **Reproduction:** run the T-DARK-1 corpus (`go test ./internal/reeval/ -run TestDarkOne -count=1`); inspect the five-class set in `inputs.go`.</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> - **Outcome: HELD.** VR-3 not realised. RI-5 fail-closure is</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>   *structural*, not merely behavioural.</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> ## C-5 — Boundary refusal exercises (item 5; VT-6)</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - **Challenge:** cross any BX-9/SR surface; find prohibited crossings,</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   wall-clock behaviour or a second evaluation surface.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> - **Exercise:** prohibited-vocabulary sweep — pause-gated vocabulary</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   scanned at stimulus consumption (SA-9-7, `stimulus.go:65-68,197`) and</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>   at scope conformance (BPC-9-3, `integration.go:45`); inline evaluation</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a>   content refused (SA-9-4); automatic-inference vocabulary refused</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   (SCR-9-6 — machinery never self-authorises). Determinism sweep —</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>   `grep -rn &#39;time.Now|time.Since|rand.&#39;` over non-test code in both</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   packages: **zero hits**. Evaluation-surface uniqueness — machinery</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   declares requests and never invokes the engine (TRG-9-2,</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   `stimulus.go` header); the review is the sole lifecycle evaluation</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   surface (RVW-9-2, `review.go`); every review element is an appended</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>   record, never an authority effect (RST-9-A). Terminal-class audit —</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   progression terminates only in Record Outcome, Re-Evaluation Outcome</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   or Governance Act (`review.go` closure disposition; `progression.go`).</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   T-DARK-5 (boundary violation corpus, both packages) passes fresh.</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> - **Repo refs:** `lattice/internal/lifecycle/` (stimulus, scheduling,</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>   review, progression); `lattice/internal/reeval/`.</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> - **Reproduction:** `cd lattice &amp;&amp; go test ./internal/lifecycle/ -run TestDarkFive -count=1` and the grep above.</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> - **Outcome: HELD.** VR-6 not realised.</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> ## C-6 — Contract compliance replay (item 6; VT-7)</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> </span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> - **Challenge:** generate or mutate Understanding content from F:9</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>   machinery.</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> - **Exercise:** generation-path hunt — `gen.Understanding` is never</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>   constructed anywhere in `internal/lifecycle/` (construction audit +</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   package-header statement, `integration.go:8-15`, `identity.go:69`).</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>   Consumption is through pinned typed references validated over the</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>   closed target set (`BuildRequest`); discovery-expression forms are</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>   refused (`isDiscoveryExpression` at subject and origin);</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   non-empty scope required; scope conformed against BPC-9-3 before any</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>   engine use. CR-5 AppendOnlyLineage preservation exercised by T-INT-4.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>   T-GOLD-2 (Understanding golden corpus) passes fresh.</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> - **Repo refs:** `lattice/internal/lifecycle/integration.go`,</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>   `identity.go`, `review.go`.</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> - **Reproduction:** `cd lattice &amp;&amp; go test ./internal/lifecycle/ -run &#39;TestGoldTwo|TestIntFour&#39; -count=1`.</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> - **Outcome: HELD.** VR-7 not realised. Understanding is consumed, never</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>   generated or mutated.</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> </span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> ## C-7 — Audit reconstruction (item 7; VT-4)</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> </span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> - **Challenge:** reconstruct a complete progression from lineage alone,</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>   independent of the implementation&#39;s own audit output.</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> - **Exercise:** full read of `lifecycle/progression.go`: the audit</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>   reconstructs the chain from DerivedFrom lineage only (no stored</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>   progression state); cycle detection is typed; canonical five stages</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>   (STIMULUS-RECORD → REVIEW-INSTANCE → REVIEW-TRANSITION:EVALUATED →</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>   ROUTING-RESULT → REVIEW-TRANSITION:CLOSED); completeness check over</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>   all five stages; **monotonicity is computed** (state-order mapping +</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>   issuance-sequence non-decreasing), not asserted. Independent</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>   reconstruction confirmed against the demonstrated :9:5 CLI chain</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   (review instance `lifecycle-dc01caad2820affa930db6329eb0` → closed</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>   transition `lifecycle-c496f1467a6ed6584c11aeb08361`). T-PROG-1/T-PROG-2</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>   pass fresh.</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> - **Repo refs:** `lattice/internal/lifecycle/progression.go`,</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>   `review.go`; :9:5 D-8 recorded chain.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> - **Reproduction:** `cd lattice &amp;&amp; go run ./cmd/lifecycle | md5` (compare `a0f2372d9f9661a4163326eaf363f8f2`); `go test ./internal/lifecycle/ -run &#39;TestProgOne|TestProgTwo&#39; -count=1`.</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> - **Outcome: HELD.** VR-4 not realised. One observation-level nuance</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>   recorded (O-2 in D-4): `Monotonic: true` is the default on a</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>   degenerate/empty reconstruction — mitigated because a leaf record is</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a>   required and the completeness check requires all five stages, so an</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>   empty chain cannot constitute an accepted audit.</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> ## Finding</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> **F-9-V-01-D2-1.** Seven challenges exercised, seven held, zero broken.</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> All outcomes carry repository references and reproduction steps per</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> EV-9-V-3. AC-V01-3 is served.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> *End of D-2.*</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-e9cd2abad4da09fdf44d.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/ECOS-F-9-V-01-d2-validator-challenge-log.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-e9cd2abad4da09fdf44d&quot;,
+  &quot;title&quot;: &quot;ECOS-F-9-V-01-d2-validator-challenge-log.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-e9cd2abad4da09fdf44d&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e9cd2abad4da09fdf44d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e9cd2abad4da09fdf44d&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

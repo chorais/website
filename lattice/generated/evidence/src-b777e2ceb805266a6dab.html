@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. chain.go — Draft.">
+<title>chain.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-b777e2ceb805266a6dab","title":"chain.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-b777e2ceb805266a6dab"],"source_passages":[{"source_id":"src-b777e2ceb805266a6dab","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-b777e2ceb805266a6dab","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>chain.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>543e94e8271910f64bd8e916091a0c76a666fe2f9738fceb7d239619553f0706</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Discovery Chain (F14-2-D3 Discovery Realisation, BL-T-5).</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> //</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> // The chain realises the ADR-0146 DM-1 discovery chain as executable</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> // behaviour over the REAL discovery executor — never a doctrinal model:</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> //</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> //	Governance → Visibility → Discovery → Addressing / Resolution</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> //</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> // decomposed into six traced, non-reorderable stages (ADR-0133 Det.7):</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> //</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> //  1. GOVERNANCE-FILTER    — authority consultation per scope class</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> //     (seam, RG-1) plus the explicit</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> //     pre-discovery B-7 evaluation over the</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> //     enumerated candidates.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> //  2. COLLECTION-FILTER    — the optional DM-8 accelerator: a declared</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> //     class subset narrowing the governed set.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> //  3. DISCOVERY            — delegation to the real B-8 discovery</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> //     executor (unique request identity;</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> //     identity collisions fail closed).</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> //  4. RANKED-CANDIDATES    — the discovery outcome&#39;s canonical result</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> //     set (Result References + ordering digest).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> //  5. DESIGNATION-HANDOFF  — candidate provenance rendered into</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> //     designated canonical addresses (D-J).</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> //  6. REFERENCE-RESOLUTION — each designated address resolved through</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> //     the resolution engine (authority consulted</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> //     again, chain lookup, revalidation, B-7).</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> //</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> // Monotonic narrowing is a checked property: stage counts never increase</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> // (enumerated ≥ governed ≥ collected ≥ discovered ≥ designated ≥</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> // resolved). A violation is an estate inconsistency and fails the chain</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> // closed.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> package addressing</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> import (</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> 	&quot;fmt&quot;</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 	&quot;sort&quot;</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 	&quot;strings&quot;</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> 	&quot;github.com/chorais/lattice/internal/behaviour&quot;</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 	&quot;github.com/chorais/lattice/internal/discovery&quot;</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 	&quot;github.com/chorais/lattice/internal/semantic&quot;</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 	&quot;github.com/chorais/lattice/internal/store&quot;</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 	&quot;gopkg.in/yaml.v3&quot;</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> )</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> // ChainRequest is one chain execution request.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> type ChainRequest struct {</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 	// RequestID is the discovery request identity. It MUST be unique per</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 	// execution: the discovery record identity is the request identity</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> 	// verbatim, and a collision fails closed at persistence.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> 	RequestID string</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> 	// Classes are the requested scope classes (register class ids).</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> 	Classes []string</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> 	// CollectionFilter is the optional DM-8 accelerator: a subset of</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> 	// Classes narrowing stage 2. Empty means no accelerator.</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 	CollectionFilter []string</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> }</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> // ChainStage discloses one traced stage.</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> type ChainStage struct {</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> 	Name        string</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 	Description string</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> 	In          int</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 	Out         int</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 	Lines       []string</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> }</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> // ChainTrace is the full deterministic trace of one chain execution.</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> type ChainTrace struct {</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 	Request ChainRequest</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 	Stages  []ChainStage</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> 	Enumerated         int</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 	GovernanceAdmitted int</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 	Collected          int</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> 	Discovered         int</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 	Designated         int</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 	Resolved           int</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 	VisibilityDenied int</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> 	OrderingDigest   string</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> 	DiscoveryRecord  string</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 	Resolutions []Resolution</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 	Monotonic   bool</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> }</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> // Render renders the trace as deterministic text.</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> func (t ChainTrace) Render() string {</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 	var out strings.Builder</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 	fmt.Fprintf(&amp;out, &quot;DISCOVERY CHAIN — request %s\n&quot;, t.Request.RequestID)</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 	fmt.Fprintf(&amp;out, &quot;  scope: %s\n&quot;, strings.Join(t.Request.Classes, &quot;, &quot;))</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 	if len(t.Request.CollectionFilter) &gt; 0 {</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 		fmt.Fprintf(&amp;out, &quot;  collection filter (DM-8): %s\n&quot;, strings.Join(t.Request.CollectionFilter, &quot;, &quot;))</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> 	}</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> 	for _, s := range t.Stages {</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> 		fmt.Fprintf(&amp;out, &quot;  STAGE %s — in %d, out %d — %s\n&quot;, s.Name, s.In, s.Out, s.Description)</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> 		for _, line := range s.Lines {</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> 			fmt.Fprintf(&amp;out, &quot;    %s\n&quot;, line)</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 		}</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 	}</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 	fmt.Fprintf(&amp;out, &quot;  NARROWING: enumerated %d &gt; governed %d &gt; collected %d &gt; discovered %d &gt; designated %d &gt; resolved %d (monotonic %t)\n&quot;,</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 		t.Enumerated, t.GovernanceAdmitted, t.Collected, t.Discovered, t.Designated, t.Resolved, t.Monotonic)</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> 	if t.DiscoveryRecord != &quot;&quot; {</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 		fmt.Fprintf(&amp;out, &quot;  DISCOVERY RECORD: %s\n&quot;, t.DiscoveryRecord)</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> 	}</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> 	if t.OrderingDigest != &quot;&quot; {</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> 		fmt.Fprintf(&amp;out, &quot;  ORDERING DIGEST: %s\n&quot;, t.OrderingDigest)</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 	}</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> 	if t.VisibilityDenied &gt; 0 {</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> 		fmt.Fprintf(&amp;out, &quot;  VISIBILITY DENIALS (content-free): %d\n&quot;, t.VisibilityDenied)</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> 	}</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> 	return out.String()</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> }</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> // chainRequestDocument renders a discovery request document.</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> func chainRequestDocument(req ChainRequest) ([]byte, error) {</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 	doc := struct {</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 		Request string `yaml:&quot;request&quot;`</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 		Scope   struct {</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 			Classes []string `yaml:&quot;classes&quot;`</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 		} `yaml:&quot;scope&quot;`</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 	}{Request: req.RequestID}</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 	doc.Scope.Classes = req.Classes</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 	return yaml.Marshal(&amp;doc)</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> }</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> // RunChain executes the DM-1 chain over the certified store. It fails</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> // closed on: an empty request identity, an empty scope, a collection</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> // filter outside the scope, an authority consultation refusal, a</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> // discovery execution refusal, or a monotonic-narrowing violation.</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> func RunChain(st store.Store, req ChainRequest, res *Resolver) (ChainTrace, error) {</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 	trace := ChainTrace{Request: req}</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 	if req.RequestID == &quot;&quot; {</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 		return trace, fmt.Errorf(&quot;chain: request identity is required; discovery record identity is the request identity verbatim&quot;)</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 	}</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 	if len(req.Classes) == 0 {</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 		return trace, fmt.Errorf(&quot;chain: scope classes are required&quot;)</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 	}</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 	filter := map[string]bool{}</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 	for _, c := range req.CollectionFilter {</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 		ok := false</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 		for _, class := range req.Classes {</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 			if c == class {</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 				ok = true</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 			}</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 		}</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 		if !ok {</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 			return trace, fmt.Errorf(&quot;chain: collection filter class %s is outside the requested scope; the accelerator narrows, never widens (DM-8)&quot;, c)</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 		}</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 		filter[c] = true</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 	}</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 	// Stage 1 — GOVERNANCE-FILTER: authority consultation per class</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 	// (seam, RG-1) plus the explicit pre-discovery B-7 evaluation over</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 	// the enumerated candidates. The gate is consumed through the</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 	// behaviour runtime exactly as discovery consumes it: one shared</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 	// corpus view over all retrieved candidates, evaluation per record</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 	// at access (VG-2, non-reorderable, ADR-0133 Det.7).</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 	stage1 := ChainStage{</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 		Name:        &quot;GOVERNANCE-FILTER&quot;,</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 		Description: &quot;authority consultation per scope class plus pre-discovery B-7 visibility evaluation&quot;,</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> 	}</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> 	for _, class := range req.Classes {</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 		outcome, err := res.seam.Resolve(class)</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 		if err != nil {</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 			return trace, fmt.Errorf(&quot;chain: authority consultation for %s: %w&quot;, class, err)</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 		}</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 		stage1.Lines = append(stage1.Lines,</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 			fmt.Sprintf(&quot;authority consulted: class %s (mode %s, revision %d, regime %s)&quot;, class, outcome.Mode, outcome.Revision, outcome.Regime))</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 	}</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> </span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 	type candidate struct {</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 		ref  store.RecordRef</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 		doc  []byte</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 		held bool</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 	}</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 	var cands []candidate</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 	view := semantic.NewCorpusView(res.engine.Corpus())</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 	for _, class := range req.Classes {</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 		refs, err := st.Enumerate(class)</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> 		if err != nil {</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> 			return trace, fmt.Errorf(&quot;chain: enumerate %s: %w&quot;, class, err)</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> 		}</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> 		for _, ref := range refs {</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> 			doc, err := st.Retrieve(ref)</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> 			if err != nil {</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 				return trace, fmt.Errorf(&quot;chain: retrieve %s: %w&quot;, ref.String(), err)</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 			}</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 			if err := view.AddDocument(doc); err != nil {</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 				return trace, fmt.Errorf(&quot;chain: view build for %s: %w&quot;, ref.String(), err)</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 			}</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 			cands = append(cands, candidate{ref: ref, doc: doc})</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 			trace.Enumerated++</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 		}</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> 	}</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 	for i, c := range cands {</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 		eval, err := res.runtime.Evaluate(c.doc, view, behaviour.Action{Kind: &quot;ACCESS&quot;})</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 		if err != nil {</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> 			return trace, fmt.Errorf(&quot;chain: visibility evaluation for %s: %w&quot;, c.ref.String(), err)</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> 		}</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 		cands[i].held = eval.Held()</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 		if !cands[i].held {</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 			trace.VisibilityDenied++</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 			stage1.Lines = append(stage1.Lines,</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> 				fmt.Sprintf(&quot;B-7 DENIED %s (content-free; counted, never content-identified)&quot;, c.ref.String()))</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> 		} else {</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> 			trace.GovernanceAdmitted++</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 		}</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 	}</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	stage1.In, stage1.Out = trace.Enumerated, trace.GovernanceAdmitted</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 	stage1.Lines = append(stage1.Lines,</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 		fmt.Sprintf(&quot;governance filter admitted %d of %d enumerated candidates; %d visibility denials counted content-free&quot;,</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 			trace.GovernanceAdmitted, trace.Enumerated, trace.VisibilityDenied))</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 	trace.Stages = append(trace.Stages, stage1)</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> </span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 	// Stage 2 — COLLECTION-FILTER (DM-8 accelerator, optional).</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 	stage2 := ChainStage{</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 		Name:        &quot;COLLECTION-FILTER&quot;,</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 		Description: &quot;declared class subset narrowing the governed candidate set (DM-8 accelerator)&quot;,</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 	}</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 	var collected []candidate</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 	for _, c := range cands {</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> 		if !c.held {</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> 			continue</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 		}</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 		if len(filter) &gt; 0 &amp;&amp; !filter[c.ref.Class] {</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 			continue</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 		}</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> 		collected = append(collected, c)</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> 		trace.Collected++</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> 	}</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> 	stage2.In, stage2.Out = trace.GovernanceAdmitted, trace.Collected</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> 	stage2.Lines = append(stage2.Lines,</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 		fmt.Sprintf(&quot;collection filter retained %d candidates&quot;, trace.Collected))</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> 	trace.Stages = append(trace.Stages, stage2)</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> </span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> 	// Stage 3 — DISCOVERY: delegate to the real B-8 executor over the</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 	// effective scope: the collection filter narrows the consulted estate</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> 	// (DM-8: the accelerator narrows, never widens), so with a filter the</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 	// discovery scope is the filtered subset; without one it is the</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> 	// requested scope verbatim.</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> 	effective := req.Classes</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 	if len(filter) &gt; 0 {</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 		effective = append([]string{}, req.CollectionFilter...)</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 		sort.Strings(effective)</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 	}</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 	stage3 := ChainStage{</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 		Name:        &quot;DISCOVERY&quot;,</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 		Description: &quot;delegation to the real B-8 discovery executor over the effective scope&quot;,</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 	}</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 	scopeDoc := req</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> 	scopeDoc.Classes = effective</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 	reqDoc, err := chainRequestDocument(scopeDoc)</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> 	if err != nil {</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> 		return trace, fmt.Errorf(&quot;chain: render discovery request: %w&quot;, err)</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> 	}</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> 	exec, err := discovery.NewExecutor()</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> 	if err != nil {</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 		return trace, fmt.Errorf(&quot;chain: discovery executor construction: %w&quot;, err)</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> 	}</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> 	payload, err := exec.Execute(st, reqDoc)</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> 	if err != nil {</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> 		return trace, fmt.Errorf(&quot;chain: discovery execution: %w&quot;, err)</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> 	}</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 	var outcome discovery.Outcome</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> 	if err := yaml.Unmarshal(payload, &amp;outcome); err != nil {</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 		return trace, fmt.Errorf(&quot;chain: decode discovery outcome: %w&quot;, err)</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> 	}</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 	stage3.In, stage3.Out = trace.Collected, outcome.Results</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> 	stage3.Lines = append(stage3.Lines,</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 		fmt.Sprintf(&quot;discovery executed over effective scope %s (post-accelerator)&quot;, strings.Join(effective, &quot;, &quot;)))</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 	stage3.Lines = append(stage3.Lines,</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> 		fmt.Sprintf(&quot;discovery record %s (enumerated %d, evaluated %d, results %d, visibility denials %d)&quot;,</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 			outcome.RecordRef, outcome.Enumerated, outcome.Evaluated, outcome.Results, outcome.VisibilityDenied))</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> 	if outcome.Denial {</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> 		stage3.Lines = append(stage3.Lines,</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> 			&quot;DISCOVERY DENIAL (content-free): &quot;+outcome.DenialReason)</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 		stage3.Lines = append(stage3.Lines,</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> 			&quot;the denied request never touches content; denial is doctrine (ADR-0126), not an error — routed, disclosed, terminal&quot;)</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 		trace.Stages = append(trace.Stages, stage2, stage3)</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> 		trace.Discovered = 0</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> 		trace.Monotonic = trace.monotonicOK()</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> 		return trace, nil</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> 	}</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> 	trace.Discovered = outcome.Results</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> 	trace.OrderingDigest = outcome.OrderingDigest</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> 	trace.DiscoveryRecord = outcome.RecordRef</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> 	trace.Stages = append(trace.Stages, stage3)</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> </span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> 	// Stage 4 — RANKED-CANDIDATES: the canonical result set.</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> 	stage4 := ChainStage{</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> 		Name:        &quot;RANKED-CANDIDATES&quot;,</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> 		Description: &quot;canonical result set from the discovery record (Result References + ordering digest)&quot;,</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> 	}</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> 	var resultRefs []store.RecordRef</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> 	for _, line := range outcome.ResultRefs {</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> 		ref, err := parseRefLine(line)</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> 		if err != nil {</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> 			return trace, fmt.Errorf(&quot;chain: discovery result reference %q: %w&quot;, line, err)</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> 		}</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> 		resultRefs = append(resultRefs, ref)</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> 		stage4.Lines = append(stage4.Lines, &quot;candidate &quot;+line)</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> 	}</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> 	stage4.In, stage4.Out = trace.Discovered, len(resultRefs)</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> 	trace.Stages = append(trace.Stages, stage4)</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 	// Stage 5 — DESIGNATION-HANDOFF: provenance rendered into designated</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 	// canonical addresses (D-J).</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> 	stage5 := ChainStage{</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> 		Name:        &quot;DESIGNATION-HANDOFF&quot;,</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> 		Description: &quot;candidate provenance rendered into designated canonical object addresses&quot;,</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> 	}</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> 	var designated []string</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> 	for _, ref := range resultRefs {</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> 		addr := CanonicalObjectAddress(SchemeForClass(ref.Class), Identity{Name: ref.ID})</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> 		designated = append(designated, addr)</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> 		stage5.Lines = append(stage5.Lines, fmt.Sprintf(&quot;%s -&gt; %s&quot;, ref.String(), addr))</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> 	}</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> 	trace.Designated = len(designated)</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> 	stage5.In, stage5.Out = len(resultRefs), trace.Designated</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> 	trace.Stages = append(trace.Stages, stage5)</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> </span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> 	// Stage 6 — REFERENCE-RESOLUTION: authority consulted again per</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> 	// designated address.</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> 	stage6 := ChainStage{</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> 		Name:        &quot;REFERENCE-RESOLUTION&quot;,</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> 		Description: &quot;designated addresses resolved through the resolution engine (authority, lookup, revalidation, B-7)&quot;,</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> 	}</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> 	for _, addr := range designated {</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 		resolution := res.Resolve(addr)</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> 		trace.Resolutions = append(trace.Resolutions, resolution)</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 		if resolution.Deliverable() {</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> 			trace.Resolved++</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> 			stage6.Lines = append(stage6.Lines,</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> 				fmt.Sprintf(&quot;%s -&gt; %s ACTIVE, visible, content delivered&quot;, addr, resolution.Ref.String()))</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> 		} else {</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> 			detail := &quot;resolution did not deliver content&quot;</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> 			if resolution.Failure != nil {</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> 				detail = resolution.Failure.Detail</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> 			}</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> 			return trace, fmt.Errorf(&quot;chain: designated candidate %s failed resolution: %s (estate inconsistency; fail closed)&quot;, addr, detail)</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> 		}</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> 	}</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> 	stage6.In, stage6.Out = trace.Designated, trace.Resolved</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> 	trace.Stages = append(trace.Stages, stage6)</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> </span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> 	trace.Monotonic = trace.monotonicOK()</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> 	if !trace.Monotonic {</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> 		return trace, fmt.Errorf(&quot;chain: monotonic narrowing violated (enumerated %d, governed %d, collected %d, discovered %d, designated %d, resolved %d); estate inconsistency, fail closed&quot;,</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> 			trace.Enumerated, trace.GovernanceAdmitted, trace.Collected, trace.Discovered, trace.Designated, trace.Resolved)</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> 	}</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> 	return trace, nil</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> }</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> </span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> // monotonicOK verifies the narrowing property.</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> func (t ChainTrace) monotonicOK() bool {</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> 	return t.Enumerated &gt;= t.GovernanceAdmitted &amp;&amp;</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> 		t.GovernanceAdmitted &gt;= t.Collected &amp;&amp;</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> 		t.Collected &gt;= t.Discovered &amp;&amp;</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> 		t.Discovered &gt;= t.Designated &amp;&amp;</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> 		t.Designated &gt;= t.Resolved</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> }</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> </span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> // parseRefLine parses a canonical &quot;CLASS/ID&quot; reference line.</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> func parseRefLine(line string) (store.RecordRef, error) {</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> 	class, id, ok := strings.Cut(line, &quot;/&quot;)</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> 	if !ok || class == &quot;&quot; || id == &quot;&quot; {</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> 		return store.RecordRef{}, fmt.Errorf(&quot;not a canonical Class/ID reference&quot;)</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> 	}</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> 	return store.RecordRef{Class: class, ID: id}, nil</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> }</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-b777e2ceb805266a6dab.html#L1">lattice/internal/addressing/chain.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-b777e2ceb805266a6dab&quot;,
+  &quot;title&quot;: &quot;chain.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-b777e2ceb805266a6dab&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b777e2ceb805266a6dab&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b777e2ceb805266a6dab&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

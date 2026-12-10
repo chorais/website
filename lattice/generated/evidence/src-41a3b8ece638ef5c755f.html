@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. runtime.go — Draft.">
+<title>runtime.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-41a3b8ece638ef5c755f","title":"runtime.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-41a3b8ece638ef5c755f"],"source_passages":[{"source_id":"src-41a3b8ece638ef5c755f","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-41a3b8ece638ef5c755f","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>runtime.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>31ffb4b508d4f757f3f9525a7383bca389144ad32611504c43af81471ae9968c</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Perspective Runtime Infrastructure — the WS-C M-C1-1 realisation of the</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> // DG-10 runtime stage RS-3 (Perspective Execution; owner WS-C-1 per the</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> // DG-10 Runtime Mapping), under AUTHORITY-ECOS-F-15-WS-C-COMMISSION-01 and</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> // its Addendum-01 (milestone acceptance gates) / Addendum-02 (verification</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> // test matrix).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> //</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> // M-C1-1 scope: Perspective Runtime · Perspective Loading · Perspective</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> // Invocation · Perspective Resolution (WS-C Commission §6). The runtime is</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> // the first execution-time interpretive surface of the Understanding Layer:</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> // it loads and resolves FA-PERSPECTIVE records from the certified store and</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> // executes them as bounded interpretive capability — Perspective = Why</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> // (DG-06 DP-P1).</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> //</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> // Discipline (binding throughout):</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> //</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> //	Doctrine is fixed: DG-06 (PC-1..PC-3, DP-P1..DP-P10), DG-08 (Provider</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> //	  Identity is provenance, never authority), DG-09 (the runtime consumes</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> //	  visibility, never determines it), DG-10 (RS-3 ownership). No closed DG</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> //	  determination is reopened.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> //	No new contract classes (register revision 18 standing rule): the</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> //	  runtime consumes existing FA-PERSPECTIVE records exclusively. It</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> //	  performs no store writes — the execution outcome is a condition, never</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> //	  a record; nothing is persisted, cached or carried beyond the call.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> //	Typed failures only (WP-02 §5): every refusal is an ET-1 structural</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> //	  error; record absence is the provider&#39;s ET-2 explicit degradation,</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> //	  surfaced unchanged (RAT-C1-F1 typed-refusal posture). No untyped error</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> //	  crosses the runtime boundary.</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> //	Explicit None is a first-class posture (DG-06 DP-P9, ADR-0123 D-6): a</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> //	  nil reference resolves as explicit None — nothing is fabricated</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> //	  (RAT-C1-D1).</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> //	PC-2 boundary: the runtime structurally exposes no confidence-mutation,</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> //	  visibility, knowledge-creation or governance surface, and refuses any</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> //	  perspective configuration carrying such directives (RAT-C1-F2..F5).</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> //	Replay support (PC-3, M-C1-1 gate): every execution derives a replay pin</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> //	  reconstructable from the persisted FA-PERSPECTIVE record alone; the</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> //	  invocation surface is deterministic — identical inputs yield an</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> //	  identical execution digest.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> package perspective</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> import (</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 	&quot;strings&quot;</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 	gen &quot;github.com/chorais/lattice/internal/contract/gen&quot;</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 	&quot;github.com/chorais/lattice/internal/store&quot;</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 	&quot;gopkg.in/yaml.v3&quot;</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> )</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> // ClassPerspective is the FA-PERSPECTIVE contract class (fa-knowledge.yaml;</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> // ADR-0121 Perspectives and Lenses).</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> const ClassPerspective = &quot;FA-PERSPECTIVE&quot;</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> // Lifecycle states of the FA-PERSPECTIVE six-state lifecycle (ADR-0121 D-7</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> // pos 1, E-ENUM-MEMBERSHIP). Transitions are governance acts (D-9).</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> const (</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 	LifecycleDraft      = &quot;Draft&quot;</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> 	LifecycleReview     = &quot;Review&quot;</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> 	LifecycleApproved   = &quot;Approved&quot;</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 	LifecycleActive     = &quot;Active&quot;</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> 	LifecycleSuperseded = &quot;Superseded&quot;</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> 	LifecycleArchived   = &quot;Archived&quot;</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> )</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> // lifecycleStates is the closed lifecycle set (ADR-0121 D-7 pos 1).</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> var lifecycleStates = map[string]bool{</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 	LifecycleDraft:      true,</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> 	LifecycleReview:     true,</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 	LifecycleApproved:   true,</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 	LifecycleActive:     true,</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 	LifecycleSuperseded: true,</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 	LifecycleArchived:   true,</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> }</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> // envelopeDocument is the canonical record envelope (revision / type /</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> // object) shared by every contract family&#39;s certified carrier.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> type envelopeDocument struct {</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 	Revision int             `yaml:&quot;revision&quot;`</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 	Type     string          `yaml:&quot;type&quot;`</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 	Object   gen.Perspective `yaml:&quot;object&quot;`</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> }</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> // Loaded is a conformant FA-PERSPECTIVE record lifted from the certified</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> // store. The record is consumed read-only; Loaded derives nothing and</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> // carries no authority — a perspective is provenance and posture, never</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> // governance (DG-06 DP-P10; DG-08 DP-ID-C).</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> type Loaded struct {</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 	// Record is the decoded contract object exactly as persisted.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> 	Record gen.Perspective</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> 	// Reference is the typed record reference back to the persisted record</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 	// (locator-free; INV-8-20).</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 	Reference gen.RecordReference</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 	// Revision is the envelope revision of the loaded document.</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 	Revision int</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> }</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> // Executable reports whether the loaded perspective is in an executable</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> // lifecycle state. Only Lifecycle Active executes: Draft/Review/Approved are</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> // pre-governance states (transitions are governance acts, ADR-0121 D-9) and</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> // Superseded/Archived are retired — versions are immutable once superseded</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> // and are retained for replay and audit (INV-3), which is exactly the</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> // historical-replay posture RAT-C1-D5 exercises. Executing a perspective</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> // outside its governance-released state would bypass D-9 governance and is</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> // refused typed.</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> func (l *Loaded) Executable() error {</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 	if l.Record.Lifecycle != LifecycleActive {</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> 		return store.ET1(&quot;invoke&quot;, &quot;E-ENUM-MEMBERSHIP&quot;, &quot;Lifecycle&quot;,</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> 			&quot;perspective &quot;+l.Record.Id+&quot;@&quot;+l.Record.Version+&quot; is in lifecycle state &quot;+</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> 				l.Record.Lifecycle+&quot;; only an Active (governance-released, ADR-0121 D-9) &quot;+</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 				&quot;perspective is executable — non-Active states are refused, never coerced&quot;)</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> 	}</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> 	return nil</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> }</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> // Validate reports the first structural defect of a decoded perspective</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> // against its contract surface (fa-knowledge.yaml FA-PERSPECTIVE): declared</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> // identity (DP-ID-A), version as part of identification in use (ADR-0121</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> // D-2 pos 2), non-empty purpose, non-empty Configuration / Governance Rules</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> // / Scope mappings (exactly-one required fields), lifecycle closed-set</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> // membership (E-ENUM-MEMBERSHIP), and the INV-1 epistemic-property floor</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> // (perspectives never carry Fact Status or knowledge-state). Lineage and</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> // Metadata may be empty (contract: mapping; may be empty).</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> func Validate(p gen.Perspective) error {</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 	if !trimNonEmpty(p.Id) {</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 		return store.ET1(&quot;validate&quot;, &quot;&quot;, &quot;Id&quot;, &quot;perspective identity must be non-empty (DG-08 DP-ID-A)&quot;)</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 	}</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 	if !trimNonEmpty(p.Version) {</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 		return store.ET1(&quot;validate&quot;, &quot;&quot;, &quot;Version&quot;, &quot;perspective version must be non-empty; identity carries the version as part of its identification in use (ADR-0121 D-2 pos 2)&quot;)</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 	}</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 	if !trimNonEmpty(p.Purpose) {</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 		return store.ET1(&quot;validate&quot;, &quot;&quot;, &quot;Purpose&quot;, &quot;perspective purpose must be non-empty (ADR-0121 D-2 pos 5: why the perspective exists)&quot;)</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 	}</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 	if len(p.Configuration) == 0 {</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 		return store.ET1(&quot;validate&quot;, &quot;&quot;, &quot;Configuration&quot;, &quot;perspective configuration must be a non-empty mapping (fa-knowledge.yaml FA-PERSPECTIVE Configuration)&quot;)</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	}</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 	if len(p.GovernanceRules) == 0 {</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 		return store.ET1(&quot;validate&quot;, &quot;&quot;, &quot;Governance Rules&quot;, &quot;perspective governance rules must be a non-empty mapping (fa-knowledge.yaml FA-PERSPECTIVE Governance Rules)&quot;)</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 	}</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 	if len(p.Scope) == 0 {</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 		return store.ET1(&quot;validate&quot;, &quot;&quot;, &quot;Scope&quot;, &quot;perspective scope must be a non-empty mapping (fa-knowledge.yaml FA-PERSPECTIVE Scope)&quot;)</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 	}</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 	if !lifecycleStates[p.Lifecycle] {</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 		return store.ET1(&quot;validate&quot;, &quot;E-ENUM-MEMBERSHIP&quot;, &quot;Lifecycle&quot;, &quot;perspective lifecycle must be a member of the closed six-state set (ADR-0121 D-7 pos 1): &quot;+p.Lifecycle)</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 	}</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 	if violation, token, ok := scanReservedDirectivesExempt(p.Configuration, mc13ProfileExemption); ok {</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 		return store.ET1(&quot;validate&quot;, &quot;PC-2&quot;, violation,</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 			&quot;perspective carries the prohibited directive surface &quot;+violation+</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 				&quot; (matched PC-2 reserved token &quot;+token+&quot;): perspectives may never mutate &quot;+</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 				&quot;knowledge or canonical confidence, override visibility or governance, or &quot;+</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 				&quot;create assertions (DG-06 PC-2 / DP-P3); the M-C1-3 Perspective Confidence &quot;+</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 				&quot;Profile carriage is the sole Authority-authorised weighting surface, and &quot;+</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 				&quot;epistemic carriage is refused by INV-1&quot;)</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 	}</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 	if violation, token, ok := scanReservedDirectives(p.GovernanceRules); ok {</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> 		return store.ET1(&quot;validate&quot;, &quot;PC-2&quot;, violation,</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 			&quot;perspective carries the prohibited directive surface &quot;+violation+</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 				&quot; (matched PC-2 reserved token &quot;+token+&quot;) in Governance Rules: perspectives &quot;+</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 				&quot;may never mutate knowledge or canonical confidence, override visibility or &quot;+</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 				&quot;governance, or create assertions (DG-06 PC-2 / DP-P3), and a confidence &quot;+</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 				&quot;surface in Governance Rules is confidence governance (ADDENDUM-04 §2); &quot;+</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 				&quot;epistemic carriage is refused by INV-1&quot;)</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 	}</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 	return nil</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> }</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> </span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> // Load retrieves and decodes a persisted FA-PERSPECTIVE record. Absence is</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> // the provider&#39;s ET-2 explicit degradation, surfaced unchanged (RAT-C1-F1:</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> // a missing perspective is a typed refusal, never a default or a</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> // substitution); a stored document that no longer validates is ET-1 from</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> // the provider&#39;s retrieval revalidation; a document that validates but</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> // decodes against the wrong envelope type is ET-1 (DecodeEnvelope).</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> func Load(provider store.Store, id string) (*Loaded, error) {</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 	if provider == nil {</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> 		return nil, store.ET1(&quot;load&quot;, &quot;&quot;, &quot;&quot;, &quot;load requires a store provider&quot;)</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 	}</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 	if !trimNonEmpty(id) {</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 		return nil, store.ET1(&quot;load&quot;, &quot;&quot;, &quot;Id&quot;, &quot;perspective identity is declared by the caller and must be non-empty (DG-08 DP-ID-A)&quot;)</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 	}</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 	data, err := provider.Retrieve(store.RecordRef{Class: ClassPerspective, ID: id})</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 	if err != nil {</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 		return nil, err</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 	}</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 	return decode(data)</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> }</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> </span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> // Resolve resolves a carried perspective reference against the certified</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> // store. A nil reference is the explicit-None posture (DG-06 DP-P9; ADR-0123</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> // D-6): it resolves to nil, nil — absence is handled honestly, nothing is</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> // fabricated (RAT-C1-D1). A non-nil reference must be boundary-preserving</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> // before it may resolve: typed (target class FA-PERSPECTIVE), non-empty</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> // identifier (DG-08 DP-ID-A) and locator-free (INV-8-20 — locator-bearing</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> // linkage never resolves). Resolution confers no authority: a designation is</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> // a name that references the record, never grants it standing (ADR-0152</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> // posture; DG-06 DP-P10).</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> func Resolve(provider store.Store, ref *gen.RecordReference) (*Loaded, error) {</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 	if ref == nil {</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 		return nil, nil</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> 	}</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 	if ref.TargetClass != ClassPerspective {</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 		return nil, store.ET1(&quot;resolve&quot;, &quot;&quot;, &quot;TargetClass&quot;, &quot;perspective reference target class must be &quot;+ClassPerspective+&quot;: &quot;+ref.TargetClass)</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 	}</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> 	if !trimNonEmpty(ref.Identifier) {</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> 		return nil, store.ET1(&quot;resolve&quot;, &quot;&quot;, &quot;Identifier&quot;, &quot;perspective reference identifier must be non-empty (DG-08 DP-ID-A)&quot;)</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 	}</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 	if ref.Locator != nil {</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 		return nil, store.ET1(&quot;resolve&quot;, &quot;INV-8-20&quot;, &quot;Locator&quot;, &quot;perspective reference carries a persisted locator; locator-bearing linkage never resolves&quot;)</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 	}</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> 	return Load(provider, ref.Identifier)</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> }</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> // decode decodes and validates a persisted perspective envelope.</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> func decode(data []byte) (*Loaded, error) {</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	var env envelopeDocument</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 	if err := yaml.Unmarshal(data, &amp;env); err != nil {</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 		return nil, store.ET1(&quot;decode&quot;, &quot;&quot;, &quot;&quot;, &quot;stored record is not decodable: &quot;+err.Error())</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 	}</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 	if env.Type != ClassPerspective {</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> 		return nil, store.ET1(&quot;decode&quot;, &quot;&quot;, &quot;type&quot;, &quot;stored record is not a Perspective: &quot;+env.Type)</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 	}</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 	if err := Validate(env.Object); err != nil {</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 		return nil, err</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 	}</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 	return &amp;Loaded{</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 		Record: env.Object,</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 		Reference: gen.RecordReference{</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> 			TargetClass: ClassPerspective,</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> 			Identifier:  env.Object.Id,</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 		},</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 		Revision: env.Revision,</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 	}, nil</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> }</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> </span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> // trimNonEmpty reports whether s carries a non-blank value.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> func trimNonEmpty(s string) bool {</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> 	return strings.TrimSpace(s) != &quot;&quot;</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> }</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-41a3b8ece638ef5c755f.html#L1">lattice/internal/perspective/runtime.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-41a3b8ece638ef5c755f&quot;,
+  &quot;title&quot;: &quot;runtime.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-41a3b8ece638ef5c755f&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-41a3b8ece638ef5c755f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-41a3b8ece638ef5c755f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

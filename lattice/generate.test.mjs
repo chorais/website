@@ -43,9 +43,9 @@ test('V1 projection preserves source state, gaps, claim provenance and determini
   validateGraph(graph, schema);
   const files = render(graph);
   const results = validateRendered(graph, files);
-  assert.deepEqual(results.map(r => r.id), Array.from({length: 15}, (_, i) => `AT-${String(i + 1).padStart(2, '0')}`));
-  assert.equal(graph.nodes.filter(n => n.type === 'Concept').length, 38);
-  assert.equal(graph.relationships.length, 9);
+  assert.deepEqual(results.map(r => r.id), Array.from({length: 16}, (_, i) => `AT-${String(i + 1).padStart(2, '0')}`));
+  assert.equal(graph.nodes.filter(n => n.type === 'Concept').length, 58);
+  assert.equal(graph.relationships.length, 14);
   assert.ok(graph.graph_health.orphan_nodes.length > 0);
   const signal = graph.pages.find(p => p.path === 'concepts/signal.html');
   assert.equal(signal.metadata.status, 'Draft');
@@ -55,6 +55,12 @@ test('V1 projection preserves source state, gaps, claim provenance and determini
   const ten = graph.pages.find(p => p.path === 'concepts/tension.html');
   assert.equal(ten.metadata.status, 'WorkingPosition');
   assert.equal(ten.metadata.lifecycle_state, 'Closed');
+  const tenR2 = graph.interviews.find(i => i.id === 'TENR2');
+  assert.equal(tenR2.status, 'WorkingPosition');
+  assert.equal(tenR2.lifecycle, 'Closed');
+  assert.ok(ten.sections.some(s => s.title === 'Reopened interview — Draft umbrella working position (TEN R2)'),
+    'tension page carries the TEN R2 Draft umbrella section');
+  assert.ok(graph.pages.some(p => p.path === 'interviews/tenr2.html'), 'TEN R2 interview page rendered');
   assert.equal(graph.interviews.find(i => i.id === 'AUTH').lifecycle, 'Held');
   const sigGaps = graph.gaps.filter(g => g.ref.line && graph.sources.find(s => s.id === g.source_id)?.path.endsWith('sig-01/gap-register.md'));
   for (let i = 1; i <= 16; i++) assert.ok(sigGaps.some(g => g.text.startsWith(`| G-${String(i).padStart(2, '0')} |`)));
@@ -73,6 +79,54 @@ test('V1 projection preserves source state, gaps, claim provenance and determini
   const authGaps = graph.gaps.filter(g => g.source_id === authHold.id);
   for (const text of ['- Reviewer appointments.', '- Semantic approval authority.', '- Corpus-wide semantic ownership mapping.']) {
     assert.ok(authGaps.some(g => g.text === text));
+  }
+  const cemSource = graph.sources.find(s => s.path.endsWith('ECOS-F-15/LRV/LRV-CEM-all.md'));
+  const cvSource = graph.sources.find(s => s.path.endsWith('ECOS-F-15/LRV/LRV-S12-CV-all.md'));
+  assert.ok(cemSource && cvSource);
+  // Markdown evidence pages render a preview by default plus the verbatim raw view;
+  // non-markdown sources keep the raw source-lines view only.
+  const cemEvidenceHTML = files.get(`evidence/${cemSource.id}.html`);
+  assert.ok(cemEvidenceHTML.includes('class="source-views" data-view="preview"'));
+  assert.ok(cemEvidenceHTML.includes('class="md-preview"'));
+  assert.ok(cemEvidenceHTML.includes('<pre class="source-lines">'));
+  const nonMd = graph.sources.find(s => !s.path.endsWith('.md'));
+  assert.ok(nonMd);
+  const nonMdHTML = files.get(`evidence/${nonMd.id}.html`);
+  assert.ok(!nonMdHTML.includes('source-views'));
+  assert.ok(nonMdHTML.includes('<pre class="source-lines">'));
+  // Full-document markdown previews must render structure, not literal syntax:
+  // headings by level, --- rules, blockquotes and ordered lists.
+  const topoSource = graph.sources.find(s => s.path.endsWith('ECOS-F-12-0-d2-topology-model-analysis.md'));
+  assert.ok(topoSource, 'topology model analysis source is acquired');
+  const topoHTML = files.get(`evidence/${topoSource.id}.html`);
+  assert.ok(topoHTML.includes('<hr>'));
+  assert.ok(topoHTML.includes('md-h2'));
+  assert.ok(topoHTML.includes('<blockquote>'));
+  assert.ok(topoHTML.includes('<ol class="md-list"'));
+  assert.ok(!topoHTML.includes('<p>---</p>'));
+  assert.equal(graph.capability_coverage.status, 'Draft');
+  assert.equal(graph.capability_coverage.classified, 37);
+  assert.deepEqual(graph.capability_coverage.totals, {FULLY: 27, PARTIALLY: 10, INSUFFICIENTLY: 0, FUTURE: 0});
+  assert.deepEqual(graph.capability_coverage.strength_distribution, {'E5': 26, 'E4': 3, 'E3': 8, 'E1/E2': 0});
+  assert.equal(graph.capability_coverage.tables.ledger_section_a.rows.length, 18);
+  assert.equal(graph.capability_coverage.tables.ledger_section_b.rows.length, 19);
+  assert.equal(graph.capability_coverage.tables.lineage_section_a.rows.length, 18);
+  assert.equal(graph.capability_coverage.tables.lineage_section_b.rows.length, 19);
+  assert.equal(graph.capability_coverage.tables.canonical_corpus_coverage.rows.length, 12);
+  const coveragePage = graph.pages.find(p => p.path === 'reference/capability-coverage.html');
+  assert.equal(coveragePage.metadata.page_type, 'review');
+  assert.equal(coveragePage.metadata.status, 'Draft');
+  const allClaims = coveragePage.sections.flatMap(s => s.claims);
+  // Matrix rows are carried as one grouped claim per table (rendered as a markdown
+  // table), not one claim per row; row-level coverage is asserted above via rows.length.
+  assert.equal(allClaims.filter(c => c.label.startsWith('CV-D1 — ') && c.label.includes(' rows (source lines ')).length, 2);
+  assert.equal(allClaims.filter(c => c.label.startsWith('CEM-D1 — ') && c.label.includes(' rows (source lines ')).length, 2);
+  for (const claim of allClaims) {
+    for (const ref of claim.sources) {
+      const source = ref.source_id === cemSource.id ? cemSource : cvSource;
+      const original = source.content.split('\n').slice(ref.line - 1, ref.end_line).join('\n');
+      assert.equal(JSON.stringify(original), JSON.stringify(claim.value), `Coverage claim not verbatim: ${claim.label}`);
+    }
   }
   const originalSources = graph.sources;
   graph.sources = originalSources.filter(s => !s.path.endsWith('design-concerns/lattice-theme.md'));

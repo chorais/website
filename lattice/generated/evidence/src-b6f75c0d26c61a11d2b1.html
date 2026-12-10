@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-13-1-d2-hardening-assessment.md — Draft.">
+<title>ECOS-F-13-1-d2-hardening-assessment.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-b6f75c0d26c61a11d2b1","title":"ECOS-F-13-1-d2-hardening-assessment.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-b6f75c0d26c61a11d2b1"],"source_passages":[{"source_id":"src-b6f75c0d26c61a11d2b1","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-b6f75c0d26c61a11d2b1","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-13-1-d2-hardening-assessment.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-1-REVIEW-01.. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>e967fbd5ff2858474845d449da1a3c78cb33ab902ce7bbf76fe32626336fc47e</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-13-1-d2-hardening-assessment</p><p class="md-heading md-h2">Hardening Assessment · ECOS-F:13:1</p><p>Tranche: ECOS-F:13 — Integration, Hardening and Certification</p><p>Commission: AUTHORITY-ECOS-F-13-1-COMMISSION-01</p><p>Status: <strong>REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-1-REVIEW-01.</strong></p><p>Scope per commission §9: operational robustness, failure posture, boundary</p><p>preservation, conformance durability, certification readiness. **No</p><p>implementation changes were made during assessment.** Lattice HEAD <code>56e0536</code></p><p>was executed read-only for verification only.</p><hr><p class="md-heading md-h2">1. Operational Robustness</p><table class="md-table"><thead><tr><th>Surface</th><th>Evidence</th><th>Robustness finding</th></tr></thead><tbody><tr><td>Store seam, 3 providers (fs / sqlite / postgres)</td><td>F:11 acceptance: 17 dark scenarios × 3 providers = 68/68 PASS; cross-provider equivalence PASS</td><td>Robust across provider variation; equivalence discipline established</td></tr><tr><td>Admission pipeline (Construct→Ingest→Validate→Arbitrate→Coerce)</td><td>Dark-corpus violation pairs (fixtures, 748 files) exercise refusal paths</td><td>Failure posture is refusal-first, conformant with REG-15 fail-closed admission (ADR-0147)</td></tr><tr><td>Restart chain</td><td><code>cmd/restartcheck</code> 18 phases; 28 chain functions; RC-11-1..RC-11-3 discharged in F:11; Regeneration Gate PASS (empty diff) on 2026-12-02</td><td>Whole-system regeneration is byte-stable; operational recovery from zero state is demonstrated</td></tr><tr><td>Behavioural corpus</td><td>Behavioural Corpus Gate PASS (empty diff, 0 orphans) on 2026-12-02</td><td>Regression stability of behaviour corpus is machine-verified</td></tr><tr><td>Test corpus</td><td><code>go test ./tests/ -count=1</code> → ok on 2026-12-02</td><td>Green at assessment time</td></tr></tbody></table><p class="md-heading md-h2">2. Failure Posture</p><ol class="md-list"><li><strong>Fail-closed is realised, not merely declared.</strong> Layer A admission</li></ol><p>   (<code>internal/authoritytrust</code>) refuses constructs crossing the authority</p><p>   boundary without recorded attribution; unadmitted constructs cannot reach</p><p>   visibility or discovery. This is the REG-15 (ADR-0147) and FP-2 (ADR-0148)</p><p>   posture realised in code.</p><ol class="md-list"><li><strong>Determined exclusions fail closed.</strong> PKG-9 (no federation), the</li></ol><p>   mesh-propagation ban in lifecycle admission, and the mesh-classified</p><p>   refusal in discovery tests mean each LD-2 exclusion (ADR-0150) fails</p><p>   closed when exercised.</p><ol class="md-list"><li><strong>Known failure-posture limitations carried from prior certification:</strong></li></ol><p>   FL-1..FL-5 (F:10 :10:V-01 — digest depth, M8-10 observation, harness,</p><p>   HN identification-only, DP-1) remain recorded limitations, not defects.</p><p>   They route into certification-estate assembly (d3), not remediation.</p><p class="md-heading md-h2">3. Boundary Preservation</p><table class="md-table"><thead><tr><th>Boundary</th><th>Preservation mechanism</th><th>Finding</th></tr></thead><tbody><tr><td>Authority boundary</td><td>Layer A admission gate; instrument-attribution-or-VOID posture (AD-12-5-R1) respected structurally</td><td>Preserved; no crossing construct exists</td></tr><tr><td>Trust boundary</td><td><code>internal/authoritytrust</code> never grants capability, federation or trust; Engram Boundary bans engram-keyed trust fields; trust-object mapping M-1..M-4 (ADR-0148) holds by construction</td><td>Preserved</td></tr><tr><td>Mesh seam (MF-1..MF-4, ADR-0149)</td><td>No authority boundary exists within the estate; mesh plane exercises no authority; mesh-classified content refused</td><td>Preserved vacuously and by negative guard</td></tr><tr><td>Registry authority posture (AD-12-4-R3, ADR-0147)</td><td>Register is Exercise Point; arbitration lives in the pipeline</td><td>Preserved</td></tr><tr><td>Addressability ≠ Authority (AA-1..AA-6, ADR-0146)</td><td>Designation resolution grants nothing</td><td>Preserved</td></tr></tbody></table><p class="md-heading md-h2">4. Conformance Durability</p><p>Durability = the property that conformance survives change. Findings:</p><ol class="md-list"><li><strong>Generator-canonical register</strong> (<code>contracts/register.yaml</code> Rev 14 +</li></ol><p>   registergen) means register drift is machine-detectable (Regeneration</p><p>   Gate). Durable.</p><ol class="md-list"><li><strong>Behavioural corpus gate</strong> means behavioural drift is machine-detectable.</li></ol><p>   Durable.</p><ol class="md-list"><li><strong>Dark-scenario corpus</strong> (17 scenarios × 3 providers) means failure-posture</li></ol><p>   drift is machine-detectable. Durable.</p><ol class="md-list"><li><strong>Post-F:12 doctrine conformance is not yet machine-guarded.</strong> The</li></ol><p>   discovery chain (ADR-0146 DM-1..DM-10), visibility-first sequencing, DM-9</p><p>   access-control alignment and REG-17 (ADR-0147) enumeration have no</p><p>   conformance verification artefact. Durable only after HR-3/HR-4/HR-6</p><p>   artefacts exist.</p><ol class="md-list"><li><strong>Structural absence is not yet observable</strong> (LD-3.1, ADR-0150). Absence of</li></ol><p>   collaboration/federation constructs is verified today by survey, not by a</p><p>   repeatable instrument. Durable only after HR-1.</p><p class="md-heading md-h2">5. Certification Readiness (hardening view)</p><p>The hardening layer required by EG-13-C (failure analysis, boundary analysis,</p><p>recovery analysis, operational review, per accepted implementation surface)</p><p>can be assembled from existing evidence for the certified store surface and</p><p>the admission/restart estate. It cannot yet be assembled for:</p><ul class="md-list"><li>the post-F:12 discovery doctrine surfaces (verification pending),</li><li>structural-absence observability (instrument pending),</li><li>the C-12 evidence-chain fidelity contract (specification pending).</li></ul><p>These are certification dependencies, recorded in d3 and routed in d4.</p><p class="md-heading md-h2">6. Hardening Requirements Register (HR-1..HR-8)</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Origin</th><th>Type</th><th>Route</th></tr></thead><tbody><tr><td>HR-1</td><td>Structural-absence observability demonstrations for collaboration, federation and crossing constructs (LD-3.1, ADR-0150; SP-4)</td><td>ADR-0150 LD-3.1; F:13 entry estate FE-2</td><td>Demonstration artefact + instrument</td><td>ECOS-F:13:2 or certification work unit</td></tr><tr><td>HR-2</td><td>Node-test and single-authority-domain demonstration artefact (DT-2/N-2, ADR-0145) — posture is vacuously satisfied but unrecorded</td><td>d1 §1.1 gap</td><td>Demonstration artefact</td><td>ECOS-F:13:2 or certification work unit</td></tr><tr><td>HR-3</td><td>Six-step discovery-chain conformance verification against ADR-0146 DM-1..DM-10, including visibility-first sequencing (VG-1..VG-5)</td><td>d1 §1.2 gap; F:12 explicit F:13 route</td><td>Verification exercise + conformance record</td><td>ECOS-F:13:2</td></tr><tr><td>HR-4</td><td>DM-9 access-control alignment verification (ADR-0146)</td><td>F:12 explicit F:13 route</td><td>Verification exercise</td><td>ECOS-F:13:2</td></tr><tr><td>HR-5</td><td>C-12 evidence-chain fidelity contract specification at realisation grade (LD-3.3, ADR-0150) — stimulus delivery (IA-06) ↔ evidence-derived maturity (IA-08)</td><td>C-12 reclassification (AD-12-8-R2); F:13 entry estate FE-2</td><td>Specification + conformance criterion</td><td>ECOS-F:13:2, then certification</td></tr><tr><td>HR-6</td><td>REG-17 scheme-enumeration conformance demonstration (ADR-0147)</td><td>d1 §1.3 gap</td><td>Verification exercise</td><td>ECOS-F:13:2 or certification work unit</td></tr><tr><td>HR-7</td><td>Convergence-ADR-level certification assembly: EG-13-A capability→ADR-0145..0150 coverage map, superseding tranche-level certification granularity</td><td>EG-13-A; opening act addendum</td><td>Certification artefact</td><td>F:13 certification work unit</td></tr><tr><td>HR-8</td><td>U-3 acceptance-model dependency reconciliation: F:13 certification must reconcile with the M8 acceptance model (F:10) and FL-1..FL-5 limitations</td><td>F:13 entry estate FE-2 (U-3)</td><td>Reconciliation record</td><td>F:13 certification work unit</td></tr></tbody></table><p class="md-heading md-h2">7. Hardening Posture Statement</p><p>The realised estate is operationally robust and boundary-preserving at</p><p>HEAD <code>56e0536</code>, with machine-guarded durability for the register, behaviour</p><p>and failure-posture estates. Hardening work remaining is concentrated in</p><p>four areas: observability of determined absence, post-F:12 discovery-doctrine</p><p>verification, the C-12 fidelity contract, and convergence-grade certification</p><p>assembly. No hardening finding requires reopening architecture; every HR item</p><p>is executable within the F:12 Determines / F:13 Conforms discipline.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-13-1-d2-hardening-assessment</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> ## Hardening Assessment · ECOS-F:13:1</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Tranche: ECOS-F:13 — Integration, Hardening and Certification</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Commission: AUTHORITY-ECOS-F-13-1-COMMISSION-01</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Status: **REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-1-REVIEW-01.**</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> Scope per commission §9: operational robustness, failure posture, boundary</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> preservation, conformance durability, certification readiness. **No</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> implementation changes were made during assessment.** Lattice HEAD `56e0536`</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> was executed read-only for verification only.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> ---</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ## 1. Operational Robustness</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> | Surface | Evidence | Robustness finding |</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> |---|---|---|</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | Store seam, 3 providers (fs / sqlite / postgres) | F:11 acceptance: 17 dark scenarios × 3 providers = 68/68 PASS; cross-provider equivalence PASS | Robust across provider variation; equivalence discipline established |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | Admission pipeline (Construct→Ingest→Validate→Arbitrate→Coerce) | Dark-corpus violation pairs (fixtures, 748 files) exercise refusal paths | Failure posture is refusal-first, conformant with REG-15 fail-closed admission (ADR-0147) |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | Restart chain | `cmd/restartcheck` 18 phases; 28 chain functions; RC-11-1..RC-11-3 discharged in F:11; Regeneration Gate PASS (empty diff) on 2026-12-02 | Whole-system regeneration is byte-stable; operational recovery from zero state is demonstrated |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | Behavioural corpus | Behavioural Corpus Gate PASS (empty diff, 0 orphans) on 2026-12-02 | Regression stability of behaviour corpus is machine-verified |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | Test corpus | `go test ./tests/ -count=1` → ok on 2026-12-02 | Green at assessment time |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ## 2. Failure Posture</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 1. **Fail-closed is realised, not merely declared.** Layer A admission</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>    (`internal/authoritytrust`) refuses constructs crossing the authority</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>    boundary without recorded attribution; unadmitted constructs cannot reach</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>    visibility or discovery. This is the REG-15 (ADR-0147) and FP-2 (ADR-0148)</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    posture realised in code.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 2. **Determined exclusions fail closed.** PKG-9 (no federation), the</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>    mesh-propagation ban in lifecycle admission, and the mesh-classified</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    refusal in discovery tests mean each LD-2 exclusion (ADR-0150) fails</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    closed when exercised.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 3. **Known failure-posture limitations carried from prior certification:**</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    FL-1..FL-5 (F:10 :10:V-01 — digest depth, M8-10 observation, harness,</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>    HN identification-only, DP-1) remain recorded limitations, not defects.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>    They route into certification-estate assembly (d3), not remediation.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ## 3. Boundary Preservation</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> | Boundary | Preservation mechanism | Finding |</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> |---|---|---|</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | Authority boundary | Layer A admission gate; instrument-attribution-or-VOID posture (AD-12-5-R1) respected structurally | Preserved; no crossing construct exists |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | Trust boundary | `internal/authoritytrust` never grants capability, federation or trust; Engram Boundary bans engram-keyed trust fields; trust-object mapping M-1..M-4 (ADR-0148) holds by construction | Preserved |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | Mesh seam (MF-1..MF-4, ADR-0149) | No authority boundary exists within the estate; mesh plane exercises no authority; mesh-classified content refused | Preserved vacuously and by negative guard |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | Registry authority posture (AD-12-4-R3, ADR-0147) | Register is Exercise Point; arbitration lives in the pipeline | Preserved |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | Addressability ≠ Authority (AA-1..AA-6, ADR-0146) | Designation resolution grants nothing | Preserved |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ## 4. Conformance Durability</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> Durability = the property that conformance survives change. Findings:</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 1. **Generator-canonical register** (`contracts/register.yaml` Rev 14 +</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>    registergen) means register drift is machine-detectable (Regeneration</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>    Gate). Durable.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 2. **Behavioural corpus gate** means behavioural drift is machine-detectable.</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>    Durable.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 3. **Dark-scenario corpus** (17 scenarios × 3 providers) means failure-posture</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>    drift is machine-detectable. Durable.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 4. **Post-F:12 doctrine conformance is not yet machine-guarded.** The</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>    discovery chain (ADR-0146 DM-1..DM-10), visibility-first sequencing, DM-9</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>    access-control alignment and REG-17 (ADR-0147) enumeration have no</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>    conformance verification artefact. Durable only after HR-3/HR-4/HR-6</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>    artefacts exist.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 5. **Structural absence is not yet observable** (LD-3.1, ADR-0150). Absence of</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>    collaboration/federation constructs is verified today by survey, not by a</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>    repeatable instrument. Durable only after HR-1.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ## 5. Certification Readiness (hardening view)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> The hardening layer required by EG-13-C (failure analysis, boundary analysis,</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> recovery analysis, operational review, per accepted implementation surface)</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> can be assembled from existing evidence for the certified store surface and</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> the admission/restart estate. It cannot yet be assembled for:</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> - the post-F:12 discovery doctrine surfaces (verification pending),</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> - structural-absence observability (instrument pending),</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> - the C-12 evidence-chain fidelity contract (specification pending).</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> These are certification dependencies, recorded in d3 and routed in d4.</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> ## 6. Hardening Requirements Register (HR-1..HR-8)</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> </span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | ID | Requirement | Origin | Type | Route |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> |---|---|---|---|---|</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | HR-1 | Structural-absence observability demonstrations for collaboration, federation and crossing constructs (LD-3.1, ADR-0150; SP-4) | ADR-0150 LD-3.1; F:13 entry estate FE-2 | Demonstration artefact + instrument | ECOS-F:13:2 or certification work unit |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | HR-2 | Node-test and single-authority-domain demonstration artefact (DT-2/N-2, ADR-0145) — posture is vacuously satisfied but unrecorded | d1 §1.1 gap | Demonstration artefact | ECOS-F:13:2 or certification work unit |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> | HR-3 | Six-step discovery-chain conformance verification against ADR-0146 DM-1..DM-10, including visibility-first sequencing (VG-1..VG-5) | d1 §1.2 gap; F:12 explicit F:13 route | Verification exercise + conformance record | ECOS-F:13:2 |</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> | HR-4 | DM-9 access-control alignment verification (ADR-0146) | F:12 explicit F:13 route | Verification exercise | ECOS-F:13:2 |</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> | HR-5 | C-12 evidence-chain fidelity contract specification at realisation grade (LD-3.3, ADR-0150) — stimulus delivery (IA-06) ↔ evidence-derived maturity (IA-08) | C-12 reclassification (AD-12-8-R2); F:13 entry estate FE-2 | Specification + conformance criterion | ECOS-F:13:2, then certification |</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> | HR-6 | REG-17 scheme-enumeration conformance demonstration (ADR-0147) | d1 §1.3 gap | Verification exercise | ECOS-F:13:2 or certification work unit |</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> | HR-7 | Convergence-ADR-level certification assembly: EG-13-A capability→ADR-0145..0150 coverage map, superseding tranche-level certification granularity | EG-13-A; opening act addendum | Certification artefact | F:13 certification work unit |</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | HR-8 | U-3 acceptance-model dependency reconciliation: F:13 certification must reconcile with the M8 acceptance model (F:10) and FL-1..FL-5 limitations | F:13 entry estate FE-2 (U-3) | Reconciliation record | F:13 certification work unit |</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> ## 7. Hardening Posture Statement</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> The realised estate is operationally robust and boundary-preserving at</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> HEAD `56e0536`, with machine-guarded durability for the register, behaviour</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> and failure-posture estates. Hardening work remaining is concentrated in</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> four areas: observability of determined absence, post-F:12 discovery-doctrine</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> verification, the C-12 fidelity contract, and convergence-grade certification</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> assembly. No hardening finding requires reopening architecture; every HR item</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> is executable within the F:12 Determines / F:13 Conforms discipline.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-b6f75c0d26c61a11d2b1.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/ECOS-F-13-1-d2-hardening-assessment.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-b6f75c0d26c61a11d2b1&quot;,
+  &quot;title&quot;: &quot;ECOS-F-13-1-d2-hardening-assessment.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-b6f75c0d26c61a11d2b1&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b6f75c0d26c61a11d2b1&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b6f75c0d26c61a11d2b1&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

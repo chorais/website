@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Confidence in Lattice is two things at once: a number that scales belief, and a family that classifies it. How the fifty families, evidence basis and knowledge status work together as inputs to understanding.">
+<title>Confidence families · Lattice deep dives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.2">
+        <line x1="420" y1="110" x2="620" y2="180"/>
+        <line x1="620" y1="180" x2="830" y2="100"/>
+        <line x1="830" y1="100" x2="1000" y2="230"/>
+      </g>
+      <g stroke="#8B7DFF" stroke-width="1" opacity="0.28">
+        <line x1="620" y1="180" x2="1000" y2="230"/>
+        <line x1="620" y1="180" x2="480" y2="250"/>
+      </g>
+      <circle cx="700" cy="160" r="115" fill="#8B7DFF" opacity="0.05"/>
+      <circle class="node" cx="420" cy="110" r="5" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="620" cy="180" r="7" fill="#8B7DFF"/>
+      <circle class="node node--fast" cx="830" cy="100" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1000" cy="230" r="6" fill="#F5C85A"/>
+      <circle class="node node--slow" cx="480" cy="250" r="5" fill="#DCE8F0"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Deep dive · the understanding engine</p>
+      <h1>Confidence families</h1>
+      <p class="sub">Confidence in Lattice is two things at once: a number that scales belief, and a family that says what kind of belief it is. This page is about the second half, and why the two never merge.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>The <a href="understanding-engine.html">understanding engine guide</a> describes how Lattice reasons. This page zooms into one of its raw materials: confidence. Most systems reduce confidence to a single number, and most of the interesting questions then become impossible to answer. Lattice keeps confidence richer than that, on purpose.</p>
+
+      <h2>Confidence is more than a number</h2>
+      <p>Ask "how confident is the system?" and you are really asking two questions. How strongly is it held? And <em>what kind</em> of holding is it? A belief carried on direct measurement and a belief carried on family tradition can both be strong, but they are not the same kind of strong, and a system that averages them into one score has thrown away exactly the information that matters when the beliefs disagree.</p>
+      <p>In Lattice, these are two independent dimensions. The <strong>confidence value</strong> is a number between zero and one that scales how strongly something is held. The <strong>confidence family</strong> is a classification that says what kind of confidence it is. Neither is derived from the other, and neither is allowed to quietly become the other.</p>
+
+      <h2>A family for every way of knowing</h2>
+      <p>Confidence families are drawn from a closed registry of fifty named families, each ratified in advance. The registry spans the whole range of ways people and systems come to hold things true. Some examples, chosen to show the spread:</p>
+      <ul>
+        <li><strong>Observed</strong> and <strong>Measured</strong>: something seen or measured directly.</li>
+        <li><strong>Inferred</strong>, <strong>Modelled</strong> and <strong>Experimental</strong>: something worked out, simulated or tested rather than witnessed.</li>
+        <li><strong>Statistical</strong> and <strong>Scientific-Consensus</strong>: confidence carried by data or by the settled agreement of a field.</li>
+        <li><strong>Testimonial</strong>: someone told us, and we are recording how much weight that carries.</li>
+        <li><strong>Historical-Belief</strong> and <strong>Historical-Interpretation</strong>: confidence about what people at a time believed, or how their record should be read.</li>
+        <li><strong>Mythological</strong>, <strong>Theological</strong> and <strong>Scientific-Model</strong>: entire traditions of explanation, each treated as its own honest category rather than being flattened into "truth" or "error".</li>
+        <li><strong>Disputed</strong> and <strong>Contested</strong>: confidence that is itself the subject of live disagreement.</li>
+      </ul>
+      <p>The registry is closed for a reason. A family name that is not on the list is refused, never guessed at, never quietly folded into the nearest-sounding family. If a new way of knowing needs a home, the registry has to be formally extended, so the moment knowledge starts arriving through a channel nobody has classified, that fact is visible rather than smoothed away.</p>
+
+      <h2>Two dimensions that never merge</h2>
+      <p>Because family and value are independent, two assertions can carry the same number and remain utterly different claims about their own reliability. A Historical-Belief 0.95 and a Scientific-Model 0.95 are both strongly held, and they are not the same kind of holding, and Lattice never lets one blur into the other. No conversion, no weighting trick, no silent reconciliation: the distinction is preserved for as long as the assertions exist.</p>
+      <p>This is one of the design habits the <a href="why-not-an-llm.html">concepts page on language models</a> touches: a number squeezed through a sampler cannot carry this much structure, but a fabric built for understanding can.</p>
+
+      <h2>The full profile: four questions per perspective</h2>
+      <p>Family and value are still not the whole picture. Whenever a <a href="perspectives-and-lenses.html">perspective</a> holds an assertion, it holds it with a complete profile of exactly four dimensions, all mandatory:</p>
+      <ul>
+        <li><strong>Confidence value</strong>: how strongly, from zero to one.</li>
+        <li><strong>Confidence family</strong>: what kind of confidence this is.</li>
+        <li><strong>Evidence basis</strong>: what the confidence rests on.</li>
+        <li><strong>Knowledge status</strong>: where it sits between believed, observed, interpreted and known.</li>
+      </ul>
+      <p>The profile is a closed surface: an incomplete profile is refused rather than filled in by default, and a value outside its range is refused rather than nudged back inside. And the knowledge statuses stay distinct. Believed, observed, interpreted and known are different epistemic positions, never collapsed into a single scale, and never treated as a governance decision. They say what the understanding <em>is</em>, not what should happen to it.</p>
+
+      <h2>An example from the record: the Sun is Ra</h2>
+      <p>The clearest way to see why all of this structure exists is an example that appears in Lattice's own records. Consider the claim "the Sun is Ra", held under the ancient Egyptian perspective in the <a href="sun-scenario.html">Sun scenario</a>. In that record, the claim carries Historical-Belief confidence: it is confident about what a civilisation believed, with a testimonial evidence basis, a believed knowledge status, and strong posture from its own perspective. It has zero observational support, and it is still a perfectly valid, perfectly inspectable piece of the fabric.</p>
+      <p>Nothing about that profile collapses it into "the Sun is a star" held under modern astronomy. The two claims sit side by side, differently confident in different ways, their disagreement intact and visible. That is divergence without collapse, the outcome the Sun scenario was built to demonstrate, and the confidence model is what makes it possible.</p>
+
+      <h2>How confidence feeds understanding</h2>
+      <p>These profiles are not decoration; they are inputs. Every assertion in the fabric is conditioned by the perspective holding it, and when an <a href="understanding-engine.html">understanding event</a> runs, it consumes that perspective-conditioned estate: each candidate premise arrives with its value, its family, its evidence basis and its status, and the reasoning works over the whole shape rather than a flattened score.</p>
+      <p>The recorded scenario runs show the discipline from several angles:</p>
+      <ul>
+        <li>Understanding confidence can be honestly <strong>absent</strong> when the run has no basis for it. Absent is not zero; it is a disclosed gap, and it stays disclosed. The <a href="scenario-ex3-contradiction.html">contradiction scenario</a> is built around this.</li>
+        <li>A <strong>confidence recommendation</strong> produced during a run is advisory only. In the <a href="scenario-ex2-relationships.html">relationships scenario</a>, one recommendation travelled the whole recorded journey and never once became the confidence of record.</li>
+        <li>Because runs are replayed byte for byte, every confidence number quoted in the records reproduces exactly. The <a href="determinism-and-replay.html">determinism page</a> explains why that matters: a confidence that shifts between viewings cannot support an audit.</li>
+      </ul>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> confidence in Lattice always answers "how strongly" and "what kind" together, and the answer is never flattened into a single number.</p>
+      </div>
+
+      <nav class="pager" aria-label="Guide order">
+        <a href="understanding-engine.html">Previous: the understanding engine</a>
+        <a class="next" href="candidates-and-promotions.html">Next: candidates and promotions</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

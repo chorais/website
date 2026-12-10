@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Determinism and replay in Lattice: temperature zero, capture-and-pin, and recorded runs that reproduce byte for byte.">
+<title>Determinism and replay · Lattice concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="940" y1="120" x2="1100" y2="170"/>
+        <line x1="1100" y1="170" x2="1260" y2="120"/>
+        <line x1="1100" y1="170" x2="1140" y2="250"/>
+      </g>
+      <g stroke="#8B7DFF" stroke-width="1" opacity="0.3">
+        <line x1="940" y1="120" x2="1260" y2="120"/>
+        <line x1="1140" y1="250" x2="1260" y2="120"/>
+      </g>
+      <circle cx="1100" cy="170" r="120" fill="#55D8FF" opacity="0.05"/>
+      <circle class="node" cx="940" cy="120" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1100" cy="170" r="7" fill="#8B7DFF"/>
+      <circle class="node node--fast" cx="1260" cy="120" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1140" cy="250" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Deep dive · the understanding engine</p>
+      <h1>Determinism and replay</h1>
+      <p class="sub">The same inputs, the same journey, the same bytes out. How recorded runs earn the right to be trusted again.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>The <a href="understanding-engine.html">understanding engine guide</a> describes a journey of recorded stages. This page asks the question that makes those records worth anything: if you ran the same journey again, would you get the same answer? In Lattice the answer is not a hope or a slogan. It is a discipline with three parts, and each recorded run on this site has been through all of them.</p>
+
+      <h2>Part one: freeze the sampler</h2>
+      <p>When a live language model acts as the reasoning provider, the model's own randomness is switched off. The sampler runs at <strong>temperature zero</strong>: the setting that removes the model's habit of gambling between plausible continuations, so it always commits to its most likely one. This is the precondition for everything else. A model that rolls dice between runs cannot be replayed; a frozen one can be held to account.</p>
+      <p>Temperature zero is the discipline. It is not, by itself, the proof: even a frozen model lives behind a service that could change under you. That is what the second part is for.</p>
+
+      <h2>Part two: capture and pin</h2>
+      <p>Every live model call is <strong>single-shot and captured</strong>. The run makes exactly one request, and the raw transport, the prompt as sent and the model's document as received, is written verbatim into a write-once capture directory before anything else happens. The capture directory refuses to be reused: live evidence is written once, never overwritten, never quietly replaced.</p>
+      <p>From that moment, the captured document is pinned evidence. The runtime never re-asks the model and never reinterprets the raw bytes: only the typed, validated result inside the capture enters the reasoning journey, and anything outside that shape is structurally excluded rather than repaired. Replay never re-runs the model either. It re-executes everything around the captured answer, the <a href="understanding-engine.html">recorded stages</a> of the journey, using the pin as the fixed point.</p>
+
+      <h2>Part three: replay, byte for byte</h2>
+      <p>With the sampler frozen and the provider pinned, a recorded run can be replayed, and the claim is exact: <strong>same stages, same outputs, same bytes</strong>. Not approximately similar. Not statistically the same. Bit-identical.</p>
+      <p>The scenario pages show this claim under pressure. A companion probe offered the machinery two scores differing only in the seventh decimal place; both survived the full journey as distinct values and both reproduced bit-identically on replay. And a replay leg that includes the recorded request reproduces the prompt, and therefore the response, exactly at temperature zero. Replay is how every number quoted on the <a href="example-scenarios.html">example scenario pages</a> was checked: the journals were not trusted, they were re-derived.</p>
+
+      <h2>Why this matters more than it sounds</h2>
+      <p>Determinism is what turns a run into evidence. A result that shifts between viewings cannot support an audit, a governance decision, or a disagreement, because there is no stable thing to point at. A bit-identical replay can. It means the record of the run <em>is</em> the run: whoever inspects it later, on whatever day, sees exactly what the original execution saw, down to the last digit.</p>
+      <p>It also keeps the honesty honest. When the <a href="scenario-ex3-contradiction.html">contradiction scenario</a> recorded its confidence as absent rather than zero, replay guarantees that absence stays absent. When a <a href="lrv-golden-refusals.html">refusal</a> happened, replay proves the refusal was the machinery's judgement, not a transient network mood. The system's past behaviour becomes a fixed object that governance can examine.</p>
+
+      <h2>The honest boundary</h2>
+      <p>One distinction keeps this truthful. Replay proves that Lattice's machinery is deterministic and that each recorded run reproduces exactly. It does not claim that language models are, in general, predictable: a fresh, unpinned conversation with a model is still a conversation with a probability machine. That is precisely why the capture-and-pin posture exists, and why one further mechanism exists for the rare case when a frozen, deterministic path fails outright. That mechanism, a declared and recorded input nudge, is the subject of the <a href="input-perturbations.html">next page</a>.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> freeze the sampler, pin the capture, replay the bytes. A run that cannot be reproduced exactly is not evidence; one that can is.</p>
+      </div>
+
+      <nav class="pager" aria-label="Guide order">
+        <a href="understanding-engine.html">Previous: the understanding engine</a>
+        <a class="next" href="input-perturbations.html">Next: input perturbations</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

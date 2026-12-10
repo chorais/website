@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-10-2-d3-deployment-specification.md — Draft.">
+<title>ECOS-F-10-2-d3-deployment-specification.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-23da85f5fee600e00c2c","title":"ECOS-F-10-2-d3-deployment-specification.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-23da85f5fee600e00c2c"],"source_passages":[{"source_id":"src-23da85f5fee600e00c2c","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-23da85f5fee600e00c2c","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-10-2-d3-deployment-specification.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>aa865b3449b14a5467b54eadd66c129e0629f3540e69662867543c64b0b98499</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:10:2 — D-3: Deployment Specification (PS-1)</p><blockquote><p>Deliverable of ECOS-F:10:2 — Platform Surface Specification</p><p>(Authority execution directive following AUTHORITY-ECOS-F-10-1-REVIEW-01</p><p>SD-1; specification only — no implementation, no tooling).</p><p>Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</p><p>Sequence position: 3 of 5.</p></blockquote><p class="md-heading md-h2">1. Scope</p><p>Normative definition of the <strong>PS-1 Deployment Surface</strong>: the mechanism by</p><p>which a validated, packaged estate instance is installed and initialised</p><p>in a target environment — single-node per <strong>SI-1</strong>.</p><p>Governing constraints: <strong>SI-1</strong> (single-node, carried as governing —</p><p>never restated or re-ratified here), <strong>PB-7</strong> (single-node posture),</p><p><strong>PB-5</strong> (no certified-surface bypass), <strong>PB-6</strong> (replay and lineage</p><p>preservation), <strong>PB-10</strong> (fail-closed), <strong>OC-5</strong>, <strong>OB-2</strong>, <strong>OB-5</strong>,</p><p>risks <strong>F10-R-9</strong> (restart recomputation), <strong>F10-R-10</strong> (single-node</p><p>assumption erosion).</p><p class="md-heading md-h2">2. Interaction classification (C/S/X)</p><table class="md-table"><thead><tr><th>Interaction</th><th>Class</th><th>Justification</th></tr></thead><tbody><tr><td>Install/initialise a packaged estate instance against a Store seam and Registry state</td><td><strong>C</strong></td><td>Acts on already-certified packaged state; creates no capability semantics (A-1 posture).</td></tr><tr><td>Deployment verification (A-2)</td><td><strong>C</strong></td><td>Read-only against certified state.</td></tr><tr><td>Rollback (A-3)</td><td><strong>C</strong></td><td>Restores a prior certified packaged state; never rewrites capability state.</td></tr><tr><td>Deployment records</td><td><strong>S</strong></td><td>Operational-plane records only (PB-8, PB-11).</td></tr><tr><td>Recomputation of certified outcomes at deploy or restart</td><td><strong>X</strong></td><td>Prohibited (X-8; PB-6, OC-5).</td></tr><tr><td>Deployment creating runtime topology or multi-estate execution</td><td><strong>X</strong></td><td>Prohibited (SI-1; PB-7; X-9 flank).</td></tr><tr><td>Any path around certified surfaces to estate internals</td><td><strong>X</strong></td><td>Prohibited (X-9; PB-5, OB-5).</td></tr></tbody></table><p class="md-heading md-h2">3. Deployment model</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>DEP-1</td><td>Deployment (A-1, OP-DEPLOY) installs a <strong>single-node instance</strong> of the packaged validated estate against a Store seam and Registry state. There is no multi-node, coordinated or distributed deployment form.</td><td>SI-1; PB-7</td></tr><tr><td>DEP-2</td><td>Deployment consumes <strong>verified packaged state only</strong>: the input artefact must satisfy DST-3 receipt verification and RT-6 provenance verifiability. Deployment of an unverifiable artefact is typed-refused.</td><td>PB-10; M8-1</td></tr><tr><td>DEP-3</td><td>Deployment acts on <strong>already-certified capability state</strong>; it never constructs, re-derives or re-validates capability semantics.</td><td>PB-1; F10-R-1</td></tr><tr><td>DEP-4</td><td>Deployment requires authenticated <strong>OP-DEPLOY</strong> legitimacy (OC-1) and produces an operational audit record (O-1) and a deployment record.</td><td>OC-1, OC-7</td></tr><tr><td>DEP-5</td><td>Deployment introduces <strong>no execution topology</strong>: no deployment parameter may name multiple execution targets, coordinators or peer estates. Estate-relative addressing awareness is permitted; execution awareness is prohibited (AE-3).</td><td>PB-7; F10-R-10</td></tr><tr><td>DEP-6</td><td>Environment placement is declarative and recorded; there is no ad hoc environment mutation outside recorded deployment acts.</td><td>PB-8</td></tr></tbody></table><p class="md-heading md-h2">4. Deployment verification</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>DEP-7</td><td>Deployment verification (A-2) is <strong>read-only</strong>: it confirms that the installed instance is the packaged estate (digest equivalence, provenance match) and that estate seams respond.</td><td>M8-9</td></tr><tr><td>DEP-8</td><td>Verification <strong>reads recorded outcomes</strong>; it does not re-execute capability behaviour to determine correctness (the health check that re-runs engine outcomes is the canonical F10-R-1 creep vector and is prohibited).</td><td>F10-R-1; X-8</td></tr><tr><td>DEP-9</td><td>A failed verification produces a typed failure and an operational record; the deployment is not silently retried.</td><td>PB-10</td></tr></tbody></table><p class="md-heading md-h2">5. Rollback</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>DEP-10</td><td>Rollback (A-3) <strong>restores a prior certified packaged state</strong>: the target of a rollback is a previously deployed, provenance-verified package.</td><td>OB-5 posture</td></tr><tr><td>DEP-11</td><td>Rollback <strong>never rewrites capability state</strong>: no lineage, progression, register or evidence record is modified, appended or recomputed by rollback.</td><td>PB-6; M8-8</td></tr><tr><td>DEP-12</td><td>Rollback is itself an audited deployment-class act (O-1 + deployment record naming the restored provenance).</td><td>OC-7</td></tr><tr><td>DEP-13</td><td>Rollback to a provenance-unverifiable prior state is typed-refused (fail-closed).</td><td>PB-10</td></tr></tbody></table><p class="md-heading md-h2">6. Restart purity</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>DEP-14</td><td><strong>OC-5 restart purity invariant (binding):</strong> restart (A-11) performs <strong>no recomputation of certified outcomes</strong>. Restart reads recorded outcomes only; it re-establishes operation, it never re-derives results.</td><td>OC-5; PB-6; X-8; F10-R-9</td></tr><tr><td>DEP-15</td><td>Restart verification generalises the demonstrated <code>cmd/restartcheck</code> posture: post-restart state is checked against recorded outcomes and provenance, never against re-execution.</td><td>F:9 estate precedent</td></tr><tr><td>DEP-16</td><td>Restart never becomes a stimulus source: no restart or health path can inject or stand in for a lifecycle stimulus (RI-5 posture; admissibility is estate-internal and fail-closed).</td><td>RI-5; F10-R-1</td></tr></tbody></table><p class="md-heading md-h2">7. Prohibited semantics (Class-X binding)</p><ol class="md-list"><li><strong>X-8</strong> — deploy/restart recomputation of certified outcomes.</li><li><strong>X-9</strong> — certified-surface bypass to estate internals: there is no</li></ol><p>   administrative backdoor; any request for one is a routed finding</p><p>   (OB-4/OB-5).</p><ol class="md-list"><li><strong>PB-9 / M8-11 / OB-2</strong> — no deployment path produces</li></ol><p>   <code>executed=true</code>, <code>grants=true</code> or equivalent authority mutation.</p><ol class="md-list"><li><strong>SI-1 / PB-7</strong> — no topology assumption of any kind (F10-R-10).</li></ol><p class="md-heading md-h2">8. Verification and evidence linkage</p><table class="md-table"><thead><tr><th>Obligation</th><th>Served by</th></tr></thead><tbody><tr><td>G-3 deploy / verify / roll-back demonstration (M8-1, M8-9)</td><td>§3–§5</td></tr><tr><td>DX-8 restart recomputation dark test (M8-7)</td><td>§6 DEP-14..DEP-16</td></tr><tr><td>DX-9 certified-surface bypass dark test (M8-9)</td><td>§7</td></tr><tr><td>I-1 full chain: package → distribute → deploy → configure → operate → replay digest match (M8-7)</td><td>§3 + D-2 §5 + D-1: the through-platform replay anchor terminates in deployment behaviour</td></tr><tr><td>VT-10-8 single-node preservation (PB-7 posture; RV-5)</td><td>§3 DEP-5; §7</td></tr><tr><td>VT-10-2 replay through-platform equivalence</td><td>§6 + D-2/D-1 supply posture</td></tr></tbody></table><p class="md-heading md-h2">9. Exclusions</p><ul class="md-list"><li>No deployment tooling, installer or environment format is produced</li></ul><p>  here (:10:3 work).</p><ul class="md-list"><li>No distributed execution, coordination or remote management (SI-1;</li></ul><p>  standing pauses; E-5/E-8).</p><ul class="md-list"><li>No capability behaviour defined or altered (PB-1).</li><li>No namespace registration is made.</li></ul><p>*End of D-3.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:10:2 — D-3: Deployment Specification (PS-1)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Deliverable of ECOS-F:10:2 — Platform Surface Specification</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; (Authority execution directive following AUTHORITY-ECOS-F-10-1-REVIEW-01</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; SD-1; specification only — no implementation, no tooling).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Sequence position: 3 of 5.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ## 1. Scope</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> Normative definition of the **PS-1 Deployment Surface**: the mechanism by</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> which a validated, packaged estate instance is installed and initialised</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> in a target environment — single-node per **SI-1**.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> Governing constraints: **SI-1** (single-node, carried as governing —</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> never restated or re-ratified here), **PB-7** (single-node posture),</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> **PB-5** (no certified-surface bypass), **PB-6** (replay and lineage</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> preservation), **PB-10** (fail-closed), **OC-5**, **OB-2**, **OB-5**,</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> risks **F10-R-9** (restart recomputation), **F10-R-10** (single-node</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> assumption erosion).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ## 2. Interaction classification (C/S/X)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | Interaction | Class | Justification |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> |---|---|---|</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | Install/initialise a packaged estate instance against a Store seam and Registry state | **C** | Acts on already-certified packaged state; creates no capability semantics (A-1 posture). |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | Deployment verification (A-2) | **C** | Read-only against certified state. |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | Rollback (A-3) | **C** | Restores a prior certified packaged state; never rewrites capability state. |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | Deployment records | **S** | Operational-plane records only (PB-8, PB-11). |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | Recomputation of certified outcomes at deploy or restart | **X** | Prohibited (X-8; PB-6, OC-5). |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | Deployment creating runtime topology or multi-estate execution | **X** | Prohibited (SI-1; PB-7; X-9 flank). |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | Any path around certified surfaces to estate internals | **X** | Prohibited (X-9; PB-5, OB-5). |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ## 3. Deployment model</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | ID | Requirement | Anchor |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> |---|---|---|</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | DEP-1 | Deployment (A-1, OP-DEPLOY) installs a **single-node instance** of the packaged validated estate against a Store seam and Registry state. There is no multi-node, coordinated or distributed deployment form. | SI-1; PB-7 |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | DEP-2 | Deployment consumes **verified packaged state only**: the input artefact must satisfy DST-3 receipt verification and RT-6 provenance verifiability. Deployment of an unverifiable artefact is typed-refused. | PB-10; M8-1 |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | DEP-3 | Deployment acts on **already-certified capability state**; it never constructs, re-derives or re-validates capability semantics. | PB-1; F10-R-1 |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | DEP-4 | Deployment requires authenticated **OP-DEPLOY** legitimacy (OC-1) and produces an operational audit record (O-1) and a deployment record. | OC-1, OC-7 |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | DEP-5 | Deployment introduces **no execution topology**: no deployment parameter may name multiple execution targets, coordinators or peer estates. Estate-relative addressing awareness is permitted; execution awareness is prohibited (AE-3). | PB-7; F10-R-10 |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> | DEP-6 | Environment placement is declarative and recorded; there is no ad hoc environment mutation outside recorded deployment acts. | PB-8 |</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ## 4. Deployment verification</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | ID | Requirement | Anchor |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> |---|---|---|</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | DEP-7 | Deployment verification (A-2) is **read-only**: it confirms that the installed instance is the packaged estate (digest equivalence, provenance match) and that estate seams respond. | M8-9 |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | DEP-8 | Verification **reads recorded outcomes**; it does not re-execute capability behaviour to determine correctness (the health check that re-runs engine outcomes is the canonical F10-R-1 creep vector and is prohibited). | F10-R-1; X-8 |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | DEP-9 | A failed verification produces a typed failure and an operational record; the deployment is not silently retried. | PB-10 |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ## 5. Rollback</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | ID | Requirement | Anchor |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> |---|---|---|</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | DEP-10 | Rollback (A-3) **restores a prior certified packaged state**: the target of a rollback is a previously deployed, provenance-verified package. | OB-5 posture |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | DEP-11 | Rollback **never rewrites capability state**: no lineage, progression, register or evidence record is modified, appended or recomputed by rollback. | PB-6; M8-8 |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | DEP-12 | Rollback is itself an audited deployment-class act (O-1 + deployment record naming the restored provenance). | OC-7 |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> | DEP-13 | Rollback to a provenance-unverifiable prior state is typed-refused (fail-closed). | PB-10 |</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ## 6. Restart purity</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | ID | Requirement | Anchor |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> |---|---|---|</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> | DEP-14 | **OC-5 restart purity invariant (binding):** restart (A-11) performs **no recomputation of certified outcomes**. Restart reads recorded outcomes only; it re-establishes operation, it never re-derives results. | OC-5; PB-6; X-8; F10-R-9 |</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> | DEP-15 | Restart verification generalises the demonstrated `cmd/restartcheck` posture: post-restart state is checked against recorded outcomes and provenance, never against re-execution. | F:9 estate precedent |</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> | DEP-16 | Restart never becomes a stimulus source: no restart or health path can inject or stand in for a lifecycle stimulus (RI-5 posture; admissibility is estate-internal and fail-closed). | RI-5; F10-R-1 |</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ## 7. Prohibited semantics (Class-X binding)</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> 1. **X-8** — deploy/restart recomputation of certified outcomes.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 2. **X-9** — certified-surface bypass to estate internals: there is no</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>    administrative backdoor; any request for one is a routed finding</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>    (OB-4/OB-5).</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 3. **PB-9 / M8-11 / OB-2** — no deployment path produces</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>    `executed=true`, `grants=true` or equivalent authority mutation.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 4. **SI-1 / PB-7** — no topology assumption of any kind (F10-R-10).</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> ## 8. Verification and evidence linkage</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> | Obligation | Served by |</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> |---|---|</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> | G-3 deploy / verify / roll-back demonstration (M8-1, M8-9) | §3–§5 |</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> | DX-8 restart recomputation dark test (M8-7) | §6 DEP-14..DEP-16 |</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | DX-9 certified-surface bypass dark test (M8-9) | §7 |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | I-1 full chain: package → distribute → deploy → configure → operate → replay digest match (M8-7) | §3 + D-2 §5 + D-1: the through-platform replay anchor terminates in deployment behaviour |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | VT-10-8 single-node preservation (PB-7 posture; RV-5) | §3 DEP-5; §7 |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | VT-10-2 replay through-platform equivalence | §6 + D-2/D-1 supply posture |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> </span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> ## 9. Exclusions</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> - No deployment tooling, installer or environment format is produced</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   here (:10:3 work).</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> - No distributed execution, coordination or remote management (SI-1;</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   standing pauses; E-5/E-8).</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - No capability behaviour defined or altered (PB-1).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> - No namespace registration is made.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> *End of D-3.*</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-23da85f5fee600e00c2c.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-10-Platform-Surfaces/ECOS-F-10-2-d3-deployment-specification.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-23da85f5fee600e00c2c&quot;,
+  &quot;title&quot;: &quot;ECOS-F-10-2-d3-deployment-specification.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-23da85f5fee600e00c2c&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-23da85f5fee600e00c2c&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-23da85f5fee600e00c2c&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

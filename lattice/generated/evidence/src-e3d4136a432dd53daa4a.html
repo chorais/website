@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-10-2-d1-configuration-specification.md — Draft.">
+<title>ECOS-F-10-2-d1-configuration-specification.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-e3d4136a432dd53daa4a","title":"ECOS-F-10-2-d1-configuration-specification.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-e3d4136a432dd53daa4a"],"source_passages":[{"source_id":"src-e3d4136a432dd53daa4a","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-e3d4136a432dd53daa4a","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-10-2-d1-configuration-specification.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>0de0faeb53c1b8630e6dceb95990e89ffbf5c589bbc8fdaea6e4cb532914edcb</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:10:2 — D-1: Configuration Specification (PS-2)</p><blockquote><p>Deliverable of ECOS-F:10:2 — Platform Surface Specification</p><p>(Authority execution directive following AUTHORITY-ECOS-F-10-1-REVIEW-01</p><p>SD-1; specification only — no implementation, no tooling, no surface</p><p>realisation).</p><p>Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</p><p>Sequence position: 1 of 5 (PS-2 Configuration first, per directive).</p><p>Binding estate consumed: PS-1..PS-8; PB-1..PB-12 (cornerstones PB-2..PB-5);</p><p>C/S/X; X-1..X-9; F10-R-1..F10-R-10; M-8 (ratified); M8-1..M8-12;</p><p>operator model (OP-DEPLOY/OP-CONFIG/OP-OPS, A-1..A-14, OC-1..OC-7,</p><p>OB-1..OB-6); SI-1; REQ-9-05; REQ-9-08; RI-5 posture; the thirteen</p><p>standing pauses.</p></blockquote><p class="md-heading md-h2">1. Scope</p><p>This specification is the normative definition of the **PS-2</p><p>Configuration Surface**: the formal, declarative, auditable model by</p><p>which operational parameters are supplied to a deployed estate instance.</p><p>It specifies: the schema model, the validation model, the deny-by-default</p><p>behaviour, configuration provenance, and the prohibited configuration</p><p>semantics. It realises no behaviour; it binds future :10:3 implementation</p><p>and :10:4 verification.</p><p>Governing constraints: <strong>PB-8</strong> (configuration is not governance state),</p><p><strong>PB-10</strong> (fail-closed operations), <strong>PB-11</strong> (evidence-class</p><p>separation), <strong>PB-4</strong> (administrative access never invalidates</p><p>governance), <strong>OC-2</strong>, <strong>OC-7</strong>, <strong>OB-1</strong>..<strong>OB-6</strong>, risk <strong>F10-R-6</strong>.</p><p class="md-heading md-h2">2. Interaction classification (C/S/X)</p><table class="md-table"><thead><tr><th>Interaction</th><th>Class</th><th>Justification</th></tr></thead><tbody><tr><td>Supply of operational parameters (store seam location, registry state reference, operational paths) to estate instances</td><td><strong>S</strong></td><td>Supplies inputs; changes no capability semantics (PB-1, PB-8).</td></tr><tr><td>Read of schema/validation state by OP-CONFIG (A-5)</td><td><strong>C</strong></td><td>Read-only against the configuration plane.</td></tr><tr><td>Configuration keys altering admissibility, replay pinning, fail-closed posture, progression rules, or pause-gated territory</td><td><strong>X</strong></td><td>Prohibited by construction (X-2; PB-8, PB-10). A Class-X configuration element is a specification violation, never a design option.</td></tr></tbody></table><p>Every configuration element introduced at :10:3 shall be classifiable</p><p>into exactly one of these classes. Unclassified elements are</p><p>specification findings, never implementations.</p><p class="md-heading md-h2">3. Configuration element inventory (closed)</p><p>The configuration schema recognises <strong>exactly three key families</strong>:</p><table class="md-table"><thead><tr><th>Family</th><th>Example keys (illustrative, not exhaustive)</th><th>Class</th><th>Estate consumed</th></tr></thead><tbody><tr><td>CF-E — Estate seam endpoints</td><td>store location; registry state path; evidence-estate read path</td><td>S</td><td>all three estates</td></tr><tr><td>CF-O — Operational parameters</td><td>log output target; operational record directory; health-check interval</td><td>S</td><td>PS-7/PS-8 plane</td></tr><tr><td>CF-V — Schema-plane parameters</td><td>schema version identifier; validation strictness (schema-internal only)</td><td>S</td><td>PS-2 itself</td></tr></tbody></table><p><strong>CF-F — Frozen kernel (MUST NOT appear in any schema).</strong> The following</p><p>concerns are constitutionally non-configurable. No key in these domains</p><p>may exist at any schema version:</p><ol class="md-list"><li>Admissibility behaviour (RI-5 posture; stimulus admission).</li><li>Fail-closed postures, including the nil-resolver posture (F:9 estate).</li><li>Replay pinning and replay digests (REQ-9-08).</li><li>Progression rules and progression audit behaviour (F:9 estate).</li><li>Grant or authority semantics of any kind (REQ-9-05; PB-9).</li><li>Trust evaluation mode (trust is use-time only; PB-2).</li><li>Pause-gated territory (OB-6; the thirteen standing pauses).</li><li>Register Revision identity or REGENERATION GATE behaviour (PB-12).</li></ol><p>Rationale: these domains are governance or certified-doctrine state.</p><p>Configuring them would create a shadow authority channel (F10-R-6) and</p><p>violate PB-8 in practice.</p><p class="md-heading md-h2">4. Schema model</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>CFG-1</td><td>The configuration model is <strong>declarative</strong>: configuration is a versioned document validated against a schema, never imperative state.</td><td>PB-8</td></tr><tr><td>CFG-2</td><td>The schema carries a <strong>schema version identity</strong>; validation refuses documents whose schema version is unknown or unsupported.</td><td>PB-10</td></tr><tr><td>CFG-3</td><td>Every schema key is <strong>typed</strong> with a declared value domain; values outside the domain are unrepresentable, not merely rejected.</td><td>PB-10</td></tr><tr><td>CFG-4</td><td>Keys are <strong>required or optional</strong>; optional keys have declared defaults that are themselves schema-resident (no implicit behaviour).</td><td>PB-8</td></tr><tr><td>CFG-5</td><td>The schema itself is an <strong>Authority-reviewed artefact</strong>: any schema change (additive or otherwise) is a specification change routed to Authority disposition — never an implementation opportunity.</td><td>F10-R-6; closed-catalogue posture</td></tr><tr><td>CFG-6</td><td>Schema evolution is <strong>additive-by-default</strong>: adding a key with a default is permitted at a new schema version; removing or re-typing a key requires a new major schema version and Authority disposition.</td><td>PB-10; PB-12 lineage posture</td></tr><tr><td>CFG-7</td><td>No schema key may reference, embed or fingerprint <strong>secret or credential material</strong> (X-3 boundary; PB-2).</td><td>PB-2</td></tr><tr><td>CFG-8</td><td>No schema key may carry <strong>identity semantics</strong> (portable, attested operator identity): operator configuration identifies role legitimacy inputs only (PB-3; F10-R-3).</td><td>PB-3</td></tr></tbody></table><p class="md-heading md-h2">5. Validation model</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>CFG-9</td><td>Validation (OC-2) is <strong>fail-closed and typed</strong>: an invalid document produces a typed refusal naming the offending key and reason class. Out-of-schema keys and out-of-domain values are <strong>typed-refused</strong>, not warned.</td><td>PB-10; X-2</td></tr><tr><td>CFG-10</td><td>Validation is <strong>all-or-nothing</strong>: a document that fails any rule is never partially applied. No configuration document takes effect unless it validates whole.</td><td>PB-10</td></tr><tr><td>CFG-11</td><td>Validation (A-5) is <strong>read-only</strong> and produces no estate effect.</td><td>PB-8</td></tr><tr><td>CFG-12</td><td>A configuration document without a valid provenance record (§6) is <strong>refused</strong> at application time: unprovenanced configuration cannot take effect.</td><td>OC-7; PB-8</td></tr></tbody></table><p class="md-heading md-h2">6. Deny-by-default behaviour</p><p><strong>CFG-13 — Deny-by-default (binding).</strong> Any of the following is denied</p><p>with a typed refusal:</p><ul class="md-list"><li>a key not present in the schema (unknown key);</li><li>a value outside its declared domain;</li><li>an unknown or unsupported schema version;</li><li>a document lacking schema version identity;</li><li>a document referencing an F-kernel concern (§3 frozen kernel);</li><li>application of a validated document whose provenance record is absent,</li></ul><p>  incomplete or unverifiable.</p><p>Denial is the default; permission exists only where the schema explicitly</p><p>declares it. This is the structural response to F10-R-6 and the dark-test</p><p>surface for <strong>X-2</strong>.</p><p class="md-heading md-h2">7. Configuration provenance</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>CFG-14</td><td>Every applied configuration document produces a <strong>configuration provenance record</strong> (O-2): who (authenticated role), what (key set + value fingerprints), when, under which authority record, and which schema version.</td><td>OC-7; M8-2</td></tr><tr><td>CFG-15</td><td>Provenance records are <strong>operational-plane records</strong> (PB-8, PB-11): they never merge into lineage, progression, certification or validation estates.</td><td>PB-8, PB-11</td></tr><tr><td>CFG-16</td><td>Value fingerprints are computed over <strong>non-secret projections</strong> of values; secret material must be absent from provenance content and fingerprint inputs (PB-2; X-3).</td><td>PB-2</td></tr><tr><td>CFG-17</td><td>Provenance records are append-only within the operational plane; correction of a provenance record is impossible — a superseding record is appended (AppendOnlyLineage posture carried by analogy, without touching capability lineage).</td><td>PB-6 posture</td></tr><tr><td>CFG-18</td><td>Setting configuration (A-4) requires authenticated <strong>OP-CONFIG</strong> legitimacy (OC-1); the resulting audit record (O-1) names the provenance record.</td><td>OC-1, OC-7</td></tr></tbody></table><p class="md-heading md-h2">8. Prohibited semantics (Class-X binding)</p><ol class="md-list"><li><strong>X-2</strong> — configuration enabling a refused behaviour: no configuration</li></ol><p>   document, key or value may cause any estate to perform behaviour that</p><p>   the certified estate refuses (including admissibility refusals,</p><p>   zero-grant posture and fail-closed admission).</p><ol class="md-list"><li><strong>PB-8</strong> — no configuration key creates governance state; the</li></ol><p>   configuration plane never becomes a quasi-register.</p><ol class="md-list"><li><strong>OB-6</strong> — no configuration key observes, references or affects</li></ol><p>   standing-pause territory.</p><ol class="md-list"><li><strong>PB-9 / M8-11</strong> — no configuration path produces <code>executed=true</code>,</li></ol><p>   <code>grants=true</code> or any equivalent authority mutation.</p><p class="md-heading md-h2">9. Verification and evidence linkage</p><table class="md-table"><thead><tr><th>Obligation</th><th>Source</th><th>Served by this specification</th></tr></thead><tbody><tr><td>G-2 configuration validation corpus</td><td>EV-10-B</td><td>§4–§6 define accept/refuse behaviour demonstrated by G-2 (M8-2).</td></tr><tr><td>DX-2 configuration-enables-refused-behaviour dark test</td><td>EV-10-X</td><td>§8 binds the fail-closed expectation (M8-2; M8-11 via PB-9).</td></tr><tr><td>O-2 configuration provenance records</td><td>EV-10-O</td><td>§7 defines the record contract.</td></tr><tr><td>I-4 audit-provenance chain</td><td>EV-10-I</td><td>§7 + OC-7 give every A-4/A-5 action a traceable provenance chain.</td></tr><tr><td>VT-10-1 (grant propagation) / VT-10-4 (governance preservation)</td><td>validation targets</td><td>§8 provides the structural grounds; §3 frozen kernel closes the configuration flank.</td></tr></tbody></table><p class="md-heading md-h2">10. Exclusions</p><ul class="md-list"><li>No implementation, schema file or tooling is produced here (:10:3 work).</li><li>No identity semantics (PB-3; F:12 F12-A territory — handoff note only).</li><li>No trust semantics (PB-2).</li><li>No capability behaviour is defined or altered (PB-1); the estates are</li></ul><p>  consumed, never redefined.</p><ul class="md-list"><li>No namespace registration is made; <code>ecos/platform</code> remains a candidate</li></ul><p>  deferred to :10:4/:10:5 evidence.</p><p>*End of D-1.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:10:2 — D-1: Configuration Specification (PS-2)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Deliverable of ECOS-F:10:2 — Platform Surface Specification</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; (Authority execution directive following AUTHORITY-ECOS-F-10-1-REVIEW-01</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; SD-1; specification only — no implementation, no tooling, no surface</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; realisation).</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; Sequence position: 1 of 5 (PS-2 Configuration first, per directive).</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; Binding estate consumed: PS-1..PS-8; PB-1..PB-12 (cornerstones PB-2..PB-5);</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; C/S/X; X-1..X-9; F10-R-1..F10-R-10; M-8 (ratified); M8-1..M8-12;</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; operator model (OP-DEPLOY/OP-CONFIG/OP-OPS, A-1..A-14, OC-1..OC-7,</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> &gt; OB-1..OB-6); SI-1; REQ-9-05; REQ-9-08; RI-5 posture; the thirteen</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> &gt; standing pauses.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ## 1. Scope</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> This specification is the normative definition of the **PS-2</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> Configuration Surface**: the formal, declarative, auditable model by</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> which operational parameters are supplied to a deployed estate instance.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> It specifies: the schema model, the validation model, the deny-by-default</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> behaviour, configuration provenance, and the prohibited configuration</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> semantics. It realises no behaviour; it binds future :10:3 implementation</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> and :10:4 verification.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> Governing constraints: **PB-8** (configuration is not governance state),</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> **PB-10** (fail-closed operations), **PB-11** (evidence-class</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> separation), **PB-4** (administrative access never invalidates</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> governance), **OC-2**, **OC-7**, **OB-1**..**OB-6**, risk **F10-R-6**.</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ## 2. Interaction classification (C/S/X)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | Interaction | Class | Justification |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> |---|---|---|</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | Supply of operational parameters (store seam location, registry state reference, operational paths) to estate instances | **S** | Supplies inputs; changes no capability semantics (PB-1, PB-8). |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | Read of schema/validation state by OP-CONFIG (A-5) | **C** | Read-only against the configuration plane. |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | Configuration keys altering admissibility, replay pinning, fail-closed posture, progression rules, or pause-gated territory | **X** | Prohibited by construction (X-2; PB-8, PB-10). A Class-X configuration element is a specification violation, never a design option. |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> Every configuration element introduced at :10:3 shall be classifiable</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> into exactly one of these classes. Unclassified elements are</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> specification findings, never implementations.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> ## 3. Configuration element inventory (closed)</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> The configuration schema recognises **exactly three key families**:</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | Family | Example keys (illustrative, not exhaustive) | Class | Estate consumed |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> |---|---|---|---|</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | CF-E — Estate seam endpoints | store location; registry state path; evidence-estate read path | S | all three estates |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | CF-O — Operational parameters | log output target; operational record directory; health-check interval | S | PS-7/PS-8 plane |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | CF-V — Schema-plane parameters | schema version identifier; validation strictness (schema-internal only) | S | PS-2 itself |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> **CF-F — Frozen kernel (MUST NOT appear in any schema).** The following</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> concerns are constitutionally non-configurable. No key in these domains</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> may exist at any schema version:</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> 1. Admissibility behaviour (RI-5 posture; stimulus admission).</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 2. Fail-closed postures, including the nil-resolver posture (F:9 estate).</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> 3. Replay pinning and replay digests (REQ-9-08).</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> 4. Progression rules and progression audit behaviour (F:9 estate).</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 5. Grant or authority semantics of any kind (REQ-9-05; PB-9).</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> 6. Trust evaluation mode (trust is use-time only; PB-2).</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 7. Pause-gated territory (OB-6; the thirteen standing pauses).</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 8. Register Revision identity or REGENERATION GATE behaviour (PB-12).</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Rationale: these domains are governance or certified-doctrine state.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> Configuring them would create a shadow authority channel (F10-R-6) and</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> violate PB-8 in practice.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ## 4. Schema model</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> | ID | Requirement | Anchor |</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> |---|---|---|</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | CFG-1 | The configuration model is **declarative**: configuration is a versioned document validated against a schema, never imperative state. | PB-8 |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> | CFG-2 | The schema carries a **schema version identity**; validation refuses documents whose schema version is unknown or unsupported. | PB-10 |</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | CFG-3 | Every schema key is **typed** with a declared value domain; values outside the domain are unrepresentable, not merely rejected. | PB-10 |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> | CFG-4 | Keys are **required or optional**; optional keys have declared defaults that are themselves schema-resident (no implicit behaviour). | PB-8 |</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | CFG-5 | The schema itself is an **Authority-reviewed artefact**: any schema change (additive or otherwise) is a specification change routed to Authority disposition — never an implementation opportunity. | F10-R-6; closed-catalogue posture |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | CFG-6 | Schema evolution is **additive-by-default**: adding a key with a default is permitted at a new schema version; removing or re-typing a key requires a new major schema version and Authority disposition. | PB-10; PB-12 lineage posture |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | CFG-7 | No schema key may reference, embed or fingerprint **secret or credential material** (X-3 boundary; PB-2). | PB-2 |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> | CFG-8 | No schema key may carry **identity semantics** (portable, attested operator identity): operator configuration identifies role legitimacy inputs only (PB-3; F10-R-3). | PB-3 |</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> ## 5. Validation model</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> | ID | Requirement | Anchor |</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> |---|---|---|</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | CFG-9 | Validation (OC-2) is **fail-closed and typed**: an invalid document produces a typed refusal naming the offending key and reason class. Out-of-schema keys and out-of-domain values are **typed-refused**, not warned. | PB-10; X-2 |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | CFG-10 | Validation is **all-or-nothing**: a document that fails any rule is never partially applied. No configuration document takes effect unless it validates whole. | PB-10 |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | CFG-11 | Validation (A-5) is **read-only** and produces no estate effect. | PB-8 |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | CFG-12 | A configuration document without a valid provenance record (§6) is **refused** at application time: unprovenanced configuration cannot take effect. | OC-7; PB-8 |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ## 6. Deny-by-default behaviour</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> **CFG-13 — Deny-by-default (binding).** Any of the following is denied</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> with a typed refusal:</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - a key not present in the schema (unknown key);</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> - a value outside its declared domain;</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> - an unknown or unsupported schema version;</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> - a document lacking schema version identity;</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> - a document referencing an F-kernel concern (§3 frozen kernel);</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> - application of a validated document whose provenance record is absent,</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>   incomplete or unverifiable.</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> Denial is the default; permission exists only where the schema explicitly</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> declares it. This is the structural response to F10-R-6 and the dark-test</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> surface for **X-2**.</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> </span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> ## 7. Configuration provenance</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> </span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> | ID | Requirement | Anchor |</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> |---|---|---|</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> | CFG-14 | Every applied configuration document produces a **configuration provenance record** (O-2): who (authenticated role), what (key set + value fingerprints), when, under which authority record, and which schema version. | OC-7; M8-2 |</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> | CFG-15 | Provenance records are **operational-plane records** (PB-8, PB-11): they never merge into lineage, progression, certification or validation estates. | PB-8, PB-11 |</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> | CFG-16 | Value fingerprints are computed over **non-secret projections** of values; secret material must be absent from provenance content and fingerprint inputs (PB-2; X-3). | PB-2 |</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> | CFG-17 | Provenance records are append-only within the operational plane; correction of a provenance record is impossible — a superseding record is appended (AppendOnlyLineage posture carried by analogy, without touching capability lineage). | PB-6 posture |</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> | CFG-18 | Setting configuration (A-4) requires authenticated **OP-CONFIG** legitimacy (OC-1); the resulting audit record (O-1) names the provenance record. | OC-1, OC-7 |</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> ## 8. Prohibited semantics (Class-X binding)</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 1. **X-2** — configuration enabling a refused behaviour: no configuration</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>    document, key or value may cause any estate to perform behaviour that</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>    the certified estate refuses (including admissibility refusals,</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>    zero-grant posture and fail-closed admission).</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 2. **PB-8** — no configuration key creates governance state; the</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>    configuration plane never becomes a quasi-register.</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 3. **OB-6** — no configuration key observes, references or affects</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>    standing-pause territory.</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 4. **PB-9 / M8-11** — no configuration path produces `executed=true`,</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>    `grants=true` or any equivalent authority mutation.</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> ## 9. Verification and evidence linkage</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> | Obligation | Source | Served by this specification |</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> |---|---|---|</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> | G-2 configuration validation corpus | EV-10-B | §4–§6 define accept/refuse behaviour demonstrated by G-2 (M8-2). |</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> | DX-2 configuration-enables-refused-behaviour dark test | EV-10-X | §8 binds the fail-closed expectation (M8-2; M8-11 via PB-9). |</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> | O-2 configuration provenance records | EV-10-O | §7 defines the record contract. |</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> | I-4 audit-provenance chain | EV-10-I | §7 + OC-7 give every A-4/A-5 action a traceable provenance chain. |</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> | VT-10-1 (grant propagation) / VT-10-4 (governance preservation) | validation targets | §8 provides the structural grounds; §3 frozen kernel closes the configuration flank. |</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> ## 10. Exclusions</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> </span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> - No implementation, schema file or tooling is produced here (:10:3 work).</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> - No identity semantics (PB-3; F:12 F12-A territory — handoff note only).</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> - No trust semantics (PB-2).</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> - No capability behaviour is defined or altered (PB-1); the estates are</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>   consumed, never redefined.</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> - No namespace registration is made; `ecos/platform` remains a candidate</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>   deferred to :10:4/:10:5 evidence.</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> *End of D-1.*</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-e3d4136a432dd53daa4a.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-10-Platform-Surfaces/ECOS-F-10-2-d1-configuration-specification.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-e3d4136a432dd53daa4a&quot;,
+  &quot;title&quot;: &quot;ECOS-F-10-2-d1-configuration-specification.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-e3d4136a432dd53daa4a&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e3d4136a432dd53daa4a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e3d4136a432dd53daa4a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

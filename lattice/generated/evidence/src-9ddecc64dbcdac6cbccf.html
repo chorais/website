@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-11-6-execution-record.md — Draft.">
+<title>ECOS-F-11-6-execution-record.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-9ddecc64dbcdac6cbccf","title":"ECOS-F-11-6-execution-record.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-9ddecc64dbcdac6cbccf"],"source_passages":[{"source_id":"src-9ddecc64dbcdac6cbccf","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-9ddecc64dbcdac6cbccf","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-11-6-execution-record.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>2baa567ecb30591f1c6ac02c6e84719a385cdcd3f640fc491ed40fc80269af3b</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-11-6-execution-record.md</p><p>Programme: ECOS (ECOS-ecosystem-expansion)</p><p>Tranche: ECOS-F:11 — Advanced Repository Capabilities</p><p>Work Unit: ECOS-F:11:6 — Repository Capability Independent Validation</p><p>Governing Authority: AUTHORITY-ECOS-F-11-6-COMMISSION-01</p><p>Executed: 2026-12-01</p><p>Executor: Fugue executor (Zed), acting on Authority direction</p><p class="md-heading md-h2">1. Chronology</p><ol class="md-list"><li><strong>Commission filed.</strong> AUTHORITY-ECOS-F-11-6-COMMISSION-01 filed verbatim in the tranche record. Status became ECOS-F:11 VALIDATION IN PROGRESS (AD-11-6-1); M11-10 PENDING VALIDATION.</li></ol><ol class="md-list"><li><strong>API study.</strong> The repository package internals (<code>lattice/internal/repository/</code>) were studied directly from source: layer construction and options, admission paths (Persist/Update/Retire with registry gating), read paths (enumeration, chain resolution, index, pagination), typed refusal rules, and the test-helper surface of the certified estate.</li></ol><ol class="md-list"><li><strong>Probe harness authored.</strong> Transient harness <code>internal/repository/validation_probe_test.go</code> authored (probes VPC-1..VPC-8 per D-1 §3), reusing the package&#39;s certified test helpers. The harness header recorded its transient status, its independent-challenge posture under commission §6, and the F:10:V-01 precedent (RF-10, AUTHORITY-ECOS-F-10-4-REVIEW-01).</li></ol><ol class="md-list"><li><strong>Probe execution.</strong> <code>go test ./internal/repository/ -run TestValidationProbe -count=1 -v</code> executed against the certified estate at Lattice commit 56e0536, Register Revision 14. OUTCOME: 8/8 probes PASS; 27/27 provider-leg subtests PASS (Filesystem, SQLite, PostgreSQL — live); 0 FAIL; 0 BLOCKER. Two harness-internal expectation corrections occurred during authoring (VF-11-6-A); no realised-estate change.</li></ol><ol class="md-list"><li><strong>Harness removed.</strong> The transient harness was deleted. <code>git status --short</code> verified empty; HEAD confirmed 56e0536. The realised estate remained byte-identical throughout validation.</li></ol><ol class="md-list"><li><strong>Validation estate authored.</strong> Deliverables D-1..D-6 produced from the recorded outcomes (this record plus <code>ECOS-F-11-6-d1..d6</code>).</li></ol><ol class="md-list"><li><strong>Records propagated.</strong> Session-log §17, tranche DECOR (staged + promoted), active-tranche state, tranche map and the programme INDEX updated to reflect validation execution and REVIEW-READY posture.</li></ol><p class="md-heading md-h2">2. Execution Boundary Compliance</p><table class="md-table"><thead><tr><th>Restriction (commission §10)</th><th>Compliance</th></tr></thead><tbody><tr><td>No specification decision re-opened</td><td>COMPLIANT</td></tr><tr><td>No implementation decision re-opened</td><td>COMPLIANT</td></tr><tr><td>No verification decision re-opened</td><td>COMPLIANT</td></tr><tr><td>No certification decision re-opened</td><td>COMPLIANT</td></tr><tr><td>No standing pause lifted</td><td>COMPLIANT — thirteen pauses UNLIFTED</td></tr><tr><td>No F:12 authority exercised</td><td>COMPLIANT</td></tr><tr><td>No M-11 achievement determined</td><td>COMPLIANT — recommendation recorded only (D-4 §6)</td></tr></tbody></table><p>No specification, implementation, verification or certification estate was modified. The realised repository estate was not modified: no source, contract-generation or fixture file was changed at any point.</p><p class="md-heading md-h2">3. Environment Attestation</p><ul class="md-list"><li>Lattice commit: 56e0536 (unchanged; verified before and after probe execution)</li><li>Register Revision: 14 (unchanged)</li><li>Working tree: clean (verified after harness removal)</li><li>Standing pauses: thirteen, UNLIFTED</li><li>Provider legs: Filesystem, SQLite, PostgreSQL (live — R-1 precondition satisfied; PostgreSQL leg executed, not skipped)</li></ul><p class="md-heading md-h2">4. Restart Obligation Posture</p><p>RC-11-1..RC-11-3 were NOT re-executed. The re-trigger (a Store-semantics change) did not occur: no Store-semantics change took place during verification, certification or validation. The restart chain remains discharged by recorded reference to actual execution at realisation (AD-11-3-R1: Restart Validation PASS, Restart Equivalence PASS) per limitation FL-11-2. The obligation remains mandatory-on-change, never assumed (RC-11-1..RC-11-3 binding posture).</p><p class="md-heading md-h2">5. Outcome</p><p>ECOS-F:11:6 independent validation executed successfully.</p><ul class="md-list"><li>VQ-11-1..VQ-11-8: all dispositioned (D-2, D-3, D-4, D-6 §3)</li><li>M11-1..M11-12: independently assessed; all conditions hold (D-4 §3)</li><li>M11-10: SATISFIED BY EXECUTION — conversion to SATISFIED reserved to review</li><li>VCV-11-A..VCV-11-H: all dispositioned (D-6 §2)</li><li>Milestone recommendation: M-11 ACHIEVEMENT RECOMMENDED, pending AUTHORITY-ECOS-F-11-6-REVIEW-01 (D-4 §6)</li><li>Findings: 0 BLOCKER, 0 MATERIAL, 3 INFORMATIONAL (D-5)</li></ul><p>ECOS-F:11:6 — COMPLETE · REVIEW-READY.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-11-6-execution-record.md</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Programme: ECOS (ECOS-ecosystem-expansion)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Tranche: ECOS-F:11 — Advanced Repository Capabilities</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Work Unit: ECOS-F:11:6 — Repository Capability Independent Validation</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Governing Authority: AUTHORITY-ECOS-F-11-6-COMMISSION-01</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Executed: 2026-12-01</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Executor: Fugue executor (Zed), acting on Authority direction</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## 1. Chronology</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> 1. **Commission filed.** AUTHORITY-ECOS-F-11-6-COMMISSION-01 filed verbatim in the tranche record. Status became ECOS-F:11 VALIDATION IN PROGRESS (AD-11-6-1); M11-10 PENDING VALIDATION.</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> 2. **API study.** The repository package internals (`lattice/internal/repository/`) were studied directly from source: layer construction and options, admission paths (Persist/Update/Retire with registry gating), read paths (enumeration, chain resolution, index, pagination), typed refusal rules, and the test-helper surface of the certified estate.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> 3. **Probe harness authored.** Transient harness `internal/repository/validation_probe_test.go` authored (probes VPC-1..VPC-8 per D-1 §3), reusing the package&#39;s certified test helpers. The harness header recorded its transient status, its independent-challenge posture under commission §6, and the F:10:V-01 precedent (RF-10, AUTHORITY-ECOS-F-10-4-REVIEW-01).</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> 4. **Probe execution.** `go test ./internal/repository/ -run TestValidationProbe -count=1 -v` executed against the certified estate at Lattice commit 56e0536, Register Revision 14. OUTCOME: 8/8 probes PASS; 27/27 provider-leg subtests PASS (Filesystem, SQLite, PostgreSQL — live); 0 FAIL; 0 BLOCKER. Two harness-internal expectation corrections occurred during authoring (VF-11-6-A); no realised-estate change.</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 5. **Harness removed.** The transient harness was deleted. `git status --short` verified empty; HEAD confirmed 56e0536. The realised estate remained byte-identical throughout validation.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> 6. **Validation estate authored.** Deliverables D-1..D-6 produced from the recorded outcomes (this record plus `ECOS-F-11-6-d1..d6`).</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 7. **Records propagated.** Session-log §17, tranche DECOR (staged + promoted), active-tranche state, tranche map and the programme INDEX updated to reflect validation execution and REVIEW-READY posture.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ## 2. Execution Boundary Compliance</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | Restriction (commission §10) | Compliance |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> |---|---|</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | No specification decision re-opened | COMPLIANT |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | No implementation decision re-opened | COMPLIANT |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | No verification decision re-opened | COMPLIANT |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | No certification decision re-opened | COMPLIANT |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | No standing pause lifted | COMPLIANT — thirteen pauses UNLIFTED |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | No F:12 authority exercised | COMPLIANT |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | No M-11 achievement determined | COMPLIANT — recommendation recorded only (D-4 §6) |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> No specification, implementation, verification or certification estate was modified. The realised repository estate was not modified: no source, contract-generation or fixture file was changed at any point.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ## 3. Environment Attestation</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> - Lattice commit: 56e0536 (unchanged; verified before and after probe execution)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - Register Revision: 14 (unchanged)</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - Working tree: clean (verified after harness removal)</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - Standing pauses: thirteen, UNLIFTED</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - Provider legs: Filesystem, SQLite, PostgreSQL (live — R-1 precondition satisfied; PostgreSQL leg executed, not skipped)</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ## 4. Restart Obligation Posture</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> RC-11-1..RC-11-3 were NOT re-executed. The re-trigger (a Store-semantics change) did not occur: no Store-semantics change took place during verification, certification or validation. The restart chain remains discharged by recorded reference to actual execution at realisation (AD-11-3-R1: Restart Validation PASS, Restart Equivalence PASS) per limitation FL-11-2. The obligation remains mandatory-on-change, never assumed (RC-11-1..RC-11-3 binding posture).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ## 5. Outcome</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ECOS-F:11:6 independent validation executed successfully.</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - VQ-11-1..VQ-11-8: all dispositioned (D-2, D-3, D-4, D-6 §3)</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> - M11-1..M11-12: independently assessed; all conditions hold (D-4 §3)</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> - M11-10: SATISFIED BY EXECUTION — conversion to SATISFIED reserved to review</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> - VCV-11-A..VCV-11-H: all dispositioned (D-6 §2)</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> - Milestone recommendation: M-11 ACHIEVEMENT RECOMMENDED, pending AUTHORITY-ECOS-F-11-6-REVIEW-01 (D-4 §6)</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> - Findings: 0 BLOCKER, 0 MATERIAL, 3 INFORMATIONAL (D-5)</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ECOS-F:11:6 — COMPLETE · REVIEW-READY.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-9ddecc64dbcdac6cbccf.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-11-Advanced-Repository-Capabilities/ECOS-F-11-6-execution-record.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-9ddecc64dbcdac6cbccf&quot;,
+  &quot;title&quot;: &quot;ECOS-F-11-6-execution-record.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-9ddecc64dbcdac6cbccf&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9ddecc64dbcdac6cbccf&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-9ddecc64dbcdac6cbccf&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

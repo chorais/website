@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-13-2-review-report.md — Draft.">
+<title>ECOS-F-13-2-review-report.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-d95dc13deb92cc43e561","title":"ECOS-F-13-2-review-report.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d95dc13deb92cc43e561"],"source_passages":[{"source_id":"src-d95dc13deb92cc43e561","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d95dc13deb92cc43e561","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-13-2-review-report.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: REVIEW-READY — RECOMMENDATION ONLY. Final disposition (PASS /. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>1de6d0acd70752bcc09dec2b71e8ba0efa511ce208eef216835c68ac01559dff</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-13-2 — Review Report</p><p><strong>Response to AUTHORITY-ECOS-F-13-2-REVIEW-01 — Conformance Remediation and Hardening Review</strong></p><p>Work Unit: ECOS-F:13:2 — Conformance Remediation and Hardening</p><p>Prerequisite Commission: AUTHORITY-ECOS-F-13-2-COMMISSION-01</p><p>Review Act: AUTHORITY-ECOS-F-13-2-REVIEW-01 (filed verbatim at this directory)</p><p>Status: REVIEW-READY — RECOMMENDATION ONLY. Final disposition (PASS /</p><p>PASS WITH CONDITIONS / RETURN FOR AMENDMENT / REJECT) is reserved to the</p><p>Programme Authority. This report renders nothing effective.</p><p>Review evidence date: 2026-12-02</p><p>Lattice HEAD at review: <code>605e0536</code> lineage — preservation commit <code>605e6fe</code></p><p>(ECOS-F-13-2), tree clean.</p><p>Review evidence basis: fresh re-execution of every discipline gate against</p><p>the committed estate (logs <code>ECOS-F-13-2-review-*.log</code> in the Tranche-13</p><p>results directory), plus the filed :13:2 deliverable estate (d1–d6 +</p><p>execution record) and repository forensics.</p><hr><p class="md-heading md-h2">1. Executive Summary</p><p>ECOS-F:13:2 executed the four commissioned work packages (GAP-1/HR-1,</p><p>GAP-3/HR-3, GAP-4/HR-4, GAP-5/HR-5) exactly within the authorised scope,</p><p>with all changes additive to lattice (<code>56e0536</code> → commit <code>605e6fe</code>;</p><p>zero modifications to tracked files, zero Store/admission semantics</p><p>change, Register Revision 14 preserved, RC-11 not triggered).</p><p>All six review questions are answered YES. All six checklist sections</p><p>(A–F) evaluate PASS against fresh, machine-checkable evidence. The</p><p>certification-readiness assessment is affirmative: the commissioned gaps</p><p>are closed operationally (executable corpora, real chain, real admission,</p><p>deterministic CLI exit semantics), not declaratively.</p><p>Four honest posture notes (a)–(d), deliberately routed by the work unit</p><p>for Authority disposition rather than silently &quot;fixed&quot;, are recorded as</p><p>findings RV-1..RV-4 (Minor; doctrine-consistent, zero divergence). Because</p><p>those dispositions remain open, the recommended disposition is **PASS</p><p>WITH CONDITIONS** with the notes dispositioned during Certification</p><p>Assembly.</p><p class="md-heading md-h2">2. Scope Confirmation</p><p>Reviewed: deliverables d1–d6, execution record, Work Packages A–D, the</p><p>AV/DCV/ACA/FV evidence series, state propagation records (DECOR,</p><p>session-log §10–§11, tranche-map <code>:13-2-execution</code> addendum, INDEX</p><p>refresh 152) and certification-readiness evidence. Review limited to</p><p>GAP-1/HR-1, GAP-3/HR-3, GAP-4/HR-4, GAP-5/HR-5.</p><p>Excluded and not entered into: new architecture proposals, F:12 topology</p><p>determinations, pause-lift requests, registry implementation matters,</p><p>future tranche concerns, modification of any F:12 decision.</p><p class="md-heading md-h2">3. Review Questions</p><table class="md-table"><thead><tr><th>RQ</th><th>Answer</th><th>Basis</th></tr></thead><tbody><tr><td>RQ-1 GAP-1 closure</td><td><strong>YES</strong></td><td>Absence gate + <code>absencecheck</code> CLI implemented as identifiers-only observability (AB-1..AB-4 scans + AB-5..AB-7 negative-guard presence). Golden corpus 46 classes/181 files; fresh run <code>ABSENCE: PASS</code> exit 0 (<code>ECOS-F-13-2-review-absencecheck.log</code>). Dark corpus lives in <code>t.TempDir()</code> only — no estate mutation. Stem list restricted to <code>federat</code>/<code>collaborat</code>/<code>crossestate</code>/<code>crossboundary</code> and guarded against forbidden-stem drift (<code>TestAbsenceStemListDiscipline</code>). No architectural expansion: the capability observes the determined exclusion posture (ADR-0150 LD-3.1); it determines nothing.</td></tr><tr><td>RQ-2 GAP-3 closure</td><td><strong>YES</strong></td><td>DCV-1..DCV-7 walk the real DM-1 chain (ADR-0146, cited verbatim in the test-file header) against the real store, real admission pipeline, real discovery executor pinned to Register Revision 14 and real visibility runtime — no stage simulated (d2 §3–§4). Negative outcomes retained honestly: posture notes (a)–(d) recorded (d2 §5) and routed to this review (execution record §8), deliberately not altered — altering them would be new architecture, prohibited by commission §13.</td></tr><tr><td>RQ-3 GAP-4 closure</td><td><strong>YES</strong></td><td>ACA-1..ACA-6 verify the DM-9 access-alignment posture against ADR-0146 DM-9, consistent with the DCV findings (honest negatives (c)/(d) shared between d2 and d3). Zero-grant-path refusals evidenced (ACA-3). No scope expansion performed.</td></tr><tr><td>RQ-4 GAP-5 closure</td><td><strong>YES</strong></td><td>The C-12 fidelity contract is formally established at <code>lattice/docs/fidelity/c12-fidelity-contract.md</code> (FID-1..FID-6) and verified through executable validation: FV-1..FV-5 golden/dark/integration corpus; golden chain of 9 fixtures through real admission with verified counters (6 classes/6 records/8 refs/5 designation/8 trust surfaces/10 checks); <code>fidelitycheck</code> CLI with deterministic exit semantics (PASS exit 0, FAIL exit 1, verified during execution); FID-WALK retrieval revalidation as the admission-bypass surface (d4).</td></tr><tr><td>RQ-5 Governance discipline</td><td><strong>YES</strong></td><td>Scope respected (commission §4; d6 §5 honour record); zero architectural divergence; no D-3 activation; no pause lifted; ADR-0145..0150 untouched (verified by repository forensics — last <code>docs/adr/</code> change predates :13:2 at commit <code>8727ad05</code>; lattice diff <code>56e0536..605e6fe</code> contains no <code>internal/contract</code> or <code>tests/fixtures</code> paths); Register Revision 14; preservation commits <code>a8969613</code>, <code>a3c3f14e</code>, <code>605e6fe</code>; repositories clean post-commit.</td></tr><tr><td>RQ-6 Certification readiness</td><td><strong>YES</strong></td><td>d6 §4: no architectural, conformance or hardening blocker remains; the successor work unit&#39;s scope is assembly (consolidate evidence, execute EG-13-A..EG-13-H assessments, assemble CP-F Entry Assessment, reconcile deferred concerns into certification positioning), not production.</td></tr></tbody></table><p class="md-heading md-h2">4. Checklist Results</p><p class="md-heading md-h3">Section A — Structural-Absence Observability: <strong>PASS</strong></p><table class="md-table"><thead><tr><th>ID</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody><tr><td>A-1</td><td>PASS</td><td><code>lattice/internal/absence/absence.go</code>, <code>lattice/cmd/absencecheck/main.go</code> (d1 §3)</td></tr><tr><td>A-2</td><td>PASS</td><td>AV-1..AV-8 present and green in the fresh targeted run (26/26 subtests, 0 FAIL: <code>ECOS-F-13-2-review-targeted-tests.log</code>)</td></tr><tr><td>A-3</td><td>PASS</td><td>Golden corpus declared and traceable: 46 classes / 181 files (d1 §4)</td></tr><tr><td>A-4</td><td>PASS</td><td>Fresh CLI run: <code>ABSENCE: PASS</code>, exit 0 (<code>ECOS-F-13-2-review-absencecheck.log</code>)</td></tr><tr><td>A-5</td><td>PASS</td><td>PASS state fresh-demonstrated; FAIL state demonstrated through AV dark corpus (planted violations in <code>t.TempDir()</code>; CLI FAIL exit 1 verified at execution, d5 §4)</td></tr><tr><td>A-6</td><td>PASS</td><td>No Store semantic alteration — all changes additive; registergen <code>-verify</code> empty diff (fresh)</td></tr><tr><td>A-7</td><td>PASS</td><td>No admission-path alteration — zero tracked-file modifications in <code>605e6fe</code>; empty-diff behavioural corpus gate (0 orphans, fresh)</td></tr><tr><td>A-8</td><td>PASS</td><td>GAP-1 closed (d1 §8)</td></tr></tbody></table><p class="md-heading md-h3">Section B — Discovery-Chain Verification: <strong>PASS</strong></p><table class="md-table"><thead><tr><th>ID</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody><tr><td>B-1</td><td>PASS</td><td>DCV-1..DCV-7 complete, green in fresh corpus run</td></tr><tr><td>B-2</td><td>PASS</td><td>Real ADR-0146 DM-1 chain utilised — file header cites ADR-0146 verbatim; no simulated stage (d2 §3)</td></tr><tr><td>B-3</td><td>PASS</td><td>Stage-by-stage traceability matrix (d2 §4) incl. VG-1..VG-5 coverage (d2 §4.1)</td></tr><tr><td>B-4</td><td>PASS</td><td>Negatives retained honestly — posture notes (a)–(d) recorded verbatim, not altered (d2 §5)</td></tr><tr><td>B-5</td><td>PASS</td><td>Negatives routed to this review (d2 §5; execution record §8)</td></tr><tr><td>B-6</td><td>PASS</td><td>No fabricated positive findings — matrix reports actual behaviour including typed-failure and refusal paths (DCV-2, DCV-5, DCV-6)</td></tr><tr><td>B-7</td><td>PASS</td><td>GAP-3 closed (d2 §8)</td></tr></tbody></table><p class="md-heading md-h3">Section C — DM-9 Access Alignment: <strong>PASS</strong></p><table class="md-table"><thead><tr><th>ID</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody><tr><td>C-1</td><td>PASS</td><td>ACA-1..ACA-6 complete, green in fresh corpus run</td></tr><tr><td>C-2</td><td>PASS</td><td>DM-9 access path examined against ADR-0146 (d3 §2–§4)</td></tr><tr><td>C-3</td><td>PASS</td><td>Consistent with discovery verification — shared honest negatives (c)/(d) (d3 §5)</td></tr><tr><td>C-4</td><td>PASS</td><td>Honest negatives preserved, not altered</td></tr><tr><td>C-5</td><td>PASS</td><td>No scope expansion performed (d6 §5 honour record)</td></tr><tr><td>C-6</td><td>PASS</td><td>GAP-4 closed (d3 §8)</td></tr></tbody></table><p class="md-heading md-h3">Section D — C-12 Fidelity Contract: <strong>PASS</strong></p><table class="md-table"><thead><tr><th>ID</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody><tr><td>D-1</td><td>PASS</td><td>Contract documented: <code>lattice/docs/fidelity/c12-fidelity-contract.md</code>, FID-1..FID-6 (d4 §3)</td></tr><tr><td>D-2</td><td>PASS</td><td>FID suites complete: unit dark paths (<code>internal/fidelity/fidelity_test.go</code>) + FV-1..FV-5</td></tr><tr><td>D-3</td><td>PASS</td><td>Executable — fresh corpus run green; golden chain through real admission</td></tr><tr><td>D-4</td><td>PASS</td><td>Golden fixture chain operational; counters verified 6 classes / 6 records / 8 refs / 5 designation / 8 trust surfaces / 10 checks (d4 §5)</td></tr><tr><td>D-5</td><td>PASS</td><td>Revalidation surface defined: FID-WALK retrieval revalidation (admission-bypass detection) (d4 §4)</td></tr><tr><td>D-6</td><td>PASS</td><td>Deterministic exit semantics: <code>-store</code> required; PASS exit 0 / FAIL exit 1 / usage exit 2, both paths CLI-verified at execution (d4 §6)</td></tr><tr><td>D-7</td><td>PASS</td><td>GAP-5 closed (d4 §8)</td></tr></tbody></table><p class="md-heading md-h3">Section E — Governance Conformance: <strong>PASS</strong></p><table class="md-table"><thead><tr><th>ID</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody><tr><td>E-1</td><td>PASS</td><td>Commission §4 scope only (GAP-1/3/4/5, HR-1/3/4/5); nothing else touched (d6 §5)</td></tr><tr><td>E-2</td><td>PASS</td><td>Zero architectural divergences; posture notes routed, not resolved</td></tr><tr><td>E-3</td><td>PASS</td><td>No D-3 candidate activated (d5 §8; :13:1 d5 posture preserved)</td></tr><tr><td>E-4</td><td>PASS</td><td>Register Revision 14; thirteen standing pauses UNLIFTED</td></tr><tr><td>E-5</td><td>PASS</td><td>ADR-0145..0150 untouched — <code>docs/adr/</code> last modified at <code>8727ad05</code> (pre-:13:2); lattice diff contains no contract/fixture paths</td></tr><tr><td>E-6</td><td>PASS</td><td>Register Revision 14 recorded (d5 §5; registergen empty diff fresh)</td></tr><tr><td>E-7</td><td>PASS</td><td>DECOR promoted diff-clean; session-log §10–§11; tranche-map <code>:13-2-execution</code>; INDEX refresh 152</td></tr><tr><td>E-8</td><td>PASS</td><td>All seven deliverables headed REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-2-REVIEW-01</td></tr><tr><td>E-9</td><td>PASS</td><td>Preservation commits <code>605e6fe</code> (lattice), <code>a8969613</code> + <code>a3c3f14e</code> (chorais) under explicit Authority grant</td></tr><tr><td>E-10</td><td>PASS</td><td>Lattice tree clean at <code>605e6fe</code>; chorais clean except excluded root scratch files (excluded per grant §3)</td></tr></tbody></table><p class="md-heading md-h3">Section F — Engineering Discipline: <strong>PASS</strong></p><table class="md-table"><thead><tr><th>ID</th><th>Verdict</th><th>Evidence (fresh re-run at review, 2026-12-02)</th></tr></thead><tbody><tr><td>F-1</td><td>PASS</td><td><code>go run ./cmd/registergen -verify</code> exit 0, empty diff (<code>ECOS-F-13-2-review-registergen-verify.log</code>)</td></tr><tr><td>F-2</td><td>PASS</td><td><code>go run ./cmd/behaviourgen -verify</code> exit 0, empty diff, 0 orphans (<code>ECOS-F-13-2-review-behaviourgen-verify.log</code>)</td></tr><tr><td>F-3</td><td>PASS</td><td><code>go test ./tests/ -count=1</code> ok (<code>ECOS-F-13-2-review-go-test-corpus.log</code>)</td></tr><tr><td>F-4</td><td>PASS</td><td><code>go vet ./...</code> clean (<code>ECOS-F-13-2-review-go-vet.log</code>)</td></tr><tr><td>F-5</td><td>PASS</td><td><code>go build ./...</code> clean (<code>ECOS-F-13-2-review-go-build.log</code>)</td></tr><tr><td>F-6</td><td>PASS</td><td><code>gofmt -l</code> (new packages) empty (<code>ECOS-F-13-2-review-gofmt.log</code>)</td></tr><tr><td>F-7</td><td>PASS</td><td><code>go run ./cmd/absencecheck</code> — ABSENCE: PASS exit 0 (<code>ECOS-F-13-2-review-absencecheck.log</code>)</td></tr><tr><td>F-8</td><td>PASS</td><td>No unresolved conformance defects — all commissioned gaps closed; routed posture notes are observations, not defects</td></tr></tbody></table><p class="md-heading md-h2">5. Findings Register</p><table class="md-table"><thead><tr><th>ID</th><th>Description</th><th>Evidence</th><th>Severity</th><th>Required action</th><th>Closure criteria</th></tr></thead><tbody><tr><td>RV-1</td><td>Enumeration posture: <code>store.Enumerate</code> ungated but reference-only (no content)</td><td>d2 §5 (a)</td><td>Minor</td><td>Authority disposition recorded during Certification Assembly; no code change</td><td>Disposition recorded in the certification artefact set; if contested, route to a separate Authority architectural act (not resolvable within F:13)</td></tr><tr><td>RV-2</td><td>Visibility proposes (<code>VISIBILITY-ACCESS-DECISION</code>) but never positively grants; proposal unconsumed in-process</td><td>d2 §5 (b)</td><td>Minor</td><td>As RV-1</td><td>As RV-1</td></tr><tr><td>RV-3</td><td>In-process content retrieval precedes the visibility gate; the gate disciplines the result plane, not store reads</td><td>d2 §5 (c)</td><td>Minor</td><td>As RV-1</td><td>As RV-1</td></tr><tr><td>RV-4</td><td><code>FB-TRUST-POSTURE-RECORD</code> estate consumed ungated by ACCESS evaluation as a doctrine input</td><td>d2 §5 (d), d3 §5</td><td>Minor</td><td>As RV-1</td><td>As RV-1</td></tr><tr><td>RV-5</td><td>FID-2 counts designation references informationally and never existence-checks them (generated fixtures carry phantom <code>-000</code> targets) — documented contract design</td><td>d4 §4</td><td>Informational</td><td>None — recorded design decision within the accepted contract</td><td>None (design record)</td></tr><tr><td>RV-6</td><td>EG-13-B (whole-register conformance), EG-13-D (certification artefact assembly) and EG-13-G (CP-F entry assessment) remain open exit gates owned by Certification Assembly</td><td>d6 §4.2</td><td>Informational</td><td>Executed by the successor work unit</td><td>EG-13-B/D/G satisfied at F:13 closure</td></tr></tbody></table><p>No Critical or Major findings. No blocking findings.</p><p class="md-heading md-h2">6. Certification Readiness Assessment</p><table class="md-table"><thead><tr><th>CR</th><th>Determination (recommended)</th></tr></thead><tbody><tr><td>CR-1</td><td><strong>YES</strong> — all commissioned deliverables exist and are complete: d1–d6 + execution record, each with authority-axis statement, filed and preserved in commit <code>a3c3f14e</code></td></tr><tr><td>CR-2</td><td><strong>YES</strong> — all commissioned gaps (GAP-1/3/4/5) and hardening requirements (HR-1/3/4/5) addressed strictly within authorised scope</td></tr><tr><td>CR-3</td><td><strong>YES</strong> — conformance is operational, not declarative: executable corpora over the real store/admission/discovery/visibility estate, deterministic CLI exit semantics, empty-diff regeneration gates re-run fresh at this review</td></tr><tr><td>CR-4</td><td><strong>NO</strong> — no additional remediation required before Certification Assembly; the four posture notes require disposition (a recorded Authority acknowledgement), not remediation</td></tr><tr><td>CR-5</td><td><strong>YES</strong> — ECOS-F:13 should proceed to SD-13-2-2 Certification Assembly, carrying the conditions in §7</td></tr></tbody></table><p class="md-heading md-h2">7. Governance Compliance Determination</p><p>The work unit complied with every commission restriction (§13): no ADR</p><p>modification, no new architecture, no contradiction re-opening, no D-3</p><p>activation, no pause lift, no architectural re-determination — each</p><p>honoured with evidence (d6 §5) and independently corroborated by</p><p>repository forensics and fresh gate runs. The deliberate routing of</p><p>posture notes (a)–(d) rather than their resolution demonstrates the</p><p>F:13 discipline (F13-R-2 Hidden Re-Determination) held under pressure.</p><p>RC-11 was correctly assessed NOT TRIGGERED (all-additive change set; d5</p><p>§5). State propagation was complete at the review write point (DECOR,</p><p>session-log, tranche-map, INDEX refresh 152) and preservation commits</p><p>were executed under explicit Authority grant without scope creep.</p><p class="md-heading md-h2">8. Final Disposition — RECOMMENDATION</p><p><strong>RECOMMENDED: PASS WITH CONDITIONS.</strong></p><p>All review sections pass with no blocking findings; the recommendation</p><p>carries conditions because four routed posture notes (RV-1..RV-4) await</p><p>explicit Authority disposition, which should be recorded — not silently</p><p>assumed — as the certification estate is assembled:</p><ul class="md-list"><li><strong>COND-1</strong> — Authority disposition of RV-1..RV-4 (acknowledge as</li></ul><p>  doctrine-consistent posture, or route) recorded in the certification</p><p>  artefact set during ECOS-F:13 Certification Assembly. No code change</p><p>  is authorised by these dispositions.</p><ul class="md-list"><li><strong>COND-2</strong> — Conditions COND-1 (dispositioned) and RV-6 (open exit</li></ul><p>  gates EG-13-B/D/G) tracked in the EG-13-D certification artefact set.</p><p>**The disposition of this review is reserved to the Programme</p><p>Authority.** This report is ineffective until the Authority confirms the</p><p>disposition (or returns/amends it). Upon Authority confirmation of PASS</p><p>or PASS WITH CONDITIONS, the next eligible activity is:</p><p><strong>SD-13-2-2 — ECOS-F:13 Certification Assembly.</strong></p><p>No tranche transition, pause lift, architecture amendment or</p><p>certification grant is effected by this report.</p><p class="md-heading md-h2">9. Authority-Axis Statement</p><ul class="md-list"><li><strong>Where authority does not live:</strong> in this report. Checklist verdicts,</li></ul><p>  findings and the recommended disposition are evidence and advice.</p><ul class="md-list"><li><strong>Where authority does live:</strong> in the Programme Authority&#39;s</li></ul><p>  confirmation of the disposition of AUTHORITY-ECOS-F-13-2-REVIEW-01,</p><p>  alone capable of rendering ECOS-F:13:2 COMPLETE · ACCEPTED.</p><ul class="md-list"><li><strong>What authority is exercised:</strong> review verification only — fresh gate</li></ul><p>  re-execution, repository forensics, deliverable inspection. No</p><p>  architectural, doctrinal or certification authority.</p><ul class="md-list"><li><strong>What authority is prohibited:</strong> self-ratification of this review;</li></ul><p>  resolution of RV-1..RV-4 within F:13; certification grants by evidence</p><p>  alone.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-13-2 — Review Report</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Response to AUTHORITY-ECOS-F-13-2-REVIEW-01 — Conformance Remediation and Hardening Review**</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Work Unit: ECOS-F:13:2 — Conformance Remediation and Hardening</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Prerequisite Commission: AUTHORITY-ECOS-F-13-2-COMMISSION-01</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Review Act: AUTHORITY-ECOS-F-13-2-REVIEW-01 (filed verbatim at this directory)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Status: REVIEW-READY — RECOMMENDATION ONLY. Final disposition (PASS /</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> PASS WITH CONDITIONS / RETURN FOR AMENDMENT / REJECT) is reserved to the</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> Programme Authority. This report renders nothing effective.</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Review evidence date: 2026-12-02</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> Lattice HEAD at review: `605e0536` lineage — preservation commit `605e6fe`</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> (ECOS-F-13-2), tree clean.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> Review evidence basis: fresh re-execution of every discipline gate against</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> the committed estate (logs `ECOS-F-13-2-review-*.log` in the Tranche-13</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> results directory), plus the filed :13:2 deliverable estate (d1–d6 +</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> execution record) and repository forensics.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ---</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> ## 1. Executive Summary</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ECOS-F:13:2 executed the four commissioned work packages (GAP-1/HR-1,</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> GAP-3/HR-3, GAP-4/HR-4, GAP-5/HR-5) exactly within the authorised scope,</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> with all changes additive to lattice (`56e0536` → commit `605e6fe`;</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> zero modifications to tracked files, zero Store/admission semantics</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> change, Register Revision 14 preserved, RC-11 not triggered).</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> All six review questions are answered YES. All six checklist sections</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> (A–F) evaluate PASS against fresh, machine-checkable evidence. The</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> certification-readiness assessment is affirmative: the commissioned gaps</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> are closed operationally (executable corpora, real chain, real admission,</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> deterministic CLI exit semantics), not declaratively.</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> Four honest posture notes (a)–(d), deliberately routed by the work unit</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> for Authority disposition rather than silently &quot;fixed&quot;, are recorded as</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> findings RV-1..RV-4 (Minor; doctrine-consistent, zero divergence). Because</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> those dispositions remain open, the recommended disposition is **PASS</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> WITH CONDITIONS** with the notes dispositioned during Certification</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> Assembly.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ## 2. Scope Confirmation</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> Reviewed: deliverables d1–d6, execution record, Work Packages A–D, the</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> AV/DCV/ACA/FV evidence series, state propagation records (DECOR,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> session-log §10–§11, tranche-map `:13-2-execution` addendum, INDEX</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> refresh 152) and certification-readiness evidence. Review limited to</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> GAP-1/HR-1, GAP-3/HR-3, GAP-4/HR-4, GAP-5/HR-5.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> Excluded and not entered into: new architecture proposals, F:12 topology</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> determinations, pause-lift requests, registry implementation matters,</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> future tranche concerns, modification of any F:12 decision.</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> ## 3. Review Questions</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | RQ | Answer | Basis |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> |---|---|---|</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> | RQ-1 GAP-1 closure | **YES** | Absence gate + `absencecheck` CLI implemented as identifiers-only observability (AB-1..AB-4 scans + AB-5..AB-7 negative-guard presence). Golden corpus 46 classes/181 files; fresh run `ABSENCE: PASS` exit 0 (`ECOS-F-13-2-review-absencecheck.log`). Dark corpus lives in `t.TempDir()` only — no estate mutation. Stem list restricted to `federat`/`collaborat`/`crossestate`/`crossboundary` and guarded against forbidden-stem drift (`TestAbsenceStemListDiscipline`). No architectural expansion: the capability observes the determined exclusion posture (ADR-0150 LD-3.1); it determines nothing. |</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> | RQ-2 GAP-3 closure | **YES** | DCV-1..DCV-7 walk the real DM-1 chain (ADR-0146, cited verbatim in the test-file header) against the real store, real admission pipeline, real discovery executor pinned to Register Revision 14 and real visibility runtime — no stage simulated (d2 §3–§4). Negative outcomes retained honestly: posture notes (a)–(d) recorded (d2 §5) and routed to this review (execution record §8), deliberately not altered — altering them would be new architecture, prohibited by commission §13. |</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> | RQ-3 GAP-4 closure | **YES** | ACA-1..ACA-6 verify the DM-9 access-alignment posture against ADR-0146 DM-9, consistent with the DCV findings (honest negatives (c)/(d) shared between d2 and d3). Zero-grant-path refusals evidenced (ACA-3). No scope expansion performed. |</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> | RQ-4 GAP-5 closure | **YES** | The C-12 fidelity contract is formally established at `lattice/docs/fidelity/c12-fidelity-contract.md` (FID-1..FID-6) and verified through executable validation: FV-1..FV-5 golden/dark/integration corpus; golden chain of 9 fixtures through real admission with verified counters (6 classes/6 records/8 refs/5 designation/8 trust surfaces/10 checks); `fidelitycheck` CLI with deterministic exit semantics (PASS exit 0, FAIL exit 1, verified during execution); FID-WALK retrieval revalidation as the admission-bypass surface (d4). |</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | RQ-5 Governance discipline | **YES** | Scope respected (commission §4; d6 §5 honour record); zero architectural divergence; no D-3 activation; no pause lifted; ADR-0145..0150 untouched (verified by repository forensics — last `docs/adr/` change predates :13:2 at commit `8727ad05`; lattice diff `56e0536..605e6fe` contains no `internal/contract` or `tests/fixtures` paths); Register Revision 14; preservation commits `a8969613`, `a3c3f14e`, `605e6fe`; repositories clean post-commit. |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> | RQ-6 Certification readiness | **YES** | d6 §4: no architectural, conformance or hardening blocker remains; the successor work unit&#39;s scope is assembly (consolidate evidence, execute EG-13-A..EG-13-H assessments, assemble CP-F Entry Assessment, reconcile deferred concerns into certification positioning), not production. |</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ## 4. Checklist Results</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> ### Section A — Structural-Absence Observability: **PASS**</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> </span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> | ID | Verdict | Evidence |</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> |---|---|---|</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> | A-1 | PASS | `lattice/internal/absence/absence.go`, `lattice/cmd/absencecheck/main.go` (d1 §3) |</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | A-2 | PASS | AV-1..AV-8 present and green in the fresh targeted run (26/26 subtests, 0 FAIL: `ECOS-F-13-2-review-targeted-tests.log`) |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> | A-3 | PASS | Golden corpus declared and traceable: 46 classes / 181 files (d1 §4) |</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | A-4 | PASS | Fresh CLI run: `ABSENCE: PASS`, exit 0 (`ECOS-F-13-2-review-absencecheck.log`) |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> | A-5 | PASS | PASS state fresh-demonstrated; FAIL state demonstrated through AV dark corpus (planted violations in `t.TempDir()`; CLI FAIL exit 1 verified at execution, d5 §4) |</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | A-6 | PASS | No Store semantic alteration — all changes additive; registergen `-verify` empty diff (fresh) |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | A-7 | PASS | No admission-path alteration — zero tracked-file modifications in `605e6fe`; empty-diff behavioural corpus gate (0 orphans, fresh) |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | A-8 | PASS | GAP-1 closed (d1 §8) |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ### Section B — Discovery-Chain Verification: **PASS**</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> | ID | Verdict | Evidence |</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> |---|---|---|</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | B-1 | PASS | DCV-1..DCV-7 complete, green in fresh corpus run |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | B-2 | PASS | Real ADR-0146 DM-1 chain utilised — file header cites ADR-0146 verbatim; no simulated stage (d2 §3) |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | B-3 | PASS | Stage-by-stage traceability matrix (d2 §4) incl. VG-1..VG-5 coverage (d2 §4.1) |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | B-4 | PASS | Negatives retained honestly — posture notes (a)–(d) recorded verbatim, not altered (d2 §5) |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | B-5 | PASS | Negatives routed to this review (d2 §5; execution record §8) |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | B-6 | PASS | No fabricated positive findings — matrix reports actual behaviour including typed-failure and refusal paths (DCV-2, DCV-5, DCV-6) |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | B-7 | PASS | GAP-3 closed (d2 §8) |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> ### Section C — DM-9 Access Alignment: **PASS**</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> | ID | Verdict | Evidence |</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> |---|---|---|</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | C-1 | PASS | ACA-1..ACA-6 complete, green in fresh corpus run |</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> | C-2 | PASS | DM-9 access path examined against ADR-0146 (d3 §2–§4) |</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | C-3 | PASS | Consistent with discovery verification — shared honest negatives (c)/(d) (d3 §5) |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | C-4 | PASS | Honest negatives preserved, not altered |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | C-5 | PASS | No scope expansion performed (d6 §5 honour record) |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | C-6 | PASS | GAP-4 closed (d3 §8) |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ### Section D — C-12 Fidelity Contract: **PASS**</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> | ID | Verdict | Evidence |</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> |---|---|---|</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> | D-1 | PASS | Contract documented: `lattice/docs/fidelity/c12-fidelity-contract.md`, FID-1..FID-6 (d4 §3) |</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> | D-2 | PASS | FID suites complete: unit dark paths (`internal/fidelity/fidelity_test.go`) + FV-1..FV-5 |</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> | D-3 | PASS | Executable — fresh corpus run green; golden chain through real admission |</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> | D-4 | PASS | Golden fixture chain operational; counters verified 6 classes / 6 records / 8 refs / 5 designation / 8 trust surfaces / 10 checks (d4 §5) |</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> | D-5 | PASS | Revalidation surface defined: FID-WALK retrieval revalidation (admission-bypass detection) (d4 §4) |</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> | D-6 | PASS | Deterministic exit semantics: `-store` required; PASS exit 0 / FAIL exit 1 / usage exit 2, both paths CLI-verified at execution (d4 §6) |</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> | D-7 | PASS | GAP-5 closed (d4 §8) |</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> ### Section E — Governance Conformance: **PASS**</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> | ID | Verdict | Evidence |</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> |---|---|---|</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> | E-1 | PASS | Commission §4 scope only (GAP-1/3/4/5, HR-1/3/4/5); nothing else touched (d6 §5) |</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> | E-2 | PASS | Zero architectural divergences; posture notes routed, not resolved |</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> | E-3 | PASS | No D-3 candidate activated (d5 §8; :13:1 d5 posture preserved) |</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> | E-4 | PASS | Register Revision 14; thirteen standing pauses UNLIFTED |</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> | E-5 | PASS | ADR-0145..0150 untouched — `docs/adr/` last modified at `8727ad05` (pre-:13:2); lattice diff contains no contract/fixture paths |</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> | E-6 | PASS | Register Revision 14 recorded (d5 §5; registergen empty diff fresh) |</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> | E-7 | PASS | DECOR promoted diff-clean; session-log §10–§11; tranche-map `:13-2-execution`; INDEX refresh 152 |</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> | E-8 | PASS | All seven deliverables headed REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-13-2-REVIEW-01 |</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> | E-9 | PASS | Preservation commits `605e6fe` (lattice), `a8969613` + `a3c3f14e` (chorais) under explicit Authority grant |</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> | E-10 | PASS | Lattice tree clean at `605e6fe`; chorais clean except excluded root scratch files (excluded per grant §3) |</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> ### Section F — Engineering Discipline: **PASS**</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> | ID | Verdict | Evidence (fresh re-run at review, 2026-12-02) |</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> |---|---|---|</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> | F-1 | PASS | `go run ./cmd/registergen -verify` exit 0, empty diff (`ECOS-F-13-2-review-registergen-verify.log`) |</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> | F-2 | PASS | `go run ./cmd/behaviourgen -verify` exit 0, empty diff, 0 orphans (`ECOS-F-13-2-review-behaviourgen-verify.log`) |</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> | F-3 | PASS | `go test ./tests/ -count=1` ok (`ECOS-F-13-2-review-go-test-corpus.log`) |</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> | F-4 | PASS | `go vet ./...` clean (`ECOS-F-13-2-review-go-vet.log`) |</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> | F-5 | PASS | `go build ./...` clean (`ECOS-F-13-2-review-go-build.log`) |</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> | F-6 | PASS | `gofmt -l` (new packages) empty (`ECOS-F-13-2-review-gofmt.log`) |</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> | F-7 | PASS | `go run ./cmd/absencecheck` — ABSENCE: PASS exit 0 (`ECOS-F-13-2-review-absencecheck.log`) |</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> | F-8 | PASS | No unresolved conformance defects — all commissioned gaps closed; routed posture notes are observations, not defects |</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> ## 5. Findings Register</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> | ID | Description | Evidence | Severity | Required action | Closure criteria |</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> |---|---|---|---|---|---|</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> | RV-1 | Enumeration posture: `store.Enumerate` ungated but reference-only (no content) | d2 §5 (a) | Minor | Authority disposition recorded during Certification Assembly; no code change | Disposition recorded in the certification artefact set; if contested, route to a separate Authority architectural act (not resolvable within F:13) |</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> | RV-2 | Visibility proposes (`VISIBILITY-ACCESS-DECISION`) but never positively grants; proposal unconsumed in-process | d2 §5 (b) | Minor | As RV-1 | As RV-1 |</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> | RV-3 | In-process content retrieval precedes the visibility gate; the gate disciplines the result plane, not store reads | d2 §5 (c) | Minor | As RV-1 | As RV-1 |</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> | RV-4 | `FB-TRUST-POSTURE-RECORD` estate consumed ungated by ACCESS evaluation as a doctrine input | d2 §5 (d), d3 §5 | Minor | As RV-1 | As RV-1 |</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> | RV-5 | FID-2 counts designation references informationally and never existence-checks them (generated fixtures carry phantom `-000` targets) — documented contract design | d4 §4 | Informational | None — recorded design decision within the accepted contract | None (design record) |</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> | RV-6 | EG-13-B (whole-register conformance), EG-13-D (certification artefact assembly) and EG-13-G (CP-F entry assessment) remain open exit gates owned by Certification Assembly | d6 §4.2 | Informational | Executed by the successor work unit | EG-13-B/D/G satisfied at F:13 closure |</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> No Critical or Major findings. No blocking findings.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> ## 6. Certification Readiness Assessment</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> | CR | Determination (recommended) |</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> |---|---|</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> | CR-1 | **YES** — all commissioned deliverables exist and are complete: d1–d6 + execution record, each with authority-axis statement, filed and preserved in commit `a3c3f14e` |</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> | CR-2 | **YES** — all commissioned gaps (GAP-1/3/4/5) and hardening requirements (HR-1/3/4/5) addressed strictly within authorised scope |</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> | CR-3 | **YES** — conformance is operational, not declarative: executable corpora over the real store/admission/discovery/visibility estate, deterministic CLI exit semantics, empty-diff regeneration gates re-run fresh at this review |</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> | CR-4 | **NO** — no additional remediation required before Certification Assembly; the four posture notes require disposition (a recorded Authority acknowledgement), not remediation |</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> | CR-5 | **YES** — ECOS-F:13 should proceed to SD-13-2-2 Certification Assembly, carrying the conditions in §7 |</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> ## 7. Governance Compliance Determination</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> </span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> The work unit complied with every commission restriction (§13): no ADR</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> modification, no new architecture, no contradiction re-opening, no D-3</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> activation, no pause lift, no architectural re-determination — each</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> honoured with evidence (d6 §5) and independently corroborated by</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> repository forensics and fresh gate runs. The deliberate routing of</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> posture notes (a)–(d) rather than their resolution demonstrates the</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> F:13 discipline (F13-R-2 Hidden Re-Determination) held under pressure.</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> RC-11 was correctly assessed NOT TRIGGERED (all-additive change set; d5</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> §5). State propagation was complete at the review write point (DECOR,</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> session-log, tranche-map, INDEX refresh 152) and preservation commits</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> were executed under explicit Authority grant without scope creep.</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> </span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> ## 8. Final Disposition — RECOMMENDATION</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> </span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> **RECOMMENDED: PASS WITH CONDITIONS.**</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> All review sections pass with no blocking findings; the recommendation</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> carries conditions because four routed posture notes (RV-1..RV-4) await</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> explicit Authority disposition, which should be recorded — not silently</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> assumed — as the certification estate is assembled:</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> </span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> - **COND-1** — Authority disposition of RV-1..RV-4 (acknowledge as</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>   doctrine-consistent posture, or route) recorded in the certification</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>   artefact set during ECOS-F:13 Certification Assembly. No code change</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>   is authorised by these dispositions.</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> - **COND-2** — Conditions COND-1 (dispositioned) and RV-6 (open exit</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>   gates EG-13-B/D/G) tracked in the EG-13-D certification artefact set.</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> </span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> **The disposition of this review is reserved to the Programme</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> Authority.** This report is ineffective until the Authority confirms the</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> disposition (or returns/amends it). Upon Authority confirmation of PASS</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> or PASS WITH CONDITIONS, the next eligible activity is:</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> </span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> **SD-13-2-2 — ECOS-F:13 Certification Assembly.**</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> No tranche transition, pause lift, architecture amendment or</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> certification grant is effected by this report.</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> </span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> ## 9. Authority-Axis Statement</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> </span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> - **Where authority does not live:** in this report. Checklist verdicts,</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>   findings and the recommended disposition are evidence and advice.</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> - **Where authority does live:** in the Programme Authority&#39;s</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>   confirmation of the disposition of AUTHORITY-ECOS-F-13-2-REVIEW-01,</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>   alone capable of rendering ECOS-F:13:2 COMPLETE · ACCEPTED.</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> - **What authority is exercised:** review verification only — fresh gate</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a>   re-execution, repository forensics, deliverable inspection. No</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>   architectural, doctrinal or certification authority.</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> - **What authority is prohibited:** self-ratification of this review;</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>   resolution of RV-1..RV-4 within F:13; certification grants by evidence</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>   alone.</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d95dc13deb92cc43e561.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-13-Integration-Hardening-and-Certification/ECOS-F-13-2-review-report.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-d95dc13deb92cc43e561&quot;,
+  &quot;title&quot;: &quot;ECOS-F-13-2-review-report.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-d95dc13deb92cc43e561&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d95dc13deb92cc43e561&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d95dc13deb92cc43e561&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

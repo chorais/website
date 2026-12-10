@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Running the LRV example corpus yourself: deterministic runs with no model at all, multi-perspective runs, and live runs against your own Ollama endpoint with every parameter declared.">
+<title>Running the example corpus · Lattice developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="../../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../example-scenarios.html">Examples</a></li>
+      <li><a href="../lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="../capability-map.html">Capability map</a></li>
+      <li><a href="../../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="930" y1="105" x2="1100" y2="165"/>
+        <line x1="1100" y1="165" x2="1255" y2="105"/>
+        <line x1="1100" y1="165" x2="1145" y2="250"/>
+      </g>
+      <g stroke="#FF8A65" stroke-width="1" opacity="0.26">
+        <line x1="1145" y1="250" x2="1255" y2="105"/>
+        <line x1="930" y1="105" x2="1145" y2="250"/>
+      </g>
+      <circle cx="1095" cy="160" r="120" fill="#FF8A65" opacity="0.05"/>
+      <circle class="node" cx="930" cy="105" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1100" cy="165" r="7" fill="#FF8A65"/>
+      <circle class="node node--fast" cx="1255" cy="105" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1145" cy="250" r="6" fill="#8B7DFF"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Developer guide · 4 of 4</p>
+      <h1>Running the example corpus</h1>
+      <p class="sub">Every recorded example on this site is a file you can run yourself: deterministically with nothing but Go, or live against your own model endpoint with every parameter declared.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>The examples behind the scenario and walkthrough pages on this site are not write-ups of something that happened once on someone else's machine. Each one is a <strong>descriptor</strong>: a self-contained YAML file of record in <code>tests/descriptors/</code>, carrying the evidence corpus, the perspectives, the lens chain and the questions. The <code>lrv</code> harness loads a descriptor, validates it, digests it, binds it, and executes it. What this page adds to the <a href="build-and-run.html">build page</a> is the full picture: what the corpus contains, the three execution postures, and how to point the live posture at your own model.</p>
+
+      <h2>What is in the corpus</h2>
+      <p>There are dozens of descriptors, each exercising a different facet of the fabric. The ones this site tells as stories include the Sun example, the disease example, the four canonical scenario flows, and the live self-description commissions. Descriptors are versioned and digested, so a run is bound to the exact example text it executed. Browsing <code>tests/descriptors/</code> is a legitimate way to learn the system: the files are readable and their header comments explain what each example demonstrates.</p>
+
+      <h2>Posture one: deterministic, nothing required</h2>
+      <p>The default provider is a built-in deterministic one, running at effective temperature zero:</p>
+      <pre><code>./lrv -descriptor tests/descriptors/EX-SUN.yaml -journal-out journal.yaml</code></pre>
+      <p>No endpoint, no key, no model server. This posture exists so that the entire example corpus is runnable and checkable by anyone, and so that the harness's record-keeping, gating and journal machinery can be exercised without any live dependency. Every journal it writes is a self-verifying replay artefact.</p>
+
+      <h2>Posture two: multi-perspective</h2>
+      <pre><code>./lrv -descriptor tests/descriptors/EX-SUN.yaml -multi-perspective \
+      -journal-out journal-multi.yaml</code></pre>
+      <p>The same example, executed across its declared perspectives rather than a single pass. This is the posture behind the multi-truth-model stories: where the Sun page on this site describes six perspectives' answers surviving side by side, this flag is the machinery that produced that shape.</p>
+
+      <h2>Posture three: live, against your own model</h2>
+      <p>The same descriptors can be executed through a live generation model:</p>
+      <pre><code>./lrv -provider llm -descriptor tests/descriptors/EX-SUN.yaml \
+      -journal-out journal-live.yaml -llm-salt my-declared-salt</code></pre>
+      <p>The live transport speaks the <strong>Ollama HTTP protocol</strong>, so a locally running Ollama endpoint is enough. Point it at your own machine:</p>
+      <pre><code>./lrv -provider llm -descriptor tests/descriptors/EX-SUN.yaml \
+      -llm-endpoint http://localhost:11434 -llm-salt my-declared-salt \
+      -journal-out journal-live.yaml</code></pre>
+      <p>Three things to know before your first live run:</p>
+      <ul>
+        <li><strong>Every operational parameter is declared, never hidden.</strong> Endpoint, model, context window, generation limit and recovery bound are all flags, with environment fallbacks and disclosed defaults. An invocation that sets nothing reproduces the historical posture exactly; invalid values are refused with typed errors rather than silently defaulted.</li>
+        <li><strong>The model set is closed by governance.</strong> Three models are authorised of record: <code>gemma4:26b</code>, <code>gemma4:12b</code> and <code>gpt-oss:latest</code>. A model outside that set is refused, deliberately, from the flag and the environment alike. So "your own model" today means one of those three running on your own endpoint. Widening the set is a governance decision, not a configuration change, and that is the point: the model behind a recorded run is part of the run's meaning, so the set of acceptable models is part of the system's record rather than a user preference.</li>
+        <li><strong>A declared execution salt is required.</strong> The live transport runs at temperature zero, always. Recovery from a non-conforming model response uses a salt that perturbs the declared input, never the sampler, and never shops for answers. Recovery is bounded at three attempts by governance, and the first attempt whose output passes the gates is accepted.</li>
+      </ul>
+
+      <h2>The full configuration surface</h2>
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Flag</th><th>Environment</th><th>Default of record</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Endpoint</td><td><code>-llm-endpoint</code></td><td><code>WS_D_LLM_ENDPOINT</code></td><td>a disclosed historical operator address</td></tr>
+          <tr><td>Model</td><td><code>-llm-model</code></td><td><code>WS_D_LLM_MODEL</code></td><td><code>gemma4:26b</code></td></tr>
+          <tr><td>Context window</td><td><code>-llm-num-ctx</code></td><td><code>LATTICE_TEST_LLM_NUM_CTX</code></td><td><code>8192</code></td></tr>
+          <tr><td>Generation limit</td><td><code>-llm-num-predict</code></td><td><code>LATTICE_TEST_LLM_NUM_PREDICT</code></td><td><code>2048</code></td></tr>
+          <tr><td>Recovery attempts</td><td><code>-llm-max-attempts</code></td><td>none</td><td><code>3</code> (may tighten to 1 or 2, never exceed)</td></tr>
+          <tr><td>Execution salt</td><td><code>-llm-salt</code></td><td>none</td><td>minted per attempt</td></tr>
+        </tbody>
+      </table>
+      <p>The endpoint default is the historical operator's LAN address, disclosed deliberately rather than hidden: live execution against any other endpoint, such as your own Ollama, must declare the endpoint, and that declaration is exactly the discipline the system wants. Configuration that has no effect is refused, not ignored: passing any live-transport flag to a deterministic run is an error, because a run should never silently absorb a parameter that cannot influence it.</p>
+
+      <h2>What you get, and what you do not get</h2>
+      <p>Every run, in any posture, writes a complete journal: the descriptor digest, the stages, the gates, the confidence posture, the refusals if any, and the digests that make the journal self-verifying. A live run against your own endpoint is a new estate of your own making, which is exactly what it should be.</p>
+      <p>What you do not get is a regeneration of someone else's run. The accepted estates in <code>tests/results/</code> are historical evidence of record, and the replay doctrine holds here as everywhere: replay means validate the captured estate, never regenerate understanding. Your live run is your run. Its value is that it is on the record, gate-checked and self-verifying, under the same rules that governed every recorded run described on this site.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> start deterministic, read the journal, then go live against your own endpoint with the endpoint declared and the salt declared. The harness treats your run with the same seriousness as any recorded run in the estate, because that is the only mode it has.</p>
+      </div>
+
+      <nav class="pager" aria-label="Developer order">
+        <a href="command-reference.html">Previous: the command reference</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

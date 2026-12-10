@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. progression.go — Draft.">
+<title>progression.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-bbf089b03788f1730840","title":"progression.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-bbf089b03788f1730840"],"source_passages":[{"source_id":"src-bbf089b03788f1730840","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-bbf089b03788f1730840","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>progression.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>9baf7738eb720db0d9e037bf3befd22ee9beea9acb7756a39cad8e4000f8ed47</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> package lifecycle</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> import (</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> 	gen &quot;github.com/chorais/lattice/internal/contract/gen&quot;</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> 	&quot;github.com/chorais/lattice/internal/store&quot;</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> )</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> // State progression machinery (ECOS-F:9:3 D-3 §SPR; AUTHORITY-ECOS-F:9:5</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> // D-4): lifecycle progression is monotonic and reconstructable from appended</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> // lineage (SPR-9-4, SPR-9-5) — the M7-8 realisation target. The progression</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> // audit derives the progression chain from Derived From lineage references</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> // alone: no progression state is stored anywhere outside the appended record</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> // estate, and the reconstruction is deterministic (SPR-9-6; INV-9-L12).</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> // Progression paths never grant: every progression path terminates in a</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> // record, a re-evaluation outcome or a governance act carried as routing</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> // data (RST-9-A; the lineage Assessment Never Grants → Re-Evaluation Never</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> // Grants → Governance Determines).</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> // The canonical progression stage tokens (SPR-9-4): the machinery record</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> // stages whose first occurrences, in root→leaf encounter order, constitute a</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> // complete governed lifecycle progression.</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> const (</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> 	StageStimulusRecord            = &quot;STIMULUS-RECORD&quot;</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 	StageReviewInstance            = &quot;REVIEW-INSTANCE&quot;</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> 	StageReviewTransitionEvaluated = &quot;REVIEW-TRANSITION:EVALUATED&quot;</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> 	StageRoutingResult             = &quot;ROUTING-RESULT&quot;</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> 	StageReviewTransitionClosed    = &quot;REVIEW-TRANSITION:CLOSED&quot;</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> )</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> // canonicalStages is the canonical five-token progression order (SPR-9-4).</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> var canonicalStages = []string{</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 	StageStimulusRecord,</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 	StageReviewInstance,</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> 	StageReviewTransitionEvaluated,</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 	StageRoutingResult,</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 	StageReviewTransitionClosed,</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> }</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> // ProgressionAudit is the deterministic reconstruction of a lifecycle</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> // progression from appended lineage: the chain in root→leaf order, the</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> // monotonicity disposition (SPR-9-4), the observed stage sequence and the</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> // completeness disposition against the canonical five-token order (SPR-9-6).</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> type ProgressionAudit struct {</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 	Chain     []gen.Lifecycle</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 	Complete  bool</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 	Monotonic bool</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 	Stages    []string</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> }</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> // AuditProgression reconstructs the lifecycle progression terminating at the</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> // named leaf record (SPR-9-5): the chain is walked backwards through Derived</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> // From lineage references (each record&#39;s first lineage reference), retrieved</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> // through the certified persistence path, and evaluated in root→leaf order.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> // A cycle is an internal invariant violation and fails typed (SPR-9-5).</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> func (p *Path) AuditProgression(leafID string) (ProgressionAudit, error) {</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> 	if leafID == &quot;&quot; {</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> 		return ProgressionAudit{}, store.ET1(&quot;progress&quot;, ff9, &quot;Id&quot;,</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 			&quot;SPR-9-5: the progression leaf identity is empty&quot;)</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> 	}</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> 	var backwards []gen.Lifecycle</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 	visited := map[string]bool{}</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> 	cur := leafID</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 	for {</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 		if visited[cur] {</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 			return ProgressionAudit{}, store.ET1(&quot;progress&quot;, ff8, &quot;Derived From&quot;,</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> 				&quot;SPR-9-5: the progression lineage contains a cycle at &quot;+cur)</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 		}</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 		visited[cur] = true</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 		rec, err := p.Retrieve(cur)</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 		if err != nil {</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> 			return ProgressionAudit{}, err</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> 		}</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 		backwards = append(backwards, rec)</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 		if len(rec.DerivedFrom) == 0 {</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> 			break</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 		}</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 		cur = rec.DerivedFrom[0].Identifier</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 	}</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 	// Reverse into root→leaf order.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> 	chain := make([]gen.Lifecycle, len(backwards))</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> 	for i, rec := range backwards {</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> 		chain[len(backwards)-1-i] = rec</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 	}</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 	audit := ProgressionAudit{Chain: chain, Monotonic: true}</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> 	// Monotonicity (SPR-9-4): review states are non-decreasing in</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> 	// progression rank across the chain in root→leaf order (NOT-APPLICABLE</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 	// records participate in no state ordering), and issuance sequences are</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 	// non-decreasing (SCR-9-5 — sequences are consumed in strict order).</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 	prevOrder := -1</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 	prevSeq := &quot;&quot;</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 	for _, rec := range chain {</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> 		if order := stateOrder(rec.LifecycleState); order &gt;= 0 {</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> 			if prevOrder &gt;= 0 &amp;&amp; order &lt; prevOrder {</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> 				audit.Monotonic = false</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> 			}</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> 			prevOrder = order</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 		}</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 		if rec.IssuanceSequence != &quot;&quot; &amp;&amp; prevSeq != &quot;&quot; &amp;&amp; rec.IssuanceSequence &lt; prevSeq {</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 			audit.Monotonic = false</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 		}</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> 		if rec.IssuanceSequence != &quot;&quot; {</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 			prevSeq = rec.IssuanceSequence</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> 		}</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> 	}</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 	// Stage observation (SPR-9-6): the first occurrence of each canonical</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> 	// stage token in encounter order.</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> 	for _, rec := range chain {</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> 		stage := progressionStage(rec)</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> 		if stage == &quot;&quot; {</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> 			continue</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> 		}</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> 		seen := false</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 		for _, s := range audit.Stages {</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 			if s == stage {</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 				seen = true</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 				break</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 			}</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 		}</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 		if !seen {</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 			audit.Stages = append(audit.Stages, stage)</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 		}</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 	}</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 	audit.Complete = len(audit.Stages) == len(canonicalStages)</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 	for i, s := range canonicalStages {</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 		if audit.Stages[i] != s {</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 			audit.Complete = false</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 			break</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 		}</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 	}</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	return audit, nil</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> }</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> // progressionStage maps a machinery record onto its canonical progression</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> // stage token (&quot;&quot; for records that participate in no canonical stage).</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> func progressionStage(rec gen.Lifecycle) string {</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 	switch rec.RecordKind {</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 	case KindStimulusRecord:</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 		return StageStimulusRecord</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 	case KindReviewInstance:</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 		return StageReviewInstance</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 	case KindReviewTransition:</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 		switch rec.LifecycleState {</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 		case StateEvaluated:</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 			return StageReviewTransitionEvaluated</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 		case StateClosed:</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 			return StageReviewTransitionClosed</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 		}</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 		return &quot;&quot;</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 	case KindRoutingResult:</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> 		return StageRoutingResult</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 	default:</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 		return &quot;&quot;</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 	}</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> }</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-bbf089b03788f1730840.html#L1">lattice/internal/lifecycle/progression.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-bbf089b03788f1730840&quot;,
+  &quot;title&quot;: &quot;progression.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-bbf089b03788f1730840&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-bbf089b03788f1730840&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-bbf089b03788f1730840&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

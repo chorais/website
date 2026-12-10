@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-10-2-d5-operations-observability-specification.md — Draft.">
+<title>ECOS-F-10-2-d5-operations-observability-specification.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-e113fce6f4b397a377ef","title":"ECOS-F-10-2-d5-operations-observability-specification.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-e113fce6f4b397a377ef"],"source_passages":[{"source_id":"src-e113fce6f4b397a377ef","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-e113fce6f4b397a377ef","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-10-2-d5-operations-observability-specification.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>1cb717469e8db8be12d31df10da35af6fdb13d0de498ba966e257d37ecc0e862</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:10:2 — D-5: Operations &amp; Observability Specification (PS-7 / PS-8)</p><blockquote><p>Deliverable of ECOS-F:10:2 — Platform Surface Specification</p><p>(Authority execution directive following AUTHORITY-ECOS-F-10-1-REVIEW-01</p><p>SD-1; specification only — no implementation, no tooling).</p><p>Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</p><p>Sequence position: 5 of 5.</p><p>**This deliverable discharges specification obligation SP-4</p><p>(Non-Assessment Marker)** — adopted as mandatory by</p><p>AUTHORITY-ECOS-F-10-1-REVIEW-01 RD-4. Discharge is claimed in §6 and</p><p>cross-checked in the execution record.</p></blockquote><p class="md-heading md-h2">1. Scope</p><p>Normative definitions of the <strong>PS-7 Operations Surface</strong> (the day-to-day</p><p>operator control plane: startup, shutdown, restart, health verification,</p><p>operational records) and the <strong>PS-8 Observability Surface</strong> (operator-</p><p>facing visibility into the operating estate, and the boundary between</p><p>operational records and certified evidence records).</p><p>Governing constraints: <strong>PB-4</strong> (administrative access never invalidates</p><p>governance — cornerstone), <strong>PB-11</strong> (evidence-class separation),</p><p><strong>PB-8</strong>, <strong>PB-9</strong>, <strong>PB-10</strong>, <strong>OC-5</strong>, <strong>OC-6</strong>, <strong>OC-7</strong>, <strong>OB-1</strong>..</p><p><strong>OB-6</strong>, risks <strong>F10-R-4</strong> (operator-plane governance drift), <strong>F10-R-8</strong></p><p>(observability-to-assessment drift, doctrine-sensitive), <strong>F10-R-9</strong></p><p>(restart recomputation).</p><p class="md-heading md-h2">2. Interaction classification (C/S/X)</p><table class="md-table"><thead><tr><th>Interaction</th><th>Class</th><th>Justification</th></tr></thead><tbody><tr><td>Start/stop/restart, health/readiness checks (A-11..A-12)</td><td><strong>C</strong></td><td>Read-only or lifecycle-acting on recorded state; no recomputation (OC-5).</td></tr><tr><td>Read operational events (A-13)</td><td><strong>C</strong></td><td>Read-only; evidence estate read is read-only (OC-6, PB-11).</td></tr><tr><td>Raise operational finding (A-14)</td><td><strong>S</strong></td><td>Creates an operational record routed to Authority review — <strong>not</strong> a governance act (OB-4).</td></tr><tr><td>Operational/telemetry records produced by the estate</td><td><strong>S</strong></td><td>Operational-plane records only (PB-8, PB-11).</td></tr><tr><td>Operator action creating a governance-equivalent record</td><td><strong>X</strong></td><td>Prohibited (X-4; PB-4, OB-1).</td></tr><tr><td>Telemetry consumed as assessment/evaluation/re-evaluation-triggering input</td><td><strong>X</strong></td><td>Prohibited (X-6; PB-11; SP-4 marker).</td></tr><tr><td>Restart or health machinery recomputing certified outcomes</td><td><strong>X</strong></td><td>Prohibited (X-8; OC-5).</td></tr></tbody></table><p class="md-heading md-h2">3. Operations requirements (PS-7)</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>OPS-1</td><td>Start/stop/restart (A-11, OP-OPS) operate the installed instance; <strong>restart purity (OC-5) is binding</strong> — restart reads recorded outcomes only and performs no recomputation of certified outcomes (D-3 §6 carries the full invariant; restated here as the operating rule).</td><td>OC-5; X-8; F10-R-9</td></tr><tr><td>OPS-2</td><td>Health/readiness checks (A-12) are <strong>read-only</strong>: they confirm liveness and seam responsiveness; they never re-execute capability behaviour (the deploy-time health check that re-runs engine outcomes is the canonical F10-R-1 creep vector and is prohibited).</td><td>F10-R-1</td></tr><tr><td>OPS-3</td><td>Reading operational events (A-13) and any operator-plane access to the evidence estate is <strong>read-only (OC-6)</strong>: the evidence estate is never written, appended, corrected or pruned from the operator plane.</td><td>OC-6; PB-11; M8-8</td></tr><tr><td>OPS-4</td><td><strong>OB-4 findings-not-acts (binding):</strong> when operation surfaces a condition that seems to require a governance response, the operator&#39;s only path is <strong>A-14 (raise operational finding)</strong>. The finding is routed to the Authority; it changes nothing by itself. No operational tooling may act on findings.</td><td>OB-4; F10-R-4</td></tr><tr><td>OPS-5</td><td><strong>OB-1 no governance mintage (binding):</strong> no operator action creates a governance-equivalent record — no register write, no pause lift, no progression step, no reconsideration, no determination, no certification or validation act.</td><td>OB-1; PB-4; X-4</td></tr><tr><td>OPS-6</td><td><strong>OB-2 no capability authority mutation (binding):</strong> no operational path produces <code>executed=true</code>, <code>grants=true</code> or equivalent (PB-9; REQ-9-05 carried onto the platform plane; M8-11).</td><td>OB-2; M8-11</td></tr><tr><td>OPS-7</td><td><strong>OB-6 standing-pause respect (binding):</strong> no operator action lifts, weakens or works around any of the thirteen standing pauses; pause-gated territory is invisible to the operator model.</td><td>OB-6</td></tr><tr><td>OPS-8</td><td><strong>OB-5 no certified-surface bypass (binding):</strong> operators act through the certified CLI/API estate surfaces; there is no administrative backdoor; any request for one is a routed finding.</td><td>OB-5; PB-5; X-9</td></tr><tr><td>OPS-9</td><td>Every operational action (A-11..A-14) is audit-recorded (<strong>OC-7</strong>, O-1): who, what, when, under which configuration provenance record.</td><td>OC-7; I-4</td></tr></tbody></table><p class="md-heading md-h2">4. Operational records</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>OPS-10</td><td>Operational records (O-1 audit records; O-4 operational event records; deployment, distribution and provenance records from D-2/D-3) are <strong>operational-plane records</strong> (PB-8, PB-11): they never merge into lineage, progression, certification or validation estates.</td><td>PB-11</td></tr><tr><td>OPS-11</td><td>Operational records carry the <strong>SP-4 non-assessment marker</strong> (§6) and the PB-2 redaction discipline (D-4 SEC-5).</td><td>SP-4; PB-2</td></tr><tr><td>OPS-12</td><td>Operational records are append-only within the operational plane; correction is by superseding record, never by mutation.</td><td>PB-6 posture</td></tr></tbody></table><p class="md-heading md-h2">5. Finding routing</p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>OPS-13</td><td>A-14 findings are <strong>typed operational records</strong> naming the condition class, the observing action, and the affected surface — with no governance content and no prescribed resolution.</td><td>OB-4</td></tr><tr><td>OPS-14</td><td>The finding-routing chain (<strong>I-3</strong>): operator condition → A-14 finding → Authority route. The chain terminates at Authority review; no automation may consume, triage-away or resolve findings on the operator plane.</td><td>OB-4; F10-R-4</td></tr><tr><td>OPS-15</td><td>Findings never trigger re-evaluation, admissibility review, progression or any estate behaviour. A finding is an input to *governance review*, not to *assessment*.</td><td>PB-11; X-6 flank</td></tr></tbody></table><p class="md-heading md-h2">6. Observability requirements (PS-8) — SP-4 discharge</p><blockquote><p><strong>SP-4 (verbatim obligation, AUTHORITY-ECOS-F-10-1-REVIEW-01 RD-4).</strong></p><p>The :10:2 observability specification (PS-8) shall define, in the</p><p>record-format contract, an explicit non-assessment marker carried by</p><p>every operational/telemetry record, such that consumption of a marked</p><p>record as assessment, evaluation or re-evaluation-triggering input by</p><p>any estate is a detectable Class-X violation (X-6) rather than an</p><p>ambiguity. The dark test X-6 is the enforcement surface; PB-11 is the</p><p>doctrine anchor.</p></blockquote><p>This section is that record-format contract. <strong>SP-4 discharge: YES.</strong></p><table class="md-table"><thead><tr><th>ID</th><th>Requirement</th><th>Anchor</th></tr></thead><tbody><tr><td>OBS-1</td><td><strong>Record-format contract:</strong> every operational/telemetry record (O-4; all O-class records) carries an explicit, typed <strong>non-assessment marker</strong> as a mandatory format field. A record without the marker is malformed and is refused at emission (fail-closed).</td><td>SP-4; PB-10</td></tr><tr><td>OBS-2</td><td>The marker is <strong>typed and detectable</strong>: consumption of a marked record as assessment, evaluation, scoring or re-evaluation-triggering input by any estate is a detectable <strong>Class-X violation (X-6)</strong> — the dark test is the enforcement surface, making the boundary evidential rather than prose.</td><td>SP-4; X-6; PB-11; M8-8</td></tr><tr><td>OBS-3</td><td><strong>Telemetry boundary (binding):</strong> operational telemetry never becomes assessment input; there is no telemetry-informed re-evaluation, no failure-rate feedback into admissibility, no operational metric consumed by any estate.</td><td>PB-11; F10-R-8</td></tr><tr><td>OBS-4</td><td>PS-8 owns the <strong>boundary between operational records and certified evidence records</strong>: observability records live exclusively in the operational plane; certification consumes certified extracts (PB-11), never the plane.</td><td>PB-11</td></tr><tr><td>OBS-5</td><td>PS-8 provides <strong>visibility, never evaluation</strong>: no evaluation, no scoring, no re-evaluation triggering, no assessment synthesis from operational observation.</td><td>PS-8 must-not (:10:0 D-1 §3)</td></tr><tr><td>OBS-6</td><td>Observability output targets are configuration keys (CF-O family, D-1 §3) and nothing else: telemetry routing cannot bypass the marker contract by changing destination.</td><td>PB-8; SP-4</td></tr><tr><td>OBS-7</td><td>Operational event visibility demonstrates what ran, what failed, what was refused — including typed refusals (fail-closed events are first-class visibility content, not suppressed).</td><td>M8-2 posture; G-7</td></tr><tr><td>OBS-8</td><td>Observability introduces no identity semantics in records (PB-3) and no secret material (PB-2; D-4 SEC-5 redaction).</td><td>PB-2, PB-3</td></tr></tbody></table><p class="md-heading md-h2">7. Verification and evidence linkage</p><table class="md-table"><thead><tr><th>Obligation</th><th>Served by</th></tr></thead><tbody><tr><td>G-6 restart purity demonstration (M8-7, OC-5)</td><td>§3 OPS-1</td></tr><tr><td>G-7 operational-event visibility with non-assessment markers (M8-2, M8-8)</td><td>§6 OBS-1, OBS-7</td></tr><tr><td>DX-4 operator creating governance-equivalent record (M8-5)</td><td>§3 OPS-5</td></tr><tr><td>DX-6 telemetry consumed as assessment input (M8-8)</td><td>§6 OBS-2, OBS-3</td></tr><tr><td>I-3 finding-routing chain (M8-5)</td><td>§5 OPS-13..OPS-15</td></tr><tr><td>I-4 audit-provenance chain</td><td>§3 OPS-9 + §4 OPS-10..OPS-12</td></tr><tr><td>O-1 / O-4 record classes</td><td>§4</td></tr><tr><td>VT-10-4 governance preservation under operator action (M8-5)</td><td>§3 OPS-4..OPS-8</td></tr><tr><td>VT-10-7 lineage/provenance preservation (M8-8)</td><td>§3 OPS-3; §4 OPS-10; §6 OBS-3</td></tr></tbody></table><p class="md-heading md-h2">8. Exclusions</p><ul class="md-list"><li>No operational tooling, dashboard, log format implementation or</li></ul><p>  telemetry pipeline is produced here (:10:3 work).</p><ul class="md-list"><li>No governance act is performed or simulated (F10-R-4; OB-1).</li><li>No capability behaviour defined or altered (PB-1).</li><li>No namespace registration is made.</li></ul><p>*End of D-5.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:10:2 — D-5: Operations &amp; Observability Specification (PS-7 / PS-8)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Deliverable of ECOS-F:10:2 — Platform Surface Specification</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; (Authority execution directive following AUTHORITY-ECOS-F-10-1-REVIEW-01</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; SD-1; specification only — no implementation, no tooling).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Executor: Fugue agent · Date: 2026-11-30 · Read-only: no lattice writes.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Sequence position: 5 of 5.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; **This deliverable discharges specification obligation SP-4</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; (Non-Assessment Marker)** — adopted as mandatory by</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; AUTHORITY-ECOS-F-10-1-REVIEW-01 RD-4. Discharge is claimed in §6 and</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> &gt; cross-checked in the execution record.</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ## 1. Scope</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> Normative definitions of the **PS-7 Operations Surface** (the day-to-day</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> operator control plane: startup, shutdown, restart, health verification,</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> operational records) and the **PS-8 Observability Surface** (operator-</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> facing visibility into the operating estate, and the boundary between</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> operational records and certified evidence records).</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> Governing constraints: **PB-4** (administrative access never invalidates</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> governance — cornerstone), **PB-11** (evidence-class separation),</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> **PB-8**, **PB-9**, **PB-10**, **OC-5**, **OC-6**, **OC-7**, **OB-1**..</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> **OB-6**, risks **F10-R-4** (operator-plane governance drift), **F10-R-8**</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> (observability-to-assessment drift, doctrine-sensitive), **F10-R-9**</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> (restart recomputation).</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ## 2. Interaction classification (C/S/X)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | Interaction | Class | Justification |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> |---|---|---|</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | Start/stop/restart, health/readiness checks (A-11..A-12) | **C** | Read-only or lifecycle-acting on recorded state; no recomputation (OC-5). |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | Read operational events (A-13) | **C** | Read-only; evidence estate read is read-only (OC-6, PB-11). |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | Raise operational finding (A-14) | **S** | Creates an operational record routed to Authority review — **not** a governance act (OB-4). |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | Operational/telemetry records produced by the estate | **S** | Operational-plane records only (PB-8, PB-11). |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | Operator action creating a governance-equivalent record | **X** | Prohibited (X-4; PB-4, OB-1). |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | Telemetry consumed as assessment/evaluation/re-evaluation-triggering input | **X** | Prohibited (X-6; PB-11; SP-4 marker). |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | Restart or health machinery recomputing certified outcomes | **X** | Prohibited (X-8; OC-5). |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ## 3. Operations requirements (PS-7)</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | ID | Requirement | Anchor |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> |---|---|---|</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> | OPS-1 | Start/stop/restart (A-11, OP-OPS) operate the installed instance; **restart purity (OC-5) is binding** — restart reads recorded outcomes only and performs no recomputation of certified outcomes (D-3 §6 carries the full invariant; restated here as the operating rule). | OC-5; X-8; F10-R-9 |</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | OPS-2 | Health/readiness checks (A-12) are **read-only**: they confirm liveness and seam responsiveness; they never re-execute capability behaviour (the deploy-time health check that re-runs engine outcomes is the canonical F10-R-1 creep vector and is prohibited). | F10-R-1 |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> | OPS-3 | Reading operational events (A-13) and any operator-plane access to the evidence estate is **read-only (OC-6)**: the evidence estate is never written, appended, corrected or pruned from the operator plane. | OC-6; PB-11; M8-8 |</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | OPS-4 | **OB-4 findings-not-acts (binding):** when operation surfaces a condition that seems to require a governance response, the operator&#39;s only path is **A-14 (raise operational finding)**. The finding is routed to the Authority; it changes nothing by itself. No operational tooling may act on findings. | OB-4; F10-R-4 |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | OPS-5 | **OB-1 no governance mintage (binding):** no operator action creates a governance-equivalent record — no register write, no pause lift, no progression step, no reconsideration, no determination, no certification or validation act. | OB-1; PB-4; X-4 |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | OPS-6 | **OB-2 no capability authority mutation (binding):** no operational path produces `executed=true`, `grants=true` or equivalent (PB-9; REQ-9-05 carried onto the platform plane; M8-11). | OB-2; M8-11 |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | OPS-7 | **OB-6 standing-pause respect (binding):** no operator action lifts, weakens or works around any of the thirteen standing pauses; pause-gated territory is invisible to the operator model. | OB-6 |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | OPS-8 | **OB-5 no certified-surface bypass (binding):** operators act through the certified CLI/API estate surfaces; there is no administrative backdoor; any request for one is a routed finding. | OB-5; PB-5; X-9 |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | OPS-9 | Every operational action (A-11..A-14) is audit-recorded (**OC-7**, O-1): who, what, when, under which configuration provenance record. | OC-7; I-4 |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ## 4. Operational records</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | ID | Requirement | Anchor |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> |---|---|---|</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | OPS-10 | Operational records (O-1 audit records; O-4 operational event records; deployment, distribution and provenance records from D-2/D-3) are **operational-plane records** (PB-8, PB-11): they never merge into lineage, progression, certification or validation estates. | PB-11 |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> | OPS-11 | Operational records carry the **SP-4 non-assessment marker** (§6) and the PB-2 redaction discipline (D-4 SEC-5). | SP-4; PB-2 |</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> | OPS-12 | Operational records are append-only within the operational plane; correction is by superseding record, never by mutation. | PB-6 posture |</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ## 5. Finding routing</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | ID | Requirement | Anchor |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> |---|---|---|</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> | OPS-13 | A-14 findings are **typed operational records** naming the condition class, the observing action, and the affected surface — with no governance content and no prescribed resolution. | OB-4 |</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> | OPS-14 | The finding-routing chain (**I-3**): operator condition → A-14 finding → Authority route. The chain terminates at Authority review; no automation may consume, triage-away or resolve findings on the operator plane. | OB-4; F10-R-4 |</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> | OPS-15 | Findings never trigger re-evaluation, admissibility review, progression or any estate behaviour. A finding is an input to *governance review*, not to *assessment*. | PB-11; X-6 flank |</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ## 6. Observability requirements (PS-8) — SP-4 discharge</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> &gt; **SP-4 (verbatim obligation, AUTHORITY-ECOS-F-10-1-REVIEW-01 RD-4).**</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> &gt; The :10:2 observability specification (PS-8) shall define, in the</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> &gt; record-format contract, an explicit non-assessment marker carried by</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> &gt; every operational/telemetry record, such that consumption of a marked</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> &gt; record as assessment, evaluation or re-evaluation-triggering input by</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> &gt; any estate is a detectable Class-X violation (X-6) rather than an</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> &gt; ambiguity. The dark test X-6 is the enforcement surface; PB-11 is the</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> &gt; doctrine anchor.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> This section is that record-format contract. **SP-4 discharge: YES.**</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> | ID | Requirement | Anchor |</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> |---|---|---|</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> | OBS-1 | **Record-format contract:** every operational/telemetry record (O-4; all O-class records) carries an explicit, typed **non-assessment marker** as a mandatory format field. A record without the marker is malformed and is refused at emission (fail-closed). | SP-4; PB-10 |</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | OBS-2 | The marker is **typed and detectable**: consumption of a marked record as assessment, evaluation, scoring or re-evaluation-triggering input by any estate is a detectable **Class-X violation (X-6)** — the dark test is the enforcement surface, making the boundary evidential rather than prose. | SP-4; X-6; PB-11; M8-8 |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | OBS-3 | **Telemetry boundary (binding):** operational telemetry never becomes assessment input; there is no telemetry-informed re-evaluation, no failure-rate feedback into admissibility, no operational metric consumed by any estate. | PB-11; F10-R-8 |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | OBS-4 | PS-8 owns the **boundary between operational records and certified evidence records**: observability records live exclusively in the operational plane; certification consumes certified extracts (PB-11), never the plane. | PB-11 |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | OBS-5 | PS-8 provides **visibility, never evaluation**: no evaluation, no scoring, no re-evaluation triggering, no assessment synthesis from operational observation. | PS-8 must-not (:10:0 D-1 §3) |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | OBS-6 | Observability output targets are configuration keys (CF-O family, D-1 §3) and nothing else: telemetry routing cannot bypass the marker contract by changing destination. | PB-8; SP-4 |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | OBS-7 | Operational event visibility demonstrates what ran, what failed, what was refused — including typed refusals (fail-closed events are first-class visibility content, not suppressed). | M8-2 posture; G-7 |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | OBS-8 | Observability introduces no identity semantics in records (PB-3) and no secret material (PB-2; D-4 SEC-5 redaction). | PB-2, PB-3 |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> ## 7. Verification and evidence linkage</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> | Obligation | Served by |</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> |---|---|</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | G-6 restart purity demonstration (M8-7, OC-5) | §3 OPS-1 |</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> | G-7 operational-event visibility with non-assessment markers (M8-2, M8-8) | §6 OBS-1, OBS-7 |</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | DX-4 operator creating governance-equivalent record (M8-5) | §3 OPS-5 |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | DX-6 telemetry consumed as assessment input (M8-8) | §6 OBS-2, OBS-3 |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | I-3 finding-routing chain (M8-5) | §5 OPS-13..OPS-15 |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | I-4 audit-provenance chain | §3 OPS-9 + §4 OPS-10..OPS-12 |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> | O-1 / O-4 record classes | §4 |</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> | VT-10-4 governance preservation under operator action (M8-5) | §3 OPS-4..OPS-8 |</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> | VT-10-7 lineage/provenance preservation (M8-8) | §3 OPS-3; §4 OPS-10; §6 OBS-3 |</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ## 8. Exclusions</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> - No operational tooling, dashboard, log format implementation or</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   telemetry pipeline is produced here (:10:3 work).</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> - No governance act is performed or simulated (F10-R-4; OB-1).</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> - No capability behaviour defined or altered (PB-1).</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> - No namespace registration is made.</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> *End of D-5.*</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-e113fce6f4b397a377ef.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-10-Platform-Surfaces/ECOS-F-10-2-d5-operations-observability-specification.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-e113fce6f4b397a377ef&quot;,
+  &quot;title&quot;: &quot;ECOS-F-10-2-d5-operations-observability-specification.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-e113fce6f4b397a377ef&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e113fce6f4b397a377ef&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-e113fce6f4b397a377ef&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

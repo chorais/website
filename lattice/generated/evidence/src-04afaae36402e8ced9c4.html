@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-12-6-d2-federation-participation-model.md — Draft.">
+<title>ECOS-F-12-6-d2-federation-participation-model.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-04afaae36402e8ced9c4","title":"ECOS-F-12-6-d2-federation-participation-model.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-04afaae36402e8ced9c4"],"source_passages":[{"source_id":"src-04afaae36402e8ced9c4","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-04afaae36402e8ced9c4","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-12-6-d2-federation-participation-model.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>f832d32e94174b4e2756914ae674ab0ecd3ee80d8439ea3dc43888bea93c4c2c</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-12-6-d2 — Federation Participation Model</p><p><strong>Work Unit:</strong> ECOS-F:12:6 — Federation Determination</p><p><strong>Record class:</strong> Architectural determination record (review-ready; ineffective until AUTHORITY-ECOS-F-12-6-REVIEW-01 accepts).</p><p><strong>Consumes:</strong> d1 (FD-1..FD-4); CB-4 (I-1..I-8), AB-1..AB-3, AB-5, XE-1..XE-4; ADR-0155 (FED-1, FED-4, participation gates, CON-7, FF-8), ADR-0130 (XB-1..XB-6, participation gates), ADR-0134 (Level 0 default-deny, alignment taxonomy), ADR-0135 (bridge = venue, four postures, per-leg records), ADR-0157 (Layer A gate, carriage floor), ADR-0158/ADR-0159 (family participation structure), REG-5, DM-10.</p><p><strong>Answers:</strong> FQ-2, FQ-5, FQ-6, FQ-7 (with d4), RG-12-6-B, RG-12-6-C (framing; full answer in d6 §3).</p><hr><p class="md-heading md-h2">1. Participants (FP-1 — answers FQ-2)</p><p>```text</p><p>FP-1  PARTICIPANTS ARE AUTHORITY DOMAINS. ONLY. (FED-1,</p><p>      ratified; ADR-0159 D-7 — &quot;the only federation</p><p>      participants are Authority Domains&quot;.)</p><p>      PARTIES  — Authority Domains (DT-2 nodes), exactly as</p><p>        in the collaboration plane (CB-4 P-1). Each party</p><p>        holds its local-authority inventory (AB-1) in full</p><p>        before, during and after every interaction.</p><p>      SURFACES — collections, Addressable Knowledge Spaces</p><p>        (compositions, AKS-1/E-3), registries, registry</p><p>        holdings: participate as SOURCES and TARGETS of</p><p>        federated interactions, never as parties. A surface</p><p>        holds no authority to federate WITH (CB-4 P-2</p><p>        continuity; DP-12-5-4).</p><p>      FAMILIES — a Registry Family participates STRUCTURALLY</p><p>        ONLY: declared family structure crosses as governed</p><p>        declared state, consumed by participants (ADR-0159</p><p>        D-1 Family Federation = consumption of declared</p><p>        family structure); a family is NEVER a federation</p><p>        participant, gate or mechanism (ADR-0158/0159</p><p>        ratified negations; REG-7 continuity: families own</p><p>        nothing, grant nothing, transfer nothing). Family</p><p>        membership does NOT imply participation, acceptance</p><p>        or trust (ADR-0158 D-7).</p><p>      VENUES — a Bridge Lattice is a venue, not a</p><p>        participant: a purpose-scoped governance estate</p><p>        (ADR-0135) through which a crossing is TWO exchange</p><p>        events (publish-into-bridge, consume-from-bridge),</p><p>        each governed under the full exchange discipline,</p><p>        with per-leg records and no bridge-level aggregate</p><p>        (no bridge-wide trust or alignment posture; no</p><p>        transitive inference through a bridge — the named</p><p>        prohibited evaluation failure).</p><p>      ESTATES — the Lattice↔Chorais boundary is an authority</p><p>        boundary (XE-1); the two estates participate as</p><p>        independent Authority Domains under the same</p><p>        participation model, with cross-estate taxonomy</p><p>        assignment operating by recorded governance</p><p>        instrument (XE-2). No special cross-estate federation</p><p>        regime exists.</p><p>```</p><p><strong>Authority statement:</strong> authority lives only in the participating domains; surfaces, families and venues hold none and acquire none by participating; every instrument names its declaring domain (AD-12-5-R1); prohibited — any reading in which participation, family membership, bridge connectivity or estate adjacency confers authority, trust, visibility or compatibility (CON-7; F:11.23).</p><p class="md-heading md-h2">2. Participation Gates (FP-2 — FQ-6 adjacency)</p><p>```text</p><p>FP-2  THREE GATES, ALL REQUIRED, ALL FAIL-CLOSED (ADR-0130</p><p>      participation gates consumed; ADR-0134 Level 0</p><p>      default-deny):</p><p>      G-1  INSTRUMENT GATE — an explicit, revocable,</p><p>           recorded instrument authorises the interaction:</p><p>           the FEDERATION AGREEMENT (completing I-3&#39;s</p><p>           reserved instrument family — CB-5 (3) fence</p><p>           discharged) and/or the applicable exchange,</p><p>           subscription or bridge agreement. Joining and</p><p>           leaving federation arrangements is a GOVERNANCE</p><p>           ACT, not an architectural state change</p><p>           (ADR-0155).</p><p>      G-2  ALIGNMENT GATE — governance alignment is</p><p>           evaluated per interaction (alignment levels 0–3,</p><p>           ADR-0134 D-6/D-7): Level 0 (No Trust) DENIES —</p><p>           no exchange, no federation, no subscription</p><p>           (F:11.12 ratified at architectural grade);</p><p>           alignment is a recorded structural relationship,</p><p>           never a merger and never authority.</p><p>      G-3  EVALUATION GATE — trust and admissibility are</p><p>           evaluated locally at use, per party: the Layer A</p><p>           gate (may this authority claim be accepted?)</p><p>           under ADR-0157; requester admissibility under the</p><p>           source&#39;s visibility policy (I-1, ADR-0133);</p><p>           cross-fabric admission is the INTERSECTION of the</p><p>           two admissibility decisions, never a union</p><p>           (XB-2).</p><p>      No gate may be waived by topology, family membership,</p><p>      deployment shape, prior participation or any other</p><p>      interaction (F:11.23; ADR-0158 D-7; ADR-0135 D-9).</p><p>```</p><p><strong>Authority statement:</strong> each gate exercises the evaluating domain&#39;s own authority (admission, trust evaluation, visibility governance — AB-1 L-2/L-5/L-7); no gate creates authority; alignment and trust records are evidence, never obedience (ADR-0157).</p><p class="md-heading md-h2">3. What Crosses and What Never Crosses (FP-3 — answers FQ-5, FQ-7)</p><p>```text</p><p>FP-3  THE CROSSING LEDGER (AB-2/AB-3 applied at the</p><p>      federation plane):</p><p>      CROSSES (evidence and designation only):</p><ul class="md-list"><li>visibility ADMITS per source declarations</li></ul><p>          (source-enforced, XB-1; never a receiver claim);</p><ul class="md-list"><li>discovery candidates with governed provenance</li></ul><p>          (DM-10; ADR-0130 Exchange Response);</p><ul class="md-list"><li>provenance under the six-element carriage floor</li></ul><p>          (ADR-0157; floor failure = FF-9, fail closed);</p><ul class="md-list"><li>authoritative declared state ON CONSULTATION —</li></ul><p>          the source remains authoritative at source;</p><p>          consultation never implies acceptance;</p><ul class="md-list"><li>declared family structure as governed declared</li></ul><p>          state (ADR-0159), carrying standard provenance;</p><ul class="md-list"><li>trust and governance metadata as READ-ONLY</li></ul><p>          weighed evidence (trust posture record existence,</p><p>          alignment records — AB-2 R-4/R-7).</p><p>      NEVER CROSSES (AB-3 N-1..N-7, unchanged and extended</p><p>        to every federation pattern):</p><ul class="md-list"><li>authority (N-1) — no grant, no widening, no</li></ul><p>          aggregation;</p><ul class="md-list"><li>ownership (N-2) — source knowledge remains the</li></ul><p>          publishing domain&#39;s; replicas are never</p><p>          authoritative;</p><ul class="md-list"><li>trust (N-3) — verdicts, acceptance decisions and</li></ul><p>          posture records as authority never travel;</p><p>          Use Trust (Layer B) never federates at all</p><p>          (ADR-0157: &quot;local, sovereign and independent of</p><p>          federation arrangements&quot;);</p><ul class="md-list"><li>canonical meaning (N-4) — meaning becomes</li></ul><p>          canonical only through governed admission at the</p><p>          owning registry (REG-15);</p><ul class="md-list"><li>acceptance (N-5) — imports are re-governed</li></ul><p>          locally; an import never carries source</p><p>          acceptance;</p><ul class="md-list"><li>visibility doctrine (N-6) — the receiver&#39;s</li></ul><p>          doctrine is the receiver&#39;s own;</p><ul class="md-list"><li>prohibited-set delegation (N-7) — cross-family</li></ul><p>          and cross-domain delegation of authority,</p><p>          authority evaluation, use evaluation, resolution</p><p>          or ownership does not exist as an architectural</p><p>          regime (ADR-0159).</p><p>```</p><p><strong>Authority statement:</strong> the crossing ledger is a pure negative-authority instrument — it enumerates what never moves so that no federation pattern can be read as authority motion; every crossed item is evidence or designation referencing the declaring domain&#39;s authority (DP-12-5-1/3/4).</p><p class="md-heading md-h2">4. Participation Postures (FP-4)</p><p>```text</p><p>FP-4  PARTICIPATION IS NOT ACCEPTANCE, NOT TRUST, NOT</p><p>      CONVERGENCE, NOT COMPATIBILITY (CON-7, ratified):</p><ul class="md-list"><li>Participation ≠ Acceptance: a party may participate</li></ul><p>        and refuse an individual claim (refusal is lawful</p><p>        despite complete provenance, ADR-0157).</p><ul class="md-list"><li>Participation ≠ Trust: trust is evaluated per</li></ul><p>        interaction, per party; joining does not create a</p><p>        posture (postures arise only through governed</p><p>        events, ADR-0134 D-8).</p><ul class="md-list"><li>Participation ≠ Convergence: Equivalent</li></ul><p>        Understanding (CON-2) is an evaluation outcome,</p><p>        never a participation effect; disagreement is</p><p>        information, not error (CON-6).</p><ul class="md-list"><li>Participation ≠ Compatibility: parties may</li></ul><p>        participate while remaining technically or</p><p>        semantically incompatible at any layer.</p><p>      ENTRYPOINT POSTURES (REG-5 fence addressed at the</p><p>      federation layer):</p><ul class="md-list"><li>LocalOnly / LocalPreferred: intra-domain entrypoint</li></ul><p>          postures — CONFIRMED unchanged, exercised entirely</p><p>          within one Authority Domain.</p><ul class="md-list"><li>MeshPreferred / MeshRequired: these name MESH</li></ul><p>          semantics; the mesh plane is undetermined (:12:7).</p><p>          :12:6 determines only their FEDERATION-PLANE</p><p>          component: an entrypoint posture is a DECLARED</p><p>          POSTURE of the owning domain about how it presents</p><p>          itself to federated interaction — it exercises the</p><p>          owning domain&#39;s declaration authority, creates</p><p>          none, and gates nothing by itself. The mesh-</p><p>          dependent component (MeshRequired in particular)</p><p>          remains fenced → :12:7.</p><p>```</p><p><strong>Authority statement:</strong> postures are recorded acts of the declaring domain; they reference federation, they do not create it; no posture implies authority, trust, visibility or participation on the part of any other domain.</p><p class="md-heading md-h2">5. Failure Posture (FP-5)</p><p>```text</p><p>FP-5  FEDERATION FAILS CLOSED. The ratified failure</p><p>      mapping is consumed unchanged and adopted at :12:6:</p><p>        FF-3   gate/evaluation failure — deny, record.</p><p>        FF-8   operating outside federation doctrine;</p><p>               ungoverned boundary construction; attempted</p><p>               authority transfer; family construct used as</p><p>               a federation gate.</p><p>        FF-9   provenance carriage floor failure — the</p><p>               receiving domain cannot answer a floor</p><p>               element&#39;s question; fail closed.</p><p>        FF-10  any consumption of family structure,</p><p>               membership or trust metadata as a trust</p><p>               verdict or authority grant.</p><p>      Violation classification is per-boundary, recorded</p><p>      content-free where denial occurs (XB-3); unavailability</p><p>      is recorded distinctly from denial (ADR-0135).</p><p>```</p><p><strong>Authority statement:</strong> failure classes are classification disciplines; the only authority exercised in any failure path is the evaluating domain&#39;s own refusal authority (AB-1 L-5/L-7).</p><p class="md-heading md-h2">6. TR-13 Digest-Depth Statement</p><p>Per FL-C-1 (TR-13): ADR-0155, ADR-0130, ADR-0134, ADR-0135, ADR-0157, ADR-0158, ADR-0159 reviewed at full-record grade; the :12:5 estate and registers at full-record grade. Digest enumerations are lossy and never authoritative.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-12-6-d2 — Federation Participation Model</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Work Unit:** ECOS-F:12:6 — Federation Determination</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Record class:** Architectural determination record (review-ready; ineffective until AUTHORITY-ECOS-F-12-6-REVIEW-01 accepts).</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Consumes:** d1 (FD-1..FD-4); CB-4 (I-1..I-8), AB-1..AB-3, AB-5, XE-1..XE-4; ADR-0155 (FED-1, FED-4, participation gates, CON-7, FF-8), ADR-0130 (XB-1..XB-6, participation gates), ADR-0134 (Level 0 default-deny, alignment taxonomy), ADR-0135 (bridge = venue, four postures, per-leg records), ADR-0157 (Layer A gate, carriage floor), ADR-0158/ADR-0159 (family participation structure), REG-5, DM-10.</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Answers:** FQ-2, FQ-5, FQ-6, FQ-7 (with d4), RG-12-6-B, RG-12-6-C (framing; full answer in d6 §3).</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ---</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## 1. Participants (FP-1 — answers FQ-2)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ```text</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> FP-1  PARTICIPANTS ARE AUTHORITY DOMAINS. ONLY. (FED-1,</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>       ratified; ADR-0159 D-7 — &quot;the only federation</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>       participants are Authority Domains&quot;.)</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>       PARTIES  — Authority Domains (DT-2 nodes), exactly as</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>         in the collaboration plane (CB-4 P-1). Each party</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>         holds its local-authority inventory (AB-1) in full</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>         before, during and after every interaction.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>       SURFACES — collections, Addressable Knowledge Spaces</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>         (compositions, AKS-1/E-3), registries, registry</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>         holdings: participate as SOURCES and TARGETS of</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>         federated interactions, never as parties. A surface</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>         holds no authority to federate WITH (CB-4 P-2</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>         continuity; DP-12-5-4).</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>       FAMILIES — a Registry Family participates STRUCTURALLY</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a>         ONLY: declared family structure crosses as governed</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>         declared state, consumed by participants (ADR-0159</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>         D-1 Family Federation = consumption of declared</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>         family structure); a family is NEVER a federation</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>         participant, gate or mechanism (ADR-0158/0159</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>         ratified negations; REG-7 continuity: families own</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>         nothing, grant nothing, transfer nothing). Family</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>         membership does NOT imply participation, acceptance</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>         or trust (ADR-0158 D-7).</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>       VENUES — a Bridge Lattice is a venue, not a</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>         participant: a purpose-scoped governance estate</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>         (ADR-0135) through which a crossing is TWO exchange</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>         events (publish-into-bridge, consume-from-bridge),</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>         each governed under the full exchange discipline,</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>         with per-leg records and no bridge-level aggregate</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>         (no bridge-wide trust or alignment posture; no</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>         transitive inference through a bridge — the named</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>         prohibited evaluation failure).</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>       ESTATES — the Lattice↔Chorais boundary is an authority</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>         boundary (XE-1); the two estates participate as</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>         independent Authority Domains under the same</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>         participation model, with cross-estate taxonomy</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>         assignment operating by recorded governance</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>         instrument (XE-2). No special cross-estate federation</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>         regime exists.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> ```</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> **Authority statement:** authority lives only in the participating domains; surfaces, families and venues hold none and acquire none by participating; every instrument names its declaring domain (AD-12-5-R1); prohibited — any reading in which participation, family membership, bridge connectivity or estate adjacency confers authority, trust, visibility or compatibility (CON-7; F:11.23).</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ## 2. Participation Gates (FP-2 — FQ-6 adjacency)</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ```text</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> FP-2  THREE GATES, ALL REQUIRED, ALL FAIL-CLOSED (ADR-0130</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>       participation gates consumed; ADR-0134 Level 0</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>       default-deny):</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>       G-1  INSTRUMENT GATE — an explicit, revocable,</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>            recorded instrument authorises the interaction:</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>            the FEDERATION AGREEMENT (completing I-3&#39;s</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>            reserved instrument family — CB-5 (3) fence</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>            discharged) and/or the applicable exchange,</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>            subscription or bridge agreement. Joining and</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>            leaving federation arrangements is a GOVERNANCE</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>            ACT, not an architectural state change</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>            (ADR-0155).</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>       G-2  ALIGNMENT GATE — governance alignment is</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>            evaluated per interaction (alignment levels 0–3,</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>            ADR-0134 D-6/D-7): Level 0 (No Trust) DENIES —</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>            no exchange, no federation, no subscription</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>            (F:11.12 ratified at architectural grade);</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>            alignment is a recorded structural relationship,</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>            never a merger and never authority.</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>       G-3  EVALUATION GATE — trust and admissibility are</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>            evaluated locally at use, per party: the Layer A</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>            gate (may this authority claim be accepted?)</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>            under ADR-0157; requester admissibility under the</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>            source&#39;s visibility policy (I-1, ADR-0133);</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>            cross-fabric admission is the INTERSECTION of the</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>            two admissibility decisions, never a union</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>            (XB-2).</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>       No gate may be waived by topology, family membership,</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>       deployment shape, prior participation or any other</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>       interaction (F:11.23; ADR-0158 D-7; ADR-0135 D-9).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> ```</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> **Authority statement:** each gate exercises the evaluating domain&#39;s own authority (admission, trust evaluation, visibility governance — AB-1 L-2/L-5/L-7); no gate creates authority; alignment and trust records are evidence, never obedience (ADR-0157).</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> ## 3. What Crosses and What Never Crosses (FP-3 — answers FQ-5, FQ-7)</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> ```text</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> FP-3  THE CROSSING LEDGER (AB-2/AB-3 applied at the</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>       federation plane):</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>       CROSSES (evidence and designation only):</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>         - visibility ADMITS per source declarations</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>           (source-enforced, XB-1; never a receiver claim);</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>         - discovery candidates with governed provenance</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>           (DM-10; ADR-0130 Exchange Response);</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>         - provenance under the six-element carriage floor</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>           (ADR-0157; floor failure = FF-9, fail closed);</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>         - authoritative declared state ON CONSULTATION —</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>           the source remains authoritative at source;</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>           consultation never implies acceptance;</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>         - declared family structure as governed declared</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>           state (ADR-0159), carrying standard provenance;</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>         - trust and governance metadata as READ-ONLY</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>           weighed evidence (trust posture record existence,</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>           alignment records — AB-2 R-4/R-7).</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>       NEVER CROSSES (AB-3 N-1..N-7, unchanged and extended</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>         to every federation pattern):</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>         - authority (N-1) — no grant, no widening, no</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>           aggregation;</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>         - ownership (N-2) — source knowledge remains the</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>           publishing domain&#39;s; replicas are never</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>           authoritative;</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>         - trust (N-3) — verdicts, acceptance decisions and</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>           posture records as authority never travel;</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>           Use Trust (Layer B) never federates at all</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>           (ADR-0157: &quot;local, sovereign and independent of</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>           federation arrangements&quot;);</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>         - canonical meaning (N-4) — meaning becomes</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>           canonical only through governed admission at the</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>           owning registry (REG-15);</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>         - acceptance (N-5) — imports are re-governed</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>           locally; an import never carries source</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>           acceptance;</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>         - visibility doctrine (N-6) — the receiver&#39;s</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>           doctrine is the receiver&#39;s own;</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>         - prohibited-set delegation (N-7) — cross-family</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>           and cross-domain delegation of authority,</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>           authority evaluation, use evaluation, resolution</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>           or ownership does not exist as an architectural</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>           regime (ADR-0159).</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> ```</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> **Authority statement:** the crossing ledger is a pure negative-authority instrument — it enumerates what never moves so that no federation pattern can be read as authority motion; every crossed item is evidence or designation referencing the declaring domain&#39;s authority (DP-12-5-1/3/4).</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> </span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> ## 4. Participation Postures (FP-4)</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> </span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> ```text</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> FP-4  PARTICIPATION IS NOT ACCEPTANCE, NOT TRUST, NOT</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a>       CONVERGENCE, NOT COMPATIBILITY (CON-7, ratified):</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a>       - Participation ≠ Acceptance: a party may participate</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>         and refuse an individual claim (refusal is lawful</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a>         despite complete provenance, ADR-0157).</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a>       - Participation ≠ Trust: trust is evaluated per</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a>         interaction, per party; joining does not create a</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a>         posture (postures arise only through governed</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>         events, ADR-0134 D-8).</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>       - Participation ≠ Convergence: Equivalent</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>         Understanding (CON-2) is an evaluation outcome,</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>         never a participation effect; disagreement is</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>         information, not error (CON-6).</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a>       - Participation ≠ Compatibility: parties may</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>         participate while remaining technically or</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>         semantically incompatible at any layer.</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a>       ENTRYPOINT POSTURES (REG-5 fence addressed at the</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>       federation layer):</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>         - LocalOnly / LocalPreferred: intra-domain entrypoint</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>           postures — CONFIRMED unchanged, exercised entirely</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>           within one Authority Domain.</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>         - MeshPreferred / MeshRequired: these name MESH</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>           semantics; the mesh plane is undetermined (:12:7).</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>           :12:6 determines only their FEDERATION-PLANE</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>           component: an entrypoint posture is a DECLARED</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>           POSTURE of the owning domain about how it presents</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>           itself to federated interaction — it exercises the</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>           owning domain&#39;s declaration authority, creates</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>           none, and gates nothing by itself. The mesh-</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>           dependent component (MeshRequired in particular)</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>           remains fenced → :12:7.</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> ```</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> </span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> **Authority statement:** postures are recorded acts of the declaring domain; they reference federation, they do not create it; no posture implies authority, trust, visibility or participation on the part of any other domain.</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> </span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> ## 5. Failure Posture (FP-5)</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> ```text</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> FP-5  FEDERATION FAILS CLOSED. The ratified failure</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>       mapping is consumed unchanged and adopted at :12:6:</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> </span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a>         FF-3   gate/evaluation failure — deny, record.</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>         FF-8   operating outside federation doctrine;</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>                ungoverned boundary construction; attempted</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>                authority transfer; family construct used as</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>                a federation gate.</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>         FF-9   provenance carriage floor failure — the</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>                receiving domain cannot answer a floor</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>                element&#39;s question; fail closed.</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>         FF-10  any consumption of family structure,</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>                membership or trust metadata as a trust</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a>                verdict or authority grant.</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> </span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>       Violation classification is per-boundary, recorded</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>       content-free where denial occurs (XB-3); unavailability</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>       is recorded distinctly from denial (ADR-0135).</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> ```</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> </span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> **Authority statement:** failure classes are classification disciplines; the only authority exercised in any failure path is the evaluating domain&#39;s own refusal authority (AB-1 L-5/L-7).</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> </span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> ## 6. TR-13 Digest-Depth Statement</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> </span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> Per FL-C-1 (TR-13): ADR-0155, ADR-0130, ADR-0134, ADR-0135, ADR-0157, ADR-0158, ADR-0159 reviewed at full-record grade; the :12:5 estate and registers at full-record grade. Digest enumerations are lossy and never authoritative.</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-04afaae36402e8ced9c4.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-6-d2-federation-participation-model.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-04afaae36402e8ced9c4&quot;,
+  &quot;title&quot;: &quot;ECOS-F-12-6-d2-federation-participation-model.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-04afaae36402e8ced9c4&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-04afaae36402e8ced9c4&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-04afaae36402e8ced9c4&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

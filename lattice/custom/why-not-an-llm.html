@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why Lattice is not an LLM: what a language model is good at, what a knowledge fabric is for, and how the two divide the work.">
+<title>Why Lattice is not an LLM · Lattice concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="960" y1="100" x2="1130" y2="160"/>
+        <line x1="1130" y1="160" x2="1280" y2="100"/>
+        <line x1="1130" y1="160" x2="1180" y2="250"/>
+      </g>
+      <g stroke="#8B7DFF" stroke-width="1" opacity="0.3">
+        <line x1="1180" y1="250" x2="1280" y2="100"/>
+        <line x1="960" y1="100" x2="1180" y2="250"/>
+      </g>
+      <circle cx="1120" cy="165" r="120" fill="#8B7DFF" opacity="0.05"/>
+      <circle class="node" cx="960" cy="100" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1130" cy="160" r="7" fill="#8B7DFF"/>
+      <circle class="node node--fast" cx="1280" cy="100" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1180" cy="250" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Concepts and decisions · 1 of 5</p>
+      <h1>Why Lattice is not an LLM</h1>
+      <p class="sub">A language model is a reasoner. Lattice is a place where understanding lives. The difference is the whole design.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>A fair first question about Lattice is whether it is a competitor to the large language models, or a wrapper around one. It is neither. Lattice and an LLM are different kinds of thing that do different kinds of work, and the clearest way to see it is to look at what each one is.</p>
+
+      <h2>What an LLM is</h2>
+      <p>A large language model is a reasoning engine of remarkable fluency. Ask it something and it produces plausible, articulate text. But its knowledge has a particular shape: it lives in the model's training, not in records anyone can point at. It cannot show you which claim rests on which evidence, because there are no claims and no evidence in that sense, only generated text. Its confidence is expressed in words, not in numbers tied to anything checkable. And two identical questions can produce two different answers.</p>
+
+      <h2>What Lattice is</h2>
+      <p>Lattice is a <strong>knowledge fabric</strong>: a system whose whole job is to hold understanding in records that persist, connect, and can be audited. Its knowledge is not generated on demand; it is <em>kept</em>. Every assertion is a small, individually addressable claim. Every claim can show the evidence it rests on. Perspectives can disagree without anything being overwritten. When reasoning happens, the result is proposed as a candidate and waits for a governance decision. Nothing becomes knowledge in Lattice by being merely produced.</p>
+
+      <h2>How the two divide the work</h2>
+      <p>The division is not rivalry, it is a partnership with a strict boundary. In the recorded scenario runs described on this site, Lattice used a live language model as its reasoning provider: the model did what models are superb at, reading material and proposing structured understanding. But everything the model produced entered Lattice the same way: as a candidate document that had to pass the system's floors before it could go anywhere.</p>
+      <ul>
+        <li>When the model's output was malformed or empty, Lattice <strong>refused it</strong> rather than repairing it, as the <a href="lrv-golden-refusals.html">refusals walkthrough</a> shows.</li>
+        <li>When the evidence genuinely split, the model was not allowed to paper over it: the recorded confidence was honestly <strong>absent</strong>, as the <a href="scenario-ex3-contradiction.html">contradiction scenario</a> shows.</li>
+        <li>When the model suggested a confidence level, it arrived as a <strong>recommendation</strong>, advisory only, never promoted by the machinery that produced it.</li>
+        <li>And at the end of every run, the boundary held in the same recorded words: understanding proposes, governance decides. The model never promoted its own output into knowledge, and neither did Lattice's runtime.</li>
+      </ul>
+
+      <h2>The difference that matters most</h2>
+      <p>Here is the sharpest way to state it. An LLM, asked to reconcile two competing accounts, will usually produce a blend: a fluent answer that quietly averages the disagreement away. Lattice, facing the same material, holds both accounts as competing truth models, keeps the contradiction visible, and records that it has no honest single answer. You can see that behaviour in the <a href="sun-scenario.html">Sun scenario</a>, where six perspectives' answers survived side by side, unreconciled, with nothing erased.</p>
+      <p>Fluency is valuable, and Lattice happily borrows it from language models. What Lattice refuses to borrow is the language model's relationship with truth: generating an answer is not the same as earning one. In Lattice, an answer is earned by being anchored to evidence, passing recorded floors, and crossing a governance threshold, and it can be replayed exactly afterwards to prove nothing changed along the way. Even the model's randomness is switched off before a recorded run begins: the <a href="determinism-and-replay.html">determinism and replay page</a> describes how temperature zero and capture-and-pin turn a chancy conversation partner into fixed evidence.</p>
+
+      <h2>So it does use a model, then?</h2>
+      <p>Yes, and happily. The series of pages this one opens is not a set of refusals to work with other technologies; it is a set of boundaries drawn around them. Lattice borrows the language model's fluency for its understanding work, and the reason that borrowing is safe is everything else on this page: the model only proposes, the recorded floors check what it proposes, its confidence arrives as advice rather than as fact, governance, not the model, decides what enters the fabric, and replay holds the whole exchange still afterwards so it can be examined as evidence rather than remembered as a chat.</p>
+      <p>Put plainly: the model is the brilliant, slightly chancy consultant; Lattice is the office where everything the consultant says gets written down, checked against its sources, and only filed once somebody with authority signs it off. The consultant is genuinely brilliant. The office is what makes the brilliance usable.</p>
+
+      <h2>So which do you need?</h2>
+      <p>If you need fluent text, use a language model. If you need a body of understanding that persists, that knows where every claim came from, that can disagree with itself honestly and evolve under governance, that is what Lattice is for. The two are strongest together, and the recorded scenarios on this site are exactly that: language models proposing, Lattice holding the line.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> an LLM generates an answer; Lattice keeps an account of understanding. One is brilliant at proposing, the other is built for deciding what deserves to persist.</p>
+      </div>
+
+      <nav class="pager" aria-label="Concepts order">
+        <a href="where-lattice-comes-from.html">Previous: where Lattice has come from</a>
+        <a class="next" href="why-not-a-database.html">Next: why Lattice is not a database</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

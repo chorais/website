@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-12-1-d1-topology-determination.md — Draft.">
+<title>ECOS-F-12-1-d1-topology-determination.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-d917a16560c7876e2dbb","title":"ECOS-F-12-1-d1-topology-determination.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d917a16560c7876e2dbb"],"source_passages":[{"source_id":"src-d917a16560c7876e2dbb","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d917a16560c7876e2dbb","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-12-1-d1-topology-determination.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>4a1f9413d64cdaac6255822dbf4cda020c24d3427fee6ae764c46a2f273c84a7</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-12-1-d1 — Topology Determination</p><p class="md-heading md-h2">Topology Determination Work Unit · ECOS-F:12:1</p><p>Tranche: ECOS-F:12 — Topology, Authority and Knowledge-System Architecture</p><p>Deliverable: D-1 of 7</p><p>Record class: <strong>Work-unit determination record — review-ready.</strong> Per charter §5.3 and AD-12-C-3, <strong>no determination herein is effective until the corresponding Authority act (AUTHORITY-ECOS-F-12-1-REVIEW-01) accepts it.</strong> Nothing herein implements topology, determines sub-lattices, addressing, registry architecture, federation or mesh.</p><hr><p class="md-heading md-h2">1. Mandate</p><p>AUTHORITY-ECOS-F-12-1-COMMISSION-01 commissions ECOS-F:12:1 to determine the topology model of Lattice 1.0: what topology (authority-boundary sense) means, what constitutes a topology node, what authority implications topology carries, and which topology vocabularies survive or become subordinate. The commission&#39;s mandatory inputs — TM-1..TM-9, C-11, TR-1, TR-7, Annex D, AD-12-C-4, AD-12-OPEN-3 and the full topology interview corpus — are consumed; consumption is recorded in the execution record and cited per determination.</p><p>Determination ownership per charter §5.2 (each item addressed; coverage mapped in D-6):</p><ul class="md-list"><li>Node vocabulary + node test (→ D-2)</li><li>Fabric identity model composition (ADR-0142) (→ D-5)</li><li>Single-node reduction doctrine (ADR-0129 degenerate case as anchor) (→ D-6)</li><li>Disposition of &quot;topology-agnostic&quot; and the two topological vocabularies (→ D-3, D-4)</li><li>Location-semantics grade disambiguation (ADR-0142 D-4 vs ADR-0152 L3) (→ D-7)</li><li>Explicit answer to the AD-12-OPEN-3 hypothesis as the unit&#39;s first review question (→ D-8, full assessment in D-5 deliverable)</li><li>Authority-axis completeness test (A-2) (→ D-3; satisfied per §7)</li></ul><p>The mandatory contradiction obligation (AD-12-0-R4/R5) is discharged at §6: <strong>C-11 is the only contradiction routed to :12:1 and is dispositioned before the unit concludes.</strong></p><hr><p class="md-heading md-h2">2. Determination D-1 (TQ-1) — The Authoritative Architectural Meaning of Topology</p><p>```text</p><p>DT-1  Topology (authority-boundary sense) is the canonical architectural</p><p>      meaning of topology for Lattice 1.0.</p><p>      Topology is the structure of independently governed authority</p><p>      domains and their relations. It is determined by where authority</p><p>      boundaries lie — not by how execution is placed, how runtimes are</p><p>      shaped, or how instances are networked.</p><p>```</p><p>Basis (all ratified):</p><ul class="md-list"><li><strong>ADR-0155 D-8</strong> (the decisive ratified topology determination): *Multi-Authority Peer* is the only topology class with doctrinal content; Hub, Mesh, Bridge and Proxy are <strong>implementation-class</strong> shapes; the ratified clarification reads: *&quot;deployment shapes are implementation-class; authority boundaries are the only architectural topology. No topology element grants authority&quot;* (extending the Fabric Scope Clarification).</li><li><strong>ADR-0142 D-4</strong>: Location has *no semantic standing*; &quot;No topology selection is ratified (operational; AB-04)&quot; — the infrastructure record deliberately reserved the architectural question this unit now answers.</li><li><strong>ADR-0142 AF-03</strong>: &quot;Fabric routes. Fabric does not decide.&quot; — the mechanism plane is explicitly non-deciding, therefore cannot carry architectural topology.</li><li><strong>Nested-lattice analysis C-3</strong> (TM-6): &quot;the topology PRESENTS the nesting; it must not INVENT authority by nesting.&quot;</li><li><strong>RA-06</strong> (TM-7): &quot;what is federated is exactly &#39;where&#39;; what is local is exactly &#39;meaning and authority&#39;&quot; — the local/remote boundary is an authority boundary.</li></ul><p>This determination confirms and extends ADR-0155 D-8: confirms, by adopting its ratified position as the F:12 canonical model; extends, by supplying what ADR-0155 deliberately left open — the node vocabulary, the node test, the vocabulary subordination and the composition rules with the ADR-0142/0143 mechanism plane (D-2, D-4, D-5).</p><hr><p class="md-heading md-h2">3. Determination D-3 (with D-2) — Disposition of &quot;Topology-Agnostic&quot; (source F:10.10)</p><p>F:10.10 (TM-1 source estate): *&quot;semantic behaviour is never altered by topology selection.&quot;* ADR-0129 D-2 ratifies the discipline: *&quot;Topology selection is operational and must never alter discovery semantics.&quot;*</p><p>```text</p><p>DT-3  Topology-agnosticism is RETAINED and SUBORDINATED.</p><p>      Retained: as a ratified mechanism-plane discipline — selection,</p><p>      change and failure of deployment shapes must never alter ratified</p><p>      knowledge, discovery, understanding or governance semantics</p><p>      (F:10.10, F:10.20/F:10.31, ADR-0129 D-2, ADR-0143 lifecycle</p><p>      negations).</p><p>      Subordinated: it is NOT an architectural doctrine and does not</p><p>      mean &quot;Lattice has no topology.&quot; The discipline constrains the</p><p>      selection of deployment shapes; the authority-boundary topology</p><p>      (DT-1) is precisely what does not vary with that selection.</p><p>      Corollary (authority axis): Lattice is topology-agnostic at the</p><p>      semantic layer with respect to deployment shape. Lattice is NOT</p><p>      authority-agnostic. Which authority domains exist, where their</p><p>      boundaries lie, and what they govern is architectural and is not</p><p>      free to vary. A deployment may reshape itself freely; it may not</p><p>      reshape authority.</p><p>```</p><p>This resolves the collision between the F:10.10 lineage (T-sense-5) and the ADR-0155 model: the two are layer-compatible once topology-agnosticism is graded as a mechanism-plane discipline rather than an architectural claim.</p><hr><p class="md-heading md-h2">4. Determination D-4 (TQ-5/TQ-6 summary) — The Two Topological Vocabularies</p><p>Full survival/subordination disposition is recorded in D-4 (vocabulary disposition deliverable). The determination:</p><p>```text</p><p>DT-4  The authority-boundary vocabulary (ADR-0155 lineage: authority</p><p>      domain, authority boundary, participation) is the canonical</p><p>      vocabulary for all F:12 architectural usage.</p><p>      The fabric/infrastructure vocabulary (ADR-0142/0143 lineage:</p><p>      fabric instance, node, mesh, location, lease, membership) is</p><p>      PRESERVED as the subordinate mechanism-plane vocabulary, renamed</p><p>      in F:12 usage as &quot;fabric/infrastructure topology&quot; or &quot;deployment</p><p>      topology&quot;. It is never architectural and never competes with the</p><p>      canonical vocabulary.</p><p>      C-11 is thereby dispositioned (§6).</p><p>```</p><hr><p class="md-heading md-h2">5. Determination D-5 — Fabric Identity Model Composition</p><p>```text</p><p>DT-5  The ADR-0142 identity constructs compose with the authority-boundary</p><p>      topology as identity-of-mechanism, never as authority-bearing</p><p>      structure.</p><ul class="md-list"><li>Fabric Id (ADR-0142 D-4, FF-A) denotes one logical Knowledge</li></ul><p>        Fabric instance — a mechanism-plane construct. It is consumed</p><p>        by ADR-0134 Trust Posture Records, ADR-0135 bridge records and</p><p>        ADR-0130 exchange records as an identity referent. It denotes;</p><p>        it confers nothing (RM-5 lineage; ADR-0141 AF-04).</p><ul class="md-list"><li>Node Id denotes one participating node; identity is</li></ul><p>        participation-independent (ADR-0143 D-1 four-concept model:</p><p>        Identity / Membership / Participation / Authority-never-conferred).</p><ul class="md-list"><li>Composition rule: authority topology is stated over authority</li></ul><p>        domains (DT-2). Fabric instances are runtime instances operated</p><p>        within an authority context. The mapping of fabric instances to</p><p>        authority domains is recorded through ownership and registry</p><p>        posture, under the TR-3 alignment discipline (registry aligns</p><p>        with topology, never derives from it) — detailed mapping is</p><p>        :12:4&#39;s, not this unit&#39;s.</p><ul class="md-list"><li>Identity issuance remains deferred (ADR-0142 D-4; F10-OQ1/</li></ul><p>        F10-FC8) and is consumed by :12:3 under OQ-4. This unit fixes</p><p>        no issuance mechanism.</p><p>```</p><hr><p class="md-heading md-h2">6. Contradiction Disposition — C-11 (mandatory under AD-12-0-R4/R5)</p><p>C-11 (two topological vocabularies — ADR-0142 vs ADR-0155), classified in :12:0 as T-3-primary (authority-layer difference), T-2-secondary (shared carrying word), and <strong>partly false</strong>.</p><p>```text</p><p>C-11 DISPOSITION (review-ready; effective upon Authority acceptance):</p><p>  Classification confirmed: T-3 primary, T-2 secondary, partly false.</p><p>  Resolution: RESOLVED-BY-SEPARATION.</p><ul class="md-list"><li>The vocabulary collision dissolves: the two vocabularies name two</li></ul><p>      different layers (authority plane vs mechanism plane) and are</p><p>      separated by the DT-4 usage rule.</p><ul class="md-list"><li>The genuine residue — which vocabulary is canonical for F:12</li></ul><p>      architectural usage — is determined by DT-1/DT-4: the</p><p>      authority-boundary vocabulary is canonical; the fabric/</p><p>      infrastructure vocabulary is subordinate and renamed-scoped.</p><p>  Register effect proposed: C-11 → RESOLVED (basis: ECOS-F-12-1-d1</p><p>  §6, DT-1, DT-4; Annex D v2 TD-2). The register entry is closed only</p><p>  by the accepting Authority act, never silently (AD-12-0-R2).</p><p>```</p><p>C-13&#39;s topology-homonym portion is discharged to Annex D discipline (TD-2 in the D-4 deliverable), not resolved here — consistent with the :12:0 review routing (C-13 → Annex D / :12:1).</p><hr><p class="md-heading md-h2">7. Authority-Axis Completeness Test (A-2; AD-12-C-4; RF-12-0-6)</p><p>The test: *no topology determination is recorded unless the authority question it raises is resolved in the same determination.*</p><p><strong>Result: SATISFIED.</strong> Each determination above carries its authority implication simultaneously:</p><ul class="md-list"><li>DT-1 defines topology *as* authority structure — the meaning and the authority question are one question.</li><li>DT-2 defines the node *as* the authority-domain holder — nodehood and authority-holding are co-defined.</li><li>DT-3 fixes what deployment reshaping may and may not touch — semantics yes, authority no.</li><li>DT-4/DT-5 fix that vocabulary and identity constructs confer nothing.</li><li>DT-6 anchors all reduction in the single-authority-domain case.</li><li>DT-7 fixes that locators reference authority and never confer it.</li></ul><p><strong>TR-10 priority-review statement (AD-12-0-R7), as required of every F:12 determination:</strong></p><p>```text</p><p>Where authority does NOT live (per this determination):</p><ul class="md-list"><li>in topology elements or deployment shapes (ADR-0155 clarification;</li></ul><p>    AR-7 of ADR-0142);</p><ul class="md-list"><li>in fabric, node or location identity constructs (DT-5; ADR-0142 D-4;</li></ul><p>    ADR-0152 D-D);</p><ul class="md-list"><li>in membership standing, participation or lifecycle state</li></ul><p>    (ADR-0143 D-1 verified negations);</p><ul class="md-list"><li>in meshes, which are operational coordination contexts</li></ul><p>    (ADR-0142 D-4);</p><ul class="md-list"><li>in registry posture (RM-5);</li><li>in records (ADR-0141 AF-04).</li></ul><p>Where authority DOES live (per the ratified negative doctrine, stated</p><p>consistently for :12:7&#39;s consumption):</p><ul class="md-list"><li>in authority domains themselves — meaning and authority are held</li></ul><p>    locally within a bounded domain (RA-06; ADR-0155 participant model);</p><ul class="md-list"><li>exercised through governance under the ratified corpus</li></ul><p>    (ADR-0124/0141), recorded in records that carry state and never</p><p>    confer authority.</p><p>Positive platform-authority attribution (the cataphatic posture)</p><p>remains the open TR-10 gap and the C-3 adjudication is :12:7&#39;s</p><p>(AD-12-0-R4). This unit states the topology model consistently with</p><p>the negative doctrine; it does not adjudicate IA-09.</p><p>```</p><hr><p class="md-heading md-h2">8. Determination D-6 — Single-Node Reduction Doctrine</p><p>ADR-0129 D-2 ratifies the degenerate anchor: *&quot;the degenerate single-node case — a standalone node hosting Knowledge Stewardship, Synaptic, Discovery and Understanding — is exactly the ADR-0126 model, and the distributed model must reduce to, never deviate from, the ratified single-fabric semantics.&quot;* ADR-0126 was ratified under an explicit single-logical-Lattice assumption.</p><p>```text</p><p>DT-6  F:12 reduction discipline: every topology, boundary, discovery,</p><p>      federation or mesh construct determined in F:12 must reduce</p><p>      cleanly to the single-authority-domain case — one authority</p><p>      domain governing the whole estate — mirroring ADR-0129&#39;s</p><p>      requirement that distributed models reduce to the ratified</p><p>      single-node case.</p><p>      The single-authority-domain case is the current realised posture</p><p>      (Lattice at 56e0536) and is the F:12 analogue of ADR-0126&#39;s</p><p>      single-logical-Lattice assumption.</p><p>      Constructs that cannot state their single-domain degenerate case</p><p>      are not determination-ready. This doctrine binds :12:2..:12:7 and</p><p>      is the mechanism by which the AD-12-OPEN-3 hypothesis (D-8)</p><p>      becomes enforceable rather than aspirational.</p><p>```</p><hr><p class="md-heading md-h2">9. Determination D-7 — Location-Semantics Grade Disambiguation (ADR-0142 D-4 vs ADR-0152 L3)</p><p>```text</p><p>DT-7  No conflict exists between ADR-0142 D-4 Location and ADR-0152 L3</p><p>      LOCATOR; they are distinct layers and are disambiguated as</p><p>      follows:</p><ul class="md-list"><li>ADR-0142 D-4 Location is a RUNTIME OPERATIONAL LOCATOR: where a</li></ul><p>        node resides or an artefact instance is stored. It has NO</p><p>        semantic standing — never ownership, authority, trust,</p><p>        visibility, jurisdiction or meaning. Mechanism plane.</p><ul class="md-list"><li>ADR-0152 L3 LOCATOR is an ARCHITECTURAL ADDRESSABILITY LAYER</li></ul><p>        (Addendum G): reference-class routing + authority designation +</p><p>        identity path + optional operational context. It is &quot;not</p><p>        identity, not a reference, not a discovery expression, and not</p><p>        an authority grant — a designation references authority; it</p><p>        never confers it.&quot;</p><p>      Usage rule: &quot;location&quot; (bare) refers to the ADR-0142 D-4 runtime</p><p>      sense; &quot;locator (L3)&quot; refers to the ADR-0152 architectural layer.</p><p>      Both are subordinate to the authority-boundary topology and both</p><p>      preserve designation-not-grant. The authority designation within</p><p>      L3 is a REFERENCE to an authority domain (DT-2 node), which is</p><p>      the point where the addressability model and the topology model</p><p>      meet — consumed by :12:3 under C-6/C-7/C-8 routing.</p><p>```</p><hr><p class="md-heading md-h2">10. Determination D-8 (TQ-7) — The AD-12-OPEN-3 Hypothesis</p><p>Full assessment in D-5 (hypothesis assessment deliverable). The determination-grade answer prepared for Authority review:</p><p>```text</p><p>DT-8  The hypothesis &quot;mesh semantics should first be explainable within</p><p>      a single Lattice before they are projected across a mesh&quot;</p><p>      SURVIVES challenge against the full topology census and the</p><p>      ratified corpus, and is RECOMMENDED for adoption as the F:12</p><p>      architecture-shaping principle (OQ-7 — recommendation-grade;</p><p>      adoption is an Authority act).</p><p>      Constraint recorded: adoption of the hypothesis does NOT prove</p><p>      TR-1&#39;s mesh-reduction claim (mesh concerns reducible to</p><p>      sub-lattice concerns lifted across trust boundaries). TR-1</p><p>      remains OPEN and routes to :12:7. The hypothesis constrains</p><p>      explanation order; it does not assert reduction.</p><p>```</p><hr><p class="md-heading md-h2">11. Scope Fences — What This Unit Does Not Determine</p><p>Per commission restrictions and AD-12-0-R4 routing:</p><ul class="md-list"><li><strong>Sub-lattices</strong> (:12:2): the nesting discipline (TM-6: topology presents, never invents authority) is recorded as an inherited constraint; no sub-lattice reading is selected; C-1/C-2 remain routed.</li><li><strong>Addressing and discovery</strong> (:12:3): DT-7&#39;s L3 note is a layer disambiguation, not an addressing determination; identity issuance (C-7), reference semantics (C-6), discovery sequencing (TR-4) remain routed.</li><li><strong>Registry architecture</strong> (:12:4): TR-3 alignment discipline noted; no registry posture determined; C-4/C-5/C-9 remain routed.</li><li><strong>Collaboration boundary</strong> (:12:5): untouched; TR-10/TR-11 route there.</li><li><strong>Federation</strong> (:12:6): the authority-boundary-crossing definition (ADR-0155 Not-Federation Clarification) is consumed as ratified posture, not re-determined.</li><li><strong>Mesh</strong> (:12:7): C-3 (IA-01 vs IA-09) is NOT adjudicated here; DT-5/§7 state the topology model consistently with the negative doctrine, which is the frame :12:7 requires. IA-09 §1.4&#39;s recorded supersession (ADR-0155 D-8) is consumed as ratified posture, not re-executed.</li><li><strong>Protected concept Topology</strong> (TR-7): quarantined per TD-1; never defined by this unit; canonicalisation workflow remains outside F:12 authority.</li><li><strong>Implementation</strong>: none; the realised estate at Lattice <code>56e0536</code> is untouched.</li></ul><hr><p class="md-heading md-h2">12. Findings Register</p><table class="md-table"><thead><tr><th>ID</th><th>Finding</th><th>Grade</th></tr></thead><tbody><tr><td>TF-1</td><td>The estate already contains a ratified topology determination (ADR-0155 D-8); :12:1&#39;s work is confirmation, extension and vocabulary subordination, not origination</td><td>Determination</td></tr><tr><td>TF-2</td><td>Seven of nine census models are layer-compatible with the canonical model; only TM-8 (IA-09 mesh-authority) conflicts, and it is C-3&#39;s subject, routed :12:7</td><td>Determination</td></tr><tr><td>TF-3</td><td>Topology-agnosticism (F:10.10) is layer-compatible with authority-boundary topology once graded as a mechanism-plane discipline</td><td>Determination</td></tr><tr><td>TF-4</td><td>ADR-0142 D-4 and ADR-0152 L3 are layer-distinct, not conflicting; bare-word &quot;location&quot; usage is the only drift risk</td><td>Determination</td></tr><tr><td>TF-5</td><td>The single-authority-domain degenerate case is the F:12 reduction anchor, completing the ADR-0129 lineage at the authority plane</td><td>Determination</td></tr><tr><td>TF-6</td><td>C-11 is fully dispositionable within :12:1 without any downstream unit&#39;s subject matter</td><td>Determination</td></tr><tr><td>TF-7</td><td>The topology interview corpus (TOP-01..13; canonicalisation route TOP-03-C01) supplies candidate-grade wording only; nothing herein rests on interview authority</td><td>Analysis</td></tr></tbody></table><hr><p class="md-heading md-h2">13. Website-Surface Note</p><p>The published Lattice surface (website <code>e0da87e</code>, inspected in :12:0, D-1 §7 WA-1..WA-8) carries no <code>concept:topology</code> lexicon entry — corroborating TR-7&#39;s quarantine posture (no canonical definition exists to publish). Nothing herein changes that posture. Zero code change; Lattice <code>56e0536</code>; Register Revision 14; thirteen standing pauses UNLIFTED.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-12-1-d1 — Topology Determination</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> ## Topology Determination Work Unit · ECOS-F:12:1</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> </span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Tranche: ECOS-F:12 — Topology, Authority and Knowledge-System Architecture</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Deliverable: D-1 of 7</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Record class: **Work-unit determination record — review-ready.** Per charter §5.3 and AD-12-C-3, **no determination herein is effective until the corresponding Authority act (AUTHORITY-ECOS-F-12-1-REVIEW-01) accepts it.** Nothing herein implements topology, determines sub-lattices, addressing, registry architecture, federation or mesh.</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ---</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ## 1. Mandate</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> AUTHORITY-ECOS-F-12-1-COMMISSION-01 commissions ECOS-F:12:1 to determine the topology model of Lattice 1.0: what topology (authority-boundary sense) means, what constitutes a topology node, what authority implications topology carries, and which topology vocabularies survive or become subordinate. The commission&#39;s mandatory inputs — TM-1..TM-9, C-11, TR-1, TR-7, Annex D, AD-12-C-4, AD-12-OPEN-3 and the full topology interview corpus — are consumed; consumption is recorded in the execution record and cited per determination.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> Determination ownership per charter §5.2 (each item addressed; coverage mapped in D-6):</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> - Node vocabulary + node test (→ D-2)</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> - Fabric identity model composition (ADR-0142) (→ D-5)</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> - Single-node reduction doctrine (ADR-0129 degenerate case as anchor) (→ D-6)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - Disposition of &quot;topology-agnostic&quot; and the two topological vocabularies (→ D-3, D-4)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> - Location-semantics grade disambiguation (ADR-0142 D-4 vs ADR-0152 L3) (→ D-7)</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> - Explicit answer to the AD-12-OPEN-3 hypothesis as the unit&#39;s first review question (→ D-8, full assessment in D-5 deliverable)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> - Authority-axis completeness test (A-2) (→ D-3; satisfied per §7)</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> The mandatory contradiction obligation (AD-12-0-R4/R5) is discharged at §6: **C-11 is the only contradiction routed to :12:1 and is dispositioned before the unit concludes.**</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ---</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> ## 2. Determination D-1 (TQ-1) — The Authoritative Architectural Meaning of Topology</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ```text</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> DT-1  Topology (authority-boundary sense) is the canonical architectural</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>       meaning of topology for Lattice 1.0.</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>       Topology is the structure of independently governed authority</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>       domains and their relations. It is determined by where authority</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>       boundaries lie — not by how execution is placed, how runtimes are</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>       shaped, or how instances are networked.</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ```</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> Basis (all ratified):</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - **ADR-0155 D-8** (the decisive ratified topology determination): *Multi-Authority Peer* is the only topology class with doctrinal content; Hub, Mesh, Bridge and Proxy are **implementation-class** shapes; the ratified clarification reads: *&quot;deployment shapes are implementation-class; authority boundaries are the only architectural topology. No topology element grants authority&quot;* (extending the Fabric Scope Clarification).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - **ADR-0142 D-4**: Location has *no semantic standing*; &quot;No topology selection is ratified (operational; AB-04)&quot; — the infrastructure record deliberately reserved the architectural question this unit now answers.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - **ADR-0142 AF-03**: &quot;Fabric routes. Fabric does not decide.&quot; — the mechanism plane is explicitly non-deciding, therefore cannot carry architectural topology.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> - **Nested-lattice analysis C-3** (TM-6): &quot;the topology PRESENTS the nesting; it must not INVENT authority by nesting.&quot;</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - **RA-06** (TM-7): &quot;what is federated is exactly &#39;where&#39;; what is local is exactly &#39;meaning and authority&#39;&quot; — the local/remote boundary is an authority boundary.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> This determination confirms and extends ADR-0155 D-8: confirms, by adopting its ratified position as the F:12 canonical model; extends, by supplying what ADR-0155 deliberately left open — the node vocabulary, the node test, the vocabulary subordination and the composition rules with the ADR-0142/0143 mechanism plane (D-2, D-4, D-5).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ---</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ## 3. Determination D-3 (with D-2) — Disposition of &quot;Topology-Agnostic&quot; (source F:10.10)</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> F:10.10 (TM-1 source estate): *&quot;semantic behaviour is never altered by topology selection.&quot;* ADR-0129 D-2 ratifies the discipline: *&quot;Topology selection is operational and must never alter discovery semantics.&quot;*</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> ```text</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> DT-3  Topology-agnosticism is RETAINED and SUBORDINATED.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>       Retained: as a ratified mechanism-plane discipline — selection,</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>       change and failure of deployment shapes must never alter ratified</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>       knowledge, discovery, understanding or governance semantics</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>       (F:10.10, F:10.20/F:10.31, ADR-0129 D-2, ADR-0143 lifecycle</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>       negations).</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>       Subordinated: it is NOT an architectural doctrine and does not</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>       mean &quot;Lattice has no topology.&quot; The discipline constrains the</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>       selection of deployment shapes; the authority-boundary topology</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>       (DT-1) is precisely what does not vary with that selection.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>       Corollary (authority axis): Lattice is topology-agnostic at the</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>       semantic layer with respect to deployment shape. Lattice is NOT</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>       authority-agnostic. Which authority domains exist, where their</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>       boundaries lie, and what they govern is architectural and is not</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>       free to vary. A deployment may reshape itself freely; it may not</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>       reshape authority.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ```</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> This resolves the collision between the F:10.10 lineage (T-sense-5) and the ADR-0155 model: the two are layer-compatible once topology-agnosticism is graded as a mechanism-plane discipline rather than an architectural claim.</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ---</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> ## 4. Determination D-4 (TQ-5/TQ-6 summary) — The Two Topological Vocabularies</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> Full survival/subordination disposition is recorded in D-4 (vocabulary disposition deliverable). The determination:</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ```text</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> DT-4  The authority-boundary vocabulary (ADR-0155 lineage: authority</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>       domain, authority boundary, participation) is the canonical</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>       vocabulary for all F:12 architectural usage.</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>       The fabric/infrastructure vocabulary (ADR-0142/0143 lineage:</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>       fabric instance, node, mesh, location, lease, membership) is</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>       PRESERVED as the subordinate mechanism-plane vocabulary, renamed</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>       in F:12 usage as &quot;fabric/infrastructure topology&quot; or &quot;deployment</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>       topology&quot;. It is never architectural and never competes with the</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>       canonical vocabulary.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> </span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>       C-11 is thereby dispositioned (§6).</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> ```</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> ---</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> ## 5. Determination D-5 — Fabric Identity Model Composition</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> </span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> ```text</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> DT-5  The ADR-0142 identity constructs compose with the authority-boundary</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a>       topology as identity-of-mechanism, never as authority-bearing</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>       structure.</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> </span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>       - Fabric Id (ADR-0142 D-4, FF-A) denotes one logical Knowledge</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>         Fabric instance — a mechanism-plane construct. It is consumed</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>         by ADR-0134 Trust Posture Records, ADR-0135 bridge records and</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>         ADR-0130 exchange records as an identity referent. It denotes;</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>         it confers nothing (RM-5 lineage; ADR-0141 AF-04).</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>       - Node Id denotes one participating node; identity is</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>         participation-independent (ADR-0143 D-1 four-concept model:</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>         Identity / Membership / Participation / Authority-never-conferred).</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>       - Composition rule: authority topology is stated over authority</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>         domains (DT-2). Fabric instances are runtime instances operated</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>         within an authority context. The mapping of fabric instances to</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a>         authority domains is recorded through ownership and registry</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>         posture, under the TR-3 alignment discipline (registry aligns</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>         with topology, never derives from it) — detailed mapping is</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>         :12:4&#39;s, not this unit&#39;s.</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>       - Identity issuance remains deferred (ADR-0142 D-4; F10-OQ1/</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>         F10-FC8) and is consumed by :12:3 under OQ-4. This unit fixes</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>         no issuance mechanism.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> ```</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> ---</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> ## 6. Contradiction Disposition — C-11 (mandatory under AD-12-0-R4/R5)</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> C-11 (two topological vocabularies — ADR-0142 vs ADR-0155), classified in :12:0 as T-3-primary (authority-layer difference), T-2-secondary (shared carrying word), and **partly false**.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> ```text</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> C-11 DISPOSITION (review-ready; effective upon Authority acceptance):</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> </span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>   Classification confirmed: T-3 primary, T-2 secondary, partly false.</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>   Resolution: RESOLVED-BY-SEPARATION.</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>     - The vocabulary collision dissolves: the two vocabularies name two</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>       different layers (authority plane vs mechanism plane) and are</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>       separated by the DT-4 usage rule.</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>     - The genuine residue — which vocabulary is canonical for F:12</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>       architectural usage — is determined by DT-1/DT-4: the</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>       authority-boundary vocabulary is canonical; the fabric/</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>       infrastructure vocabulary is subordinate and renamed-scoped.</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>   Register effect proposed: C-11 → RESOLVED (basis: ECOS-F-12-1-d1</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>   §6, DT-1, DT-4; Annex D v2 TD-2). The register entry is closed only</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>   by the accepting Authority act, never silently (AD-12-0-R2).</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> ```</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> C-13&#39;s topology-homonym portion is discharged to Annex D discipline (TD-2 in the D-4 deliverable), not resolved here — consistent with the :12:0 review routing (C-13 → Annex D / :12:1).</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> ---</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> ## 7. Authority-Axis Completeness Test (A-2; AD-12-C-4; RF-12-0-6)</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> The test: *no topology determination is recorded unless the authority question it raises is resolved in the same determination.*</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> **Result: SATISFIED.** Each determination above carries its authority implication simultaneously:</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> - DT-1 defines topology *as* authority structure — the meaning and the authority question are one question.</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> - DT-2 defines the node *as* the authority-domain holder — nodehood and authority-holding are co-defined.</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> - DT-3 fixes what deployment reshaping may and may not touch — semantics yes, authority no.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> - DT-4/DT-5 fix that vocabulary and identity constructs confer nothing.</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> - DT-6 anchors all reduction in the single-authority-domain case.</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> - DT-7 fixes that locators reference authority and never confer it.</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> **TR-10 priority-review statement (AD-12-0-R7), as required of every F:12 determination:**</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> ```text</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> Where authority does NOT live (per this determination):</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>   - in topology elements or deployment shapes (ADR-0155 clarification;</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>     AR-7 of ADR-0142);</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>   - in fabric, node or location identity constructs (DT-5; ADR-0142 D-4;</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>     ADR-0152 D-D);</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>   - in membership standing, participation or lifecycle state</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>     (ADR-0143 D-1 verified negations);</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>   - in meshes, which are operational coordination contexts</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>     (ADR-0142 D-4);</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>   - in registry posture (RM-5);</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>   - in records (ADR-0141 AF-04).</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> Where authority DOES live (per the ratified negative doctrine, stated</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> consistently for :12:7&#39;s consumption):</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>   - in authority domains themselves — meaning and authority are held</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>     locally within a bounded domain (RA-06; ADR-0155 participant model);</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>   - exercised through governance under the ratified corpus</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>     (ADR-0124/0141), recorded in records that carry state and never</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>     confer authority.</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> Positive platform-authority attribution (the cataphatic posture)</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> remains the open TR-10 gap and the C-3 adjudication is :12:7&#39;s</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> (AD-12-0-R4). This unit states the topology model consistently with</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> the negative doctrine; it does not adjudicate IA-09.</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> ```</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> </span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> ---</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> ## 8. Determination D-6 — Single-Node Reduction Doctrine</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> ADR-0129 D-2 ratifies the degenerate anchor: *&quot;the degenerate single-node case — a standalone node hosting Knowledge Stewardship, Synaptic, Discovery and Understanding — is exactly the ADR-0126 model, and the distributed model must reduce to, never deviate from, the ratified single-fabric semantics.&quot;* ADR-0126 was ratified under an explicit single-logical-Lattice assumption.</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> ```text</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> DT-6  F:12 reduction discipline: every topology, boundary, discovery,</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>       federation or mesh construct determined in F:12 must reduce</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a>       cleanly to the single-authority-domain case — one authority</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a>       domain governing the whole estate — mirroring ADR-0129&#39;s</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a>       requirement that distributed models reduce to the ratified</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>       single-node case.</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> </span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>       The single-authority-domain case is the current realised posture</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>       (Lattice at 56e0536) and is the F:12 analogue of ADR-0126&#39;s</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>       single-logical-Lattice assumption.</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> </span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>       Constructs that cannot state their single-domain degenerate case</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>       are not determination-ready. This doctrine binds :12:2..:12:7 and</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>       is the mechanism by which the AD-12-OPEN-3 hypothesis (D-8)</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>       becomes enforceable rather than aspirational.</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> ```</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> </span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> ---</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> </span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> ## 9. Determination D-7 — Location-Semantics Grade Disambiguation (ADR-0142 D-4 vs ADR-0152 L3)</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> </span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> ```text</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> DT-7  No conflict exists between ADR-0142 D-4 Location and ADR-0152 L3</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a>       LOCATOR; they are distinct layers and are disambiguated as</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>       follows:</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> </span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>       - ADR-0142 D-4 Location is a RUNTIME OPERATIONAL LOCATOR: where a</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>         node resides or an artefact instance is stored. It has NO</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>         semantic standing — never ownership, authority, trust,</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>         visibility, jurisdiction or meaning. Mechanism plane.</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>       - ADR-0152 L3 LOCATOR is an ARCHITECTURAL ADDRESSABILITY LAYER</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>         (Addendum G): reference-class routing + authority designation +</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>         identity path + optional operational context. It is &quot;not</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>         identity, not a reference, not a discovery expression, and not</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a>         an authority grant — a designation references authority; it</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>         never confers it.&quot;</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> </span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a>       Usage rule: &quot;location&quot; (bare) refers to the ADR-0142 D-4 runtime</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>       sense; &quot;locator (L3)&quot; refers to the ADR-0152 architectural layer.</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>       Both are subordinate to the authority-boundary topology and both</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>       preserve designation-not-grant. The authority designation within</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>       L3 is a REFERENCE to an authority domain (DT-2 node), which is</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>       the point where the addressability model and the topology model</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>       meet — consumed by :12:3 under C-6/C-7/C-8 routing.</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> ```</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> ---</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> </span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> ## 10. Determination D-8 (TQ-7) — The AD-12-OPEN-3 Hypothesis</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> </span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> Full assessment in D-5 (hypothesis assessment deliverable). The determination-grade answer prepared for Authority review:</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> ```text</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> DT-8  The hypothesis &quot;mesh semantics should first be explainable within</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a>       a single Lattice before they are projected across a mesh&quot;</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a>       SURVIVES challenge against the full topology census and the</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a>       ratified corpus, and is RECOMMENDED for adoption as the F:12</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>       architecture-shaping principle (OQ-7 — recommendation-grade;</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a>       adoption is an Authority act).</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> </span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a>       Constraint recorded: adoption of the hypothesis does NOT prove</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>       TR-1&#39;s mesh-reduction claim (mesh concerns reducible to</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>       sub-lattice concerns lifted across trust boundaries). TR-1</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>       remains OPEN and routes to :12:7. The hypothesis constrains</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>       explanation order; it does not assert reduction.</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> ```</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> </span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> ---</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> </span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> ## 11. Scope Fences — What This Unit Does Not Determine</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> Per commission restrictions and AD-12-0-R4 routing:</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> </span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> - **Sub-lattices** (:12:2): the nesting discipline (TM-6: topology presents, never invents authority) is recorded as an inherited constraint; no sub-lattice reading is selected; C-1/C-2 remain routed.</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> - **Addressing and discovery** (:12:3): DT-7&#39;s L3 note is a layer disambiguation, not an addressing determination; identity issuance (C-7), reference semantics (C-6), discovery sequencing (TR-4) remain routed.</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> - **Registry architecture** (:12:4): TR-3 alignment discipline noted; no registry posture determined; C-4/C-5/C-9 remain routed.</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> - **Collaboration boundary** (:12:5): untouched; TR-10/TR-11 route there.</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> - **Federation** (:12:6): the authority-boundary-crossing definition (ADR-0155 Not-Federation Clarification) is consumed as ratified posture, not re-determined.</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> - **Mesh** (:12:7): C-3 (IA-01 vs IA-09) is NOT adjudicated here; DT-5/§7 state the topology model consistently with the negative doctrine, which is the frame :12:7 requires. IA-09 §1.4&#39;s recorded supersession (ADR-0155 D-8) is consumed as ratified posture, not re-executed.</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> - **Protected concept Topology** (TR-7): quarantined per TD-1; never defined by this unit; canonicalisation workflow remains outside F:12 authority.</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> - **Implementation**: none; the realised estate at Lattice `56e0536` is untouched.</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> </span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> ---</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> </span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> ## 12. Findings Register</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> | ID | Finding | Grade |</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> |---|---|---|</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> | TF-1 | The estate already contains a ratified topology determination (ADR-0155 D-8); :12:1&#39;s work is confirmation, extension and vocabulary subordination, not origination | Determination |</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> | TF-2 | Seven of nine census models are layer-compatible with the canonical model; only TM-8 (IA-09 mesh-authority) conflicts, and it is C-3&#39;s subject, routed :12:7 | Determination |</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> | TF-3 | Topology-agnosticism (F:10.10) is layer-compatible with authority-boundary topology once graded as a mechanism-plane discipline | Determination |</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> | TF-4 | ADR-0142 D-4 and ADR-0152 L3 are layer-distinct, not conflicting; bare-word &quot;location&quot; usage is the only drift risk | Determination |</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> | TF-5 | The single-authority-domain degenerate case is the F:12 reduction anchor, completing the ADR-0129 lineage at the authority plane | Determination |</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> | TF-6 | C-11 is fully dispositionable within :12:1 without any downstream unit&#39;s subject matter | Determination |</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> | TF-7 | The topology interview corpus (TOP-01..13; canonicalisation route TOP-03-C01) supplies candidate-grade wording only; nothing herein rests on interview authority | Analysis |</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> </span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> ---</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> </span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> ## 13. Website-Surface Note</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> </span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> The published Lattice surface (website `e0da87e`, inspected in :12:0, D-1 §7 WA-1..WA-8) carries no `concept:topology` lexicon entry — corroborating TR-7&#39;s quarantine posture (no canonical definition exists to publish). Nothing herein changes that posture. Zero code change; Lattice `56e0536`; Register Revision 14; thirteen standing pauses UNLIFTED.</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d917a16560c7876e2dbb.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-1-d1-topology-determination.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-d917a16560c7876e2dbb&quot;,
+  &quot;title&quot;: &quot;ECOS-F-12-1-d1-topology-determination.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-d917a16560c7876e2dbb&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d917a16560c7876e2dbb&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d917a16560c7876e2dbb&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

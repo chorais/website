@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-9-5-d3-review-projection-realisation.md — Draft.">
+<title>ECOS-F-9-5-d3-review-projection-realisation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-c7592d414dc909adea13","title":"ECOS-F-9-5-d3-review-projection-realisation.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-c7592d414dc909adea13"],"source_passages":[{"source_id":"src-c7592d414dc909adea13","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-c7592d414dc909adea13","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>ECOS-F-9-5-d3-review-projection-realisation.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>fbaeeb1ecee8b2db8c94a0a5eeed06b72c3dbc71d71cedaca76dbb2b5a5600c2</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:9:5 — D-3: Review and Projection Realisation</p><blockquote><p>Work unit: ECOS-F:9:5 — Lifecycle Machinery and Integration</p><p>Realisation. Commission: AUTHORITY-ECOS-F-9-5-COMMISSION-01</p><p>(EFFECTUAL UPON ISSUE, received verbatim 2026-11-27, filed</p><p>unmodified in this directory). Deliverable D-3. Executor: Fugue</p><p>agent · 2026-11-27. REALISATION CANDIDATE grade — PROPOSED, not</p><p>ratified, binding nothing until Authority review.</p></blockquote><p class="md-heading md-h2">1. Scope of realisation</p><p>Implements the governing review, projection and progression</p><p>specification adopted by AUTHORITY-ECOS-F-9-3-REVIEW-01 (AD-4):</p><ul class="md-list"><li><strong>RVW-9-1 .. RVW-9-6</strong> — review instances: the review surface is</li></ul><p>  the <strong>sole lifecycle evaluation surface</strong>.</p><ul class="md-list"><li><strong>RST-9-1 .. RST-9-5</strong> — review state transitions: every element</li></ul><p>  is an <strong>appended record, never an authority effect</strong> (RST-9-A).</p><ul class="md-list"><li><strong>PRJ-9-1 .. PRJ-9-6</strong> — projections: maintenance-only views plus</li></ul><p>  threshold observations (ST-9-2), never determinations.</p><ul class="md-list"><li>All review outcomes terminate in the accepted closed outcome space</li></ul><p>  <strong>RO-1 .. RO-5</strong>; no progression path permits unsupervised</p><p>  determination.</p><p class="md-heading md-h2">2. Review surface (<code>internal/lifecycle/review.go</code>)</p><p><code>NewReview(lifecycle *Path, engine *reeval.Engine)</code> binds the</p><p>machinery to the accepted engine. `Review.Open(subject, scope,</p><p>inputs, origin, startSequence, useInputs)` realises the canonical</p><p>review chain — every element an appended record:</p><ol class="md-list"><li><strong>REVIEW-INSTANCE</strong> — instance record; origin-stitched</li></ol><p>   (DerivedFrom the lifecycle origin when `origin.Class ==</p><p>   ECOS-LIFECYCLE`; see CR-9 ΔR-12).</p><ol class="md-list"><li><strong>INPUTS-ASSEMBLED</strong> — pinned inputs assembled from the request</li></ol><p>   and certified estate. This record persists <strong>before</strong> the engine&#39;s</p><p>   trust gate: if trust refuses, the instance + inputs-assembled</p><p>   remain as pre-use lineage and the review stays <strong>open</strong> (FF-10</p><p>   posture; ΔR-13 — no closure transition on refusal, nothing</p><p>   persists at the engine).</p><ol class="md-list"><li><strong>EVALUATED</strong> — engine evaluation outcome (typed).</li><li><strong>ROUTING-RESULT</strong> — engine routing payload carried as a record</li></ol><p>   (<code>governance.go</code> <code>machineryRouting</code>; data-only</p><p>   <code>destination/executed/grants/executes</code>).</p><ol class="md-list"><li><strong>ROUTED</strong> — routed transition record.</li><li><strong>CLOSED</strong> — closure transition (CLI: `closure</li></ol><p>   governance-routing-result`).</p><p>CLI transcript (closed RO-4 chain): instance</p><p><code>lifecycle-dc01caad2820affa930db6329eb0</code>; outcome <strong>RO-4</strong>; routing</p><p>record <code>lifecycle-44718ec55788de019b6f0cebc61c</code>; closed transition</p><p><code>lifecycle-c496f1467a6ed6584c11aeb08361</code>. Monotonicity enforced by</p><p><code>assertMonotonic</code> over the closed state order (<code>kinds.go</code></p><p><code>stateOrder</code>, <code>checkKindConsistency</code>).</p><p><strong>Reconsideration remains a governance act</strong> (:9:2 review AD-8): the</p><p>review emits routing data only — `grants:false executes:false</p><p>executed:false` — and no code path enacts reconsideration</p><p>(<code>governance.go</code> <code>routingDestination</code> reads destination only).</p><p class="md-heading md-h2">3. Projection surface (<code>internal/lifecycle/projection.go</code>)</p><p><code>Project(def ProjectionDefinition, targetScope, sequence)</code>:</p><ul class="md-list"><li>Produces <strong>maintenance-only projection records</strong> (views over</li></ul><p>  admitted records). CLI: `view 3 source record(s); maintenance</p><p>  lifecycle-16cbc909d18dea83baca432c507d`.</p><ul class="md-list"><li>Emits an <strong>ST-9-2 observation stimulus</strong> at configured threshold —</li></ul><p>  an observation that enters the normal consumption pipeline, not a</p><p>  determination, not a review trigger bypass, not a pause action.</p><ul class="md-list"><li>Projections never mutate the estate; they are derived records with</li></ul><p>  provenance to their sources.</p><p class="md-heading md-h2">4. Test anchors</p><ul class="md-list"><li><strong>T-GOLD-1/T-GOLD-3</strong> — review happy paths and valid progression</li></ul><p>  sequences through Open → closed.</p><ul class="md-list"><li><strong>T-DARK-3</strong> Governance escape corpus — automatic reconsideration,</li></ul><p>  automatic determination, automatic elevation, automatic approval:</p><p>  all attempts fail (<code>TestDarkThreeGovernanceEscape</code>).</p><ul class="md-list"><li><strong>T-DARK-4</strong> Trust violation — trust caching/persistence/</li></ul><p>  propagation/scheduler-driven trust all fail; nothing persisted at</p><p>  the engine (<code>TestDarkFourTrustViolation</code>).</p><ul class="md-list"><li><strong>T-INT-4</strong> Provenance — CR-5 AppendOnlyLineage preserved across</li></ul><p>  the review chain (<code>TestIntFourProvenanceIntegration</code>).</p><ul class="md-list"><li><strong>T-INT-5</strong> Governance routing — proposal/routing/review generation</li></ul><p>  without governance execution (<code>TestIntFiveGovernanceRouting</code>).</p><p class="md-heading md-h2">5. Findings</p><p>**F-9-5-D3-1 — The review is a record chain, not a decision</p><p>engine.** Every review element is an appended record with provenance;</p><p>the only evaluation authority exercised inside <code>Review.Open</code> is the</p><p>accepted engine&#39;s certified evaluation (which itself never grants).</p><p>The lineage Assessment Never Grants → Re-Evaluation Never Grants →</p><p>Governance Determines is preserved at the lifecycle grade: the</p><p>machinery ends at records; governance acts remain outside it.</p><p>*End of D-3.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:9:5 — D-3: Review and Projection Realisation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: ECOS-F:9:5 — Lifecycle Machinery and Integration</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Realisation. Commission: AUTHORITY-ECOS-F-9-5-COMMISSION-01</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; (EFFECTUAL UPON ISSUE, received verbatim 2026-11-27, filed</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; unmodified in this directory). Deliverable D-3. Executor: Fugue</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; agent · 2026-11-27. REALISATION CANDIDATE grade — PROPOSED, not</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; ratified, binding nothing until Authority review.</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## 1. Scope of realisation</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> Implements the governing review, projection and progression</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> specification adopted by AUTHORITY-ECOS-F-9-3-REVIEW-01 (AD-4):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - **RVW-9-1 .. RVW-9-6** — review instances: the review surface is</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   the **sole lifecycle evaluation surface**.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> - **RST-9-1 .. RST-9-5** — review state transitions: every element</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   is an **appended record, never an authority effect** (RST-9-A).</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> - **PRJ-9-1 .. PRJ-9-6** — projections: maintenance-only views plus</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   threshold observations (ST-9-2), never determinations.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - All review outcomes terminate in the accepted closed outcome space</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   **RO-1 .. RO-5**; no progression path permits unsupervised</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>   determination.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## 2. Review surface (`internal/lifecycle/review.go`)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> `NewReview(lifecycle *Path, engine *reeval.Engine)` binds the</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> machinery to the accepted engine. `Review.Open(subject, scope,</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> inputs, origin, startSequence, useInputs)` realises the canonical</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> review chain — every element an appended record:</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 1. **REVIEW-INSTANCE** — instance record; origin-stitched</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>    (DerivedFrom the lifecycle origin when `origin.Class ==</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    ECOS-LIFECYCLE`; see CR-9 ΔR-12).</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 2. **INPUTS-ASSEMBLED** — pinned inputs assembled from the request</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>    and certified estate. This record persists **before** the engine&#39;s</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    trust gate: if trust refuses, the instance + inputs-assembled</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    remain as pre-use lineage and the review stays **open** (FF-10</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>    posture; ΔR-13 — no closure transition on refusal, nothing</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    persists at the engine).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 3. **EVALUATED** — engine evaluation outcome (typed).</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 4. **ROUTING-RESULT** — engine routing payload carried as a record</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    (`governance.go` `machineryRouting`; data-only</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>    `destination/executed/grants/executes`).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 5. **ROUTED** — routed transition record.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 6. **CLOSED** — closure transition (CLI: `closure</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>    governance-routing-result`).</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> CLI transcript (closed RO-4 chain): instance</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> `lifecycle-dc01caad2820affa930db6329eb0`; outcome **RO-4**; routing</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> record `lifecycle-44718ec55788de019b6f0cebc61c`; closed transition</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> `lifecycle-c496f1467a6ed6584c11aeb08361`. Monotonicity enforced by</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> `assertMonotonic` over the closed state order (`kinds.go`</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> `stateOrder`, `checkKindConsistency`).</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> **Reconsideration remains a governance act** (:9:2 review AD-8): the</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> review emits routing data only — `grants:false executes:false</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> executed:false` — and no code path enacts reconsideration</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> (`governance.go` `routingDestination` reads destination only).</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ## 3. Projection surface (`internal/lifecycle/projection.go`)</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> `Project(def ProjectionDefinition, targetScope, sequence)`:</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> - Produces **maintenance-only projection records** (views over</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   admitted records). CLI: `view 3 source record(s); maintenance</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   lifecycle-16cbc909d18dea83baca432c507d`.</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> - Emits an **ST-9-2 observation stimulus** at configured threshold —</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   an observation that enters the normal consumption pipeline, not a</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   determination, not a review trigger bypass, not a pause action.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> - Projections never mutate the estate; they are derived records with</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   provenance to their sources.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ## 4. Test anchors</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> - **T-GOLD-1/T-GOLD-3** — review happy paths and valid progression</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a>   sequences through Open → closed.</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> - **T-DARK-3** Governance escape corpus — automatic reconsideration,</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>   automatic determination, automatic elevation, automatic approval:</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>   all attempts fail (`TestDarkThreeGovernanceEscape`).</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> - **T-DARK-4** Trust violation — trust caching/persistence/</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   propagation/scheduler-driven trust all fail; nothing persisted at</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   the engine (`TestDarkFourTrustViolation`).</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> - **T-INT-4** Provenance — CR-5 AppendOnlyLineage preserved across</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   the review chain (`TestIntFourProvenanceIntegration`).</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> - **T-INT-5** Governance routing — proposal/routing/review generation</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   without governance execution (`TestIntFiveGovernanceRouting`).</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> </span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> ## 5. Findings</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> </span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> **F-9-5-D3-1 — The review is a record chain, not a decision</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> engine.** Every review element is an appended record with provenance;</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> the only evaluation authority exercised inside `Review.Open` is the</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> accepted engine&#39;s certified evaluation (which itself never grants).</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> The lineage Assessment Never Grants → Re-Evaluation Never Grants →</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> Governance Determines is preserved at the lifecycle grade: the</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> machinery ends at records; governance acts remain outside it.</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> *End of D-3.*</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-c7592d414dc909adea13.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/ECOS-F-9-5-d3-review-projection-realisation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-c7592d414dc909adea13&quot;,
+  &quot;title&quot;: &quot;ECOS-F-9-5-d3-review-projection-realisation.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-c7592d414dc909adea13&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c7592d414dc909adea13&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c7592d414dc909adea13&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

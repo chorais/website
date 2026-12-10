@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why Lattice supports different storage providers: one narrow seam, one equivalence standard, and knowledge that outlives any particular database.">
+<title>Why different storage providers · Lattice concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="940" y1="110" x2="1110" y2="170"/>
+        <line x1="1110" y1="170" x2="1270" y2="110"/>
+        <line x1="1110" y1="170" x2="1160" y2="250"/>
+      </g>
+      <g stroke="#F5C85A" stroke-width="1" opacity="0.28">
+        <line x1="1160" y1="250" x2="1270" y2="110"/>
+        <line x1="940" y1="110" x2="1160" y2="250"/>
+      </g>
+      <circle cx="1110" cy="165" r="120" fill="#55D8FF" opacity="0.05"/>
+      <circle class="node" cx="940" cy="110" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1110" cy="170" r="7" fill="#8B7DFF"/>
+      <circle class="node node--fast" cx="1270" cy="110" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1160" cy="250" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Concepts and decisions · 3 of 5</p>
+      <h1>Why Lattice has different storage providers</h1>
+      <p class="sub">Knowledge should outlive any particular database. One narrow seam, one strict equivalence standard, three real providers.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>A knowledge fabric that only worked with one storage technology would be a hostage to it. If the fabric's meaning lived inside the database's particular behaviour, moving to different storage would mean moving to a different fabric. Lattice is designed so that never happens: storage is a service the fabric uses, not a place the fabric lives.</p>
+
+      <h2>The seam is deliberately tiny</h2>
+      <p>The contract between Lattice and any storage technology is one of the narrowest boundaries in the system. A storage provider must be able to do four things:</p>
+      <ul>
+        <li><strong>Persist</strong> a document and receive a reference back.</li>
+        <li><strong>Retrieve</strong> a document by that reference, returning it <em>byte for byte identical</em> to what was stored.</li>
+        <li><strong>Confirm</strong> whether a reference exists.</li>
+        <li><strong>Declare</strong> its capabilities, so the fabric knows what it is working with.</li>
+      </ul>
+      <p>That is the whole seam. Notice what is not in it: no provider gets to interpret the knowledge, restructure it, or add its own notion of truth. Storage keeps documents safe and returns them unchanged. Meaning lives entirely on the fabric's side of the line, in the <a href="knowledge-artefacts.html">knowledge artefacts</a> themselves.</p>
+
+      <h2>One standard for every provider</h2>
+      <p>A seam is only as trustworthy as the promise that all providers behind it behave the same. Lattice does not take that on faith. There is a single published equivalence standard, and every provider is put through a conformance harness against it: the same corpus of real work run through each provider, then the providers compared against each other, pair by pair.</p>
+      <p>The standard is strict in the places that matter. Documents come back byte-identical or the provider fails. Structural violations are rejected fail-closed, with the same first rule that the contract layer reports, no matter which provider is underneath. There is no "SQLite-flavoured leniency" and no "filesystem-flavoured interpretation". Different storage, identical behaviour.</p>
+
+      <h2>The providers that exist today</h2>
+      <ul>
+        <li><strong>Filesystem.</strong> The baseline provider: knowledge as files you can open and read with nothing but a text editor. It made the original persistence path provable, and it remains the most transparent form of storage a fabric can have.</li>
+        <li><strong>SQLite.</strong> A single-file embedded database: the fabric in one portable file, no server required.</li>
+        <li><strong>Postgres.</strong> A full client-server database: the shape you want when many people and services share one fabric.</li>
+      </ul>
+      <p>Each of these has been built and validated against the same harness. Each registers, is certified, and behaves like the others. The filesystem provider is the baseline that the others were proven equivalent to.</p>
+
+      <h2>What this buys you</h2>
+      <p>The practical consequence is freedom of deployment without a change of meaning. The same fabric can start life on a laptop as a directory of files, move into a single-file database for an embedded product, and later move to a shared server database for a team, and in every case the knowledge, the governance records and the guarantees travel unchanged. This is also what makes the <a href="deployments.html">deployment shapes</a> real rather than aspirational: the storage seam is already built and already proven.</p>
+      <p>It also buys honesty under failure. Because providers cannot interpret, they cannot improvise. If a provider cannot honour the standard, the conformance harness says so, and the fabric does not silently absorb the difference.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> storage in Lattice keeps documents and returns them unchanged, byte for byte, or it does not qualify; meaning never leaks into the database.</p>
+      </div>
+
+      <nav class="pager" aria-label="Concepts order">
+        <a href="why-not-a-database.html">Previous: why Lattice is not a database</a>
+        <a class="next" href="why-not-a-rag-system.html">Next: why Lattice is not a RAG system</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

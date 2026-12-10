@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-9-5-d2-scheduling-trigger-realisation.md — Draft.">
+<title>ECOS-F-9-5-d2-scheduling-trigger-realisation.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-03532c138d4c35cb7b29","title":"ECOS-F-9-5-d2-scheduling-trigger-realisation.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-03532c138d4c35cb7b29"],"source_passages":[{"source_id":"src-03532c138d4c35cb7b29","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-03532c138d4c35cb7b29","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-9-5-d2-scheduling-trigger-realisation.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>1c940af0d7e25388ea6c5a8ccab161ed4a9b8f17d4d3de251499abdceda46396</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:9:5 — D-2: Scheduling and Trigger Realisation</p><blockquote><p>Work unit: ECOS-F:9:5 — Lifecycle Machinery and Integration</p><p>Realisation. Commission: AUTHORITY-ECOS-F-9-5-COMMISSION-01</p><p>(EFFECTUAL UPON ISSUE, received verbatim 2026-11-27, filed</p><p>unmodified in this directory). Deliverable D-2. Executor: Fugue</p><p>agent · 2026-11-27. REALISATION CANDIDATE grade — PROPOSED, not</p><p>ratified, binding nothing until Authority review.</p></blockquote><p class="md-heading md-h2">1. Scope of realisation</p><p>Implements the governing scheduling specification adopted by</p><p>AUTHORITY-ECOS-F-9-3-REVIEW-01 (AD-3):</p><ul class="md-list"><li><strong>SCH-9-1 .. SCH-9-5</strong> — schedule model: declarative schedule</li></ul><p>  conditions evaluated against the certified estate; schedule kinds</p><p>  from a closed set (<code>scheduling.go</code> <code>isScheduleKind</code>).</p><ul class="md-list"><li><strong>TRG-9-1 .. TRG-9-5</strong> — trigger model: trigger bindings registered</li></ul><p>  as records; a registered binding declares when a schedule condition</p><p>  may fire, never when work executes.</p><ul class="md-list"><li><strong>TC-9-1 .. TC-9-6</strong> — timing constraints: **no wall-clock is ever</li></ul><p>  consulted (TC-9-2)** — timing is expressed purely as declarative</p><p>  state conditions over the certified estate; a deadline miss is a</p><p>  <strong>recorded result</strong>, not a runtime event.</p><ul class="md-list"><li><strong>RIC-9-1 .. RIC-9-6</strong> — re-evaluation invocation conditions: the</li></ul><p>  schedule emits stimuli (ST-9-1) that enter the consumption pipeline</p><p>  (D-1); scheduling never directly triggers evaluation.</p><p class="md-heading md-h2">2. Realised surfaces (<code>internal/lifecycle/scheduling.go</code>)</p><table class="md-table"><thead><tr><th>Surface</th><th>Behaviour</th></tr></thead><tbody><tr><td><code>RegisterTrigger(b TriggerBinding, sequence string)</code></td><td>Admits a trigger-binding record (kind SCHEDULE-HISTORY-RECORD). CLI: <code>lifecycle-58df35080e2816aa3932fb71952b registered (SCHEDULE-HISTORY-RECORD)</code>. Declarative only — no timer, no goroutine, no daemon.</td></tr><tr><td><code>EvaluateSchedule(cond ScheduleCondition, targetScope map[string]any, sequence string)</code></td><td>Evaluates the condition against the certified estate (<code>evaluateScheduleCondition</code>). Fired conditions emit an <strong>ST-9-1 stimulus record</strong> into the consumption pipeline. CLI: <code>fired; history lifecycle-a5b78ceccc8327da1a1f5c5b495c; stimulus ST-9-1 emitted</code>.</td></tr><tr><td>Deadline miss</td><td>Recorded as a deterministic schedule-evaluation result — typed, appended, never a runtime exception or retry loop.</td></tr><tr><td><code>ScheduleKindSuperseded</code></td><td>Worked example (CLI): a superseded-condition schedule fired against the seeded estate.</td></tr></tbody></table><p class="md-heading md-h2">3. Governing invariants preserved</p><ul class="md-list"><li><strong>Declarative, deterministic, certified-state constrained</strong> —</li></ul><p>  <code>EvaluateSchedule</code> is a pure function of the condition and the</p><p>  admitted estate: equivalent inputs produce equivalent results</p><p>  (exercised by T-PROG-2 at the progression level).</p><ul class="md-list"><li><strong>Runtime scheduling does not become planning</strong> — no schedule may</li></ul><p>  compose strategies, select providers or plan execution; the only</p><p>  consequence of a fired schedule is a stimulus record.</p><ul class="md-list"><li><strong>No timing oracle</strong> — nothing in the package reads a clock; all</li></ul><p>  timing semantics are recorded state conditions (TC-9-2 honoured by</p><p>  construction: <code>grep</code> for <code>time.Now</code>/<code>time.Since</code> in</p><p>  <code>internal/lifecycle/</code> returns nothing).</p><ul class="md-list"><li><strong>No distributed scheduling</strong> — single-process, single-estate;</li></ul><p>  no network, no mesh, no federation surface (BX-9 set honoured).</p><p class="md-heading md-h2">4. Test anchors</p><ul class="md-list"><li><strong>T-GOLD-1</strong> — schedule happy paths (trigger → schedule → consume).</li><li><strong>T-DARK-2</strong> Scheduling refusal corpus — invalid triggers, invalid</li></ul><p>  schedules, invalid timing contexts all fail closed</p><p>  (<code>TestDarkTwoSchedulingRefusal</code>).</p><ul class="md-list"><li><strong>T-INT-3</strong> Replay integration — scheduled behaviour remains</li></ul><p>  replay-compatible (<code>TestIntThreeReplayIntegration</code>).</p><p class="md-heading md-h2">5. Findings</p><p>**F-9-5-D2-1 — Scheduling is record production, not execution</p><p>authority.** A fired schedule&#39;s sole output is an ST-9-1 stimulus</p><p>record; evaluation authority remains exclusively with the review</p><p>surface and governance. This keeps M7-8&#39;s &quot;governed progression&quot;</p><p>property: the machinery can cause records to exist, never causes</p><p>determinations to be made.</p><p>*End of D-2.*</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:9:5 — D-2: Scheduling and Trigger Realisation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: ECOS-F:9:5 — Lifecycle Machinery and Integration</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Realisation. Commission: AUTHORITY-ECOS-F-9-5-COMMISSION-01</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; (EFFECTUAL UPON ISSUE, received verbatim 2026-11-27, filed</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; unmodified in this directory). Deliverable D-2. Executor: Fugue</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; agent · 2026-11-27. REALISATION CANDIDATE grade — PROPOSED, not</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; ratified, binding nothing until Authority review.</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## 1. Scope of realisation</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> Implements the governing scheduling specification adopted by</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> AUTHORITY-ECOS-F-9-3-REVIEW-01 (AD-3):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - **SCH-9-1 .. SCH-9-5** — schedule model: declarative schedule</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   conditions evaluated against the certified estate; schedule kinds</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>   from a closed set (`scheduling.go` `isScheduleKind`).</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> - **TRG-9-1 .. TRG-9-5** — trigger model: trigger bindings registered</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   as records; a registered binding declares when a schedule condition</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   may fire, never when work executes.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - **TC-9-1 .. TC-9-6** — timing constraints: **no wall-clock is ever</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   consulted (TC-9-2)** — timing is expressed purely as declarative</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>   state conditions over the certified estate; a deadline miss is a</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>   **recorded result**, not a runtime event.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> - **RIC-9-1 .. RIC-9-6** — re-evaluation invocation conditions: the</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>   schedule emits stimuli (ST-9-1) that enter the consumption pipeline</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>   (D-1); scheduling never directly triggers evaluation.</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> ## 2. Realised surfaces (`internal/lifecycle/scheduling.go`)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | Surface | Behaviour |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> |---|---|</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | `RegisterTrigger(b TriggerBinding, sequence string)` | Admits a trigger-binding record (kind SCHEDULE-HISTORY-RECORD). CLI: `lifecycle-58df35080e2816aa3932fb71952b registered (SCHEDULE-HISTORY-RECORD)`. Declarative only — no timer, no goroutine, no daemon. |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | `EvaluateSchedule(cond ScheduleCondition, targetScope map[string]any, sequence string)` | Evaluates the condition against the certified estate (`evaluateScheduleCondition`). Fired conditions emit an **ST-9-1 stimulus record** into the consumption pipeline. CLI: `fired; history lifecycle-a5b78ceccc8327da1a1f5c5b495c; stimulus ST-9-1 emitted`. |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | Deadline miss | Recorded as a deterministic schedule-evaluation result — typed, appended, never a runtime exception or retry loop. |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | `ScheduleKindSuperseded` | Worked example (CLI): a superseded-condition schedule fired against the seeded estate. |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ## 3. Governing invariants preserved</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> - **Declarative, deterministic, certified-state constrained** —</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>   `EvaluateSchedule` is a pure function of the condition and the</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>   admitted estate: equivalent inputs produce equivalent results</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>   (exercised by T-PROG-2 at the progression level).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - **Runtime scheduling does not become planning** — no schedule may</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>   compose strategies, select providers or plan execution; the only</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>   consequence of a fired schedule is a stimulus record.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> - **No timing oracle** — nothing in the package reads a clock; all</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   timing semantics are recorded state conditions (TC-9-2 honoured by</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   construction: `grep` for `time.Now`/`time.Since` in</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>   `internal/lifecycle/` returns nothing).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> - **No distributed scheduling** — single-process, single-estate;</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>   no network, no mesh, no federation surface (BX-9 set honoured).</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ## 4. Test anchors</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - **T-GOLD-1** — schedule happy paths (trigger → schedule → consume).</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> - **T-DARK-2** Scheduling refusal corpus — invalid triggers, invalid</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   schedules, invalid timing contexts all fail closed</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   (`TestDarkTwoSchedulingRefusal`).</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> - **T-INT-3** Replay integration — scheduled behaviour remains</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   replay-compatible (`TestIntThreeReplayIntegration`).</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ## 5. Findings</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> **F-9-5-D2-1 — Scheduling is record production, not execution</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> authority.** A fired schedule&#39;s sole output is an ST-9-1 stimulus</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> record; evaluation authority remains exclusively with the review</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> surface and governance. This keeps M7-8&#39;s &quot;governed progression&quot;</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> property: the machinery can cause records to exist, never causes</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> determinations to be made.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> *End of D-2.*</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-03532c138d4c35cb7b29.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-9-Re-Evaluation-and-Lifecycle-Services/ECOS-F-9-5-d2-scheduling-trigger-realisation.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-03532c138d4c35cb7b29&quot;,
+  &quot;title&quot;: &quot;ECOS-F-9-5-d2-scheduling-trigger-realisation.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-03532c138d4c35cb7b29&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-03532c138d4c35cb7b29&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-03532c138d4c35cb7b29&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

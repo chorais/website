@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-12-6-d1-federation-definition.md — Draft.">
+<title>ECOS-F-12-6-d1-federation-definition.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-809ab81cdb6e40d39821","title":"ECOS-F-12-6-d1-federation-definition.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-809ab81cdb6e40d39821"],"source_passages":[{"source_id":"src-809ab81cdb6e40d39821","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-809ab81cdb6e40d39821","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-12-6-d1-federation-definition.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>0b16a67208e76c0593b244c0c7721950eae432b32578955329d490a7d9e88487</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-12-6-d1 — Federation Definition</p><p><strong>Work Unit:</strong> ECOS-F:12:6 — Federation Determination</p><p><strong>Record class:</strong> Architectural determination record (review-ready; ineffective until AUTHORITY-ECOS-F-12-6-REVIEW-01 accepts — charter §5.3; AD-12-0-R2 closure discipline).</p><p><strong>Consumes:</strong> CB-1..CB-7, AB-1..AB-5, XE-1..XE-4 (AUTHORITY-ECOS-F-12-5-REVIEW-01 accepted), REG-5/REG-9/REG-18 (:12:4), DM-1..DM-10 (:12:3), DT-1/DT-2/DT-6, N-1/N-2/N-5 (:12:1), Annex D v2; ADR-0155 (ratified), ADR-0130, ADR-0134, ADR-0135, ADR-0157, ADR-0158, ADR-0159 (ratified inputs); Knowledge Exchange Model, Governance Model (consumed by reference, never ratified herein).</p><p><strong>Answers:</strong> FQ-1, FQ-3, FQ-4 (partially — see d3), FQ-11 (fence only).</p><hr><p class="md-heading md-h2">1. What Federation Is (FD-1 — answers FQ-1)</p><p>```text</p><p>FD-1  FEDERATION IS DETERMINED:</p><p>      Federation IS governed interaction among independent</p><p>      Authority Domains across an authority boundary (DT-1),</p><p>      via recorded instruments, in which:</p><p>        (a) every participating domain retains its full</p><p>            local-authority inventory (AB-1 L-1..L-7 —</p><p>            definition, admission, canonical arbitration,</p><p>            ownership, trust evaluation, visibility</p><p>            governance, acceptance — none of which ever</p><p>            crosses);</p><p>        (b) participation is DECLARED and EVALUATED at each</p><p>            interaction (FED-4 test, ADR-0155 — ratified):</p><p>            if no authority boundary is crossed, federation</p><p>            doctrine does not apply;</p><p>        (c) what crosses is limited to the reference</p><p>            inventory (AB-2 R-1..R-7): visibility per source</p><p>            declarations, discovery candidates with governed</p><p>            provenance, provenance under the carriage floor</p><p>            (ADR-0157), declared state on consultation —</p><p>            always as evidence and designation, never as</p><p>            authority;</p><p>        (d) nothing in the never-transfer set (AB-3 N-1..N-7:</p><p>            authority, ownership, trust; canonical meaning,</p><p>            acceptance, visibility doctrine, prohibited-set</p><p>            delegation) crosses, ever.</p><p>      DOCTRINAL PLACEMENT — federation is the authority</p><p>      boundary (DT-1) viewed from the PARTICIPATION PLANE,</p><p>      as collaboration (CB-1/CB-2) is the authority</p><p>      boundary viewed from the RELATIONSHIP PLANE:</p><ul class="md-list"><li>Collaboration determines THAT a governed crossing</li></ul><p>          exists (parties, instrument, governed evaluation).</p><ul class="md-list"><li>Federation determines the SUSTAINED, DECLARED,</li></ul><p>          CAPABILITY-BEARING class of such crossings: where</p><p>          participation is itself a recorded instrument</p><p>          (the Federation Agreement completing I-3&#39;s</p><p>          reserved instrument family), each interaction is</p><p>          gated (FED-4), and capability is extended only</p><p>          per alignment and trust evaluation (d4).</p><p>      Federation is therefore NOT a new boundary and NOT a</p><p>      new construct class: it is the ratified crossing</p><p>      discipline (CB-2) raised to a declared, evaluated,</p><p>      revocable participation posture. The ADR-0155</p><p>      definition is consumed and confirmed:</p><p>        &quot;Federation = interaction among independent</p><p>        Authority Domains across an authority boundary&quot;</p><p>        (ADR-0155, ratified).</p><p>        &quot;Federation never transfers: authority, ownership,</p><p>        trust.&quot; (ADR-0155; identical to AB-3 N-1..N-3.)</p><p>```</p><p><strong>Authority statement (axis test):</strong> authority does NOT live in federation, in the federation relationship, in any federation instrument, or in any participant&#39;s participation posture; authority lives exactly where it lived before the crossing — in each Authority Domain (DT-2, N-1); the authority exercised in any federation interaction is each declaring domain&#39;s own recorded authority (AD-12-5-R1 attribution); authority is prohibited from transferring, widening (P-2 scope non-widening), aggregating or originating at the federation plane (REG-10 continuity: no new authority surface).</p><p class="md-heading md-h2">2. What Federation Is Not (FD-2)</p><p>```text</p><p>FD-2  FEDERATION IS NOT (ratified negations consumed and</p><p>      adopted as the :12:6 determination posture):</p><p>      NOT MESH — mesh semantics are :12:7&#39;s subject (C-3</p><p>        reserved); federation and mesh are distinct planes;</p><p>        &quot;distribution is within-lattice; federation is</p><p>        cross-lattice&quot; (ADR-0130 D-8) is consumed as the</p><p>        boundary sentence; what mesh IS remains undetermined</p><p>        here (FQ-11 → d6 §5 fence).</p><p>      NOT AUTHORITY TRANSFER — the triad never moves; P-1</p><p>        designation-not-grant; participation implies none of</p><p>        trust, authority, compatibility (CON-7).</p><p>      NOT TRUST FEDERATION — trust verdicts never travel as</p><p>        provenance (ADR-0157 MUST-NOT-travel class); trust is</p><p>        evaluated locally or not at all.</p><p>      NOT REPLICATION, AGGREGATION, CACHING OR MIRRORING —</p><p>        &quot;replicas and caches are not federation merely by</p><p>        existing&quot; (ADR-0155; ADR-0159 Replication ≠</p><p>        Federation); Replica Equality REJECTED at</p><p>        ratification; aggregation is local construction,</p><p>        not federation (ADR-0155 PRR-01 consumption).</p><p>      NOT A TOPOLOGY CONSTRUCT — the topology is the</p><p>        Multi-Authority Peer structure (DT-1/DT-2); Hub,</p><p>        Mesh, Bridge, Proxy are IMPLEMENTATION-CLASS shapes</p><p>        (ADR-0155 topology classification); &quot;topology and</p><p>        mechanism do not federate; authority boundaries</p><p>        federate.&quot;</p><p>      NOT VISIBILITY, NOT A MECHANISM, NOT AUTOMATIC RIGHTS</p><p>        — federation establishes governed cooperation and</p><p>        never automatically grants visibility, discovery or</p><p>        acceptance (ADR-0130 D-1 consumption; Level 0</p><p>        default-deny, ADR-0134).</p><p>      NOT COLLABORATION — collaboration without federation</p><p>        is determined (CB-5); federation is one instrument</p><p>        family within the collaboration plane (d1 §1), not</p><p>        the definition of cross-boundary interaction.</p><p>```</p><p><strong>Authority statement:</strong> none of the negated readings creates or relocates authority; each negation is a prohibition on an authority-bearing misreading; where an implementation-class shape (hub, mesh, bridge, proxy) is used to imply authority, the construct is FF-8-classified fail-closed (ADR-0155).</p><p class="md-heading md-h2">3. The Engagement Test (FD-3 — answers FQ-3 partially, sharpens TR-2)</p><p>```text</p><p>FD-3  THE FED-4 ENGAGEMENT TEST is adopted as the governing</p><p>      :12:6 admission discipline:</p><p>      An interaction is FEDERATION if and only if it crosses</p><p>      an authority boundary (DT-1) between independently</p><p>      governed Authority Domains under a recorded instrument</p><p>      with governed evaluation at the boundary (CB-2</p><p>      elements). If no authority boundary is crossed,</p><p>      federation doctrine does not apply — whatever the</p><p>      deployment shape.</p><p>      SINGLE-DOMAIN GROUNDING (AD-12-1-R2; DT-6; REG-18;</p><p>      CB-5 (1)): every element of federation semantics is</p><p>      first explainable within ONE Authority Domain —</p><p>      agreements are local recorded acts (I-3), designation</p><p>      is local (I-2), visibility policy is local (I-1),</p><p>      trust evaluation is local (I-4/I-5), alignment records</p><p>      are held per party (I-6). Nothing in the federation</p><p>      model requires a second domain to be coherent. The</p><p>      federation component of the refined hypothesis</p><p>      (AD-12-1-R2) is SATISFIED; the mesh component remains</p><p>      AC-1 → :12:7.</p><p>      EFFECT ON TR-2 (Intra-Fabric Mesh without Federation —</p><p>      register): the FED-4 test sharpens the mesh/federation</p><p>      boundary to a clean statement — where no authority</p><p>      boundary is crossed, ANY remaining semantics are mesh-</p><p>      plane semantics and belong to :12:7. :12:6 does not</p><p>      determine what those semantics are (see d5 §3).</p><p>```</p><p><strong>Authority statement:</strong> the engagement test creates no authority; it gates which doctrine applies; fail-closed by construction (an ungoverned boundary construction is FF-8).</p><p class="md-heading md-h2">4. Vocabulary Disposition (FD-4 — Annex D v2 discipline)</p><p>```text</p><p>FD-4  TERMINOLOGY DISCIPLINE (Annex D v2 continuation):</p><ul class="md-list"><li>&quot;Federation&quot; shall be used only in the FD-1 sense</li></ul><p>        (declared, evaluated interaction across an</p><p>        authority boundary). Bare uses that could describe</p><p>        deployment shape, replication or aggregation are</p><p>        prohibited in :12:6+ records.</p><ul class="md-list"><li>&quot;Registry Federation&quot; (FQ-9) is DISPOSED in d3:</li></ul><p>        no registry-federation mechanism exists as a</p><p>        separate architectural regime; registry-plane</p><p>        cross-domain behaviour is governed by ADR-0157</p><p>        carriage + Layer A evaluation and ADR-0159</p><p>        structural consumption. The term survives only as</p><p>        a label for that composed behaviour.</p><ul class="md-list"><li>&quot;Federation Trust&quot; (ADR-0134) and &quot;Registry Trust&quot;</li></ul><p>        (ADR-0157) are mapped BY TRUST OBJECT in d4 (C-10</p><p>        disposition); neither may be used unqualified.</p><ul class="md-list"><li>&quot;Sub-Lattice&quot; does not appear except in quoted</li></ul><p>        instruments (TD-7R). Bare &quot;topology&quot; is qualified</p><p>        throughout. &quot;Mesh&quot; is used only as a routed-subject</p><p>        label, never with determined semantics.</p><p>```</p><p><strong>Authority statement:</strong> terminology discipline carries no authority; it prevents authority-bearing misreadings (the F12-CR-8 danger of merging the trust vocabularies into one pseudo-doctrine).</p><p class="md-heading md-h2">5. Notes on Consumed Ratified Inputs (ADR-0155 primacy; REG-9 fence discharge)</p><p>ADR-0155 is the ratified federation model; this work unit does not reopen, amend or extend it. What :12:6 adds is the F:12 determination layer that ADR-0155&#39;s own routing anticipated: the placement of federation within the determined topology (DT-1), the determined collaboration plane (CB-1..CB-4) and the determined inventories (AB-1..AB-3), plus the dispositions C-10/TR-2/TR-6 that the ratified corpus routed to a determination venue. REG-9&#39;s fence (ADR-0159 content is ratified constraint, not a determination substitute) is honoured throughout: family-federation content is consumed as constraint (d3), never re-determined.</p><p class="md-heading md-h2">6. TR-13 Digest-Depth Statement</p><p>Per FL-C-1 (TR-13): ADR-0155, ADR-0130, ADR-0134, ADR-0135, ADR-0157, ADR-0158 and ADR-0159 were reviewed at full-record grade; the :12:5 determination estate (d1..d6) and the governing registers at full-record grade. Digest enumerations are lossy and never authoritative; no determination in this deliverable relies on digest content.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-12-6-d1 — Federation Definition</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> **Work Unit:** ECOS-F:12:6 — Federation Determination</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> **Record class:** Architectural determination record (review-ready; ineffective until AUTHORITY-ECOS-F-12-6-REVIEW-01 accepts — charter §5.3; AD-12-0-R2 closure discipline).</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> **Consumes:** CB-1..CB-7, AB-1..AB-5, XE-1..XE-4 (AUTHORITY-ECOS-F-12-5-REVIEW-01 accepted), REG-5/REG-9/REG-18 (:12:4), DM-1..DM-10 (:12:3), DT-1/DT-2/DT-6, N-1/N-2/N-5 (:12:1), Annex D v2; ADR-0155 (ratified), ADR-0130, ADR-0134, ADR-0135, ADR-0157, ADR-0158, ADR-0159 (ratified inputs); Knowledge Exchange Model, Governance Model (consumed by reference, never ratified herein).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Answers:** FQ-1, FQ-3, FQ-4 (partially — see d3), FQ-11 (fence only).</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ---</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## 1. What Federation Is (FD-1 — answers FQ-1)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ```text</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> FD-1  FEDERATION IS DETERMINED:</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>       Federation IS governed interaction among independent</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>       Authority Domains across an authority boundary (DT-1),</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>       via recorded instruments, in which:</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>         (a) every participating domain retains its full</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>             local-authority inventory (AB-1 L-1..L-7 —</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>             definition, admission, canonical arbitration,</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>             ownership, trust evaluation, visibility</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>             governance, acceptance — none of which ever</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>             crosses);</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>         (b) participation is DECLARED and EVALUATED at each</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>             interaction (FED-4 test, ADR-0155 — ratified):</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>             if no authority boundary is crossed, federation</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>             doctrine does not apply;</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>         (c) what crosses is limited to the reference</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>             inventory (AB-2 R-1..R-7): visibility per source</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>             declarations, discovery candidates with governed</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>             provenance, provenance under the carriage floor</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>             (ADR-0157), declared state on consultation —</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>             always as evidence and designation, never as</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>             authority;</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>         (d) nothing in the never-transfer set (AB-3 N-1..N-7:</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>             authority, ownership, trust; canonical meaning,</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>             acceptance, visibility doctrine, prohibited-set</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>             delegation) crosses, ever.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>       DOCTRINAL PLACEMENT — federation is the authority</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>       boundary (DT-1) viewed from the PARTICIPATION PLANE,</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>       as collaboration (CB-1/CB-2) is the authority</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>       boundary viewed from the RELATIONSHIP PLANE:</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>         - Collaboration determines THAT a governed crossing</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>           exists (parties, instrument, governed evaluation).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>         - Federation determines the SUSTAINED, DECLARED,</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>           CAPABILITY-BEARING class of such crossings: where</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>           participation is itself a recorded instrument</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>           (the Federation Agreement completing I-3&#39;s</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>           reserved instrument family), each interaction is</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>           gated (FED-4), and capability is extended only</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>           per alignment and trust evaluation (d4).</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>       Federation is therefore NOT a new boundary and NOT a</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>       new construct class: it is the ratified crossing</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>       discipline (CB-2) raised to a declared, evaluated,</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>       revocable participation posture. The ADR-0155</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>       definition is consumed and confirmed:</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>         &quot;Federation = interaction among independent</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>         Authority Domains across an authority boundary&quot;</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>         (ADR-0155, ratified).</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>         &quot;Federation never transfers: authority, ownership,</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>         trust.&quot; (ADR-0155; identical to AB-3 N-1..N-3.)</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> ```</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> **Authority statement (axis test):** authority does NOT live in federation, in the federation relationship, in any federation instrument, or in any participant&#39;s participation posture; authority lives exactly where it lived before the crossing — in each Authority Domain (DT-2, N-1); the authority exercised in any federation interaction is each declaring domain&#39;s own recorded authority (AD-12-5-R1 attribution); authority is prohibited from transferring, widening (P-2 scope non-widening), aggregating or originating at the federation plane (REG-10 continuity: no new authority surface).</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> ## 2. What Federation Is Not (FD-2)</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> ```text</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> FD-2  FEDERATION IS NOT (ratified negations consumed and</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a>       adopted as the :12:6 determination posture):</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>       NOT MESH — mesh semantics are :12:7&#39;s subject (C-3</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>         reserved); federation and mesh are distinct planes;</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>         &quot;distribution is within-lattice; federation is</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>         cross-lattice&quot; (ADR-0130 D-8) is consumed as the</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>         boundary sentence; what mesh IS remains undetermined</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>         here (FQ-11 → d6 §5 fence).</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a>       NOT AUTHORITY TRANSFER — the triad never moves; P-1</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>         designation-not-grant; participation implies none of</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>         trust, authority, compatibility (CON-7).</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a>       NOT TRUST FEDERATION — trust verdicts never travel as</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>         provenance (ADR-0157 MUST-NOT-travel class); trust is</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>         evaluated locally or not at all.</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>       NOT REPLICATION, AGGREGATION, CACHING OR MIRRORING —</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a>         &quot;replicas and caches are not federation merely by</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>         existing&quot; (ADR-0155; ADR-0159 Replication ≠</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a>         Federation); Replica Equality REJECTED at</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>         ratification; aggregation is local construction,</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a>         not federation (ADR-0155 PRR-01 consumption).</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a>       NOT A TOPOLOGY CONSTRUCT — the topology is the</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a>         Multi-Authority Peer structure (DT-1/DT-2); Hub,</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>         Mesh, Bridge, Proxy are IMPLEMENTATION-CLASS shapes</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>         (ADR-0155 topology classification); &quot;topology and</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>         mechanism do not federate; authority boundaries</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>         federate.&quot;</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>       NOT VISIBILITY, NOT A MECHANISM, NOT AUTOMATIC RIGHTS</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>         — federation establishes governed cooperation and</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>         never automatically grants visibility, discovery or</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>         acceptance (ADR-0130 D-1 consumption; Level 0</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>         default-deny, ADR-0134).</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> </span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>       NOT COLLABORATION — collaboration without federation</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>         is determined (CB-5); federation is one instrument</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>         family within the collaboration plane (d1 §1), not</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>         the definition of cross-boundary interaction.</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> ```</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> **Authority statement:** none of the negated readings creates or relocates authority; each negation is a prohibition on an authority-bearing misreading; where an implementation-class shape (hub, mesh, bridge, proxy) is used to imply authority, the construct is FF-8-classified fail-closed (ADR-0155).</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> ## 3. The Engagement Test (FD-3 — answers FQ-3 partially, sharpens TR-2)</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> </span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> ```text</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> FD-3  THE FED-4 ENGAGEMENT TEST is adopted as the governing</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>       :12:6 admission discipline:</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> </span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>       An interaction is FEDERATION if and only if it crosses</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>       an authority boundary (DT-1) between independently</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>       governed Authority Domains under a recorded instrument</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>       with governed evaluation at the boundary (CB-2</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>       elements). If no authority boundary is crossed,</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>       federation doctrine does not apply — whatever the</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>       deployment shape.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>       SINGLE-DOMAIN GROUNDING (AD-12-1-R2; DT-6; REG-18;</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>       CB-5 (1)): every element of federation semantics is</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>       first explainable within ONE Authority Domain —</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>       agreements are local recorded acts (I-3), designation</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>       is local (I-2), visibility policy is local (I-1),</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a>       trust evaluation is local (I-4/I-5), alignment records</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a>       are held per party (I-6). Nothing in the federation</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a>       model requires a second domain to be coherent. The</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a>       federation component of the refined hypothesis</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a>       (AD-12-1-R2) is SATISFIED; the mesh component remains</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a>       AC-1 → :12:7.</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>       EFFECT ON TR-2 (Intra-Fabric Mesh without Federation —</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>       register): the FED-4 test sharpens the mesh/federation</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>       boundary to a clean statement — where no authority</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>       boundary is crossed, ANY remaining semantics are mesh-</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a>       plane semantics and belong to :12:7. :12:6 does not</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>       determine what those semantics are (see d5 §3).</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> ```</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> **Authority statement:** the engagement test creates no authority; it gates which doctrine applies; fail-closed by construction (an ungoverned boundary construction is FF-8).</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> ## 4. Vocabulary Disposition (FD-4 — Annex D v2 discipline)</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> </span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> ```text</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> FD-4  TERMINOLOGY DISCIPLINE (Annex D v2 continuation):</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a>       - &quot;Federation&quot; shall be used only in the FD-1 sense</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a>         (declared, evaluated interaction across an</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a>         authority boundary). Bare uses that could describe</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>         deployment shape, replication or aggregation are</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>         prohibited in :12:6+ records.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> </span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a>       - &quot;Registry Federation&quot; (FQ-9) is DISPOSED in d3:</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a>         no registry-federation mechanism exists as a</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a>         separate architectural regime; registry-plane</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a>         cross-domain behaviour is governed by ADR-0157</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>         carriage + Layer A evaluation and ADR-0159</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a>         structural consumption. The term survives only as</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>         a label for that composed behaviour.</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> </span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a>       - &quot;Federation Trust&quot; (ADR-0134) and &quot;Registry Trust&quot;</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>         (ADR-0157) are mapped BY TRUST OBJECT in d4 (C-10</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>         disposition); neither may be used unqualified.</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a>       - &quot;Sub-Lattice&quot; does not appear except in quoted</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>         instruments (TD-7R). Bare &quot;topology&quot; is qualified</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a>         throughout. &quot;Mesh&quot; is used only as a routed-subject</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>         label, never with determined semantics.</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> ```</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> **Authority statement:** terminology discipline carries no authority; it prevents authority-bearing misreadings (the F12-CR-8 danger of merging the trust vocabularies into one pseudo-doctrine).</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> </span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> ## 5. Notes on Consumed Ratified Inputs (ADR-0155 primacy; REG-9 fence discharge)</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> </span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> ADR-0155 is the ratified federation model; this work unit does not reopen, amend or extend it. What :12:6 adds is the F:12 determination layer that ADR-0155&#39;s own routing anticipated: the placement of federation within the determined topology (DT-1), the determined collaboration plane (CB-1..CB-4) and the determined inventories (AB-1..AB-3), plus the dispositions C-10/TR-2/TR-6 that the ratified corpus routed to a determination venue. REG-9&#39;s fence (ADR-0159 content is ratified constraint, not a determination substitute) is honoured throughout: family-federation content is consumed as constraint (d3), never re-determined.</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> ## 6. TR-13 Digest-Depth Statement</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> </span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> Per FL-C-1 (TR-13): ADR-0155, ADR-0130, ADR-0134, ADR-0135, ADR-0157, ADR-0158 and ADR-0159 were reviewed at full-record grade; the :12:5 determination estate (d1..d6) and the governing registers at full-record grade. Digest enumerations are lossy and never authoritative; no determination in this deliverable relies on digest content.</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-809ab81cdb6e40d39821.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-12-Topology-and-Knowledge-System-Architecture/ECOS-F-12-6-d1-federation-definition.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-809ab81cdb6e40d39821&quot;,
+  &quot;title&quot;: &quot;ECOS-F-12-6-d1-federation-definition.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-809ab81cdb6e40d39821&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-809ab81cdb6e40d39821&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-809ab81cdb6e40d39821&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

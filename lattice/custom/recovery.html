@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What happens when a live generation attempt answers well but breaks the rules: refusal, kept failure evidence, and bounded retry under a newly declared salt.">
+<title>When a run breaks the rules · Lattice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="940" y1="110" x2="1150" y2="150"/>
+        <line x1="1150" y1="150" x2="1050" y2="240"/>
+        <line x1="1050" y1="240" x2="1300" y2="200"/>
+        <line x1="1300" y1="200" x2="1150" y2="150"/>
+      </g>
+      <g stroke="#FF8A65" stroke-width="1" opacity="0.3">
+        <line x1="940" y1="110" x2="1050" y2="240"/>
+      </g>
+      <circle cx="1120" cy="170" r="120" fill="#8B7DFF" opacity="0.05"/>
+      <circle class="node" cx="940" cy="110" r="6" fill="#FF8A65"/>
+      <circle class="node node--slow" cx="1150" cy="150" r="6" fill="#55D8FF"/>
+      <circle class="node node--fast" cx="1050" cy="240" r="5" fill="#FF8A65"/>
+      <circle class="node" cx="1300" cy="200" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Deep dive · recovery</p>
+      <h1>When a run breaks the rules</h1>
+      <p class="sub">A live model answered the question well, but misquoted the evidence. What Lattice did next is the most honest thing on this site: it refused, kept the failure, and tried again under a newly declared wiggle.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>There are two ways a run can fail, and Lattice treats them completely differently. The first is bad input, a question the system is not permitted to answer, and the answer there is immediate refusal, told in <a href="lrv-golden-refusals.html">the golden refusals walkthrough</a>. The second is subtler and more interesting: the input is fine, the system genuinely tries, a generation model produces a thoughtful answer, and the answer breaks one of the rules. This page is about the second kind, and about what recovery looks like when a system refuses to hide its own failures.</p>
+
+      <h2>The rule that was broken</h2>
+      <p>When Lattice speaks through a live generation model, as described in <a href="lrv-self-demonstration-live.html">explaining itself out loud</a>, its answers are held to a set of gates before anything is accepted onto the record. The answer must be complete, not cut short. Its explanations must be anchored to real evidence. And the strictest gate of all: <strong>quote fidelity</strong>. If the answer quotes evidence, it must reproduce the quote exactly as the record holds it. Almost exact is not exact. A single flipped word fails.</p>
+      <p>This gate exists because quoting is where trust lives. A system that stores understanding and re-explains it must never improve, soften or paraphrase what a source actually said while presenting it as a quotation. The moment it does, the record and the story of the record diverge, and everything downstream inherits the lie.</p>
+
+      <h2>What the runs actually showed</h2>
+      <p>Across the live runs, thirty three refusal events were recorded, and the breakdown is quoted from the records themselves: four where an answer was incomplete or missing its completion signal, one where an explanation was not properly anchored, and twenty eight where a quote was not reproduced faithfully. The quote fidelity gate is the strict one, and it caught the most.</p>
+      <p>Notice what these numbers are not. They are not crashes, not errors, not lost work. Each refusal is a deliberate, recorded decision by the machinery that the answer on the table is not good enough to accept, and each one happened <em>before</em> acceptance, never after. Nothing broken was ever allowed onto the record and then quietly walked back.</p>
+
+      <h2>Keeping the failure</h2>
+      <p>The first move of recovery is the counterintuitive one: the failed attempt is kept. The record is write once. A capture that failed its gates stays on file exactly as it was produced, in its own named attempt directory, unparseable captures included. The system does not overwrite the embarrassment with a better attempt; it files both, labelled, so that anyone auditing later can see attempt one, attempt two and attempt three side by side and check that the story of the recovery is true.</p>
+      <p>This is the difference between recovery and cover-up. A cover up replaces the failure. Recovery documents it and moves forward.</p>
+
+      <h2>Trying again, with a newly declared wiggle</h2>
+      <p>After a refusal, the machinery retries the same question, within strict bounds, and it does something specific when it does: it declares a <strong>new salt</strong> for the attempt. The salt is the system's declared line of input perturbation, the same idea explained in <a href="input-perturbations.html">input perturbations</a>: a tiny, recorded, intentional variation in the inputs, like nudging the pinball machine, so that the generation model is not asked to produce the identical answer that just failed. The salt is not a secret tweak. It is written on the record before the attempt runs, which is what makes the attempt reproducible and auditable like every other.</p>
+      <p>The bounds are the honest part. Retries are limited, and the record counts them: of the thirty three refusal events across the live runs, twenty three were recovered within bounds, thirteen succeeding on the second attempt and ten on the third. No attempt was retried forever, no answer was selected on the merits by the machinery itself, and no refusal was ever silently erased. Where a question could not be recovered in bounds, it stays on the record as exactly that.</p>
+
+      <h2>The salt as an experiment, not just a fix</h2>
+      <p>Declared salts are not only a recovery tool. In a separate posture review estate, the same material was run twice under two different declared salts, and the two sets of runs were journaled as deliberately comparative legs. Nothing in that estate was replayed under a replay salt, by design: the point was to see how the system's answers shift when only the declared wiggle changes, which is a live model of the perturbation behaviour itself.</p>
+      <p>One caution belongs here, because it is on the record: byte for byte replay identity is guaranteed for recorded runs at temperature zero, and it is <em>not</em> guaranteed across different providers or across live model legs, however small the salt. The comparison legs exist precisely to study that variation rather than pretend it away. <a href="determinism-and-replay.html">Determinism and replay</a> has the full picture.</p>
+
+      <h2>The shape of honesty</h2>
+      <p>Stand back and the pattern is simple. Fail fast, before acceptance. Keep the failure where it cannot be lost. Retry a bounded number of times, with the variation declared in advance, never hidden. Count the recoveries on the record. And when recovery is not possible within bounds, say so and stop, rather than drift into semantic selection, where the machinery starts choosing the answer it likes best. That last step is where most systems quietly go wrong, and it is the one habit Lattice was explicitly built and tested not to have.</p>
+
+      <aside class="signal-note">
+        <p><strong>Status of these runs:</strong> the refusal and recovery counts on this page are quoted from fully journaled execution records, including the live runs with their attempt directories and the deliberately comparative posture review estate. Every failed capture named here is still on the record.</p>
+      </aside>
+
+      <nav class="pager" aria-label="Guide order">
+        <a href="philosophy-questions.html">Previous: four old questions</a>
+        <a class="next" href="what-lattice-cannot-do.html">Next: the edges of the map</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

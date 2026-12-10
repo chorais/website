@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Walkthrough of the LRV golden-run refusals: how Lattice refused empty and malformed candidate understanding rather than repairing it, and completed cleanly once input was lawful.">
+<title>The refusals · LRV walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#FF8A65" stroke-width="1" opacity="0.3">
+        <line x1="900" y1="100" x2="1080" y2="150"/>
+        <line x1="1080" y1="150" x2="940" y2="230"/>
+      </g>
+      <g stroke="#F5C85A" stroke-width="1" opacity="0.28">
+        <line x1="1080" y1="150" x2="1280" y2="120"/>
+        <line x1="1280" y1="120" x2="1240" y2="240"/>
+      </g>
+      <circle cx="1080" cy="170" r="120" fill="#FF8A65" opacity="0.05"/>
+      <circle class="node node--fast" cx="900" cy="100" r="6" fill="#FF8A65"/>
+      <circle class="node" cx="1080" cy="150" r="6" fill="#FF8A65"/>
+      <circle class="node node--slow" cx="940" cy="230" r="5" fill="#FF8A65"/>
+      <circle class="node node--slow" cx="1280" cy="120" r="6" fill="#F5C85A"/>
+      <circle class="node" cx="1240" cy="240" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">LRV walkthrough · 1 of 2</p>
+      <h1>The refusals: when bad input meets a firm boundary</h1>
+      <p class="sub">Three recorded runs. Two refused, one completed. The interesting part is what the refusals say about the system.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>Picture the setup. A worked example is put through Lattice's understanding machinery end to end, using a language model as the reasoning provider. The provider is asked to produce structured documents: its reading of a scenario, grounded in evidence. The runtime on the receiving end has firm floors: rules about what a valid document looks like that it will not bend for anyone.</p>
+      <p>Across three recorded runs, the provider delivered work of very different quality. What Lattice did with each is the story.</p>
+
+      <h2>The three runs</h2>
+      <ol class="runlog">
+        <li class="refused">
+          <h3>Run 1: the empty documents</h3>
+          <p>The provider ran out of its thinking budget partway through. What arrived on all five scenarios was a set of documents that were structurally present but empty of content, the reasoning equivalent of a filled-in form with every field blank.</p>
+          <p>Lattice refused them. No repair, no best-effort interpretation, no "close enough". The empty documents were recorded as evidence of provider behaviour, and the runs failed honestly.</p>
+        </li>
+        <li class="refused">
+          <h3>Run 2: the impossible reference</h3>
+          <p>This time the documents looked correct and passed the schema. But inside one of them, an identifier carried a compound structure the reference grammar does not allow: an ID assembled from parts in a way that would make it unresolvable later.</p>
+          <p>Lattice refused it again. Even though the document was shapely on the outside, the runtime floors that protect the integrity of references could not be bypassed, and a deliberate analysis confirmed that no alternate path around the floors existed.</p>
+        </li>
+        <li class="complete">
+          <h3>Run 3: the clean completion</h3>
+          <p>With the transport format corrected, the same five scenarios ran end to end. Every document was validated against the unchanged floors, every digest reproduced exactly on replay, and every quotation in the results checked against its source: thirteen for thirteen.</p>
+          <p>Even here there was honesty in both directions: some scenarios produced zero confidence recommendations, and these were recorded as a lawful absence of findings, not hidden and not treated as a failure.</p>
+        </li>
+      </ol>
+
+      <h2>What the refusals demonstrate</h2>
+      <p>The temptation in a system like this is always repair. An empty document could be "interpreted" as a partial result. A malformed identifier could be "normalised" into a valid one. Both moves would make the run complete, and both would be quietly wrong: they would dress unverifiable content up as understanding.</p>
+      <p>Lattice's behaviour followed a consistent principle: <strong>refuse rather than repair</strong>. The runtime floors, not the format of the incoming transport, are the real boundary. When the format was too strict to let good work through, it was the format that was amended. The floors themselves never moved.</p>
+      <p>Notice also where the refusals left the system. The failed runs were not erased; they became recorded evidence about provider behaviour. Failure in Lattice is information, retained and inspectable, exactly like the <a href="conflict-and-dissonance.html">tension</a> and <a href="stimulus-and-response.html">failed responses</a> described in the guides.</p>
+
+      <aside class="aside-note">
+        <p><strong>Status of this walkthrough:</strong> the underlying runs are real, journaled executions with complete evidence records, and the final run's completion was formally recognised by a recorded authority decision. The story itself is held as a candidate observed case with its authority status still open: read it as an illustration of observed behaviour, not a ratified case study.</p>
+      </aside>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> Lattice would rather fail honestly than succeed falsely. Bad input is refused on the record; good input passes floors that never moved.</p>
+      </div>
+
+      <nav class="pager" aria-label="Walkthrough order">
+        <a href="lrv-walkthroughs.html">Overview: LRV walkthroughs</a>
+        <a class="next" href="lrv-adversarial-inducement.html">Next: under pressure</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

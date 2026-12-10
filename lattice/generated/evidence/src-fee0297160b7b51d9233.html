@@ -3,10 +3,11 @@
 <meta name="description" content="Evidence-aware Lattice documentation. 0001-runtime-registry-hub-architecture.md — Draft.">
 <title>0001-runtime-registry-hub-architecture.md · Lattice</title>
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/json" id="page-metadata">{"id":"source:src-fee0297160b7b51d9233","title":"0001-runtime-registry-hub-architecture.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-fee0297160b7b51d9233"],"source_passages":[{"source_id":"src-fee0297160b7b51d9233","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-fee0297160b7b51d9233","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8","graph_revision":"db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-fee0297160b7b51d9233","title":"0001-runtime-registry-hub-architecture.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-fee0297160b7b51d9233"],"source_passages":[{"source_id":"src-fee0297160b7b51d9233","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-fee0297160b7b51d9233","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
 <script defer src="../assets/site.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../index.html">Lattice<span>Evidence-aware documentation</span></a>
-<nav aria-label="Main navigation"><ul><li><a href="../index.html">Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
 <p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
 <p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
 <main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
@@ -14,281 +15,283 @@
 <header><p class="eyebrow">index · Active</p><h1>0001-runtime-registry-hub-architecture.md</h1><span class="badge Draft">Draft</span>
 <p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
 <aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Accepted. This is a source snapshot; historical statements do not override the controlling interview records.</p>
-    <p>SHA-256: <code>35efaab0312524d02f587f7b5be9111eddad608e967055033dc52ef63b8a1164</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR 0001 — Runtime Registry Hub Architecture</span>
+    <p>SHA-256: <code>38fd7f64df574c0cd068722b07a27598a7026e489a329c1aeb04f9a6ecbd9d6b</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ADR 0001 — Runtime Registry Hub Architecture</p><p>Category: [ADRs](README.md)</p><p>Related: [Specifications](../spec/README.md) | [Governance](../governance/README.md)</p><blockquote><p><strong>Convergence pointer (AUTHORITY-ADR-CONVERGENCE-01, hygiene item H-3):</strong> Registry architecture doctrine has been consolidated into [ADR-0147 — Registry Architecture and Canonical Meaning](ADR-0147-registry-architecture-and-canonical-meaning.md) (CONV-03). This record is preserved unchanged as a legacy source; where readings differ, ADR-0147 governs (ratified by AUTHORITY-ADR-CONVERGENCE-REVIEW-01, AD-CONV-6, 2026-12-02).</p></blockquote><p><strong>Date:</strong> 2026-03-31</p><p><strong>Status:</strong> Accepted</p><p><strong>Deciders:</strong> Branch 0 / Task X.4 working session</p><p><strong>Relates to:</strong> X.4.REGISTRIES.1 – X.4.REGISTRIES.7</p><hr><p class="md-heading md-h2">Context</p><p class="md-heading md-h3">The Problem</p><p>During Task X.4.2 (Provider Invocation Runtime), a structural conflict emerged:</p><p>The Chorus runtime system had accumulated **two separate, incompatible provider registry</p><p>surfaces**:</p><table class="md-table"><thead><tr><th>Registry</th><th>Location</th><th>Interface</th><th>Purpose</th></tr></thead><tbody><tr><td><code>ProviderRegistry</code> (ABC)</td><td><code>chorais/execution/registry.py</code></td><td><code>get_backend()</code>, <code>get_persona_payload()</code>, <code>get_cluster_payload()</code></td><td>Legacy runtime orchestration — backends, persona/cluster routing</td></tr><tr><td><code>ProviderRegistry</code> (concrete)</td><td><code>chorais/providers/registry.py</code></td><td><code>get()</code>, <code>register()</code>, <code>get_capabilities()</code></td><td>Adapter-oriented runtime invocation</td></tr></tbody></table><p>Runtime code that needed to invoke a provider had to branch on which registry type it</p><p>received.  Capability metadata was only tracked in the adapter-oriented path.  Memory and</p><p>safety subsystems had no runtime registries at all — only inline adapter references passed</p><p>through execution contexts.</p><p>Accepting this state as a permanent design would have required every new runtime component</p><p>(X.4.3 memory runtime, X.4.4 safety runtime, future distributed scheduler) to re-encode</p><p>the same compatibility branches.</p><p class="md-heading md-h3">Forces</p><ol class="md-list"><li><strong>Correctness</strong> — two lookup paths (<code>.get_backend()</code> and <code>.get()</code>) for the same</li></ol><p>   conceptual operation creates ambiguity and hidden coupling.</p><ol class="md-list"><li><strong>Extensibility</strong> — adding memory and safety runtime backends requires a third</li></ol><p>   consistent pattern, not a new divergence.</p><ol class="md-list"><li><strong>Testability</strong> — each runtime component should be testable with a standard mock hub</li></ol><p>   rather than bespoke in-test registry objects.</p><ol class="md-list"><li><strong>Backward compatibility</strong> — a significant body of integration tests and execution</li></ol><p>   engine code depends on the legacy <code>ProviderRegistry</code> ABC surface and</p><p>   <code>MockProviderRegistry</code> test harness.</p><ol class="md-list"><li><strong>Plugin ecosystem readiness</strong> — future operator distributions need a stable</li></ol><p>   extension point to register domain-specific adapters without forking core code.</p><hr><p class="md-heading md-h2">Decision</p><p>Introduce a <strong>three-layer runtime registry architecture</strong>:</p><p>```</p><p>┌────────────────────────────────────────────────────────────────┐</p><p>│                     RuntimeRegistryHub                         │</p><p>│  (chorais/execution/hub.py)                                    │</p><p>│  Immutable facade. One instance per execution boundary.        │</p><p>│                                                                │</p><p>│    .providers  → ProviderRegistry                              │</p><p>│    .memory     → MemoryRegistry                                │</p><p>│    .safety     → SafetyRegistry                                │</p><p>└──────────┬───────────────┬────────────────┬───────────────────┘</p><p>           │               │                │</p><p>  ProviderRegistry   MemoryRegistry   SafetyRegistry</p><p>  (providers/        (memory/         (safety/</p><p>   registry.py)       registry.py)     registry.py)</p><p>```</p><p class="md-heading md-h3">Layer 1 — RuntimeRegistryHub (facade)</p><p>A single immutable object that is the <strong>only runtime registry reference</strong> runtime</p><p>components receive.  It holds one typed registry per category and exposes convenience</p><p>accessors (<code>get_provider</code>, <code>get_memory_backend</code>, <code>get_safety_pipeline</code>) as well as</p><p>a generic <code>get_registry(category)</code> for dispatch-style callsites.</p><ul class="md-list"><li><strong>Immutable after construction</strong> — <code>__setattr__</code> raises <code>AttributeError</code>.</li><li><strong>Copyable</strong> — <code>__copy__</code> and <code>__deepcopy__</code> return <code>self</code> (safe because the hub is</li></ul><p>  a shared immutable value rather than mutable state).</p><ul class="md-list"><li><strong>No category logic</strong> — the hub never owns adapter behaviour; it only delegates.</li></ul><p class="md-heading md-h3">Layer 2 — Category-Specific Registries</p><p>Three registries, all following the same contract:</p><p>```</p><p>register(name, adapter)</p><p>get(name)                       # raises *NotFoundError if missing</p><p>register_capabilities(name, caps)</p><p>get_capabilities(name)          # returns default caps if unregistered</p><p>list_*()                        # stable-sorted list of registered names</p><p>```</p><table class="md-table"><thead><tr><th>Registry</th><th>Location</th><th>Adapter ABC</th><th>Not-found error</th></tr></thead><tbody><tr><td><code>ProviderRegistry</code></td><td><code>chorais/providers/registry.py</code></td><td><code>ProviderAdapter</code></td><td><code>ProviderNotFoundError</code></td></tr><tr><td><code>MemoryRegistry</code></td><td><code>chorais/memory/registry.py</code></td><td><code>MemoryAdapter</code></td><td><code>MemoryBackendNotFoundError</code></td></tr><tr><td><code>SafetyRegistry</code></td><td><code>chorais/safety/registry.py</code></td><td><code>SafetyAdapter</code></td><td><code>SafetyPipelineNotFoundError</code></td></tr></tbody></table><p>Capability structs (<code>ProviderCapabilities</code>, <code>MemoryCapabilities</code>, <code>SafetyCapabilities</code>)</p><p>are dataclasses with sensible defaults so that unregistered-capabilities lookups never</p><p>raise.</p><p class="md-heading md-h3">Layer 3 — Compatibility Shim (transitional)</p><p>To avoid breaking the legacy <code>MockProviderRegistry</code> / <code>get_backend()</code> surface while the</p><p>migration is in progress:</p><ul class="md-list"><li><code>LegacyProviderAdapterShim</code> — wraps a single legacy backend as a <code>ProviderAdapter</code>.</li><li><code>LegacyProviderRegistryShim</code> — wraps a legacy <code>ProviderRegistry</code> ABC instance as a</li></ul><p>  full <code>chorais/providers/registry.py::ProviderRegistry</code>.</p><ul class="md-list"><li><code>coerce_runtime_registry_hub(value)</code> — accepts any registry type and returns a</li></ul><p>  <code>RuntimeRegistryHub</code> with appropriate wrapping.</p><p>The shim layer lives in <code>chorais/execution/compat/</code> and is expected to be removed once</p><p>the legacy execution registry has no remaining direct consumers.</p><p class="md-heading md-h3">Hub Construction — Builder and Auto-Discovery (X.4.REGISTRIES.6)</p><p>Direct <code>RuntimeRegistryHub(providers=…, memory=…, safety=…)</code> construction is supported</p><p>for tests and explicit wiring.</p><p>For production use and plugin scenarios, <code>RuntimeRegistryHubBuilder</code> provides:</p><ol class="md-list"><li><strong>Static wiring</strong> — <code>with_provider()</code>, <code>with_memory()</code>, <code>with_safety()</code> and</li></ol><p>   corresponding <code>with_*_capabilities()</code> methods.</p><ol class="md-list"><li><strong>Auto-discovery</strong> — <code>discover()</code> scans Python entry point groups:</li></ol><ul class="md-list"><li><code>chorus.providers</code> → <code>ProviderAdapter</code> implementations</li><li><code>chorus.memory</code> → <code>MemoryAdapter</code> implementations</li><li><code>chorus.safety</code> → <code>SafetyAdapter</code> implementations</li></ul><ol class="md-list"><li><strong>Precedence rule</strong> — static registrations always override discovered adapters with</li></ol><p>   the same name.</p><ol class="md-list"><li><strong>Fault isolation</strong> — a broken entry point produces a <code>RegistryDiscoveryError</code> stored</li></ol><p>   in <code>builder.discovery_errors</code>; the scan continues for other entry points.</p><p>Example entry point declaration (in a plugin&#39;s <code>pyproject.toml</code>):</p><p>```toml</p><p>[project.entry-points.&quot;chorus.providers&quot;]</p><p>openai = &quot;mypkg.providers.openai:OpenAIProviderAdapter&quot;</p><p>[project.entry-points.&quot;chorus.memory&quot;]</p><p>chroma = &quot;mypkg.memory.chroma:ChromaMemoryBackend&quot;</p><p>```</p><hr><p class="md-heading md-h2">Alternatives Considered</p><p class="md-heading md-h3">A — Single Monolithic Registry</p><p>Merge all provider, memory, and safety lookups into one registry class.</p><p><strong>Rejected because:</strong></p><ul class="md-list"><li>Breaks single-responsibility — one class would own three incompatible domain models.</li><li>Increases cross-category coupling, making category-isolated tests impossible.</li><li>Does not naturally accommodate future new categories without modifying the class.</li></ul><p class="md-heading md-h3">B — Dict-of-Objects (no hub)</p><p>Pass a plain <code>dict[str, object]</code> as the registry.</p><p><strong>Rejected because:</strong></p><ul class="md-list"><li>No type safety at lookup time; callers must cast the result.</li><li>No capability tracking is possible without additional convention.</li><li>No stable named accessors — magic strings throughout runtime code.</li></ul><p class="md-heading md-h3">C — Keep Both Legacy Registries, Add Thin Wrappers Indefinitely</p><p>Maintain both <code>chorais/execution/registry.py</code> and <code>chorais/providers/registry.py</code> as</p><p>parallel authoritative surfaces, adding per-site <code>if hasattr(registry, &quot;get_backend&quot;)</code></p><p>branches.</p><p><strong>Rejected because:</strong></p><ul class="md-list"><li>Scales poorly — every new runtime component inherits the complexity.</li><li>Provider capabilities are only available on the adapter-oriented path, so the token</li></ul><p>  accounting and streaming-detection logic must always use the adapter-oriented path</p><p>  anyway, making the legacy path an increasing liability.</p><p class="md-heading md-h3">D — Registry-per-Executor (no shared facade)</p><p>Each executor (<code>PersonaExecutor</code>, <code>ClusterExecutor</code>, assembly nodes) owns its own</p><p>registry reference with no shared hub.</p><p><strong>Rejected because:</strong></p><ul class="md-list"><li>Context propagation becomes inconsistent — <code>ExecutionContext</code> cannot carry a single</li></ul><p>  reliable registry reference.</p><ul class="md-list"><li>Debugging cross-executor capability queries requires inspecting multiple objects.</li></ul><hr><p class="md-heading md-h2">Consequences</p><p class="md-heading md-h3">Positive</p><ul class="md-list"><li><strong>Single import surface</strong>: runtime components import only <code>RuntimeRegistryHub</code> and</li></ul><p>  call typed accessors — no conditional branching on registry type.</p><ul class="md-list"><li><strong>Consistent extension pattern</strong>: Adding a new category (e.g. <code>tools</code>) follows the</li></ul><p>  same pattern as <code>providers</code>, <code>memory</code>, and <code>safety</code> — create a category registry,</p><p>  add a field to the hub, expose a typed accessor.</p><ul class="md-list"><li><strong>Plugin-ready</strong>: <code>chorus.providers</code> / <code>chorus.memory</code> / <code>chorus.safety</code> entry point</li></ul><p>  groups define a stable public extension contract without requiring framework changes.</p><ul class="md-list"><li><strong>Testability</strong>: <code>RuntimeRegistryHubBuilder</code> with static wiring replaces bespoke</li></ul><p>  registry mocks in all unit tests.</p><ul class="md-list"><li><strong>Immutability guarantee</strong>: hub cannot be mutated mid-execution, eliminating an entire</li></ul><p>  class of thread-safety bugs.</p><p class="md-heading md-h3">Negative / Trade-offs</p><ul class="md-list"><li><strong>Legacy shim debt</strong>: <code>chorais/execution/compat/</code> is a transitional layer that adds</li></ul><p>  indirection.  It must be cleaned up once all consumers migrate.</p><ul class="md-list"><li><strong>Cluster routing coupling</strong>: <code>PersonaExecutor._registry_payload_source</code> preserves a</li></ul><p>  reference to the original pre-coerced registry specifically to allow cluster executors</p><p>  to call <code>get_persona_payload()</code> / <code>get_cluster_payload()</code>.  This coupling should be</p><p>  resolved when the cluster routing model is refactored.</p><ul class="md-list"><li><strong>Entry point loading is eager at builder time</strong>: <code>discover()</code> loads all matching</li></ul><p>  entry points at <code>build()</code> preparation time.  In environments with many installed</p><p>  packages this could slow startup.  Lazy loading can be added in a future iteration.</p><hr><p class="md-heading md-h2">Implementation Summary</p><p class="md-heading md-h3">Files Added</p><table class="md-table"><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>chorais/execution/hub.py</code></td><td><code>RuntimeRegistryHub</code> immutable facade</td></tr><tr><td><code>chorais/memory/adapter.py</code></td><td><code>MemoryAdapter</code> ABC + error types</td></tr><tr><td><code>chorais/memory/registry.py</code></td><td><code>MemoryRegistry</code> + <code>MemoryCapabilities</code></td></tr><tr><td><code>chorais/safety/adapter.py</code></td><td><code>SafetyAdapter</code> ABC + error types</td></tr><tr><td><code>chorais/safety/registry.py</code></td><td><code>SafetyRegistry</code> + <code>SafetyCapabilities</code></td></tr><tr><td><code>chorais/execution/compat/__init__.py</code></td><td>Compat shim package</td></tr><tr><td><code>chorais/execution/compat/provider_registry_shim.py</code></td><td>Shim + <code>coerce_runtime_registry_hub()</code></td></tr><tr><td><code>chorais/execution/discovery.py</code></td><td><code>RegistryExtensionLoader</code> + <code>RuntimeRegistryHubBuilder</code></td></tr><tr><td><code>tests/unit/test_registry_hub_x4registries.py</code></td><td>Hub + category registry tests</td></tr><tr><td><code>tests/unit/test_provider_registry_compat_shim.py</code></td><td>Shim + coerce tests</td></tr><tr><td><code>tests/unit/test_registry_autodiscovery.py</code></td><td>Builder + discovery tests</td></tr></tbody></table><p class="md-heading md-h3">Files Modified</p><table class="md-table"><thead><tr><th>File</th><th>Change</th></tr></thead><tbody><tr><td><code>chorais/providers/registry.py</code></td><td>Added <code>list_providers()</code>, capability fallback from adapter metadata</td></tr><tr><td><code>chorais/execution/__init__.py</code></td><td>Added exports for hub, compat, discovery symbols</td></tr><tr><td><code>chorais/runtime/provider_runtime.py</code></td><td>Hub-first provider resolution; removed <code>get_backend()</code> fallback</td></tr><tr><td><code>chorais/runtime/persona_executor.py</code></td><td>Rewritten to use hub; injects hub into context</td></tr><tr><td><code>chorais/runtime/execution_engine.py</code></td><td>Coerces registry to hub at construction; injects hub into contexts</td></tr><tr><td><code>chorais/runtime/cluster_executor.py</code></td><td>Uses <code>_registry_payload_source</code> for persona/cluster payload routing</td></tr><tr><td><code>chorais/runtime/context.py</code></td><td>Added <code>registry_hub</code> field to <code>ProviderContext</code> and <code>ExecutionContext</code></td></tr><tr><td><code>chorais/memory/runtime.py</code></td><td>Hub-backed memory backend optional dispatch</td></tr><tr><td><code>chorais/safety/runtime.py</code></td><td>Hub-backed safety pipeline optional dispatch</td></tr></tbody></table><p class="md-heading md-h3">Test Coverage</p><p>All X.4.REGISTRIES sub-tickets validated by 198 passing unit tests across 10 test modules.</p><hr><p class="md-heading md-h2">Future Work</p><ol class="md-list"><li><strong>Remove <code>chorais/execution/compat/</code></strong> once all direct consumers of the legacy</li></ol><p>   <code>ProviderRegistry</code> ABC have been migrated.</p><ol class="md-list"><li><strong>Resolve cluster routing coupling</strong> — introduce a dedicated <code>PersonaRouter</code> that holds</li></ol><p>   persona/cluster payload lookup without coupling to the provider adapter registry.</p><ol class="md-list"><li><strong>Lazy entry point loading</strong> — load entry points on first access rather than eagerly</li></ol><p>   at <code>discover()</code> time.</p><ol class="md-list"><li><strong>Category extension protocol</strong> — codify how a new category (e.g. <code>tools</code>, <code>storage</code>)</li></ol><p>   introduces a registry, adapter ABC, and hub field without modifying</p><p>   <code>RuntimeRegistryHub</code> directly (open/closed extension).</p><ol class="md-list"><li><strong>Health-check surface</strong> — expose <code>hub.health()</code> that calls a lightweight</li></ol><p>   <code>adapter.ping()</code> on all registered adapters to support readiness probes.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ADR 0001 — Runtime Registry Hub Architecture</span>
 <span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
 <span id="L3"><a href="#L3" aria-label="Line 3">3</a> Category: [ADRs](README.md)</span>
 <span id="L4"><a href="#L4" aria-label="Line 4">4</a> Related: [Specifications](../spec/README.md) | [Governance](../governance/README.md)</span>
 <span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
-<span id="L6"><a href="#L6" aria-label="Line 6">6</a> **Date:** 2026-03-31</span>
-<span id="L7"><a href="#L7" aria-label="Line 7">7</a> **Status:** Accepted</span>
-<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Deciders:** Branch 0 / Task X.4 working session</span>
-<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Relates to:** X.4.REGISTRIES.1 – X.4.REGISTRIES.7</span>
-<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
-<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ---</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; **Convergence pointer (AUTHORITY-ADR-CONVERGENCE-01, hygiene item H-3):** Registry architecture doctrine has been consolidated into [ADR-0147 — Registry Architecture and Canonical Meaning](ADR-0147-registry-architecture-and-canonical-meaning.md) (CONV-03). This record is preserved unchanged as a legacy source; where readings differ, ADR-0147 governs (ratified by AUTHORITY-ADR-CONVERGENCE-REVIEW-01, AD-CONV-6, 2026-12-02).</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> **Date:** 2026-03-31</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **Status:** Accepted</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> **Deciders:** Branch 0 / Task X.4 working session</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> **Relates to:** X.4.REGISTRIES.1 – X.4.REGISTRIES.7</span>
 <span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
-<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ## Context</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ---</span>
 <span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
-<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ### The Problem</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ## Context</span>
 <span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
-<span id="L17"><a href="#L17" aria-label="Line 17">17</a> During Task X.4.2 (Provider Invocation Runtime), a structural conflict emerged:</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ### The Problem</span>
 <span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
-<span id="L19"><a href="#L19" aria-label="Line 19">19</a> The Chorus runtime system had accumulated **two separate, incompatible provider registry</span>
-<span id="L20"><a href="#L20" aria-label="Line 20">20</a> surfaces**:</span>
-<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
-<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | Registry | Location | Interface | Purpose |</span>
-<span id="L23"><a href="#L23" aria-label="Line 23">23</a> |---|---|---|---|</span>
-<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | `ProviderRegistry` (ABC) | `chorais/execution/registry.py` | `get_backend()`, `get_persona_payload()`, `get_cluster_payload()` | Legacy runtime orchestration — backends, persona/cluster routing |</span>
-<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | `ProviderRegistry` (concrete) | `chorais/providers/registry.py` | `get()`, `register()`, `get_capabilities()` | Adapter-oriented runtime invocation |</span>
-<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
-<span id="L27"><a href="#L27" aria-label="Line 27">27</a> Runtime code that needed to invoke a provider had to branch on which registry type it</span>
-<span id="L28"><a href="#L28" aria-label="Line 28">28</a> received.  Capability metadata was only tracked in the adapter-oriented path.  Memory and</span>
-<span id="L29"><a href="#L29" aria-label="Line 29">29</a> safety subsystems had no runtime registries at all — only inline adapter references passed</span>
-<span id="L30"><a href="#L30" aria-label="Line 30">30</a> through execution contexts.</span>
-<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
-<span id="L32"><a href="#L32" aria-label="Line 32">32</a> Accepting this state as a permanent design would have required every new runtime component</span>
-<span id="L33"><a href="#L33" aria-label="Line 33">33</a> (X.4.3 memory runtime, X.4.4 safety runtime, future distributed scheduler) to re-encode</span>
-<span id="L34"><a href="#L34" aria-label="Line 34">34</a> the same compatibility branches.</span>
-<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
-<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ### Forces</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> During Task X.4.2 (Provider Invocation Runtime), a structural conflict emerged:</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> The Chorus runtime system had accumulated **two separate, incompatible provider registry</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> surfaces**:</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | Registry | Location | Interface | Purpose |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> |---|---|---|---|</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | `ProviderRegistry` (ABC) | `chorais/execution/registry.py` | `get_backend()`, `get_persona_payload()`, `get_cluster_payload()` | Legacy runtime orchestration — backends, persona/cluster routing |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | `ProviderRegistry` (concrete) | `chorais/providers/registry.py` | `get()`, `register()`, `get_capabilities()` | Adapter-oriented runtime invocation |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> Runtime code that needed to invoke a provider had to branch on which registry type it</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> received.  Capability metadata was only tracked in the adapter-oriented path.  Memory and</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> safety subsystems had no runtime registries at all — only inline adapter references passed</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> through execution contexts.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> Accepting this state as a permanent design would have required every new runtime component</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> (X.4.3 memory runtime, X.4.4 safety runtime, future distributed scheduler) to re-encode</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> the same compatibility branches.</span>
 <span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
-<span id="L38"><a href="#L38" aria-label="Line 38">38</a> 1. **Correctness** — two lookup paths (`.get_backend()` and `.get()`) for the same</span>
-<span id="L39"><a href="#L39" aria-label="Line 39">39</a>    conceptual operation creates ambiguity and hidden coupling.</span>
-<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 2. **Extensibility** — adding memory and safety runtime backends requires a third</span>
-<span id="L41"><a href="#L41" aria-label="Line 41">41</a>    consistent pattern, not a new divergence.</span>
-<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 3. **Testability** — each runtime component should be testable with a standard mock hub</span>
-<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    rather than bespoke in-test registry objects.</span>
-<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 4. **Backward compatibility** — a significant body of integration tests and execution</span>
-<span id="L45"><a href="#L45" aria-label="Line 45">45</a>    engine code depends on the legacy `ProviderRegistry` ABC surface and</span>
-<span id="L46"><a href="#L46" aria-label="Line 46">46</a>    `MockProviderRegistry` test harness.</span>
-<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 5. **Plugin ecosystem readiness** — future operator distributions need a stable</span>
-<span id="L48"><a href="#L48" aria-label="Line 48">48</a>    extension point to register domain-specific adapters without forking core code.</span>
-<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
-<span id="L50"><a href="#L50" aria-label="Line 50">50</a> ---</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ### Forces</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 1. **Correctness** — two lookup paths (`.get_backend()` and `.get()`) for the same</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>    conceptual operation creates ambiguity and hidden coupling.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 2. **Extensibility** — adding memory and safety runtime backends requires a third</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    consistent pattern, not a new divergence.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 3. **Testability** — each runtime component should be testable with a standard mock hub</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>    rather than bespoke in-test registry objects.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 4. **Backward compatibility** — a significant body of integration tests and execution</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>    engine code depends on the legacy `ProviderRegistry` ABC surface and</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>    `MockProviderRegistry` test harness.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> 5. **Plugin ecosystem readiness** — future operator distributions need a stable</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>    extension point to register domain-specific adapters without forking core code.</span>
 <span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
-<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ## Decision</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ---</span>
 <span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
-<span id="L54"><a href="#L54" aria-label="Line 54">54</a> Introduce a **three-layer runtime registry architecture**:</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> ## Decision</span>
 <span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
-<span id="L56"><a href="#L56" aria-label="Line 56">56</a> ```</span>
-<span id="L57"><a href="#L57" aria-label="Line 57">57</a> ┌────────────────────────────────────────────────────────────────┐</span>
-<span id="L58"><a href="#L58" aria-label="Line 58">58</a> │                     RuntimeRegistryHub                         │</span>
-<span id="L59"><a href="#L59" aria-label="Line 59">59</a> │  (chorais/execution/hub.py)                                    │</span>
-<span id="L60"><a href="#L60" aria-label="Line 60">60</a> │  Immutable facade. One instance per execution boundary.        │</span>
-<span id="L61"><a href="#L61" aria-label="Line 61">61</a> │                                                                │</span>
-<span id="L62"><a href="#L62" aria-label="Line 62">62</a> │    .providers  → ProviderRegistry                              │</span>
-<span id="L63"><a href="#L63" aria-label="Line 63">63</a> │    .memory     → MemoryRegistry                                │</span>
-<span id="L64"><a href="#L64" aria-label="Line 64">64</a> │    .safety     → SafetyRegistry                                │</span>
-<span id="L65"><a href="#L65" aria-label="Line 65">65</a> └──────────┬───────────────┬────────────────┬───────────────────┘</span>
-<span id="L66"><a href="#L66" aria-label="Line 66">66</a>            │               │                │</span>
-<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   ProviderRegistry   MemoryRegistry   SafetyRegistry</span>
-<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   (providers/        (memory/         (safety/</span>
-<span id="L69"><a href="#L69" aria-label="Line 69">69</a>    registry.py)       registry.py)     registry.py)</span>
-<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ```</span>
-<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
-<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ### Layer 1 — RuntimeRegistryHub (facade)</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> Introduce a **three-layer runtime registry architecture**:</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> ```</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> ┌────────────────────────────────────────────────────────────────┐</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> │                     RuntimeRegistryHub                         │</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> │  (chorais/execution/hub.py)                                    │</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> │  Immutable facade. One instance per execution boundary.        │</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> │                                                                │</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> │    .providers  → ProviderRegistry                              │</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> │    .memory     → MemoryRegistry                                │</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> │    .safety     → SafetyRegistry                                │</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> └──────────┬───────────────┬────────────────┬───────────────────┘</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>            │               │                │</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   ProviderRegistry   MemoryRegistry   SafetyRegistry</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   (providers/        (memory/         (safety/</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>    registry.py)       registry.py)     registry.py)</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ```</span>
 <span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
-<span id="L74"><a href="#L74" aria-label="Line 74">74</a> A single immutable object that is the **only runtime registry reference** runtime</span>
-<span id="L75"><a href="#L75" aria-label="Line 75">75</a> components receive.  It holds one typed registry per category and exposes convenience</span>
-<span id="L76"><a href="#L76" aria-label="Line 76">76</a> accessors (`get_provider`, `get_memory_backend`, `get_safety_pipeline`) as well as</span>
-<span id="L77"><a href="#L77" aria-label="Line 77">77</a> a generic `get_registry(category)` for dispatch-style callsites.</span>
-<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
-<span id="L79"><a href="#L79" aria-label="Line 79">79</a> - **Immutable after construction** — `__setattr__` raises `AttributeError`.</span>
-<span id="L80"><a href="#L80" aria-label="Line 80">80</a> - **Copyable** — `__copy__` and `__deepcopy__` return `self` (safe because the hub is</span>
-<span id="L81"><a href="#L81" aria-label="Line 81">81</a>   a shared immutable value rather than mutable state).</span>
-<span id="L82"><a href="#L82" aria-label="Line 82">82</a> - **No category logic** — the hub never owns adapter behaviour; it only delegates.</span>
-<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
-<span id="L84"><a href="#L84" aria-label="Line 84">84</a> ### Layer 2 — Category-Specific Registries</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ### Layer 1 — RuntimeRegistryHub (facade)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> A single immutable object that is the **only runtime registry reference** runtime</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> components receive.  It holds one typed registry per category and exposes convenience</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> accessors (`get_provider`, `get_memory_backend`, `get_safety_pipeline`) as well as</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> a generic `get_registry(category)` for dispatch-style callsites.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> - **Immutable after construction** — `__setattr__` raises `AttributeError`.</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> - **Copyable** — `__copy__` and `__deepcopy__` return `self` (safe because the hub is</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   a shared immutable value rather than mutable state).</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> - **No category logic** — the hub never owns adapter behaviour; it only delegates.</span>
 <span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
-<span id="L86"><a href="#L86" aria-label="Line 86">86</a> Three registries, all following the same contract:</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> ### Layer 2 — Category-Specific Registries</span>
 <span id="L87"><a href="#L87" aria-label="Line 87">87</a> </span>
-<span id="L88"><a href="#L88" aria-label="Line 88">88</a> ```</span>
-<span id="L89"><a href="#L89" aria-label="Line 89">89</a> register(name, adapter)</span>
-<span id="L90"><a href="#L90" aria-label="Line 90">90</a> get(name)                       # raises *NotFoundError if missing</span>
-<span id="L91"><a href="#L91" aria-label="Line 91">91</a> register_capabilities(name, caps)</span>
-<span id="L92"><a href="#L92" aria-label="Line 92">92</a> get_capabilities(name)          # returns default caps if unregistered</span>
-<span id="L93"><a href="#L93" aria-label="Line 93">93</a> list_*()                        # stable-sorted list of registered names</span>
-<span id="L94"><a href="#L94" aria-label="Line 94">94</a> ```</span>
-<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
-<span id="L96"><a href="#L96" aria-label="Line 96">96</a> | Registry | Location | Adapter ABC | Not-found error |</span>
-<span id="L97"><a href="#L97" aria-label="Line 97">97</a> |---|---|---|---|</span>
-<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | `ProviderRegistry` | `chorais/providers/registry.py` | `ProviderAdapter` | `ProviderNotFoundError` |</span>
-<span id="L99"><a href="#L99" aria-label="Line 99">99</a> | `MemoryRegistry` | `chorais/memory/registry.py` | `MemoryAdapter` | `MemoryBackendNotFoundError` |</span>
-<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | `SafetyRegistry` | `chorais/safety/registry.py` | `SafetyAdapter` | `SafetyPipelineNotFoundError` |</span>
-<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
-<span id="L102"><a href="#L102" aria-label="Line 102">102</a> Capability structs (`ProviderCapabilities`, `MemoryCapabilities`, `SafetyCapabilities`)</span>
-<span id="L103"><a href="#L103" aria-label="Line 103">103</a> are dataclasses with sensible defaults so that unregistered-capabilities lookups never</span>
-<span id="L104"><a href="#L104" aria-label="Line 104">104</a> raise.</span>
-<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
-<span id="L106"><a href="#L106" aria-label="Line 106">106</a> ### Layer 3 — Compatibility Shim (transitional)</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> Three registries, all following the same contract:</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> ```</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> register(name, adapter)</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> get(name)                       # raises *NotFoundError if missing</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> register_capabilities(name, caps)</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> get_capabilities(name)          # returns default caps if unregistered</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> list_*()                        # stable-sorted list of registered names</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> ```</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> </span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> | Registry | Location | Adapter ABC | Not-found error |</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> |---|---|---|---|</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> | `ProviderRegistry` | `chorais/providers/registry.py` | `ProviderAdapter` | `ProviderNotFoundError` |</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | `MemoryRegistry` | `chorais/memory/registry.py` | `MemoryAdapter` | `MemoryBackendNotFoundError` |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | `SafetyRegistry` | `chorais/safety/registry.py` | `SafetyAdapter` | `SafetyPipelineNotFoundError` |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> Capability structs (`ProviderCapabilities`, `MemoryCapabilities`, `SafetyCapabilities`)</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> are dataclasses with sensible defaults so that unregistered-capabilities lookups never</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> raise.</span>
 <span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
-<span id="L108"><a href="#L108" aria-label="Line 108">108</a> To avoid breaking the legacy `MockProviderRegistry` / `get_backend()` surface while the</span>
-<span id="L109"><a href="#L109" aria-label="Line 109">109</a> migration is in progress:</span>
-<span id="L110"><a href="#L110" aria-label="Line 110">110</a> </span>
-<span id="L111"><a href="#L111" aria-label="Line 111">111</a> - `LegacyProviderAdapterShim` — wraps a single legacy backend as a `ProviderAdapter`.</span>
-<span id="L112"><a href="#L112" aria-label="Line 112">112</a> - `LegacyProviderRegistryShim` — wraps a legacy `ProviderRegistry` ABC instance as a</span>
-<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   full `chorais/providers/registry.py::ProviderRegistry`.</span>
-<span id="L114"><a href="#L114" aria-label="Line 114">114</a> - `coerce_runtime_registry_hub(value)` — accepts any registry type and returns a</span>
-<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   `RuntimeRegistryHub` with appropriate wrapping.</span>
-<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
-<span id="L117"><a href="#L117" aria-label="Line 117">117</a> The shim layer lives in `chorais/execution/compat/` and is expected to be removed once</span>
-<span id="L118"><a href="#L118" aria-label="Line 118">118</a> the legacy execution registry has no remaining direct consumers.</span>
-<span id="L119"><a href="#L119" aria-label="Line 119">119</a> </span>
-<span id="L120"><a href="#L120" aria-label="Line 120">120</a> ### Hub Construction — Builder and Auto-Discovery (X.4.REGISTRIES.6)</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ### Layer 3 — Compatibility Shim (transitional)</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> To avoid breaking the legacy `MockProviderRegistry` / `get_backend()` surface while the</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> migration is in progress:</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> - `LegacyProviderAdapterShim` — wraps a single legacy backend as a `ProviderAdapter`.</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> - `LegacyProviderRegistryShim` — wraps a legacy `ProviderRegistry` ABC instance as a</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   full `chorais/providers/registry.py::ProviderRegistry`.</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> - `coerce_runtime_registry_hub(value)` — accepts any registry type and returns a</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a>   `RuntimeRegistryHub` with appropriate wrapping.</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> The shim layer lives in `chorais/execution/compat/` and is expected to be removed once</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> the legacy execution registry has no remaining direct consumers.</span>
 <span id="L121"><a href="#L121" aria-label="Line 121">121</a> </span>
-<span id="L122"><a href="#L122" aria-label="Line 122">122</a> Direct `RuntimeRegistryHub(providers=…, memory=…, safety=…)` construction is supported</span>
-<span id="L123"><a href="#L123" aria-label="Line 123">123</a> for tests and explicit wiring.</span>
-<span id="L124"><a href="#L124" aria-label="Line 124">124</a> </span>
-<span id="L125"><a href="#L125" aria-label="Line 125">125</a> For production use and plugin scenarios, `RuntimeRegistryHubBuilder` provides:</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> ### Hub Construction — Builder and Auto-Discovery (X.4.REGISTRIES.6)</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> Direct `RuntimeRegistryHub(providers=…, memory=…, safety=…)` construction is supported</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> for tests and explicit wiring.</span>
 <span id="L126"><a href="#L126" aria-label="Line 126">126</a> </span>
-<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 1. **Static wiring** — `with_provider()`, `with_memory()`, `with_safety()` and</span>
-<span id="L128"><a href="#L128" aria-label="Line 128">128</a>    corresponding `with_*_capabilities()` methods.</span>
-<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 2. **Auto-discovery** — `discover()` scans Python entry point groups:</span>
-<span id="L130"><a href="#L130" aria-label="Line 130">130</a>    - `chorus.providers` → `ProviderAdapter` implementations</span>
-<span id="L131"><a href="#L131" aria-label="Line 131">131</a>    - `chorus.memory` → `MemoryAdapter` implementations</span>
-<span id="L132"><a href="#L132" aria-label="Line 132">132</a>    - `chorus.safety` → `SafetyAdapter` implementations</span>
-<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 3. **Precedence rule** — static registrations always override discovered adapters with</span>
-<span id="L134"><a href="#L134" aria-label="Line 134">134</a>    the same name.</span>
-<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 4. **Fault isolation** — a broken entry point produces a `RegistryDiscoveryError` stored</span>
-<span id="L136"><a href="#L136" aria-label="Line 136">136</a>    in `builder.discovery_errors`; the scan continues for other entry points.</span>
-<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
-<span id="L138"><a href="#L138" aria-label="Line 138">138</a> Example entry point declaration (in a plugin&#39;s `pyproject.toml`):</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> For production use and plugin scenarios, `RuntimeRegistryHubBuilder` provides:</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 1. **Static wiring** — `with_provider()`, `with_memory()`, `with_safety()` and</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a>    corresponding `with_*_capabilities()` methods.</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 2. **Auto-discovery** — `discover()` scans Python entry point groups:</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>    - `chorus.providers` → `ProviderAdapter` implementations</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>    - `chorus.memory` → `MemoryAdapter` implementations</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a>    - `chorus.safety` → `SafetyAdapter` implementations</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 3. **Precedence rule** — static registrations always override discovered adapters with</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>    the same name.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 4. **Fault isolation** — a broken entry point produces a `RegistryDiscoveryError` stored</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>    in `builder.discovery_errors`; the scan continues for other entry points.</span>
 <span id="L139"><a href="#L139" aria-label="Line 139">139</a> </span>
-<span id="L140"><a href="#L140" aria-label="Line 140">140</a> ```toml</span>
-<span id="L141"><a href="#L141" aria-label="Line 141">141</a> [project.entry-points.&quot;chorus.providers&quot;]</span>
-<span id="L142"><a href="#L142" aria-label="Line 142">142</a> openai = &quot;mypkg.providers.openai:OpenAIProviderAdapter&quot;</span>
-<span id="L143"><a href="#L143" aria-label="Line 143">143</a> </span>
-<span id="L144"><a href="#L144" aria-label="Line 144">144</a> [project.entry-points.&quot;chorus.memory&quot;]</span>
-<span id="L145"><a href="#L145" aria-label="Line 145">145</a> chroma = &quot;mypkg.memory.chroma:ChromaMemoryBackend&quot;</span>
-<span id="L146"><a href="#L146" aria-label="Line 146">146</a> ```</span>
-<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
-<span id="L148"><a href="#L148" aria-label="Line 148">148</a> ---</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> Example entry point declaration (in a plugin&#39;s `pyproject.toml`):</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> </span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> ```toml</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> [project.entry-points.&quot;chorus.providers&quot;]</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> openai = &quot;mypkg.providers.openai:OpenAIProviderAdapter&quot;</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> [project.entry-points.&quot;chorus.memory&quot;]</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> chroma = &quot;mypkg.memory.chroma:ChromaMemoryBackend&quot;</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> ```</span>
 <span id="L149"><a href="#L149" aria-label="Line 149">149</a> </span>
-<span id="L150"><a href="#L150" aria-label="Line 150">150</a> ## Alternatives Considered</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> ---</span>
 <span id="L151"><a href="#L151" aria-label="Line 151">151</a> </span>
-<span id="L152"><a href="#L152" aria-label="Line 152">152</a> ### A — Single Monolithic Registry</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> ## Alternatives Considered</span>
 <span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
-<span id="L154"><a href="#L154" aria-label="Line 154">154</a> Merge all provider, memory, and safety lookups into one registry class.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> ### A — Single Monolithic Registry</span>
 <span id="L155"><a href="#L155" aria-label="Line 155">155</a> </span>
-<span id="L156"><a href="#L156" aria-label="Line 156">156</a> **Rejected because:**</span>
-<span id="L157"><a href="#L157" aria-label="Line 157">157</a> - Breaks single-responsibility — one class would own three incompatible domain models.</span>
-<span id="L158"><a href="#L158" aria-label="Line 158">158</a> - Increases cross-category coupling, making category-isolated tests impossible.</span>
-<span id="L159"><a href="#L159" aria-label="Line 159">159</a> - Does not naturally accommodate future new categories without modifying the class.</span>
-<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
-<span id="L161"><a href="#L161" aria-label="Line 161">161</a> ### B — Dict-of-Objects (no hub)</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> Merge all provider, memory, and safety lookups into one registry class.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> **Rejected because:**</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> - Breaks single-responsibility — one class would own three incompatible domain models.</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> - Increases cross-category coupling, making category-isolated tests impossible.</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> - Does not naturally accommodate future new categories without modifying the class.</span>
 <span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
-<span id="L163"><a href="#L163" aria-label="Line 163">163</a> Pass a plain `dict[str, object]` as the registry.</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> ### B — Dict-of-Objects (no hub)</span>
 <span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
-<span id="L165"><a href="#L165" aria-label="Line 165">165</a> **Rejected because:**</span>
-<span id="L166"><a href="#L166" aria-label="Line 166">166</a> - No type safety at lookup time; callers must cast the result.</span>
-<span id="L167"><a href="#L167" aria-label="Line 167">167</a> - No capability tracking is possible without additional convention.</span>
-<span id="L168"><a href="#L168" aria-label="Line 168">168</a> - No stable named accessors — magic strings throughout runtime code.</span>
-<span id="L169"><a href="#L169" aria-label="Line 169">169</a> </span>
-<span id="L170"><a href="#L170" aria-label="Line 170">170</a> ### C — Keep Both Legacy Registries, Add Thin Wrappers Indefinitely</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> Pass a plain `dict[str, object]` as the registry.</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> </span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> **Rejected because:**</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> - No type safety at lookup time; callers must cast the result.</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> - No capability tracking is possible without additional convention.</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> - No stable named accessors — magic strings throughout runtime code.</span>
 <span id="L171"><a href="#L171" aria-label="Line 171">171</a> </span>
-<span id="L172"><a href="#L172" aria-label="Line 172">172</a> Maintain both `chorais/execution/registry.py` and `chorais/providers/registry.py` as</span>
-<span id="L173"><a href="#L173" aria-label="Line 173">173</a> parallel authoritative surfaces, adding per-site `if hasattr(registry, &quot;get_backend&quot;)`</span>
-<span id="L174"><a href="#L174" aria-label="Line 174">174</a> branches.</span>
-<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
-<span id="L176"><a href="#L176" aria-label="Line 176">176</a> **Rejected because:**</span>
-<span id="L177"><a href="#L177" aria-label="Line 177">177</a> - Scales poorly — every new runtime component inherits the complexity.</span>
-<span id="L178"><a href="#L178" aria-label="Line 178">178</a> - Provider capabilities are only available on the adapter-oriented path, so the token</span>
-<span id="L179"><a href="#L179" aria-label="Line 179">179</a>   accounting and streaming-detection logic must always use the adapter-oriented path</span>
-<span id="L180"><a href="#L180" aria-label="Line 180">180</a>   anyway, making the legacy path an increasing liability.</span>
-<span id="L181"><a href="#L181" aria-label="Line 181">181</a> </span>
-<span id="L182"><a href="#L182" aria-label="Line 182">182</a> ### D — Registry-per-Executor (no shared facade)</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> ### C — Keep Both Legacy Registries, Add Thin Wrappers Indefinitely</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> Maintain both `chorais/execution/registry.py` and `chorais/providers/registry.py` as</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> parallel authoritative surfaces, adding per-site `if hasattr(registry, &quot;get_backend&quot;)`</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> branches.</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> **Rejected because:**</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> - Scales poorly — every new runtime component inherits the complexity.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> - Provider capabilities are only available on the adapter-oriented path, so the token</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a>   accounting and streaming-detection logic must always use the adapter-oriented path</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a>   anyway, making the legacy path an increasing liability.</span>
 <span id="L183"><a href="#L183" aria-label="Line 183">183</a> </span>
-<span id="L184"><a href="#L184" aria-label="Line 184">184</a> Each executor (`PersonaExecutor`, `ClusterExecutor`, assembly nodes) owns its own</span>
-<span id="L185"><a href="#L185" aria-label="Line 185">185</a> registry reference with no shared hub.</span>
-<span id="L186"><a href="#L186" aria-label="Line 186">186</a> </span>
-<span id="L187"><a href="#L187" aria-label="Line 187">187</a> **Rejected because:**</span>
-<span id="L188"><a href="#L188" aria-label="Line 188">188</a> - Context propagation becomes inconsistent — `ExecutionContext` cannot carry a single</span>
-<span id="L189"><a href="#L189" aria-label="Line 189">189</a>   reliable registry reference.</span>
-<span id="L190"><a href="#L190" aria-label="Line 190">190</a> - Debugging cross-executor capability queries requires inspecting multiple objects.</span>
-<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
-<span id="L192"><a href="#L192" aria-label="Line 192">192</a> ---</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> ### D — Registry-per-Executor (no shared facade)</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> </span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> Each executor (`PersonaExecutor`, `ClusterExecutor`, assembly nodes) owns its own</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> registry reference with no shared hub.</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> </span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> **Rejected because:**</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> - Context propagation becomes inconsistent — `ExecutionContext` cannot carry a single</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>   reliable registry reference.</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> - Debugging cross-executor capability queries requires inspecting multiple objects.</span>
 <span id="L193"><a href="#L193" aria-label="Line 193">193</a> </span>
-<span id="L194"><a href="#L194" aria-label="Line 194">194</a> ## Consequences</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> ---</span>
 <span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
-<span id="L196"><a href="#L196" aria-label="Line 196">196</a> ### Positive</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> ## Consequences</span>
 <span id="L197"><a href="#L197" aria-label="Line 197">197</a> </span>
-<span id="L198"><a href="#L198" aria-label="Line 198">198</a> - **Single import surface**: runtime components import only `RuntimeRegistryHub` and</span>
-<span id="L199"><a href="#L199" aria-label="Line 199">199</a>   call typed accessors — no conditional branching on registry type.</span>
-<span id="L200"><a href="#L200" aria-label="Line 200">200</a> - **Consistent extension pattern**: Adding a new category (e.g. `tools`) follows the</span>
-<span id="L201"><a href="#L201" aria-label="Line 201">201</a>   same pattern as `providers`, `memory`, and `safety` — create a category registry,</span>
-<span id="L202"><a href="#L202" aria-label="Line 202">202</a>   add a field to the hub, expose a typed accessor.</span>
-<span id="L203"><a href="#L203" aria-label="Line 203">203</a> - **Plugin-ready**: `chorus.providers` / `chorus.memory` / `chorus.safety` entry point</span>
-<span id="L204"><a href="#L204" aria-label="Line 204">204</a>   groups define a stable public extension contract without requiring framework changes.</span>
-<span id="L205"><a href="#L205" aria-label="Line 205">205</a> - **Testability**: `RuntimeRegistryHubBuilder` with static wiring replaces bespoke</span>
-<span id="L206"><a href="#L206" aria-label="Line 206">206</a>   registry mocks in all unit tests.</span>
-<span id="L207"><a href="#L207" aria-label="Line 207">207</a> - **Immutability guarantee**: hub cannot be mutated mid-execution, eliminating an entire</span>
-<span id="L208"><a href="#L208" aria-label="Line 208">208</a>   class of thread-safety bugs.</span>
-<span id="L209"><a href="#L209" aria-label="Line 209">209</a> </span>
-<span id="L210"><a href="#L210" aria-label="Line 210">210</a> ### Negative / Trade-offs</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> ### Positive</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> </span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> - **Single import surface**: runtime components import only `RuntimeRegistryHub` and</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>   call typed accessors — no conditional branching on registry type.</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> - **Consistent extension pattern**: Adding a new category (e.g. `tools`) follows the</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>   same pattern as `providers`, `memory`, and `safety` — create a category registry,</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>   add a field to the hub, expose a typed accessor.</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> - **Plugin-ready**: `chorus.providers` / `chorus.memory` / `chorus.safety` entry point</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>   groups define a stable public extension contract without requiring framework changes.</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> - **Testability**: `RuntimeRegistryHubBuilder` with static wiring replaces bespoke</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>   registry mocks in all unit tests.</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> - **Immutability guarantee**: hub cannot be mutated mid-execution, eliminating an entire</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>   class of thread-safety bugs.</span>
 <span id="L211"><a href="#L211" aria-label="Line 211">211</a> </span>
-<span id="L212"><a href="#L212" aria-label="Line 212">212</a> - **Legacy shim debt**: `chorais/execution/compat/` is a transitional layer that adds</span>
-<span id="L213"><a href="#L213" aria-label="Line 213">213</a>   indirection.  It must be cleaned up once all consumers migrate.</span>
-<span id="L214"><a href="#L214" aria-label="Line 214">214</a> - **Cluster routing coupling**: `PersonaExecutor._registry_payload_source` preserves a</span>
-<span id="L215"><a href="#L215" aria-label="Line 215">215</a>   reference to the original pre-coerced registry specifically to allow cluster executors</span>
-<span id="L216"><a href="#L216" aria-label="Line 216">216</a>   to call `get_persona_payload()` / `get_cluster_payload()`.  This coupling should be</span>
-<span id="L217"><a href="#L217" aria-label="Line 217">217</a>   resolved when the cluster routing model is refactored.</span>
-<span id="L218"><a href="#L218" aria-label="Line 218">218</a> - **Entry point loading is eager at builder time**: `discover()` loads all matching</span>
-<span id="L219"><a href="#L219" aria-label="Line 219">219</a>   entry points at `build()` preparation time.  In environments with many installed</span>
-<span id="L220"><a href="#L220" aria-label="Line 220">220</a>   packages this could slow startup.  Lazy loading can be added in a future iteration.</span>
-<span id="L221"><a href="#L221" aria-label="Line 221">221</a> </span>
-<span id="L222"><a href="#L222" aria-label="Line 222">222</a> ---</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> ### Negative / Trade-offs</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> </span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> - **Legacy shim debt**: `chorais/execution/compat/` is a transitional layer that adds</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a>   indirection.  It must be cleaned up once all consumers migrate.</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> - **Cluster routing coupling**: `PersonaExecutor._registry_payload_source` preserves a</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>   reference to the original pre-coerced registry specifically to allow cluster executors</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>   to call `get_persona_payload()` / `get_cluster_payload()`.  This coupling should be</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a>   resolved when the cluster routing model is refactored.</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> - **Entry point loading is eager at builder time**: `discover()` loads all matching</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>   entry points at `build()` preparation time.  In environments with many installed</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>   packages this could slow startup.  Lazy loading can be added in a future iteration.</span>
 <span id="L223"><a href="#L223" aria-label="Line 223">223</a> </span>
-<span id="L224"><a href="#L224" aria-label="Line 224">224</a> ## Implementation Summary</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> ---</span>
 <span id="L225"><a href="#L225" aria-label="Line 225">225</a> </span>
-<span id="L226"><a href="#L226" aria-label="Line 226">226</a> ### Files Added</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> ## Implementation Summary</span>
 <span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
-<span id="L228"><a href="#L228" aria-label="Line 228">228</a> | File | Purpose |</span>
-<span id="L229"><a href="#L229" aria-label="Line 229">229</a> |---|---|</span>
-<span id="L230"><a href="#L230" aria-label="Line 230">230</a> | `chorais/execution/hub.py` | `RuntimeRegistryHub` immutable facade |</span>
-<span id="L231"><a href="#L231" aria-label="Line 231">231</a> | `chorais/memory/adapter.py` | `MemoryAdapter` ABC + error types |</span>
-<span id="L232"><a href="#L232" aria-label="Line 232">232</a> | `chorais/memory/registry.py` | `MemoryRegistry` + `MemoryCapabilities` |</span>
-<span id="L233"><a href="#L233" aria-label="Line 233">233</a> | `chorais/safety/adapter.py` | `SafetyAdapter` ABC + error types |</span>
-<span id="L234"><a href="#L234" aria-label="Line 234">234</a> | `chorais/safety/registry.py` | `SafetyRegistry` + `SafetyCapabilities` |</span>
-<span id="L235"><a href="#L235" aria-label="Line 235">235</a> | `chorais/execution/compat/__init__.py` | Compat shim package |</span>
-<span id="L236"><a href="#L236" aria-label="Line 236">236</a> | `chorais/execution/compat/provider_registry_shim.py` | Shim + `coerce_runtime_registry_hub()` |</span>
-<span id="L237"><a href="#L237" aria-label="Line 237">237</a> | `chorais/execution/discovery.py` | `RegistryExtensionLoader` + `RuntimeRegistryHubBuilder` |</span>
-<span id="L238"><a href="#L238" aria-label="Line 238">238</a> | `tests/unit/test_registry_hub_x4registries.py` | Hub + category registry tests |</span>
-<span id="L239"><a href="#L239" aria-label="Line 239">239</a> | `tests/unit/test_provider_registry_compat_shim.py` | Shim + coerce tests |</span>
-<span id="L240"><a href="#L240" aria-label="Line 240">240</a> | `tests/unit/test_registry_autodiscovery.py` | Builder + discovery tests |</span>
-<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
-<span id="L242"><a href="#L242" aria-label="Line 242">242</a> ### Files Modified</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> ### Files Added</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> | File | Purpose |</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> |---|---|</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> | `chorais/execution/hub.py` | `RuntimeRegistryHub` immutable facade |</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> | `chorais/memory/adapter.py` | `MemoryAdapter` ABC + error types |</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> | `chorais/memory/registry.py` | `MemoryRegistry` + `MemoryCapabilities` |</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> | `chorais/safety/adapter.py` | `SafetyAdapter` ABC + error types |</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> | `chorais/safety/registry.py` | `SafetyRegistry` + `SafetyCapabilities` |</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> | `chorais/execution/compat/__init__.py` | Compat shim package |</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> | `chorais/execution/compat/provider_registry_shim.py` | Shim + `coerce_runtime_registry_hub()` |</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> | `chorais/execution/discovery.py` | `RegistryExtensionLoader` + `RuntimeRegistryHubBuilder` |</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> | `tests/unit/test_registry_hub_x4registries.py` | Hub + category registry tests |</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> | `tests/unit/test_provider_registry_compat_shim.py` | Shim + coerce tests |</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> | `tests/unit/test_registry_autodiscovery.py` | Builder + discovery tests |</span>
 <span id="L243"><a href="#L243" aria-label="Line 243">243</a> </span>
-<span id="L244"><a href="#L244" aria-label="Line 244">244</a> | File | Change |</span>
-<span id="L245"><a href="#L245" aria-label="Line 245">245</a> |---|---|</span>
-<span id="L246"><a href="#L246" aria-label="Line 246">246</a> | `chorais/providers/registry.py` | Added `list_providers()`, capability fallback from adapter metadata |</span>
-<span id="L247"><a href="#L247" aria-label="Line 247">247</a> | `chorais/execution/__init__.py` | Added exports for hub, compat, discovery symbols |</span>
-<span id="L248"><a href="#L248" aria-label="Line 248">248</a> | `chorais/runtime/provider_runtime.py` | Hub-first provider resolution; removed `get_backend()` fallback |</span>
-<span id="L249"><a href="#L249" aria-label="Line 249">249</a> | `chorais/runtime/persona_executor.py` | Rewritten to use hub; injects hub into context |</span>
-<span id="L250"><a href="#L250" aria-label="Line 250">250</a> | `chorais/runtime/execution_engine.py` | Coerces registry to hub at construction; injects hub into contexts |</span>
-<span id="L251"><a href="#L251" aria-label="Line 251">251</a> | `chorais/runtime/cluster_executor.py` | Uses `_registry_payload_source` for persona/cluster payload routing |</span>
-<span id="L252"><a href="#L252" aria-label="Line 252">252</a> | `chorais/runtime/context.py` | Added `registry_hub` field to `ProviderContext` and `ExecutionContext` |</span>
-<span id="L253"><a href="#L253" aria-label="Line 253">253</a> | `chorais/memory/runtime.py` | Hub-backed memory backend optional dispatch |</span>
-<span id="L254"><a href="#L254" aria-label="Line 254">254</a> | `chorais/safety/runtime.py` | Hub-backed safety pipeline optional dispatch |</span>
-<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
-<span id="L256"><a href="#L256" aria-label="Line 256">256</a> ### Test Coverage</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> ### Files Modified</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> </span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> | File | Change |</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> |---|---|</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> | `chorais/providers/registry.py` | Added `list_providers()`, capability fallback from adapter metadata |</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> | `chorais/execution/__init__.py` | Added exports for hub, compat, discovery symbols |</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> | `chorais/runtime/provider_runtime.py` | Hub-first provider resolution; removed `get_backend()` fallback |</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> | `chorais/runtime/persona_executor.py` | Rewritten to use hub; injects hub into context |</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> | `chorais/runtime/execution_engine.py` | Coerces registry to hub at construction; injects hub into contexts |</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> | `chorais/runtime/cluster_executor.py` | Uses `_registry_payload_source` for persona/cluster payload routing |</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> | `chorais/runtime/context.py` | Added `registry_hub` field to `ProviderContext` and `ExecutionContext` |</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> | `chorais/memory/runtime.py` | Hub-backed memory backend optional dispatch |</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> | `chorais/safety/runtime.py` | Hub-backed safety pipeline optional dispatch |</span>
 <span id="L257"><a href="#L257" aria-label="Line 257">257</a> </span>
-<span id="L258"><a href="#L258" aria-label="Line 258">258</a> All X.4.REGISTRIES sub-tickets validated by 198 passing unit tests across 10 test modules.</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> ### Test Coverage</span>
 <span id="L259"><a href="#L259" aria-label="Line 259">259</a> </span>
-<span id="L260"><a href="#L260" aria-label="Line 260">260</a> ---</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> All X.4.REGISTRIES sub-tickets validated by 198 passing unit tests across 10 test modules.</span>
 <span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
-<span id="L262"><a href="#L262" aria-label="Line 262">262</a> ## Future Work</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> ---</span>
 <span id="L263"><a href="#L263" aria-label="Line 263">263</a> </span>
-<span id="L264"><a href="#L264" aria-label="Line 264">264</a> 1. **Remove `chorais/execution/compat/`** once all direct consumers of the legacy</span>
-<span id="L265"><a href="#L265" aria-label="Line 265">265</a>    `ProviderRegistry` ABC have been migrated.</span>
-<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 2. **Resolve cluster routing coupling** — introduce a dedicated `PersonaRouter` that holds</span>
-<span id="L267"><a href="#L267" aria-label="Line 267">267</a>    persona/cluster payload lookup without coupling to the provider adapter registry.</span>
-<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 3. **Lazy entry point loading** — load entry points on first access rather than eagerly</span>
-<span id="L269"><a href="#L269" aria-label="Line 269">269</a>    at `discover()` time.</span>
-<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 4. **Category extension protocol** — codify how a new category (e.g. `tools`, `storage`)</span>
-<span id="L271"><a href="#L271" aria-label="Line 271">271</a>    introduces a registry, adapter ABC, and hub field without modifying</span>
-<span id="L272"><a href="#L272" aria-label="Line 272">272</a>    `RuntimeRegistryHub` directly (open/closed extension).</span>
-<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 5. **Health-check surface** — expose `hub.health()` that calls a lightweight</span>
-<span id="L274"><a href="#L274" aria-label="Line 274">274</a>    `adapter.ping()` on all registered adapters to support readiness probes.</span>
-<span id="L275"><a href="#L275" aria-label="Line 275">275</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> ## Future Work</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> </span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 1. **Remove `chorais/execution/compat/`** once all direct consumers of the legacy</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a>    `ProviderRegistry` ABC have been migrated.</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 2. **Resolve cluster routing coupling** — introduce a dedicated `PersonaRouter` that holds</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a>    persona/cluster payload lookup without coupling to the provider adapter registry.</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 3. **Lazy entry point loading** — load entry points on first access rather than eagerly</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a>    at `discover()` time.</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 4. **Category extension protocol** — codify how a new category (e.g. `tools`, `storage`)</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>    introduces a registry, adapter ABC, and hub field without modifying</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>    `RuntimeRegistryHub` directly (open/closed extension).</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 5. **Health-check surface** — expose `hub.health()` that calls a lightweight</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>    `adapter.ping()` on all registered adapters to support readiness probes.</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
     <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-fee0297160b7b51d9233.html#L1">chorais/docs/adr/0001-runtime-registry-hub-architecture.md:1</a></p></section>
 <details><summary>Page metadata</summary><pre>{
   &quot;id&quot;: &quot;source:src-fee0297160b7b51d9233&quot;,
@@ -338,8 +341,8 @@
   &quot;schema_version&quot;: &quot;1.0&quot;,
   &quot;generated&quot;: true,
   &quot;generator&quot;: &quot;docs-generate&quot;,
-  &quot;source_revision&quot;: &quot;ac3a8039e1dbec75cc3aa8c36f5ceb39059c9d4b536543661d5a9fb6b09bd7e8&quot;,
-  &quot;graph_revision&quot;: &quot;db1c4b4995c28690eaf4beb6c9cf96f916646d511b7b594a1d423f5aa016adad&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
   &quot;category&quot;: &quot;index&quot;,
   &quot;audience&quot;: [],
   &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;

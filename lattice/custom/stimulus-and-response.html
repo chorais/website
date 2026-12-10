@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Lattice notices that something happened through its stimulus surface, and how registered behaviours respond on the record, explained for end users.">
+<title>Stimulus and response · Lattice guides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="900" y1="120" x2="1080" y2="80"/>
+        <line x1="1080" y1="80" x2="1180" y2="190"/>
+        <line x1="1180" y1="190" x2="1000" y2="250"/>
+        <line x1="1000" y1="250" x2="900" y2="120"/>
+        <line x1="1180" y1="190" x2="1340" y2="130"/>
+      </g>
+      <g class="flow" stroke="#55D8FF" stroke-width="1.4" opacity="0.45" fill="none">
+        <path d="M760 180 C 830 160, 860 140, 900 120"/>
+        <path d="M1080 80 C 1130 60, 1180 70, 1180 120"/>
+      </g>
+      <circle cx="1060" cy="160" r="120" fill="#55D8FF" opacity="0.045"/>
+      <circle class="node node--fast" cx="900" cy="120" r="6" fill="#55D8FF"/>
+      <circle class="node" cx="1080" cy="80" r="5" fill="#DCE8F0"/>
+      <circle class="node node--slow" cx="1180" cy="190" r="6" fill="#F5C85A"/>
+      <circle class="node" cx="1000" cy="250" r="5" fill="#8B7DFF"/>
+      <circle class="node node--slow" cx="1340" cy="130" r="5" fill="#55D8FF"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Guide 5 of 6</p>
+      <h1>Stimulus and response</h1>
+      <p class="sub">How the system notices that something happened, and how it responds in a way that is always on the record.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>Knowledge does not change in a vacuum. Things happen: an observation arrives, a check fails, a review completes, an operator acts. This guide is about how Lattice hears about those happenings, and what it is allowed to do about them.</p>
+
+      <h2>The stimulus surface: one plane for everything that happens</h2>
+      <p>Lattice observes the world through what it calls the <strong>stimulus surface</strong>. It is deliberately agnostic about where signals come from: any part of the system can report that something happened. What matters is not the source but the shape of what arrives.</p>
+      <p>Every observation arrives as an <strong>immutable envelope</strong>: a sealed record that captures what kind of thing happened, where it came from, who or what it concerns, when it happened, how strong it was, and what context and provenance surround it. Immutable means the envelope is never edited after arrival. If an observation turns out to be wrong, a correcting observation arrives as a new envelope; the original stays, honestly flawed, in the history.</p>
+
+      <h2>Behaviour handlers: registered ways of responding</h2>
+      <p>Noticing is not responding. For Lattice to act on a stimulus, a behaviour must be registered for it in advance. A handler declares: for this kind of stimulus, in this family, here is how I respond. Nothing responds to a stimulus on a whim; every response traces back to a declared behaviour.</p>
+      <p>Each handler's outcome is classified into a known set of results. This is what keeps the system legible: after a response runs, you can ask what it did, and the answer is one of the recognised outcomes, not a shrug.</p>
+
+      <h2>The dispatch ledger: responses that cannot vanish</h2>
+      <p>Every dispatched response is recorded in a ledger with retention and replay guarantees. If a response was run, you can see that it ran, what it did, and re-derive it later. If it was supposed to run and did not, that is visible too.</p>
+      <p>When a response fails, it does not quietly disappear. Failed work is routed to a dead-letter path with bounded escalation: set aside where it can be examined, and raised through a limited number of escalation steps so that repeated failure gets attention without flooding anyone.</p>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 800 190" role="img" aria-label="Stimulus envelopes arrive on the stimulus surface, registered handlers respond, and outcomes are recorded in the dispatch ledger">
+          <g font-family="Inter, sans-serif" font-size="13" fill="#DCE8F0">
+            <rect x="30" y="70" width="160" height="60" rx="10" fill="rgba(85,216,255,0.08)" stroke="#55D8FF"/>
+            <text x="110" y="96" text-anchor="middle">Stimulus surface</text>
+            <text x="110" y="114" text-anchor="middle" font-size="11" fill="#92A8BD">immutable envelopes</text>
+
+            <rect x="280" y="70" width="160" height="60" rx="10" fill="rgba(139,125,255,0.09)" stroke="#8B7DFF"/>
+            <text x="360" y="96" text-anchor="middle">Registered handler</text>
+            <text x="360" y="114" text-anchor="middle" font-size="11" fill="#92A8BD">declared response</text>
+
+            <rect x="530" y="70" width="240" height="60" rx="10" fill="rgba(245,200,90,0.08)" stroke="#F5C85A"/>
+            <text x="650" y="96" text-anchor="middle">Dispatch ledger</text>
+            <text x="650" y="114" text-anchor="middle" font-size="11" fill="#92A8BD">classified outcomes, replayable, failures escalated</text>
+
+            <g fill="#92A8BD" font-size="18">
+              <text x="235" y="105" text-anchor="middle">→</text>
+              <text x="485" y="105" text-anchor="middle">→</text>
+            </g>
+            <text x="400" y="170" text-anchor="middle" font-size="11" fill="#92A8BD">a stimulus is observed; a declared behaviour responds; the response lands on the record</text>
+          </g>
+        </svg>
+        <figcaption>Observation, registered response, recorded outcome. Failures take the dead-letter path with bounded escalation rather than disappearing.</figcaption>
+      </figure>
+
+      <h2>Why this matters</h2>
+      <p>Together, these pieces give Lattice a property that is easy to state and hard to fake: nothing happens without a trace, and nothing traces back to nothing. Observations are sealed when they arrive. Responses are declared before they run. Outcomes are classified and replayable. Failures are visible and bounded.</p>
+      <p>That is the substrate the rest of the system stands on. Knowledge evolution, the subject of the <a href="knowledge-evolution.html">next guide</a>, is driven by exactly these observed stimuli.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> in Lattice, what happened is sealed on arrival, responses are declared in advance, and no response ever vanishes.</p>
+      </div>
+
+      <nav class="pager" aria-label="Guide order">
+        <a href="understanding-engine.html">Previous: the understanding engine</a>
+        <a class="next" href="knowledge-evolution.html">Next: knowledge evolution</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

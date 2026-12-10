@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. authsecrets.go — Draft.">
+<title>authsecrets.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-af75819077382e06dcc9","title":"authsecrets.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-af75819077382e06dcc9"],"source_passages":[{"source_id":"src-af75819077382e06dcc9","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-af75819077382e06dcc9","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>authsecrets.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>9a510aea1e1d878ce1ea84d6255c7b36e768a4ca20f3d4fd8f04afd2d58276d1</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> package platform</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> import (</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> 	&quot;crypto/sha256&quot;</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> 	&quot;encoding/hex&quot;</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> 	&quot;fmt&quot;</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> 	&quot;strings&quot;</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> )</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> // PS-3 Authentication Surface (D-4 §3; AUTH-1..AUTH-9) and PS-4 Secrets</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> // Surface (D-4 §4; SEC-1..SEC-9).</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> //</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> // Cornerstones (priority treatment per AUTHORITY-ECOS-F-10-1-REVIEW-01</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> // RF-7): PB-2 — secrets never create trust; PB-3 — authentication is not</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> // identity. Every artefact in this file is platform-plane and</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> // instance-scoped; none carries portable, attested, cross-estate identity</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> // semantics (AUTH-6), none is a trust input or trust evaluator (AUTH-4,</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> // X-7), and none persists into lineage, provenance, evidence, digest,</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> // progression, configuration or audit records (AUTH-5, SEC-4, X-3).</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> // Role is an authenticated operator role (OC-1). Roles are platform-plane,</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> // instance-scoped legitimacy only (AUTH-2): a Role answers &quot;is this a</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> // legitimate operator?&quot;; it confers no capability authority, creates no</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> // trust, and produces no governance effect (PB-3, PB-4, OB-3). The zero</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> // value is unauthenticated: every gate refuses it (AUTH-1 — unauthenticated</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> // action is impossible, not merely denied).</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> type Role string</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> const (</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 	RoleNone   Role = &quot;&quot;</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> 	RoleDeploy Role = &quot;OP-DEPLOY&quot;</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 	RoleConfig Role = &quot;OP-CONFIG&quot;</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 	RoleOps    Role = &quot;OP-OPS&quot;</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> )</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> // ActionID names an administrative action in the closed catalogue A-1..A-14</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> // (ratified operator model, :10:0 D-5). The catalogue is closed: unknown</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> // actions are typed-refused, never improvised (AUTH-1; ClassUnknownAction).</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> type ActionID string</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> const (</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 	ActionDeploy     ActionID = &quot;A-1&quot;  // deploy packaged estate instance</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 	ActionVerifyDep  ActionID = &quot;A-2&quot;  // deployment verification (read-only)</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 	ActionRollback   ActionID = &quot;A-3&quot;  // rollback to prior provenance-verified package</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 	ActionConfigSet  ActionID = &quot;A-4&quot;  // set configuration document</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 	ActionConfigGet  ActionID = &quot;A-5&quot;  // read configuration / validate read-only</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 	ActionBuild      ActionID = &quot;A-6&quot;  // build package (gate-verified)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 	ActionPkgVerify  ActionID = &quot;A-7&quot;  // package verification (read-only)</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> 	ActionDistribute ActionID = &quot;A-8&quot;  // distribution act</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> 	ActionSecProv    ActionID = &quot;A-9&quot;  // secrets provisioning</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> 	ActionSecRotate  ActionID = &quot;A-10&quot; // secrets rotation/revocation</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> 	ActionRestart    ActionID = &quot;A-11&quot; // restart (restart purity, OC-5)</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> 	ActionHealth     ActionID = &quot;A-12&quot; // health/readiness check (read-only)</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> 	ActionEvents     ActionID = &quot;A-13&quot; // read operational events (read-only)</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 	ActionFinding    ActionID = &quot;A-14&quot; // raise operational finding (routed to Authority)</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> )</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> // actionRole is the closed role catalogue (AUTH-1, OC-1): every</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> // administrative action requires exactly one authenticated role.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> var actionRole = map[ActionID]Role{</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 	ActionDeploy:     RoleDeploy,</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> 	ActionVerifyDep:  RoleDeploy,</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 	ActionRollback:   RoleDeploy,</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 	ActionConfigSet:  RoleConfig,</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 	ActionConfigGet:  RoleConfig,</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> 	ActionBuild:      RoleConfig,</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 	ActionPkgVerify:  RoleConfig,</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 	ActionDistribute: RoleConfig,</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 	ActionSecProv:    RoleDeploy,</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 	ActionSecRotate:  RoleDeploy,</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> 	ActionRestart:    RoleOps,</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> 	ActionHealth:     RoleOps,</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 	ActionEvents:     RoleOps,</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 	ActionFinding:    RoleOps,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> }</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> // AuthDecision is the outcome of an authentication gate decision (AUTH-9):</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> // every decision, grant or refusal, is audit-recorded without credential</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> // material (no credential material exists in the model; the Role is not a</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> // credential and is not persisted as one — AUTH-5).</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> type AuthDecision struct {</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> 	Role    Role</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 	Action  ActionID</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 	Allowed bool</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 	Time    string</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 	Audit   AuditRecord</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> }</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> </span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> // Authorize is the OC-1 role authentication gate (AUTH-1, binding): it</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> // verifies authenticated role legitimacy for an administrative action in the</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> // closed catalogue. Failure is fail-closed and typed (AUTH-3: ClassUnauthenticated</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> // or ClassRoleMismatch, naming the failure class; there is no fallback,</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> // anonymous or degraded operational mode). Authorize establishes operator</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> // legitimacy only (AUTH-2): it creates no trust, confers no capability</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> // authority and produces no governance effect (PB-2, PB-3, PB-4, OB-3).</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> // Its only output beyond the decision is an audit record (O-1) bound to the</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> // caller&#39;s operational plane (OPS-9; OC-7).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> func Authorize(plane *OperationalPlane, role Role, action ActionID, now string) (*AuthDecision, *PlatformRefusal) {</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 	required, known := actionRole[action]</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 	if !known {</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 		return nil, refusal(SurfaceAuthentication, ClassUnknownAction,</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 			&quot;action %q is outside the closed catalogue A-1..A-14 (AUTH-1)&quot;, action)</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> 	}</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 	if role == RoleNone {</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> 		return nil, refusal(SurfaceAuthentication, ClassUnauthenticated,</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> 			&quot;action %s requires authenticated %s legitimacy; no operator role is authenticated (AUTH-1/AUTH-3)&quot;, action, required)</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> 	}</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 	if role != required {</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> 		return nil, refusal(SurfaceAuthentication, ClassRoleMismatch,</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> 			&quot;action %s requires role %s; authenticated role is %s (AUTH-1/AUTH-3)&quot;, action, required, role)</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> 	}</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> 	audit := AuditRecord{</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> 		Role:   role,</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> 		Action: action,</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> 		Time:   now,</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 		Marker: NonAssessmentMarker,</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 		Detail: fmt.Sprintf(&quot;authenticated role %s permitted action %s (OC-1; AUTH-2 legitimacy only)&quot;, role, action),</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 	}</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 	plane.AppendAudit(audit)</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 	return &amp;AuthDecision{Role: role, Action: action, Allowed: true, Time: now, Audit: audit}, nil</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> }</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> // FacetSplitFinding implements AUTH-7 (F10-R-3 response): any authentication</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> // requirement that cannot be satisfied without identity semantics is routed</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> // to Authority review as a finding (OB-4) — never implemented, never</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> // designed around via an identity surrogate. This method raises that finding</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> // on the caller&#39;s operational plane; it changes nothing else.</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> func FacetSplitFinding(plane *OperationalPlane, requirement string, now string) (*Finding, *PlatformRefusal) {</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 	if strings.TrimSpace(requirement) == &quot;&quot; {</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 		return nil, refusal(SurfaceAuthentication, ClassUnknownAction,</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 			&quot;facet-split finding requires a named authentication requirement (AUTH-7)&quot;)</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 	}</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	f := Finding{</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 		ID:              plane.nextID(&quot;FND&quot;),</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 		ConditionClass:  &quot;authentication-requirement-requires-identity-semantics&quot;,</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 		ObservingAction: string(ActionFinding),</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 		Surface:         string(SurfaceAuthentication),</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 		Time:            now,</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 		Marker:          NonAssessmentMarker,</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 		Detail:          &quot;routed to Authority review per AUTH-7/OB-4: &quot; + requirement + &quot; (classification is not realisation; routing is not approval — F:12 F12-A handoff-note posture)&quot;,</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 	}</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 	plane.AppendFinding(f)</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 	return &amp;f, nil</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> }</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> // SecretMaterial is protective material required for operation (PS-4).</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> // It is in-memory and ephemeral by default (SEC-9): the type exposes no</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> // persistence, serialisation or derivation path — its only projections are</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> // Redacted and a rejection of fingerprinting (SEC-7: no digest, fingerprint</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> // or derivation of secret material is a capability input; digests of secrets</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> // are still secret-derived artefacts and are excluded). SecretMaterial is</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> // never a trust input and never a trust evaluator (PB-2; SEC-1: &quot;Secrets</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> // protect operation. Secrets do not create trust.&quot;).</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> type SecretMaterial struct {</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 	value string</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> }</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> // NewSecretMaterial admits material to the operational plane (SEC-2, SEC-6:</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> // provisioning logic performs no evaluation — this admits material; it makes</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> // no accept/reject, score or admissibility-like determination).</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> func NewSecretMaterial(value string) SecretMaterial {</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 	return SecretMaterial{value: value}</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> }</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> // Redacted renders the redaction token (SEC-5): secret-bearing fields are</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> // typed as redacted; the value is never rendered on any surface.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> func (s SecretMaterial) Redacted() string {</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 	return &quot;[REDACTED:PB-2/SEC-5]&quot;</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> }</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> </span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> // Fingerprint implements SEC-7: fingerprinting secret material is refused,</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> // not performed. A digest of a secret is still a secret-derived artefact and</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> // is excluded from every record.</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> func (s SecretMaterial) Fingerprint() (string, *PlatformRefusal) {</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 	return &quot;&quot;, refusal(SurfaceSecrets, ClassSecretMaterial,</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 		&quot;fingerprinting secret material is refused (SEC-7/X-3: digests of secrets are secret-derived artefacts)&quot;)</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> }</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> </span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> // Value is intentionally unexported and has no accessor used by any record</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> // or digest path; material exists only so provisioning can admit it to the</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> // operator plane&#39;s own credential state (SEC-2, SEC-9).</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> // SecretReceipt is the operational-plane record of a provisioning act</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> // (SEC-5, SEC-8): it names the secret handle and carries the redaction</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> // token — never the material. The receipt is an operational record (O-4</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> // class posture) carrying the SP-4 marker (OBS-1) and PB-11 separation.</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> type SecretReceipt struct {</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 	Handle    string</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 	Redaction string</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 	Role      Role</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 	Time      string</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 	Marker    string</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 	Detail    string</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> }</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> </span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> // ProvisionSecret realises SEC-2/SEC-8 (A-9 provisioning under OP-DEPLOY):</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> // it delivers protective material to the operational plane only and returns</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> // a redacted receipt. The material never enters estate state and never</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> // enters any record (SEC-4 absence-of-persistence; OC-4 invariant). The</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> // call performs no evaluation (SEC-6) and creates no trust (PB-2).</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> func ProvisionSecret(plane *OperationalPlane, role Role, handle string, material SecretMaterial, now string) (*SecretReceipt, *PlatformRefusal) {</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 	if _, r := Authorize(plane, role, ActionSecProv, now); r != nil {</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 		return nil, r</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 	}</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 	if strings.TrimSpace(handle) == &quot;&quot; {</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> 		return nil, refusal(SurfaceSecrets, ClassUnknownAction,</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> 			&quot;provisioning requires a named secret handle (SEC-2)&quot;)</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> 	}</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 	// SEC-9: the material is held in the caller&#39;s in-memory handle only;</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 	// the plane records the redaction token, never the value.</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	plane.EmitEvent(OperationalEvent{</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 		ID:     plane.nextID(&quot;EVT&quot;),</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 		Class:  &quot;secret-provisioned&quot;,</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 		Time:   now,</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 		Marker: NonAssessmentMarker,</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> 		Detail: fmt.Sprintf(&quot;secret handle %q provisioned to the operational plane (A-9; OP-DEPLOY); value redacted %s (SEC-5)&quot;, handle, material.Redacted()),</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 	})</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 	return &amp;SecretReceipt{</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 		Handle:    handle,</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 		Redaction: material.Redacted(),</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 		Role:      role,</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 		Time:      now,</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 		Marker:    NonAssessmentMarker,</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> 		Detail:    &quot;absence-of-persistence posture: value provably absent from all records (SEC-4/OC-4)&quot;,</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> 	}, nil</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> }</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> // RotateSecret realises SEC-3 (A-10 rotation/revocation under OP-DEPLOY):</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> // rotation and revocation change operator access only — they mutate no</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> // governance, capability or evidence state. The returned audit trail is the</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> // redacted receipt of the new material.</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> func RotateSecret(plane *OperationalPlane, role Role, handle string, replacement SecretMaterial, now string) (*SecretReceipt, *PlatformRefusal) {</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> 	if _, r := Authorize(plane, role, ActionSecRotate, now); r != nil {</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> 		return nil, r</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 	}</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> 	plane.EmitEvent(OperationalEvent{</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> 		ID:     plane.nextID(&quot;EVT&quot;),</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> 		Class:  &quot;secret-rotated&quot;,</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 		Time:   now,</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> 		Marker: NonAssessmentMarker,</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 		Detail: fmt.Sprintf(&quot;secret handle %q rotated (A-10; OP-DEPLOY); operator access changed only (SEC-3); value redacted %s&quot;, handle, replacement.Redacted()),</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> 	})</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> 	return &amp;SecretReceipt{</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 		Handle:    handle,</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 		Redaction: replacement.Redacted(),</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 		Role:      role,</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 		Time:      now,</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 		Marker:    NonAssessmentMarker,</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 		Detail:    &quot;operational-plane lifecycle only (SEC-3): no governance, capability or evidence state mutated&quot;,</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 	}, nil</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> }</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> </span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> // fingerprintValue computes the SHA-256 hex fingerprint of a non-secret</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> // schema value (CFG-16). It is only ever invoked on values that the closed</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> // schema catalogue has already screened against secret-bearing keys</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> // (CFG-7); SecretMaterial can never reach it (SEC-7 is a hard refusal</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> // above). The fingerprint input is the value itself — no secret projection</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> // exists because no schema key may be secret-bearing (CFG-7).</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> func fingerprintValue(value string) string {</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 	sum := sha256.Sum256([]byte(value))</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> 	return hex.EncodeToString(sum[:])</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> }</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-af75819077382e06dcc9.html#L1">lattice/internal/platform/authsecrets.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-af75819077382e06dcc9&quot;,
+  &quot;title&quot;: &quot;authsecrets.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-af75819077382e06dcc9&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-af75819077382e06dcc9&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-af75819077382e06dcc9&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

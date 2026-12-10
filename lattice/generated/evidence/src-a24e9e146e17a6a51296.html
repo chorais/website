@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-11-4-d1-verification-execution-plan.md — Draft.">
+<title>ECOS-F-11-4-d1-verification-execution-plan.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-a24e9e146e17a6a51296","title":"ECOS-F-11-4-d1-verification-execution-plan.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-a24e9e146e17a6a51296"],"source_passages":[{"source_id":"src-a24e9e146e17a6a51296","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-a24e9e146e17a6a51296","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-11-4-d1-verification-execution-plan.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>8366650201e7814d74429d7c6fb747e935fd896c0b573363bcaed6ebeea8a737</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F:11:4 — D-1: Verification Execution Plan</p><blockquote><p>Work unit: ECOS-F:11:4 — Repository Capability Verification, executed</p><p>under <strong>AUTHORITY-ECOS-F-11-4-COMMISSION-01</strong> (EFFECTUAL UPON ISSUE).</p><p>Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:11 —</p><p>Advanced Repository Capabilities · Executed 2026-12-01.</p><p>Verification-only. No implementation, specification, certification,</p><p>validation or milestone-determination authority exercised (act §8).</p><p>Environment: lattice commit <code>56e0536</code>, tree clean, Register</p><p>Revision 14.</p></blockquote><p class="md-heading md-h2">1. Mandate</p><p>Discharge VT-11-1..VT-11-12 and VO-11-1..VO-11-10 against the</p><p>realised F:11 repository-capability estate accepted at</p><p>AUTHORITY-ECOS-F-11-3-REVIEW-01 (AD-11-3-R8/R10), per the ratified</p><p>verification-obligations estate (ECOS-F-11-2-d5, AD-11-2-R6). Authority</p><p>is limited to verification (AD-11-4-2/AD-11-4-3). Implemented ≠</p><p>Validated remains binding: this work unit never converts Implemented</p><p>into Validated.</p><p class="md-heading md-h2">2. Execution Order</p><ol class="md-list"><li><strong>Gate suite</strong> (repository-truth precondition): <code>go build ./...</code>,</li></ol><p>   <code>go vet ./...</code>, uncached <code>go test ./... -count=1</code>,</p><p>   <code>registergen -verify</code> (REGENERATION GATE), <code>behaviourgen -verify</code></p><p>   (BEHAVIOURAL CORPUS GATE), <code>certify</code>. Repository truth first: no</p><p>   verification disposition is issued unless the gate suite passes on</p><p>   a clean tree.</p><ol class="md-list"><li><strong>Golden evidence (EV-11-B)</strong>: repository-layer test inventory and</li></ol><p>   corpus execution across filesystem, sqlite and postgres.</p><ol class="md-list"><li><strong>Dark evidence (EV-11-X)</strong>: full dark-corpus execution; fail-closed</li></ol><p>   outcome, ET typing and provider-uniformity checks.</p><ol class="md-list"><li><strong>Integration evidence (EV-11-I)</strong>: cross-provider estate</li></ol><p>   equivalence; full-chain corpus scenarios; restart-chain discharge by</p><p>   recorded reference (AD-11-3-R1).</p><ol class="md-list"><li><strong>Operational evidence (EV-11-O)</strong>: gate lineage (REGENERATION,</li></ol><p>   corpus, certification); non-assessment structural posture.</p><ol class="md-list"><li><strong>Disposition</strong>: VT/VO determinations at verification grade;</li></ol><p>   findings recorded; readiness summary assembled.</p><p class="md-heading md-h2">3. Target-to-Evidence Mapping</p><table class="md-table"><thead><tr><th>Target</th><th>Primary evidence source</th></tr></thead><tbody><tr><td>VT-11-1</td><td><code>TestUpdateSupersessionChain</code>, corpus <code>rep-pos-update-*</code>, <code>rep-doc-asrt-rep-succ-*</code>; dark <code>rep-dark-update-*</code>, <code>rep-dark-lens-update</code></td></tr><tr><td>VT-11-2</td><td><code>TestRetireTombstoneModel</code>, corpus <code>rep-pos-retire-*</code>, <code>rep-doc-asrt-rep-tomb-*</code>; dark <code>rep-dark-retire-*</code></td></tr><tr><td>VT-11-3</td><td><code>TestGeneralEnumeration</code>, corpus <code>rep-pos-enumerate-*</code></td></tr><tr><td>VT-11-4</td><td><code>TestPagination</code>, <code>TestPaginationScopeRefusals</code>, corpus <code>rep-pos-page-walk</code>; dark <code>rep-dark-page-*</code></td></tr><tr><td>VT-11-5</td><td><code>TestRepositoryIndex</code>, corpus <code>rep-pos-index-consume</code>, <code>rep-dark-index-divergence</code></td></tr><tr><td>VT-11-6</td><td><code>TestRegistryModeGates</code>, <code>TestNewRefusesInventedRegisterRevision</code>, corpus <code>rep-pos-registry-admit</code>; dark <code>rep-dark-registry-*</code>, <code>rep-doc-stale-revision</code></td></tr><tr><td>VT-11-7</td><td><code>TestCrossProviderEstateEquivalence</code>; every corpus scenario × 3 providers</td></tr><tr><td>VT-11-8</td><td>Structural inspection of <code>internal/repository</code> (operational-record emission surface); AUP-5/INV-11-10 posture</td></tr><tr><td>VT-11-9</td><td>AUP-7 structural posture; restart-chain discharge record (D-5, AD-11-3-R1); <code>internal/restart</code> suite</td></tr><tr><td>VT-11-10</td><td>AUP-3/AUP-6/CB-6 posture; dark corpus (no bypass/no governance-equivalent records)</td></tr><tr><td>VT-11-11</td><td>Pre-existing certification-corpus re-execution (<code>certify</code>, <code>tests</code>, <code>internal/store/*</code>)</td></tr><tr><td>VT-11-12</td><td>REGENERATION GATE; RM-12/RM-6 structural posture; <code>rep-dark-index-divergence</code></td></tr></tbody></table><p class="md-heading md-h2">4. Restrictions Observed</p><p>No implementation change; no specification change; no amendment of</p><p>accepted review findings; no certification, validation or milestone</p><p>claim. Generated artefacts (<code>internal/contract/gen/*</code>,</p><p><code>tests/fixtures/generated/*</code>) never hand-edited. Restart chain not</p><p>re-executed (no Store-semantics change since discharge — RC-11-1</p><p>re-trigger condition unmet); discharge evidence consumed by reference.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F:11:4 — D-1: Verification Execution Plan</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: ECOS-F:11:4 — Repository Capability Verification, executed</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; under **AUTHORITY-ECOS-F-11-4-COMMISSION-01** (EFFECTUAL UPON ISSUE).</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Programme: ECOS (ECOS-ecosystem-expansion) · Tranche: ECOS-F:11 —</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Advanced Repository Capabilities · Executed 2026-12-01.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Verification-only. No implementation, specification, certification,</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; validation or milestone-determination authority exercised (act §8).</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; Environment: lattice commit `56e0536`, tree clean, Register</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; Revision 14.</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ## 1. Mandate</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> Discharge VT-11-1..VT-11-12 and VO-11-1..VO-11-10 against the</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> realised F:11 repository-capability estate accepted at</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> AUTHORITY-ECOS-F-11-3-REVIEW-01 (AD-11-3-R8/R10), per the ratified</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> verification-obligations estate (ECOS-F-11-2-d5, AD-11-2-R6). Authority</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> is limited to verification (AD-11-4-2/AD-11-4-3). Implemented ≠</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> Validated remains binding: this work unit never converts Implemented</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> into Validated.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ## 2. Execution Order</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 1. **Gate suite** (repository-truth precondition): `go build ./...`,</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>    `go vet ./...`, uncached `go test ./... -count=1`,</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>    `registergen -verify` (REGENERATION GATE), `behaviourgen -verify`</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>    (BEHAVIOURAL CORPUS GATE), `certify`. Repository truth first: no</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a>    verification disposition is issued unless the gate suite passes on</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a>    a clean tree.</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 2. **Golden evidence (EV-11-B)**: repository-layer test inventory and</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>    corpus execution across filesystem, sqlite and postgres.</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 3. **Dark evidence (EV-11-X)**: full dark-corpus execution; fail-closed</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>    outcome, ET typing and provider-uniformity checks.</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> 4. **Integration evidence (EV-11-I)**: cross-provider estate</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>    equivalence; full-chain corpus scenarios; restart-chain discharge by</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>    recorded reference (AD-11-3-R1).</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> 5. **Operational evidence (EV-11-O)**: gate lineage (REGENERATION,</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    corpus, certification); non-assessment structural posture.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 6. **Disposition**: VT/VO determinations at verification grade;</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    findings recorded; readiness summary assembled.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ## 3. Target-to-Evidence Mapping</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> | Target | Primary evidence source |</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> |---|---|</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> | VT-11-1 | `TestUpdateSupersessionChain`, corpus `rep-pos-update-*`, `rep-doc-asrt-rep-succ-*`; dark `rep-dark-update-*`, `rep-dark-lens-update` |</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | VT-11-2 | `TestRetireTombstoneModel`, corpus `rep-pos-retire-*`, `rep-doc-asrt-rep-tomb-*`; dark `rep-dark-retire-*` |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | VT-11-3 | `TestGeneralEnumeration`, corpus `rep-pos-enumerate-*` |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | VT-11-4 | `TestPagination`, `TestPaginationScopeRefusals`, corpus `rep-pos-page-walk`; dark `rep-dark-page-*` |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | VT-11-5 | `TestRepositoryIndex`, corpus `rep-pos-index-consume`, `rep-dark-index-divergence` |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | VT-11-6 | `TestRegistryModeGates`, `TestNewRefusesInventedRegisterRevision`, corpus `rep-pos-registry-admit`; dark `rep-dark-registry-*`, `rep-doc-stale-revision` |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | VT-11-7 | `TestCrossProviderEstateEquivalence`; every corpus scenario × 3 providers |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | VT-11-8 | Structural inspection of `internal/repository` (operational-record emission surface); AUP-5/INV-11-10 posture |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | VT-11-9 | AUP-7 structural posture; restart-chain discharge record (D-5, AD-11-3-R1); `internal/restart` suite |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | VT-11-10 | AUP-3/AUP-6/CB-6 posture; dark corpus (no bypass/no governance-equivalent records) |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | VT-11-11 | Pre-existing certification-corpus re-execution (`certify`, `tests`, `internal/store/*`) |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | VT-11-12 | REGENERATION GATE; RM-12/RM-6 structural posture; `rep-dark-index-divergence` |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> ## 4. Restrictions Observed</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> No implementation change; no specification change; no amendment of</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> accepted review findings; no certification, validation or milestone</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> claim. Generated artefacts (`internal/contract/gen/*`,</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> `tests/fixtures/generated/*`) never hand-edited. Restart chain not</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> re-executed (no Store-semantics change since discharge — RC-11-1</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> re-trigger condition unmet); discharge evidence consumed by reference.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-a24e9e146e17a6a51296.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-11-Advanced-Repository-Capabilities/ECOS-F-11-4-d1-verification-execution-plan.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-a24e9e146e17a6a51296&quot;,
+  &quot;title&quot;: &quot;ECOS-F-11-4-d1-verification-execution-plan.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-a24e9e146e17a6a51296&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a24e9e146e17a6a51296&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a24e9e146e17a6a51296&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

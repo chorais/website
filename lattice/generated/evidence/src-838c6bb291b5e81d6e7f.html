@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. ECOS-F-14-4-d8-knowledge-evolution-demonstration.md — Draft.">
+<title>ECOS-F-14-4-d8-knowledge-evolution-demonstration.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-838c6bb291b5e81d6e7f","title":"ECOS-F-14-4-d8-knowledge-evolution-demonstration.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-838c6bb291b5e81d6e7f"],"source_passages":[{"source_id":"src-838c6bb291b5e81d6e7f","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-838c6bb291b5e81d6e7f","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>ECOS-F-14-4-d8-knowledge-evolution-demonstration.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>a59dd1acf0c75804bda5265e68cdfd2912daae8afadc9fa1ea41b71ffeb2b38f</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">ECOS-F-14-4-d8 — Knowledge Evolution Demonstration (F14-D4-D8)</p><blockquote><p>Work unit: <strong>ECOS-F:14:4</strong>. Deliverable F14-D4-D8.</p><p>Status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-4-REVIEW-01.</p><p>Evidence: SM-14-D-5 transcript in <code>ECOS-F-14-4-scenarios.log</code>; corpus</p><p>posture in <code>internal/evolution/doc.go</code>, <code>cmd/lattice/lifecycle.go</code>.</p></blockquote><p class="md-heading md-h2">1. What is demonstrated (executable, positive)</p><p><strong>Assertion-class knowledge evolution is fully operational:</strong></p><ol class="md-list"><li><code>assertion create d5-claim -statement &quot;Version 1: …&quot;</code> → CREATED</li></ol><p>   <code>FA-ASSERTION/d5-claim</code>.</p><ol class="md-list"><li><code>assertion update d5-claim -statement &quot;Version 2: …&quot;</code> → <strong>SUPERSEDED</strong></li></ol><p>   <code>FA-ASSERTION/d5-claim-2</code> — &quot;successor of the chain tip; predecessor</p><p>   history retained, UPS-2&quot;.</p><ol class="md-list"><li><code>assertion show d5-claim</code> → chain located, tip <code>FA-ASSERTION/d5-claim-2</code>,</li></ol><p>   document carries <code>Supersedes: [FA-ASSERTION/d5-claim]</code> — lineage is</p><p>   first-class record content, not out-of-band.</p><ol class="md-list"><li><code>registry query -class FA-ASSERTION -id d5-claim</code> → <code>state: ACTIVE</code>,</li></ol><p>   <code>tip: FA-ASSERTION/d5-claim-2</code> — the registry is the authoritative tip</p><p>   authority.</p><ol class="md-list"><li>Discovery after evolution (<code>d5-after-evolution</code>): 7 enumerated, 6 governed</li></ol><p>   (one engram denial), both chain identities appear as candidates, and</p><p>   reference-resolution hands <strong>both</strong> addresses to the same tip</p><p>   (<code>assertion://d5-claim -&gt; FA-ASSERTION/d5-claim-2</code>). Monotonic narrowing</p><p>   holds; ordering digest deterministic.</p><p class="md-heading md-h2">2. What is demonstrated (executable, boundary)</p><p><strong>Evolution stops at the assertion class.</strong> The scenario executed the</p><p>attempted evolution of every other knowledge class:</p><ul class="md-list"><li><code>perspective update d2-perspective …</code> → `PERSPECTIVE: FAIL (update):</li></ul><p>  operator: class FA-PERSPECTIVE does not declare a Supersedes binding</p><p>  (UPS-9)` — exit 1.</p><ul class="md-list"><li><code>lens update d3-lens …</code> → same typed UPS-9 refusal — exit 1.</li><li><code>engram update d4-engram …</code> → same typed UPS-9 refusal — exit 1.</li></ul><p>These are doctrine-conformant typed failures (UPS-9), not defects: only</p><p>classes with a declared Supersedes binding may mutate. The consequence is</p><p>that perspectives, lenses and engrams are <strong>immutable once admitted</strong> in the</p><p>realised estate.</p><p class="md-heading md-h2">3. What is not demonstrated (honest disclosure)</p><ul class="md-list"><li><strong>No end-to-end knowledge evolution</strong>: the corpus understanding chain</li></ul><p>  (Assertion V1 → V2 → updated Perspective → updated Understanding → updated</p><p>  Engram) cannot execute because the downstream classes cannot evolve (UPS-9)</p><p>  and understanding→engram production is a placeholder (SM-14-D-4).</p><ul class="md-list"><li><strong>No re-evaluation-driven evolution</strong>: discovery does not trigger</li></ul><p>  re-evaluation; <code>re_evaluation_executed: false</code> (`internal/evolution/</p><p>  doc.go`); no re-eval sessions, degrees or cycle detection (IA-09); import</p><p>  does not trigger re-eval; FABRIC-FF-B/FF-C capability classes are declared</p><p>  but dormant.</p><ul class="md-list"><li><strong>No maturity progression</strong>: FF-MATURITY-CANDIDATE/FF-DISSONANCE-* classes</li></ul><p>  exist in the register and are fidelity-checked (FID-1 rows), but no</p><p>  stimulus/maturity machinery advances engram state (TA-01-deferred).</p><p class="md-heading md-h2">4. Verdict</p><p>Knowledge evolution is <strong>real but narrow</strong>: successor-chain mutation for</p><p>Supersedes-bound classes (assertions) with registry-authoritative tips and</p><p>lineage-carrying documents; typed, fail-closed refusal everywhere else; and</p><p>no stimulus/re-evaluation loop. The gap between &quot;record evolution&quot; and</p><p>&quot;knowledge evolution&quot; is precisely the understanding/maturity/evolution layer</p><p>recorded across F14-D4-D1/D2/D4.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # ECOS-F-14-4-d8 — Knowledge Evolution Demonstration (F14-D4-D8)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Work unit: **ECOS-F:14:4**. Deliverable F14-D4-D8.</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Status: REVIEW-READY — INEFFECTIVE UNTIL AUTHORITY-ECOS-F-14-4-REVIEW-01.</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Evidence: SM-14-D-5 transcript in `ECOS-F-14-4-scenarios.log`; corpus</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; posture in `internal/evolution/doc.go`, `cmd/lattice/lifecycle.go`.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ## 1. What is demonstrated (executable, positive)</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> **Assertion-class knowledge evolution is fully operational:**</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> 1. `assertion create d5-claim -statement &quot;Version 1: …&quot;` → CREATED</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a>    `FA-ASSERTION/d5-claim`.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> 2. `assertion update d5-claim -statement &quot;Version 2: …&quot;` → **SUPERSEDED**</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>    `FA-ASSERTION/d5-claim-2` — &quot;successor of the chain tip; predecessor</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>    history retained, UPS-2&quot;.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> 3. `assertion show d5-claim` → chain located, tip `FA-ASSERTION/d5-claim-2`,</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>    document carries `Supersedes: [FA-ASSERTION/d5-claim]` — lineage is</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>    first-class record content, not out-of-band.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 4. `registry query -class FA-ASSERTION -id d5-claim` → `state: ACTIVE`,</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>    `tip: FA-ASSERTION/d5-claim-2` — the registry is the authoritative tip</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>    authority.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> 5. Discovery after evolution (`d5-after-evolution`): 7 enumerated, 6 governed</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>    (one engram denial), both chain identities appear as candidates, and</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>    reference-resolution hands **both** addresses to the same tip</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a>    (`assertion://d5-claim -&gt; FA-ASSERTION/d5-claim-2`). Monotonic narrowing</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a>    holds; ordering digest deterministic.</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> ## 2. What is demonstrated (executable, boundary)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> **Evolution stops at the assertion class.** The scenario executed the</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> attempted evolution of every other knowledge class:</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> - `perspective update d2-perspective …` → `PERSPECTIVE: FAIL (update):</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>   operator: class FA-PERSPECTIVE does not declare a Supersedes binding</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>   (UPS-9)` — exit 1.</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> - `lens update d3-lens …` → same typed UPS-9 refusal — exit 1.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> - `engram update d4-engram …` → same typed UPS-9 refusal — exit 1.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> These are doctrine-conformant typed failures (UPS-9), not defects: only</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> classes with a declared Supersedes binding may mutate. The consequence is</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> that perspectives, lenses and engrams are **immutable once admitted** in the</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> realised estate.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ## 3. What is not demonstrated (honest disclosure)</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> - **No end-to-end knowledge evolution**: the corpus understanding chain</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   (Assertion V1 → V2 → updated Perspective → updated Understanding → updated</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   Engram) cannot execute because the downstream classes cannot evolve (UPS-9)</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>   and understanding→engram production is a placeholder (SM-14-D-4).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> - **No re-evaluation-driven evolution**: discovery does not trigger</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>   re-evaluation; `re_evaluation_executed: false` (`internal/evolution/</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>   doc.go`); no re-eval sessions, degrees or cycle detection (IA-09); import</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>   does not trigger re-eval; FABRIC-FF-B/FF-C capability classes are declared</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>   but dormant.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - **No maturity progression**: FF-MATURITY-CANDIDATE/FF-DISSONANCE-* classes</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   exist in the register and are fidelity-checked (FID-1 rows), but no</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   stimulus/maturity machinery advances engram state (TA-01-deferred).</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ## 4. Verdict</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> Knowledge evolution is **real but narrow**: successor-chain mutation for</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> Supersedes-bound classes (assertions) with registry-authoritative tips and</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> lineage-carrying documents; typed, fail-closed refusal everywhere else; and</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> no stimulus/re-evaluation loop. The gap between &quot;record evolution&quot; and</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> &quot;knowledge evolution&quot; is precisely the understanding/maturity/evolution layer</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> recorded across F14-D4-D1/D2/D4.</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-838c6bb291b5e81d6e7f.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-14-Lattice-1-0-Implementation-Realisation/ECOS-F-14-4-d8-knowledge-evolution-demonstration.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-838c6bb291b5e81d6e7f&quot;,
+  &quot;title&quot;: &quot;ECOS-F-14-4-d8-knowledge-evolution-demonstration.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-838c6bb291b5e81d6e7f&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-838c6bb291b5e81d6e7f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-838c6bb291b5e81d6e7f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
+  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

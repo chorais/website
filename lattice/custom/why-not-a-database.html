@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why Lattice is not a database: the DIKW pyramid, why a single source of truth does not always fit knowledge, and how Lattice uses databases for storage without becoming one.">
+<title>Why Lattice is not a database · Lattice concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"></a>
+      <a class="brand flex-justify" href="../index.html"><small>A living cognitive fabric</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="example-scenarios.html">Examples</a></li>
+      <li><a href="lrv-walkthroughs.html">Walkthroughs</a></li>
+      <li><a href="capability-map.html">Capability map</a></li>
+      <li><a href="../generated/index.html">Full documentation</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <svg class="hero-fabric" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g stroke="#55D8FF" stroke-width="1" opacity="0.22">
+        <line x1="930" y1="90" x2="1100" y2="150"/>
+        <line x1="1100" y1="150" x2="1250" y2="90"/>
+        <line x1="1100" y1="150" x2="1150" y2="240"/>
+      </g>
+      <g stroke="#FF8A65" stroke-width="1" opacity="0.3">
+        <line x1="1150" y1="240" x2="1250" y2="90"/>
+        <line x1="930" y1="90" x2="1150" y2="240"/>
+      </g>
+      <circle cx="1090" cy="155" r="120" fill="#FF8A65" opacity="0.05"/>
+      <circle class="node" cx="930" cy="90" r="6" fill="#55D8FF"/>
+      <circle class="node node--slow" cx="1100" cy="150" r="7" fill="#FF8A65"/>
+      <circle class="node node--fast" cx="1250" cy="90" r="5" fill="#55D8FF"/>
+      <circle class="node" cx="1150" cy="240" r="6" fill="#F5C85A"/>
+    </svg>
+    <div class="hero-inner hero-content">
+      <p class="hero-kicker">Concepts and decisions · 2 of 5</p>
+      <h1>Why Lattice is not a database</h1>
+      <p class="sub">A database stores facts. Lattice holds understanding, including the parts that disagree with themselves. The difference is older than either of them.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p>The second most common guess about Lattice is that it is a database with ambitions. It is a fair guess: Lattice stores things, and databases store things. But the resemblance stops at the storage, and seeing why takes a short walk up one of the oldest models in information thinking: the pyramid of data, information, knowledge and wisdom.</p>
+
+      <h2>The pyramid, and its most useful lesson</h2>
+      <p>The model is usually drawn as a pyramid with four layers. At the bottom sits <strong>data</strong>: raw symbols and readings, of no use until somebody gives them context. Above it sits <strong>information</strong>: data endowed with meaning, the "know-what" that can inform a decision. Above that sits <strong>knowledge</strong>: information that has been processed, applied and earned, mixed with experience and judgement, the "know-how" of someone who has actually done the thing. At the top sits <strong>wisdom</strong>: evaluated understanding, the "know-why" that knows which of the things you could do are worth doing.</p>
+      <p>The pyramid is decades old, and it has taken plenty of criticism, some of which turns out to be the most useful part. Two points matter here. First, one of the model's own sharpest commentators observed that the moment knowledge is written down in explicit form, it turns back into information: the knowing has left the page, and only the record remains. Second, people have long noted that the bottom two layers are the parts computers hold comfortably, while the top two are human work that no schema has ever really captured.</p>
+      <p>Lattice is built on exactly that boundary. It does not pretend that knowledge reduces to data. It holds the upper layers of the pyramid as <em>records</em>: assertions that say where they came from, confidence that says how strongly they are believed, perspectives that can disagree, and governance decisions that say what earned its place. The records are stored like data, but what they record is not data. That distinction is the whole design.</p>
+
+      <h2>Why the single source of truth does not always work</h2>
+      <p>Databases made a promise that defined an industry: the single source of truth. One row per entity, one value per cell, one current answer per question. For a stock ledger or a booking system, that promise is exactly right. Two values for one stock level means something has gone wrong, and the database's job is to make sure only one survives.</p>
+      <p>For knowledge, the same shape is the wrong shape. Real understanding often honestly disagrees with itself, and the disagreement is information, not error. In the <a href="sun-scenario.html">Sun scenario</a>, six perspectives answered the same question and their answers survived side by side, unreconciled, because the evidence genuinely split and pretending otherwise would have been a lie. In the <a href="philosophy-questions.html">philosophy work</a>, five competing truth models were kept standing at once, each with its own account of what makes a claim true. A one-value-per-cell world has nowhere to put any of that: it must either erase the disagreement or hide it outside the schema, and both choices throw away exactly what made the knowledge worth keeping.</p>
+      <p>This is why <a href="conflict-and-dissonance.html">disagreement in Lattice is a first-class state</a> rather than a condition to be resolved by overwrite. The fabric keeps every account, records the tension between them, and lets a human decision, not a storage constraint, settle what is promoted.</p>
+
+      <h2>But it can use one for storage</h2>
+      <p>Here is the twist that makes the confusion forgivable: Lattice does use databases. What it refuses to do is be one. Because the fabric stores its records as documents and never asks storage to interpret them, any storage technology that can keep documents safe and return them unchanged will do. The <a href="storage-providers.html">storage seam</a> is deliberately tiny: persist, retrieve byte for byte identical, confirm existence, declare capabilities. Behind that seam sit three validated providers today, two of them databases.</p>
+      <p>So the honest description of the relationship is a division of labour. The database holds the fabric's records; the fabric holds the understanding. The database is a superb place to keep the records of knowledge, and a poor place to be the knowledge. Lattice is not a source of truth in the database industry's sense; it is a place of record, where every account of the truth is kept, with its evidence, its confidence, and its disagreement intact, and where what counts as truth is decided by governance rather than by a schema.</p>
+
+      <div class="signal-note">
+        <p><strong>One habit worth remembering:</strong> a database answers with the one value it holds; Lattice answers with everything that is honestly known, including the parts that disagree, and keeps all of it.</p>
+      </div>
+
+      <nav class="pager" aria-label="Concepts order">
+        <a href="why-not-an-llm.html">Previous: why Lattice is not an LLM</a>
+        <a class="next" href="storage-providers.html">Next: why different storage providers</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lattice · human-written guides for end users. For the full reference, see the <a href="../generated/index.html">generated documentation</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>
