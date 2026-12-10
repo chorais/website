@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chord examples: complete runnable programs — a research pipeline scena, a persona with overrides, an assembly, and the scena pattern library.">
+<title>Examples · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="examples.html" aria-current="page">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">The finished pages</p>
+      <h1>Examples</h1>
+      <p class="sub">Complete Chord programs from the repository record — <strong>parsed, lowered, canonicalised and executed by the frozen pipeline</strong>, using no constructs beyond the language contract.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>A research pipeline</h2>
+      <p>Three stages, three personas, one transition web — the grammar's example file in full:</p>
+      <div class="chord-block">
+        <span class="chord-label"><span class="chord-file">ResearchPipeline.chord</span> · <em>tree-sitter-chord example</em></span>
+        <pre><code><span class="tk-kw">scena</span> &gt; ResearchPipeline@1.0.0 {
+  entry_stage: <span class="tk-str">"Gather"</span>
+  description: <span class="tk-str">"Research, debate, then synthesise"</span>
+
+  <span class="tk-kw">stage</span> Gather @policy(strict) &gt; parallel timeout 30s continue {
+    <span class="tk-kw">invocation</span> SearchDocs -&gt; provider.local
+    <span class="tk-kw">persona</span> Researcher (topic: <span class="tk-str">"agents"</span>, depth: 3)
+    <span class="tk-kw">transition goto</span> Debate
+  }
+
+  <span class="tk-kw">stage</span> Debate &gt; barrier consensus {
+    <span class="tk-kw">persona</span> Skeptic
+    <span class="tk-kw">persona</span> Advocate
+    <span class="tk-kw">transition on_error</span> HumanReview
+  }
+
+  <span class="tk-kw">stage</span> HumanReview &gt; deterministic {
+    <span class="tk-kw">persona</span> Supervisor
+  }
+}
+
+<span class="tk-kw">persona</span> &gt; Researcher@1.0 {
+  description: <span class="tk-str">"Gathers and cites sources"</span>
+  <span class="tk-kw">uses</span> {
+    cognition Base@1.0
+  }
+  <span class="tk-kw">overrides</span> {
+    <span class="tk-kw">override</span> Base@1.0 {
+      config { governance { max_stages 30 } }
+    }
+  }
+}
+
+<span class="tk-kw">assembly</span> Flow@1.0 {
+  <span class="tk-kw">inputs</span> { topic: string }
+  <span class="tk-kw">nodes</span> {
+    node gather using researcher {
+      <span class="tk-kw">args</span> { query: <span class="tk-str">"{{<span class="tk-ref">inputs.topic</span>}}"</span> }
+      <span class="tk-kw">emits</span> { <span class="tk-ref">event.research_done</span> { status: <span class="tk-str">"ok"</span> } }
+    }
+  }
+  <span class="tk-kw">graph</span> {
+    gather -&gt; debate
+  }
+  script: &lt;&lt;EOF
+echo "hello world"
+EOF
+}</code></pre>
+      </div>
+      <p>Note the namespaces at work: stage names and the run chorus are strict; the dotted paths <code><span class="tk-ref">inputs.topic</span></code> and <code><span class="tk-ref">event.research_done</span></code> are references — exactly the policy the <a href="language.html">language page</a> records.</p>
+
+      <h2>The pattern library</h2>
+      <p>The chorais repository maintains a scena pattern library of versioned, deterministic templates. Two of its error-handling and tool-use patterns:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><span class="chord-file">provider-invocation.scena.chord</span> · <em>tool use</em></span>
+        <pre><code><span class="tk-kw">profile</span> chorais@1.0 {
+  posture: <span class="tk-str">"chorais@1.0.0"</span>
+  compatibility: { postures [<span class="tk-str">"chorais@1.0.0"</span>] }
+}
+
+<span class="tk-kw">scena</span> &gt; provider_invocation@1.0.0 {
+  entry_stage: Start
+  <span class="tk-kw">stage</span> Start {
+    <span class="tk-kw">tool</span> StepTwo(provider_id: <span class="tk-str">"intrinsic.local"</span>)
+    <span class="tk-kw">goto</span> Complete
+  }
+  <span class="tk-kw">stage</span> Complete {}
+
+  <span class="tk-kw">run</span> {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+<span class="tk-kw">chorus</span> &gt; PatternChorus@1.0.0 {}</code></pre>
+      </div>
+
+      <p>Patterns held in the library include:</p>
+      <ul>
+        <li><strong>Error handling</strong> — try-catch, compensating action, fallback</li>
+        <li><strong>Tool use</strong> — provider invocation, capability invocation, hybrid tool use</li>
+        <li><strong>Multi-agent</strong> — agent delegation, arbitration, agent-to-agent</li>
+        <li><strong>Planning</strong> — iterative refinement, persona-separated planning, plan-execute</li>
+      </ul>
+      <p class="repo-ref" title="Repository source — requires the chorais repository checkout">ecosystem/scena-pattern-library/ … requires the chorais repository checkout</p>
+
+      <h2>The example gallery</h2>
+      <p>Beyond the pattern library, the versioned example gallery (X.10.7) demonstrates the frozen lowering/runtime pipeline alongside the additive ecosystem workflows. Each gallery example carries deterministic ordering metadata and a stable source path:</p>
+      <ul>
+        <li>Language basic syntax</li>
+        <li>Language governance transitions</li>
+        <li>Provider selection workflow</li>
+        <li>Persona compatibility workflow</li>
+        <li>Scena template two-stage</li>
+        <li>Scena macro strict guard</li>
+        <li>CLI workflow</li>
+        <li>LSP workflow</li>
+      </ul>
+      <p class="repo-ref" title="Repository source — requires the chorais repository checkout">ensemble/examples/index.json + per-example example.json … requires the chorais repository checkout</p>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> the research-pipeline file is the tree-sitter-chord repository's <code>example-file</code>; pattern templates and gallery listings derive from the chorais repository (<code>ecosystem/scena-pattern-library/</code>, <code>docs/spec/chord/chord-example-gallery.md</code>). Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="editor.html">In the editor</a>
+        <a class="next" href="index.html">Chord</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

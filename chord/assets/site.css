@@ -1,0 +1,215 @@
+/* Chord site theme — CHORD-THEME-01, Brand System v1.0 (the manuscript:
+   three perspectives, one chord, on warm ivory).
+   One site family with Lattice and Chorais: shared skeleton, distinct ground. */
+
+:root {
+  color-scheme: light;
+  --paper: #F7F3EB;                /* Warm Ivory — the manuscript ground */
+  --card: #FFFDF8;                 /* the raised sheet */
+  --ink: #1D2430;                  /* Deep Ink */
+  --text-2: rgba(29, 36, 48, 0.62); /* secondary text */
+  --line: rgba(29, 36, 48, 0.14);
+  --burgundy: #7B3253;             /* Perspective — primary links, key navigation */
+  --violet: #6D5A8D;               /* Interpretation — secondary, highlights */
+  --sage: #7F9277;                 /* Context — supporting UI, status */
+  --sage-deep: #55684E;            /* sage darkened for small text */
+  --gold: #C29A58;                 /* synthesis, connection — never dominance */
+  --gold-deep: #8A6828;            /* gold darkened for small text */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h2, h3, h4 { font-family: "Space Grotesk", sans-serif; line-height: 1.2; }
+/* Fraunces carries the hero/H1 and the brand wordmark — the engraved-score note;
+   Grotesk keeps the family voice on secondary headings */
+h1 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
+h2 { font-size: 1.45rem; margin: 2.2rem 0 0.8rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; }
+a { color: var(--burgundy); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--card); color: var(--ink);
+  padding: 0.6rem 1rem; border-radius: 8px; z-index: 10;
+  border: 1px solid var(--line);
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Chrome */
+
+.site-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  max-width: 1080px; margin: 0 auto; padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 0.65rem;
+  text-decoration: none; color: var(--ink);
+}
+/* Primary lockup: the canonical A1 symbol mark beside the Fraunces wordmark */
+.brand-logo { height: 26px; width: auto; display: block; }
+.brand-word {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600; font-size: 1.3rem; letter-spacing: 0.01em;
+}
+.brand small { color: var(--text-2); font-family: "Inter", sans-serif; font-weight: 400; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
+.site-nav a { text-decoration: none; color: var(--text-2); font-size: 0.92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--burgundy); }
+.site-nav a[aria-current="page"] { color: var(--gold-deep); }
+
+/* Hero */
+
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero--slim .hero-inner { padding: 3.6rem 1.5rem 3.2rem; }
+.hero-fabric {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  opacity:0.6;
+}
+.hero-inner {
+  position: relative; max-width: 1080px; margin: 0 auto;
+  padding: 4.5rem 1.5rem 4rem;
+}
+.hero-kicker {
+  color: var(--burgundy); font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.6rem;
+}
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 1rem; }
+.hero .sub { max-width: 46rem; color: var(--text-2); font-size: 1.05rem; margin: 0; }
+.hero .sub strong { color: var(--ink); font-weight: 500; }
+
+/* Content */
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+.wrap--narrow { max-width: 860px; padding-bottom: 3rem; }
+.prose { padding-top: 0.5rem; }
+.prose p { margin: 0.9rem 0; }
+.prose ul, .prose ol { margin: 0.9rem 0; padding-left: 1.4rem; }
+.prose li { margin: 0.35rem 0; }
+.prose strong { font-weight: 600; }
+
+.crumb { margin: 1.4rem 0 0; font-size: 0.88rem; }
+.crumb a { text-decoration: none; font-weight: 500; }
+
+.signal-note {
+  margin: 2rem 0 0; padding: 0.85rem 1.1rem;
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--violet);
+  border-radius: 10px; font-size: 0.88rem; color: var(--text-2);
+}
+.signal-note p { margin: 0; }
+.signal-note strong { color: var(--ink); }
+
+/* Code — the leading content type */
+
+code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.86em;
+  background: rgba(123, 50, 83, 0.06);
+  border-radius: 5px; padding: 0.1em 0.35em;
+}
+.prose pre {
+  margin: 0;
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+}
+.prose pre code { background: none; padding: 0; font-size: 0.84rem; line-height: 1.6; }
+
+.chord-block {
+  margin: 1.2rem 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--burgundy);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.chord-block .chord-label {
+  display: block;
+  padding: 0.45rem 1.3rem;
+  border-bottom: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-2);
+}
+.chord-block .chord-label em { color: var(--burgundy); font-style: normal; }
+.chord-block .chord-file { color: var(--gold-deep); }
+
+/* Minimal hand-set highlighting inside example blocks */
+.tk-kw { color: var(--burgundy); font-weight: 600; }
+.tk-str { color: var(--violet); }
+.tk-cmt { color: var(--text-2); font-style: italic; }
+.tk-ref { color: var(--sage-deep); }
+
+/* Declaration tiles (homepage) */
+
+.decl-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem;
+  margin: 1.2rem 0;
+}
+@media (max-width: 700px) { .decl-grid { grid-template-columns: 1fr; } }
+.decl {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+}
+.decl code { font-size: 0.82rem; }
+.decl p { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--text-2); }
+
+/* Pipeline */
+
+.pipeline {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+  margin: 1.2rem 0; padding: 1rem 1.1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  font-family: "JetBrains Mono", monospace; font-size: 0.82rem;
+}
+.pipeline span { padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(123,50,83,0.06); white-space: nowrap; }
+.pipeline i { color: var(--text-2); font-style: normal; }
+
+/* Tables */
+
+.prose table {
+  width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.92rem;
+}
+.prose th, .prose td {
+  text-align: left; padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.prose th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-2); }
+.prose td code { font-size: 0.8rem; }
+
+/* Repo references */
+
+.repo-ref {
+  font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+  color: var(--text-2); background: rgba(29,36,48,0.05);
+  border-radius: 5px; padding: 0.1em 0.35em;
+}
+
+/* Pager */
+
+.pager {
+  display: flex; justify-content: space-between; gap: 1rem;
+  margin: 2.2rem 0 0; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.pager a { text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.pager a.prev::before { content: "← "; color: var(--text-2); }
+.pager a.next::after { content: " →"; color: var(--text-2); }
+
+/* Footer */
+
+.site-foot { border-top: 1px solid var(--line); margin-top: 2rem; }
+.site-foot .wrap { padding-top: 1.4rem; padding-bottom: 1.8rem; }
+.site-foot p { color: var(--text-2); font-size: 0.88rem; margin: 0 0 0.4rem; }
+.site-foot a { color: var(--text-2); }

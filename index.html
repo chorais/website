@@ -19,7 +19,7 @@
     --line: rgba(248, 248, 242, 0.10);
     --chorais: #00E5D7;
     --lattice: #55D8FF;
-    --chord: #92A8BD;
+    --chord: #C29A58; /* CHORD-THEME-01 v1.0: Antique Gold — Chord's voice on dark family surfaces */
   }
   * { box-sizing: border-box; }
   body {
@@ -86,13 +86,22 @@
   }
   .card--chorais::before { background: linear-gradient(90deg, #00E5D7, #FFB347, #A855F7, #3B82F6, #F8F8F2); }
   .card--lattice::before { background: linear-gradient(90deg, #061326, #55D8FF, #8B7DFF, #F5C85A); }
-  .card--chord::before { background: linear-gradient(90deg, #1C2430, #3A4656, #1C2430); }
+  .card--chord::before { background: linear-gradient(90deg, #7B3253, #6D5A8D, #7F9277, #C29A58); }
 
   .card-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
   .card-icon {
     width: 52px; height: 52px; border-radius: 12px;
     border: 1px solid var(--line); background: var(--stage);
     object-fit: cover;
+  }
+  /* Chord's canonical mark is a wide strand composition: it sits whole on
+     a Warm Ivory tile - the family's only light surface - rather than
+     being cropped to a square */
+  .card--chord .card-icon {
+    width: 76px;
+    background: #F7F3EB;
+    object-fit: contain;
+    padding: 0.2rem 0.35rem;
   }
   .card h2 { font-size: 1.3rem; margin: 0; }
   .card .role {
@@ -205,21 +214,24 @@
 
       <article class="card card--chord">
         <div class="card-head">
-          <img class="card-icon" src="chord/assets/icon.png" alt="Chord app icon">
+          <img class="card-icon" src="chord/assets/chord-logo.PNG" alt="Chord mark - three strands crossed by a gold chord">
           <div>
             <h2>Chord</h2>
             <p class="role">The language</p>
           </div>
         </div>
-        <span class="status-pill">In preparation</span>
-        <p class="desc">The description language for Chorais orchestration, with a tree-sitter grammar packaged as a Zed editor extension. <strong>Its reading room has not yet been generated.</strong></p>
-        <div class="swatches" aria-label="Chord palette: not yet drawn up">
-          <span class="swatch swatch--unlit" title="Palette not yet drawn up"></span>
-          <span class="swatch swatch--unlit" title="Palette not yet drawn up"></span>
-          <span class="swatch swatch--unlit" title="Palette not yet drawn up"></span>
+        <p class="desc">The description language for Chorais orchestration: personas, choruses, scena and governance written down, compiled and validated. Its score is written <strong>before the performance</strong> — on paper, the family's only light surface.</p>
+        <div class="swatches" aria-label="Chord palette (CHORD-THEME-01 Brand System v1.0, manuscript)">
+          <span class="swatch" style="background:#F7F3EB" title="Warm Ivory"></span>
+          <span class="swatch" style="background:#7B3253" title="Burgundy — Perspective"></span>
+          <span class="swatch" style="background:#6D5A8D" title="Violet — Interpretation"></span>
+          <span class="swatch" style="background:#7F9277" title="Sage — Context"></span>
+          <span class="swatch" style="background:#C29A58" title="Antique Gold — synthesis, connection"></span>
         </div>
         <nav class="card-links" aria-label="Chord links">
-          <a class="primary" href="https://github.com/chorais/tree-sitter-chord">Source on GitHub →</a>
+          <a class="primary" href="chord/index.html">Enter Chord →</a>
+          <a class="secondary" href="chord/examples.html">Examples</a>
+          <a class="secondary" href="https://github.com/chorais/tree-sitter-chord">Grammar source</a>
         </nav>
       </article>
 

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chord is the description language of the Chorais family — the configuration and orchestration language in which personas, choruses, scena and governance are written down.">
+<title>Chord · The description language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">The description language</p>
+      <h1>Chord</h1>
+      <p class="sub">The configuration and orchestration language used by <a href="../chorais/index.html">Chorais</a>. Personas, choruses, scena and governance are written in Chord — then parsed, validated and performed by the platform. <strong>The score is written before the performance.</strong></p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="../index.html">← The family</a></p>
+
+      <h2>What is written in Chord</h2>
+      <p>Every performing part of a Chorais host is declared in Chord. A Chord file is a flat set of top-level declarations; each names and versions itself, and the platform compiles them together before anything executes.</p>
+
+      <div class="decl-grid">
+        <div class="decl"><code>persona &gt; cognition Name@Version</code><p>A cognitive voice, and its configuration (<code>persona &gt; config</code>).</p></div>
+        <div class="decl"><code>cluster &gt; cognition Name@Version</code><p>The cluster-scoped forms of the same declarations (<code>cluster &gt; config</code>).</p></div>
+        <div class="decl"><code>chorus &gt; Name@Version</code><p>System-level orchestration.</p></div>
+        <div class="decl"><code>scena &gt; Name@Version</code><p>Staged execution: stages, transitions and invocations.</p></div>
+        <div class="decl"><code>assembly Name@Version</code><p>Declarative graphs of nodes, inputs and events.</p></div>
+        <div class="decl"><code>profile Name@Version</code> / <code>posture Name@Version</code><p>Governance envelopes: reusable policy and its selection.</p></div>
+        <div class="decl"><code>expansion &gt; &lt;category&gt; Name@Version</code><p>Additive ecosystem categories.</p></div>
+      </div>
+
+      <h2>From source to performance</h2>
+      <p>Everything written in Chord follows one pipeline. Nothing skips a stage:</p>
+      <div class="pipeline" role="img" aria-label="Parse, build IR, validate, build Effective IR, execute via runtime">
+        <span>parse → AST</span><i>·</i>
+        <span>build IR</span><i>·</i>
+        <span>validate IR</span><i>·</i>
+        <span>build EffectiveIR</span><i>·</i>
+        <span>execute via runtime</span>
+      </div>
+      <p>The CLI (<a href="cli.html"><code>chord run</code></a>, <code>chord test</code>) drives this same pipeline, and the diagnostics commands (<code>chord explain</code>, <code>chord inspect</code>) expose each stage's artefact without executing anything.</p>
+
+      <h2>A first look</h2>
+      <div class="chord-block">
+        <span class="chord-label"><span class="chord-file">ResearchPipeline.chord</span> · <em>scena, personas, assembly</em></span>
+        <pre><code><span class="tk-kw">scena</span> &gt; ResearchPipeline@1.0.0 {
+  entry_stage: <span class="tk-str">"Gather"</span>
+  description: <span class="tk-str">"Research, debate, then synthesise"</span>
+
+  <span class="tk-kw">stage</span> Gather @policy(strict) &gt; parallel timeout 30s continue {
+    <span class="tk-kw">invocation</span> SearchDocs -&gt; provider.local
+    <span class="tk-kw">persona</span> Researcher (topic: <span class="tk-str">"agents"</span>, depth: 3)
+    <span class="tk-kw">transition goto</span> Debate
+  }
+
+  <span class="tk-kw">stage</span> Debate &gt; barrier consensus {
+    <span class="tk-kw">persona</span> Skeptic
+    <span class="tk-kw">persona</span> Advocate
+    <span class="tk-kw">transition on_error</span> HumanReview
+  }
+}</code></pre>
+      </div>
+      <p>Stages name the flow; invocations and personas fill it; governance travels with the declarations rather than being bolted on afterwards. The <a href="examples.html">examples page</a> shows the complete file, including an assembly and a persona with overrides.</p>
+
+      <h2>Where to go next</h2>
+      <ul>
+        <li><a href="language.html">The language</a> — declarations, identifiers versus references, and the dotted-name policy.</li>
+        <li><a href="scena.html">Scena</a> — staging an execution, section by section.</li>
+        <li><a href="cli.html">The CLI</a> — running, testing and inspecting Chord files deterministically.</li>
+        <li><a href="editor.html">In the editor</a> — the tree-sitter grammar and the Zed extension.</li>
+        <li><a href="examples.html">Examples</a> — complete, runnable programs from the pattern library.</li>
+      </ul>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from the Chord documentation suite in the chorais repository (<code>docs/chord/</code>, <code>docs/spec/chord/</code>). The language contract is <strong>frozen (X.M.1)</strong>. This site is <strong>draft (PRE-RC, pending review)</strong>; no publication approval is implied.</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="next" href="language.html">Start with the language</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

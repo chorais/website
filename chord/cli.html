@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Chord CLI: one staged pipeline for run and test, deterministic output, and read-only diagnostics that expose every pipeline artefact.">
+<title>The CLI · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html" aria-current="page">CLI</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Reading the score aloud</p>
+      <h1>The Chord CLI</h1>
+      <p class="sub">One staged pipeline drives everything. <code>chord run</code> and <code>chord test</code> execute it; the diagnostics commands inspect each stage's artefact <strong>without executing anything</strong>.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>The unified pipeline</h2>
+      <p>Execution is unified: <code>run</code> and <code>test</code> pass through the same five stages, in the same order, every time:</p>
+      <div class="pipeline" role="img" aria-label="load, scena adapter, ir adapter, effective ir adapter, runtime adapter">
+        <span>load</span><i>·</i>
+        <span>scena_adapter</span><i>·</i>
+        <span>ir_adapter</span><i>·</i>
+        <span>effective_ir_adapter</span><i>·</i>
+        <span>runtime_adapter</span>
+      </div>
+
+      <h2>Running and testing</h2>
+      <div class="chord-block">
+        <span class="chord-label"><em>commands</em></span>
+        <pre><code>chord run &lt;path&gt;
+chord test &lt;path&gt;</code></pre>
+      </div>
+      <ul>
+        <li><code>chord run</code> executes the pipeline and prints <strong>minimal canonical runtime JSON</strong>.</li>
+        <li><code>chord test</code> runs the same pipeline and additionally performs <strong>replay validation</strong> and <strong>golden-file comparison</strong>.</li>
+      </ul>
+      <p>Both commands support <code>--no-color</code> for deterministic plain-text output — the CLI is built so its output can be compared and diffed, not just read.</p>
+
+      <h2>Diagnostics without execution</h2>
+      <p>The read-only diagnostics commands expose deterministic pipeline artefacts. They use the unified adapter stages (<code>load</code>, <code>scena_adapter</code>, <code>ir_adapter</code>, <code>effective_ir_adapter</code>) and never execute the runtime, replay or golden checks:</p>
+      <div class="chord-block">
+        <span class="chord-label"><em>diagnostics</em></span>
+        <pre><code>chord explain &lt;path&gt;
+chord inspect scena &lt;path&gt;
+chord inspect ir &lt;path&gt;
+chord inspect effective-ir &lt;path&gt;</code></pre>
+      </div>
+      <ul>
+        <li><code>explain</code> prints a stage-by-stage structured summary with artefact blocks.</li>
+        <li><code>inspect</code> prints a structured artefact payload with <code>target</code> and <code>artifact</code> keys.</li>
+      </ul>
+      <p>All diagnostics commands also support the global <code>--no-color</code>.</p>
+
+      <h2>Determinism as a habit</h2>
+      <p>The CLI's posture matches the language's: what a Chord file declares is compiled and validated through fixed stages, and what the CLI reports about it is stable enough to test against. <code>chord test</code> closes the loop — replay validation re-derives from recorded inputs, and golden-file comparison holds the output to a recorded standard.</p>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>docs/chord/language_overview.md</code> and the CLI specification suite (<code>docs/spec/chord/chord-cli.md</code>, <code>chord-cli-extensions.md</code>) in the chorais repository. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="scena.html">Scena</a>
+        <a class="next" href="editor.html">In the editor</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

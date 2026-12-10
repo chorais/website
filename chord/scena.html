@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Scena in Chord: staged execution with stages, transitions and invocations — the shape of the declaration, its sections, and the strict slots.">
+<title>Scena · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html" aria-current="page">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Staging the performance</p>
+      <h1>Scena</h1>
+      <p class="sub">A scena is the staged-execution declaration: stages in sequence, transitions between them, invocations and personas filling each stage. <strong>The shape of the flow is written; the runtime follows it.</strong></p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>The shape of a scena</h2>
+      <div class="chord-block">
+        <span class="chord-label"><em>declaration shape · <span class="chord-file">MyScena.chord</span></em></span>
+        <pre><code><span class="tk-kw">scena</span> &gt; MyScena@1.0.0 {
+  <span class="tk-kw">providers</span> { ... }
+
+  <span class="tk-kw">stage</span> Start {
+    <span class="tk-kw">tool</span> file_read(path: <span class="tk-str">"input.txt"</span>, provider_id: <span class="tk-str">"intrinsic.local"</span>)
+    <span class="tk-kw">goto</span> Next
+  }
+
+  <span class="tk-kw">stage</span> Next {
+    <span class="tk-kw">when</span> inputs.flag -&gt; Done
+    <span class="tk-kw">on_error</span> Done
+  }
+
+  <span class="tk-kw">stage</span> Done {}
+
+  <span class="tk-kw">run</span> {
+    chorus: MyChorus@1.0.0
+  }
+
+  <span class="tk-kw">metadata</span> {
+    example: <span class="tk-str">"demo"</span>
+  }
+}</code></pre>
+      </div>
+
+      <h2>Sections</h2>
+      <p>The grammar and spec support these sections inside a scena declaration:</p>
+      <ul>
+        <li><code>resources</code></li>
+        <li><code>providers</code></li>
+        <li><code>memory</code></li>
+        <li><code>safety</code></li>
+        <li><code>ingress</code></li>
+        <li><code>allow</code>, <code>deny</code></li>
+        <li><code>registry</code></li>
+        <li><code>run</code></li>
+        <li>stage declarations</li>
+        <li><code>uses</code></li>
+        <li><code>metadata</code></li>
+        <li><code>governance</code></li>
+        <li><code>compatibility</code></li>
+      </ul>
+
+      <h2>Transitions</h2>
+      <p>Transitions are written inside stages and take strict identifiers as their targets:</p>
+      <div class="chord-block">
+        <span class="chord-label"><em>spec · transition statements</em></span>
+        <pre><code>ScenaTransitionStmt ::= "goto" _ Identifier
+                      | "when" _ Value _ "-&gt;" _ Identifier
+                      | "on_error" _ Identifier ;</code></pre>
+      </div>
+      <p><code>goto</code> moves unconditionally; <code>when</code> branches on a value; <code>on_error</code> routes failure. Tool targets follow the same rule — <code>tool</code> and <code>memory</code> invocations take a strict identifier, optionally with arguments:</p>
+      <div class="chord-block">
+        <span class="chord-label"><em>spec · invocation statements</em></span>
+        <pre><code>ScenaInvocationStmt ::= ("tool" | "memory") _ Identifier _ [ ScenaInvocationArgs ] ;</code></pre>
+      </div>
+
+      <h2>Strict slots and path-like slots</h2>
+      <p>Scena keeps the language's two namespaces visibly separate:</p>
+      <table>
+        <thead>
+          <tr><th>Slot</th><th>Kind</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Stage names</td><td><strong>strict</strong> — <code>Identifier</code></td></tr>
+          <tr><td>Invocation target</td><td><strong>strict</strong> — <code>Identifier</code></td></tr>
+          <tr><td>Run name</td><td><strong>strict</strong> — <code>Name</code> from <code>NameWithVersion</code></td></tr>
+          <tr><td>References in value expressions</td><td>path-like — dotted <code>Reference</code></td></tr>
+          <tr><td>Some category/key surfaces</td><td>path-like — explicit reference-part chains</td></tr>
+        </tbody>
+      </table>
+      <p>The full allowed/prohibited matrix lives on the <a href="language.html">language page</a>.</p>
+
+      <h2>A governed example</h2>
+      <p>A scena can carry a profile and posture directly, as this pattern-library template does:</p>
+      <div class="chord-block">
+        <span class="chord-label"><span class="chord-file">try-catch.scena.chord</span> · <em>scena pattern library</em></span>
+        <pre><code><span class="tk-kw">profile</span> chorais@1.0 {
+  posture: <span class="tk-str">"chorais@1.0.0"</span>
+  compatibility: { postures [<span class="tk-str">"chorais@1.0.0"</span>] }
+}
+
+<span class="tk-kw">scena</span> &gt; try_catch@1.0.0 {
+  entry_stage: Start
+  <span class="tk-kw">stage</span> Start {
+    <span class="tk-kw">tool</span> StepOne(provider_id: <span class="tk-str">"intrinsic.local"</span>)
+    <span class="tk-kw">goto</span> Complete
+  }
+  <span class="tk-kw">stage</span> Complete {}
+
+  <span class="tk-kw">run</span> {
+    chorus: PatternChorus@1.0.0
+  }
+}
+
+<span class="tk-kw">chorus</span> &gt; PatternChorus@1.0.0 {}</code></pre>
+      </div>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>docs/chord/scena_syntax.md</code> and <code>docs/chord/grammar_reference.md</code> in the chorais repository; the try-catch template is from the repository's <code>ecosystem/scena-pattern-library/</code>. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="language.html">The language</a>
+        <a class="next" href="cli.html">The CLI</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

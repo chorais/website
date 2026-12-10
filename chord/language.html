@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Chord language: top-level declarations, the strict identifier namespace versus dotted references, and the dotted-name policy.">
+<title>The language · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="language.html" aria-current="page">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="editor.html">Editor</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">The language</p>
+      <h1>Declarations, names and references</h1>
+      <p class="sub">Chord files are flat sets of versioned declarations. Two naming rules govern everything written in them — and keeping the two apart is <strong>central to the language</strong>.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>Top-level declarations</h2>
+      <p>A Chord file declares personas, clusters, choruses, scena, assemblies, profiles, postures and expansion categories. Every declaration carries its own version:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>declaration shapes</em></span>
+        <pre><code><span class="tk-kw">persona</span> &gt; cognition Name@Version { ... }
+<span class="tk-kw">persona</span> &gt; config Name@Version { ... }
+<span class="tk-kw">cluster</span> &gt; cognition Name@Version { ... }
+<span class="tk-kw">cluster</span> &gt; config Name@Version { ... }
+<span class="tk-kw">assembly</span> Name@Version { ... }
+<span class="tk-kw">chorus</span> &gt; Name@Version { ... }
+<span class="tk-kw">scena</span> &gt; Name@Version { ... }
+<span class="tk-kw">profile</span> Name@Version { ... }
+<span class="tk-kw">posture</span> Name@Version { ... }
+<span class="tk-kw">expansion</span> &gt; &lt;category&gt; Name@Version { ... }</code></pre>
+      </div>
+
+      <h2>Two namespaces, one dot</h2>
+      <p>Chord has two intentionally distinct naming domains:</p>
+      <ol>
+        <li>The <strong>strict identifier</strong> namespace — names and many keys. Identifiers never contain dots.</li>
+        <li>The <strong>dotted reference</strong> namespace — path-like lookups into values.</li>
+      </ol>
+
+      <h3>Strict identifiers</h3>
+      <div class="chord-block">
+        <span class="chord-label"><em>spec · spec/chord.ebnf</em></span>
+        <pre><code>Identifier ::= Letter { Letter | Digit | "_" | "-" } ;</code></pre>
+      </div>
+      <p>The ANTLR grammar agrees: <code>IDENTIFIER : [a-zA-Z_] [a-zA-Z0-9_-]* ;</code>. Stage names, invocation targets and declaration names are all strict, non-dotted identifiers.</p>
+
+      <h3>Dotted references</h3>
+      <div class="chord-block">
+        <span class="chord-label"><em>spec · spec/chord.ebnf</em></span>
+        <pre><code>Reference ::= ReferencePart { "." ReferencePart } ;
+NameWithVersion ::= Name "@" Version ;</code></pre>
+      </div>
+      <p>The IR builder parses a dotted reference by splitting on <code>.</code> — <code>foo.bar.baz</code> becomes <code>ReferenceIR(path=["foo", "bar", "baz"])</code> — and EffectiveIR resolution resolves those paths against known roots: <code>inputs.&lt;key&gt;...</code>, node output roots and <code>uses</code> aliases. Malformed or unknown paths fail loudly with <code>InvalidReferencePathError</code>, <code>UnknownReferenceResolutionError</code> or <code>ReferenceToNonValueError</code>.</p>
+
+      <h2>Practical guidance</h2>
+      <p>Use dotted paths for <strong>value references</strong>; never use dotted syntax in <strong>strict identifier slots</strong>:</p>
+      <div class="chord-block">
+        <span class="chord-label"><em>right · <span class="chord-file">value references</span></em></span>
+        <pre><code>inputs.user.name
+alias.output.field</code></pre>
+      </div>
+      <div class="chord-block">
+        <span class="chord-label"><em>wrong · <span class="chord-file">strict slots</span></em></span>
+        <pre><code><span class="tk-cmt">-- stage names, invocation targets, declaration names:
+-- these are strict identifiers and never dotted</span></code></pre>
+      </div>
+
+      <h2>The dotted-name policy</h2>
+      <p>The policy (beta, X.14.x) records where dotted values are valid and where they are intentionally prohibited. Two namespaces, one rule each:</p>
+
+      <table>
+        <thead>
+          <tr><th>Domain</th><th>Dotted?</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>References and reference paths</td><td><code>foo.bar.baz</code></td><td>Path semantics by design</td></tr>
+          <tr><td>Provider capability namespaces</td><td><code>llm.generate</code>, <code>vector_store.query</code></td><td>Stable matching between tool capabilities and provider declarations</td></tr>
+          <tr><td>Namespaced provider IDs</td><td><code>mcp.default</code></td><td>The <code>mcp.*</code> prefix identifies the MCP provider lane</td></tr>
+          <tr><td>Runtime error codes</td><td><code>runtime.binding.*</code></td><td>Frozen dotted taxonomy for stable grouping</td></tr>
+          <tr><td>Event route names</td><td><code>event.ready</code></td><td>Each segment must be a valid part</td></tr>
+          <tr><td>Tool IDs</td><td><code>llm_generate</code> — <strong>underscores</strong></td><td>Canonical dispatch keys; dots would blur identifiers and capability namespaces</td></tr>
+          <tr><td>Scena declaration, stage and invocation-target names</td><td>never</td><td>Strict identifier grammar slots</td></tr>
+          <tr><td>Scena <code>run.name</code> and validator-protected keys</td><td>never</td><td>Validator-protected identifiers</td></tr>
+        </tbody>
+      </table>
+
+      <p>The X.15 forward roadmap introduces no dotted tool IDs; if it ever does, migration is versioned and explicit — grammar gate, preserved canonical IDs, deterministic normalisation, and the freeze contract kept intact or explicitly revved.</p>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>docs/chord/grammar_reference.md</code>, <code>docs/chord/language_overview.md</code>, <code>docs/chord/references_and_paths.md</code> and <code>docs/chord/dotted_identifier_policy.md</code> (beta policy, X.14.x) in the chorais repository. Authoritative grammar sources are the repository's own: <code>chord/grammar/Chord.g4</code> and <code>spec/chord.ebnf</code>. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="index.html">Chord</a>
+        <a class="next" href="scena.html">Scena</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

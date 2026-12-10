@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three strands and a gold chord flow across ruled paper">
+  <style>
+    /* Static manuscript is the default: ribbons fully drawn, glints dark.
+       Motion is opt-in under no-preference, so any context that cannot
+       evaluate the query (or asks for reduced motion) sees the finished
+       page, never a half-written one. */
+    .glow {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 0.05 0.95;
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Written once: the ink sweeps in left to right, then rests.
+         A manuscript is written, not looped. */
+      .wipe {
+        animation: write 2.2s cubic-bezier(0.25, 1, 0.5, 1) both;
+      }
+      .wipe.w2 { animation-duration: 2.6s; animation-delay: 0.25s; }
+      .wipe.w3 { animation-duration: 3s;   animation-delay: 0.5s; }
+      .wipe.w4 { animation-duration: 1.2s; animation-delay: 2s; }
+      @keyframes write { from { width: 0px; } to { width: 1440px; } }
+
+      /* A passing glint: a small fully-opaque section travelling the strand.
+         The strand rests at 0.9 opacity; the glint reads 1.0 - a breath,
+         not a note. Motion is opacity only; no glyphs cross the paper. */
+      .glow {
+        stroke-dashoffset: 1;
+        animation:
+          glow-in 1s ease both,
+          glow-run 16s linear both;
+      }
+      .glow.f2 { animation-duration: 1s, 19s; animation-delay: 3.5s, 3.5s; }
+      .glow.f3 { animation-duration: 1s, 22s; animation-delay: 3.8s, 3.8s; }
+      .glow.f1 { animation-delay: 3.2s, 3.2s; }
+      @keyframes glow-in { to { opacity: 1; } }
+      @keyframes glow-run { to { stroke-dashoffset: 0; } }
+    }
+  </style>
+
+  <!-- ruled paper: abstract hairlines, no clef, no bar lines, no printed notes -->
+  <g stroke="#1D2430" stroke-width="1" opacity="0.06">
+    <path d="M0 60 H1440"/>
+    <path d="M0 110 H1440"/>
+    <path d="M0 160 H1440"/>
+    <path d="M0 210 H1440"/>
+    <path d="M0 260 H1440"/>
+  </g>
+
+  <defs>
+    <!-- each strand: a tapered ribbon (thin at the tips, full at the body)
+         and its centreline, along which the glint travels -->
+    <clipPath id="c1">
+      <path d="M99 125 C220 47 300 25 378 25 C560 25 720 112 846 131 C1000 155 1180 47 1386 15 C1180 73 1000 181 846 157 C720 138 560 51 378 51 C300 51 220 73 99 125 Z"/>
+    </clipPath>
+    <clipPath id="c2">
+      <path d="M108 181 C230 118 290 101 360 101 C540 101 760 183 900 201 C1050 220 1230 108 1404 88 C1230 132 1050 244 900 225 C760 207 540 125 360 125 C290 125 230 142 108 181 Z"/>
+    </clipPath>
+    <clipPath id="c3">
+      <path d="M135 238 C230 189 270 177 324 177 C480 177 660 225 774 239 C930 257 1160 209 1404 188 C1160 231 930 279 774 261 C660 247 480 199 324 199 C270 199 230 211 135 238 Z"/>
+    </clipPath>
+    <clipPath id="c4">
+      <path d="M450 273 C600 233 780 183 950 133 C1120 83 1230 65 1341 69 C1230 79 1120 97 950 147 C780 197 600 247 450 273 Z"/>
+    </clipPath>
+    <clipPath id="w1"><rect class="wipe"    x="0" y="0" height="300" width="1440"/></clipPath>
+    <clipPath id="w2"><rect class="wipe w2" x="0" y="0" height="300" width="1440"/></clipPath>
+    <clipPath id="w3"><rect class="wipe w3" x="0" y="0" height="300" width="1440"/></clipPath>
+    <clipPath id="w4"><rect class="wipe w4" x="0" y="0" height="300" width="1440"/></clipPath>
+    <!-- rects carry width="1440": if geometry animation is unsupported the
+         manuscript simply appears whole rather than never appearing -->
+  </defs>
+
+  <!-- burgundy: perspective -->
+  <g clip-path="url(#w1)">
+    <g clip-path="url(#c1)">
+      <path fill="#7B3253" fill-opacity="0.9" d="M99 125 C220 47 300 25 378 25 C560 25 720 112 846 131 C1000 155 1180 47 1386 15 C1180 73 1000 181 846 157 C720 138 560 51 378 51 C300 51 220 73 99 125 Z"/>
+      <path class="glow f1" pathLength="1" stroke="#7B3253" stroke-width="26" d="M99 125 C220 60 300 38 378 38 C560 38 720 125 846 144 C1000 168 1180 60 1386 15"/>
+    </g>
+  </g>
+
+  <!-- violet: interpretation -->
+  <g clip-path="url(#w2)">
+    <g clip-path="url(#c2)">
+      <path fill="#6D5A8D" fill-opacity="0.9" d="M108 181 C230 118 290 101 360 101 C540 101 760 183 900 201 C1050 220 1230 108 1404 88 C1230 132 1050 244 900 225 C760 207 540 125 360 125 C290 125 230 142 108 181 Z"/>
+      <path class="glow f2" pathLength="1" stroke="#6D5A8D" stroke-width="24" d="M108 181 C230 130 290 113 360 113 C540 113 760 195 900 213 C1050 232 1230 120 1404 88"/>
+    </g>
+  </g>
+
+  <!-- sage: context -->
+  <g clip-path="url(#w3)">
+    <g clip-path="url(#c3)">
+      <path fill="#7F9277" fill-opacity="0.9" d="M135 238 C230 189 270 177 324 177 C480 177 660 225 774 239 C930 257 1160 209 1404 188 C1160 231 930 279 774 261 C660 247 480 199 324 199 C270 199 230 211 135 238 Z"/>
+      <path class="glow f3" pathLength="1" stroke="#7F9277" stroke-width="22" d="M135 238 C230 200 270 188 324 188 C480 188 660 236 774 250 C930 268 1160 220 1404 188"/>
+    </g>
+  </g>
+
+  <!-- the gold chord: shared understanding - one thinner strand,
+       crossing all three perspectives -->
+  <g clip-path="url(#w4)">
+    <g clip-path="url(#c4)">
+      <path fill="#C29A58" fill-opacity="0.9" d="M450 273 C600 233 780 183 950 133 C1120 83 1230 65 1341 69 C1230 79 1120 97 950 147 C780 197 600 247 450 273 Z"/>
+    </g>
+  </g>
+</svg>
