@@ -1,11 +1,239 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chorais</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The chorais.dev documentation family: Chorais, the governance-first platform for organised intelligence; Lattice, a map of thought; Chord, the description language.">
+<title>Chorais · Lattice · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="icon" href="chorais/assets/chorais-logo.png" type="image/png">
+<style>
+  :root {
+    color-scheme: dark;
+    --stage: #07090D;
+    --pit: #10151C;
+    --ivory: #F8F8F2;
+    --mist: #9AA4B2;
+    --line: rgba(248, 248, 242, 0.10);
+    --chorais: #00E5D7;
+    --lattice: #55D8FF;
+    --chord: #92A8BD;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--stage);
+    color: var(--ivory);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.2; }
+  a { color: inherit; }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--pit); padding: 0.6rem 1rem; border-radius: 8px; z-index: 10;
+  }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  .site-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    max-width: 1080px; margin: 0 auto; padding: 1.4rem 1.5rem;
+  }
+  .site-head .wordmark {
+    font-family: "Space Grotesk", sans-serif; font-weight: 600;
+    letter-spacing: 0.04em; text-decoration: none;
+  }
+  .site-head .site-note { color: var(--mist); font-size: 0.85rem; }
+
+  .hero { position: relative; overflow: hidden; }
+  .hero-fabric {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.85;
+  }
+  .hero-inner {
+    position: relative; max-width: 1080px; margin: 0 auto;
+    padding: 4.5rem 1.5rem 4rem;
+  }
+  .hero-kicker {
+    color: var(--chorais); font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.6rem;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 1rem; }
+  .hero .sub { max-width: 46rem; color: var(--mist); font-size: 1.05rem; margin: 0; }
+  .hero .sub strong { color: var(--ivory); font-weight: 500; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+  .family {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+  }
+  @media (max-width: 860px) { .family { grid-template-columns: 1fr; } }
+
+  .card {
+    display: flex; flex-direction: column;
+    background: var(--pit);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.6rem 1.5rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .card--chorais::before { background: linear-gradient(90deg, #00E5D7, #FFB347, #A855F7, #3B82F6, #F8F8F2); }
+  .card--lattice::before { background: linear-gradient(90deg, #061326, #55D8FF, #8B7DFF, #F5C85A); }
+  .card--chord::before { background: linear-gradient(90deg, #1C2430, #3A4656, #1C2430); }
+
+  .card-head { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.9rem; }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--stage);
+    object-fit: cover;
+  }
+  .card h2 { font-size: 1.3rem; margin: 0; }
+  .card .role {
+    margin: 0; color: var(--mist); font-size: 0.85rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .card--chorais .role { color: var(--chorais); }
+  .card--lattice .role { color: var(--lattice); }
+  .card--chord .role { color: var(--chord); }
+  .card > p.desc { color: var(--mist); font-size: 0.95rem; margin: 0 0 1.2rem; }
+  .card > p.desc strong { color: var(--ivory); font-weight: 500; }
+
+  .swatches { display: flex; gap: 0.4rem; margin-bottom: 1.2rem; }
+  .swatch {
+    width: 18px; height: 18px; border-radius: 5px;
+    border: 1px solid var(--line); display: inline-block;
+  }
+  .swatch--unlit { background: transparent; border-style: dashed; }
+
+  .card-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; }
+  .card-links a {
+    text-decoration: none; font-size: 0.92rem; font-weight: 500;
+  }
+  .card-links a.primary { text-decoration: underline; text-underline-offset: 4px; }
+  .card--chorais .card-links a.primary { color: var(--chorais); }
+  .card--lattice .card-links a.primary { color: var(--lattice); }
+  .card--chord .card-links a.primary { color: var(--chord); }
+  .card-links a.secondary { color: var(--mist); }
+  .card-links a.secondary:hover { color: var(--ivory); }
+  .card-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .status-pill {
+    display: inline-block; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px dashed rgba(146, 168, 189, 0.45); color: var(--chord);
+    border-radius: 999px; padding: 0.15rem 0.7rem; margin-bottom: 1rem;
+  }
+
+  .site-foot { border-top: 1px solid var(--line); }
+  .site-foot .wrap { padding-top: 1.6rem; }
+  .site-foot p { color: var(--mist); font-size: 0.88rem; margin: 0 0 0.5rem; }
+  .site-foot a { color: var(--mist); }
+</style>
 </head>
 <body>
-  <h1>Welcome to Chorais</h1>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="wordmark" href="index.html">chorais.dev</a>
+  <span class="site-note">A documentation family · draft (PRE-RC, pending review)</span>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <img class="hero-fabric" src="assets/root-fabric.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">One discipline, three voices</p>
+      <h1>Chorais, Lattice &amp; Chord</h1>
+      <p class="sub"><strong>Chorais</strong> is a governance-first platform for organised intelligence. <strong>Lattice</strong> is a map of thought — knowledge, evidence and interpretation held together. <strong>Chord</strong> is the description language. Each has its own reading room below.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="family">
+
+      <article class="card card--chorais">
+        <div class="card-head">
+          <img class="card-icon" src="chorais/assets/chorais-logo.png" alt="Chorais app icon">
+          <div>
+            <h2>Chorais</h2>
+            <p class="role">The platform</p>
+          </div>
+        </div>
+        <p class="desc">A governance-first platform for organised intelligence. From the Lithuanian <em>chorais</em> — with choruses, by means of choruses: perspectives organised rather than simulated.</p>
+        <div class="swatches" aria-label="Chorais palette: five voices">
+          <span class="swatch" style="background:#00E5D7" title="Knowledge"></span>
+          <span class="swatch" style="background:#FFB347" title="Perspective"></span>
+          <span class="swatch" style="background:#A855F7" title="Values"></span>
+          <span class="swatch" style="background:#3B82F6" title="Constraints"></span>
+          <span class="swatch" style="background:#F8F8F2" title="Experience"></span>
+        </div>
+        <nav class="card-links" aria-label="Chorais links">
+          <a class="primary" href="chorais/index.html">Enter Chorais →</a>
+          <a class="secondary" href="chorais/custom/audiences.html">Audience routes</a>
+          <a class="secondary" href="chorais/master-index.html">Draft library</a>
+        </nav>
+      </article>
+
+      <article class="card card--lattice">
+        <div class="card-head">
+          <img class="card-icon" src="lattice/assets/lattice-app-icon.jpg" alt="Lattice app icon">
+          <div>
+            <h2>Lattice</h2>
+            <p class="role">A map of thought</p>
+          </div>
+        </div>
+        <p class="desc">Not a database of facts — a way of holding knowledge, evidence and interpretation together, so you can see not just what is believed, but <strong>why, how strongly, and from which point of view</strong>.</p>
+        <div class="swatches" aria-label="Lattice palette">
+          <span class="swatch" style="background:#061326" title="Navy"></span>
+          <span class="swatch" style="background:#55D8FF" title="Cyan"></span>
+          <span class="swatch" style="background:#8B7DFF" title="Violet"></span>
+          <span class="swatch" style="background:#F5C85A" title="Gold"></span>
+        </div>
+        <nav class="card-links" aria-label="Lattice links">
+          <a class="primary" href="lattice/index.html">Enter Lattice →</a>
+          <a class="secondary" href="lattice/custom/capability-map.html">Capability map</a>
+        </nav>
+      </article>
+
+      <article class="card card--chord">
+        <div class="card-head">
+          <img class="card-icon" src="chord/assets/icon.png" alt="Chord app icon">
+          <div>
+            <h2>Chord</h2>
+            <p class="role">The language</p>
+          </div>
+        </div>
+        <span class="status-pill">In preparation</span>
+        <p class="desc">The description language for Chorais orchestration, with a tree-sitter grammar packaged as a Zed editor extension. <strong>Its reading room has not yet been generated.</strong></p>
+        <div class="swatches" aria-label="Chord palette: not yet drawn up">
+          <span class="swatch swatch--unlit" title="Palette not yet drawn up"></span>
+          <span class="swatch swatch--unlit" title="Palette not yet drawn up"></span>
+          <span class="swatch swatch--unlit" title="Palette not yet drawn up"></span>
+        </div>
+        <nav class="card-links" aria-label="Chord links">
+          <a class="primary" href="https://github.com/chorais/tree-sitter-chord">Source on GitHub →</a>
+        </nav>
+      </article>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>chorais.dev · hand-built static reading rooms. Each sub-site carries its own navigation and its own draft status.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise. No publication or authority approval is implied.</p>
+  </div>
+</footer>
+
 </body>
 </html>
