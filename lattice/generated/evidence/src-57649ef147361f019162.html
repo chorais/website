@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. provenance.md — Draft.">
+<title>provenance.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-57649ef147361f019162","title":"provenance.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-57649ef147361f019162"],"source_passages":[{"source_id":"src-57649ef147361f019162","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-57649ef147361f019162","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c","graph_revision":"c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>provenance.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Draft. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>5b1eb515293de65ddfc22edd5ae0f0b9fb2f391cb5539580fd0c5a681e62095e</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><hr><p>title: Provenance</p><p>category: lexicon</p><p>concept: provenance</p><p>status: Draft</p><hr><p class="md-heading md-h1">Provenance</p><p class="md-heading md-h2">Definition</p><p>Provenance records the origin class of an Assertion: <strong>Declared, Inferred, Correlated, Experiential, External</strong> (chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L206). At the Assertion level it answers &quot;where did this claim come from&quot; — the field is architecturally Lattice-owned, with its detailed governance refined by a later ADR (ADR-0116-knowledge-assertion-model.md#L198). A later, separate structure — the six-element canonical provenance chain — carries &quot;authority origin, authority domain, lineage, evidence, delegation, integrity context&quot; across authority boundaries, while &quot;trust, verdicts and acceptance decisions never travel as provenance&quot; (chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L83).</p><p class="md-heading md-h2">Why It Matters</p><p>Every claim in a knowledge system has an origin, and pretending otherwise hides the difference between a user&#39;s declaration, an inference, a correlation and an external import. Recording provenance as an origin class makes that difference inspectable: the Assertion model reserves a dedicated field for it (ADR-0116-knowledge-assertion-model.md#L206). The doctrine goes further — provenance explains, it does not vouch. The chain resolution &quot;never evaluates meaning, never scores or weighs answers, and never becomes trust&quot; (lattice/internal/provenance/chain.go#L9), and Understanding records carry provenance &quot;consumed read-only … never [carrying] a trust verdict, grant, interpretation or acceptance decision&quot; (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32). Without this separation, lineage records would quietly masquerade as judgements of truth.</p><p class="md-heading md-h2">What It Is Not</p><ul class="md-list"><li>Provenance is <strong>not trust</strong>. &quot;Provenance is evaluated read-only and never converts into a trust posture&quot; (lattice/internal/provenance/chain.go#L9); &quot;trust, verdicts and acceptance decisions never travel as provenance. Provenance federates; trust remains local&quot; (chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L87).</li><li>Provenance is <strong>not an acceptance decision</strong>. Carried provenance in an Understanding record is &quot;append-only … consumed read-only (INV-8-10); never [carries] a trust verdict, grant, interpretation or acceptance decision (INV-8-8)&quot; (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32).</li><li>The five origin classes are <strong>not the six-element chain</strong>. The Assertion provenance field (Declared/Inferred/Correlated/Experiential/External, ADR-0116-knowledge-assertion-model.md#L206) is quoted scope; the six-element chain (authority origin, domain, lineage, evidence, delegation, integrity context) is a separate structured answering obligation (chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L83).</li><li>Provenance is <strong>not a rewrite log</strong>: it is append-only lineage, not a mutable record that can be edited to match later conclusions (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32).</li><li>Provenance is <strong>not interpretation</strong>: discovery-level provenance &quot;explains why artefacts appeared within candidate sets&quot; (chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/discovery-model.md#L956) rather than deciding what those artefacts mean.</li></ul><p class="md-heading md-h2">Human Example</p><p>No attributable human example found in the corpus.</p><blockquote><p><strong>Illustration (candidate, not observed evidence):</strong> When a colleague says &quot;the server outage was caused by a bad deploy,&quot; it matters whether they personally saw the deploy (experiential), were told by the on-call engineer (declared/external), or pieced it together from timing (correlated). Writing the claim down with its origin lets the next reader judge what weight to give it — the origin note explains the claim without endorsing it.</p></blockquote><p class="md-heading md-h2">Organisational Example</p><p>An organisation that answers questions from AI-assisted systems owes its readers an account of where each answer came from. The record model enforces this structurally: provenance is a non-empty structured field, &quot;complete and answerable at admission (V-2)&quot;, carrying the PR-2..PR-6 chain elements, with any unanswerable floor element failing the record (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32). The implementation resolves this chain mechanically and read-only over authority-claim documents, one question per element: is the element answerable from the register-declared surfaces as received (lattice/internal/provenance/chain.go#L5)?</p><p class="md-heading md-h2">Related Concepts</p><p>*Candidate associations — recorded as related/audience associations, not confirmed semantic edges (association_state: Candidate).*</p><ul class="md-list"><li>assertion</li><li>evidence</li><li>identity</li><li>trust</li><li>understanding-artefact</li></ul><p class="md-heading md-h2">Diagram</p><p>```mermaid</p><p>flowchart TD</p><p>    PRO[Provenance]</p><p>    ASS[Assertion]</p><p>    EVD[Evidence]</p><p>    IDN[Identity]</p><p>    TRS[Trust]</p><p>    UAR[Understanding Artefact]</p><p>    PRO -.-&gt; ASS</p><p>    PRO -.-&gt; EVD</p><p>    PRO -.-&gt; IDN</p><p>    PRO -.-&gt; TRS</p><p>    PRO -.-&gt; UAR</p><p>    classDef concept fill:#0e1a2b,stroke:#4fd1e0,color:#e6edf3</p><p>    classDef self fill:#0e1a2b,stroke:#8b7ff0,color:#e6edf3</p><p>    class PRO self</p><p>    class ASS,EVD,IDN,TRS,UAR concept</p><p>    click ASS href &quot;../../concepts/assertion.html&quot;</p><p>    click EVD href &quot;../../concepts/evidence.html&quot;</p><p>    click IDN href &quot;../../concepts/identity.html&quot;</p><p>    click TRS href &quot;../../concepts/trust.html&quot;</p><p>    click UAR href &quot;../../concepts/understanding-artefact.html&quot;</p><p>```</p><p class="md-heading md-h2">Evidence</p><table class="md-table"><thead><tr><th>Claim</th><th>Source</th></tr></thead><tbody><tr><td>Provenance is the origin class of the Assertion: Declared, Inferred, Correlated, Experiential, External</td><td>chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L206</td></tr><tr><td>Provenance federates; trust, verdicts and acceptance decisions never travel as provenance</td><td>chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L83</td></tr><tr><td>Six-element chain elements enumerated</td><td>chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L84</td></tr><tr><td>Provenance resolution is read-only and never becomes trust</td><td>lattice/internal/provenance/chain.go#L9</td></tr><tr><td>Carried provenance is append-only, read-only, never a trust verdict or acceptance decision</td><td>lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32</td></tr><tr><td>Implementation: canonical six-element provenance chain resolver</td><td>lattice/internal/provenance/chain.go#L1</td></tr><tr><td>Implementation register: provenance realised in internal/provenance</td><td>lattice/docs/contracts/implementation-register.md#L90</td></tr><tr><td>Discovery provenance explains why artefacts appeared in candidate sets</td><td>chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/discovery-model.md#L956</td></tr></tbody></table><p class="md-heading md-h2">See Also</p><ul class="md-list"><li>chorais/docs/adr/ADR-0116-knowledge-assertion-model.md</li><li>chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md</li><li>lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md</li><li>lattice/internal/provenance/chain.go</li><li>chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/discovery-model.md</li></ul></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> ---</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> title: Provenance</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> category: lexicon</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> concept: provenance</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> status: Draft</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> ---</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> # Provenance</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## Definition</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> Provenance records the origin class of an Assertion: **Declared, Inferred, Correlated, Experiential, External** (chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L206). At the Assertion level it answers &quot;where did this claim come from&quot; — the field is architecturally Lattice-owned, with its detailed governance refined by a later ADR (ADR-0116-knowledge-assertion-model.md#L198). A later, separate structure — the six-element canonical provenance chain — carries &quot;authority origin, authority domain, lineage, evidence, delegation, integrity context&quot; across authority boundaries, while &quot;trust, verdicts and acceptance decisions never travel as provenance&quot; (chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L83).</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> ## Why It Matters</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> Every claim in a knowledge system has an origin, and pretending otherwise hides the difference between a user&#39;s declaration, an inference, a correlation and an external import. Recording provenance as an origin class makes that difference inspectable: the Assertion model reserves a dedicated field for it (ADR-0116-knowledge-assertion-model.md#L206). The doctrine goes further — provenance explains, it does not vouch. The chain resolution &quot;never evaluates meaning, never scores or weighs answers, and never becomes trust&quot; (lattice/internal/provenance/chain.go#L9), and Understanding records carry provenance &quot;consumed read-only … never [carrying] a trust verdict, grant, interpretation or acceptance decision&quot; (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32). Without this separation, lineage records would quietly masquerade as judgements of truth.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ## What It Is Not</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> - Provenance is **not trust**. &quot;Provenance is evaluated read-only and never converts into a trust posture&quot; (lattice/internal/provenance/chain.go#L9); &quot;trust, verdicts and acceptance decisions never travel as provenance. Provenance federates; trust remains local&quot; (chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L87).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - Provenance is **not an acceptance decision**. Carried provenance in an Understanding record is &quot;append-only … consumed read-only (INV-8-10); never [carries] a trust verdict, grant, interpretation or acceptance decision (INV-8-8)&quot; (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32).</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> - The five origin classes are **not the six-element chain**. The Assertion provenance field (Declared/Inferred/Correlated/Experiential/External, ADR-0116-knowledge-assertion-model.md#L206) is quoted scope; the six-element chain (authority origin, domain, lineage, evidence, delegation, integrity context) is a separate structured answering obligation (chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L83).</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> - Provenance is **not a rewrite log**: it is append-only lineage, not a mutable record that can be edited to match later conclusions (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32).</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> - Provenance is **not interpretation**: discovery-level provenance &quot;explains why artefacts appeared within candidate sets&quot; (chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/discovery-model.md#L956) rather than deciding what those artefacts mean.</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ## Human Example</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> No attributable human example found in the corpus.</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> &gt; **Illustration (candidate, not observed evidence):** When a colleague says &quot;the server outage was caused by a bad deploy,&quot; it matters whether they personally saw the deploy (experiential), were told by the on-call engineer (declared/external), or pieced it together from timing (correlated). Writing the claim down with its origin lets the next reader judge what weight to give it — the origin note explains the claim without endorsing it.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ## Organisational Example</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> An organisation that answers questions from AI-assisted systems owes its readers an account of where each answer came from. The record model enforces this structurally: provenance is a non-empty structured field, &quot;complete and answerable at admission (V-2)&quot;, carrying the PR-2..PR-6 chain elements, with any unanswerable floor element failing the record (lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32). The implementation resolves this chain mechanically and read-only over authority-claim documents, one question per element: is the element answerable from the register-declared surfaces as received (lattice/internal/provenance/chain.go#L5)?</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ## Related Concepts</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> *Candidate associations — recorded as related/audience associations, not confirmed semantic edges (association_state: Candidate).*</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> - assertion</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> - evidence</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> - identity</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - trust</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - understanding-artefact</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ## Diagram</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ```mermaid</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> flowchart TD</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>     PRO[Provenance]</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>     ASS[Assertion]</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>     EVD[Evidence]</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>     IDN[Identity]</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>     TRS[Trust]</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>     UAR[Understanding Artefact]</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>     PRO -.-&gt; ASS</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>     PRO -.-&gt; EVD</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>     PRO -.-&gt; IDN</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>     PRO -.-&gt; TRS</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>     PRO -.-&gt; UAR</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>     classDef concept fill:#0e1a2b,stroke:#4fd1e0,color:#e6edf3</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>     classDef self fill:#0e1a2b,stroke:#8b7ff0,color:#e6edf3</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>     class PRO self</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>     class ASS,EVD,IDN,TRS,UAR concept</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>     click ASS href &quot;../../concepts/assertion.html&quot;</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>     click EVD href &quot;../../concepts/evidence.html&quot;</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>     click IDN href &quot;../../concepts/identity.html&quot;</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>     click TRS href &quot;../../concepts/trust.html&quot;</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>     click UAR href &quot;../../concepts/understanding-artefact.html&quot;</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ```</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ## Evidence</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | Claim | Source |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> |---|---|</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | Provenance is the origin class of the Assertion: Declared, Inferred, Correlated, Experiential, External | chorais/docs/adr/ADR-0116-knowledge-assertion-model.md#L206 |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> | Provenance federates; trust, verdicts and acceptance decisions never travel as provenance | chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L83 |</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | Six-element chain elements enumerated | chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md#L84 |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | Provenance resolution is read-only and never becomes trust | lattice/internal/provenance/chain.go#L9 |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | Carried provenance is append-only, read-only, never a trust verdict or acceptance decision | lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md#L32 |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> | Implementation: canonical six-element provenance chain resolver | lattice/internal/provenance/chain.go#L1 |</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> | Implementation register: provenance realised in internal/provenance | lattice/docs/contracts/implementation-register.md#L90 |</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> | Discovery provenance explains why artefacts appeared in candidate sets | chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/discovery-model.md#L956 |</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> ## See Also</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> - chorais/docs/adr/ADR-0116-knowledge-assertion-model.md</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> - chorais/docs/adr/ADR-0157-registry-trust-and-provenance-model.md</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> - lattice/docs/contracts/generated/ECOS-UNDERSTANDING.md</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> - lattice/internal/provenance/chain.go</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> - chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/shared-understanding/discovery-model.md</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-57649ef147361f019162.html#L1">lattice/design-concerns/lexicon/provenance.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-57649ef147361f019162&quot;,
+  &quot;title&quot;: &quot;provenance.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-57649ef147361f019162&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-57649ef147361f019162&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-57649ef147361f019162&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c&quot;,
+  &quot;graph_revision&quot;: &quot;c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

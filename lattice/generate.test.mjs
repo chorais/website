@@ -43,7 +43,7 @@ test('V1 projection preserves source state, gaps, claim provenance and determini
   validateGraph(graph, schema);
   const files = render(graph);
   const results = validateRendered(graph, files);
-  assert.deepEqual(results.map(r => r.id), Array.from({length: 16}, (_, i) => `AT-${String(i + 1).padStart(2, '0')}`));
+  assert.deepEqual(results.map(r => r.id), Array.from({length: 17}, (_, i) => `AT-${String(i + 1).padStart(2, '0')}`));
   assert.equal(graph.nodes.filter(n => n.type === 'Concept').length, 58);
   assert.equal(graph.relationships.length, 14);
   assert.ok(graph.graph_health.orphan_nodes.length > 0);
@@ -128,6 +128,21 @@ test('V1 projection preserves source state, gaps, claim provenance and determini
       assert.equal(JSON.stringify(original), JSON.stringify(claim.value), `Coverage claim not verbatim: ${claim.label}`);
     }
   }
+  // Candidate lexicon material: every drafted entry covers a Required Initial
+  // Lexicon concept, carries its gap-evidence closure register, and renders a
+  // lexicon page plus a committed diagram asset — all still Draft.
+  assert.equal(graph.lexicon.length, 24);
+  const concepts = graph.nodes.filter(n => n.type === 'Concept');
+  for (const entry of graph.lexicon) {
+    assert.ok(concepts.some(n => n.record_id === entry.term), `lexicon entry without a recorded concept: ${entry.term}`);
+    assert.deepEqual(Object.keys(entry.spans),
+      ['Definition', 'Why It Matters', 'What It Is Not', 'Human Example', 'Organisational Example', 'Related Concepts', 'Diagram', 'Evidence', 'See Also']);
+    assert.ok(files.has(`lexicon/${entry.term}.html`), `missing lexicon page: ${entry.term}`);
+  }
+  const engramConcept = graph.pages.find(p => p.path === 'concepts/engram.html');
+  assert.ok(engramConcept.sections.some(s => s.title === 'Lexicon Entry (candidate draft)'));
+  assert.ok(engramConcept.sections.some(s => s.title === 'Evidence Gap Closures (candidate)'));
+  assert.equal(graph.pages.find(p => p.path === 'lexicon/engram.html').metadata.page_type, 'lexicon');
   const originalSources = graph.sources;
   graph.sources = originalSources.filter(s => !s.path.endsWith('design-concerns/lattice-theme.md'));
   assert.throws(() => validateGraph(graph, schema), /Missing theme/);

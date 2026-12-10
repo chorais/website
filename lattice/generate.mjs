@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import {readdirSync} from 'node:fs';
+import {readdirSync, existsSync} from 'node:fs';
 import zlib from 'node:zlib';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -131,6 +131,7 @@ export function extractGaps(source) {
 function classify(source) {
   if (source.path.startsWith('website/')) return 'Administrative';
   if (source.status === 'Ratified' && source.path.includes('/docs/adr/')) return 'Ratified';
+  if (/design-concerns\/lexicon\//.test(source.path)) return 'Lexicon';
   if (/review|assessment|reconcil/i.test(source.path)) return 'Review';
   if (/authority|governance|hold|closure/i.test(source.path)) return 'Governance';
   if (/interview|response-|session/.test(source.path)) return 'Interview';
@@ -172,7 +173,7 @@ export async function acquire({workspace = path.resolve(HERE, '../..')} = {}) {
     sources.set(qualified, source);
     return source;
   };
-  for (const file of ['publication-policy.json', 'page-metadata.schema.json', 'generate.mjs', 'templates.mjs', 'site.css', 'site.js', 'generate.test.mjs', 'README.md']) {
+  for (const file of ['publication-policy.json', 'page-metadata.schema.json', 'generate.mjs', 'render-diagrams.mjs', 'templates.mjs', 'site.css', 'site.js', 'generate.test.mjs', 'README.md']) {
     await add(path.join(HERE, file));
   }
   const lattice = roots.lattice;
@@ -347,6 +348,92 @@ export function compile(acquired, {timestamp} = {}) {
   if (implByConcept.size !== conceptIDs.size || [...conceptIDs].some(id => !implByConcept.has(id))) {
     throw new Error('Implementation register does not cover the concept inventory exactly');
   }
+  // Candidate lexicon entries and gap-evidence closure registers: drafted
+  // material validated mechanically against the recorded concept inventory and
+  // the Required Initial Lexicon of record. Authority disposition remains
+  // external (AUTH-HOLD-01); nothing here promotes a candidate to canonical.
+  const lexiconSpecSource = sources.get('lattice/design-concerns/semantic-docs-generation.md');
+  if (!lexiconSpecSource) throw new Error('Required controlling source missing: lattice/design-concerns/semantic-docs-generation.md');
+  const requiredLexiconBlock = lexiconSpecSource.content
+    .match(/shall always generate documentation for:\n\n([\s\S]*?)\n\nbefore generating additional concepts/);
+  if (!requiredLexiconBlock) throw new Error('Required Initial Lexicon list not found in the recorded specification');
+  const requiredLexicon = requiredLexiconBlock[1].split('\n').map(line => line.trim()).filter(Boolean).map(name => {
+    const id = name.toLowerCase().replace(/\s+/g, '-');
+    if (!conceptIDs.has(id)) throw new Error(`Required Initial Lexicon term not in the concept inventory: ${name}`);
+    return id;
+  });
+  const LEXICON_SECTIONS = ['Definition', 'Why It Matters', 'What It Is Not', 'Human Example', 'Organisational Example', 'Related Concepts', 'Diagram', 'Evidence', 'See Also'];
+  const CLOSURE_STATES = ['ClosedCandidate', 'EvidenceFound', 'StillOpen'];
+  const sectionSpans = source => {
+    const lines = source.content.split('\n');
+    const spans = {};
+    let current = null;
+    lines.forEach((line, i) => {
+      if (/^##\s/.test(line)) {
+        if (current) spans[current.name] = {start: current.start + 1, end: i};
+        current = {name: line.replace(/^##\s+/, '').trim(), start: i};
+      }
+    });
+    if (current) spans[current.name] = {start: current.start + 1, end: lines.length};
+    return spans;
+  };
+  const lexiconByConcept = new Map();
+  for (const source of [...sources.values()].sort((a, b) => a.path.localeCompare(b.path, 'en'))) {
+    const match = source.path.match(/^lattice\/design-concerns\/lexicon\/([a-z0-9-]+)\.md$/);
+    if (!match) continue;
+    const term = match[1];
+    if (lexiconByConcept.has(term)) throw new Error(`Duplicate drafted lexicon entry: ${term}`);
+    const front = source.content.match(/^---\ntitle: (.+)\ncategory: lexicon\nconcept: ([a-z0-9-]+)\nstatus: Draft\n---\n/);
+    if (!front) throw new Error(`Lexicon entry front matter does not record title/category: lexicon/concept/status: Draft: ${source.path}`);
+    if (front[2] !== term) throw new Error(`Lexicon entry does not name its concept of record: ${source.path}`);
+    const spans = sectionSpans(source);
+    if (JSON.stringify(Object.keys(spans)) !== JSON.stringify(LEXICON_SECTIONS))
+      throw new Error(`Lexicon entry sections differ from the drafted-entry contract: ${source.path}`);
+    const related = source.content.split('\n').slice(spans['Related Concepts'].start, spans['Related Concepts'].end)
+      .map(line => line.match(/^- ([a-z0-9-]+)$/)?.[1]).filter(Boolean);
+    if (related.length < 3 || related.some(id => !conceptIDs.has(id)))
+      throw new Error(`Lexicon entry related-concept associations must list at least three recorded concepts: ${source.path}`);
+    const diagramText = source.content.split('\n').slice(spans.Diagram.start - 1, spans.Diagram.end).join('\n');
+    const mermaid = diagramText.match(/```mermaid\n([\s\S]*?)```/)?.[1];
+    if (!mermaid) throw new Error(`Lexicon entry Diagram section lacks a mermaid block: ${source.path}`);
+    // Dashed candidate arrows ("-.->") never contain a solid "-->" or "==>",
+    // so a direct test is exact: solid edges may not appear in candidate diagrams.
+    if (/-->|==>/.test(mermaid)) throw new Error(`Candidate lexicon diagram carries a solid edge, which would promote a semantic relationship: ${source.path}`);
+    // Diagram nodes may carry click-through links into concept pages of record.
+    // Every href must be asset-relative (the rendered SVG lives in
+    // assets/diagrams/) and must name a recorded concept or the entry's own
+    // term. validateLinks does not scan SVG internals, so this check keeps the
+    // links truthful.
+    for (const click of mermaid.matchAll(/^\s*click (\w+) href "([^"]+)"/gm)) {
+      const target = click[2].match(/^\.\.\/\.\.\/concepts\/([a-z0-9-]+)\.html$/);
+      if (!target || !(conceptIDs.has(target[1]) || target[1] === term))
+        throw new Error(`Lexicon diagram click statement is not an asset-relative link to a recorded concept page: ${source.path} -> ${click[2]}`);
+      if (!mermaid.includes(`${click[1]}[`))
+        throw new Error(`Lexicon diagram click statement names an unrecorded node: ${source.path} -> ${click[1]}`);
+    }
+    if (!existsSync(path.join(ASSETS_DIR, 'diagrams', `${term}.svg`)))
+      throw new Error(`Rendered candidate diagram asset missing for ${term}; run render-diagrams.mjs first`);
+    lexiconByConcept.set(term, {source, title: front[1], spans, related});
+  }
+  const gapEvidence = new Map();
+  for (const source of [...sources.values()].sort((a, b) => a.path.localeCompare(b.path, 'en'))) {
+    const match = source.path.match(/^lattice\/design-concerns\/gap-evidence\/([a-z0-9-]+)\.md$/);
+    if (!match) continue;
+    const term = match[1];
+    if (gapEvidence.has(term)) throw new Error(`Duplicate gap-evidence record: ${term}`);
+    const conceptLine = source.content.match(/^\*\*Concept:\*\* ([a-z0-9-]+)$/m);
+    if (!conceptLine || conceptLine[1] !== term) throw new Error(`Gap-evidence record does not name its concept of record: ${source.path}`);
+    const table = matrixRows(source, /^\| Recorded missing material \| Closure state \| Closure evidence \| Sources \|$/, 'gap-evidence closure register');
+    for (const row of table.rows) {
+      if (!CLOSURE_STATES.includes(row.cells[1])) throw new Error(`Unrecognised closure state in the gap-evidence register for ${term}: ${row.cells[1]}`);
+    }
+    gapEvidence.set(term, {source, table});
+  }
+  if (JSON.stringify([...lexiconByConcept.keys()].sort((a, b) => a.localeCompare(b, 'en')))
+    !== JSON.stringify([...requiredLexicon].sort((a, b) => a.localeCompare(b, 'en'))))
+    throw new Error(`Drafted lexicon entries do not cover the Required Initial Lexicon of record exactly: drafted [${[...lexiconByConcept.keys()].join(', ')}] against recorded [${requiredLexicon.join(', ')}]`);
+  if (gapEvidence.size !== lexiconByConcept.size || [...lexiconByConcept.keys()].some(term => !gapEvidence.has(term)))
+    throw new Error('Every drafted lexicon entry requires a gap-evidence closure register and no extras');
   const implRegLines = implRegister.content.split('\n');
   const implStatusStart = implRegLines.findIndex(l => l.startsWith('**Status:**'));
   if (implStatusStart < 0) throw new Error('Implementation register lacks a status of record');
@@ -429,6 +516,20 @@ export function compile(acquired, {timestamp} = {}) {
     if (node.type === 'Concept') {
       const idx = node.record_pointer;
       const rev = reverseRelated.get(node.record_id);
+      const lex = lexiconByConcept.get(node.record_id);
+      const ge = gapEvidence.get(node.record_id);
+      if (!!lex !== !!ge) throw new Error(`Concept ${node.record_id} has a drafted lexicon entry without its gap-evidence register (or vice versa)`);
+      if (lex) {
+        const rows = ge.table.rows.map(r => r.cells[0]);
+        const materials = node.record.missing_material ?? [];
+        for (const row of ge.table.rows) {
+          const material = row.cells[0];
+          if (!materials.includes(material) && !(material === 'canonical definition' && node.record.definition_state === 'Missing'))
+            throw new Error(`Closure row does not address recorded missing material for ${node.record_id}: ${material}`);
+        }
+        for (const material of materials) if (!rows.includes(material))
+          throw new Error(`Recorded missing material lacks a closure row for ${node.record_id}: ${material}`);
+      }
       const revSection = (kind, title, label) => {
         const entries = rev?.[kind] ?? [];
         return section(title, entries.map(e => ({
@@ -440,6 +541,11 @@ export function compile(acquired, {timestamp} = {}) {
       sections = [
         section('Meaning', [claimField(source, `${idx}/definition`, 'Discovery-recorded description; scoped and not a canonical lexicon promotion', node.record.definition === null ? 'Unknown' : 'Draft')]),
         section('Why It Matters', node.record.boundary ? [claimField(source, `${idx}/boundary`, 'Recorded scope and boundary')] : []),
+        section('Diagram', lex
+          ? [linesClaim(lex.source, lex.spans.Diagram.start, lex.spans.Diagram.end,
+            'Candidate lexicon diagram derived from the drafted lexicon entry; carries no canonical standing')]
+          : node.record.missing_material ? [claimField(source, `${idx}/missing_material`, 'Canonical diagram and example standing remain as recorded', 'MissingEvidence')] : [],
+          lex ? 'lexicon-diagram' : ''),
         section('Related Concepts', node.record.related?.length ? [claimField(source, `${idx}/related`, 'Candidate navigation associations, not confirmed semantic edges')] : []),
         revSection('patterns', 'Related Patterns', 'Derived from recorded pattern associations; candidate navigation, not confirmed semantic edges'),
         revSection('journeys', 'Related Journeys', 'Derived from recorded journey associations; candidate navigation, not confirmed semantic edges'),
@@ -449,7 +555,6 @@ export function compile(acquired, {timestamp} = {}) {
         ]),
         section('Evidence Gaps', node.record.missing_material ? [claimField(source, `${idx}/missing_material`, 'Recorded missing material', 'MissingEvidence')] : []),
         section('Examples', node.record.example_evidence?.length ? [claimField(source, `${idx}/example_evidence`, 'Recorded corpus-example associations of record (LRV canonical-support rule); candidate navigation, not canonical example promotion')] : []),
-        section('Diagram', node.record.missing_material ? [claimField(source, `${idx}/missing_material`, 'Canonical diagram and example standing remain as recorded', 'MissingEvidence')] : []),
       ];
       if (node.record_id === 'topology') {
         sections.unshift(section('Captured candidate wording', [matchingSection(top, /^## TOP-01$/, 'TOP-01 testimony; authority and canonical meaning remain unresolved')]));
@@ -474,15 +579,33 @@ export function compile(acquired, {timestamp} = {}) {
           section('Diagram', [claimField(policySource, '/publication_rules/7', 'No canonical standing created by generation', 'MissingEvidence')]),
         ];
       }
+      if (lex) {
+        const lexSection = section('Lexicon Entry (candidate draft)', [linesClaim(lex.source, lex.spans.Definition.start, lex.spans.Definition.end,
+          'Drafted candidate lexicon definition; not a canonical lexicon promotion; authority disposition pending')], 'lexicon-entry');
+        const closuresSection = section('Evidence Gap Closures (candidate)', [linesClaim(ge.source, ge.table.header_line, ge.table.end_line,
+          'Candidate closure register for the recorded missing material; authority disposition pending')], 'gap-closures');
+        const gapAt = sections.findIndex(s => s.title === 'Evidence Gaps');
+        if (gapAt >= 0) sections.splice(gapAt + 1, 0, closuresSection, lexSection); else sections.push(closuresSection, lexSection);
+      }
       const impl = implByConcept.get(node.record_id);
       node.implementation = impl;
+      if (lex) {
+        node.lexicon = {source_id: lex.source.id, title: lex.title};
+        node.gap_closures = {source_id: ge.source.id};
+      }
       const implSection = section('Implementation of record', [linesClaim(implRegister, impl.register.line, impl.register.line,
         impl.state === 'Implemented' ? 'Recorded implementation state of record; the cited code paths were verified to exist at discovery'
           : impl.state === 'Partial' ? 'Recorded partial realisation of record; present machinery and missing scope carried verbatim from the register'
             : 'Recorded absence of realisation; incidental scan findings carried verbatim and no evidence inferred',
         impl.state === 'NotStarted' ? 'MissingEvidence' : 'Draft')], 'implementation');
-      const implAt = sections.findIndex(s => s.title === 'Why It Matters');
-      if (implAt >= 0) sections.splice(implAt + 1, 0, implSection); else sections.push(implSection);
+      // Implementation of record sits directly beneath the Diagram section;
+      // the Why It Matters fallback covers pages whose custom sections lack one.
+      const implAt = sections.findIndex(s => s.title === 'Diagram');
+      if (implAt >= 0) sections.splice(implAt + 1, 0, implSection);
+      else {
+        const whyAt = sections.findIndex(s => s.title === 'Why It Matters');
+        if (whyAt >= 0) sections.splice(whyAt + 1, 0, implSection); else sections.push(implSection);
+      }
     } else {
       const template = node.type.toLowerCase() === 'reference' ? 'reference' : node.type.toLowerCase();
       const fields = {
@@ -531,6 +654,7 @@ export function compile(acquired, {timestamp} = {}) {
       node.status, `${folder}/${node.record_id}.html`, sections, refs, interview?.lifecycle);
     p.metadata.audience = node.audience;
     if (node.implementation) p.metadata.implementation = node.implementation;
+    if (node.lexicon) p.lexicon_ref = {term: node.record_id, title: node.lexicon.title};
     if (interview) {
       p.metadata.interview_set = interview.id; p.metadata.closure_record = interview.closure_record; p.metadata.hold_record = interview.hold_record;
       p.metadata.question_ids = [...new Set(get(interview.record).content.match(new RegExp(`\\b${interview.id}-\\d{2}\\b`, 'g')) ?? [])];
@@ -541,6 +665,36 @@ export function compile(acquired, {timestamp} = {}) {
     p.relationships = relationships.filter(r => r.from === node.record_id || r.to === node.record_id);
     p.metadata.related_concepts = [...new Set(p.relationships.flatMap(r => [r.from, r.to]).filter(id => id !== node.record_id))];
   }
+  // Candidate lexicon pages: one per drafted entry, carrying the entry's own
+  // section spans verbatim. Page status stays Draft; publication never
+  // promotes the candidate (publication rule 10).
+  const lexiconEntries = [...lexiconByConcept.entries()];
+  for (const [term, lex] of lexiconEntries) {
+    const spanClaim = (name, label) => linesClaim(lex.source, lex.spans[name].start, lex.spans[name].end, label);
+    const p = page(`lexicon:${term}`, lex.title, 'lexicon', 'Draft', `lexicon/${term}.html`, [
+      section('Status of record', [linesClaim(lex.source, 2, 5,
+        'Recorded front matter of the drafted entry; candidate lexicon material pending authority disposition')]),
+      section('Definition', [spanClaim('Definition', 'Drafted candidate lexicon definition; not a canonical lexicon promotion; authority disposition pending')]),
+      section('Why It Matters', [spanClaim('Why It Matters', 'Drafted candidate rationale; carries no canonical standing')]),
+      section('What It Is Not', [spanClaim('What It Is Not', 'Drafted candidate boundary list; carries no canonical standing')]),
+      section('Human Example', [spanClaim('Human Example', 'Drafted candidate illustration; not an approved canonical example')]),
+      section('Organisational Example', [spanClaim('Organisational Example', 'Drafted candidate illustration; not an approved canonical example')]),
+      section('Related Concepts', [spanClaim('Related Concepts', 'Candidate associations carried verbatim from the drafted entry; not confirmed semantic edges')]),
+      section('Diagram', [spanClaim('Diagram', 'Candidate lexicon diagram derived only from the drafted entry; carries no canonical standing')], 'lexicon-diagram'),
+      section('Evidence', [spanClaim('Evidence', 'Recorded evidence citations carried verbatim from the drafted entry')]),
+      section('See Also', [spanClaim('See Also', 'Pointers of record carried verbatim from the drafted entry')]),
+    ], [{source_id: lex.source.id, line: 1}]);
+    p.source = lex.source;
+    p.concept_ref = term;
+    p.gaps = gaps.filter(g => g.source_id === lex.source.id);
+  }
+  const lexiconIndex = page('lexicon', 'Lexicon', 'index', 'Draft', 'lexicon/index.html', [
+    section('Status of the lexicon area', [claimField(policySource, '/publication_rules/9',
+      'Commissioned publication boundary for drafted lexicon entries and gap-evidence closure registers')]),
+    section('Diagram standing', [claimField(policySource, '/publication_rules/7',
+      'Candidate lexicon diagrams remain Draft and never acquire canonical standing')]),
+  ]);
+  lexiconIndex.cards = lexiconEntries.map(([term, lex]) => ({title: lex.title, path: `lexicon/${term}.html`, status: 'Draft'}));
   for (const i of interviews) {
     const source = get(i.record);
     const claims = source.format === '.json' ? [claimField(source, '', 'Current controlling machine record', i.status)]
@@ -769,6 +923,7 @@ export function compile(acquired, {timestamp} = {}) {
   return {schema_version: '1.0', generated_by: 'docs-graph', status: 'Draft', timestamp, graph_revision: revision,
     sources: sourceArray, nodes, relationships, gaps, interviews, pages, policy, navigation: policy.areas,
     capability_coverage,
+    lexicon: lexiconEntries.map(([term, lex]) => ({term, title: lex.title, source_id: lex.source.id, spans: lex.spans, related: lex.related})),
     source_reference_issues: acquired.referencesMissing, reference_gaps: acquired.referenceGaps,
     graph_health: {orphan_nodes: nodes.filter(n => n.type === 'Concept' && !relationships.some(r => r.from === n.record_id || r.to === n.record_id)).map(n => n.id),
       relationship_count: relationships.length, connectivity_policy: 'Sparse evidence retained; no inferred edges to meet a density target'}};
@@ -881,6 +1036,7 @@ export function render(graph) {
   files.set('metadata/document-classification-index.json', json(graph.sources.map(({content, ...rest}) => rest)));
   files.set('metadata/knowledge-metadata-graph.json', json({nodes: graph.nodes, relationships: graph.relationships}));
   files.set('metadata/capability-coverage.json', json(graph.capability_coverage));
+  files.set('metadata/lexicon-register.json', json(graph.lexicon ?? []));
   files.set('metadata/evidence-registry.json', json(graph.pages.flatMap(p => p.sections.flatMap(s => s.claims))));
   files.set('metadata/site-model.json', json(graph.pages.map(p => ({path: p.path, id: p.metadata.id, status: p.metadata.status}))));
   files.set('navigation/navigation-model.json', json(graph.navigation));
@@ -894,7 +1050,7 @@ export function render(graph) {
 export function validateRendered(graph, files, knownAssets = assetNames()) {
   const results = [];
   const pass = (id, ok, detail) => { if (!ok) throw new Error(`${id} failed: ${detail}`); results.push({id, status: 'Pass', detail}); };
-  pass('AT-01', graph.policy.areas.every(a => files.has(a[2])), 'All eight required areas generated');
+  pass('AT-01', graph.policy.areas.every(a => files.has(a[2])), 'All nine required areas generated');
   pass('AT-02', graph.nodes.filter(n => n.type === 'Concept').every(n => files.has(`concepts/${n.record_id}.html`)), 'Every discovered concept has a page');
   pass('AT-03', graph.pages.every(p => files.get(p.path).includes(`>${graph.policy.status_labels[p.metadata.status]}</span>`)), 'Publication states visible');
   pass('AT-04', graph.pages.every(p => p.sections.every(s => s.claims.every(c => c.state !== 'Draft' || files.get(p.path).includes('data-state="Draft"')))), 'Draft claim states retained');
@@ -917,6 +1073,11 @@ export function validateRendered(graph, files, knownAssets = assetNames()) {
     && coverage.tables.ledger_section_a.rows.length === 18 && coverage.tables.ledger_section_b.rows.length === 19
     && graph.pages.some(p => p.path === 'reference/capability-coverage.html') && files.has('reference/capability-coverage.html'),
     'LRV CEM and CV matrices ingested verbatim; 37 capability rows at recorded line numbers; recorded totals reproduced');
+  const lexicon = graph.lexicon ?? [];
+  pass('AT-17', lexicon.length === 24 && lexicon.every(l => files.has(`lexicon/${l.term}.html`)
+      && graph.nodes.some(n => n.type === 'Concept' && n.record_id === l.term)
+      && Object.keys(l.spans).length === 9 && knownAssets.has(`assets/diagrams/${l.term}.svg`)),
+    'Drafted candidate lexicon entries cover the Required Initial Lexicon of record; every entry has a page, complete sections and a rendered candidate diagram asset');
   return results;
 }
 
@@ -998,7 +1159,7 @@ export async function build({workspace, output = path.join(HERE, 'generated'), g
     generator_version: VERSION, generated_at: graph.timestamp, timestamp: graph.timestamp, graph_revision: graph.graph_revision,
     page_count: graph.pages.length, inputs: graph.sources.map(s => ({path: s.path, sha256: s.sha256})),
     outputs: [...files.keys(), 'generation-manifest.json'].sort(), source_reference_issues: graph.source_reference_issues,
-    release_gate: 'Pass — AT-01 through AT-16; no semantic correctness or authority certification'}));
+    release_gate: 'Pass — AT-01 through AT-17; no semantic correctness or authority certification'}));
   for (const source of graph.sources) {
     const slash = source.path.indexOf('/');
     const repository = source.path.slice(0, slash);
@@ -1024,7 +1185,7 @@ export async function build({workspace, output = path.join(HERE, 'generated'), g
       `# Documentation graph health\n\nDraft projection; no semantic or governance approval.\n\n- Nodes: ${graph.nodes.length}\n- Concepts: ${concepts.length}\n- Recorded edges: ${graph.relationships.length}\n- Orphan concepts: ${graph.graph_health.orphan_nodes.length}\n- Mean concept degree: ${(2 * graph.relationships.length / concepts.length).toFixed(3)}\n- Clusters: not established from the sparse source graph.\n- Pattern, audience, journey and story coverage: retained in the corresponding maps and node records, with source qualifications. No observed journey, audience demand or story-to-concept mapping is invented to satisfy density targets.\n`);
   }
   await writeFiles(output, files);
-  console.log(`Generated ${graph.pages.length} pages, ${graph.nodes.filter(n => n.type === 'Concept').length} concepts, ${graph.gaps.length} source uncertainty units. AT-01–AT-16 Pass.`);
+  console.log(`Generated ${graph.pages.length} pages, ${graph.nodes.filter(n => n.type === 'Concept').length} concepts, ${graph.gaps.length} source uncertainty units. AT-01–AT-17 Pass.`);
   if (graph.source_reference_issues.length) console.warn(`${graph.source_reference_issues.length} unavailable referenced paths retained in generation-manifest.json; no content invented.`);
   return {graph, results, output};
 }

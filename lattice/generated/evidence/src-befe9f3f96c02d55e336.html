@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. render-diagrams.mjs — Draft.">
+<title>render-diagrams.mjs · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-befe9f3f96c02d55e336","title":"render-diagrams.mjs","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-befe9f3f96c02d55e336"],"source_passages":[{"source_id":"src-befe9f3f96c02d55e336","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-befe9f3f96c02d55e336","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c","graph_revision":"c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>render-diagrams.mjs</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: &#39;Draft — candidate diagrams derived from drafted lexicon entries; no canonical standing&#39;,. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>291b69a2551e7b628e01300c5c748d96f8b26c3efc77452f8e08faeaf7e55651</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Candidate diagram render pipeline: the mermaid blocks authored inside drafted</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> // lexicon entries (lattice/design-concerns/lexicon/*.md) are the authoring</span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> // source; the committed SVG assets in website/lattice/assets/diagrams/ are the</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> // canonical render used by the generated pages. Run this before generate.mjs —</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> // compile() refuses to build if a rendered asset is missing. The SVGs are</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> // candidate artefacts only: they carry Draft status in their metadata and never</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> // acquire canonical diagram standing (publication rules 7 and 9).</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> import {spawnSync} from &#39;node:child_process&#39;;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> import fs from &#39;node:fs&#39;;</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> import os from &#39;node:os&#39;;</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> import zlib from &#39;node:zlib&#39;;</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> import path from &#39;node:path&#39;;</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> import crypto from &#39;node:crypto&#39;;</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> import {fileURLToPath} from &#39;node:url&#39;;</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> const HERE = path.dirname(fileURLToPath(import.meta.url));</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> const WORKSPACE = path.resolve(HERE, &#39;../..&#39;);</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> const ASSETS_DIR = path.join(HERE, &#39;assets&#39;, &#39;diagrams&#39;);</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> const LEXICON_DIR = path.join(WORKSPACE, &#39;lattice&#39;, &#39;design-concerns&#39;, &#39;lexicon&#39;);</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> const GRAPH_GZ = path.join(WORKSPACE, &#39;lattice&#39;, &#39;design-concerns&#39;, &#39;generated&#39;, &#39;docs-v1&#39;, &#39;content-graph.json.gz&#39;);</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> const THEME = path.join(WORKSPACE, &#39;lattice&#39;, &#39;design-concerns&#39;, &#39;lattice-theme.md&#39;);</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> const sha256 = value =&gt; crypto.createHash(&#39;sha256&#39;).update(value).digest(&#39;hex&#39;);</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> // content-graph.json.gz is never inflated on disk (GitHub rejects &gt;100 MB</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> // blobs); the graph revision is read from the gzip stream in memory.</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> const sourceGraphRevision = JSON.parse(zlib.gunzipSync(fs.readFileSync(GRAPH_GZ)).toString(&#39;utf8&#39;)).graph_revision;</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> const themeRevision = sha256(fs.readFileSync(THEME));</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> const generated = new Date().toISOString();</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> const entries = fs.readdirSync(LEXICON_DIR).filter(name =&gt; name.endsWith(&#39;.md&#39;)).sort((a, b) =&gt; a.localeCompare(b, &#39;en&#39;));</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> if (!entries.length) throw new Error(`No drafted lexicon entries found in ${LEXICON_DIR}`);</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> fs.mkdirSync(ASSETS_DIR, {recursive: true});</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> const scratch = fs.mkdtempSync(path.join(os.tmpdir(), &#39;lattice-diagrams-&#39;));</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> const puppeteerConfig = path.join(scratch, &#39;puppeteer.json&#39;);</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> fs.writeFileSync(puppeteerConfig, JSON.stringify({args: [&#39;--no-sandbox&#39;]}));</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> // securityLevel loose is required for `click &lt;node&gt; href &quot;...&quot;` statements to</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> // be emitted into the rendered SVG. Pages embed the SVG as an &lt;object&gt;, and an</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> // anchor without a target navigates the object&#39;s own browsing context; every</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> // anchor therefore gets target=&quot;_top&quot; so a click replaces the whole page. The</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> // links are internal to the docs site, so no new-tab behaviour is wanted.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> const mermaidConfig = path.join(scratch, &#39;mermaid.json&#39;);</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> fs.writeFileSync(mermaidConfig, JSON.stringify({securityLevel: &#39;loose&#39;}));</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> const diagrams = [];</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> try {</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>   for (const name of entries) {</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>     const term = name.replace(/\.md$/, &#39;&#39;);</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>     const content = fs.readFileSync(path.join(LEXICON_DIR, name), &#39;utf8&#39;);</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>     const lines = content.split(&#39;\n&#39;);</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>     const heading = lines.findIndex(line =&gt; /^## Diagram\s*$/.test(line));</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>     if (heading &lt; 0) throw new Error(`Lexicon entry lacks a Diagram section: ${name}`);</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a>     let end = heading + 1;</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>     while (end &lt; lines.length &amp;&amp; !/^##\s/.test(lines[end])) end++;</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>     const mermaid = lines.slice(heading + 1, end).join(&#39;\n&#39;).match(/```mermaid\n([\s\S]*?)```/)?.[1];</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>     if (!mermaid) throw new Error(`Lexicon entry Diagram section lacks a mermaid block: ${name}`);</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>     if (/--&gt;|==&gt;/.test(mermaid)) throw new Error(`Candidate diagram carries a solid edge: ${name}`);</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>     const input = path.join(scratch, `${term}.mmd`);</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>     const output = path.join(ASSETS_DIR, `${term}.svg`);</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>     fs.writeFileSync(input, `${mermaid}\n`);</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>     const result = spawnSync(&#39;npx&#39;, [&#39;--yes&#39;, &#39;@mermaid-js/mermaid-cli&#39;, &#39;-i&#39;, input, &#39;-o&#39;, output,</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>       &#39;-t&#39;, &#39;dark&#39;, &#39;-b&#39;, &#39;transparent&#39;, &#39;-c&#39;, mermaidConfig, &#39;--puppeteerConfigFile&#39;, puppeteerConfig], {stdio: &#39;inherit&#39;});</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>     if (result.status !== 0) throw new Error(`mermaid-cli failed for ${term} (exit ${result.status})`);</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>     let svg = fs.readFileSync(output, &#39;utf8&#39;).replaceAll(&#39;&lt;a &#39;, &#39;&lt;a target=&quot;_top&quot; &#39;);</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>     const open = svg.indexOf(&#39;&lt;svg&#39;);</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>     const close = svg.indexOf(&#39;&gt;&#39;, open);</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>     if (open &lt; 0 || close &lt; 0) throw new Error(`Rendered SVG lacks an &lt;svg&gt; tag: ${term}`);</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>     const viewBox = svg.slice(open, close).match(/viewBox=&quot;([^&quot;]+)&quot;/)?.[1];</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>     if (!viewBox) throw new Error(`Rendered SVG lacks a viewBox: ${term}`);</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>     const metadata = `&lt;!-- candidate diagram; generated ${generated} by render-diagrams.mjs; source: lattice/design-concerns/lexicon/${term}.md; source_graph_revision: ${sourceGraphRevision}; theme_revision: ${themeRevision}; status: Draft; not canonical --&gt;`;</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>     svg = svg.slice(0, close + 1) + &#39;\n&#39; + metadata + svg.slice(close + 1);</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>     fs.writeFileSync(output, svg);</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a>     diagrams.push({concept: term, source: `lattice/design-concerns/lexicon/${term}.md`, sha256: sha256(svg), viewBox});</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>     console.log(`rendered assets/diagrams/${term}.svg`);</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a>   }</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> } finally {</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>   fs.rmSync(scratch, {recursive: true, force: true});</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> }</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> const manifest = {</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   generated,</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   generator: &#39;render-diagrams.mjs&#39;,</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   source_graph_revision: sourceGraphRevision,</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   theme_revision: themeRevision,</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   status: &#39;Draft — candidate diagrams derived from drafted lexicon entries; no canonical standing&#39;,</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   diagrams,</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> };</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> fs.writeFileSync(path.join(ASSETS_DIR, &#39;diagram-manifest.json&#39;), `${JSON.stringify(manifest, null, 2)}\n`);</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> console.log(`rendered ${diagrams.length} candidate diagrams; manifest written`);</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-befe9f3f96c02d55e336.html#L1">website/lattice/render-diagrams.mjs:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-befe9f3f96c02d55e336&quot;,
+  &quot;title&quot;: &quot;render-diagrams.mjs&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-befe9f3f96c02d55e336&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-befe9f3f96c02d55e336&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-befe9f3f96c02d55e336&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c&quot;,
+  &quot;graph_revision&quot;: &quot;c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

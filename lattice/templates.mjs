@@ -1,4 +1,16 @@
+import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+// Rendered candidate diagram metadata (viewBox per concept) comes from the
+// manifest written by render-diagrams.mjs; the object embed uses it to size
+// the SVG correctly before the browser loads the document.
+let diagramManifest = null;
+function diagramViewBox(term) {
+  diagramManifest ??= JSON.parse(fs.readFileSync(
+    path.join(path.dirname(fileURLToPath(import.meta.url)), 'assets', 'diagrams', 'diagram-manifest.json'), 'utf8'));
+  return diagramManifest.diagrams.find(d => d.concept === term)?.viewBox ?? null;
+}
 
 export const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -80,15 +92,39 @@ export function renderPage(page, graph) {
   };
   const badge = status => `<span class="badge ${escapeHTML(status)}">${escapeHTML(labels[status])}</span>`;
   const notice = `<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside>`;
+  const lexiconCallout = page.lexicon_ref ? `<aside class="lexicon-callout"><strong>Candidate lexicon entry drafted:</strong> ${link(`lexicon/${page.lexicon_ref.term}.html`, page.lexicon_ref.title)} — Draft, pending authority disposition.</aside>` : '';
+  const conceptCallout = page.concept_ref ? `<aside class="lexicon-callout">Candidate lexicon entry for the concept <strong>${escapeHTML(page.concept_ref)}</strong>; see the ${link(`concepts/${page.concept_ref}.html`, 'concept page of record')}.</aside>` : '';
   const nav = graph.navigation.map(a => `<li>${link(a[2], a[1])}</li>`).join('');
   const cards = page.cards?.length ? `<div class="cards">${page.cards.map(card =>
     `<article>${link(card.path, card.title)}${badge(card.status)}${card.implementation ? `<span class="badge implementation ${escapeHTML(card.implementation)}">Implementation: ${escapeHTML(card.implementation)}</span>` : ''}${card.lifecycle ? `<p>Lifecycle: ${escapeHTML(card.lifecycle)}</p>` : ''}</article>`
   ).join('')}</div>` : '';
   const sections = page.sections.map(section => {
-    const claims = section.claims.map(claim => `<div class="claim" data-state="${escapeHTML(claim.state)}">
+    const claims = section.claims.map(claim => {
+      // Candidate lexicon diagrams: the mermaid source is rendered ahead of time
+      // by render-diagrams.mjs into a committed SVG asset; the claim value stays
+      // the verbatim entry text (shown collapsed) so provenance is unchanged.
+      if (section.cls === 'lexicon-diagram' && typeof claim.value === 'string') {
+        const term = page.metadata.id.replace(/^(?:lexicon|concept):/, '');
+        const mermaid = claim.value.match(/```mermaid\n([\s\S]*?)```/)?.[1] ?? '';
+        // The rendered SVG carries click-through anchors into concept pages, so
+        // it is embedded as an <object> (interactive document) with a plain
+        // <img> fallback; the nested img keeps validateLinks src-coverage. The
+        // viewBox aspect ratio sizes the object before the SVG document loads.
+        const viewBox = diagramViewBox(term);
+        const [, , vbW, vbH] = viewBox?.split(/\s+/).map(Number) ?? [];
+        const ratio = vbW > 0 && vbH > 0 ? ` style="aspect-ratio: ${vbW} / ${vbH};"` : '';
+        const svgRef = relativeLink(page.path, `assets/diagrams/${term}.svg`);
+        return `<div class="claim" data-state="${escapeHTML(claim.state)}">
+      ${badge(claim.state)}<p class="scope">${escapeHTML(claim.label)}</p>
+      <object data="${escapeHTML(svgRef)}" type="image/svg+xml"${ratio} aria-label="Candidate diagram — ${escapeHTML(page.metadata.title)}"><img src="${escapeHTML(svgRef)}" alt="Candidate diagram — ${escapeHTML(page.metadata.title)}"></object>
+      <details><summary>Diagram source (mermaid, verbatim from the lexicon entry)</summary><pre>${escapeHTML(mermaid)}</pre></details>
+      <p class="citation">Source: ${claim.sources.map(cite).join(' · ')}</p></div>`;
+      }
+      return `<div class="claim" data-state="${escapeHTML(claim.state)}">
       ${badge(claim.state)}<p class="scope">${escapeHTML(claim.label)}</p>
       <blockquote class="${typeof claim.value === 'object' ? 'structured-value' : ''}">${renderValue(claim.value)}</blockquote>
-      <p class="citation">Source: ${claim.sources.map(cite).join(' · ')}</p></div>`).join('');
+      <p class="citation">Source: ${claim.sources.map(cite).join(' · ')}</p></div>`;
+    }).join('');
     return `<section${section.cls ? ` class="${escapeHTML(section.cls)}"` : ''}><h2>${escapeHTML(section.title)}</h2>${claims || '<p class="empty">Missing Evidence — no source-backed content recorded for this section.</p>'}</section>`;
   }).join('');
   const relationships = page.relationships?.length ? `<section><h2>Recorded relationship evidence</h2><p>Draft documentation mappings, not semantic ratification.</p>${page.relationships.map(r =>
@@ -126,7 +162,7 @@ export function renderPage(page, graph) {
 <label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option>${Object.entries(labels).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select><div id="search-results" aria-live="polite"></div></div>
 <header><p class="eyebrow">${escapeHTML(m.page_type)} · ${escapeHTML(m.lifecycle_state)}</p><h1>${escapeHTML(m.title)}</h1>${badge(m.status)}${m.implementation ? `<span class="badge implementation ${escapeHTML(m.implementation.state)}">Implementation: ${escapeHTML(m.implementation.state)}</span>` : ''}
 <p>Interview / artefact lifecycle: <strong>${escapeHTML(m.lifecycle_state)}</strong></p></header>
-${notice}${cards}${sections}${relationships}${gaps}${raw}${authority}
+${notice}${lexiconCallout}${conceptCallout}${cards}${sections}${relationships}${gaps}${raw}${authority}
 <details><summary>Page metadata</summary><pre>${escapeHTML(JSON.stringify(m, null, 2))}</pre></details>
 <footer>Source snapshot timestamp: ${escapeHTML(m.generation_timestamp)} · ${link('publication/index.html', 'Regeneration and validation')}<br>Not a semantic approval or production-readiness certification.</footer></main></body></html>\n`;
 }

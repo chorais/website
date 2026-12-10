@@ -24,10 +24,13 @@ site has not been generated yet; the default port is 8768.
 
 ## Generate
 
-Requires Node.js 18 or later; no packages or network access are required.
-Place the website, lattice and chorais repositories alongside one another:
+Requires Node.js 18 or later; generation itself needs no packages or network
+access. Rendering candidate lexicon diagrams requires `@mermaid-js/mermaid-cli`
+(see below). Place the website, lattice and chorais repositories alongside one
+another:
 
 ```sh
+node website/lattice/render-diagrams.mjs   # renders candidate lexicon diagram SVGs (one-time per lexicon change; uses npx)
 node website/lattice/generate.mjs
 node --test website/lattice/generate.test.mjs
 ```
@@ -85,8 +88,9 @@ unsupported relationships.
 
 All website output is under `website/lattice/generated/`. It includes:
 
-- All eight required site areas, 38 discovered concept pages and supporting
-  pattern, journey, story and implementation-reference projections.
+- All nine required site areas, 38 discovered concept pages and supporting
+  pattern, journey, story and implementation-reference projections, plus
+  candidate lexicon pages for the Required Initial Lexicon entries.
 - Source views with exact text, line anchors, original status and byte hashes.
 - Machine-readable page metadata, source inventory, classification index,
   concept, interview, evidence and gap registries.
@@ -114,7 +118,30 @@ If the generated tree is absent, a complete source build recreates it.
 
 ## Acceptance and interpretation
 
-The build executes AT-01 through AT-16 before writing a successful release
+## Candidate lexicon diagrams
+
+Drafted lexicon entries (`lattice/design-concerns/lexicon/*.md`) carry a
+mermaid block in their Diagram section as the authoring source. The generator
+`render-diagrams.mjs` renders each block with mermaid-cli into
+`website/lattice/assets/diagrams/<term>.svg`, injects Draft-status metadata
+(source entry, source graph revision and theme revision) into the SVG, and
+writes `assets/diagrams/diagram-manifest.json`. Run it before generating or
+testing whenever a lexicon entry changes: `compile()` fails explicitly if a
+rendered asset is missing, and AT-17 verifies every entry has its asset. The
+committed SVGs are the canonical render used by pages; the mermaid text stays
+visible on the page for provenance. Diagram edges are dashed candidate
+associations without per-edge labels; non-self nodes carry `click` statements
+that mermaid renders into the SVG as anchors (`../../concepts/<id>.html`,
+asset-relative) so the embedded diagrams navigate between concept pages. The
+pages embed the SVG as an `<object>` (interactive) with an `<img>` fallback;
+hrefs inside the SVG resolve relative to `assets/diagrams/`, so they work in
+the embedded object but not when the SVG is opened standalone from the site
+root. These diagrams are candidate artefacts
+only and never acquire canonical standing (publication rules 7 and 9).
+
+## Acceptance and interpretation
+
+The build executes AT-01 through AT-17 before writing a successful release
 manifest. Tests also exercise negative cases: missing provenance, altered
 claims, authority escalation, missing Draft warnings and invalid metadata.
 These checks certify projection behaviour, not semantic correctness.
