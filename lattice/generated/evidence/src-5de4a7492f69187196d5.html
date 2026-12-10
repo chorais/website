@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. craft.go — Draft.">
+<title>craft.go · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-5de4a7492f69187196d5","title":"craft.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-5de4a7492f69187196d5"],"source_passages":[{"source_id":"src-5de4a7492f69187196d5","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-5de4a7492f69187196d5","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"382e8200fd5459db14cd969ebbb3ba8ed7694cbe25c2b68c86be78d3bf7403dc","graph_revision":"9ae479d2eeab7dc8eb5728717616ad1e791f79548d1c0061fecd0b3e8690cda2","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>craft.go</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>c868b656633670dc174150dc7aeab3981c46e9a4c701eb77241b2be0a973a62d</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> package operator</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> import (</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> 	&quot;fmt&quot;</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> 	&quot;strconv&quot;</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> 	&quot;strings&quot;</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> 	&quot;github.com/chorais/lattice/internal/confidence&quot;</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> 	gen &quot;github.com/chorais/lattice/internal/contract/gen&quot;</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> 	&quot;github.com/chorais/lattice/internal/identity&quot;</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> 	&quot;github.com/chorais/lattice/internal/store&quot;</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> 	&quot;github.com/chorais/lattice/internal/understandingevent&quot;</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> 	&quot;gopkg.in/yaml.v3&quot;</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> )</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> // The four lifecycle object families commissioned for WS-14-C</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> // (ADDENDUM-01 object lifecycle requirement, F14-3B-D3..D6). Class ids are</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> // the declared register classes; the family command names map onto them.</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> const (</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> 	ClassAssertion   = &quot;FA-ASSERTION&quot;</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> 	ClassPerspective = &quot;FA-PERSPECTIVE&quot;</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> 	ClassLens        = &quot;FA-LENS&quot;</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> 	ClassEngram      = &quot;FA-ENGRAM&quot;</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> 	// WS-B-3 M-B3-1 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01): the declared</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> 	// governance role record class. Role surfaces live in the operator</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> 	// plane; the DM-9 access-path package set is untouched (AC-B3-5).</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> 	ClassGovernanceRole = &quot;FB-GOVERNANCE-ROLE&quot;</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> 	// WS-B-3 M-B3-2 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-02):</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> 	// the attributed role assignment record class — the transformation of</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 	// declared governance vocabulary into attributed governance facts</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> 	// (BP-2/2A/2B). Assignment surfaces live in the operator plane too;</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 	// the DM-9 access-path package set remains untouched (AC-B3-2-10).</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 	ClassGovernanceRoleAssignment = &quot;FB-GOVERNANCE-ROLE-ASSIGNMENT&quot;</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> 	// WS-B-3 M-B3-3 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03):</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 	// the authority binding record class — which declared governance role may</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 	// perform which operation, and nothing more (ADDENDUM-03 §4). The binding</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> 	// is a governance constraint (Authority = Governance Evaluation), never a</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> 	// credential, capability token, permission grant, authentication record</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 	// or trust verdict (INV-3); binding surfaces live in the operator plane</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 	// and the DM-9 access-path package set remains untouched (AC-B3-3-10).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 	ClassGovernanceAuthorityBinding = &quot;FB-GOVERNANCE-AUTHORITY-BINDING&quot;</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 	// WS-B-3 M-B3-4 (AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-04):</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 	// the operation permission record class — the final foundational element</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 	// of the Option-C chain Role → Role Assignment → Authority Binding →</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 	// Operation Permission. A permission answers May this assigned role</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 	// participate in this governance operation? and nothing more: it attaches</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 	// to operations, never meaning, and is never credential-based,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 	// session-based or authentication-based (ADDENDUM-04 §3/§4). Permission</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> 	// surfaces live in the operator plane; the DM-9 access-path package set</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> 	// remains untouched (AC-B3-4-10).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> 	ClassGovernanceOperationPermission = &quot;FB-GOVERNANCE-OPERATION-PERMISSION&quot;</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> )</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> // SchemeForClass maps an operator family name (or full register class) to</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> // its declared register class. The register is never mutated (RM-12): the</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> // mapping is over declared classes only; an unknown family is refused.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> func SchemeForClass(name string) (string, bool) {</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> 	switch name {</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> 	case &quot;assertion&quot;, ClassAssertion:</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> 		return ClassAssertion, true</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> 	case &quot;perspective&quot;, ClassPerspective:</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> 		return ClassPerspective, true</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> 	case &quot;lens&quot;, ClassLens:</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> 		return ClassLens, true</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> 	case &quot;engram&quot;, ClassEngram:</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> 		return ClassEngram, true</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> 	case &quot;role&quot;, ClassGovernanceRole:</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> 		return ClassGovernanceRole, true</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> 	case &quot;role-assignment&quot;, ClassGovernanceRoleAssignment:</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> 		return ClassGovernanceRoleAssignment, true</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> 	case &quot;authority-binding&quot;, ClassGovernanceAuthorityBinding:</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> 		return ClassGovernanceAuthorityBinding, true</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> 	case &quot;operation-permission&quot;, ClassGovernanceOperationPermission:</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> 		return ClassGovernanceOperationPermission, true</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> 	default:</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> 		return &quot;&quot;, false</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 	}</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> }</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> // CreateRequest carries the operator-supplied craft content for one</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> // lifecycle document.</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> type CreateRequest struct {</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 	// ID is the record identity (IR-1: the object&#39;s scalar Id).</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 	ID string</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 	// Statement (assertion), Purpose (perspective, lens) and Name (engram)</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 	// carry the family&#39;s primary content field.</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> 	Statement string</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> 	Purpose   string</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 	Name      string</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 	// PerspectiveRef and KnowledgeRef name the engram&#39;s perspective</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 	// contributor and source-knowledge references. Both are mandatory on</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 	// engram craft: empty values are refused typed (WS-B-5 M-B5-5, F-MB25-A</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 	// determination Option B refuse-and-require, CA-25-2/CA-25-3) — the</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> 	// certified corpus placeholders fa-perspective-000 / fa-assertion-000</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> 	// are retired as craft defaults and the runtime never substitutes a</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> 	// lineage-bearing reference (PI-1: explicit provenance or typed</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> 	// refusal, no third path). Reference existence is not an admission</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> 	// concern; dangling references are admitted, as the tombstone corpus</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 	// proves. The Understanding Event placeholder is NOT retained: DP-UE-E</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 	// retired it and DP-UE-F binds it (no Understanding Event = no Engram).</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 	PerspectiveRef string</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 	KnowledgeRef   string</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> 	// UnderstandingEvent names the engram&#39;s Understanding Event reference</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 	// (the FA-UNDERSTANDING-EVENT record identity). It is mandatory for</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> 	// engram craft (DP-UE-F: no Understanding Event = no Engram) and must</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> 	// be a real event identity — the corpus placeholder is retired</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> 	// (DP-UE-E) and refused on every craft path (WS-B-4 M-B4-6 runtime</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 	// cutover). Other families ignore it.</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> 	UnderstandingEvent string</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> 	// Confidence overrides the canonical confidence (assertion) or engram</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> 	// confidence; empty uses the corpus default 0.86.</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> 	Confidence string</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> 	// PC-02 assertion-level perspective confidence profiles (EXECUTION-01</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> 	// §6; ADDENDUM-01 §2/§4): perspective-keyed profiles carrying the four</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> 	// independent dimensions of record (Confidence Value, Confidence Family,</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 	// Evidence Basis, Knowledge Status) — declared, never derived, never</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 	// collapsed (ADDENDUM-02 §6; CFV-1..3). Optional-means-optional: nil</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 	// leaves the generated contract surface as the recorded empty map</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 	// (every recorded digest unchanged); a declared mapping is validated</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 	// fail-closed against the closed surface of record at craft</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 	// (confidence.NormaliseProfiles — CONFIDENCE FAILURE otherwise) and</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 	// materialises as typed profile structs inside the contract map.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 	PerspectiveConfidenceProfiles map[string]confidence.Profile</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 	// PIR-D5 assertion-level perspective interpretations (PIR-D5 typed</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 	// contract; ratified by AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 	// §2/§7): perspective interpretations carrying the four closed fields of</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 	// record (Perspective, Class, Rationale, Evidence Basis) with the class</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 	// drawn from the ratified eight-class vocabulary (Literal, Allegorical,</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 	// Instrumental, Narrative, Doctrinal, Empirical, Theoretical, Contested).</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 	// Optional-means-optional: nil leaves the generated contract surface as</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 	// the recorded empty slice (every recorded digest unchanged); a declared</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 	// slice is validated fail-closed against the closed surface of record at</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	// craft (confidence.NormaliseInterpretations — CONFIDENCE FAILURE</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 	// otherwise) and materialises as validated canonical StructuredRecords in</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 	// the contract slice.</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 	PerspectiveInterpretations []confidence.Interpretation</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 	// DP-ID-E attribution capture (WS-B-2 M-B2-2). Mandatory in full on</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 	// engram craft (the understanding artefact): RequestedBy/ExecutedBy/</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 	// ReviewedBy/ApprovedBy are the attribution roles; ProviderIdentity and</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 	// DeterminismProfile ride the document&#39;s Provenance mapping (DP-ID-C:</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 	// provider identity is provenance, never authority). Assertion,</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 	// perspective and lens craft ignore these fields — their attribution</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 	// linkage is a later WS-B-2 milestone. Tombstone craft is exempt</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 	// (retirement records are not interpretation-capable surfaces).</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 	RequestedBy        string</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 	ExecutedBy         string</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 	ReviewedBy         string</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 	ApprovedBy         string</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 	ProviderIdentity   string</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 	DeterminismProfile string</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 	// WS-B-5-D1 lens lineage: the consumptive Lens Chain copied from the</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 	// producing Understanding Event&#39;s declared chain. The runtime fills this</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> 	// (Session.Create/Update resolve the event document); operators do not</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 	// supply lens provenance — it is copied, never invented (PI-1). Empty</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 	// when the event reference is unresolvable (FF-4: dangling references</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 	// are admitted and fail typed at use, never repaired proactively).</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 	LensChain []map[string]any</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 	// WS-B-5-D2 evidence carriage: operator-supplied provenance-grade</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 	// references and posture records. All optional; zero values render as</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 	// present-but-empty contract carriage (zero-or-more declared fields are</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 	// present at admission). References never embed (INV-1).</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 	EvidenceReferences  []gen.RecordReference</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> 	SupportingArtefacts []gen.RecordReference</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> 	InputProvenance     map[string]any</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 	SourceLineage       map[string]any</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 	// WS-B-5-D3 derived assertion candidate carriage (DG-04 DP-DA-E=A):</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 	// operator-supplied encapsulated candidates, materialised from Event</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 	// completion + Result into Engram construction inputs. Optional;</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 	// zero values render present-but-empty. Entries are structurally</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 	// validated at craft (validateDerivedAssertions) — the runtime never</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 	// fabricates, repairs or infers candidate content (PI-1).</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> 	DerivedAssertions []map[string]any</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 	// WS-B-5-M3 understanding confidence carriage (DP-UE-D Option C; D13</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 	// DP-5=B): the consumptive copy of the producing Understanding Event&#39;s</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 	// authoritative Understanding Confidence. The runtime fills this</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 	// (Session.Create/Update resolve the event document); operators do not</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 	// supply it — it is copied verbatim, never invented, never repaired</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 	// (PI-1). Nil = Absent (ACM-1..6): a carried &quot;0.0&quot; is a judgement, never</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 	// never absence. Distinct from Confidence (Engram Confidence, ADR-0122 D-5</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 	// Trust Metadata) and from candidate Producer Confidence Recommendation</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 	// (DP-DA-G). No additional confidence class is introduced.</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> 	UnderstandingConfidence *string</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> 	// WS-B-3 M-B3-1 declared role carriage (BP-1): Role names the declared</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> 	// governance role from the closed ADR-0124 role model set (F:7 §5) —</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> 	// declared vocabulary, never a credential, never an authority grant</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> 	// (AC-B3-9). DeclaredBasis names the declaration&#39;s governing basis (a</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> 	// declaration without a recorded basis would be an unattributed</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 	// governance act). DeclaredAt grounds the declared posture (recorded,</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 	// never ambient; ADR-0136 D-11); empty uses the canonical corpus</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 	// instant (deterministic craft: the runtime never injects wall-clock</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 	// time). Only role-class craft consults these fields; all other</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 	// families ignore them. Role craft carries no attribution mandate:</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 	// roles are declared, not issued, and attribution is M-B3-2 assignment</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 	// scope (AC-B3-9 — authority and attribution remain separable).</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 	Role          string</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> 	DeclaredBasis map[string]any</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 	DeclaredAt    string</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 	// WS-B-3 M-B3-2 role assignment carriage (BP-2/2A/2B): RoleRef names the</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 	// declared role record identity the assignment binds to (assignment</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> 	// lineage: Declaration → Assignment reconstructable from persisted</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> 	// records alone, BP-2B; AC-B3-2-9). The reference must resolve to an</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 	// ACTIVE declared role record whose declared Role equals the assignment</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 	// Role (role consistency, AC-B3-2-5) — missing, retired and divergent</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 	// references are refused typed (FF-4 typed-refusal posture at the</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 	// creation surface). Assignee is the declared identity of the principal</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> 	// holding the role (who received); AssignedBy is the declared identity</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> 	// of the assigning actor (who assigned — provenance attribution, never</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> 	// an authority grant, never an authentication record); AssignmentBasis</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 	// records why the role was assigned and on what governing basis.</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 	// AssignedAt grounds the recorded posture (ADR-0136 D-11); empty uses</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	// the canonical corpus instant (deterministic craft, never wall-clock).</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 	// Assignment records carry attribution — unlike declared role records</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 	// (M-B3-1), attribution is the assignment&#39;s substance (BP-2A).</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 	RoleRef         string</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 	Assignee        string</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> 	AssignedBy      string</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 	AssignedAt      string</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 	AssignmentBasis map[string]any</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 	// WS-B-3 M-B3-3 authority binding carriage (ADDENDUM-03; BP-3): Operation</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 	// names the governed operation from the closed ADDENDUM-03 §6 catalogue</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 	// (transcribed verbatim into the contract enum); BoundBy is the declared</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> 	// identity of the binding actor — provenance attribution of who declared</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 	// the binding, never an authority grant, never an authentication record</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> 	// (AC-B3-3-5); BindingBasis records the governing determination under</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> 	// which the role is bound to the operation (authority exists only after</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 	// governance evaluation, ADDENDUM-03 §3). BoundAt grounds the recorded</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 	// posture (ADR-0136 D-11); empty uses the canonical corpus instant</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 	// (deterministic craft, never wall-clock). Binding records carry no</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 	// provider-identity or confidence surface: provider identity never</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> 	// becomes authority (AC-B3-3-7, RAT-B3-3F-1) and confidence never becomes</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> 	// authority (AC-B3-3-8, RAT-B3-3F-2) — both are refused typed on the</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> 	// binding craft path (INV-3/INV-4).</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> 	Operation    string</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> 	BoundBy      string</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 	BoundAt      string</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> 	BindingBasis map[string]any</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> 	// WS-B-3 M-B3-4 operation permission carriage (ADDENDUM-04; BP-3): the</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> 	// permission realises the referenced authority binding — BindingRef names</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> 	// the FB-GOVERNANCE-AUTHORITY-BINDING record the permission attaches to</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> 	// (binding-permission consistency, AC-B3-4-4: the binding&#39;s Role and</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 	// Operation must equal the permission&#39;s, enforced at the session guard).</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> 	// PermittedBy is the declared identity of the permission actor — provenance</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> 	// attribution of who declared the permission, never an authority grant,</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 	// never an authentication record (AC-B3-4-8). PermissionBasis records the</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 	// governing determination under which the role is permitted to participate</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 	// in the operation (the permission records a governance evaluation,</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 	// ADDENDUM-04 §4). PermittedAt grounds the recorded posture (ADR-0136</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 	// D-11); empty uses the canonical corpus instant (deterministic craft,</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 	// never wall-clock). RoleRef, Role and Operation are reused from the</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 	// binding carriage above. Permission records carry no provider-identity or</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 	// confidence surface: provider identity never becomes authority (INV-4,</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 	// RAT-B3-4F-5 lineage) and confidence never becomes authority</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> 	// (AC-B3-4-6, RAT-B3-4F-1) — both are refused typed on the permission</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 	// craft path. A permission never grants authority directly: authority</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> 	// remains governance-evaluated through the binding chain, and the record</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> 	// carries no authority-grant surface (INV-4; ADDENDUM-04 §11 RAT-B3-4F-5).</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> 	PermittedBy     string</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> 	PermittedAt     string</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> 	PermissionBasis map[string]any</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 	BindingRef      string</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> }</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> </span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> // envelope is the WP-04 canonical interchange envelope.</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> type envelope struct {</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> 	Revision int    `yaml:&quot;revision&quot;`</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 	Type     string `yaml:&quot;type&quot;`</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> 	Object   any    `yaml:&quot;object&quot;`</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> }</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> </span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> // confidenceDefault is the canonical confidence retained from the certified</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> // positive corpus.</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> const confidenceDefault = &quot;0.86&quot;</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> </span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> func confidenceOf(requested string) (string, error) {</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 	if requested == &quot;&quot; {</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> 		return confidenceDefault, nil</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> 	}</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> 	v, err := strconv.ParseFloat(requested, 64)</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 	if err != nil || v &lt; 0 || v &gt; 1 {</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> 		return &quot;&quot;, fmt.Errorf(&quot;operator: confidence %q is not a value in [0,1]&quot;, requested)</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 	}</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> 	return requested, nil</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> }</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> </span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> // document renders an envelope deterministically (document order is the</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> // declared field order of the generated contract types).</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> func document(revision int, class string, object any) ([]byte, error) {</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> 	data, err := yaml.Marshal(envelope{Revision: revision, Type: class, Object: object})</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> 	if err != nil {</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> 		return nil, fmt.Errorf(&quot;operator: craft %s: %w&quot;, class, err)</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> 	}</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> 	return data, nil</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> }</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> </span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> // CraftCreate crafts a create document for the requested family (AC-B3-1:</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> // lifecycle operations; SUPersedes carries no binding — a create starts a</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> // chain, it never supersedes). Revision is sourced from register authority</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> // (RM-3: sourced, never invented).</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> func CraftCreate(revision int, class string, r CreateRequest) ([]byte, error) {</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> 	if _, err := identity.Declare(class, r.ID); err != nil {</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> 		return nil, err</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> 	}</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> 	obj, err := craftObject(class, r)</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> 	if err != nil {</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> 		return nil, err</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> 	}</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> 	// No anonymous creation (WS-B-2 M-B2-2, DP-ID-E): the engram is an</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 	// interpretation-capable surface. The checks run after craftObject so</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 	// the DP-UE-E/DP-UE-F event preconditions keep their established</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> 	// refusal precedence; the explicit-lineage-reference mandate (WS-B-5</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> 	// M-B5-5, CA-25-2/3) follows the attribution mandate.</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> 	if class == ClassEngram {</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> 		if err := requireEngramAttribution(r); err != nil {</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> 			return nil, err</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> 		}</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> 		if err := requireEngramLineageRefs(r); err != nil {</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> 			return nil, err</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> 		}</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> 	}</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> 	return document(revision, class, obj)</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> }</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> </span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> // CraftSuccessor crafts an update document: a successor record of the same</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> // class binding exactly one same-class predecessor through the declared</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> // Supersedes field (UPS-1). Only classes that declare the binding field can</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> // supersede (UPS-9); the caller must have verified that.</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> func CraftSuccessor(revision int, class string, r CreateRequest, successorID string, predecessor store.RecordRef) ([]byte, error) {</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> 	// The successor identity overwrites r.Id below, so the declared identity</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> 	// is successorID, not r.ID (WS-B-2 M-B2-1, DP-ID-A).</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> 	if _, err := identity.Declare(class, successorID); err != nil {</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 		return nil, err</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> 	}</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 	obj, err := craftObject(class, r)</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> 	if err != nil {</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> 		return nil, err</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> 	}</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> 	assertion, ok := obj.(gen.Assertion)</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> 	if !ok {</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> 		return nil, fmt.Errorf(&quot;operator: class %s does not declare a Supersedes binding (UPS-9)&quot;, class)</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> 	}</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> 	assertion.Id = successorID</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> 	assertion.Supersedes = []gen.RecordReference{{TargetClass: predecessor.Class, Identifier: predecessor.ID}}</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> 	return document(revision, class, assertion)</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> }</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> </span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> // CraftTombstone crafts a retirement document: a full document of the</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> // carrier class whose Metadata carries the typed repository-retirement</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> // marker naming the target (DEL-1). The tombstone must not supersede</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> // (DEL-1) and its own identity must be unique. For engrams the caller</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> // supplies the target&#39;s own recorded provenance references (session.Retire</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> // extracts them from the stored record): the Understanding Event reference</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> // (WS-B-4 M-B4-6 — the tombstone carries the retired record&#39;s real event</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> // provenance, never the retired placeholder, DP-UE-E/F) and, since the</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> // WS-B-5 M-B5-5 Option B cutover, the retired record&#39;s own Perspective</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> // Contributor and Source Knowledge references (CA-25-1: no runtime default</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> // — the tombstone preserves recorded provenance, never substitutes the</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> // retired corpus placeholders). Other families ignore the references.</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> func CraftTombstone(revision int, class, tombstoneID, targetID, understandingEvent, perspectiveRef, knowledgeRef string) ([]byte, error) {</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> 	if _, err := identity.Declare(class, tombstoneID); err != nil {</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> 		return nil, err</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> 	}</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> 	obj, err := craftObject(class, CreateRequest{</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> 		ID:                 tombstoneID,</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> 		UnderstandingEvent: understandingEvent,</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> 		PerspectiveRef:     perspectiveRef,</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> 		KnowledgeRef:       knowledgeRef,</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> 	})</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> 	if err != nil {</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> 		return nil, err</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> 	}</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> 	// WS-B-5 M-B5-5 (CA-25-1): an engram tombstone carries the retired</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> 	// record&#39;s own recorded provenance references (extracted by session.</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> 	// Retire) — an empty extraction means the target record carries no</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> 	// recorded lineage, which is refused rather than silently substituted.</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> 	if class == ClassEngram &amp;&amp; (strings.TrimSpace(perspectiveRef) == &quot;&quot; || strings.TrimSpace(knowledgeRef) == &quot;&quot;) {</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> 		return nil, store.ET1(&quot;engram-attribution&quot;, &quot;&quot;, &quot;Perspective Contributors&quot;,</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> 			&quot;engram tombstone requires the retired record&#39;s recorded PerspectiveRef &quot;+</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> 				&quot;and KnowledgeRef: the certified defaults fa-perspective-000 / &quot;+</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> 				&quot;fa-assertion-000 are retired and provenance is never substituted &quot;+</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> 				&quot;(F-MB25-A determination, WS-B-5 M-B5-5, Option B refuse-and-require; CA-25-1)&quot;)</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> 	}</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> 	mark(obj, map[string]any{</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> 		&quot;target_class&quot;: class,</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> 		&quot;target_id&quot;:    targetID,</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> 	})</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> 	return document(revision, class, obj)</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> }</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> </span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> // mark sets the repository-retirement marker on a crafted object&#39;s</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> // Metadata mapping (path-layer convention, AQ-1 precedent).</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> func mark(obj any, marker map[string]any) {</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> 	switch o := obj.(type) {</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> 	case gen.Assertion:</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> 		if o.Metadata == nil {</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> 			o.Metadata = map[string]any{}</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> 		}</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> 	case gen.Perspective:</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> 		if o.Metadata == nil {</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> 			o.Metadata = map[string]any{}</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> 		}</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> 	case gen.Lens:</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> 		if o.Metadata == nil {</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> 			o.Metadata = map[string]any{}</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> 		}</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> 	case gen.Engram:</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> 		if o.Metadata == nil {</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> 			o.Metadata = map[string]any{}</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> 		}</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> 	case engramObject:</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> 		if o.Metadata == nil {</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> 			o.Metadata = map[string]any{}</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> 		}</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> 	case gen.GovernanceRole:</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> 		if o.Metadata == nil {</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> 			o.Metadata = map[string]any{}</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> 		}</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> 	case gen.GovernanceRoleAssignment:</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> 		if o.Metadata == nil {</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> 			o.Metadata = map[string]any{}</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> 		}</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> 	case roleAssignmentObject:</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> 		if o.Metadata == nil {</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> 			o.Metadata = map[string]any{}</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> 		}</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> 	case authorityBindingObject:</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> 		if o.Metadata == nil {</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> 			o.Metadata = map[string]any{}</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> 		}</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> 	case operationPermissionObject:</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a> 		if o.Metadata == nil {</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a> 			o.Metadata = map[string]any{}</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> 		}</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> 		o.Metadata[&quot;repository-retirement&quot;] = marker</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> 	}</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a> }</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a> </span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> // ref builds a record reference (no locator, no designation: the identity</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a> // path is deterministic; locator/designation layers are additive and are</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> // not required for admission).</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> func ref(class, id string) gen.RecordReference {</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> 	return gen.RecordReference{TargetClass: class, Identifier: id}</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> }</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> </span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> // nonNilStages/nonNilRefs/nonNilMap render zero-value WS-B-5-D1/D2 carriage</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> // as present-but-empty contract content: a declared zero-or-more field is</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> // present at admission (E-MISSING-REQUIRED), so absence is never rendered</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> // as a missing field.</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> func nonNilStages(stages []map[string]any) []map[string]any {</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> 	if stages == nil {</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> 		return []map[string]any{}</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> 	}</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> 	return stages</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> }</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> </span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> // validateDerivedAssertions structurally validates operator-supplied</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> // encapsulated Derived Assertion Candidate entries at engram craft time</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> // (WS-B-5-D3; DG-04 DP-DA-E=A). The declared candidate shape mirrors the</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> // register value_rule: Content, Status, producer confidence recommendation</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> // (optional; disclosed absence lawful — RAT-B5-2D-2) and provenance-grade</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> // Lineage (source Understanding Event and producer attribution required;</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> // evidence references optional). Refusals are typed ET-1 and disclose the</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> // failing requirement — nothing is repaired, defaulted or fabricated</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> // (PI-1; F-MB25-A lesson honoured: no silent provenance defaulting).</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> func validateDerivedAssertions(candidates []map[string]any) error {</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> 	for i, c := range candidates {</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> 		if c == nil {</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> 			return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> 				fmt.Sprintf(&quot;derived assertion candidate %d is not a mapping (WS-B-5-D3; DG-04 DP-DA-E)&quot;, i+1))</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> 		}</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> 		if !nonEmptyString(c[&quot;Content&quot;]) {</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> 			return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> 				fmt.Sprintf(&quot;derived assertion candidate %d carries no declared Content (WS-B-5-D3)&quot;, i+1))</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> 		}</span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> 		if !nonEmptyString(c[&quot;Status&quot;]) {</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> 			return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> 				fmt.Sprintf(&quot;derived assertion candidate %d carries no candidate Status class (WS-B-5-D3)&quot;, i+1))</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> 		}</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> 		if rec, present := c[&quot;Producer Confidence Recommendation&quot;]; present &amp;&amp; !nonEmptyString(rec) {</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> 			return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> 				fmt.Sprintf(&quot;derived assertion candidate %d carries a malformed Producer Confidence Recommendation (present but empty; WS-B-5-D3; DP-DA-G)&quot;, i+1))</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> 		}</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> 		lineage, ok := c[&quot;Lineage&quot;].(map[string]any)</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> 		if !ok {</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> 			return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> 				fmt.Sprintf(&quot;derived assertion candidate %d carries no Lineage mapping (WS-B-5-D3; DP-DA-F mandatory lineage)&quot;, i+1))</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> 		}</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> 		if !nonEmptyString(lineage[&quot;Understanding Event&quot;]) {</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> 			return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> 				fmt.Sprintf(&quot;derived assertion candidate %d carries no source Understanding Event lineage (WS-B-5-D3; RAT-B5-2D-1)&quot;, i+1))</span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> 		}</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> 		if !nonEmptyString(lineage[&quot;Produced By&quot;]) {</span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> 			return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> 				fmt.Sprintf(&quot;derived assertion candidate %d carries no producer attribution (WS-B-5-D3; no anonymous derivation)&quot;, i+1))</span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> 		}</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> 		if refs, present := lineage[&quot;Evidence References&quot;]; present {</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> 			list, ok := refs.([]any)</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> 			if !ok {</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> 				return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> 					fmt.Sprintf(&quot;derived assertion candidate %d carries malformed evidence references (not a sequence; WS-B-5-D3)&quot;, i+1))</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> 			}</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> 			for j, r := range list {</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> 				if _, ok := r.(map[string]any); !ok {</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> 					return store.ET1(&quot;craft&quot;, &quot;FA-ENGRAM&quot;, &quot;Derived Assertions&quot;,</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> 						fmt.Sprintf(&quot;derived assertion candidate %d evidence reference %d is not a mapping (INV-1; IR-3)&quot;, i+1, j+1))</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> 				}</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> 			}</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> 		}</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> 	}</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> 	return nil</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> }</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> </span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> // nonEmptyString reports whether v carries a non-empty bounded scalar</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> // string value (whitespace-only values are absent, M-B2-3-F3 posture).</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> func nonEmptyString(v any) bool {</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> 	s, ok := v.(string)</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> 	return ok &amp;&amp; strings.TrimSpace(s) != &quot;&quot;</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> }</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> </span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> func nonNilRefs(refs []gen.RecordReference) []gen.RecordReference {</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> 	if refs == nil {</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> 		return []gen.RecordReference{}</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> 	}</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> 	return refs</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> }</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> </span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> func nonNilMap(m map[string]any) map[string]any {</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> 	if m == nil {</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> 		return map[string]any{}</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> 	}</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> 	return m</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> }</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> </span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> // engramObject mirrors the FA-ENGRAM contract surface with faithful field</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> // types: &quot;Understanding Event&quot; is a RecordReference mapping (ExactlyOne,</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> // typed FA-UNDERSTANDING-EVENT), which the generated Go struct types as a</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> // scalar string and therefore cannot round-trip. &quot;Perspective Identity&quot;</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> // (RecordReference, not ExactlyOne) is omitted when unset, matching the</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> // certified null-valued corpus posture.</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> type engramObject struct {</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> 	Id                      string                `yaml:&quot;Id&quot;`</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> 	Name                    string                `yaml:&quot;Name&quot;`</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> 	Version                 string                `yaml:&quot;Version&quot;`</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> 	PerspectiveIdentity     any                   `yaml:&quot;Perspective Identity&quot;`</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> 	PerspectiveContributors []gen.RecordReference `yaml:&quot;Perspective Contributors&quot;`</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> 	SourceKnowledge         []gen.RecordReference `yaml:&quot;Source Knowledge&quot;`</span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> 	UnderstandingEvent      gen.RecordReference   `yaml:&quot;Understanding Event&quot;`</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> 	LensChain               []map[string]any      `yaml:&quot;Lens Chain&quot;`</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> 	EvidenceReferences      []gen.RecordReference `yaml:&quot;Evidence References&quot;`</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> 	SupportingArtefacts     []gen.RecordReference `yaml:&quot;Supporting Artefacts&quot;`</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> 	InputProvenance         map[string]any        `yaml:&quot;Input Provenance&quot;`</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> 	SourceLineage           map[string]any        `yaml:&quot;Source Lineage&quot;`</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> 	DerivedAssertions       []map[string]any      `yaml:&quot;Derived Assertions&quot;`</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> 	UnderstandingConfidence *string               `yaml:&quot;Understanding Confidence&quot;`</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> 	Provenance              map[string]any        `yaml:&quot;Provenance&quot;`</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> 	Attribution             map[string]any        `yaml:&quot;Attribution&quot;`</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> 	EngramConfidence        string                `yaml:&quot;Engram Confidence&quot;`</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> 	EngramAcceptanceState   string                `yaml:&quot;Engram Acceptance State&quot;`</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> 	Authority               map[string]any        `yaml:&quot;Authority&quot;`</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> 	ApprovalState           string                `yaml:&quot;Approval State&quot;`</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> 	PreservationMode        string                `yaml:&quot;Preservation Mode&quot;`</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> 	Materialisation         string                `yaml:&quot;Materialisation&quot;`</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> 	Reconstructability      string                `yaml:&quot;Reconstructability&quot;`</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> 	Validity                string                `yaml:&quot;Validity&quot;`</span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> 	Lineage                 map[string]any        `yaml:&quot;Lineage&quot;`</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> 	GeneratedAt             string                `yaml:&quot;Generated At&quot;`</span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> 	Metadata                map[string]any        `yaml:&quot;Metadata&quot;`</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> }</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> </span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> // governanceRoles is the closed declared role set (ADR-0124 role model,</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> // F:7 §5, transcribed verbatim; WS-B-3 BP-1). No new role may be introduced</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> // by any consumer.</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> var governanceRoles = []string{</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> 	&quot;Knowledge Curator&quot;,</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> 	&quot;Reviewer&quot;,</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> 	&quot;Approver&quot;,</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> 	&quot;Collection Owner&quot;,</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> 	&quot;Governance Officer&quot;,</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> 	&quot;Administrator&quot;,</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> }</span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> </span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> // declaredRoleCanonicalInstant is the canonical corpus instant used when the</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> // operator does not supply Declared At (deterministic craft: the runtime</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> // never injects wall-clock time; same posture as the engram Generated At</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> // default).</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> const declaredRoleCanonicalInstant = &quot;2026-01-01T00:00:00Z&quot;</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> </span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> // craftGovernanceRole crafts the declared role object (WS-B-3 M-B3-1, BP-1).</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> // The refusals are typed ET-1 and fail closed: an unknown role name, an</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> // absent declared basis and an empty declared identity are fabrication</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> // attempts against the declaration discipline, never repairable — the</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> // runtime never invents a role, a basis or a declaration posture (PI-1).</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> func craftGovernanceRole(r CreateRequest) (gen.GovernanceRole, error) {</span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> 	if strings.TrimSpace(r.Role) == &quot;&quot; {</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> 		return gen.GovernanceRole{}, store.ET1(&quot;craft&quot;, ClassGovernanceRole, &quot;Role&quot;,</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> 			&quot;declared role record carries no Role: roles are declared, never issued &quot;+</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> 				&quot;(WS-B-3 BP-1; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01, M-B3-1)&quot;)</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> 	}</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> 	known := false</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> 	for _, role := range governanceRoles {</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> 		if r.Role == role {</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> 			known = true</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> 			break</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> 		}</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> 	}</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> 	if !known {</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> 		return gen.GovernanceRole{}, store.ET1(&quot;craft&quot;, ClassGovernanceRole, &quot;Role&quot;,</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> 			&quot;role &quot;+strconv.Quote(r.Role)+&quot; is not a member of the closed ADR-0124 role &quot;+</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> 				&quot;model set (F:7 §5): the taxonomy is closed and no new role may be &quot;+</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> 				&quot;introduced (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture)&quot;)</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> 	}</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> 	if len(r.DeclaredBasis) == 0 {</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> 		return gen.GovernanceRole{}, store.ET1(&quot;craft&quot;, ClassGovernanceRole, &quot;Declared Basis&quot;,</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> 			&quot;declared role record carries no Declared Basis: a declaration without a &quot;+</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> 				&quot;recorded basis is an unattributed governance act and is refused &quot;+</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> 				&quot;(WS-B-3 BP-1; ADR-0136 D-3/D-11 recorded-posture doctrine)&quot;)</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> 	}</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> 	declaredAt := r.DeclaredAt</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> 	if declaredAt == &quot;&quot; {</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> 		declaredAt = declaredRoleCanonicalInstant</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> 	}</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> 	return gen.GovernanceRole{</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> 		Id:            r.ID,</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> 		Role:          r.Role,</span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> 		DeclaredBasis: r.DeclaredBasis,</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> 		DeclaredAt:    declaredAt,</span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> 		Metadata:      map[string]any{},</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> 	}, nil</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> }</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> </span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> // roleAssignmentObject mirrors the FB-GOVERNANCE-ROLE-ASSIGNMENT contract</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> // surface with faithful field types: &quot;Declared Role&quot; is a RecordReference</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> // mapping (ExactlyOne, typed FB-GOVERNANCE-ROLE), which the generated Go</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> // struct types as a scalar string and therefore cannot round-trip (same</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> // generated-type posture as the engramObject precedent).</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> type roleAssignmentObject struct {</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> 	Id              string              `yaml:&quot;Id&quot;`</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> 	Role            string              `yaml:&quot;Role&quot;`</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> 	DeclaredRole    gen.RecordReference `yaml:&quot;Declared Role&quot;`</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> 	Assignee        string              `yaml:&quot;Assignee&quot;`</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> 	AssignedBy      string              `yaml:&quot;Assigned By&quot;`</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> 	AssignedAt      string              `yaml:&quot;Assigned At&quot;`</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> 	AssignmentBasis map[string]any      `yaml:&quot;Assignment Basis&quot;`</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> 	Metadata        map[string]any      `yaml:&quot;Metadata&quot;`</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> }</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> </span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> // craftGovernanceRoleAssignment crafts the role assignment record (WS-B-3</span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> // M-B3-2; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-02, BP-2/2A/2B).</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> // An assignment is an attributed governance fact: it must name who assigned,</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> // who received, why and on what basis — every missing attribution surface is</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> // refused typed, never defaulted (the runtime never invents an actor, a</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> // recipient or a governing basis; PI-1). The assigned Role must be a member</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a> // of the closed ADR-0124 role model set (BP-1 vocabulary; E-ENUM-MEMBERSHIP).</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> // Reference existence, chain state and role consistency against the declared</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> // role record are verified at the session boundary (roleAssignmentGuard);</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> // this hop refuses only absent carriage.</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> func craftGovernanceRoleAssignment(r CreateRequest) (roleAssignmentObject, error) {</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> 	if strings.TrimSpace(r.Role) == &quot;&quot; {</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a> 		return roleAssignmentObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceRoleAssignment, &quot;Role&quot;,</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a> 			&quot;role assignment carries no Role: an assignment binds a declared governance &quot;+</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a> 				&quot;role and cannot exist without one (WS-B-3 BP-2; M-B3-2)&quot;)</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a> 	}</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> 	known := false</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> 	for _, role := range governanceRoles {</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a> 		if r.Role == role {</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> 			known = true</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> 			break</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> 		}</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> 	}</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> 	if !known {</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> 		return roleAssignmentObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceRoleAssignment, &quot;Role&quot;,</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> 			&quot;assigned role &quot;+strconv.Quote(r.Role)+&quot; is not a member of the closed ADR-0124 role &quot;+</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> 				&quot;model set (F:7 §5): assignments may only bind declared vocabulary and no new role may &quot;+</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> 				&quot;be introduced by any consumer (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture)&quot;)</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> 	}</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> 	if strings.TrimSpace(r.Assignee) == &quot;&quot; {</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> 		return roleAssignmentObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceRoleAssignment, &quot;Assignee&quot;,</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a> 			&quot;role assignment carries no Assignee: an assignment without a recorded recipient is not &quot;+</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> 				&quot;an attributable governance fact (WS-B-3 BP-2A, AC-B3-2-1; M-B3-2)&quot;)</span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a> 	}</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a> 	if strings.TrimSpace(r.AssignedBy) == &quot;&quot; {</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a> 		return roleAssignmentObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceRoleAssignment, &quot;Assigned By&quot;,</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a> 			&quot;role assignment carries no Assigned By: an assignment without a recorded assigning actor &quot;+</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a> 				&quot;is an unattributed governance act and is refused (WS-B-3 BP-2A, AC-B3-2-1; M-B3-2)&quot;)</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a> 	}</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a> 	if len(r.AssignmentBasis) == 0 {</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> 		return roleAssignmentObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceRoleAssignment, &quot;Assignment Basis&quot;,</span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a> 			&quot;role assignment carries no Assignment Basis: an assignment without a recorded governing &quot;+</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a> 				&quot;basis cannot answer why the role was assigned (WS-B-3 BP-2B; ADR-0136 D-3/D-11 &quot;+</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a> 				&quot;recorded-posture doctrine)&quot;)</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> 	}</span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a> 	if strings.TrimSpace(r.RoleRef) == &quot;&quot; {</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a> 		return roleAssignmentObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceRoleAssignment, &quot;Declared Role&quot;,</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a> 			&quot;role assignment carries no Declared Role reference: assignment lineage &quot;+</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a> 				&quot;(Declaration → Assignment) must be reconstructable from persisted records alone &quot;+</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a> 				&quot;(WS-B-3 BP-2B, AC-B3-2-9; M-B3-2)&quot;)</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a> 	}</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a> 	assignedAt := r.AssignedAt</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a> 	if assignedAt == &quot;&quot; {</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a> 		assignedAt = declaredRoleCanonicalInstant</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a> 	}</span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a> 	return roleAssignmentObject{</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a> 		Id:              r.ID,</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a> 		Role:            r.Role,</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a> 		DeclaredRole:    ref(ClassGovernanceRole, r.RoleRef),</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a> 		Assignee:        r.Assignee,</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a> 		AssignedBy:      r.AssignedBy,</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a> 		AssignedAt:      assignedAt,</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a> 		AssignmentBasis: nonNilMap(r.AssignmentBasis),</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> 		Metadata:        map[string]any{},</span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> 	}, nil</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a> }</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a> </span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a> // governanceOperations is the closed operation catalogue of</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a> // AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03 §6, transcribed</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a> // verbatim (Governance Operations · Runtime Operations · Administrative</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a> // Operations). The catalogue is closed: bindings may only bind declared</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a> // operations and no new operation may be introduced by any consumer</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a> // (E-ENUM-MEMBERSHIP posture). The operation&#39;s declared category is carried</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a> // by this catalogue and the governance operation review record, never</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a> // re-declared per binding (contract field derivation).</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a> var governanceOperations = []string{</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a> 	&quot;Review&quot;, &quot;Approve&quot;, &quot;Promote&quot;, &quot;Reject&quot;, &quot;Retire&quot;, &quot;Escalate&quot;,</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a> 	&quot;Create Event&quot;, &quot;Create Candidate&quot;, &quot;Create Engram Candidate&quot;,</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a> 	&quot;Replay&quot;, &quot;Re-Evaluate&quot;,</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a> 	&quot;Role Assignment&quot;, &quot;Role Revocation&quot;, &quot;Role Retirement&quot;,</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> }</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> </span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> // authorityBindingObject mirrors the FB-GOVERNANCE-AUTHORITY-BINDING contract</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a> // surface with faithful field types: &quot;Declared Role&quot; is a RecordReference</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a> // mapping (ExactlyOne, typed FB-GOVERNANCE-ROLE), which the generated Go</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a> // struct types as a scalar string and therefore cannot round-trip (same</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> // generated-type posture as the engramObject and roleAssignmentObject</span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> // precedents).</span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> type authorityBindingObject struct {</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> 	Id           string              `yaml:&quot;Id&quot;`</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a> 	Role         string              `yaml:&quot;Role&quot;`</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a> 	DeclaredRole gen.RecordReference `yaml:&quot;Declared Role&quot;`</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a> 	Operation    string              `yaml:&quot;Operation&quot;`</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a> 	BoundBy      string              `yaml:&quot;Bound By&quot;`</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> 	BoundAt      string              `yaml:&quot;Bound At&quot;`</span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> 	BindingBasis map[string]any      `yaml:&quot;Binding Basis&quot;`</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a> 	Metadata     map[string]any      `yaml:&quot;Metadata&quot;`</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a> }</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a> </span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a> // craftGovernanceAuthorityBinding crafts the authority binding record</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a> // (WS-B-3 M-B3-3; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-03).</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> // A binding is a governance constraint: it records which declared role may</span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> // perform which operation after governance evaluation, and nothing more</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a> // (ADDENDUM-03 §4). Every missing carriage surface is refused typed, never</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a> // defaulted (the runtime never invents a role, an operation, a binding</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a> // actor or a governing basis; PI-1). The bound Role must be a member of the</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a> // closed ADR-0124 role set and the Operation a member of the closed §6</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> // catalogue (INV-2, E-ENUM-MEMBERSHIP). Provider identity and confidence</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a> // are refused outright on the binding path: provider identity never becomes</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a> // authority (AC-B3-3-7, RAT-B3-3F-1) and confidence never becomes authority</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> // (AC-B3-3-8, RAT-B3-3F-2) — a binding carrying either surface would be an</span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> // authority leak (INV-3/INV-4). Reference existence, chain state and role</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> // consistency against the declared role record are verified at the session</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a> // boundary (authorityBindingGuard); this hop refuses only absent carriage.</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a> func craftGovernanceAuthorityBinding(r CreateRequest) (authorityBindingObject, error) {</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a> 	if strings.TrimSpace(r.Role) == &quot;&quot; {</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Role&quot;,</span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a> 			&quot;authority binding carries no Role: a binding binds a declared governance &quot;+</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a> 				&quot;role and cannot exist without one (WS-B-3 BP-3; M-B3-3)&quot;)</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a> 	}</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a> 	knownRole := false</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a> 	for _, role := range governanceRoles {</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a> 		if r.Role == role {</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a> 			knownRole = true</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a> 			break</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a> 		}</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a> 	}</span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a> 	if !knownRole {</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Role&quot;,</span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> 			&quot;bound role &quot;+strconv.Quote(r.Role)+&quot; is not a member of the closed ADR-0124 role &quot;+</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> 				&quot;model set (F:7 §5): bindings may only bind declared vocabulary and no new role may &quot;+</span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a> 				&quot;be introduced by any consumer (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture)&quot;)</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> 	}</span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> 	if strings.TrimSpace(r.Operation) == &quot;&quot; {</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Operation&quot;,</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a> 			&quot;authority binding carries no Operation: a binding answers which role may perform &quot;+</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a> 				&quot;which operation and cannot exist without one (WS-B-3 BP-3; M-B3-3)&quot;)</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> 	}</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a> 	knownOperation := false</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a> 	for _, op := range governanceOperations {</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a> 		if r.Operation == op {</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a> 			knownOperation = true</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a> 			break</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a> 		}</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> 	}</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> 	if !knownOperation {</span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Operation&quot;,</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> 			&quot;bound operation &quot;+strconv.Quote(r.Operation)+&quot; is not a member of the closed &quot;+</span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a> 				&quot;ADDENDUM-03 §6 operation catalogue: bindings may only bind declared operations &quot;+</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a> 				&quot;and no new operation may be introduced by any consumer (WS-B-3 BP-3; &quot;+</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a> 				&quot;E-ENUM-MEMBERSHIP posture)&quot;)</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a> 	}</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a> 	if strings.TrimSpace(r.ProviderIdentity) != &quot;&quot; {</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Provider Identity&quot;,</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a> 			&quot;authority binding carries a Provider Identity surface: provider identity is provenance, &quot;+</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a> 				&quot;never authority (DP-ID-C) and a binding is a governance constraint, never a provider &quot;+</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a> 				&quot;authority grant — the surface is refused fail-closed (WS-B-3 AC-B3-3-7; RAT-B3-3F-1)&quot;)</span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a> 	}</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a> 	if strings.TrimSpace(r.Confidence) != &quot;&quot; {</span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Confidence&quot;,</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a> 			&quot;authority binding carries a Confidence surface: confidence never becomes authority &quot;+</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a> 				&quot;(D13; IA-07 §8.3) and a binding is a governance constraint, never a confidence-derived &quot;+</span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a> 				&quot;grant — the surface is refused fail-closed (WS-B-3 AC-B3-3-8; RAT-B3-3F-2)&quot;)</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a> 	}</span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a> 	if strings.TrimSpace(r.BoundBy) == &quot;&quot; {</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Bound By&quot;,</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a> 			&quot;authority binding carries no Bound By: a binding without a recorded binding actor &quot;+</span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> 				&quot;is an unattributed governance act and is refused (WS-B-3 AC-B3-3-2; M-B3-3)&quot;)</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a> 	}</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a> 	if len(r.BindingBasis) == 0 {</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Binding Basis&quot;,</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a> 			&quot;authority binding carries no Binding Basis: authority exists only after governance &quot;+</span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a> 				&quot;evaluation and a binding without a recorded governing basis records no evaluation &quot;+</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a> 				&quot;(WS-B-3 ADDENDUM-03 §3; ADR-0136 D-3/D-11 recorded-posture doctrine)&quot;)</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a> 	}</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a> 	if strings.TrimSpace(r.RoleRef) == &quot;&quot; {</span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a> 		return authorityBindingObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceAuthorityBinding, &quot;Declared Role&quot;,</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a> 			&quot;authority binding carries no Declared Role reference: binding lineage &quot;+</span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a> 				&quot;(Declaration → Binding) must be reconstructable from persisted records alone &quot;+</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a> 				&quot;(WS-B-3 AC-B3-3-9; M-B3-3)&quot;)</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a> 	}</span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a> 	boundAt := r.BoundAt</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a> 	if boundAt == &quot;&quot; {</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a> 		boundAt = declaredRoleCanonicalInstant</span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a> 	}</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a> 	return authorityBindingObject{</span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a> 		Id:           r.ID,</span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a> 		Role:         r.Role,</span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a> 		DeclaredRole: ref(ClassGovernanceRole, r.RoleRef),</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a> 		Operation:    r.Operation,</span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a> 		BoundBy:      r.BoundBy,</span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a> 		BoundAt:      boundAt,</span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a> 		BindingBasis: nonNilMap(r.BindingBasis),</span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a> 		Metadata:     map[string]any{},</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a> 	}, nil</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a> }</span>
+<span id="L851"><a href="#L851" aria-label="Line 851">851</a> </span>
+<span id="L852"><a href="#L852" aria-label="Line 852">852</a> // craftGovernanceOperationPermission crafts the operation permission record</span>
+<span id="L853"><a href="#L853" aria-label="Line 853">853</a> // (WS-B-3 M-B3-4; AUTHORITY-ECOS-F-15-WS-B-3-COMMISSION-01 ADDENDUM-04).</span>
+<span id="L854"><a href="#L854" aria-label="Line 854">854</a> // A permission is a declared, attributed, replayable, auditable governance</span>
+<span id="L855"><a href="#L855" aria-label="Line 855">855</a> // record answering one question — may this assigned role participate in</span>
+<span id="L856"><a href="#L856" aria-label="Line 856">856</a> // this governance operation? — and nothing more (ADDENDUM-04 §4). Every</span>
+<span id="L857"><a href="#L857" aria-label="Line 857">857</a> // missing carriage surface is refused typed, never defaulted (the runtime</span>
+<span id="L858"><a href="#L858" aria-label="Line 858">858</a> // never invents a role, an operation, a permission actor, a governing basis</span>
+<span id="L859"><a href="#L859" aria-label="Line 859">859</a> // or a lineage reference; PI-1). The permitted Role must be a member of the</span>
+<span id="L860"><a href="#L860" aria-label="Line 860">860</a> // closed ADR-0124 role set and the Operation a member of the closed §6</span>
+<span id="L861"><a href="#L861" aria-label="Line 861">861</a> // catalogue (INV-2, E-ENUM-MEMBERSHIP). Provider identity and confidence</span>
+<span id="L862"><a href="#L862" aria-label="Line 862">862</a> // are refused outright on the permission path: a permission never carries a</span>
+<span id="L863"><a href="#L863" aria-label="Line 863">863</a> // provider, confidence, authentication, capability, ACL or requester-evaluated</span>
+<span id="L864"><a href="#L864" aria-label="Line 864">864</a> // access surface (INV-4; AC-B3-4-6, AC-B3-4-10; RAT-B3-4F-1). The permission</span>
+<span id="L865"><a href="#L865" aria-label="Line 865">865</a> // never grants authority directly: authority remains governance-evaluated</span>
+<span id="L866"><a href="#L866" aria-label="Line 866">866</a> // through the referenced binding chain (INV-4; RAT-B3-4F-5), and the record</span>
+<span id="L867"><a href="#L867" aria-label="Line 867">867</a> // structurally carries no authority-grant field. Reference existence, chain</span>
+<span id="L868"><a href="#L868" aria-label="Line 868">868</a> // state, role consistency and binding-permission consistency are verified at</span>
+<span id="L869"><a href="#L869" aria-label="Line 869">869</a> // the session boundary (operationPermissionGuard); this hop refuses only</span>
+<span id="L870"><a href="#L870" aria-label="Line 870">870</a> // absent carriage.</span>
+<span id="L871"><a href="#L871" aria-label="Line 871">871</a> func craftGovernanceOperationPermission(r CreateRequest) (operationPermissionObject, error) {</span>
+<span id="L872"><a href="#L872" aria-label="Line 872">872</a> 	if strings.TrimSpace(r.Role) == &quot;&quot; {</span>
+<span id="L873"><a href="#L873" aria-label="Line 873">873</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Role&quot;,</span>
+<span id="L874"><a href="#L874" aria-label="Line 874">874</a> 			&quot;operation permission carries no Role: a permission permits a declared governance &quot;+</span>
+<span id="L875"><a href="#L875" aria-label="Line 875">875</a> 				&quot;role and cannot exist without one (WS-B-3 BP-3; M-B3-4)&quot;)</span>
+<span id="L876"><a href="#L876" aria-label="Line 876">876</a> 	}</span>
+<span id="L877"><a href="#L877" aria-label="Line 877">877</a> 	knownRole := false</span>
+<span id="L878"><a href="#L878" aria-label="Line 878">878</a> 	for _, role := range governanceRoles {</span>
+<span id="L879"><a href="#L879" aria-label="Line 879">879</a> 		if r.Role == role {</span>
+<span id="L880"><a href="#L880" aria-label="Line 880">880</a> 			knownRole = true</span>
+<span id="L881"><a href="#L881" aria-label="Line 881">881</a> 			break</span>
+<span id="L882"><a href="#L882" aria-label="Line 882">882</a> 		}</span>
+<span id="L883"><a href="#L883" aria-label="Line 883">883</a> 	}</span>
+<span id="L884"><a href="#L884" aria-label="Line 884">884</a> 	if !knownRole {</span>
+<span id="L885"><a href="#L885" aria-label="Line 885">885</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Role&quot;,</span>
+<span id="L886"><a href="#L886" aria-label="Line 886">886</a> 			&quot;permitted role &quot;+strconv.Quote(r.Role)+&quot; is not a member of the closed ADR-0124 role &quot;+</span>
+<span id="L887"><a href="#L887" aria-label="Line 887">887</a> 				&quot;model set (F:7 §5): permissions may only permit declared vocabulary and no new role may &quot;+</span>
+<span id="L888"><a href="#L888" aria-label="Line 888">888</a> 				&quot;be introduced by any consumer (WS-B-3 BP-1; E-ENUM-MEMBERSHIP posture; M-B3-4)&quot;)</span>
+<span id="L889"><a href="#L889" aria-label="Line 889">889</a> 	}</span>
+<span id="L890"><a href="#L890" aria-label="Line 890">890</a> 	if strings.TrimSpace(r.Operation) == &quot;&quot; {</span>
+<span id="L891"><a href="#L891" aria-label="Line 891">891</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Operation&quot;,</span>
+<span id="L892"><a href="#L892" aria-label="Line 892">892</a> 			&quot;operation permission carries no Operation: a permission answers which role may &quot;+</span>
+<span id="L893"><a href="#L893" aria-label="Line 893">893</a> 				&quot;participate in which operation and cannot exist without one (WS-B-3 BP-3; M-B3-4)&quot;)</span>
+<span id="L894"><a href="#L894" aria-label="Line 894">894</a> 	}</span>
+<span id="L895"><a href="#L895" aria-label="Line 895">895</a> 	knownOperation := false</span>
+<span id="L896"><a href="#L896" aria-label="Line 896">896</a> 	for _, op := range governanceOperations {</span>
+<span id="L897"><a href="#L897" aria-label="Line 897">897</a> 		if r.Operation == op {</span>
+<span id="L898"><a href="#L898" aria-label="Line 898">898</a> 			knownOperation = true</span>
+<span id="L899"><a href="#L899" aria-label="Line 899">899</a> 			break</span>
+<span id="L900"><a href="#L900" aria-label="Line 900">900</a> 		}</span>
+<span id="L901"><a href="#L901" aria-label="Line 901">901</a> 	}</span>
+<span id="L902"><a href="#L902" aria-label="Line 902">902</a> 	if !knownOperation {</span>
+<span id="L903"><a href="#L903" aria-label="Line 903">903</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Operation&quot;,</span>
+<span id="L904"><a href="#L904" aria-label="Line 904">904</a> 			&quot;permitted operation &quot;+strconv.Quote(r.Operation)+&quot; is not a member of the closed &quot;+</span>
+<span id="L905"><a href="#L905" aria-label="Line 905">905</a> 				&quot;ADDENDUM-03 §6 operation catalogue: permissions may only permit declared operations &quot;+</span>
+<span id="L906"><a href="#L906" aria-label="Line 906">906</a> 				&quot;and no new operation may be introduced by any consumer (WS-B-3 BP-3; &quot;+</span>
+<span id="L907"><a href="#L907" aria-label="Line 907">907</a> 				&quot;E-ENUM-MEMBERSHIP posture; M-B3-4)&quot;)</span>
+<span id="L908"><a href="#L908" aria-label="Line 908">908</a> 	}</span>
+<span id="L909"><a href="#L909" aria-label="Line 909">909</a> 	if strings.TrimSpace(r.ProviderIdentity) != &quot;&quot; {</span>
+<span id="L910"><a href="#L910" aria-label="Line 910">910</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Provider Identity&quot;,</span>
+<span id="L911"><a href="#L911" aria-label="Line 911">911</a> 			&quot;operation permission carries a Provider Identity surface: provider identity is provenance, &quot;+</span>
+<span id="L912"><a href="#L912" aria-label="Line 912">912</a> 				&quot;never authority (DP-ID-C) and a permission is an operation-participation constraint, &quot;+</span>
+<span id="L913"><a href="#L913" aria-label="Line 913">913</a> 				&quot;never a provider authority grant — the surface is refused fail-closed &quot;+</span>
+<span id="L914"><a href="#L914" aria-label="Line 914">914</a> 				&quot;(WS-B-3 ADDENDUM-04 INV-4; AC-B3-4-10; M-B3-4)&quot;)</span>
+<span id="L915"><a href="#L915" aria-label="Line 915">915</a> 	}</span>
+<span id="L916"><a href="#L916" aria-label="Line 916">916</a> 	if strings.TrimSpace(r.Confidence) != &quot;&quot; {</span>
+<span id="L917"><a href="#L917" aria-label="Line 917">917</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Confidence&quot;,</span>
+<span id="L918"><a href="#L918" aria-label="Line 918">918</a> 			&quot;operation permission carries a Confidence surface: permissions never influence &quot;+</span>
+<span id="L919"><a href="#L919" aria-label="Line 919">919</a> 				&quot;confidence (WS-B-3 AC-B3-4-6; RAT-B3-4F-1) and a permission is a governance record, &quot;+</span>
+<span id="L920"><a href="#L920" aria-label="Line 920">920</a> 				&quot;never a confidence-derived grant — the surface is refused fail-closed &quot;+</span>
+<span id="L921"><a href="#L921" aria-label="Line 921">921</a> 				&quot;(WS-B-3 ADDENDUM-04 INV-4/INV-5; M-B3-4)&quot;)</span>
+<span id="L922"><a href="#L922" aria-label="Line 922">922</a> 	}</span>
+<span id="L923"><a href="#L923" aria-label="Line 923">923</a> 	if strings.TrimSpace(r.PermittedBy) == &quot;&quot; {</span>
+<span id="L924"><a href="#L924" aria-label="Line 924">924</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Permitted By&quot;,</span>
+<span id="L925"><a href="#L925" aria-label="Line 925">925</a> 			&quot;operation permission carries no Permitted By: a permission without a recorded &quot;+</span>
+<span id="L926"><a href="#L926" aria-label="Line 926">926</a> 				&quot;permission actor is an unattributed governance act and is refused &quot;+</span>
+<span id="L927"><a href="#L927" aria-label="Line 927">927</a> 				&quot;(WS-B-3 AC-B3-4-2; M-B3-4)&quot;)</span>
+<span id="L928"><a href="#L928" aria-label="Line 928">928</a> 	}</span>
+<span id="L929"><a href="#L929" aria-label="Line 929">929</a> 	if len(r.PermissionBasis) == 0 {</span>
+<span id="L930"><a href="#L930" aria-label="Line 930">930</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Permission Basis&quot;,</span>
+<span id="L931"><a href="#L931" aria-label="Line 931">931</a> 			&quot;operation permission carries no Permission Basis: a permission records a governance &quot;+</span>
+<span id="L932"><a href="#L932" aria-label="Line 932">932</a> 				&quot;evaluation (ADDENDUM-04 §4) and a permission without a recorded governing basis &quot;+</span>
+<span id="L933"><a href="#L933" aria-label="Line 933">933</a> 				&quot;records none (WS-B-3 ADR-0136 D-3/D-11 recorded-posture doctrine; M-B3-4)&quot;)</span>
+<span id="L934"><a href="#L934" aria-label="Line 934">934</a> 	}</span>
+<span id="L935"><a href="#L935" aria-label="Line 935">935</a> 	if strings.TrimSpace(r.RoleRef) == &quot;&quot; {</span>
+<span id="L936"><a href="#L936" aria-label="Line 936">936</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Declared Role&quot;,</span>
+<span id="L937"><a href="#L937" aria-label="Line 937">937</a> 			&quot;operation permission carries no Declared Role reference: permission lineage &quot;+</span>
+<span id="L938"><a href="#L938" aria-label="Line 938">938</a> 				&quot;(Declaration → Binding → Permission) must be reconstructable from persisted records &quot;+</span>
+<span id="L939"><a href="#L939" aria-label="Line 939">939</a> 				&quot;alone (WS-B-3 AC-B3-4-3; M-B3-4)&quot;)</span>
+<span id="L940"><a href="#L940" aria-label="Line 940">940</a> 	}</span>
+<span id="L941"><a href="#L941" aria-label="Line 941">941</a> 	if strings.TrimSpace(r.BindingRef) == &quot;&quot; {</span>
+<span id="L942"><a href="#L942" aria-label="Line 942">942</a> 		return operationPermissionObject{}, store.ET1(&quot;craft&quot;, ClassGovernanceOperationPermission, &quot;Authority Binding&quot;,</span>
+<span id="L943"><a href="#L943" aria-label="Line 943">943</a> 			&quot;operation permission carries no Authority Binding reference: a permission realises a &quot;+</span>
+<span id="L944"><a href="#L944" aria-label="Line 944">944</a> 				&quot;declared governance constraint and never stands alone — authority remains &quot;+</span>
+<span id="L945"><a href="#L945" aria-label="Line 945">945</a> 				&quot;governance-evaluated through the binding chain (WS-B-3 AC-B3-4-4; ADDENDUM-04 INV-4; M-B3-4)&quot;)</span>
+<span id="L946"><a href="#L946" aria-label="Line 946">946</a> 	}</span>
+<span id="L947"><a href="#L947" aria-label="Line 947">947</a> 	permittedAt := r.PermittedAt</span>
+<span id="L948"><a href="#L948" aria-label="Line 948">948</a> 	if permittedAt == &quot;&quot; {</span>
+<span id="L949"><a href="#L949" aria-label="Line 949">949</a> 		permittedAt = declaredRoleCanonicalInstant</span>
+<span id="L950"><a href="#L950" aria-label="Line 950">950</a> 	}</span>
+<span id="L951"><a href="#L951" aria-label="Line 951">951</a> 	return operationPermissionObject{</span>
+<span id="L952"><a href="#L952" aria-label="Line 952">952</a> 		Id:               r.ID,</span>
+<span id="L953"><a href="#L953" aria-label="Line 953">953</a> 		Role:             r.Role,</span>
+<span id="L954"><a href="#L954" aria-label="Line 954">954</a> 		DeclaredRole:     ref(ClassGovernanceRole, r.RoleRef),</span>
+<span id="L955"><a href="#L955" aria-label="Line 955">955</a> 		AuthorityBinding: ref(ClassGovernanceAuthorityBinding, r.BindingRef),</span>
+<span id="L956"><a href="#L956" aria-label="Line 956">956</a> 		Operation:        r.Operation,</span>
+<span id="L957"><a href="#L957" aria-label="Line 957">957</a> 		PermittedBy:      r.PermittedBy,</span>
+<span id="L958"><a href="#L958" aria-label="Line 958">958</a> 		PermittedAt:      permittedAt,</span>
+<span id="L959"><a href="#L959" aria-label="Line 959">959</a> 		PermissionBasis:  nonNilMap(r.PermissionBasis),</span>
+<span id="L960"><a href="#L960" aria-label="Line 960">960</a> 		Metadata:         map[string]any{},</span>
+<span id="L961"><a href="#L961" aria-label="Line 961">961</a> 	}, nil</span>
+<span id="L962"><a href="#L962" aria-label="Line 962">962</a> }</span>
+<span id="L963"><a href="#L963" aria-label="Line 963">963</a> </span>
+<span id="L964"><a href="#L964" aria-label="Line 964">964</a> // operationPermissionObject mirrors the FB-GOVERNANCE-OPERATION-PERMISSION</span>
+<span id="L965"><a href="#L965" aria-label="Line 965">965</a> // contract surface with faithful field types: &quot;Declared Role&quot; and &quot;Authority</span>
+<span id="L966"><a href="#L966" aria-label="Line 966">966</a> // Binding&quot; are RecordReference mappings (ExactlyOne, typed</span>
+<span id="L967"><a href="#L967" aria-label="Line 967">967</a> // FB-GOVERNANCE-ROLE / FB-GOVERNANCE-AUTHORITY-BINDING), which the generated</span>
+<span id="L968"><a href="#L968" aria-label="Line 968">968</a> // Go struct types as scalar strings and therefore cannot round-trip (same</span>
+<span id="L969"><a href="#L969" aria-label="Line 969">969</a> // generated-type posture as the authorityBindingObject precedent).</span>
+<span id="L970"><a href="#L970" aria-label="Line 970">970</a> type operationPermissionObject struct {</span>
+<span id="L971"><a href="#L971" aria-label="Line 971">971</a> 	Id               string              `yaml:&quot;Id&quot;`</span>
+<span id="L972"><a href="#L972" aria-label="Line 972">972</a> 	Role             string              `yaml:&quot;Role&quot;`</span>
+<span id="L973"><a href="#L973" aria-label="Line 973">973</a> 	DeclaredRole     gen.RecordReference `yaml:&quot;Declared Role&quot;`</span>
+<span id="L974"><a href="#L974" aria-label="Line 974">974</a> 	AuthorityBinding gen.RecordReference `yaml:&quot;Authority Binding&quot;`</span>
+<span id="L975"><a href="#L975" aria-label="Line 975">975</a> 	Operation        string              `yaml:&quot;Operation&quot;`</span>
+<span id="L976"><a href="#L976" aria-label="Line 976">976</a> 	PermittedBy      string              `yaml:&quot;Permitted By&quot;`</span>
+<span id="L977"><a href="#L977" aria-label="Line 977">977</a> 	PermittedAt      string              `yaml:&quot;Permitted At&quot;`</span>
+<span id="L978"><a href="#L978" aria-label="Line 978">978</a> 	PermissionBasis  map[string]any      `yaml:&quot;Permission Basis&quot;`</span>
+<span id="L979"><a href="#L979" aria-label="Line 979">979</a> 	Metadata         map[string]any      `yaml:&quot;Metadata&quot;`</span>
+<span id="L980"><a href="#L980" aria-label="Line 980">980</a> }</span>
+<span id="L981"><a href="#L981" aria-label="Line 981">981</a> </span>
+<span id="L982"><a href="#L982" aria-label="Line 982">982</a> // craftObject crafts the family object with corpus-faithful defaults. Every</span>
+<span id="L983"><a href="#L983" aria-label="Line 983">983</a> // declared field is present (the generated validator enforces the declared</span>
+<span id="L984"><a href="#L984" aria-label="Line 984">984</a> // field set); declared-set fields that the operator does not supply carry</span>
+<span id="L985"><a href="#L985" aria-label="Line 985">985</a> // the certified corpus defaults.</span>
+<span id="L986"><a href="#L986" aria-label="Line 986">986</a> // declaredProfiles lifts the typed declared profiles into the any-typed</span>
+<span id="L987"><a href="#L987" aria-label="Line 987">987</a> // contract surface, preserving the undeclared empty-map posture of record</span>
+<span id="L988"><a href="#L988" aria-label="Line 988">988</a> // (every recorded digest unchanged — optional-means-optional).</span>
+<span id="L989"><a href="#L989" aria-label="Line 989">989</a> func declaredProfiles(profiles map[string]confidence.Profile) map[string]any {</span>
+<span id="L990"><a href="#L990" aria-label="Line 990">990</a> 	if len(profiles) == 0 {</span>
+<span id="L991"><a href="#L991" aria-label="Line 991">991</a> 		return map[string]any{}</span>
+<span id="L992"><a href="#L992" aria-label="Line 992">992</a> 	}</span>
+<span id="L993"><a href="#L993" aria-label="Line 993">993</a> 	out := make(map[string]any, len(profiles))</span>
+<span id="L994"><a href="#L994" aria-label="Line 994">994</a> 	for perspective, profile := range profiles {</span>
+<span id="L995"><a href="#L995" aria-label="Line 995">995</a> 		out[perspective] = profile</span>
+<span id="L996"><a href="#L996" aria-label="Line 996">996</a> 	}</span>
+<span id="L997"><a href="#L997" aria-label="Line 997">997</a> 	return out</span>
+<span id="L998"><a href="#L998" aria-label="Line 998">998</a> }</span>
+<span id="L999"><a href="#L999" aria-label="Line 999">999</a> </span>
+<span id="L1000"><a href="#L1000" aria-label="Line 1000">1000</a> // declaredInterpretations lifts the typed declared interpretations into the</span>
+<span id="L1001"><a href="#L1001" aria-label="Line 1001">1001</a> // StructuredRecord posture the generated contract slice carries, preserving</span>
+<span id="L1002"><a href="#L1002" aria-label="Line 1002">1002</a> // the undeclared empty-slice posture of record (every recorded digest</span>
+<span id="L1003"><a href="#L1003" aria-label="Line 1003">1003</a> // unchanged — optional-means-optional).</span>
+<span id="L1004"><a href="#L1004" aria-label="Line 1004">1004</a> func declaredInterpretations(interpretations []confidence.Interpretation) []map[string]any {</span>
+<span id="L1005"><a href="#L1005" aria-label="Line 1005">1005</a> 	if len(interpretations) == 0 {</span>
+<span id="L1006"><a href="#L1006" aria-label="Line 1006">1006</a> 		return []map[string]any{}</span>
+<span id="L1007"><a href="#L1007" aria-label="Line 1007">1007</a> 	}</span>
+<span id="L1008"><a href="#L1008" aria-label="Line 1008">1008</a> 	out := make([]map[string]any, 0, len(interpretations))</span>
+<span id="L1009"><a href="#L1009" aria-label="Line 1009">1009</a> 	for _, interpretation := range interpretations {</span>
+<span id="L1010"><a href="#L1010" aria-label="Line 1010">1010</a> 		out = append(out, map[string]any{</span>
+<span id="L1011"><a href="#L1011" aria-label="Line 1011">1011</a> 			&quot;Perspective&quot;:    interpretation.Perspective,</span>
+<span id="L1012"><a href="#L1012" aria-label="Line 1012">1012</a> 			&quot;Class&quot;:          string(interpretation.Class),</span>
+<span id="L1013"><a href="#L1013" aria-label="Line 1013">1013</a> 			&quot;Rationale&quot;:      interpretation.Rationale,</span>
+<span id="L1014"><a href="#L1014" aria-label="Line 1014">1014</a> 			&quot;Evidence Basis&quot;: interpretation.EvidenceBasis,</span>
+<span id="L1015"><a href="#L1015" aria-label="Line 1015">1015</a> 		})</span>
+<span id="L1016"><a href="#L1016" aria-label="Line 1016">1016</a> 	}</span>
+<span id="L1017"><a href="#L1017" aria-label="Line 1017">1017</a> 	return out</span>
+<span id="L1018"><a href="#L1018" aria-label="Line 1018">1018</a> }</span>
+<span id="L1019"><a href="#L1019" aria-label="Line 1019">1019</a> </span>
+<span id="L1020"><a href="#L1020" aria-label="Line 1020">1020</a> func craftObject(class string, r CreateRequest) (any, error) {</span>
+<span id="L1021"><a href="#L1021" aria-label="Line 1021">1021</a> 	switch class {</span>
+<span id="L1022"><a href="#L1022" aria-label="Line 1022">1022</a> 	case ClassAssertion:</span>
+<span id="L1023"><a href="#L1023" aria-label="Line 1023">1023</a> 		conf, err := confidenceOf(r.Confidence)</span>
+<span id="L1024"><a href="#L1024" aria-label="Line 1024">1024</a> 		if err != nil {</span>
+<span id="L1025"><a href="#L1025" aria-label="Line 1025">1025</a> 			return nil, err</span>
+<span id="L1026"><a href="#L1026" aria-label="Line 1026">1026</a> 		}</span>
+<span id="L1027"><a href="#L1027" aria-label="Line 1027">1027</a> 		// PC-02 assertion-level perspective confidence profiles (EXECUTION-01</span>
+<span id="L1028"><a href="#L1028" aria-label="Line 1028">1028</a> 		// §6): declared profiles are validated against the closed surface of</span>
+<span id="L1029"><a href="#L1029" aria-label="Line 1029">1029</a> 		// record and materialise as typed profile structs inside the contract</span>
+<span id="L1030"><a href="#L1030" aria-label="Line 1030">1030</a> 		// map; undeclared craft keeps the recorded empty map — every recorded</span>
+<span id="L1031"><a href="#L1031" aria-label="Line 1031">1031</a> 		// digest unchanged (optional-means-optional; ADDENDUM-02 §6).</span>
+<span id="L1032"><a href="#L1032" aria-label="Line 1032">1032</a> 		profiles, err := confidence.NormaliseProfiles(declaredProfiles(r.PerspectiveConfidenceProfiles))</span>
+<span id="L1033"><a href="#L1033" aria-label="Line 1033">1033</a> 		if err != nil {</span>
+<span id="L1034"><a href="#L1034" aria-label="Line 1034">1034</a> 			return nil, err</span>
+<span id="L1035"><a href="#L1035" aria-label="Line 1035">1035</a> 		}</span>
+<span id="L1036"><a href="#L1036" aria-label="Line 1036">1036</a> 		// PIR-D5 assertion-level perspective interpretations (PIR-D5;</span>
+<span id="L1037"><a href="#L1037" aria-label="Line 1037">1037</a> 		// GOVERNANCE-DISPOSITION-01 §2/§7): declared interpretations are</span>
+<span id="L1038"><a href="#L1038" aria-label="Line 1038">1038</a> 		// validated against the closed eight-class surface of record and</span>
+<span id="L1039"><a href="#L1039" aria-label="Line 1039">1039</a> 		// materialise as validated canonical StructuredRecords in the contract</span>
+<span id="L1040"><a href="#L1040" aria-label="Line 1040">1040</a> 		// slice; undeclared craft keeps the recorded empty slice — every</span>
+<span id="L1041"><a href="#L1041" aria-label="Line 1041">1041</a> 		// recorded digest unchanged (optional-means-optional).</span>
+<span id="L1042"><a href="#L1042" aria-label="Line 1042">1042</a> 		interpretations, err := confidence.NormaliseInterpretations(declaredInterpretations(r.PerspectiveInterpretations))</span>
+<span id="L1043"><a href="#L1043" aria-label="Line 1043">1043</a> 		if err != nil {</span>
+<span id="L1044"><a href="#L1044" aria-label="Line 1044">1044</a> 			return nil, err</span>
+<span id="L1045"><a href="#L1045" aria-label="Line 1045">1045</a> 		}</span>
+<span id="L1046"><a href="#L1046" aria-label="Line 1046">1046</a> 		statement := r.Statement</span>
+<span id="L1047"><a href="#L1047" aria-label="Line 1047">1047</a> 		if statement == &quot;&quot; {</span>
+<span id="L1048"><a href="#L1048" aria-label="Line 1048">1048</a> 			statement = &quot;Operator-crafted assertion &quot; + r.ID</span>
+<span id="L1049"><a href="#L1049" aria-label="Line 1049">1049</a> 		}</span>
+<span id="L1050"><a href="#L1050" aria-label="Line 1050">1050</a> 		return gen.Assertion{</span>
+<span id="L1051"><a href="#L1051" aria-label="Line 1051">1051</a> 			Id:                            r.ID,</span>
+<span id="L1052"><a href="#L1052" aria-label="Line 1052">1052</a> 			Statement:                     statement,</span>
+<span id="L1053"><a href="#L1053" aria-label="Line 1053">1053</a> 			FactStatus:                    &quot;Evidenced&quot;,</span>
+<span id="L1054"><a href="#L1054" aria-label="Line 1054">1054</a> 			CanonicalConfidence:           conf,</span>
+<span id="L1055"><a href="#L1055" aria-label="Line 1055">1055</a> 			PerspectiveConfidenceProfiles: profiles,</span>
+<span id="L1056"><a href="#L1056" aria-label="Line 1056">1056</a> 			Evidence:                      []gen.RecordReference{ref(ClassAssertion, r.ID+&quot;-evidence-000&quot;)},</span>
+<span id="L1057"><a href="#L1057" aria-label="Line 1057">1057</a> 			Provenance:                    &quot;Declared&quot;,</span>
+<span id="L1058"><a href="#L1058" aria-label="Line 1058">1058</a> 			Authority:                     map[string]any{&quot;regime&quot;: &quot;organisational&quot;, &quot;authority_ref&quot;: &quot;ECOS-F&quot;},</span>
+<span id="L1059"><a href="#L1059" aria-label="Line 1059">1059</a> 			Behaviour:                     map[string]any{&quot;profile&quot;: &quot;default&quot;},</span>
+<span id="L1060"><a href="#L1060" aria-label="Line 1060">1060</a> 			PerspectiveInterpretations:    interpretations,</span>
+<span id="L1061"><a href="#L1061" aria-label="Line 1061">1061</a> 			DerivedFrom:                   []gen.RecordReference{},</span>
+<span id="L1062"><a href="#L1062" aria-label="Line 1062">1062</a> 			Supersedes:                    []gen.RecordReference{},</span>
+<span id="L1063"><a href="#L1063" aria-label="Line 1063">1063</a> 			Contradictions:                []gen.RecordReference{},</span>
+<span id="L1064"><a href="#L1064" aria-label="Line 1064">1064</a> 			Metadata:                      map[string]any{},</span>
+<span id="L1065"><a href="#L1065" aria-label="Line 1065">1065</a> 			VisibilityClassification:      &quot;Standard&quot;,</span>
+<span id="L1066"><a href="#L1066" aria-label="Line 1066">1066</a> 		}, nil</span>
+<span id="L1067"><a href="#L1067" aria-label="Line 1067">1067</a> 	case ClassPerspective:</span>
+<span id="L1068"><a href="#L1068" aria-label="Line 1068">1068</a> 		purpose := r.Purpose</span>
+<span id="L1069"><a href="#L1069" aria-label="Line 1069">1069</a> 		if purpose == &quot;&quot; {</span>
+<span id="L1070"><a href="#L1070" aria-label="Line 1070">1070</a> 			purpose = &quot;Operator-crafted perspective &quot; + r.ID</span>
+<span id="L1071"><a href="#L1071" aria-label="Line 1071">1071</a> 		}</span>
+<span id="L1072"><a href="#L1072" aria-label="Line 1072">1072</a> 		return gen.Perspective{</span>
+<span id="L1073"><a href="#L1073" aria-label="Line 1073">1073</a> 			Id:              r.ID,</span>
+<span id="L1074"><a href="#L1074" aria-label="Line 1074">1074</a> 			Version:         &quot;version&quot;,</span>
+<span id="L1075"><a href="#L1075" aria-label="Line 1075">1075</a> 			Purpose:         purpose,</span>
+<span id="L1076"><a href="#L1076" aria-label="Line 1076">1076</a> 			Configuration:   map[string]any{&quot;note&quot;: &quot;Configuration&quot;},</span>
+<span id="L1077"><a href="#L1077" aria-label="Line 1077">1077</a> 			GovernanceRules: map[string]any{&quot;note&quot;: &quot;Governance Rules&quot;},</span>
+<span id="L1078"><a href="#L1078" aria-label="Line 1078">1078</a> 			Scope:           map[string]any{&quot;note&quot;: &quot;Scope&quot;},</span>
+<span id="L1079"><a href="#L1079" aria-label="Line 1079">1079</a> 			Lifecycle:       &quot;Draft&quot;,</span>
+<span id="L1080"><a href="#L1080" aria-label="Line 1080">1080</a> 			Lineage:         map[string]any{},</span>
+<span id="L1081"><a href="#L1081" aria-label="Line 1081">1081</a> 			Metadata:        map[string]any{},</span>
+<span id="L1082"><a href="#L1082" aria-label="Line 1082">1082</a> 		}, nil</span>
+<span id="L1083"><a href="#L1083" aria-label="Line 1083">1083</a> 	case ClassLens:</span>
+<span id="L1084"><a href="#L1084" aria-label="Line 1084">1084</a> 		purpose := r.Purpose</span>
+<span id="L1085"><a href="#L1085" aria-label="Line 1085">1085</a> 		if purpose == &quot;&quot; {</span>
+<span id="L1086"><a href="#L1086" aria-label="Line 1086">1086</a> 			purpose = &quot;Operator-crafted lens &quot; + r.ID</span>
+<span id="L1087"><a href="#L1087" aria-label="Line 1087">1087</a> 		}</span>
+<span id="L1088"><a href="#L1088" aria-label="Line 1088">1088</a> 		return gen.Lens{</span>
+<span id="L1089"><a href="#L1089" aria-label="Line 1089">1089</a> 			Id:              r.ID,</span>
+<span id="L1090"><a href="#L1090" aria-label="Line 1090">1090</a> 			Version:         &quot;version&quot;,</span>
+<span id="L1091"><a href="#L1091" aria-label="Line 1091">1091</a> 			Purpose:         purpose,</span>
+<span id="L1092"><a href="#L1092" aria-label="Line 1092">1092</a> 			Configuration:   map[string]any{&quot;note&quot;: &quot;Configuration&quot;},</span>
+<span id="L1093"><a href="#L1093" aria-label="Line 1093">1093</a> 			GovernanceRules: map[string]any{&quot;note&quot;: &quot;Governance Rules&quot;},</span>
+<span id="L1094"><a href="#L1094" aria-label="Line 1094">1094</a> 			Scope:           map[string]any{&quot;note&quot;: &quot;Scope&quot;},</span>
+<span id="L1095"><a href="#L1095" aria-label="Line 1095">1095</a> 			Vocabulary:      []gen.RecordReference{},</span>
+<span id="L1096"><a href="#L1096" aria-label="Line 1096">1096</a> 			Lifecycle:       &quot;Draft&quot;,</span>
+<span id="L1097"><a href="#L1097" aria-label="Line 1097">1097</a> 			Lineage:         map[string]any{},</span>
+<span id="L1098"><a href="#L1098" aria-label="Line 1098">1098</a> 			Metadata:        map[string]any{},</span>
+<span id="L1099"><a href="#L1099" aria-label="Line 1099">1099</a> 		}, nil</span>
+<span id="L1100"><a href="#L1100" aria-label="Line 1100">1100</a> 	case ClassEngram:</span>
+<span id="L1101"><a href="#L1101" aria-label="Line 1101">1101</a> 		conf, err := confidenceOf(r.Confidence)</span>
+<span id="L1102"><a href="#L1102" aria-label="Line 1102">1102</a> 		if err != nil {</span>
+<span id="L1103"><a href="#L1103" aria-label="Line 1103">1103</a> 			return nil, err</span>
+<span id="L1104"><a href="#L1104" aria-label="Line 1104">1104</a> 		}</span>
+<span id="L1105"><a href="#L1105" aria-label="Line 1105">1105</a> 		name := r.Name</span>
+<span id="L1106"><a href="#L1106" aria-label="Line 1106">1106</a> 		if name == &quot;&quot; {</span>
+<span id="L1107"><a href="#L1107" aria-label="Line 1107">1107</a> 			name = &quot;Operator-crafted engram &quot; + r.ID</span>
+<span id="L1108"><a href="#L1108" aria-label="Line 1108">1108</a> 		}</span>
+<span id="L1109"><a href="#L1109" aria-label="Line 1109">1109</a> 		knowledge := r.KnowledgeRef</span>
+<span id="L1110"><a href="#L1110" aria-label="Line 1110">1110</a> 		perspective := r.PerspectiveRef</span>
+<span id="L1111"><a href="#L1111" aria-label="Line 1111">1111</a> 		// DP-UE-E/DP-UE-F runtime cutover (WS-B-4 M-B4-6): the craft path</span>
+<span id="L1112"><a href="#L1112" aria-label="Line 1112">1112</a> 		// no longer emits the retired placeholder. An engram is only crafted</span>
+<span id="L1113"><a href="#L1113" aria-label="Line 1113">1113</a> 		// against a real Understanding Event identity.</span>
+<span id="L1114"><a href="#L1114" aria-label="Line 1114">1114</a> 		if r.UnderstandingEvent == understandingevent.PlaceholderIdentity {</span>
+<span id="L1115"><a href="#L1115" aria-label="Line 1115">1115</a> 			return nil, fmt.Errorf(&quot;operator: engram craft refuses the retired Understanding Event placeholder %q (DP-UE-E; WS-B-4 M-B4-6 cutover)&quot;, r.UnderstandingEvent)</span>
+<span id="L1116"><a href="#L1116" aria-label="Line 1116">1116</a> 		}</span>
+<span id="L1117"><a href="#L1117" aria-label="Line 1117">1117</a> 		if r.UnderstandingEvent == &quot;&quot; {</span>
+<span id="L1118"><a href="#L1118" aria-label="Line 1118">1118</a> 			return nil, fmt.Errorf(&quot;operator: engram craft requires an Understanding Event reference (DP-UE-F: no Understanding Event = no Engram)&quot;)</span>
+<span id="L1119"><a href="#L1119" aria-label="Line 1119">1119</a> 		}</span>
+<span id="L1120"><a href="#L1120" aria-label="Line 1120">1120</a> 		// WS-B-5-D3 (M-B5-2): encapsulated Derived Assertion Candidates are</span>
+<span id="L1121"><a href="#L1121" aria-label="Line 1121">1121</a> 		// structurally validated at craft — the runtime never fabricates,</span>
+<span id="L1122"><a href="#L1122" aria-label="Line 1122">1122</a> 		// repairs or infers candidate content or lineage (PI-1); an</span>
+<span id="L1123"><a href="#L1123" aria-label="Line 1123">1123</a> 		// incomplete candidate is a fabrication attempt and is refused</span>
+<span id="L1124"><a href="#L1124" aria-label="Line 1124">1124</a> 		// typed (RAT-B5-2F-1).</span>
+<span id="L1125"><a href="#L1125" aria-label="Line 1125">1125</a> 		if err := validateDerivedAssertions(r.DerivedAssertions); err != nil {</span>
+<span id="L1126"><a href="#L1126" aria-label="Line 1126">1126</a> 			return nil, err</span>
+<span id="L1127"><a href="#L1127" aria-label="Line 1127">1127</a> 		}</span>
+<span id="L1128"><a href="#L1128" aria-label="Line 1128">1128</a> 		// DP-ID-E attribution capture (WS-B-2 M-B2-2): an attribution-bearing</span>
+<span id="L1129"><a href="#L1129" aria-label="Line 1129">1129</a> 		// craft renders the full set — the four roles into Attribution,</span>
+<span id="L1130"><a href="#L1130" aria-label="Line 1130">1130</a> 		// provider identity and determinism profile into Provenance. A</span>
+<span id="L1131"><a href="#L1131" aria-label="Line 1131">1131</a> 		// partially-filled set is refused (all-or-nothing carriage, ER-A4).</span>
+<span id="L1132"><a href="#L1132" aria-label="Line 1132">1132</a> 		attribution := map[string]any{&quot;note&quot;: &quot;Attribution&quot;}</span>
+<span id="L1133"><a href="#L1133" aria-label="Line 1133">1133</a> 		provenance := map[string]any{&quot;note&quot;: &quot;Provenance&quot;}</span>
+<span id="L1134"><a href="#L1134" aria-label="Line 1134">1134</a> 		if carriesAttribution(r) {</span>
+<span id="L1135"><a href="#L1135" aria-label="Line 1135">1135</a> 			a, err := attributionOf(r)</span>
+<span id="L1136"><a href="#L1136" aria-label="Line 1136">1136</a> 			if err != nil {</span>
+<span id="L1137"><a href="#L1137" aria-label="Line 1137">1137</a> 				return nil, err</span>
+<span id="L1138"><a href="#L1138" aria-label="Line 1138">1138</a> 			}</span>
+<span id="L1139"><a href="#L1139" aria-label="Line 1139">1139</a> 			prov, err := craftProvenanceOf(r)</span>
+<span id="L1140"><a href="#L1140" aria-label="Line 1140">1140</a> 			if err != nil {</span>
+<span id="L1141"><a href="#L1141" aria-label="Line 1141">1141</a> 				return nil, err</span>
+<span id="L1142"><a href="#L1142" aria-label="Line 1142">1142</a> 			}</span>
+<span id="L1143"><a href="#L1143" aria-label="Line 1143">1143</a> 			attribution = a.Record()</span>
+<span id="L1144"><a href="#L1144" aria-label="Line 1144">1144</a> 			provenance = prov</span>
+<span id="L1145"><a href="#L1145" aria-label="Line 1145">1145</a> 		}</span>
+<span id="L1146"><a href="#L1146" aria-label="Line 1146">1146</a> 		return engramObject{</span>
+<span id="L1147"><a href="#L1147" aria-label="Line 1147">1147</a> 			Id:                      r.ID,</span>
+<span id="L1148"><a href="#L1148" aria-label="Line 1148">1148</a> 			Name:                    name,</span>
+<span id="L1149"><a href="#L1149" aria-label="Line 1149">1149</a> 			Version:                 &quot;version&quot;,</span>
+<span id="L1150"><a href="#L1150" aria-label="Line 1150">1150</a> 			PerspectiveContributors: []gen.RecordReference{ref(ClassPerspective, perspective)},</span>
+<span id="L1151"><a href="#L1151" aria-label="Line 1151">1151</a> 			SourceKnowledge:         []gen.RecordReference{ref(ClassAssertion, knowledge)},</span>
+<span id="L1152"><a href="#L1152" aria-label="Line 1152">1152</a> 			UnderstandingEvent:      ref(&quot;FA-UNDERSTANDING-EVENT&quot;, r.UnderstandingEvent),</span>
+<span id="L1153"><a href="#L1153" aria-label="Line 1153">1153</a> 			// WS-B-5-D1/D2: the lens chain arrives consumptively from the</span>
+<span id="L1154"><a href="#L1154" aria-label="Line 1154">1154</a> 			// producing event (session-resolved); evidence carriage is</span>
+<span id="L1155"><a href="#L1155" aria-label="Line 1155">1155</a> 			// operator-supplied. Zero values render as present-but-empty</span>
+<span id="L1156"><a href="#L1156" aria-label="Line 1156">1156</a> 			// sequences/mappings — declared zero-or-more fields are present</span>
+<span id="L1157"><a href="#L1157" aria-label="Line 1157">1157</a> 			// at admission, never absent.</span>
+<span id="L1158"><a href="#L1158" aria-label="Line 1158">1158</a> 			LensChain:           nonNilStages(r.LensChain),</span>
+<span id="L1159"><a href="#L1159" aria-label="Line 1159">1159</a> 			EvidenceReferences:  nonNilRefs(r.EvidenceReferences),</span>
+<span id="L1160"><a href="#L1160" aria-label="Line 1160">1160</a> 			SupportingArtefacts: nonNilRefs(r.SupportingArtefacts),</span>
+<span id="L1161"><a href="#L1161" aria-label="Line 1161">1161</a> 			InputProvenance:     nonNilMap(r.InputProvenance),</span>
+<span id="L1162"><a href="#L1162" aria-label="Line 1162">1162</a> 			SourceLineage:       nonNilMap(r.SourceLineage),</span>
+<span id="L1163"><a href="#L1163" aria-label="Line 1163">1163</a> 			DerivedAssertions:   nonNilStages(r.DerivedAssertions),</span>
+<span id="L1164"><a href="#L1164" aria-label="Line 1164">1164</a> 			// WS-B-5-M3: the consumptive Understanding Confidence copy is</span>
+<span id="L1165"><a href="#L1165" aria-label="Line 1165">1165</a> 			// runtime-resolved from the producing event before craft; nil</span>
+<span id="L1166"><a href="#L1166" aria-label="Line 1166">1166</a> 			// renders as a present-but-null disclosed absence (zero-or-one</span>
+<span id="L1167"><a href="#L1167" aria-label="Line 1167">1167</a> 			// required field), never a fabricated value.</span>
+<span id="L1168"><a href="#L1168" aria-label="Line 1168">1168</a> 			UnderstandingConfidence: r.UnderstandingConfidence,</span>
+<span id="L1169"><a href="#L1169" aria-label="Line 1169">1169</a> 			Provenance:              provenance,</span>
+<span id="L1170"><a href="#L1170" aria-label="Line 1170">1170</a> 			Attribution:             attribution,</span>
+<span id="L1171"><a href="#L1171" aria-label="Line 1171">1171</a> 			EngramConfidence:        conf,</span>
+<span id="L1172"><a href="#L1172" aria-label="Line 1172">1172</a> 			EngramAcceptanceState:   &quot;engram-acceptance-state&quot;,</span>
+<span id="L1173"><a href="#L1173" aria-label="Line 1173">1173</a> 			Authority:               map[string]any{&quot;note&quot;: &quot;Authority&quot;},</span>
+<span id="L1174"><a href="#L1174" aria-label="Line 1174">1174</a> 			ApprovalState:           &quot;approval-state&quot;,</span>
+<span id="L1175"><a href="#L1175" aria-label="Line 1175">1175</a> 			PreservationMode:        &quot;Mutable&quot;,</span>
+<span id="L1176"><a href="#L1176" aria-label="Line 1176">1176</a> 			Materialisation:         &quot;transient&quot;,</span>
+<span id="L1177"><a href="#L1177" aria-label="Line 1177">1177</a> 			Reconstructability:      &quot;rebuildable&quot;,</span>
+<span id="L1178"><a href="#L1178" aria-label="Line 1178">1178</a> 			Validity:                &quot;Valid&quot;,</span>
+<span id="L1179"><a href="#L1179" aria-label="Line 1179">1179</a> 			Lineage:                 map[string]any{},</span>
+<span id="L1180"><a href="#L1180" aria-label="Line 1180">1180</a> 			GeneratedAt:             &quot;2026-01-01T00:00:00Z&quot;,</span>
+<span id="L1181"><a href="#L1181" aria-label="Line 1181">1181</a> 			Metadata:                map[string]any{},</span>
+<span id="L1182"><a href="#L1182" aria-label="Line 1182">1182</a> 		}, nil</span>
+<span id="L1183"><a href="#L1183" aria-label="Line 1183">1183</a> 	case ClassGovernanceRole:</span>
+<span id="L1184"><a href="#L1184" aria-label="Line 1184">1184</a> 		return craftGovernanceRole(r)</span>
+<span id="L1185"><a href="#L1185" aria-label="Line 1185">1185</a> 	case ClassGovernanceRoleAssignment:</span>
+<span id="L1186"><a href="#L1186" aria-label="Line 1186">1186</a> 		return craftGovernanceRoleAssignment(r)</span>
+<span id="L1187"><a href="#L1187" aria-label="Line 1187">1187</a> 	case ClassGovernanceAuthorityBinding:</span>
+<span id="L1188"><a href="#L1188" aria-label="Line 1188">1188</a> 		return craftGovernanceAuthorityBinding(r)</span>
+<span id="L1189"><a href="#L1189" aria-label="Line 1189">1189</a> 	case ClassGovernanceOperationPermission:</span>
+<span id="L1190"><a href="#L1190" aria-label="Line 1190">1190</a> 		return craftGovernanceOperationPermission(r)</span>
+<span id="L1191"><a href="#L1191" aria-label="Line 1191">1191</a> 	default:</span>
+<span id="L1192"><a href="#L1192" aria-label="Line 1192">1192</a> 		return nil, fmt.Errorf(&quot;operator: family %q is not a lifecycle-realised class&quot;, class)</span>
+<span id="L1193"><a href="#L1193" aria-label="Line 1193">1193</a> 	}</span>
+<span id="L1194"><a href="#L1194" aria-label="Line 1194">1194</a> }</span>
+<span id="L1195"><a href="#L1195" aria-label="Line 1195">1195</a> </span>
+<span id="L1196"><a href="#L1196" aria-label="Line 1196">1196</a> // DeriveID derives a unique successor/tombstone identity for a chain:</span>
+<span id="L1197"><a href="#L1197" aria-label="Line 1197">1197</a> // base, base-2, base-3, ... The existence function is consulted so the</span>
+<span id="L1198"><a href="#L1198" aria-label="Line 1198">1198</a> // derived identity is refused-safe against the store&#39;s fail-closed</span>
+<span id="L1199"><a href="#L1199" aria-label="Line 1199">1199</a> // duplicate discipline (IA-01 §9.3).</span>
+<span id="L1200"><a href="#L1200" aria-label="Line 1200">1200</a> func DeriveID(base string, exists func(id string) (bool, error)) (string, error) {</span>
+<span id="L1201"><a href="#L1201" aria-label="Line 1201">1201</a> 	candidate := base</span>
+<span id="L1202"><a href="#L1202" aria-label="Line 1202">1202</a> 	for n := 2; ; n++ {</span>
+<span id="L1203"><a href="#L1203" aria-label="Line 1203">1203</a> 		present, err := exists(candidate)</span>
+<span id="L1204"><a href="#L1204" aria-label="Line 1204">1204</a> 		if err != nil {</span>
+<span id="L1205"><a href="#L1205" aria-label="Line 1205">1205</a> 			return &quot;&quot;, fmt.Errorf(&quot;operator: derive identity %s: %w&quot;, candidate, err)</span>
+<span id="L1206"><a href="#L1206" aria-label="Line 1206">1206</a> 		}</span>
+<span id="L1207"><a href="#L1207" aria-label="Line 1207">1207</a> 		if !present {</span>
+<span id="L1208"><a href="#L1208" aria-label="Line 1208">1208</a> 			return candidate, nil</span>
+<span id="L1209"><a href="#L1209" aria-label="Line 1209">1209</a> 		}</span>
+<span id="L1210"><a href="#L1210" aria-label="Line 1210">1210</a> 		candidate = base + &quot;-&quot; + strconv.Itoa(n)</span>
+<span id="L1211"><a href="#L1211" aria-label="Line 1211">1211</a> 	}</span>
+<span id="L1212"><a href="#L1212" aria-label="Line 1212">1212</a> }</span>
+<span id="L1213"><a href="#L1213" aria-label="Line 1213">1213</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-5de4a7492f69187196d5.html#L1">lattice/internal/operator/craft.go:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-5de4a7492f69187196d5&quot;,
+  &quot;title&quot;: &quot;craft.go&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-5de4a7492f69187196d5&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5de4a7492f69187196d5&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5de4a7492f69187196d5&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;382e8200fd5459db14cd969ebbb3ba8ed7694cbe25c2b68c86be78d3bf7403dc&quot;,
+  &quot;graph_revision&quot;: &quot;9ae479d2eeab7dc8eb5728717616ad1e791f79548d1c0061fecd0b3e8690cda2&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

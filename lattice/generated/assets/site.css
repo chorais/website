@@ -8,14 +8,17 @@
     --violet: #8b7dff;
     --gold: #f5c85a;
     --amber: #ff8a65;
+    /* Implementation-state palette: realisation of record, distinct from
+       publication status. Success/partial/failure map to the register's
+       Implemented / Partial / NotStarted states. */
+    --success: #4ade80;
+    --partial: #f5c85a;
+    --failure: #ff6b7a;
 }
 .cards a {
     overflow-wrap: anywhere;
 }
 
-ol.flowstrip{
-    list-style: none;
-}
 
 .structured-value {
     font-family: Inter, system-ui, sans-serif;
@@ -200,6 +203,32 @@ header {
 .Held,
 .MissingEvidence {
     color: var(--amber);
+}
+/* Implementation-state badges are deliberately distinct from publication
+   status badges: they record where a concept exists in code (register of
+   record), not its authority or publication standing. */
+.badge.implementation {
+    border-style: dashed;
+    font-weight: 600;
+}
+.badge.implementation.Implemented {
+    color: var(--success);
+}
+
+.badge.implementation.Partial {
+    color: var(--partial);
+}
+
+.badge.implementation.NotStarted {
+    color: var(--failure);
+}
+
+/* Register tables carry a short concept name in the first column; the global
+   overflow-wrap:anywhere would otherwise let the long code tokens in the
+   evidence columns squeeze it to a single character and break mid-word. */
+.implementation .md-table th:first-child,
+.implementation .md-table td:first-child {
+    overflow-wrap: normal;
 }
 .cards {
     display: grid;

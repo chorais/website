@@ -43,6 +43,22 @@
     "graph_revision": {"type": "string"},
     "category": {"type": "string"},
     "audience": {"type": "array"},
+    "implementation": {
+      "type": "object",
+      "required": ["state", "register"],
+      "properties": {
+        "state": {"enum": ["Implemented", "Partial", "NotStarted"]},
+        "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "register": {
+          "type": "object",
+          "required": ["source_id", "line"],
+          "properties": {
+            "source_id": {"type": "string", "minLength": 1},
+            "line": {"type": "number", "minimum": 1}
+          }
+        }
+      }
+    },
     "generated_at": {"type": "string", "format": "date-time"}
   }
 }

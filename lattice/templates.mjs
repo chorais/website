@@ -82,14 +82,14 @@ export function renderPage(page, graph) {
   const notice = `<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside>`;
   const nav = graph.navigation.map(a => `<li>${link(a[2], a[1])}</li>`).join('');
   const cards = page.cards?.length ? `<div class="cards">${page.cards.map(card =>
-    `<article>${link(card.path, card.title)}${badge(card.status)}${card.lifecycle ? `<p>Lifecycle: ${escapeHTML(card.lifecycle)}</p>` : ''}</article>`
+    `<article>${link(card.path, card.title)}${badge(card.status)}${card.implementation ? `<span class="badge implementation ${escapeHTML(card.implementation)}">Implementation: ${escapeHTML(card.implementation)}</span>` : ''}${card.lifecycle ? `<p>Lifecycle: ${escapeHTML(card.lifecycle)}</p>` : ''}</article>`
   ).join('')}</div>` : '';
   const sections = page.sections.map(section => {
     const claims = section.claims.map(claim => `<div class="claim" data-state="${escapeHTML(claim.state)}">
       ${badge(claim.state)}<p class="scope">${escapeHTML(claim.label)}</p>
       <blockquote class="${typeof claim.value === 'object' ? 'structured-value' : ''}">${renderValue(claim.value)}</blockquote>
       <p class="citation">Source: ${claim.sources.map(cite).join(' · ')}</p></div>`).join('');
-    return `<section><h2>${escapeHTML(section.title)}</h2>${claims || '<p class="empty">Missing Evidence — no source-backed content recorded for this section.</p>'}</section>`;
+    return `<section${section.cls ? ` class="${escapeHTML(section.cls)}"` : ''}><h2>${escapeHTML(section.title)}</h2>${claims || '<p class="empty">Missing Evidence — no source-backed content recorded for this section.</p>'}</section>`;
   }).join('');
   const relationships = page.relationships?.length ? `<section><h2>Recorded relationship evidence</h2><p>Draft documentation mappings, not semantic ratification.</p>${page.relationships.map(r =>
     `<article>${link(`concepts/${r.from}.html`, r.from)} <strong>${escapeHTML(r.type)}</strong> ${link(`concepts/${r.to}.html`, r.to)}
@@ -124,7 +124,7 @@ export function renderPage(page, graph) {
 <p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
 <main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="${relativeLink(page.path, 'search-index.json')}" data-root="${relativeLink(page.path, 'index.html')}">
 <label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option>${Object.entries(labels).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select><div id="search-results" aria-live="polite"></div></div>
-<header><p class="eyebrow">${escapeHTML(m.page_type)} · ${escapeHTML(m.lifecycle_state)}</p><h1>${escapeHTML(m.title)}</h1>${badge(m.status)}
+<header><p class="eyebrow">${escapeHTML(m.page_type)} · ${escapeHTML(m.lifecycle_state)}</p><h1>${escapeHTML(m.title)}</h1>${badge(m.status)}${m.implementation ? `<span class="badge implementation ${escapeHTML(m.implementation.state)}">Implementation: ${escapeHTML(m.implementation.state)}</span>` : ''}
 <p>Interview / artefact lifecycle: <strong>${escapeHTML(m.lifecycle_state)}</strong></p></header>
 ${notice}${cards}${sections}${relationships}${gaps}${raw}${authority}
 <details><summary>Page metadata</summary><pre>${escapeHTML(JSON.stringify(m, null, 2))}</pre></details>

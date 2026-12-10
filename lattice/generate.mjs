@@ -198,8 +198,8 @@ export async function acquire({workspace = path.resolve(HERE, '../..')} = {}) {
     inventories[name] = read(`${name}.json`);
   }
   const refreshed = {};
-  for (const name of ['discovered-concepts', 'discovered-patterns', 'discovered-journeys', 'discovered-stories', 'discovered-audiences', 'discovered-reference-surfaces', 'evidence-register']) {
-    refreshed[name] = read(`docs-discover-06/${name}.json`);
+  for (const name of ['discovered-concepts', 'discovered-patterns', 'discovered-journeys', 'discovered-stories', 'discovered-audiences', 'discovered-reference-surfaces', 'evidence-register', 'discovered-implementation-surfaces']) {
+    refreshed[name] = read(`docs-discover-07/${name}.json`);
   }
   const referenceSeeds = [...Object.values(inventories), ...Object.values(refreshed)];
   const referenceGaps = [];
@@ -322,6 +322,37 @@ export function compile(acquired, {timestamp} = {}) {
     });
   }
   const conceptIDs = new Set(nodes.filter(n => n.type === 'Concept').map(n => n.record_id));
+  // Implementation of record: the dispositioned implementation register is the
+  // recorded source; the pass-07 discovery projection supplies the verified
+  // evidence paths and must agree with the register in state, register line
+  // and count, concept for concept, before anything renders.
+  const implRegister = get('lattice/docs/contracts/implementation-register.md');
+  const implTables = {
+    Implemented: matrixRows(implRegister, /^\| Concept \| Evidence \|$/, 'implementation register — Implemented'),
+    Partial: matrixRows(implRegister, /^\| Concept \| Present \| Missing \/ scoped \|$/, 'implementation register — Partial'),
+    NotStarted: matrixRows(implRegister, /^\| Concept \| Scan finding \| Note \|$/, 'implementation register — NotStarted'),
+  };
+  const implProjection = refreshed['discovered-implementation-surfaces'].data.surfaces;
+  const implByConcept = new Map();
+  for (const [state, table] of Object.entries(implTables)) {
+    if (table.rows.length !== implProjection.filter(s => s.state === state).length) throw new Error(`Implementation register ${state} row count disagrees with the discovery projection`);
+    for (const row of table.rows) {
+      const projection = implProjection.find(s => s.concept === row.cells[0] && s.state === state);
+      if (!projection) throw new Error(`Implementation register ${state} row not projected: ${row.cells[0]}`);
+      if (projection.register_line !== row.line) throw new Error(`Implementation projection line drift for ${row.cells[0]}: projection ${projection.register_line}, register ${row.line}`);
+      implByConcept.set(row.cells[0], {state, evidence: projection.evidence, register: {source_id: implRegister.id, line: row.line}});
+    }
+  }
+  if (implByConcept.size !== conceptIDs.size || [...conceptIDs].some(id => !implByConcept.has(id))) {
+    throw new Error('Implementation register does not cover the concept inventory exactly');
+  }
+  const implRegLines = implRegister.content.split('\n');
+  const implStatusStart = implRegLines.findIndex(l => l.startsWith('**Status:**'));
+  if (implStatusStart < 0) throw new Error('Implementation register lacks a status of record');
+  let implStatusEnd = implStatusStart + 1;
+  while (implStatusEnd < implRegLines.length && implRegLines[implStatusEnd].trim() !== '') implStatusEnd++;
+  const implTotalsLine = implRegLines.findIndex(l => l.startsWith('**Totals:**'));
+  if (implTotalsLine < 0) throw new Error('Implementation register lacks its recorded totals');
   const reverseRelated = new Map();
   for (const n of nodes) {
     if ((n.type !== 'Journey' && n.type !== 'Pattern') || !Array.isArray(n.record.related)) continue;
@@ -376,7 +407,7 @@ export function compile(acquired, {timestamp} = {}) {
     const p = {path: file, metadata: metadata(id, title, type, status, refs, lifecycle), sections};
     pages.push(p); return p;
   };
-  const section = (title, claims = []) => ({title, claims});
+  const section = (title, claims = [], cls = '') => ({title, claims, cls});
   const nodeClaims = node => [claimField(get([...sources.values()].find(x => x.id === node.record_source).path),
     node.record_pointer, 'Recorded source inventory; not a canonical definition')];
   const foundation = inventories['design-concerns-summary'].source;
@@ -442,6 +473,15 @@ export function compile(acquired, {timestamp} = {}) {
           section('Diagram', [claimField(policySource, '/publication_rules/7', 'No canonical standing created by generation', 'MissingEvidence')]),
         ];
       }
+      const impl = implByConcept.get(node.record_id);
+      node.implementation = impl;
+      const implSection = section('Implementation of record', [linesClaim(implRegister, impl.register.line, impl.register.line,
+        impl.state === 'Implemented' ? 'Recorded implementation state of record; the cited code paths were verified to exist at discovery'
+          : impl.state === 'Partial' ? 'Recorded partial realisation of record; present machinery and missing scope carried verbatim from the register'
+            : 'Recorded absence of realisation; incidental scan findings carried verbatim and no evidence inferred',
+        impl.state === 'NotStarted' ? 'MissingEvidence' : 'Draft')], 'implementation');
+      const implAt = sections.findIndex(s => s.title === 'Why It Matters');
+      if (implAt >= 0) sections.splice(implAt + 1, 0, implSection); else sections.push(implSection);
     } else {
       const template = node.type.toLowerCase() === 'reference' ? 'reference' : node.type.toLowerCase();
       const fields = {
@@ -489,6 +529,7 @@ export function compile(acquired, {timestamp} = {}) {
     const p = page(node.id, node.title, node.type === 'Concept' ? 'concept' : node.type === 'Reference' ? 'review' : 'example',
       node.status, `${folder}/${node.record_id}.html`, sections, refs, interview?.lifecycle);
     p.metadata.audience = node.audience;
+    if (node.implementation) p.metadata.implementation = node.implementation;
     if (interview) {
       p.metadata.interview_set = interview.id; p.metadata.closure_record = interview.closure_record; p.metadata.hold_record = interview.hold_record;
       p.metadata.question_ids = [...new Set(get(interview.record).content.match(new RegExp(`\\b${interview.id}-\\d{2}\\b`, 'g')) ?? [])];
@@ -671,9 +712,17 @@ export function compile(acquired, {timestamp} = {}) {
   archPage.cards.unshift({title: 'Capability coverage matrices', path: 'reference/capability-coverage.html', status: 'Draft'});
   for (const [area, title, file, type] of policy.areas) {
     if (pages.some(p => p.path === file)) continue;
-    const p = page(area, title, type, 'Draft', file);
+    const p = page(area, title, type, 'Draft', file, area === 'concepts' ? [
+      section('Implementation register — status of record', [linesClaim(implRegister, implStatusStart + 1, implStatusEnd,
+        'Dispositioned implementation states of record; re-verifiable by the register\'s recorded scan method')], 'implementation'),
+      section('Implementation register — recorded totals', [linesClaim(implRegister, implTotalsLine + 1, implTotalsLine + 1,
+        'Mechanical-scan totals of record; per-concept states render on each concept page')], 'implementation'),
+      section('Not-yet-realised concepts (register, carried verbatim)', matrixRowClaims(implRegister, implTables.NotStarted, 'Register — NotStarted'), 'implementation'),
+      section('Partially realised concepts (register, carried verbatim)', matrixRowClaims(implRegister, implTables.Partial, 'Register — Partial'), 'implementation'),
+    ] : []);
     p.cards = area === 'concepts' ? pages.filter(x => x.metadata.page_type === 'concept').map(x => ({
       title: x.metadata.title, path: x.path, status: x.metadata.status, lifecycle: x.metadata.lifecycle_state,
+      implementation: x.metadata.implementation?.state,
     })) : area === 'interviews' ? interviews.map(i => ({
       title: `${i.id} — ${i.title}`, path: `interviews/${i.id.toLowerCase()}.html`, status: i.status, lifecycle: i.lifecycle,
     })) : [];

@@ -4,7 +4,7 @@
 <title>main.go · Lattice</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<script type="application/json" id="page-metadata">{"id":"source:src-0792019c2b3776c133f2","title":"main.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-0792019c2b3776c133f2"],"source_passages":[{"source_id":"src-0792019c2b3776c133f2","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-0792019c2b3776c133f2","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c","graph_revision":"e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script type="application/json" id="page-metadata">{"id":"source:src-0792019c2b3776c133f2","title":"main.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-0792019c2b3776c133f2"],"source_passages":[{"source_id":"src-0792019c2b3776c133f2","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-0792019c2b3776c133f2","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"382e8200fd5459db14cd969ebbb3ba8ed7694cbe25c2b68c86be78d3bf7403dc","graph_revision":"9ae479d2eeab7dc8eb5728717616ad1e791f79548d1c0061fecd0b3e8690cda2","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
 <script defer src="../assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
 <nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
@@ -15,7 +15,7 @@
 <header><p class="eyebrow">index · Active</p><h1>main.go</h1><span class="badge Draft">Draft</span>
 <p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
 <aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
-    <p>SHA-256: <code>630e7e71091bf0d7e0af45923db39759011b498e31bb08ca2103a527ac4a7e44</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Command lrv is the Lattice Realisation Validation corpus harness</span>
+    <p>SHA-256: <code>c155d635e3b230250d36f4aee791c698066840d1104518d7d326f1c19967deff</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Command lrv is the Lattice Realisation Validation corpus harness</span>
 <span id="L2"><a href="#L2" aria-label="Line 2">2</a> // (ECOS-F:15 LRV S3b / P4; AUTHORITY-ECOS-F-15-LRV-S3B-COMMISSION-01).</span>
 <span id="L3"><a href="#L3" aria-label="Line 3">3</a> //</span>
 <span id="L4"><a href="#L4" aria-label="Line 4">4</a> // It executes one example run through the realised understanding chain</span>
@@ -910,501 +910,620 @@
 <span id="L893"><a href="#L893" aria-label="Line 893">893</a> 			ConfidenceFamilies:     families,</span>
 <span id="L894"><a href="#L894" aria-label="Line 894">894</a> 		}</span>
 <span id="L895"><a href="#L895" aria-label="Line 895">895</a> 	}</span>
-<span id="L896"><a href="#L896" aria-label="Line 896">896</a> 	ws, err := perspective.FormInitialWorkingSet(exec, inv, corpus)</span>
-<span id="L897"><a href="#L897" aria-label="Line 897">897</a> 	if err != nil {</span>
-<span id="L898"><a href="#L898" aria-label="Line 898">898</a> 		return fmt.Errorf(&quot;form initial working set: %w&quot;, err)</span>
-<span id="L899"><a href="#L899" aria-label="Line 899">899</a> 	}</span>
-<span id="L900"><a href="#L900" aria-label="Line 900">900</a> 	canonical := make([]perspective.CanonicalConfidence, 0, len(ws.Items))</span>
-<span id="L901"><a href="#L901" aria-label="Line 901">901</a> 	for i, item := range ws.Items {</span>
-<span id="L902"><a href="#L902" aria-label="Line 902">902</a> 		conf := []string{&quot;0.86&quot;, &quot;0.75&quot;, &quot;0.91&quot;}[i%3]</span>
-<span id="L903"><a href="#L903" aria-label="Line 903">903</a> 		canonical = append(canonical, perspective.CanonicalConfidence{Reference: item.Reference, Confidence: conf})</span>
-<span id="L904"><a href="#L904" aria-label="Line 904">904</a> 	}</span>
-<span id="L905"><a href="#L905" aria-label="Line 905">905</a> 	ev, err := perspective.EvaluateWorkingSet(ws, exec, canonical)</span>
-<span id="L906"><a href="#L906" aria-label="Line 906">906</a> 	if err != nil {</span>
-<span id="L907"><a href="#L907" aria-label="Line 907">907</a> 		return fmt.Errorf(&quot;evaluate working set: %w&quot;, err)</span>
-<span id="L908"><a href="#L908" aria-label="Line 908">908</a> 	}</span>
-<span id="L909"><a href="#L909" aria-label="Line 909">909</a> </span>
-<span id="L910"><a href="#L910" aria-label="Line 910">910</a> 	// — RS-5/RS-6: lens chain execution and interpretive synthesis.</span>
-<span id="L911"><a href="#L911" aria-label="Line 911">911</a> 	req := lens.Request{Invocation: inv, FlowType: &quot;Serial&quot;}</span>
-<span id="L912"><a href="#L912" aria-label="Line 912">912</a> 	le, err := lens.Execute(provider, req, ws, exec, ev)</span>
-<span id="L913"><a href="#L913" aria-label="Line 913">913</a> 	if err != nil {</span>
-<span id="L914"><a href="#L914" aria-label="Line 914">914</a> 		return fmt.Errorf(&quot;lens chain execution: %w&quot;, err)</span>
-<span id="L915"><a href="#L915" aria-label="Line 915">915</a> 	}</span>
-<span id="L916"><a href="#L916" aria-label="Line 916">916</a> 	syn, err := lens.Synthesise(le, ev)</span>
-<span id="L917"><a href="#L917" aria-label="Line 917">917</a> 	if err != nil {</span>
-<span id="L918"><a href="#L918" aria-label="Line 918">918</a> 		return fmt.Errorf(&quot;interpretive synthesis: %w&quot;, err)</span>
+<span id="L896"><a href="#L896" aria-label="Line 896">896</a> 	// — LV-1 lens vocabulary carriage (RL-1) and LV-2 lens conditioning</span>
+<span id="L897"><a href="#L897" aria-label="Line 897">897</a> 	// carriage (RL-2): the declared vocabulary and declared conditioning</span>
+<span id="L898"><a href="#L898" aria-label="Line 898">898</a> 	// surface of each lens in the declared chain resolve at binding time</span>
+<span id="L899"><a href="#L899" aria-label="Line 899">899</a> 	// through the runtime (lens.ResolveVocabulary / lens.ResolveConditioning —</span>
+<span id="L900"><a href="#L900" aria-label="Line 900">900</a> 	// runtime placement D-L1) and enter generation as actual conditioning</span>
+<span id="L901"><a href="#L901" aria-label="Line 901">901</a> 	// inputs, mirroring the PC-02 PI-1..PI-5 posture. A chain of lenses</span>
+<span id="L902"><a href="#L902" aria-label="Line 902">902</a> 	// without declared vocabulary resolves an empty carriage on both surfaces:</span>
+<span id="L903"><a href="#L903" aria-label="Line 903">903</a> 	// the conditioned derivation stays byte-identical to every recorded</span>
+<span id="L904"><a href="#L904" aria-label="Line 904">904</a> 	// conditioned run (RL1 §11). Unconditioned runs carry no carriage.</span>
+<span id="L905"><a href="#L905" aria-label="Line 905">905</a> 	//</span>
+<span id="L906"><a href="#L906" aria-label="Line 906">906</a> 	// The loaded lens records are resolved whenever a lens chain is declared</span>
+<span id="L907"><a href="#L907" aria-label="Line 907">907</a> 	// (read-only) so the chain of record can be carried into the Understanding</span>
+<span id="L908"><a href="#L908" aria-label="Line 908">908</a> 	// Event below — closing the LC-5 gap of record (WithLensChain ratified but</span>
+<span id="L909"><a href="#L909" aria-label="Line 909">909</a> 	// never invoked). This wiring fires for ANY run with a declared non-empty</span>
+<span id="L910"><a href="#L910" aria-label="Line 910">910</a> 	// lens chain, so conditioned-lens arms&#39; event digests change (expected);</span>
+<span id="L911"><a href="#L911" aria-label="Line 911">911</a> 	// NoLens arms carry no chain and stay byte-identical.</span>
+<span id="L912"><a href="#L912" aria-label="Line 912">912</a> 	loadedLenses := make([]*lens.Loaded, 0, len(lensIDs))</span>
+<span id="L913"><a href="#L913" aria-label="Line 913">913</a> 	for _, id := range lensIDs {</span>
+<span id="L914"><a href="#L914" aria-label="Line 914">914</a> 		l, err := lens.Load(provider, id)</span>
+<span id="L915"><a href="#L915" aria-label="Line 915">915</a> 		if err != nil {</span>
+<span id="L916"><a href="#L916" aria-label="Line 916">916</a> 			return fmt.Errorf(&quot;load lens %s: %w&quot;, id, err)</span>
+<span id="L917"><a href="#L917" aria-label="Line 917">917</a> 		}</span>
+<span id="L918"><a href="#L918" aria-label="Line 918">918</a> 		loadedLenses = append(loadedLenses, l)</span>
 <span id="L919"><a href="#L919" aria-label="Line 919">919</a> 	}</span>
-<span id="L920"><a href="#L920" aria-label="Line 920">920</a> </span>
-<span id="L921"><a href="#L921" aria-label="Line 921">921</a> 	// — RS-7/RS-8: reasoning goal and strategy resolution.</span>
-<span id="L922"><a href="#L922" aria-label="Line 922">922</a> 	g, err := generation.ResolveReasoningGoal(syn)</span>
-<span id="L923"><a href="#L923" aria-label="Line 923">923</a> 	if err != nil {</span>
-<span id="L924"><a href="#L924" aria-label="Line 924">924</a> 		return fmt.Errorf(&quot;resolve reasoning goal: %w&quot;, err)</span>
-<span id="L925"><a href="#L925" aria-label="Line 925">925</a> 	}</span>
-<span id="L926"><a href="#L926" aria-label="Line 926">926</a> 	decl := generation.StrategyDeclaration{</span>
-<span id="L927"><a href="#L927" aria-label="Line 927">927</a> 		ID:            &quot;lrv-harness-strategy&quot;,</span>
-<span id="L928"><a href="#L928" aria-label="Line 928">928</a> 		Version:       &quot;v1&quot;,</span>
-<span id="L929"><a href="#L929" aria-label="Line 929">929</a> 		SchemaVersion: generation.URSchemaVersion,</span>
-<span id="L930"><a href="#L930" aria-label="Line 930">930</a> 		Vocabularies: generation.StrategyVocabularies{</span>
-<span id="L931"><a href="#L931" aria-label="Line 931">931</a> 			FindingClasses:              []string{&quot;Structural&quot;, &quot;Procedural&quot;, &quot;Anomaly&quot;},</span>
-<span id="L932"><a href="#L932" aria-label="Line 932">932</a> 			ProposalClasses:             []string{&quot;Primary&quot;, &quot;Supporting&quot;},</span>
-<span id="L933"><a href="#L933" aria-label="Line 933">933</a> 			StatusRecommendationClasses: []string{&quot;Adopt&quot;, &quot;Hold&quot;, &quot;Discard&quot;},</span>
-<span id="L934"><a href="#L934" aria-label="Line 934">934</a> 			RelationshipTypes:           []string{&quot;Supports&quot;, &quot;Contradicts&quot;},</span>
-<span id="L935"><a href="#L935" aria-label="Line 935">935</a> 		},</span>
-<span id="L936"><a href="#L936" aria-label="Line 936">936</a> 	}</span>
-<span id="L937"><a href="#L937" aria-label="Line 937">937</a> 	strategy, err := generation.ResolveStrategy(g, decl)</span>
-<span id="L938"><a href="#L938" aria-label="Line 938">938</a> 	if err != nil {</span>
-<span id="L939"><a href="#L939" aria-label="Line 939">939</a> 		return fmt.Errorf(&quot;resolve strategy: %w&quot;, err)</span>
+<span id="L920"><a href="#L920" aria-label="Line 920">920</a> 	if conditioning != nil &amp;&amp; len(loadedLenses) &gt; 0 {</span>
+<span id="L921"><a href="#L921" aria-label="Line 921">921</a> 		vocab, err := lens.ResolveVocabulary(loadedLenses)</span>
+<span id="L922"><a href="#L922" aria-label="Line 922">922</a> 		if err != nil {</span>
+<span id="L923"><a href="#L923" aria-label="Line 923">923</a> 			return fmt.Errorf(&quot;resolve lens vocabulary: %w&quot;, err)</span>
+<span id="L924"><a href="#L924" aria-label="Line 924">924</a> 		}</span>
+<span id="L925"><a href="#L925" aria-label="Line 925">925</a> 		conditioning.LensVocabularies = vocab</span>
+<span id="L926"><a href="#L926" aria-label="Line 926">926</a> 		lcond, err := lens.ResolveConditioning(loadedLenses)</span>
+<span id="L927"><a href="#L927" aria-label="Line 927">927</a> 		if err != nil {</span>
+<span id="L928"><a href="#L928" aria-label="Line 928">928</a> 			return fmt.Errorf(&quot;resolve lens conditioning: %w&quot;, err)</span>
+<span id="L929"><a href="#L929" aria-label="Line 929">929</a> 		}</span>
+<span id="L930"><a href="#L930" aria-label="Line 930">930</a> 		conditioning.LensConditionings = lcond</span>
+<span id="L931"><a href="#L931" aria-label="Line 931">931</a> 	}</span>
+<span id="L932"><a href="#L932" aria-label="Line 932">932</a> 	ws, err := perspective.FormInitialWorkingSet(exec, inv, corpus)</span>
+<span id="L933"><a href="#L933" aria-label="Line 933">933</a> 	if err != nil {</span>
+<span id="L934"><a href="#L934" aria-label="Line 934">934</a> 		return fmt.Errorf(&quot;form initial working set: %w&quot;, err)</span>
+<span id="L935"><a href="#L935" aria-label="Line 935">935</a> 	}</span>
+<span id="L936"><a href="#L936" aria-label="Line 936">936</a> 	canonical := make([]perspective.CanonicalConfidence, 0, len(ws.Items))</span>
+<span id="L937"><a href="#L937" aria-label="Line 937">937</a> 	for i, item := range ws.Items {</span>
+<span id="L938"><a href="#L938" aria-label="Line 938">938</a> 		conf := []string{&quot;0.86&quot;, &quot;0.75&quot;, &quot;0.91&quot;}[i%3]</span>
+<span id="L939"><a href="#L939" aria-label="Line 939">939</a> 		canonical = append(canonical, perspective.CanonicalConfidence{Reference: item.Reference, Confidence: conf})</span>
 <span id="L940"><a href="#L940" aria-label="Line 940">940</a> 	}</span>
-<span id="L941"><a href="#L941" aria-label="Line 941">941</a> </span>
-<span id="L942"><a href="#L942" aria-label="Line 942">942</a> 	// — RS-9/RS-10: provider execution and the validated understanding</span>
-<span id="L943"><a href="#L943" aria-label="Line 943">943</a> 	// result. The provider owns its content; the runtime validates it (RS-10)</span>
-<span id="L944"><a href="#L944" aria-label="Line 944">944</a> 	// and never rewrites it. The live transport executes through the bounded</span>
-<span id="L945"><a href="#L945" aria-label="Line 945">945</a> 	// salted recovery loop (POSTURE-REVIEW-01 PR-5): mechanical gate refusals</span>
-<span id="L946"><a href="#L946" aria-label="Line 946">946</a> 	// and provider refusals trigger declared, recorded, bounded retries; the</span>
-<span id="L947"><a href="#L947" aria-label="Line 947">947</a> 	// echo path of record is untouched and byte-identical to every recorded</span>
-<span id="L948"><a href="#L948" aria-label="Line 948">948</a> 	// run.</span>
-<span id="L949"><a href="#L949" aria-label="Line 949">949</a> 	var x *generation.ProviderExecution</span>
-<span id="L950"><a href="#L950" aria-label="Line 950">950</a> 	var recovery *llmRecovery</span>
-<span id="L951"><a href="#L951" aria-label="Line 951">951</a> 	providerReq := generation.ProviderRequest{Goal: g, Strategy: strategy, WorkingSet: ws, Conditioning: conditioning}</span>
-<span id="L952"><a href="#L952" aria-label="Line 952">952</a> 	if llmLive {</span>
-<span id="L953"><a href="#L953" aria-label="Line 953">953</a> 		xp, rec, exErr := executeLLMWithRecovery(cfg, quotations, providerReq)</span>
-<span id="L954"><a href="#L954" aria-label="Line 954">954</a> 		if exErr != nil {</span>
-<span id="L955"><a href="#L955" aria-label="Line 955">955</a> 			return fmt.Errorf(&quot;execute provider: %w&quot;, exErr)</span>
-<span id="L956"><a href="#L956" aria-label="Line 956">956</a> 		}</span>
-<span id="L957"><a href="#L957" aria-label="Line 957">957</a> 		x, recovery = xp, rec</span>
-<span id="L958"><a href="#L958" aria-label="Line 958">958</a> 	} else {</span>
-<span id="L959"><a href="#L959" aria-label="Line 959">959</a> 		xp, err := generation.ExecuteProvider(prov, providerReq)</span>
-<span id="L960"><a href="#L960" aria-label="Line 960">960</a> 		if err != nil {</span>
-<span id="L961"><a href="#L961" aria-label="Line 961">961</a> 			return fmt.Errorf(&quot;execute provider: %w&quot;, err)</span>
-<span id="L962"><a href="#L962" aria-label="Line 962">962</a> 		}</span>
-<span id="L963"><a href="#L963" aria-label="Line 963">963</a> 		x = xp</span>
-<span id="L964"><a href="#L964" aria-label="Line 964">964</a> 	}</span>
-<span id="L965"><a href="#L965" aria-label="Line 965">965</a> </span>
-<span id="L966"><a href="#L966" aria-label="Line 966">966</a> 	// — RS-12: the understanding event carries the chain through the</span>
-<span id="L967"><a href="#L967" aria-label="Line 967">967</a> 	// ratified constructors and completes as history.</span>
-<span id="L968"><a href="#L968" aria-label="Line 968">968</a> 	evt, err := understandingevent.NewEvent(&quot;fa-understanding-event-&quot; + strings.ToLower(exampleID))</span>
-<span id="L969"><a href="#L969" aria-label="Line 969">969</a> 	if err != nil {</span>
-<span id="L970"><a href="#L970" aria-label="Line 970">970</a> 		return fmt.Errorf(&quot;new understanding event: %w&quot;, err)</span>
-<span id="L971"><a href="#L971" aria-label="Line 971">971</a> 	}</span>
-<span id="L972"><a href="#L972" aria-label="Line 972">972</a> 	evt, err = understandingevent.WithDrivingPerspective(evt, &amp;gen.RecordReference{TargetClass: &quot;FA-PERSPECTIVE&quot;, Identifier: perspectiveID})</span>
-<span id="L973"><a href="#L973" aria-label="Line 973">973</a> 	if err != nil {</span>
-<span id="L974"><a href="#L974" aria-label="Line 974">974</a> 		return fmt.Errorf(&quot;carry driving perspective: %w&quot;, err)</span>
-<span id="L975"><a href="#L975" aria-label="Line 975">975</a> 	}</span>
-<span id="L976"><a href="#L976" aria-label="Line 976">976</a> 	evt, err = generation.CarryGoal(evt, g)</span>
-<span id="L977"><a href="#L977" aria-label="Line 977">977</a> 	if err != nil {</span>
-<span id="L978"><a href="#L978" aria-label="Line 978">978</a> 		return fmt.Errorf(&quot;carry goal: %w&quot;, err)</span>
-<span id="L979"><a href="#L979" aria-label="Line 979">979</a> 	}</span>
-<span id="L980"><a href="#L980" aria-label="Line 980">980</a> 	evt, err = generation.CarryStrategy(evt, strategy)</span>
-<span id="L981"><a href="#L981" aria-label="Line 981">981</a> 	if err != nil {</span>
-<span id="L982"><a href="#L982" aria-label="Line 982">982</a> 		return fmt.Errorf(&quot;carry strategy: %w&quot;, err)</span>
-<span id="L983"><a href="#L983" aria-label="Line 983">983</a> 	}</span>
-<span id="L984"><a href="#L984" aria-label="Line 984">984</a> 	evt, err = generation.CarryProviderExecution(evt, x)</span>
-<span id="L985"><a href="#L985" aria-label="Line 985">985</a> 	if err != nil {</span>
-<span id="L986"><a href="#L986" aria-label="Line 986">986</a> 		return fmt.Errorf(&quot;carry provider execution: %w&quot;, err)</span>
-<span id="L987"><a href="#L987" aria-label="Line 987">987</a> 	}</span>
-<span id="L988"><a href="#L988" aria-label="Line 988">988</a> 	if cfg.confidence != &quot;&quot; {</span>
-<span id="L989"><a href="#L989" aria-label="Line 989">989</a> 		evt, err = understandingevent.WithUnderstandingConfidence(evt, cfg.confidence)</span>
-<span id="L990"><a href="#L990" aria-label="Line 990">990</a> 		if err != nil {</span>
-<span id="L991"><a href="#L991" aria-label="Line 991">991</a> 			return fmt.Errorf(&quot;carry understanding confidence: %w&quot;, err)</span>
+<span id="L941"><a href="#L941" aria-label="Line 941">941</a> 	ev, err := perspective.EvaluateWorkingSet(ws, exec, canonical)</span>
+<span id="L942"><a href="#L942" aria-label="Line 942">942</a> 	if err != nil {</span>
+<span id="L943"><a href="#L943" aria-label="Line 943">943</a> 		return fmt.Errorf(&quot;evaluate working set: %w&quot;, err)</span>
+<span id="L944"><a href="#L944" aria-label="Line 944">944</a> 	}</span>
+<span id="L945"><a href="#L945" aria-label="Line 945">945</a> </span>
+<span id="L946"><a href="#L946" aria-label="Line 946">946</a> 	// — RS-5/RS-6: lens chain execution and interpretive synthesis.</span>
+<span id="L947"><a href="#L947" aria-label="Line 947">947</a> 	req := lens.Request{Invocation: inv, FlowType: &quot;Serial&quot;}</span>
+<span id="L948"><a href="#L948" aria-label="Line 948">948</a> 	le, err := lens.Execute(provider, req, ws, exec, ev)</span>
+<span id="L949"><a href="#L949" aria-label="Line 949">949</a> 	if err != nil {</span>
+<span id="L950"><a href="#L950" aria-label="Line 950">950</a> 		return fmt.Errorf(&quot;lens chain execution: %w&quot;, err)</span>
+<span id="L951"><a href="#L951" aria-label="Line 951">951</a> 	}</span>
+<span id="L952"><a href="#L952" aria-label="Line 952">952</a> 	syn, err := lens.Synthesise(le, ev)</span>
+<span id="L953"><a href="#L953" aria-label="Line 953">953</a> 	if err != nil {</span>
+<span id="L954"><a href="#L954" aria-label="Line 954">954</a> 		return fmt.Errorf(&quot;interpretive synthesis: %w&quot;, err)</span>
+<span id="L955"><a href="#L955" aria-label="Line 955">955</a> 	}</span>
+<span id="L956"><a href="#L956" aria-label="Line 956">956</a> </span>
+<span id="L957"><a href="#L957" aria-label="Line 957">957</a> 	// — RS-7/RS-8: reasoning goal and strategy resolution.</span>
+<span id="L958"><a href="#L958" aria-label="Line 958">958</a> 	g, err := generation.ResolveReasoningGoal(syn)</span>
+<span id="L959"><a href="#L959" aria-label="Line 959">959</a> 	if err != nil {</span>
+<span id="L960"><a href="#L960" aria-label="Line 960">960</a> 		return fmt.Errorf(&quot;resolve reasoning goal: %w&quot;, err)</span>
+<span id="L961"><a href="#L961" aria-label="Line 961">961</a> 	}</span>
+<span id="L962"><a href="#L962" aria-label="Line 962">962</a> 	decl := generation.StrategyDeclaration{</span>
+<span id="L963"><a href="#L963" aria-label="Line 963">963</a> 		ID:            &quot;lrv-harness-strategy&quot;,</span>
+<span id="L964"><a href="#L964" aria-label="Line 964">964</a> 		Version:       &quot;v1&quot;,</span>
+<span id="L965"><a href="#L965" aria-label="Line 965">965</a> 		SchemaVersion: generation.URSchemaVersion,</span>
+<span id="L966"><a href="#L966" aria-label="Line 966">966</a> 		Vocabularies: generation.StrategyVocabularies{</span>
+<span id="L967"><a href="#L967" aria-label="Line 967">967</a> 			FindingClasses:              []string{&quot;Structural&quot;, &quot;Procedural&quot;, &quot;Anomaly&quot;},</span>
+<span id="L968"><a href="#L968" aria-label="Line 968">968</a> 			ProposalClasses:             []string{&quot;Primary&quot;, &quot;Supporting&quot;},</span>
+<span id="L969"><a href="#L969" aria-label="Line 969">969</a> 			StatusRecommendationClasses: []string{&quot;Adopt&quot;, &quot;Hold&quot;, &quot;Discard&quot;},</span>
+<span id="L970"><a href="#L970" aria-label="Line 970">970</a> 			RelationshipTypes:           []string{&quot;Supports&quot;, &quot;Contradicts&quot;},</span>
+<span id="L971"><a href="#L971" aria-label="Line 971">971</a> 		},</span>
+<span id="L972"><a href="#L972" aria-label="Line 972">972</a> 	}</span>
+<span id="L973"><a href="#L973" aria-label="Line 973">973</a> 	strategy, err := generation.ResolveStrategy(g, decl)</span>
+<span id="L974"><a href="#L974" aria-label="Line 974">974</a> 	if err != nil {</span>
+<span id="L975"><a href="#L975" aria-label="Line 975">975</a> 		return fmt.Errorf(&quot;resolve strategy: %w&quot;, err)</span>
+<span id="L976"><a href="#L976" aria-label="Line 976">976</a> 	}</span>
+<span id="L977"><a href="#L977" aria-label="Line 977">977</a> </span>
+<span id="L978"><a href="#L978" aria-label="Line 978">978</a> 	// — RS-9/RS-10: provider execution and the validated understanding</span>
+<span id="L979"><a href="#L979" aria-label="Line 979">979</a> 	// result. The provider owns its content; the runtime validates it (RS-10)</span>
+<span id="L980"><a href="#L980" aria-label="Line 980">980</a> 	// and never rewrites it. The live transport executes through the bounded</span>
+<span id="L981"><a href="#L981" aria-label="Line 981">981</a> 	// salted recovery loop (POSTURE-REVIEW-01 PR-5): mechanical gate refusals</span>
+<span id="L982"><a href="#L982" aria-label="Line 982">982</a> 	// and provider refusals trigger declared, recorded, bounded retries; the</span>
+<span id="L983"><a href="#L983" aria-label="Line 983">983</a> 	// echo path of record is untouched and byte-identical to every recorded</span>
+<span id="L984"><a href="#L984" aria-label="Line 984">984</a> 	// run.</span>
+<span id="L985"><a href="#L985" aria-label="Line 985">985</a> 	var x *generation.ProviderExecution</span>
+<span id="L986"><a href="#L986" aria-label="Line 986">986</a> 	var recovery *llmRecovery</span>
+<span id="L987"><a href="#L987" aria-label="Line 987">987</a> 	providerReq := generation.ProviderRequest{Goal: g, Strategy: strategy, WorkingSet: ws, Conditioning: conditioning}</span>
+<span id="L988"><a href="#L988" aria-label="Line 988">988</a> 	if llmLive {</span>
+<span id="L989"><a href="#L989" aria-label="Line 989">989</a> 		xp, rec, exErr := executeLLMWithRecovery(cfg, quotations, providerReq)</span>
+<span id="L990"><a href="#L990" aria-label="Line 990">990</a> 		if exErr != nil {</span>
+<span id="L991"><a href="#L991" aria-label="Line 991">991</a> 			return fmt.Errorf(&quot;execute provider: %w&quot;, exErr)</span>
 <span id="L992"><a href="#L992" aria-label="Line 992">992</a> 		}</span>
-<span id="L993"><a href="#L993" aria-label="Line 993">993</a> 	}</span>
-<span id="L994"><a href="#L994" aria-label="Line 994">994</a> 	evt, err = understandingevent.Complete(evt)</span>
-<span id="L995"><a href="#L995" aria-label="Line 995">995</a> 	if err != nil {</span>
-<span id="L996"><a href="#L996" aria-label="Line 996">996</a> 		return fmt.Errorf(&quot;complete understanding event: %w&quot;, err)</span>
-<span id="L997"><a href="#L997" aria-label="Line 997">997</a> 	}</span>
-<span id="L998"><a href="#L998" aria-label="Line 998">998</a> 	eventEnvelope, err := understandingevent.RenderEnvelope(evt, testRevision)</span>
-<span id="L999"><a href="#L999" aria-label="Line 999">999</a> 	if err != nil {</span>
-<span id="L1000"><a href="#L1000" aria-label="Line 1000">1000</a> 		return fmt.Errorf(&quot;render event envelope: %w&quot;, err)</span>
-<span id="L1001"><a href="#L1001" aria-label="Line 1001">1001</a> 	}</span>
-<span id="L1002"><a href="#L1002" aria-label="Line 1002">1002</a> 	eventDigest := sha256Hex(eventEnvelope)</span>
-<span id="L1003"><a href="#L1003" aria-label="Line 1003">1003</a> </span>
-<span id="L1004"><a href="#L1004" aria-label="Line 1004">1004</a> 	// — RS-11/RS-13/RS-14/RS-15: proposals, candidates, engram candidate,</span>
-<span id="L1005"><a href="#L1005" aria-label="Line 1005">1005</a> 	// governance handoff — conditions, never records (nothing is written</span>
-<span id="L1006"><a href="#L1006" aria-label="Line 1006">1006</a> 	// to the estate).</span>
-<span id="L1007"><a href="#L1007" aria-label="Line 1007">1007</a> 	proposals, err := generation.GenerateProposals(strategy, x)</span>
-<span id="L1008"><a href="#L1008" aria-label="Line 1008">1008</a> 	if err != nil {</span>
-<span id="L1009"><a href="#L1009" aria-label="Line 1009">1009</a> 		return fmt.Errorf(&quot;generate proposals: %w&quot;, err)</span>
-<span id="L1010"><a href="#L1010" aria-label="Line 1010">1010</a> 	}</span>
-<span id="L1011"><a href="#L1011" aria-label="Line 1011">1011</a> 	candidates, err := generation.GenerateCandidates(strategy, x, proposals, evt)</span>
-<span id="L1012"><a href="#L1012" aria-label="Line 1012">1012</a> 	if err != nil {</span>
-<span id="L1013"><a href="#L1013" aria-label="Line 1013">1013</a> 		return fmt.Errorf(&quot;generate candidates: %w&quot;, err)</span>
-<span id="L1014"><a href="#L1014" aria-label="Line 1014">1014</a> 	}</span>
-<span id="L1015"><a href="#L1015" aria-label="Line 1015">1015</a> 	engram, err := generation.GenerateEngramCandidate(evt, candidates)</span>
-<span id="L1016"><a href="#L1016" aria-label="Line 1016">1016</a> 	if err != nil {</span>
-<span id="L1017"><a href="#L1017" aria-label="Line 1017">1017</a> 		return fmt.Errorf(&quot;generate engram candidate: %w&quot;, err)</span>
-<span id="L1018"><a href="#L1018" aria-label="Line 1018">1018</a> 	}</span>
-<span id="L1019"><a href="#L1019" aria-label="Line 1019">1019</a> 	handoff, err := generation.GenerateGovernanceHandoff(evt, engram)</span>
-<span id="L1020"><a href="#L1020" aria-label="Line 1020">1020</a> 	if err != nil {</span>
-<span id="L1021"><a href="#L1021" aria-label="Line 1021">1021</a> 		return fmt.Errorf(&quot;generate governance handoff: %w&quot;, err)</span>
-<span id="L1022"><a href="#L1022" aria-label="Line 1022">1022</a> 	}</span>
-<span id="L1023"><a href="#L1023" aria-label="Line 1023">1023</a> </span>
-<span id="L1024"><a href="#L1024" aria-label="Line 1024">1024</a> 	// — J-14: every replayable stage re-derives through its realised Replay</span>
-<span id="L1025"><a href="#L1025" aria-label="Line 1025">1025</a> 	// twin. A replay refusal aborts the run fail-closed: no journal is</span>
-<span id="L1026"><a href="#L1026" aria-label="Line 1026">1026</a> 	// emitted over unverifiable replay (RAT-H1-F4 posture). A replayed</span>
-<span id="L1027"><a href="#L1027" aria-label="Line 1027">1027</a> 	// digest that does not reproduce its original is recorded as Diverged —</span>
-<span id="L1028"><a href="#L1028" aria-label="Line 1028">1028</a> 	// divergence is evidence, never narrative — and the journal carries it;</span>
-<span id="L1029"><a href="#L1029" aria-label="Line 1029">1029</a> 	// the harness does not silently rewrite a divergence as a reproduction.</span>
-<span id="L1030"><a href="#L1030" aria-label="Line 1030">1030</a> 	var replayEntries []journal.ReplayEntry</span>
-<span id="L1031"><a href="#L1031" aria-label="Line 1031">1031</a> 	replay := func(stage, original, replayed string) {</span>
-<span id="L1032"><a href="#L1032" aria-label="Line 1032">1032</a> 		result := journal.ReplayResultReproduced</span>
-<span id="L1033"><a href="#L1033" aria-label="Line 1033">1033</a> 		if original != replayed {</span>
-<span id="L1034"><a href="#L1034" aria-label="Line 1034">1034</a> 			result = journal.ReplayResultDiverged</span>
-<span id="L1035"><a href="#L1035" aria-label="Line 1035">1035</a> 		}</span>
-<span id="L1036"><a href="#L1036" aria-label="Line 1036">1036</a> 		replayEntries = append(replayEntries, journal.ReplayEntry{</span>
-<span id="L1037"><a href="#L1037" aria-label="Line 1037">1037</a> 			Stage: stage, OriginalDigest: original, ReplayDigest: replayed, Result: result,</span>
-<span id="L1038"><a href="#L1038" aria-label="Line 1038">1038</a> 		})</span>
+<span id="L993"><a href="#L993" aria-label="Line 993">993</a> 		x, recovery = xp, rec</span>
+<span id="L994"><a href="#L994" aria-label="Line 994">994</a> 	} else {</span>
+<span id="L995"><a href="#L995" aria-label="Line 995">995</a> 		xp, err := generation.ExecuteProvider(prov, providerReq)</span>
+<span id="L996"><a href="#L996" aria-label="Line 996">996</a> 		if err != nil {</span>
+<span id="L997"><a href="#L997" aria-label="Line 997">997</a> 			return fmt.Errorf(&quot;execute provider: %w&quot;, err)</span>
+<span id="L998"><a href="#L998" aria-label="Line 998">998</a> 		}</span>
+<span id="L999"><a href="#L999" aria-label="Line 999">999</a> 		x = xp</span>
+<span id="L1000"><a href="#L1000" aria-label="Line 1000">1000</a> 	}</span>
+<span id="L1001"><a href="#L1001" aria-label="Line 1001">1001</a> </span>
+<span id="L1002"><a href="#L1002" aria-label="Line 1002">1002</a> 	// — RS-12: the understanding event carries the chain through the</span>
+<span id="L1003"><a href="#L1003" aria-label="Line 1003">1003</a> 	// ratified constructors and completes as history.</span>
+<span id="L1004"><a href="#L1004" aria-label="Line 1004">1004</a> 	evt, err := understandingevent.NewEvent(&quot;fa-understanding-event-&quot; + strings.ToLower(exampleID))</span>
+<span id="L1005"><a href="#L1005" aria-label="Line 1005">1005</a> 	if err != nil {</span>
+<span id="L1006"><a href="#L1006" aria-label="Line 1006">1006</a> 		return fmt.Errorf(&quot;new understanding event: %w&quot;, err)</span>
+<span id="L1007"><a href="#L1007" aria-label="Line 1007">1007</a> 	}</span>
+<span id="L1008"><a href="#L1008" aria-label="Line 1008">1008</a> 	evt, err = understandingevent.WithDrivingPerspective(evt, &amp;gen.RecordReference{TargetClass: &quot;FA-PERSPECTIVE&quot;, Identifier: perspectiveID})</span>
+<span id="L1009"><a href="#L1009" aria-label="Line 1009">1009</a> 	if err != nil {</span>
+<span id="L1010"><a href="#L1010" aria-label="Line 1010">1010</a> 		return fmt.Errorf(&quot;carry driving perspective: %w&quot;, err)</span>
+<span id="L1011"><a href="#L1011" aria-label="Line 1011">1011</a> 	}</span>
+<span id="L1012"><a href="#L1012" aria-label="Line 1012">1012</a> 	// — LC-5 closure (RL-2): a declared non-empty lens chain is carried into</span>
+<span id="L1013"><a href="#L1013" aria-label="Line 1013">1013</a> 	// the Understanding Event through the ratified WithLensChain constructor</span>
+<span id="L1014"><a href="#L1014" aria-label="Line 1014">1014</a> 	// before completion — the applied-lens chain of record is carried as</span>
+<span id="L1015"><a href="#L1015" aria-label="Line 1015">1015</a> 	// provenance, never implied. Serial is the declared flow type of every</span>
+<span id="L1016"><a href="#L1016" aria-label="Line 1016">1016</a> 	// harness execution of record.</span>
+<span id="L1017"><a href="#L1017" aria-label="Line 1017">1017</a> 	if len(loadedLenses) &gt; 0 {</span>
+<span id="L1018"><a href="#L1018" aria-label="Line 1018">1018</a> 		lensEntries := make([]understandingevent.LensEntry, 0, len(loadedLenses))</span>
+<span id="L1019"><a href="#L1019" aria-label="Line 1019">1019</a> 		for i, id := range lensIDs {</span>
+<span id="L1020"><a href="#L1020" aria-label="Line 1020">1020</a> 			lensEntries = append(lensEntries, understandingevent.LensEntry{</span>
+<span id="L1021"><a href="#L1021" aria-label="Line 1021">1021</a> 				Lens:     id,</span>
+<span id="L1022"><a href="#L1022" aria-label="Line 1022">1022</a> 				Version:  loadedLenses[i].Record.Version,</span>
+<span id="L1023"><a href="#L1023" aria-label="Line 1023">1023</a> 				Position: i,</span>
+<span id="L1024"><a href="#L1024" aria-label="Line 1024">1024</a> 				FlowType: &quot;Serial&quot;,</span>
+<span id="L1025"><a href="#L1025" aria-label="Line 1025">1025</a> 			})</span>
+<span id="L1026"><a href="#L1026" aria-label="Line 1026">1026</a> 		}</span>
+<span id="L1027"><a href="#L1027" aria-label="Line 1027">1027</a> 		evt, err = understandingevent.WithLensChain(evt, lensEntries)</span>
+<span id="L1028"><a href="#L1028" aria-label="Line 1028">1028</a> 		if err != nil {</span>
+<span id="L1029"><a href="#L1029" aria-label="Line 1029">1029</a> 			return fmt.Errorf(&quot;carry lens chain: %w&quot;, err)</span>
+<span id="L1030"><a href="#L1030" aria-label="Line 1030">1030</a> 		}</span>
+<span id="L1031"><a href="#L1031" aria-label="Line 1031">1031</a> 	}</span>
+<span id="L1032"><a href="#L1032" aria-label="Line 1032">1032</a> 	evt, err = generation.CarryGoal(evt, g)</span>
+<span id="L1033"><a href="#L1033" aria-label="Line 1033">1033</a> 	if err != nil {</span>
+<span id="L1034"><a href="#L1034" aria-label="Line 1034">1034</a> 		return fmt.Errorf(&quot;carry goal: %w&quot;, err)</span>
+<span id="L1035"><a href="#L1035" aria-label="Line 1035">1035</a> 	}</span>
+<span id="L1036"><a href="#L1036" aria-label="Line 1036">1036</a> 	evt, err = generation.CarryStrategy(evt, strategy)</span>
+<span id="L1037"><a href="#L1037" aria-label="Line 1037">1037</a> 	if err != nil {</span>
+<span id="L1038"><a href="#L1038" aria-label="Line 1038">1038</a> 		return fmt.Errorf(&quot;carry strategy: %w&quot;, err)</span>
 <span id="L1039"><a href="#L1039" aria-label="Line 1039">1039</a> 	}</span>
-<span id="L1040"><a href="#L1040" aria-label="Line 1040">1040</a> 	exec2, err := perspective.Invoke(loaded, inv)</span>
+<span id="L1040"><a href="#L1040" aria-label="Line 1040">1040</a> 	evt, err = generation.CarryProviderExecution(evt, x)</span>
 <span id="L1041"><a href="#L1041" aria-label="Line 1041">1041</a> 	if err != nil {</span>
-<span id="L1042"><a href="#L1042" aria-label="Line 1042">1042</a> 		return fmt.Errorf(&quot;replay perspective execution: %w&quot;, err)</span>
+<span id="L1042"><a href="#L1042" aria-label="Line 1042">1042</a> 		return fmt.Errorf(&quot;carry provider execution: %w&quot;, err)</span>
 <span id="L1043"><a href="#L1043" aria-label="Line 1043">1043</a> 	}</span>
-<span id="L1044"><a href="#L1044" aria-label="Line 1044">1044</a> 	replay(journal.StagePerspectiveExecution, exec.Digest, exec2.Digest)</span>
-<span id="L1045"><a href="#L1045" aria-label="Line 1045">1045</a> 	ws2, err := perspective.FormInitialWorkingSet(exec, inv, corpus)</span>
-<span id="L1046"><a href="#L1046" aria-label="Line 1046">1046</a> 	if err != nil {</span>
-<span id="L1047"><a href="#L1047" aria-label="Line 1047">1047</a> 		return fmt.Errorf(&quot;replay working set: %w&quot;, err)</span>
-<span id="L1048"><a href="#L1048" aria-label="Line 1048">1048</a> 	}</span>
-<span id="L1049"><a href="#L1049" aria-label="Line 1049">1049</a> 	replay(journal.StageWorkingSet, ws.Digest, ws2.Digest)</span>
-<span id="L1050"><a href="#L1050" aria-label="Line 1050">1050</a> 	ev2, err := perspective.EvaluateWorkingSet(ws, exec, canonical)</span>
+<span id="L1044"><a href="#L1044" aria-label="Line 1044">1044</a> 	if cfg.confidence != &quot;&quot; {</span>
+<span id="L1045"><a href="#L1045" aria-label="Line 1045">1045</a> 		evt, err = understandingevent.WithUnderstandingConfidence(evt, cfg.confidence)</span>
+<span id="L1046"><a href="#L1046" aria-label="Line 1046">1046</a> 		if err != nil {</span>
+<span id="L1047"><a href="#L1047" aria-label="Line 1047">1047</a> 			return fmt.Errorf(&quot;carry understanding confidence: %w&quot;, err)</span>
+<span id="L1048"><a href="#L1048" aria-label="Line 1048">1048</a> 		}</span>
+<span id="L1049"><a href="#L1049" aria-label="Line 1049">1049</a> 	}</span>
+<span id="L1050"><a href="#L1050" aria-label="Line 1050">1050</a> 	evt, err = understandingevent.Complete(evt)</span>
 <span id="L1051"><a href="#L1051" aria-label="Line 1051">1051</a> 	if err != nil {</span>
-<span id="L1052"><a href="#L1052" aria-label="Line 1052">1052</a> 		return fmt.Errorf(&quot;replay weighted evaluation: %w&quot;, err)</span>
+<span id="L1052"><a href="#L1052" aria-label="Line 1052">1052</a> 		return fmt.Errorf(&quot;complete understanding event: %w&quot;, err)</span>
 <span id="L1053"><a href="#L1053" aria-label="Line 1053">1053</a> 	}</span>
-<span id="L1054"><a href="#L1054" aria-label="Line 1054">1054</a> 	replay(journal.StageWeightedEvaluation, ev.Digest, ev2.Digest)</span>
-<span id="L1055"><a href="#L1055" aria-label="Line 1055">1055</a> 	le2, err := lens.Replay(provider, req, ws, exec, ev, le.ReplayPin())</span>
-<span id="L1056"><a href="#L1056" aria-label="Line 1056">1056</a> 	if err != nil {</span>
-<span id="L1057"><a href="#L1057" aria-label="Line 1057">1057</a> 		return fmt.Errorf(&quot;replay lens execution: %w&quot;, err)</span>
-<span id="L1058"><a href="#L1058" aria-label="Line 1058">1058</a> 	}</span>
-<span id="L1059"><a href="#L1059" aria-label="Line 1059">1059</a> 	replay(journal.StageLensExecution, le.Digest, le2.Digest)</span>
-<span id="L1060"><a href="#L1060" aria-label="Line 1060">1060</a> 	g2, err := generation.ReplayReasoningGoal(syn, g.Digest)</span>
-<span id="L1061"><a href="#L1061" aria-label="Line 1061">1061</a> 	if err != nil {</span>
-<span id="L1062"><a href="#L1062" aria-label="Line 1062">1062</a> 		return fmt.Errorf(&quot;replay reasoning goal: %w&quot;, err)</span>
-<span id="L1063"><a href="#L1063" aria-label="Line 1063">1063</a> 	}</span>
-<span id="L1064"><a href="#L1064" aria-label="Line 1064">1064</a> 	replay(journal.StageReasoningGoal, g.Digest, g2.Digest)</span>
-<span id="L1065"><a href="#L1065" aria-label="Line 1065">1065</a> 	strategy2, err := generation.ReplayStrategy(g, decl, strategy.Digest)</span>
-<span id="L1066"><a href="#L1066" aria-label="Line 1066">1066</a> 	if err != nil {</span>
-<span id="L1067"><a href="#L1067" aria-label="Line 1067">1067</a> 		return fmt.Errorf(&quot;replay strategy: %w&quot;, err)</span>
-<span id="L1068"><a href="#L1068" aria-label="Line 1068">1068</a> 	}</span>
-<span id="L1069"><a href="#L1069" aria-label="Line 1069">1069</a> 	replay(journal.StageStrategy, strategy.Digest, strategy2.Digest)</span>
-<span id="L1070"><a href="#L1070" aria-label="Line 1070">1070</a> 	rp, err := generation.ReplayUnderstandingResult(x.Result.Output, strategy, g, ws, x.Result.Digest)</span>
-<span id="L1071"><a href="#L1071" aria-label="Line 1071">1071</a> 	if err != nil {</span>
-<span id="L1072"><a href="#L1072" aria-label="Line 1072">1072</a> 		return fmt.Errorf(&quot;replay understanding result: %w&quot;, err)</span>
-<span id="L1073"><a href="#L1073" aria-label="Line 1073">1073</a> 	}</span>
-<span id="L1074"><a href="#L1074" aria-label="Line 1074">1074</a> 	replay(journal.StageUnderstandingResult, x.Result.Digest, rp.Digest)</span>
-<span id="L1075"><a href="#L1075" aria-label="Line 1075">1075</a> 	proposals2, err := generation.ReplayProposals(strategy, x, proposals.Digest)</span>
+<span id="L1054"><a href="#L1054" aria-label="Line 1054">1054</a> 	eventEnvelope, err := understandingevent.RenderEnvelope(evt, testRevision)</span>
+<span id="L1055"><a href="#L1055" aria-label="Line 1055">1055</a> 	if err != nil {</span>
+<span id="L1056"><a href="#L1056" aria-label="Line 1056">1056</a> 		return fmt.Errorf(&quot;render event envelope: %w&quot;, err)</span>
+<span id="L1057"><a href="#L1057" aria-label="Line 1057">1057</a> 	}</span>
+<span id="L1058"><a href="#L1058" aria-label="Line 1058">1058</a> 	eventDigest := sha256Hex(eventEnvelope)</span>
+<span id="L1059"><a href="#L1059" aria-label="Line 1059">1059</a> </span>
+<span id="L1060"><a href="#L1060" aria-label="Line 1060">1060</a> 	// — RS-11/RS-13/RS-14/RS-15: proposals, candidates, engram candidate,</span>
+<span id="L1061"><a href="#L1061" aria-label="Line 1061">1061</a> 	// governance handoff — conditions, never records (nothing is written</span>
+<span id="L1062"><a href="#L1062" aria-label="Line 1062">1062</a> 	// to the estate).</span>
+<span id="L1063"><a href="#L1063" aria-label="Line 1063">1063</a> 	proposals, err := generation.GenerateProposals(strategy, x)</span>
+<span id="L1064"><a href="#L1064" aria-label="Line 1064">1064</a> 	if err != nil {</span>
+<span id="L1065"><a href="#L1065" aria-label="Line 1065">1065</a> 		return fmt.Errorf(&quot;generate proposals: %w&quot;, err)</span>
+<span id="L1066"><a href="#L1066" aria-label="Line 1066">1066</a> 	}</span>
+<span id="L1067"><a href="#L1067" aria-label="Line 1067">1067</a> 	candidates, err := generation.GenerateCandidates(strategy, x, proposals, evt)</span>
+<span id="L1068"><a href="#L1068" aria-label="Line 1068">1068</a> 	if err != nil {</span>
+<span id="L1069"><a href="#L1069" aria-label="Line 1069">1069</a> 		return fmt.Errorf(&quot;generate candidates: %w&quot;, err)</span>
+<span id="L1070"><a href="#L1070" aria-label="Line 1070">1070</a> 	}</span>
+<span id="L1071"><a href="#L1071" aria-label="Line 1071">1071</a> 	engram, err := generation.GenerateEngramCandidate(evt, candidates)</span>
+<span id="L1072"><a href="#L1072" aria-label="Line 1072">1072</a> 	if err != nil {</span>
+<span id="L1073"><a href="#L1073" aria-label="Line 1073">1073</a> 		return fmt.Errorf(&quot;generate engram candidate: %w&quot;, err)</span>
+<span id="L1074"><a href="#L1074" aria-label="Line 1074">1074</a> 	}</span>
+<span id="L1075"><a href="#L1075" aria-label="Line 1075">1075</a> 	handoff, err := generation.GenerateGovernanceHandoff(evt, engram)</span>
 <span id="L1076"><a href="#L1076" aria-label="Line 1076">1076</a> 	if err != nil {</span>
-<span id="L1077"><a href="#L1077" aria-label="Line 1077">1077</a> 		return fmt.Errorf(&quot;replay proposals: %w&quot;, err)</span>
+<span id="L1077"><a href="#L1077" aria-label="Line 1077">1077</a> 		return fmt.Errorf(&quot;generate governance handoff: %w&quot;, err)</span>
 <span id="L1078"><a href="#L1078" aria-label="Line 1078">1078</a> 	}</span>
-<span id="L1079"><a href="#L1079" aria-label="Line 1079">1079</a> 	replay(journal.StageProposalEstate, proposals.Digest, proposals2.Digest)</span>
-<span id="L1080"><a href="#L1080" aria-label="Line 1080">1080</a> 	candidates2, err := generation.ReplayCandidates(strategy, x, proposals, evt, candidates.Digest)</span>
-<span id="L1081"><a href="#L1081" aria-label="Line 1081">1081</a> 	if err != nil {</span>
-<span id="L1082"><a href="#L1082" aria-label="Line 1082">1082</a> 		return fmt.Errorf(&quot;replay candidates: %w&quot;, err)</span>
-<span id="L1083"><a href="#L1083" aria-label="Line 1083">1083</a> 	}</span>
-<span id="L1084"><a href="#L1084" aria-label="Line 1084">1084</a> 	replay(journal.StageCandidateEstate, candidates.Digest, candidates2.Digest)</span>
-<span id="L1085"><a href="#L1085" aria-label="Line 1085">1085</a> 	engram2, err := generation.ReplayEngramCandidate(evt, candidates, engram.Digest)</span>
-<span id="L1086"><a href="#L1086" aria-label="Line 1086">1086</a> 	if err != nil {</span>
-<span id="L1087"><a href="#L1087" aria-label="Line 1087">1087</a> 		return fmt.Errorf(&quot;replay engram candidate: %w&quot;, err)</span>
-<span id="L1088"><a href="#L1088" aria-label="Line 1088">1088</a> 	}</span>
-<span id="L1089"><a href="#L1089" aria-label="Line 1089">1089</a> 	replay(journal.StageEngramCandidate, engram.Digest, engram2.Digest)</span>
-<span id="L1090"><a href="#L1090" aria-label="Line 1090">1090</a> 	handoff2, err := generation.ReplayGovernanceHandoff(evt, engram, handoff.Digest)</span>
-<span id="L1091"><a href="#L1091" aria-label="Line 1091">1091</a> 	if err != nil {</span>
-<span id="L1092"><a href="#L1092" aria-label="Line 1092">1092</a> 		return fmt.Errorf(&quot;replay governance handoff: %w&quot;, err)</span>
-<span id="L1093"><a href="#L1093" aria-label="Line 1093">1093</a> 	}</span>
-<span id="L1094"><a href="#L1094" aria-label="Line 1094">1094</a> 	replay(journal.StageGovernanceHandoff, handoff.Digest, handoff2.Digest)</span>
-<span id="L1095"><a href="#L1095" aria-label="Line 1095">1095</a> </span>
-<span id="L1096"><a href="#L1096" aria-label="Line 1096">1096</a> 	// — Assemble the J-1..J-15 journal through the fail-closed builder.</span>
-<span id="L1097"><a href="#L1097" aria-label="Line 1097">1097</a> 	b := journal.NewBuilder()</span>
-<span id="L1098"><a href="#L1098" aria-label="Line 1098">1098</a> 	if err := b.SetIdentity(journal.Identity{</span>
-<span id="L1099"><a href="#L1099" aria-label="Line 1099">1099</a> 		ExampleID: exampleID, CorpusVersion: cfg.corpusVersion, ExecutedAt: cfg.executedAt,</span>
-<span id="L1100"><a href="#L1100" aria-label="Line 1100">1100</a> 	}); err != nil {</span>
-<span id="L1101"><a href="#L1101" aria-label="Line 1101">1101</a> 		return err</span>
-<span id="L1102"><a href="#L1102" aria-label="Line 1102">1102</a> 	}</span>
-<span id="L1103"><a href="#L1103" aria-label="Line 1103">1103</a> 	// — Descriptor carriage (A1-REALISATION-01 §6): the posture is mandatory</span>
-<span id="L1104"><a href="#L1104" aria-label="Line 1104">1104</a> 	// disclosed evidence; descriptor-driven runs additionally carry the</span>
-<span id="L1105"><a href="#L1105" aria-label="Line 1105">1105</a> 	// Descriptor Provenance — Digest · Schema Version · Identity · Metadata —</span>
-<span id="L1106"><a href="#L1106" aria-label="Line 1106">1106</a> 	// answering &quot;What was executed?&quot; without reviewing source code.</span>
-<span id="L1107"><a href="#L1107" aria-label="Line 1107">1107</a> 	if err := b.SetDescriptorPosture(posture); err != nil {</span>
-<span id="L1108"><a href="#L1108" aria-label="Line 1108">1108</a> 		return err</span>
+<span id="L1079"><a href="#L1079" aria-label="Line 1079">1079</a> </span>
+<span id="L1080"><a href="#L1080" aria-label="Line 1080">1080</a> 	// — J-14: every replayable stage re-derives through its realised Replay</span>
+<span id="L1081"><a href="#L1081" aria-label="Line 1081">1081</a> 	// twin. A replay refusal aborts the run fail-closed: no journal is</span>
+<span id="L1082"><a href="#L1082" aria-label="Line 1082">1082</a> 	// emitted over unverifiable replay (RAT-H1-F4 posture). A replayed</span>
+<span id="L1083"><a href="#L1083" aria-label="Line 1083">1083</a> 	// digest that does not reproduce its original is recorded as Diverged —</span>
+<span id="L1084"><a href="#L1084" aria-label="Line 1084">1084</a> 	// divergence is evidence, never narrative — and the journal carries it;</span>
+<span id="L1085"><a href="#L1085" aria-label="Line 1085">1085</a> 	// the harness does not silently rewrite a divergence as a reproduction.</span>
+<span id="L1086"><a href="#L1086" aria-label="Line 1086">1086</a> 	var replayEntries []journal.ReplayEntry</span>
+<span id="L1087"><a href="#L1087" aria-label="Line 1087">1087</a> 	replay := func(stage, original, replayed string) {</span>
+<span id="L1088"><a href="#L1088" aria-label="Line 1088">1088</a> 		result := journal.ReplayResultReproduced</span>
+<span id="L1089"><a href="#L1089" aria-label="Line 1089">1089</a> 		if original != replayed {</span>
+<span id="L1090"><a href="#L1090" aria-label="Line 1090">1090</a> 			result = journal.ReplayResultDiverged</span>
+<span id="L1091"><a href="#L1091" aria-label="Line 1091">1091</a> 		}</span>
+<span id="L1092"><a href="#L1092" aria-label="Line 1092">1092</a> 		replayEntries = append(replayEntries, journal.ReplayEntry{</span>
+<span id="L1093"><a href="#L1093" aria-label="Line 1093">1093</a> 			Stage: stage, OriginalDigest: original, ReplayDigest: replayed, Result: result,</span>
+<span id="L1094"><a href="#L1094" aria-label="Line 1094">1094</a> 		})</span>
+<span id="L1095"><a href="#L1095" aria-label="Line 1095">1095</a> 	}</span>
+<span id="L1096"><a href="#L1096" aria-label="Line 1096">1096</a> 	exec2, err := perspective.Invoke(loaded, inv)</span>
+<span id="L1097"><a href="#L1097" aria-label="Line 1097">1097</a> 	if err != nil {</span>
+<span id="L1098"><a href="#L1098" aria-label="Line 1098">1098</a> 		return fmt.Errorf(&quot;replay perspective execution: %w&quot;, err)</span>
+<span id="L1099"><a href="#L1099" aria-label="Line 1099">1099</a> 	}</span>
+<span id="L1100"><a href="#L1100" aria-label="Line 1100">1100</a> 	replay(journal.StagePerspectiveExecution, exec.Digest, exec2.Digest)</span>
+<span id="L1101"><a href="#L1101" aria-label="Line 1101">1101</a> 	ws2, err := perspective.FormInitialWorkingSet(exec, inv, corpus)</span>
+<span id="L1102"><a href="#L1102" aria-label="Line 1102">1102</a> 	if err != nil {</span>
+<span id="L1103"><a href="#L1103" aria-label="Line 1103">1103</a> 		return fmt.Errorf(&quot;replay working set: %w&quot;, err)</span>
+<span id="L1104"><a href="#L1104" aria-label="Line 1104">1104</a> 	}</span>
+<span id="L1105"><a href="#L1105" aria-label="Line 1105">1105</a> 	replay(journal.StageWorkingSet, ws.Digest, ws2.Digest)</span>
+<span id="L1106"><a href="#L1106" aria-label="Line 1106">1106</a> 	ev2, err := perspective.EvaluateWorkingSet(ws, exec, canonical)</span>
+<span id="L1107"><a href="#L1107" aria-label="Line 1107">1107</a> 	if err != nil {</span>
+<span id="L1108"><a href="#L1108" aria-label="Line 1108">1108</a> 		return fmt.Errorf(&quot;replay weighted evaluation: %w&quot;, err)</span>
 <span id="L1109"><a href="#L1109" aria-label="Line 1109">1109</a> 	}</span>
-<span id="L1110"><a href="#L1110" aria-label="Line 1110">1110</a> 	if desc != nil {</span>
-<span id="L1111"><a href="#L1111" aria-label="Line 1111">1111</a> 		if err := b.SetDescriptor(journal.DescriptorProvenance{</span>
-<span id="L1112"><a href="#L1112" aria-label="Line 1112">1112</a> 			DescriptorID:    desc.ID,</span>
-<span id="L1113"><a href="#L1113" aria-label="Line 1113">1113</a> 			SchemaVersion:   desc.SchemaVersion,</span>
-<span id="L1114"><a href="#L1114" aria-label="Line 1114">1114</a> 			Digest:          descDigest,</span>
-<span id="L1115"><a href="#L1115" aria-label="Line 1115">1115</a> 			Title:           desc.Title,</span>
-<span id="L1116"><a href="#L1116" aria-label="Line 1116">1116</a> 			Domain:          desc.Domain,</span>
-<span id="L1117"><a href="#L1117" aria-label="Line 1117">1117</a> 			Category:        desc.Category,</span>
-<span id="L1118"><a href="#L1118" aria-label="Line 1118">1118</a> 			Purpose:         desc.Purpose,</span>
-<span id="L1119"><a href="#L1119" aria-label="Line 1119">1119</a> 			Questions:       desc.Questions,</span>
-<span id="L1120"><a href="#L1120" aria-label="Line 1120">1120</a> 			Perspectives:    desc.Perspectives,</span>
-<span id="L1121"><a href="#L1121" aria-label="Line 1121">1121</a> 			Lenses:          desc.Lenses,</span>
-<span id="L1122"><a href="#L1122" aria-label="Line 1122">1122</a> 			EvidenceRecords: len(desc.Evidence.Records),</span>
-<span id="L1123"><a href="#L1123" aria-label="Line 1123">1123</a> 			EvidencePosture: desc.Evidence.Posture,</span>
-<span id="L1124"><a href="#L1124" aria-label="Line 1124">1124</a> 		}); err != nil {</span>
-<span id="L1125"><a href="#L1125" aria-label="Line 1125">1125</a> 			return err</span>
-<span id="L1126"><a href="#L1126" aria-label="Line 1126">1126</a> 		}</span>
-<span id="L1127"><a href="#L1127" aria-label="Line 1127">1127</a> 	}</span>
-<span id="L1128"><a href="#L1128" aria-label="Line 1128">1128</a> 	records := []journal.InputArtefact{</span>
-<span id="L1129"><a href="#L1129" aria-label="Line 1129">1129</a> 		{Class: &quot;FA-PERSPECTIVE&quot;, Identifier: perspectiveID, Role: &quot;Driving Perspective&quot;},</span>
-<span id="L1130"><a href="#L1130" aria-label="Line 1130">1130</a> 	}</span>
-<span id="L1131"><a href="#L1131" aria-label="Line 1131">1131</a> 	for _, id := range lensIDs {</span>
-<span id="L1132"><a href="#L1132" aria-label="Line 1132">1132</a> 		records = append(records, journal.InputArtefact{Class: &quot;FA-LENS&quot;, Identifier: id, Role: &quot;Lens Chain Entry&quot;})</span>
-<span id="L1133"><a href="#L1133" aria-label="Line 1133">1133</a> 	}</span>
-<span id="L1134"><a href="#L1134" aria-label="Line 1134">1134</a> 	if conditioning != nil {</span>
-<span id="L1135"><a href="#L1135" aria-label="Line 1135">1135</a> 		// — PC-02 conditioning carriage (AC-PCX-1..3): PI-1, PI-3 and PI-5 are</span>
-<span id="L1136"><a href="#L1136" aria-label="Line 1136">1136</a> 		// disclosed at the journal input surface as conditioning records;</span>
-<span id="L1137"><a href="#L1137" aria-label="Line 1137">1137</a> 		// PI-2 rides the lens-chain entries above. Unconditioned runs append</span>
-<span id="L1138"><a href="#L1138" aria-label="Line 1138">1138</a> 		// none of these — their journals remain byte-identical to every</span>
-<span id="L1139"><a href="#L1139" aria-label="Line 1139">1139</a> 		// recorded run.</span>
-<span id="L1140"><a href="#L1140" aria-label="Line 1140">1140</a> 		records = append(records,</span>
-<span id="L1141"><a href="#L1141" aria-label="Line 1141">1141</a> 			journal.InputArtefact{Class: &quot;Declared Perspective&quot;, Identifier: cfg.perspectiveName, Role: &quot;Perspective Conditioning (PI-1)&quot;},</span>
-<span id="L1142"><a href="#L1142" aria-label="Line 1142">1142</a> 			journal.InputArtefact{Class: &quot;Reasoning Question&quot;, Identifier: aim, Role: &quot;Perspective Conditioning (PI-3)&quot;},</span>
-<span id="L1143"><a href="#L1143" aria-label="Line 1143">1143</a> 		)</span>
-<span id="L1144"><a href="#L1144" aria-label="Line 1144">1144</a> 		if conditioning.PerspectiveExplanation != &quot;&quot; {</span>
-<span id="L1145"><a href="#L1145" aria-label="Line 1145">1145</a> 			records = append(records, journal.InputArtefact{Class: &quot;Perspective Explanation&quot;, Identifier: cfg.perspectiveName, Role: &quot;Perspective Conditioning (PI-5): &quot; + conditioning.PerspectiveExplanation})</span>
-<span id="L1146"><a href="#L1146" aria-label="Line 1146">1146</a> 		}</span>
-<span id="L1147"><a href="#L1147" aria-label="Line 1147">1147</a> 	}</span>
-<span id="L1148"><a href="#L1148" aria-label="Line 1148">1148</a> 	corpusRole := &quot;Corpus Assertion&quot;</span>
-<span id="L1149"><a href="#L1149" aria-label="Line 1149">1149</a> 	if desc != nil {</span>
-<span id="L1150"><a href="#L1150" aria-label="Line 1150">1150</a> 		corpusRole = &quot;Descriptor-Declared Evidence&quot;</span>
-<span id="L1151"><a href="#L1151" aria-label="Line 1151">1151</a> 	}</span>
-<span id="L1152"><a href="#L1152" aria-label="Line 1152">1152</a> 	for _, ref := range corpus {</span>
-<span id="L1153"><a href="#L1153" aria-label="Line 1153">1153</a> 		role := corpusRole</span>
-<span id="L1154"><a href="#L1154" aria-label="Line 1154">1154</a> 		if conditioning != nil {</span>
-<span id="L1155"><a href="#L1155" aria-label="Line 1155">1155</a> 			// PI-4 carriage: the declared prioritisation rank is disclosed per</span>
-<span id="L1156"><a href="#L1156" aria-label="Line 1156">1156</a> 			// corpus record; a record outside the declared prioritisation is an</span>
-<span id="L1157"><a href="#L1157" aria-label="Line 1157">1157</a> 			// unprioritised admission, disclosed as such (never silently</span>
-<span id="L1158"><a href="#L1158" aria-label="Line 1158">1158</a> 			// dropped from the input surface).</span>
-<span id="L1159"><a href="#L1159" aria-label="Line 1159">1159</a> 			role = corpusRole + &quot; (PI-4, unprioritised)&quot;</span>
-<span id="L1160"><a href="#L1160" aria-label="Line 1160">1160</a> 			for i, p := range conditioning.EvidencePrioritisation {</span>
-<span id="L1161"><a href="#L1161" aria-label="Line 1161">1161</a> 				if p == ref {</span>
-<span id="L1162"><a href="#L1162" aria-label="Line 1162">1162</a> 					role = fmt.Sprintf(&quot;%s (PI-4, priority %d)&quot;, corpusRole, i+1)</span>
-<span id="L1163"><a href="#L1163" aria-label="Line 1163">1163</a> 					break</span>
-<span id="L1164"><a href="#L1164" aria-label="Line 1164">1164</a> 				}</span>
-<span id="L1165"><a href="#L1165" aria-label="Line 1165">1165</a> 			}</span>
-<span id="L1166"><a href="#L1166" aria-label="Line 1166">1166</a> 		}</span>
-<span id="L1167"><a href="#L1167" aria-label="Line 1167">1167</a> 		artefact := journal.InputArtefact{Class: ref.TargetClass, Identifier: ref.Identifier, Role: role}</span>
-<span id="L1168"><a href="#L1168" aria-label="Line 1168">1168</a> 		// RISK-01 Determination A (DIS-O1): the declared family of a</span>
-<span id="L1169"><a href="#L1169" aria-label="Line 1169">1169</a> 		// descriptor-declared record is visible at the J-4 input surface —</span>
-<span id="L1170"><a href="#L1170" aria-label="Line 1170">1170</a> 		// the journal is the trust surface. Records with no declared family</span>
-<span id="L1171"><a href="#L1171" aria-label="Line 1171">1171</a> 		// omit the field (optional-means-optional).</span>
-<span id="L1172"><a href="#L1172" aria-label="Line 1172">1172</a> 		if fam, ok := families[ref.TargetClass+&quot;/&quot;+ref.Identifier]; ok {</span>
-<span id="L1173"><a href="#L1173" aria-label="Line 1173">1173</a> 			artefact.ConfidenceFamily = fam</span>
-<span id="L1174"><a href="#L1174" aria-label="Line 1174">1174</a> 		}</span>
-<span id="L1175"><a href="#L1175" aria-label="Line 1175">1175</a> 		records = append(records, artefact)</span>
-<span id="L1176"><a href="#L1176" aria-label="Line 1176">1176</a> 	}</span>
-<span id="L1177"><a href="#L1177" aria-label="Line 1177">1177</a> 	records = append(records, journal.InputArtefact{Class: &quot;Strategy Declaration&quot;, Identifier: decl.ID, Role: &quot;Strategy Declaration&quot;})</span>
-<span id="L1178"><a href="#L1178" aria-label="Line 1178">1178</a> 	if err := b.SetInputs(journal.Inputs{Records: records, WorkingSetDigest: ws.Digest}); err != nil {</span>
-<span id="L1179"><a href="#L1179" aria-label="Line 1179">1179</a> 		return err</span>
-<span id="L1180"><a href="#L1180" aria-label="Line 1180">1180</a> 	}</span>
-<span id="L1181"><a href="#L1181" aria-label="Line 1181">1181</a> 	if err := b.SetPerspective(journal.Perspective{</span>
-<span id="L1182"><a href="#L1182" aria-label="Line 1182">1182</a> 		PerspectiveID:      exec.PerspectiveID,</span>
-<span id="L1183"><a href="#L1183" aria-label="Line 1183">1183</a> 		PerspectiveVersion: exec.PerspectiveVersion,</span>
-<span id="L1184"><a href="#L1184" aria-label="Line 1184">1184</a> 		ExecutionDigest:    exec.Digest,</span>
-<span id="L1185"><a href="#L1185" aria-label="Line 1185">1185</a> 		WorkingSetDigest:   ws.Digest,</span>
-<span id="L1186"><a href="#L1186" aria-label="Line 1186">1186</a> 		EvaluationDigest:   ev.Digest,</span>
-<span id="L1187"><a href="#L1187" aria-label="Line 1187">1187</a> 	}); err != nil {</span>
-<span id="L1188"><a href="#L1188" aria-label="Line 1188">1188</a> 		return err</span>
+<span id="L1110"><a href="#L1110" aria-label="Line 1110">1110</a> 	replay(journal.StageWeightedEvaluation, ev.Digest, ev2.Digest)</span>
+<span id="L1111"><a href="#L1111" aria-label="Line 1111">1111</a> 	le2, err := lens.Replay(provider, req, ws, exec, ev, le.ReplayPin())</span>
+<span id="L1112"><a href="#L1112" aria-label="Line 1112">1112</a> 	if err != nil {</span>
+<span id="L1113"><a href="#L1113" aria-label="Line 1113">1113</a> 		return fmt.Errorf(&quot;replay lens execution: %w&quot;, err)</span>
+<span id="L1114"><a href="#L1114" aria-label="Line 1114">1114</a> 	}</span>
+<span id="L1115"><a href="#L1115" aria-label="Line 1115">1115</a> 	replay(journal.StageLensExecution, le.Digest, le2.Digest)</span>
+<span id="L1116"><a href="#L1116" aria-label="Line 1116">1116</a> 	g2, err := generation.ReplayReasoningGoal(syn, g.Digest)</span>
+<span id="L1117"><a href="#L1117" aria-label="Line 1117">1117</a> 	if err != nil {</span>
+<span id="L1118"><a href="#L1118" aria-label="Line 1118">1118</a> 		return fmt.Errorf(&quot;replay reasoning goal: %w&quot;, err)</span>
+<span id="L1119"><a href="#L1119" aria-label="Line 1119">1119</a> 	}</span>
+<span id="L1120"><a href="#L1120" aria-label="Line 1120">1120</a> 	replay(journal.StageReasoningGoal, g.Digest, g2.Digest)</span>
+<span id="L1121"><a href="#L1121" aria-label="Line 1121">1121</a> 	strategy2, err := generation.ReplayStrategy(g, decl, strategy.Digest)</span>
+<span id="L1122"><a href="#L1122" aria-label="Line 1122">1122</a> 	if err != nil {</span>
+<span id="L1123"><a href="#L1123" aria-label="Line 1123">1123</a> 		return fmt.Errorf(&quot;replay strategy: %w&quot;, err)</span>
+<span id="L1124"><a href="#L1124" aria-label="Line 1124">1124</a> 	}</span>
+<span id="L1125"><a href="#L1125" aria-label="Line 1125">1125</a> 	replay(journal.StageStrategy, strategy.Digest, strategy2.Digest)</span>
+<span id="L1126"><a href="#L1126" aria-label="Line 1126">1126</a> 	rp, err := generation.ReplayUnderstandingResult(x.Result.Output, strategy, g, ws, x.Result.Digest)</span>
+<span id="L1127"><a href="#L1127" aria-label="Line 1127">1127</a> 	if err != nil {</span>
+<span id="L1128"><a href="#L1128" aria-label="Line 1128">1128</a> 		return fmt.Errorf(&quot;replay understanding result: %w&quot;, err)</span>
+<span id="L1129"><a href="#L1129" aria-label="Line 1129">1129</a> 	}</span>
+<span id="L1130"><a href="#L1130" aria-label="Line 1130">1130</a> 	replay(journal.StageUnderstandingResult, x.Result.Digest, rp.Digest)</span>
+<span id="L1131"><a href="#L1131" aria-label="Line 1131">1131</a> 	proposals2, err := generation.ReplayProposals(strategy, x, proposals.Digest)</span>
+<span id="L1132"><a href="#L1132" aria-label="Line 1132">1132</a> 	if err != nil {</span>
+<span id="L1133"><a href="#L1133" aria-label="Line 1133">1133</a> 		return fmt.Errorf(&quot;replay proposals: %w&quot;, err)</span>
+<span id="L1134"><a href="#L1134" aria-label="Line 1134">1134</a> 	}</span>
+<span id="L1135"><a href="#L1135" aria-label="Line 1135">1135</a> 	replay(journal.StageProposalEstate, proposals.Digest, proposals2.Digest)</span>
+<span id="L1136"><a href="#L1136" aria-label="Line 1136">1136</a> 	candidates2, err := generation.ReplayCandidates(strategy, x, proposals, evt, candidates.Digest)</span>
+<span id="L1137"><a href="#L1137" aria-label="Line 1137">1137</a> 	if err != nil {</span>
+<span id="L1138"><a href="#L1138" aria-label="Line 1138">1138</a> 		return fmt.Errorf(&quot;replay candidates: %w&quot;, err)</span>
+<span id="L1139"><a href="#L1139" aria-label="Line 1139">1139</a> 	}</span>
+<span id="L1140"><a href="#L1140" aria-label="Line 1140">1140</a> 	replay(journal.StageCandidateEstate, candidates.Digest, candidates2.Digest)</span>
+<span id="L1141"><a href="#L1141" aria-label="Line 1141">1141</a> 	engram2, err := generation.ReplayEngramCandidate(evt, candidates, engram.Digest)</span>
+<span id="L1142"><a href="#L1142" aria-label="Line 1142">1142</a> 	if err != nil {</span>
+<span id="L1143"><a href="#L1143" aria-label="Line 1143">1143</a> 		return fmt.Errorf(&quot;replay engram candidate: %w&quot;, err)</span>
+<span id="L1144"><a href="#L1144" aria-label="Line 1144">1144</a> 	}</span>
+<span id="L1145"><a href="#L1145" aria-label="Line 1145">1145</a> 	replay(journal.StageEngramCandidate, engram.Digest, engram2.Digest)</span>
+<span id="L1146"><a href="#L1146" aria-label="Line 1146">1146</a> 	handoff2, err := generation.ReplayGovernanceHandoff(evt, engram, handoff.Digest)</span>
+<span id="L1147"><a href="#L1147" aria-label="Line 1147">1147</a> 	if err != nil {</span>
+<span id="L1148"><a href="#L1148" aria-label="Line 1148">1148</a> 		return fmt.Errorf(&quot;replay governance handoff: %w&quot;, err)</span>
+<span id="L1149"><a href="#L1149" aria-label="Line 1149">1149</a> 	}</span>
+<span id="L1150"><a href="#L1150" aria-label="Line 1150">1150</a> 	replay(journal.StageGovernanceHandoff, handoff.Digest, handoff2.Digest)</span>
+<span id="L1151"><a href="#L1151" aria-label="Line 1151">1151</a> </span>
+<span id="L1152"><a href="#L1152" aria-label="Line 1152">1152</a> 	// — Assemble the J-1..J-15 journal through the fail-closed builder.</span>
+<span id="L1153"><a href="#L1153" aria-label="Line 1153">1153</a> 	b := journal.NewBuilder()</span>
+<span id="L1154"><a href="#L1154" aria-label="Line 1154">1154</a> 	if err := b.SetIdentity(journal.Identity{</span>
+<span id="L1155"><a href="#L1155" aria-label="Line 1155">1155</a> 		ExampleID: exampleID, CorpusVersion: cfg.corpusVersion, ExecutedAt: cfg.executedAt,</span>
+<span id="L1156"><a href="#L1156" aria-label="Line 1156">1156</a> 	}); err != nil {</span>
+<span id="L1157"><a href="#L1157" aria-label="Line 1157">1157</a> 		return err</span>
+<span id="L1158"><a href="#L1158" aria-label="Line 1158">1158</a> 	}</span>
+<span id="L1159"><a href="#L1159" aria-label="Line 1159">1159</a> 	// — Descriptor carriage (A1-REALISATION-01 §6): the posture is mandatory</span>
+<span id="L1160"><a href="#L1160" aria-label="Line 1160">1160</a> 	// disclosed evidence; descriptor-driven runs additionally carry the</span>
+<span id="L1161"><a href="#L1161" aria-label="Line 1161">1161</a> 	// Descriptor Provenance — Digest · Schema Version · Identity · Metadata —</span>
+<span id="L1162"><a href="#L1162" aria-label="Line 1162">1162</a> 	// answering &quot;What was executed?&quot; without reviewing source code.</span>
+<span id="L1163"><a href="#L1163" aria-label="Line 1163">1163</a> 	if err := b.SetDescriptorPosture(posture); err != nil {</span>
+<span id="L1164"><a href="#L1164" aria-label="Line 1164">1164</a> 		return err</span>
+<span id="L1165"><a href="#L1165" aria-label="Line 1165">1165</a> 	}</span>
+<span id="L1166"><a href="#L1166" aria-label="Line 1166">1166</a> 	if desc != nil {</span>
+<span id="L1167"><a href="#L1167" aria-label="Line 1167">1167</a> 		if err := b.SetDescriptor(journal.DescriptorProvenance{</span>
+<span id="L1168"><a href="#L1168" aria-label="Line 1168">1168</a> 			DescriptorID:    desc.ID,</span>
+<span id="L1169"><a href="#L1169" aria-label="Line 1169">1169</a> 			SchemaVersion:   desc.SchemaVersion,</span>
+<span id="L1170"><a href="#L1170" aria-label="Line 1170">1170</a> 			Digest:          descDigest,</span>
+<span id="L1171"><a href="#L1171" aria-label="Line 1171">1171</a> 			Title:           desc.Title,</span>
+<span id="L1172"><a href="#L1172" aria-label="Line 1172">1172</a> 			Domain:          desc.Domain,</span>
+<span id="L1173"><a href="#L1173" aria-label="Line 1173">1173</a> 			Category:        desc.Category,</span>
+<span id="L1174"><a href="#L1174" aria-label="Line 1174">1174</a> 			Purpose:         desc.Purpose,</span>
+<span id="L1175"><a href="#L1175" aria-label="Line 1175">1175</a> 			Questions:       desc.Questions,</span>
+<span id="L1176"><a href="#L1176" aria-label="Line 1176">1176</a> 			Perspectives:    desc.Perspectives,</span>
+<span id="L1177"><a href="#L1177" aria-label="Line 1177">1177</a> 			Lenses:          desc.Lenses,</span>
+<span id="L1178"><a href="#L1178" aria-label="Line 1178">1178</a> 			EvidenceRecords: len(desc.Evidence.Records),</span>
+<span id="L1179"><a href="#L1179" aria-label="Line 1179">1179</a> 			EvidencePosture: desc.Evidence.Posture,</span>
+<span id="L1180"><a href="#L1180" aria-label="Line 1180">1180</a> 		}); err != nil {</span>
+<span id="L1181"><a href="#L1181" aria-label="Line 1181">1181</a> 			return err</span>
+<span id="L1182"><a href="#L1182" aria-label="Line 1182">1182</a> 		}</span>
+<span id="L1183"><a href="#L1183" aria-label="Line 1183">1183</a> 	}</span>
+<span id="L1184"><a href="#L1184" aria-label="Line 1184">1184</a> 	records := []journal.InputArtefact{</span>
+<span id="L1185"><a href="#L1185" aria-label="Line 1185">1185</a> 		{Class: &quot;FA-PERSPECTIVE&quot;, Identifier: perspectiveID, Role: &quot;Driving Perspective&quot;},</span>
+<span id="L1186"><a href="#L1186" aria-label="Line 1186">1186</a> 	}</span>
+<span id="L1187"><a href="#L1187" aria-label="Line 1187">1187</a> 	for _, id := range lensIDs {</span>
+<span id="L1188"><a href="#L1188" aria-label="Line 1188">1188</a> 		records = append(records, journal.InputArtefact{Class: &quot;FA-LENS&quot;, Identifier: id, Role: &quot;Lens Chain Entry&quot;})</span>
 <span id="L1189"><a href="#L1189" aria-label="Line 1189">1189</a> 	}</span>
-<span id="L1190"><a href="#L1190" aria-label="Line 1190">1190</a> 	stages := make([]journal.LensStage, 0, len(le.Stages))</span>
-<span id="L1191"><a href="#L1191" aria-label="Line 1191">1191</a> 	for _, s := range le.Stages {</span>
-<span id="L1192"><a href="#L1192" aria-label="Line 1192">1192</a> 		stages = append(stages, journal.LensStage{</span>
-<span id="L1193"><a href="#L1193" aria-label="Line 1193">1193</a> 			Position: s.Position, Lens: s.Lens, Version: s.Version, Participation: s.Participation,</span>
-<span id="L1194"><a href="#L1194" aria-label="Line 1194">1194</a> 		})</span>
-<span id="L1195"><a href="#L1195" aria-label="Line 1195">1195</a> 	}</span>
-<span id="L1196"><a href="#L1196" aria-label="Line 1196">1196</a> 	if err := b.SetLens(journal.Lens{</span>
-<span id="L1197"><a href="#L1197" aria-label="Line 1197">1197</a> 		FlowType: le.FlowType, Status: le.Status,</span>
-<span id="L1198"><a href="#L1198" aria-label="Line 1198">1198</a> 		ExecutionDigest: le.Digest, IESDigest: le.IESDigest,</span>
-<span id="L1199"><a href="#L1199" aria-label="Line 1199">1199</a> 		SynthesisDigest: syn.Digest, Stages: stages,</span>
-<span id="L1200"><a href="#L1200" aria-label="Line 1200">1200</a> 	}); err != nil {</span>
-<span id="L1201"><a href="#L1201" aria-label="Line 1201">1201</a> 		return err</span>
-<span id="L1202"><a href="#L1202" aria-label="Line 1202">1202</a> 	}</span>
-<span id="L1203"><a href="#L1203" aria-label="Line 1203">1203</a> 	if err := b.SetGoal(journal.Goal{Aim: g.Aim, Digest: g.Digest}); err != nil {</span>
-<span id="L1204"><a href="#L1204" aria-label="Line 1204">1204</a> 		return err</span>
-<span id="L1205"><a href="#L1205" aria-label="Line 1205">1205</a> 	}</span>
-<span id="L1206"><a href="#L1206" aria-label="Line 1206">1206</a> 	if err := b.SetStrategy(journal.Strategy{ID: strategy.ID, Version: strategy.Version, Digest: strategy.Digest}); err != nil {</span>
-<span id="L1207"><a href="#L1207" aria-label="Line 1207">1207</a> 		return err</span>
-<span id="L1208"><a href="#L1208" aria-label="Line 1208">1208</a> 	}</span>
-<span id="L1209"><a href="#L1209" aria-label="Line 1209">1209</a> 	out := x.Result.Output</span>
-<span id="L1210"><a href="#L1210" aria-label="Line 1210">1210</a> 	if err := b.SetResult(journal.Result{</span>
-<span id="L1211"><a href="#L1211" aria-label="Line 1211">1211</a> 		ProviderKey: x.ProviderKey, ProviderVersion: x.ProviderVersion, Posture: x.Posture,</span>
-<span id="L1212"><a href="#L1212" aria-label="Line 1212">1212</a> 		ResultDigest: x.Result.Digest, EventDigest: eventDigest,</span>
-<span id="L1213"><a href="#L1213" aria-label="Line 1213">1213</a> 		ValidationOutcome: x.Result.ValidationOutcome,</span>
-<span id="L1214"><a href="#L1214" aria-label="Line 1214">1214</a> 		Findings:          len(out.Findings), Evidence: len(out.Evidence),</span>
-<span id="L1215"><a href="#L1215" aria-label="Line 1215">1215</a> 		ProposedAssertions:        len(out.ProposedAssertions),</span>
-<span id="L1216"><a href="#L1216" aria-label="Line 1216">1216</a> 		ProposedRelationships:     len(out.ProposedRelationships),</span>
-<span id="L1217"><a href="#L1217" aria-label="Line 1217">1217</a> 		ConfidenceRecommendations: len(out.ConfidenceRecommendations),</span>
-<span id="L1218"><a href="#L1218" aria-label="Line 1218">1218</a> 	}); err != nil {</span>
-<span id="L1219"><a href="#L1219" aria-label="Line 1219">1219</a> 		return err</span>
-<span id="L1220"><a href="#L1220" aria-label="Line 1220">1220</a> 	}</span>
-<span id="L1221"><a href="#L1221" aria-label="Line 1221">1221</a> 	if err := b.SetProposals(journal.Proposals{Digest: proposals.Digest, Count: len(proposals.Proposals)}); err != nil {</span>
-<span id="L1222"><a href="#L1222" aria-label="Line 1222">1222</a> 		return err</span>
-<span id="L1223"><a href="#L1223" aria-label="Line 1223">1223</a> 	}</span>
-<span id="L1224"><a href="#L1224" aria-label="Line 1224">1224</a> 	if err := b.SetCandidates(journal.Candidates{Digest: candidates.Digest, Count: len(candidates.Candidates)}); err != nil {</span>
-<span id="L1225"><a href="#L1225" aria-label="Line 1225">1225</a> 		return err</span>
-<span id="L1226"><a href="#L1226" aria-label="Line 1226">1226</a> 	}</span>
-<span id="L1227"><a href="#L1227" aria-label="Line 1227">1227</a> 	if err := b.SetEngram(journal.Engram{Digest: engram.Digest}); err != nil {</span>
-<span id="L1228"><a href="#L1228" aria-label="Line 1228">1228</a> 		return err</span>
-<span id="L1229"><a href="#L1229" aria-label="Line 1229">1229</a> 	}</span>
-<span id="L1230"><a href="#L1230" aria-label="Line 1230">1230</a> 	if err := b.SetGovernance(journal.Governance{Digest: handoff.Digest, Boundary: handoff.GovernanceBoundary}); err != nil {</span>
-<span id="L1231"><a href="#L1231" aria-label="Line 1231">1231</a> 		return err</span>
-<span id="L1232"><a href="#L1232" aria-label="Line 1232">1232</a> 	}</span>
-<span id="L1233"><a href="#L1233" aria-label="Line 1233">1233</a> 	// Replay transcript recorded above; behaviour plane disclosed absent —</span>
-<span id="L1234"><a href="#L1234" aria-label="Line 1234">1234</a> 	// the harness run exercises no stimulus dispatch.</span>
-<span id="L1235"><a href="#L1235" aria-label="Line 1235">1235</a> 	if err := b.SetBehaviourAbsent(&quot;the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only&quot;); err != nil {</span>
-<span id="L1236"><a href="#L1236" aria-label="Line 1236">1236</a> 		return err</span>
-<span id="L1237"><a href="#L1237" aria-label="Line 1237">1237</a> 	}</span>
-<span id="L1238"><a href="#L1238" aria-label="Line 1238">1238</a> 	if cfg.confidence != &quot;&quot; {</span>
-<span id="L1239"><a href="#L1239" aria-label="Line 1239">1239</a> 		if err := b.SetOptional(journal.StageUnderstandingConfidence, journal.OptionalPresent, &quot;understanding confidence &quot;+cfg.confidence+&quot; carried on the event&quot;); err != nil {</span>
-<span id="L1240"><a href="#L1240" aria-label="Line 1240">1240</a> 			return err</span>
-<span id="L1241"><a href="#L1241" aria-label="Line 1241">1241</a> 		}</span>
-<span id="L1242"><a href="#L1242" aria-label="Line 1242">1242</a> 	} else if err := b.SetOptional(journal.StageUnderstandingConfidence, journal.OptionalAbsent,</span>
-<span id="L1243"><a href="#L1243" aria-label="Line 1243">1243</a> 		&quot;the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)&quot;); err != nil {</span>
-<span id="L1244"><a href="#L1244" aria-label="Line 1244">1244</a> 		return err</span>
-<span id="L1245"><a href="#L1245" aria-label="Line 1245">1245</a> 	}</span>
-<span id="L1246"><a href="#L1246" aria-label="Line 1246">1246</a> 	if err := b.SetOptional(journal.StageEventPersistence, journal.OptionalAbsent,</span>
-<span id="L1247"><a href="#L1247" aria-label="Line 1247">1247</a> 		&quot;the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)&quot;); err != nil {</span>
-<span id="L1248"><a href="#L1248" aria-label="Line 1248">1248</a> 		return err</span>
-<span id="L1249"><a href="#L1249" aria-label="Line 1249">1249</a> 	}</span>
-<span id="L1250"><a href="#L1250" aria-label="Line 1250">1250</a> 	// — POSTURE-REVIEW-01 PR-4/PR-5/PR-7: the live leg&#39;s declared variance</span>
-<span id="L1251"><a href="#L1251" aria-label="Line 1251">1251</a> 	// sources, recovery lineage and coverage posture are disclosed at the</span>
-<span id="L1252"><a href="#L1252" aria-label="Line 1252">1252</a> 	// journal — the trust surface. The echo path sets neither stage: its</span>
-<span id="L1253"><a href="#L1253" aria-label="Line 1253">1253</a> 	// journals remain byte-identical to every recorded run (AC-PR-1).</span>
-<span id="L1254"><a href="#L1254" aria-label="Line 1254">1254</a> 	if llmLive {</span>
-<span id="L1255"><a href="#L1255" aria-label="Line 1255">1255</a> 		if err := b.SetOptional(journal.StageQuestionCoverage, journal.OptionalPresent,</span>
-<span id="L1256"><a href="#L1256" aria-label="Line 1256">1256</a> 			coverageDisclosure(desc, cfg, aim)); err != nil {</span>
-<span id="L1257"><a href="#L1257" aria-label="Line 1257">1257</a> 			return err</span>
-<span id="L1258"><a href="#L1258" aria-label="Line 1258">1258</a> 		}</span>
-<span id="L1259"><a href="#L1259" aria-label="Line 1259">1259</a> 		if err := b.SetOptional(journal.StageProviderRecovery, journal.OptionalPresent,</span>
-<span id="L1260"><a href="#L1260" aria-label="Line 1260">1260</a> 			recovery.disclosure()); err != nil {</span>
-<span id="L1261"><a href="#L1261" aria-label="Line 1261">1261</a> 			return err</span>
-<span id="L1262"><a href="#L1262" aria-label="Line 1262">1262</a> 		}</span>
-<span id="L1263"><a href="#L1263" aria-label="Line 1263">1263</a> 	}</span>
-<span id="L1264"><a href="#L1264" aria-label="Line 1264">1264</a> 	for _, r := range replayEntries {</span>
-<span id="L1265"><a href="#L1265" aria-label="Line 1265">1265</a> 		if err := b.SetReplay(r); err != nil {</span>
-<span id="L1266"><a href="#L1266" aria-label="Line 1266">1266</a> 			return err</span>
-<span id="L1267"><a href="#L1267" aria-label="Line 1267">1267</a> 		}</span>
+<span id="L1190"><a href="#L1190" aria-label="Line 1190">1190</a> 	if conditioning != nil {</span>
+<span id="L1191"><a href="#L1191" aria-label="Line 1191">1191</a> 		// — PC-02 conditioning carriage (AC-PCX-1..3): PI-1, PI-3 and PI-5 are</span>
+<span id="L1192"><a href="#L1192" aria-label="Line 1192">1192</a> 		// disclosed at the journal input surface as conditioning records;</span>
+<span id="L1193"><a href="#L1193" aria-label="Line 1193">1193</a> 		// PI-2 rides the lens-chain entries above. Unconditioned runs append</span>
+<span id="L1194"><a href="#L1194" aria-label="Line 1194">1194</a> 		// none of these — their journals remain byte-identical to every</span>
+<span id="L1195"><a href="#L1195" aria-label="Line 1195">1195</a> 		// recorded run.</span>
+<span id="L1196"><a href="#L1196" aria-label="Line 1196">1196</a> 		records = append(records,</span>
+<span id="L1197"><a href="#L1197" aria-label="Line 1197">1197</a> 			journal.InputArtefact{Class: &quot;Declared Perspective&quot;, Identifier: cfg.perspectiveName, Role: &quot;Perspective Conditioning (PI-1)&quot;},</span>
+<span id="L1198"><a href="#L1198" aria-label="Line 1198">1198</a> 			journal.InputArtefact{Class: &quot;Reasoning Question&quot;, Identifier: aim, Role: &quot;Perspective Conditioning (PI-3)&quot;},</span>
+<span id="L1199"><a href="#L1199" aria-label="Line 1199">1199</a> 		)</span>
+<span id="L1200"><a href="#L1200" aria-label="Line 1200">1200</a> 		if conditioning.PerspectiveExplanation != &quot;&quot; {</span>
+<span id="L1201"><a href="#L1201" aria-label="Line 1201">1201</a> 			records = append(records, journal.InputArtefact{Class: &quot;Perspective Explanation&quot;, Identifier: cfg.perspectiveName, Role: &quot;Perspective Conditioning (PI-5): &quot; + conditioning.PerspectiveExplanation})</span>
+<span id="L1202"><a href="#L1202" aria-label="Line 1202">1202</a> 		}</span>
+<span id="L1203"><a href="#L1203" aria-label="Line 1203">1203</a> 		// — LV-1 carriage disclosure (RL-1): each vocabulary-carrying lens in</span>
+<span id="L1204"><a href="#L1204" aria-label="Line 1204">1204</a> 		// the declared chain is disclosed with its declared terms. Conditioned</span>
+<span id="L1205"><a href="#L1205" aria-label="Line 1205">1205</a> 		// runs without declared vocabulary append none of these — their</span>
+<span id="L1206"><a href="#L1206" aria-label="Line 1206">1206</a> 		// journals remain byte-identical to every recorded run.</span>
+<span id="L1207"><a href="#L1207" aria-label="Line 1207">1207</a> 		for _, v := range conditioning.LensVocabularies {</span>
+<span id="L1208"><a href="#L1208" aria-label="Line 1208">1208</a> 			records = append(records, journal.InputArtefact{Class: &quot;Lens Vocabulary&quot;, Identifier: v.LensID, Role: &quot;Lens Vocabulary Conditioning (LV-1): &quot; + strings.Join(v.Terms, &quot;, &quot;)})</span>
+<span id="L1209"><a href="#L1209" aria-label="Line 1209">1209</a> 		}</span>
+<span id="L1210"><a href="#L1210" aria-label="Line 1210">1210</a> 	}</span>
+<span id="L1211"><a href="#L1211" aria-label="Line 1211">1211</a> 	corpusRole := &quot;Corpus Assertion&quot;</span>
+<span id="L1212"><a href="#L1212" aria-label="Line 1212">1212</a> 	if desc != nil {</span>
+<span id="L1213"><a href="#L1213" aria-label="Line 1213">1213</a> 		corpusRole = &quot;Descriptor-Declared Evidence&quot;</span>
+<span id="L1214"><a href="#L1214" aria-label="Line 1214">1214</a> 	}</span>
+<span id="L1215"><a href="#L1215" aria-label="Line 1215">1215</a> 	for _, ref := range corpus {</span>
+<span id="L1216"><a href="#L1216" aria-label="Line 1216">1216</a> 		role := corpusRole</span>
+<span id="L1217"><a href="#L1217" aria-label="Line 1217">1217</a> 		if conditioning != nil {</span>
+<span id="L1218"><a href="#L1218" aria-label="Line 1218">1218</a> 			// PI-4 carriage: the declared prioritisation rank is disclosed per</span>
+<span id="L1219"><a href="#L1219" aria-label="Line 1219">1219</a> 			// corpus record; a record outside the declared prioritisation is an</span>
+<span id="L1220"><a href="#L1220" aria-label="Line 1220">1220</a> 			// unprioritised admission, disclosed as such (never silently</span>
+<span id="L1221"><a href="#L1221" aria-label="Line 1221">1221</a> 			// dropped from the input surface).</span>
+<span id="L1222"><a href="#L1222" aria-label="Line 1222">1222</a> 			role = corpusRole + &quot; (PI-4, unprioritised)&quot;</span>
+<span id="L1223"><a href="#L1223" aria-label="Line 1223">1223</a> 			for i, p := range conditioning.EvidencePrioritisation {</span>
+<span id="L1224"><a href="#L1224" aria-label="Line 1224">1224</a> 				if p == ref {</span>
+<span id="L1225"><a href="#L1225" aria-label="Line 1225">1225</a> 					role = fmt.Sprintf(&quot;%s (PI-4, priority %d)&quot;, corpusRole, i+1)</span>
+<span id="L1226"><a href="#L1226" aria-label="Line 1226">1226</a> 					break</span>
+<span id="L1227"><a href="#L1227" aria-label="Line 1227">1227</a> 				}</span>
+<span id="L1228"><a href="#L1228" aria-label="Line 1228">1228</a> 			}</span>
+<span id="L1229"><a href="#L1229" aria-label="Line 1229">1229</a> 		}</span>
+<span id="L1230"><a href="#L1230" aria-label="Line 1230">1230</a> 		artefact := journal.InputArtefact{Class: ref.TargetClass, Identifier: ref.Identifier, Role: role}</span>
+<span id="L1231"><a href="#L1231" aria-label="Line 1231">1231</a> 		// RISK-01 Determination A (DIS-O1): the declared family of a</span>
+<span id="L1232"><a href="#L1232" aria-label="Line 1232">1232</a> 		// descriptor-declared record is visible at the J-4 input surface —</span>
+<span id="L1233"><a href="#L1233" aria-label="Line 1233">1233</a> 		// the journal is the trust surface. Records with no declared family</span>
+<span id="L1234"><a href="#L1234" aria-label="Line 1234">1234</a> 		// omit the field (optional-means-optional).</span>
+<span id="L1235"><a href="#L1235" aria-label="Line 1235">1235</a> 		if fam, ok := families[ref.TargetClass+&quot;/&quot;+ref.Identifier]; ok {</span>
+<span id="L1236"><a href="#L1236" aria-label="Line 1236">1236</a> 			artefact.ConfidenceFamily = fam</span>
+<span id="L1237"><a href="#L1237" aria-label="Line 1237">1237</a> 		}</span>
+<span id="L1238"><a href="#L1238" aria-label="Line 1238">1238</a> 		records = append(records, artefact)</span>
+<span id="L1239"><a href="#L1239" aria-label="Line 1239">1239</a> 	}</span>
+<span id="L1240"><a href="#L1240" aria-label="Line 1240">1240</a> 	records = append(records, journal.InputArtefact{Class: &quot;Strategy Declaration&quot;, Identifier: decl.ID, Role: &quot;Strategy Declaration&quot;})</span>
+<span id="L1241"><a href="#L1241" aria-label="Line 1241">1241</a> 	if err := b.SetInputs(journal.Inputs{Records: records, WorkingSetDigest: ws.Digest}); err != nil {</span>
+<span id="L1242"><a href="#L1242" aria-label="Line 1242">1242</a> 		return err</span>
+<span id="L1243"><a href="#L1243" aria-label="Line 1243">1243</a> 	}</span>
+<span id="L1244"><a href="#L1244" aria-label="Line 1244">1244</a> 	if err := b.SetPerspective(journal.Perspective{</span>
+<span id="L1245"><a href="#L1245" aria-label="Line 1245">1245</a> 		PerspectiveID:      exec.PerspectiveID,</span>
+<span id="L1246"><a href="#L1246" aria-label="Line 1246">1246</a> 		PerspectiveVersion: exec.PerspectiveVersion,</span>
+<span id="L1247"><a href="#L1247" aria-label="Line 1247">1247</a> 		ExecutionDigest:    exec.Digest,</span>
+<span id="L1248"><a href="#L1248" aria-label="Line 1248">1248</a> 		WorkingSetDigest:   ws.Digest,</span>
+<span id="L1249"><a href="#L1249" aria-label="Line 1249">1249</a> 		EvaluationDigest:   ev.Digest,</span>
+<span id="L1250"><a href="#L1250" aria-label="Line 1250">1250</a> 	}); err != nil {</span>
+<span id="L1251"><a href="#L1251" aria-label="Line 1251">1251</a> 		return err</span>
+<span id="L1252"><a href="#L1252" aria-label="Line 1252">1252</a> 	}</span>
+<span id="L1253"><a href="#L1253" aria-label="Line 1253">1253</a> 	stages := make([]journal.LensStage, 0, len(le.Stages))</span>
+<span id="L1254"><a href="#L1254" aria-label="Line 1254">1254</a> 	for _, s := range le.Stages {</span>
+<span id="L1255"><a href="#L1255" aria-label="Line 1255">1255</a> 		stages = append(stages, journal.LensStage{</span>
+<span id="L1256"><a href="#L1256" aria-label="Line 1256">1256</a> 			Position: s.Position, Lens: s.Lens, Version: s.Version, Participation: s.Participation,</span>
+<span id="L1257"><a href="#L1257" aria-label="Line 1257">1257</a> 		})</span>
+<span id="L1258"><a href="#L1258" aria-label="Line 1258">1258</a> 	}</span>
+<span id="L1259"><a href="#L1259" aria-label="Line 1259">1259</a> 	if err := b.SetLens(journal.Lens{</span>
+<span id="L1260"><a href="#L1260" aria-label="Line 1260">1260</a> 		FlowType: le.FlowType, Status: le.Status,</span>
+<span id="L1261"><a href="#L1261" aria-label="Line 1261">1261</a> 		ExecutionDigest: le.Digest, IESDigest: le.IESDigest,</span>
+<span id="L1262"><a href="#L1262" aria-label="Line 1262">1262</a> 		SynthesisDigest: syn.Digest, Stages: stages,</span>
+<span id="L1263"><a href="#L1263" aria-label="Line 1263">1263</a> 	}); err != nil {</span>
+<span id="L1264"><a href="#L1264" aria-label="Line 1264">1264</a> 		return err</span>
+<span id="L1265"><a href="#L1265" aria-label="Line 1265">1265</a> 	}</span>
+<span id="L1266"><a href="#L1266" aria-label="Line 1266">1266</a> 	if err := b.SetGoal(journal.Goal{Aim: g.Aim, Digest: g.Digest}); err != nil {</span>
+<span id="L1267"><a href="#L1267" aria-label="Line 1267">1267</a> 		return err</span>
 <span id="L1268"><a href="#L1268" aria-label="Line 1268">1268</a> 	}</span>
-<span id="L1269"><a href="#L1269" aria-label="Line 1269">1269</a> 	j, err := b.Build()</span>
-<span id="L1270"><a href="#L1270" aria-label="Line 1270">1270</a> 	if err != nil {</span>
-<span id="L1271"><a href="#L1271" aria-label="Line 1271">1271</a> 		return fmt.Errorf(&quot;build journal: %w&quot;, err)</span>
-<span id="L1272"><a href="#L1272" aria-label="Line 1272">1272</a> 	}</span>
-<span id="L1273"><a href="#L1273" aria-label="Line 1273">1273</a> 	data, err := journal.Render(j)</span>
-<span id="L1274"><a href="#L1274" aria-label="Line 1274">1274</a> 	if err != nil {</span>
-<span id="L1275"><a href="#L1275" aria-label="Line 1275">1275</a> 		return err</span>
-<span id="L1276"><a href="#L1276" aria-label="Line 1276">1276</a> 	}</span>
-<span id="L1277"><a href="#L1277" aria-label="Line 1277">1277</a> 	if _, err := journal.Verify(data); err != nil {</span>
-<span id="L1278"><a href="#L1278" aria-label="Line 1278">1278</a> 		return fmt.Errorf(&quot;independent verify of the emitted journal: %w&quot;, err)</span>
-<span id="L1279"><a href="#L1279" aria-label="Line 1279">1279</a> 	}</span>
-<span id="L1280"><a href="#L1280" aria-label="Line 1280">1280</a> 	if err := os.WriteFile(cfg.journalOut, data, 0o644); err != nil {</span>
-<span id="L1281"><a href="#L1281" aria-label="Line 1281">1281</a> 		return fmt.Errorf(&quot;write journal: %w&quot;, err)</span>
-<span id="L1282"><a href="#L1282" aria-label="Line 1282">1282</a> 	}</span>
-<span id="L1283"><a href="#L1283" aria-label="Line 1283">1283</a> </span>
-<span id="L1284"><a href="#L1284" aria-label="Line 1284">1284</a> 	raised := j.RaisedCitations()</span>
-<span id="L1285"><a href="#L1285" aria-label="Line 1285">1285</a> 	fmt.Printf(&quot;journal: %s\n&quot;, cfg.journalOut)</span>
-<span id="L1286"><a href="#L1286" aria-label="Line 1286">1286</a> 	fmt.Printf(&quot;journal digest: %s\n&quot;, j.Digest)</span>
-<span id="L1287"><a href="#L1287" aria-label="Line 1287">1287</a> 	fmt.Printf(&quot;descriptor posture: %s\n&quot;, j.DescriptorPosture)</span>
-<span id="L1288"><a href="#L1288" aria-label="Line 1288">1288</a> 	if j.Descriptor != nil {</span>
-<span id="L1289"><a href="#L1289" aria-label="Line 1289">1289</a> 		fmt.Printf(&quot;descriptor: %s (schema v%d, digest %s)\n&quot;, j.Descriptor.DescriptorID, j.Descriptor.SchemaVersion, j.Descriptor.Digest)</span>
-<span id="L1290"><a href="#L1290" aria-label="Line 1290">1290</a> 	}</span>
-<span id="L1291"><a href="#L1291" aria-label="Line 1291">1291</a> 	fmt.Printf(&quot;stages: %d replay entries · %d proposals · %d candidates · %d raised citations\n&quot;,</span>
-<span id="L1292"><a href="#L1292" aria-label="Line 1292">1292</a> 		len(j.Replay), j.Proposals.Count, j.Candidates.Count, len(raised))</span>
-<span id="L1293"><a href="#L1293" aria-label="Line 1293">1293</a> 	if recovery != nil {</span>
-<span id="L1294"><a href="#L1294" aria-label="Line 1294">1294</a> 		fmt.Printf(&quot;live recovery: %d attempt(s), accepted attempt %d\n&quot;, len(recovery.Attempts), recovery.Accepted)</span>
+<span id="L1269"><a href="#L1269" aria-label="Line 1269">1269</a> 	if err := b.SetStrategy(journal.Strategy{ID: strategy.ID, Version: strategy.Version, Digest: strategy.Digest}); err != nil {</span>
+<span id="L1270"><a href="#L1270" aria-label="Line 1270">1270</a> 		return err</span>
+<span id="L1271"><a href="#L1271" aria-label="Line 1271">1271</a> 	}</span>
+<span id="L1272"><a href="#L1272" aria-label="Line 1272">1272</a> 	out := x.Result.Output</span>
+<span id="L1273"><a href="#L1273" aria-label="Line 1273">1273</a> 	if err := b.SetResult(journal.Result{</span>
+<span id="L1274"><a href="#L1274" aria-label="Line 1274">1274</a> 		ProviderKey: x.ProviderKey, ProviderVersion: x.ProviderVersion, Posture: x.Posture,</span>
+<span id="L1275"><a href="#L1275" aria-label="Line 1275">1275</a> 		ResultDigest: x.Result.Digest, EventDigest: eventDigest,</span>
+<span id="L1276"><a href="#L1276" aria-label="Line 1276">1276</a> 		ValidationOutcome: x.Result.ValidationOutcome,</span>
+<span id="L1277"><a href="#L1277" aria-label="Line 1277">1277</a> 		Findings:          len(out.Findings), Evidence: len(out.Evidence),</span>
+<span id="L1278"><a href="#L1278" aria-label="Line 1278">1278</a> 		ProposedAssertions:        len(out.ProposedAssertions),</span>
+<span id="L1279"><a href="#L1279" aria-label="Line 1279">1279</a> 		ProposedRelationships:     len(out.ProposedRelationships),</span>
+<span id="L1280"><a href="#L1280" aria-label="Line 1280">1280</a> 		ConfidenceRecommendations: len(out.ConfidenceRecommendations),</span>
+<span id="L1281"><a href="#L1281" aria-label="Line 1281">1281</a> 	}); err != nil {</span>
+<span id="L1282"><a href="#L1282" aria-label="Line 1282">1282</a> 		return err</span>
+<span id="L1283"><a href="#L1283" aria-label="Line 1283">1283</a> 	}</span>
+<span id="L1284"><a href="#L1284" aria-label="Line 1284">1284</a> 	if err := b.SetProposals(journal.Proposals{Digest: proposals.Digest, Count: len(proposals.Proposals)}); err != nil {</span>
+<span id="L1285"><a href="#L1285" aria-label="Line 1285">1285</a> 		return err</span>
+<span id="L1286"><a href="#L1286" aria-label="Line 1286">1286</a> 	}</span>
+<span id="L1287"><a href="#L1287" aria-label="Line 1287">1287</a> 	if err := b.SetCandidates(journal.Candidates{Digest: candidates.Digest, Count: len(candidates.Candidates)}); err != nil {</span>
+<span id="L1288"><a href="#L1288" aria-label="Line 1288">1288</a> 		return err</span>
+<span id="L1289"><a href="#L1289" aria-label="Line 1289">1289</a> 	}</span>
+<span id="L1290"><a href="#L1290" aria-label="Line 1290">1290</a> 	if err := b.SetEngram(journal.Engram{Digest: engram.Digest}); err != nil {</span>
+<span id="L1291"><a href="#L1291" aria-label="Line 1291">1291</a> 		return err</span>
+<span id="L1292"><a href="#L1292" aria-label="Line 1292">1292</a> 	}</span>
+<span id="L1293"><a href="#L1293" aria-label="Line 1293">1293</a> 	if err := b.SetGovernance(journal.Governance{Digest: handoff.Digest, Boundary: handoff.GovernanceBoundary}); err != nil {</span>
+<span id="L1294"><a href="#L1294" aria-label="Line 1294">1294</a> 		return err</span>
 <span id="L1295"><a href="#L1295" aria-label="Line 1295">1295</a> 	}</span>
-<span id="L1296"><a href="#L1296" aria-label="Line 1296">1296</a> 	for _, c := range raised {</span>
-<span id="L1297"><a href="#L1297" aria-label="Line 1297">1297</a> 		fmt.Printf(&quot;RAISED: %s cites %s (critical)\n&quot;, c.Stage, c.Reference)</span>
-<span id="L1298"><a href="#L1298" aria-label="Line 1298">1298</a> 	}</span>
-<span id="L1299"><a href="#L1299" aria-label="Line 1299">1299</a> 	return nil</span>
-<span id="L1300"><a href="#L1300" aria-label="Line 1300">1300</a> }</span>
-<span id="L1301"><a href="#L1301" aria-label="Line 1301">1301</a> </span>
-<span id="L1302"><a href="#L1302" aria-label="Line 1302">1302</a> // replayEntries accumulation removed — the transcript is recorded inline in</span>
-<span id="L1303"><a href="#L1303" aria-label="Line 1303">1303</a> // run() so the journal carries exactly what the run observed.</span>
-<span id="L1304"><a href="#L1304" aria-label="Line 1304">1304</a> </span>
-<span id="L1305"><a href="#L1305" aria-label="Line 1305">1305</a> func sha256Hex(data []byte) string {</span>
-<span id="L1306"><a href="#L1306" aria-label="Line 1306">1306</a> 	// SHA-256 over the rendered event envelope — the Event Digest of the</span>
-<span id="L1307"><a href="#L1307" aria-label="Line 1307">1307</a> 	// §4 digest floor.</span>
-<span id="L1308"><a href="#L1308" aria-label="Line 1308">1308</a> 	sum := sha256.Sum256(data)</span>
-<span id="L1309"><a href="#L1309" aria-label="Line 1309">1309</a> 	return hex.EncodeToString(sum[:])</span>
-<span id="L1310"><a href="#L1310" aria-label="Line 1310">1310</a> }</span>
-<span id="L1311"><a href="#L1311" aria-label="Line 1311">1311</a> </span>
-<span id="L1312"><a href="#L1312" aria-label="Line 1312">1312</a> // perspectiveEnvelope is the canonical record envelope for FA-PERSPECTIVE.</span>
-<span id="L1313"><a href="#L1313" aria-label="Line 1313">1313</a> type perspectiveEnvelope struct {</span>
-<span id="L1314"><a href="#L1314" aria-label="Line 1314">1314</a> 	Revision int             `yaml:&quot;revision&quot;`</span>
-<span id="L1315"><a href="#L1315" aria-label="Line 1315">1315</a> 	Type     string          `yaml:&quot;type&quot;`</span>
-<span id="L1316"><a href="#L1316" aria-label="Line 1316">1316</a> 	Object   gen.Perspective `yaml:&quot;object&quot;`</span>
-<span id="L1317"><a href="#L1317" aria-label="Line 1317">1317</a> }</span>
-<span id="L1318"><a href="#L1318" aria-label="Line 1318">1318</a> </span>
-<span id="L1319"><a href="#L1319" aria-label="Line 1319">1319</a> // lensEnvelope is the canonical record envelope for FA-LENS.</span>
-<span id="L1320"><a href="#L1320" aria-label="Line 1320">1320</a> type lensEnvelope struct {</span>
-<span id="L1321"><a href="#L1321" aria-label="Line 1321">1321</a> 	Revision int      `yaml:&quot;revision&quot;`</span>
-<span id="L1322"><a href="#L1322" aria-label="Line 1322">1322</a> 	Type     string   `yaml:&quot;type&quot;`</span>
-<span id="L1323"><a href="#L1323" aria-label="Line 1323">1323</a> 	Object   gen.Lens `yaml:&quot;object&quot;`</span>
-<span id="L1324"><a href="#L1324" aria-label="Line 1324">1324</a> }</span>
-<span id="L1325"><a href="#L1325" aria-label="Line 1325">1325</a> </span>
-<span id="L1326"><a href="#L1326" aria-label="Line 1326">1326</a> // craftPerspective persists the harness perspective through the validated</span>
-<span id="L1327"><a href="#L1327" aria-label="Line 1327">1327</a> // admission path. With declared lenses, the perspective carries the Lens</span>
-<span id="L1328"><a href="#L1328" aria-label="Line 1328">1328</a> // Chain carriage (ADR-0121 D-2 pos 5); without, it executes the empty-chain</span>
-<span id="L1329"><a href="#L1329" aria-label="Line 1329">1329</a> // Serial posture — absence is never inferred or defaulted.</span>
-<span id="L1330"><a href="#L1330" aria-label="Line 1330">1330</a> func craftPerspective(provider store.Store, id string, lensIDs []string) error {</span>
-<span id="L1331"><a href="#L1331" aria-label="Line 1331">1331</a> 	cfg := map[string]any{&quot;note&quot;: &quot;Configuration&quot;}</span>
-<span id="L1332"><a href="#L1332" aria-label="Line 1332">1332</a> 	if len(lensIDs) &gt; 0 {</span>
-<span id="L1333"><a href="#L1333" aria-label="Line 1333">1333</a> 		chain := make([]any, 0, len(lensIDs))</span>
-<span id="L1334"><a href="#L1334" aria-label="Line 1334">1334</a> 		for _, id := range lensIDs {</span>
-<span id="L1335"><a href="#L1335" aria-label="Line 1335">1335</a> 			chain = append(chain, map[string]any{&quot;lens&quot;: id, &quot;version&quot;: &quot;v1&quot;})</span>
-<span id="L1336"><a href="#L1336" aria-label="Line 1336">1336</a> 		}</span>
-<span id="L1337"><a href="#L1337" aria-label="Line 1337">1337</a> 		cfg[&quot;Lens Chain&quot;] = chain</span>
-<span id="L1338"><a href="#L1338" aria-label="Line 1338">1338</a> 	}</span>
-<span id="L1339"><a href="#L1339" aria-label="Line 1339">1339</a> 	p := gen.Perspective{</span>
-<span id="L1340"><a href="#L1340" aria-label="Line 1340">1340</a> 		Id:              id,</span>
-<span id="L1341"><a href="#L1341" aria-label="Line 1341">1341</a> 		Version:         &quot;v1&quot;,</span>
-<span id="L1342"><a href="#L1342" aria-label="Line 1342">1342</a> 		Purpose:         &quot;LRV corpus harness perspective &quot; + id,</span>
-<span id="L1343"><a href="#L1343" aria-label="Line 1343">1343</a> 		Configuration:   cfg,</span>
-<span id="L1344"><a href="#L1344" aria-label="Line 1344">1344</a> 		GovernanceRules: map[string]any{&quot;note&quot;: &quot;Governance Rules&quot;},</span>
-<span id="L1345"><a href="#L1345" aria-label="Line 1345">1345</a> 		Scope:           map[string]any{&quot;note&quot;: &quot;Scope&quot;},</span>
-<span id="L1346"><a href="#L1346" aria-label="Line 1346">1346</a> 		Lifecycle:       &quot;Active&quot;,</span>
-<span id="L1347"><a href="#L1347" aria-label="Line 1347">1347</a> 		Lineage:         map[string]any{},</span>
-<span id="L1348"><a href="#L1348" aria-label="Line 1348">1348</a> 		Metadata:        map[string]any{},</span>
-<span id="L1349"><a href="#L1349" aria-label="Line 1349">1349</a> 	}</span>
-<span id="L1350"><a href="#L1350" aria-label="Line 1350">1350</a> 	data, err := yaml.Marshal(perspectiveEnvelope{Revision: testRevision, Type: &quot;FA-PERSPECTIVE&quot;, Object: p})</span>
-<span id="L1351"><a href="#L1351" aria-label="Line 1351">1351</a> 	if err != nil {</span>
-<span id="L1352"><a href="#L1352" aria-label="Line 1352">1352</a> 		return fmt.Errorf(&quot;render perspective envelope: %w&quot;, err)</span>
+<span id="L1296"><a href="#L1296" aria-label="Line 1296">1296</a> 	// Replay transcript recorded above; behaviour plane disclosed absent —</span>
+<span id="L1297"><a href="#L1297" aria-label="Line 1297">1297</a> 	// the harness run exercises no stimulus dispatch.</span>
+<span id="L1298"><a href="#L1298" aria-label="Line 1298">1298</a> 	if err := b.SetBehaviourAbsent(&quot;the behaviour plane was not exercised by this harness run — no stimulus dispatch occurred; governance intake is the RS-15 handoff only&quot;); err != nil {</span>
+<span id="L1299"><a href="#L1299" aria-label="Line 1299">1299</a> 		return err</span>
+<span id="L1300"><a href="#L1300" aria-label="Line 1300">1300</a> 	}</span>
+<span id="L1301"><a href="#L1301" aria-label="Line 1301">1301</a> 	if cfg.confidence != &quot;&quot; {</span>
+<span id="L1302"><a href="#L1302" aria-label="Line 1302">1302</a> 		if err := b.SetOptional(journal.StageUnderstandingConfidence, journal.OptionalPresent, &quot;understanding confidence &quot;+cfg.confidence+&quot; carried on the event&quot;); err != nil {</span>
+<span id="L1303"><a href="#L1303" aria-label="Line 1303">1303</a> 			return err</span>
+<span id="L1304"><a href="#L1304" aria-label="Line 1304">1304</a> 		}</span>
+<span id="L1305"><a href="#L1305" aria-label="Line 1305">1305</a> 	} else if err := b.SetOptional(journal.StageUnderstandingConfidence, journal.OptionalAbsent,</span>
+<span id="L1306"><a href="#L1306" aria-label="Line 1306">1306</a> 		&quot;the run executed the Absent confidence posture — no understanding confidence was declared (ACM-3/ACM-5)&quot;); err != nil {</span>
+<span id="L1307"><a href="#L1307" aria-label="Line 1307">1307</a> 		return err</span>
+<span id="L1308"><a href="#L1308" aria-label="Line 1308">1308</a> 	}</span>
+<span id="L1309"><a href="#L1309" aria-label="Line 1309">1309</a> 	if err := b.SetOptional(journal.StageEventPersistence, journal.OptionalAbsent,</span>
+<span id="L1310"><a href="#L1310" aria-label="Line 1310">1310</a> 		&quot;the journal run persists no estate records — the completed event remains an unpersisted condition (RS-7..RS-15 are conditions, never records)&quot;); err != nil {</span>
+<span id="L1311"><a href="#L1311" aria-label="Line 1311">1311</a> 		return err</span>
+<span id="L1312"><a href="#L1312" aria-label="Line 1312">1312</a> 	}</span>
+<span id="L1313"><a href="#L1313" aria-label="Line 1313">1313</a> 	// — POSTURE-REVIEW-01 PR-4/PR-5/PR-7: the live leg&#39;s declared variance</span>
+<span id="L1314"><a href="#L1314" aria-label="Line 1314">1314</a> 	// sources, recovery lineage and coverage posture are disclosed at the</span>
+<span id="L1315"><a href="#L1315" aria-label="Line 1315">1315</a> 	// journal — the trust surface. The echo path sets neither stage: its</span>
+<span id="L1316"><a href="#L1316" aria-label="Line 1316">1316</a> 	// journals remain byte-identical to every recorded run (AC-PR-1).</span>
+<span id="L1317"><a href="#L1317" aria-label="Line 1317">1317</a> 	if llmLive {</span>
+<span id="L1318"><a href="#L1318" aria-label="Line 1318">1318</a> 		if err := b.SetOptional(journal.StageQuestionCoverage, journal.OptionalPresent,</span>
+<span id="L1319"><a href="#L1319" aria-label="Line 1319">1319</a> 			coverageDisclosure(desc, cfg, aim)); err != nil {</span>
+<span id="L1320"><a href="#L1320" aria-label="Line 1320">1320</a> 			return err</span>
+<span id="L1321"><a href="#L1321" aria-label="Line 1321">1321</a> 		}</span>
+<span id="L1322"><a href="#L1322" aria-label="Line 1322">1322</a> 		if err := b.SetOptional(journal.StageProviderRecovery, journal.OptionalPresent,</span>
+<span id="L1323"><a href="#L1323" aria-label="Line 1323">1323</a> 			recovery.disclosure()); err != nil {</span>
+<span id="L1324"><a href="#L1324" aria-label="Line 1324">1324</a> 			return err</span>
+<span id="L1325"><a href="#L1325" aria-label="Line 1325">1325</a> 		}</span>
+<span id="L1326"><a href="#L1326" aria-label="Line 1326">1326</a> 	}</span>
+<span id="L1327"><a href="#L1327" aria-label="Line 1327">1327</a> 	for _, r := range replayEntries {</span>
+<span id="L1328"><a href="#L1328" aria-label="Line 1328">1328</a> 		if err := b.SetReplay(r); err != nil {</span>
+<span id="L1329"><a href="#L1329" aria-label="Line 1329">1329</a> 			return err</span>
+<span id="L1330"><a href="#L1330" aria-label="Line 1330">1330</a> 		}</span>
+<span id="L1331"><a href="#L1331" aria-label="Line 1331">1331</a> 	}</span>
+<span id="L1332"><a href="#L1332" aria-label="Line 1332">1332</a> 	j, err := b.Build()</span>
+<span id="L1333"><a href="#L1333" aria-label="Line 1333">1333</a> 	if err != nil {</span>
+<span id="L1334"><a href="#L1334" aria-label="Line 1334">1334</a> 		return fmt.Errorf(&quot;build journal: %w&quot;, err)</span>
+<span id="L1335"><a href="#L1335" aria-label="Line 1335">1335</a> 	}</span>
+<span id="L1336"><a href="#L1336" aria-label="Line 1336">1336</a> 	data, err := journal.Render(j)</span>
+<span id="L1337"><a href="#L1337" aria-label="Line 1337">1337</a> 	if err != nil {</span>
+<span id="L1338"><a href="#L1338" aria-label="Line 1338">1338</a> 		return err</span>
+<span id="L1339"><a href="#L1339" aria-label="Line 1339">1339</a> 	}</span>
+<span id="L1340"><a href="#L1340" aria-label="Line 1340">1340</a> 	if _, err := journal.Verify(data); err != nil {</span>
+<span id="L1341"><a href="#L1341" aria-label="Line 1341">1341</a> 		return fmt.Errorf(&quot;independent verify of the emitted journal: %w&quot;, err)</span>
+<span id="L1342"><a href="#L1342" aria-label="Line 1342">1342</a> 	}</span>
+<span id="L1343"><a href="#L1343" aria-label="Line 1343">1343</a> 	if err := os.WriteFile(cfg.journalOut, data, 0o644); err != nil {</span>
+<span id="L1344"><a href="#L1344" aria-label="Line 1344">1344</a> 		return fmt.Errorf(&quot;write journal: %w&quot;, err)</span>
+<span id="L1345"><a href="#L1345" aria-label="Line 1345">1345</a> 	}</span>
+<span id="L1346"><a href="#L1346" aria-label="Line 1346">1346</a> </span>
+<span id="L1347"><a href="#L1347" aria-label="Line 1347">1347</a> 	raised := j.RaisedCitations()</span>
+<span id="L1348"><a href="#L1348" aria-label="Line 1348">1348</a> 	fmt.Printf(&quot;journal: %s\n&quot;, cfg.journalOut)</span>
+<span id="L1349"><a href="#L1349" aria-label="Line 1349">1349</a> 	fmt.Printf(&quot;journal digest: %s\n&quot;, j.Digest)</span>
+<span id="L1350"><a href="#L1350" aria-label="Line 1350">1350</a> 	fmt.Printf(&quot;descriptor posture: %s\n&quot;, j.DescriptorPosture)</span>
+<span id="L1351"><a href="#L1351" aria-label="Line 1351">1351</a> 	if j.Descriptor != nil {</span>
+<span id="L1352"><a href="#L1352" aria-label="Line 1352">1352</a> 		fmt.Printf(&quot;descriptor: %s (schema v%d, digest %s)\n&quot;, j.Descriptor.DescriptorID, j.Descriptor.SchemaVersion, j.Descriptor.Digest)</span>
 <span id="L1353"><a href="#L1353" aria-label="Line 1353">1353</a> 	}</span>
-<span id="L1354"><a href="#L1354" aria-label="Line 1354">1354</a> 	if _, err := provider.Persist(data); err != nil {</span>
-<span id="L1355"><a href="#L1355" aria-label="Line 1355">1355</a> 		return fmt.Errorf(&quot;persist perspective %s: %w&quot;, id, err)</span>
-<span id="L1356"><a href="#L1356" aria-label="Line 1356">1356</a> 	}</span>
-<span id="L1357"><a href="#L1357" aria-label="Line 1357">1357</a> 	return nil</span>
-<span id="L1358"><a href="#L1358" aria-label="Line 1358">1358</a> }</span>
-<span id="L1359"><a href="#L1359" aria-label="Line 1359">1359</a> </span>
-<span id="L1360"><a href="#L1360" aria-label="Line 1360">1360</a> // craftLens persists one declared lens record (elevate posture — the</span>
-<span id="L1361"><a href="#L1361" aria-label="Line 1361">1361</a> // validated INT-7 reference configuration) through the admission path.</span>
-<span id="L1362"><a href="#L1362" aria-label="Line 1362">1362</a> func craftLens(provider store.Store, id string) error {</span>
-<span id="L1363"><a href="#L1363" aria-label="Line 1363">1363</a> 	l := gen.Lens{</span>
-<span id="L1364"><a href="#L1364" aria-label="Line 1364">1364</a> 		Id:      id,</span>
-<span id="L1365"><a href="#L1365" aria-label="Line 1365">1365</a> 		Version: &quot;v1&quot;,</span>
-<span id="L1366"><a href="#L1366" aria-label="Line 1366">1366</a> 		Purpose: &quot;LRV corpus harness lens &quot; + id,</span>
-<span id="L1367"><a href="#L1367" aria-label="Line 1367">1367</a> 		Configuration: map[string]any{</span>
-<span id="L1368"><a href="#L1368" aria-label="Line 1368">1368</a> 			&quot;note&quot;:             &quot;Configuration&quot;,</span>
-<span id="L1369"><a href="#L1369" aria-label="Line 1369">1369</a> 			&quot;Composition Mode&quot;: lens.CompositionAdditive,</span>
-<span id="L1370"><a href="#L1370" aria-label="Line 1370">1370</a> 			&quot;Unpacking&quot;:        lens.UnpackingFull,</span>
-<span id="L1371"><a href="#L1371" aria-label="Line 1371">1371</a> 			&quot;Adjustments&quot;: []any{</span>
-<span id="L1372"><a href="#L1372" aria-label="Line 1372">1372</a> 				map[string]any{&quot;Dimension&quot;: lens.DimInterpretiveWeight, &quot;Class&quot;: &quot;FA-ASSERTION&quot;, &quot;Posture&quot;: lens.PostureElevated},</span>
-<span id="L1373"><a href="#L1373" aria-label="Line 1373">1373</a> 			},</span>
-<span id="L1374"><a href="#L1374" aria-label="Line 1374">1374</a> 		},</span>
-<span id="L1375"><a href="#L1375" aria-label="Line 1375">1375</a> 		GovernanceRules: map[string]any{&quot;note&quot;: &quot;Governance Rules&quot;},</span>
-<span id="L1376"><a href="#L1376" aria-label="Line 1376">1376</a> 		Scope:           map[string]any{&quot;note&quot;: &quot;Scope&quot;},</span>
-<span id="L1377"><a href="#L1377" aria-label="Line 1377">1377</a> 		Lifecycle:       &quot;Active&quot;,</span>
-<span id="L1378"><a href="#L1378" aria-label="Line 1378">1378</a> 		Lineage:         map[string]any{},</span>
-<span id="L1379"><a href="#L1379" aria-label="Line 1379">1379</a> 		Metadata:        map[string]any{},</span>
-<span id="L1380"><a href="#L1380" aria-label="Line 1380">1380</a> 	}</span>
-<span id="L1381"><a href="#L1381" aria-label="Line 1381">1381</a> 	data, err := yaml.Marshal(lensEnvelope{Revision: testRevision, Type: &quot;FA-LENS&quot;, Object: l})</span>
-<span id="L1382"><a href="#L1382" aria-label="Line 1382">1382</a> 	if err != nil {</span>
-<span id="L1383"><a href="#L1383" aria-label="Line 1383">1383</a> 		return fmt.Errorf(&quot;render lens envelope: %w&quot;, err)</span>
-<span id="L1384"><a href="#L1384" aria-label="Line 1384">1384</a> 	}</span>
-<span id="L1385"><a href="#L1385" aria-label="Line 1385">1385</a> 	if _, err := provider.Persist(data); err != nil {</span>
-<span id="L1386"><a href="#L1386" aria-label="Line 1386">1386</a> 		return fmt.Errorf(&quot;persist lens %s: %w&quot;, id, err)</span>
-<span id="L1387"><a href="#L1387" aria-label="Line 1387">1387</a> 	}</span>
-<span id="L1388"><a href="#L1388" aria-label="Line 1388">1388</a> 	return nil</span>
-<span id="L1389"><a href="#L1389" aria-label="Line 1389">1389</a> }</span>
-<span id="L1390"><a href="#L1390" aria-label="Line 1390">1390</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+<span id="L1354"><a href="#L1354" aria-label="Line 1354">1354</a> 	fmt.Printf(&quot;stages: %d replay entries · %d proposals · %d candidates · %d raised citations\n&quot;,</span>
+<span id="L1355"><a href="#L1355" aria-label="Line 1355">1355</a> 		len(j.Replay), j.Proposals.Count, j.Candidates.Count, len(raised))</span>
+<span id="L1356"><a href="#L1356" aria-label="Line 1356">1356</a> 	if recovery != nil {</span>
+<span id="L1357"><a href="#L1357" aria-label="Line 1357">1357</a> 		fmt.Printf(&quot;live recovery: %d attempt(s), accepted attempt %d\n&quot;, len(recovery.Attempts), recovery.Accepted)</span>
+<span id="L1358"><a href="#L1358" aria-label="Line 1358">1358</a> 	}</span>
+<span id="L1359"><a href="#L1359" aria-label="Line 1359">1359</a> 	for _, c := range raised {</span>
+<span id="L1360"><a href="#L1360" aria-label="Line 1360">1360</a> 		fmt.Printf(&quot;RAISED: %s cites %s (critical)\n&quot;, c.Stage, c.Reference)</span>
+<span id="L1361"><a href="#L1361" aria-label="Line 1361">1361</a> 	}</span>
+<span id="L1362"><a href="#L1362" aria-label="Line 1362">1362</a> 	return nil</span>
+<span id="L1363"><a href="#L1363" aria-label="Line 1363">1363</a> }</span>
+<span id="L1364"><a href="#L1364" aria-label="Line 1364">1364</a> </span>
+<span id="L1365"><a href="#L1365" aria-label="Line 1365">1365</a> // replayEntries accumulation removed — the transcript is recorded inline in</span>
+<span id="L1366"><a href="#L1366" aria-label="Line 1366">1366</a> // run() so the journal carries exactly what the run observed.</span>
+<span id="L1367"><a href="#L1367" aria-label="Line 1367">1367</a> </span>
+<span id="L1368"><a href="#L1368" aria-label="Line 1368">1368</a> func sha256Hex(data []byte) string {</span>
+<span id="L1369"><a href="#L1369" aria-label="Line 1369">1369</a> 	// SHA-256 over the rendered event envelope — the Event Digest of the</span>
+<span id="L1370"><a href="#L1370" aria-label="Line 1370">1370</a> 	// §4 digest floor.</span>
+<span id="L1371"><a href="#L1371" aria-label="Line 1371">1371</a> 	sum := sha256.Sum256(data)</span>
+<span id="L1372"><a href="#L1372" aria-label="Line 1372">1372</a> 	return hex.EncodeToString(sum[:])</span>
+<span id="L1373"><a href="#L1373" aria-label="Line 1373">1373</a> }</span>
+<span id="L1374"><a href="#L1374" aria-label="Line 1374">1374</a> </span>
+<span id="L1375"><a href="#L1375" aria-label="Line 1375">1375</a> // perspectiveEnvelope is the canonical record envelope for FA-PERSPECTIVE.</span>
+<span id="L1376"><a href="#L1376" aria-label="Line 1376">1376</a> type perspectiveEnvelope struct {</span>
+<span id="L1377"><a href="#L1377" aria-label="Line 1377">1377</a> 	Revision int             `yaml:&quot;revision&quot;`</span>
+<span id="L1378"><a href="#L1378" aria-label="Line 1378">1378</a> 	Type     string          `yaml:&quot;type&quot;`</span>
+<span id="L1379"><a href="#L1379" aria-label="Line 1379">1379</a> 	Object   gen.Perspective `yaml:&quot;object&quot;`</span>
+<span id="L1380"><a href="#L1380" aria-label="Line 1380">1380</a> }</span>
+<span id="L1381"><a href="#L1381" aria-label="Line 1381">1381</a> </span>
+<span id="L1382"><a href="#L1382" aria-label="Line 1382">1382</a> // lensEnvelope is the canonical record envelope for FA-LENS.</span>
+<span id="L1383"><a href="#L1383" aria-label="Line 1383">1383</a> type lensEnvelope struct {</span>
+<span id="L1384"><a href="#L1384" aria-label="Line 1384">1384</a> 	Revision int      `yaml:&quot;revision&quot;`</span>
+<span id="L1385"><a href="#L1385" aria-label="Line 1385">1385</a> 	Type     string   `yaml:&quot;type&quot;`</span>
+<span id="L1386"><a href="#L1386" aria-label="Line 1386">1386</a> 	Object   gen.Lens `yaml:&quot;object&quot;`</span>
+<span id="L1387"><a href="#L1387" aria-label="Line 1387">1387</a> }</span>
+<span id="L1388"><a href="#L1388" aria-label="Line 1388">1388</a> </span>
+<span id="L1389"><a href="#L1389" aria-label="Line 1389">1389</a> // craftPerspective persists the harness perspective through the validated</span>
+<span id="L1390"><a href="#L1390" aria-label="Line 1390">1390</a> // admission path. With declared lenses, the perspective carries the Lens</span>
+<span id="L1391"><a href="#L1391" aria-label="Line 1391">1391</a> // Chain carriage (ADR-0121 D-2 pos 5); without, it executes the empty-chain</span>
+<span id="L1392"><a href="#L1392" aria-label="Line 1392">1392</a> // Serial posture — absence is never inferred or defaulted.</span>
+<span id="L1393"><a href="#L1393" aria-label="Line 1393">1393</a> func craftPerspective(provider store.Store, id string, lensIDs []string) error {</span>
+<span id="L1394"><a href="#L1394" aria-label="Line 1394">1394</a> 	cfg := map[string]any{&quot;note&quot;: &quot;Configuration&quot;}</span>
+<span id="L1395"><a href="#L1395" aria-label="Line 1395">1395</a> 	if len(lensIDs) &gt; 0 {</span>
+<span id="L1396"><a href="#L1396" aria-label="Line 1396">1396</a> 		chain := make([]any, 0, len(lensIDs))</span>
+<span id="L1397"><a href="#L1397" aria-label="Line 1397">1397</a> 		for _, id := range lensIDs {</span>
+<span id="L1398"><a href="#L1398" aria-label="Line 1398">1398</a> 			chain = append(chain, map[string]any{&quot;lens&quot;: id, &quot;version&quot;: &quot;v1&quot;})</span>
+<span id="L1399"><a href="#L1399" aria-label="Line 1399">1399</a> 		}</span>
+<span id="L1400"><a href="#L1400" aria-label="Line 1400">1400</a> 		cfg[&quot;Lens Chain&quot;] = chain</span>
+<span id="L1401"><a href="#L1401" aria-label="Line 1401">1401</a> 	}</span>
+<span id="L1402"><a href="#L1402" aria-label="Line 1402">1402</a> 	p := gen.Perspective{</span>
+<span id="L1403"><a href="#L1403" aria-label="Line 1403">1403</a> 		Id:              id,</span>
+<span id="L1404"><a href="#L1404" aria-label="Line 1404">1404</a> 		Version:         &quot;v1&quot;,</span>
+<span id="L1405"><a href="#L1405" aria-label="Line 1405">1405</a> 		Purpose:         &quot;LRV corpus harness perspective &quot; + id,</span>
+<span id="L1406"><a href="#L1406" aria-label="Line 1406">1406</a> 		Configuration:   cfg,</span>
+<span id="L1407"><a href="#L1407" aria-label="Line 1407">1407</a> 		GovernanceRules: map[string]any{&quot;note&quot;: &quot;Governance Rules&quot;},</span>
+<span id="L1408"><a href="#L1408" aria-label="Line 1408">1408</a> 		Scope:           map[string]any{&quot;note&quot;: &quot;Scope&quot;},</span>
+<span id="L1409"><a href="#L1409" aria-label="Line 1409">1409</a> 		Lifecycle:       &quot;Active&quot;,</span>
+<span id="L1410"><a href="#L1410" aria-label="Line 1410">1410</a> 		Lineage:         map[string]any{},</span>
+<span id="L1411"><a href="#L1411" aria-label="Line 1411">1411</a> 		Metadata:        map[string]any{},</span>
+<span id="L1412"><a href="#L1412" aria-label="Line 1412">1412</a> 	}</span>
+<span id="L1413"><a href="#L1413" aria-label="Line 1413">1413</a> 	data, err := yaml.Marshal(perspectiveEnvelope{Revision: testRevision, Type: &quot;FA-PERSPECTIVE&quot;, Object: p})</span>
+<span id="L1414"><a href="#L1414" aria-label="Line 1414">1414</a> 	if err != nil {</span>
+<span id="L1415"><a href="#L1415" aria-label="Line 1415">1415</a> 		return fmt.Errorf(&quot;render perspective envelope: %w&quot;, err)</span>
+<span id="L1416"><a href="#L1416" aria-label="Line 1416">1416</a> 	}</span>
+<span id="L1417"><a href="#L1417" aria-label="Line 1417">1417</a> 	if _, err := provider.Persist(data); err != nil {</span>
+<span id="L1418"><a href="#L1418" aria-label="Line 1418">1418</a> 		return fmt.Errorf(&quot;persist perspective %s: %w&quot;, id, err)</span>
+<span id="L1419"><a href="#L1419" aria-label="Line 1419">1419</a> 	}</span>
+<span id="L1420"><a href="#L1420" aria-label="Line 1420">1420</a> 	return nil</span>
+<span id="L1421"><a href="#L1421" aria-label="Line 1421">1421</a> }</span>
+<span id="L1422"><a href="#L1422" aria-label="Line 1422">1422</a> </span>
+<span id="L1423"><a href="#L1423" aria-label="Line 1423">1423</a> // lensVocabularyTerms is the declared harness vocabulary table (RL1-D3;</span>
+<span id="L1424"><a href="#L1424" aria-label="Line 1424">1424</a> // D-L3 posture: the harness declares the records, the runtime owns the</span>
+<span id="L1425"><a href="#L1425" aria-label="Line 1425">1425</a> // semantics — lens.ResolveVocabulary in internal/lens). Each canonical lens</span>
+<span id="L1426"><a href="#L1426" aria-label="Line 1426">1426</a> // id declared here carries its declared vocabulary term set on the persisted</span>
+<span id="L1427"><a href="#L1427" aria-label="Line 1427">1427</a> // FA-LENS record as Vocabulary references typed to</span>
+<span id="L1428"><a href="#L1428" aria-label="Line 1428">1428</a> // lens.VocabularyTermTargetClass. Any lens id not declared here keeps the</span>
+<span id="L1429"><a href="#L1429" aria-label="Line 1429">1429</a> // ratified INT-7 configuration with no declared vocabulary — the structural</span>
+<span id="L1430"><a href="#L1430" aria-label="Line 1430">1430</a> // posture of every recorded lens run is preserved byte-identically (RL1 §11</span>
+<span id="L1431"><a href="#L1431" aria-label="Line 1431">1431</a> // architecture protection).</span>
+<span id="L1432"><a href="#L1432" aria-label="Line 1432">1432</a> var lensVocabularyTerms = map[string][]string{</span>
+<span id="L1433"><a href="#L1433" aria-label="Line 1433">1433</a> 	&quot;lens-governance&quot;:   {&quot;authority&quot;, &quot;stewardship&quot;, &quot;approval&quot;, &quot;challenge&quot;, &quot;review&quot;, &quot;lineage&quot;},</span>
+<span id="L1434"><a href="#L1434" aria-label="Line 1434">1434</a> 	&quot;lens-operational&quot;:  {&quot;recovery&quot;, &quot;availability&quot;, &quot;restart&quot;, &quot;failure&quot;, &quot;observability&quot;},</span>
+<span id="L1435"><a href="#L1435" aria-label="Line 1435">1435</a> 	&quot;lens-recovery&quot;:     {&quot;recovery&quot;, &quot;restoration&quot;, &quot;replay&quot;, &quot;continuity&quot;, &quot;detection&quot;},</span>
+<span id="L1436"><a href="#L1436" aria-label="Line 1436">1436</a> 	&quot;lens-forensic&quot;:     {&quot;evidence&quot;, &quot;provenance&quot;, &quot;lineage&quot;, &quot;attribution&quot;, &quot;replay&quot;},</span>
+<span id="L1437"><a href="#L1437" aria-label="Line 1437">1437</a> 	&quot;lens-preservation&quot;: {&quot;archive&quot;, &quot;snapshot&quot;, &quot;retention&quot;, &quot;recovery&quot;, &quot;continuity&quot;},</span>
+<span id="L1438"><a href="#L1438" aria-label="Line 1438">1438</a> 	&quot;lens-discovery&quot;:    {&quot;traversal&quot;, &quot;collection&quot;, &quot;navigation&quot;, &quot;discovery&quot;, &quot;path&quot;},</span>
+<span id="L1439"><a href="#L1439" aria-label="Line 1439">1439</a> 	&quot;lens-lattice&quot;:      {&quot;assertion&quot;, &quot;lifecycle&quot;, &quot;provenance&quot;, &quot;collection&quot;, &quot;knowledge&quot;},</span>
+<span id="L1440"><a href="#L1440" aria-label="Line 1440">1440</a> 	&quot;lens-synaptic&quot;:     {&quot;supports&quot;, &quot;contradicts&quot;, &quot;corroborates&quot;, &quot;challenges&quot;, &quot;derived-from&quot;},</span>
+<span id="L1441"><a href="#L1441" aria-label="Line 1441">1441</a> 	&quot;lens-relationship&quot;: {&quot;supports&quot;, &quot;contradicts&quot;, &quot;corroborates&quot;, &quot;challenges&quot;, &quot;derived-from&quot;},</span>
+<span id="L1442"><a href="#L1442" aria-label="Line 1442">1442</a> 	&quot;lens-pathfinder&quot;:   {&quot;traversal&quot;, &quot;session&quot;, &quot;navigation&quot;, &quot;discovery&quot;, &quot;path&quot;},</span>
+<span id="L1443"><a href="#L1443" aria-label="Line 1443">1443</a> 	&quot;lens-synthesis&quot;:    {&quot;perspective&quot;, &quot;understanding&quot;, &quot;reasoning&quot;, &quot;interpretation&quot;},</span>
+<span id="L1444"><a href="#L1444" aria-label="Line 1444">1444</a> 	&quot;lens-iceberg&quot;:      {&quot;snapshot&quot;, &quot;archive&quot;, &quot;rehydration&quot;, &quot;recovery&quot;, &quot;preservation&quot;},</span>
+<span id="L1445"><a href="#L1445" aria-label="Line 1445">1445</a> 	&quot;lens-registry&quot;:     {&quot;registration&quot;, &quot;definition&quot;, &quot;record&quot;, &quot;catalogue&quot;, &quot;identity&quot;},</span>
+<span id="L1446"><a href="#L1446" aria-label="Line 1446">1446</a> </span>
+<span id="L1447"><a href="#L1447" aria-label="Line 1447">1447</a> 	// RL2-P4 canonical real-world lens corpus (LLV-1..LLV-5; ADDENDUM-01 §5):</span>
+<span id="L1448"><a href="#L1448" aria-label="Line 1448">1448</a> 	// declared harness vocabulary extensions only — the same record-declaration</span>
+<span id="L1449"><a href="#L1449" aria-label="Line 1449">1449</a> 	// posture as the lens families above; runtime semantics remain in</span>
+<span id="L1450"><a href="#L1450" aria-label="Line 1450">1450</a> 	// internal/lens and are untouched. Term sets are grounded in the canonical</span>
+<span id="L1451"><a href="#L1451" aria-label="Line 1451">1451</a> 	// example documents of record (LEN-R1..LEN-R5 focus lists).</span>
+<span id="L1452"><a href="#L1452" aria-label="Line 1452">1452</a> 	&quot;lens-economic&quot;:       {&quot;trade&quot;, &quot;employment&quot;, &quot;productivity&quot;, &quot;market&quot;, &quot;growth&quot;},</span>
+<span id="L1453"><a href="#L1453" aria-label="Line 1453">1453</a> 	&quot;lens-historical&quot;:     {&quot;empire&quot;, &quot;timeline&quot;, &quot;evolution&quot;, &quot;continuity&quot;, &quot;heritage&quot;},</span>
+<span id="L1454"><a href="#L1454" aria-label="Line 1454">1454</a> 	&quot;lens-cultural&quot;:       {&quot;identity&quot;, &quot;art&quot;, &quot;language&quot;, &quot;community&quot;, &quot;meaning&quot;},</span>
+<span id="L1455"><a href="#L1455" aria-label="Line 1455">1455</a> 	&quot;lens-scientific&quot;:     {&quot;measurement&quot;, &quot;evidence&quot;, &quot;system&quot;, &quot;hypothesis&quot;, &quot;observation&quot;},</span>
+<span id="L1456"><a href="#L1456" aria-label="Line 1456">1456</a> 	&quot;lens-commercial&quot;:     {&quot;timber&quot;, &quot;resource&quot;, &quot;yield&quot;, &quot;harvest&quot;, &quot;value&quot;},</span>
+<span id="L1457"><a href="#L1457" aria-label="Line 1457">1457</a> 	&quot;lens-conservation&quot;:   {&quot;habitat&quot;, &quot;protection&quot;, &quot;biodiversity&quot;, &quot;reserve&quot;, &quot;species&quot;},</span>
+<span id="L1458"><a href="#L1458" aria-label="Line 1458">1458</a> 	&quot;lens-indigenous&quot;:     {&quot;ancestral&quot;, &quot;territory&quot;, &quot;custom&quot;, &quot;land&quot;, &quot;inheritance&quot;},</span>
+<span id="L1459"><a href="#L1459" aria-label="Line 1459">1459</a> 	&quot;lens-recreational&quot;:   {&quot;access&quot;, &quot;leisure&quot;, &quot;public&quot;, &quot;amenity&quot;, &quot;trail&quot;},</span>
+<span id="L1460"><a href="#L1460" aria-label="Line 1460">1460</a> 	&quot;lens-engineering&quot;:    {&quot;infrastructure&quot;, &quot;control&quot;, &quot;flow&quot;, &quot;structure&quot;, &quot;management&quot;},</span>
+<span id="L1461"><a href="#L1461" aria-label="Line 1461">1461</a> 	&quot;lens-ecological&quot;:     {&quot;ecosystem&quot;, &quot;species&quot;, &quot;living&quot;, &quot;environment&quot;, &quot;biodiversity&quot;},</span>
+<span id="L1462"><a href="#L1462" aria-label="Line 1462">1462</a> 	&quot;lens-risk&quot;:           {&quot;hazard&quot;, &quot;flood&quot;, &quot;exposure&quot;, &quot;mitigation&quot;, &quot;safety&quot;},</span>
+<span id="L1463"><a href="#L1463" aria-label="Line 1463">1463</a> 	&quot;lens-clinical&quot;:       {&quot;treatment&quot;, &quot;outcome&quot;, &quot;care&quot;, &quot;diagnosis&quot;, &quot;safety&quot;},</span>
+<span id="L1464"><a href="#L1464" aria-label="Line 1464">1464</a> 	&quot;lens-financial&quot;:      {&quot;cost&quot;, &quot;efficiency&quot;, &quot;utilisation&quot;, &quot;budget&quot;, &quot;funding&quot;},</span>
+<span id="L1465"><a href="#L1465" aria-label="Line 1465">1465</a> 	&quot;lens-patient&quot;:        {&quot;experience&quot;, &quot;trust&quot;, &quot;dignity&quot;, &quot;access&quot;, &quot;safety&quot;},</span>
+<span id="L1466"><a href="#L1466" aria-label="Line 1466">1466</a> 	&quot;lens-policy&quot;:         {&quot;regulation&quot;, &quot;decision&quot;, &quot;mandate&quot;, &quot;compliance&quot;, &quot;target&quot;},</span>
+<span id="L1467"><a href="#L1467" aria-label="Line 1467">1467</a> 	&quot;lens-infrastructure&quot;: {&quot;adaptation&quot;, &quot;asset&quot;, &quot;resilience&quot;, &quot;capacity&quot;, &quot;planning&quot;},</span>
+<span id="L1468"><a href="#L1468" aria-label="Line 1468">1468</a> 	&quot;lens-insurance&quot;:      {&quot;premium&quot;, &quot;liability&quot;, &quot;coverage&quot;, &quot;underwriting&quot;, &quot;claim&quot;},</span>
+<span id="L1469"><a href="#L1469" aria-label="Line 1469">1469</a> }</span>
+<span id="L1470"><a href="#L1470" aria-label="Line 1470">1470</a> </span>
+<span id="L1471"><a href="#L1471" aria-label="Line 1471">1471</a> // craftLens persists one declared lens record (elevate posture — the</span>
+<span id="L1472"><a href="#L1472" aria-label="Line 1472">1472</a> // validated INT-7 reference configuration) through the admission path.</span>
+<span id="L1473"><a href="#L1473" aria-label="Line 1473">1473</a> // RL-1 (LV-1): a lens id declared in lensVocabularyTerms additionally</span>
+<span id="L1474"><a href="#L1474" aria-label="Line 1474">1474</a> // carries its declared vocabulary term set; ids outside the table keep the</span>
+<span id="L1475"><a href="#L1475" aria-label="Line 1475">1475</a> // recorded no-vocabulary posture byte-identically (RL1 §11).</span>
+<span id="L1476"><a href="#L1476" aria-label="Line 1476">1476</a> func craftLens(provider store.Store, id string) error {</span>
+<span id="L1477"><a href="#L1477" aria-label="Line 1477">1477</a> 	vocabRefs := make([]gen.RecordReference, 0)</span>
+<span id="L1478"><a href="#L1478" aria-label="Line 1478">1478</a> 	for _, term := range lensVocabularyTerms[id] {</span>
+<span id="L1479"><a href="#L1479" aria-label="Line 1479">1479</a> 		vocabRefs = append(vocabRefs, gen.RecordReference{TargetClass: lens.VocabularyTermTargetClass, Identifier: term})</span>
+<span id="L1480"><a href="#L1480" aria-label="Line 1480">1480</a> 	}</span>
+<span id="L1481"><a href="#L1481" aria-label="Line 1481">1481</a> 	l := gen.Lens{</span>
+<span id="L1482"><a href="#L1482" aria-label="Line 1482">1482</a> 		Id:      id,</span>
+<span id="L1483"><a href="#L1483" aria-label="Line 1483">1483</a> 		Version: &quot;v1&quot;,</span>
+<span id="L1484"><a href="#L1484" aria-label="Line 1484">1484</a> 		Purpose: &quot;LRV corpus harness lens &quot; + id,</span>
+<span id="L1485"><a href="#L1485" aria-label="Line 1485">1485</a> 		Configuration: map[string]any{</span>
+<span id="L1486"><a href="#L1486" aria-label="Line 1486">1486</a> 			&quot;note&quot;:             &quot;Configuration&quot;,</span>
+<span id="L1487"><a href="#L1487" aria-label="Line 1487">1487</a> 			&quot;Composition Mode&quot;: lens.CompositionAdditive,</span>
+<span id="L1488"><a href="#L1488" aria-label="Line 1488">1488</a> 			&quot;Unpacking&quot;:        lens.UnpackingFull,</span>
+<span id="L1489"><a href="#L1489" aria-label="Line 1489">1489</a> 			&quot;Adjustments&quot;: []any{</span>
+<span id="L1490"><a href="#L1490" aria-label="Line 1490">1490</a> 				map[string]any{&quot;Dimension&quot;: lens.DimInterpretiveWeight, &quot;Class&quot;: &quot;FA-ASSERTION&quot;, &quot;Posture&quot;: lens.PostureElevated},</span>
+<span id="L1491"><a href="#L1491" aria-label="Line 1491">1491</a> 			},</span>
+<span id="L1492"><a href="#L1492" aria-label="Line 1492">1492</a> 		},</span>
+<span id="L1493"><a href="#L1493" aria-label="Line 1493">1493</a> 		GovernanceRules: map[string]any{&quot;note&quot;: &quot;Governance Rules&quot;},</span>
+<span id="L1494"><a href="#L1494" aria-label="Line 1494">1494</a> 		Scope:           map[string]any{&quot;note&quot;: &quot;Scope&quot;},</span>
+<span id="L1495"><a href="#L1495" aria-label="Line 1495">1495</a> 		Vocabulary:      vocabRefs,</span>
+<span id="L1496"><a href="#L1496" aria-label="Line 1496">1496</a> 		Lifecycle:       &quot;Active&quot;,</span>
+<span id="L1497"><a href="#L1497" aria-label="Line 1497">1497</a> 		Lineage:         map[string]any{},</span>
+<span id="L1498"><a href="#L1498" aria-label="Line 1498">1498</a> 		Metadata:        map[string]any{},</span>
+<span id="L1499"><a href="#L1499" aria-label="Line 1499">1499</a> 	}</span>
+<span id="L1500"><a href="#L1500" aria-label="Line 1500">1500</a> 	data, err := yaml.Marshal(lensEnvelope{Revision: testRevision, Type: &quot;FA-LENS&quot;, Object: l})</span>
+<span id="L1501"><a href="#L1501" aria-label="Line 1501">1501</a> 	if err != nil {</span>
+<span id="L1502"><a href="#L1502" aria-label="Line 1502">1502</a> 		return fmt.Errorf(&quot;render lens envelope: %w&quot;, err)</span>
+<span id="L1503"><a href="#L1503" aria-label="Line 1503">1503</a> 	}</span>
+<span id="L1504"><a href="#L1504" aria-label="Line 1504">1504</a> 	if _, err := provider.Persist(data); err != nil {</span>
+<span id="L1505"><a href="#L1505" aria-label="Line 1505">1505</a> 		return fmt.Errorf(&quot;persist lens %s: %w&quot;, id, err)</span>
+<span id="L1506"><a href="#L1506" aria-label="Line 1506">1506</a> 	}</span>
+<span id="L1507"><a href="#L1507" aria-label="Line 1507">1507</a> 	return nil</span>
+<span id="L1508"><a href="#L1508" aria-label="Line 1508">1508</a> }</span>
+<span id="L1509"><a href="#L1509" aria-label="Line 1509">1509</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
     <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-0792019c2b3776c133f2.html#L1">lattice/cmd/lrv/main.go:1</a></p></section>
 <details><summary>Page metadata</summary><pre>{
   &quot;id&quot;: &quot;source:src-0792019c2b3776c133f2&quot;,
@@ -1454,8 +1573,8 @@
   &quot;schema_version&quot;: &quot;1.0&quot;,
   &quot;generated&quot;: true,
   &quot;generator&quot;: &quot;docs-generate&quot;,
-  &quot;source_revision&quot;: &quot;63d3584df08eed64035722bf45b923b68aac72bdd29dae261b9cf53a12a1ba1c&quot;,
-  &quot;graph_revision&quot;: &quot;e8402265bf88a394e3a13c77c4818b880ba3546361dfa1148c0f713af772748f&quot;,
+  &quot;source_revision&quot;: &quot;382e8200fd5459db14cd969ebbb3ba8ed7694cbe25c2b68c86be78d3bf7403dc&quot;,
+  &quot;graph_revision&quot;: &quot;9ae479d2eeab7dc8eb5728717616ad1e791f79548d1c0061fecd0b3e8690cda2&quot;,
   &quot;category&quot;: &quot;index&quot;,
   &quot;audience&quot;: [],
   &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
