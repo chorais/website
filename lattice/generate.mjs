@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import {readdirSync} from 'node:fs';
+import zlib from 'node:zlib';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -968,9 +969,20 @@ async function writeFiles(root, files) {
 export async function build({workspace, output = path.join(HERE, 'generated'), graphDir, renderOnly = false, timestamp} = {}) {
   workspace ??= path.resolve(HERE, '../..');
   graphDir ??= path.join(workspace, 'lattice/design-concerns/generated/docs-v1');
+  // content-graph.json is stored gzipped (it exceeds GitHub's 100 MB limit);
+  // decompress in memory, falling back to a locally inflated copy if present.
   const graphPath = path.join(graphDir, 'content-graph.json');
+  const graphGzPath = path.join(graphDir, 'content-graph.json.gz');
+  const readGraph = async () => {
+    try {
+      return JSON.parse(zlib.gunzipSync(await fs.readFile(graphGzPath)).toString('utf8'));
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
+      return JSON.parse(await fs.readFile(graphPath, 'utf8'));
+    }
+  };
   const acquired = renderOnly ? null : await acquire({workspace});
-  const graph = renderOnly ? JSON.parse(await fs.readFile(graphPath, 'utf8')) : compile(acquired, {timestamp});
+  const graph = renderOnly ? await readGraph() : compile(acquired, {timestamp});
   const schema = JSON.parse(await fs.readFile(path.join(HERE, 'page-metadata.schema.json'), 'utf8'));
   validateGraph(graph, schema);
   const files = render(graph);
@@ -996,11 +1008,12 @@ export async function build({workspace, output = path.join(HERE, 'generated'), g
   }
   if (!renderOnly) {
     await fs.mkdir(graphDir, {recursive: true});
-    const graphFiles = {'content-graph.json': graph, 'navigation-model.json': graph.navigation,
+    const graphFiles = {'content-graph.json.gz': zlib.gzipSync(json(graph), {level: 9}), 'navigation-model.json': graph.navigation,
       'concept-map.json': graph.nodes.filter(n => n.type === 'Concept'), 'pattern-map.json': graph.nodes.filter(n => n.type === 'Pattern'),
       'journey-map.json': graph.nodes.filter(n => n.type === 'Journey'), 'audience-map.json': acquired.inventories['discovered-audiences'].data,
       'orphan-concepts.json': graph.graph_health.orphan_nodes, 'graph-health-report.json': graph.graph_health};
-    for (const [name, value] of Object.entries(graphFiles)) await fs.writeFile(path.join(graphDir, name), json(value));
+    for (const [name, value] of Object.entries(graphFiles))
+      await fs.writeFile(path.join(graphDir, name), Buffer.isBuffer(value) ? value : json(value));
     const degree = id => graph.relationships.filter(r => r.from === id || r.to === id).length;
     const concepts = graph.nodes.filter(n => n.type === 'Concept');
     await fs.writeFile(path.join(graphDir, 'relationship-report.md'),
