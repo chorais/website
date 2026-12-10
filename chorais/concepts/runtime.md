@@ -1,5 +1,5 @@
 ---
-title: "C04 Runtime"
+title: "Runtime"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C04 Runtime
+# Runtime
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,10 +36,10 @@ Runtime executes work rather than defining the whole Chorais platform.
 
 ## Related Concepts
 
-- [C37 EffectiveIR](effectiveir.md)
-- [C28 Restart](restart.md)
-- [C01 Chorais](chorais.md)
-- [C11 Runtime Governance](runtime-governance.md)
+- [EffectiveIR](effectiveir.md)
+- [Restart](restart.md)
+- [Chorais](chorais.md)
+- [Runtime Governance](runtime-governance.md)
 
 ### Recorded Relationships
 
@@ -47,10 +47,10 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E45](../relationships/index.md#e45) | [C37 EffectiveIR](effectiveir.md) | Explains | [C04 Runtime](runtime.md) | EffectiveIR illustrates preparation for execution, not all runtime responsibilities | M; F01/F03 |
-| [E33](../relationships/index.md#e33) | [C28 Restart](restart.md) | Explains | [C04 Runtime](runtime.md) | Restart explains operational continuation, not a replay subtype or recovery guarantee | H; R006 |
-| [E03](../relationships/index.md#e03) | [C04 Runtime](runtime.md) | Explains | [C01 Chorais](chorais.md) | Runtime explains execution, not the whole platform | H; R003 |
-| [E13](../relationships/index.md#e13) | [C11 Runtime Governance](runtime-governance.md) | Governs | [C04 Runtime](runtime.md) | Constrains permitted actions in runtime execution context | H; R008 |
+| [E45](../relationships/index.md#e45) | [EffectiveIR](effectiveir.md) | Explains | [Runtime](runtime.md) | EffectiveIR illustrates preparation for execution, not all runtime responsibilities | M; F01/F03 |
+| [E33](../relationships/index.md#e33) | [Restart](restart.md) | Explains | [Runtime](runtime.md) | Restart explains operational continuation, not a replay subtype or recovery guarantee | H; R006 |
+| [E03](../relationships/index.md#e03) | [Runtime](runtime.md) | Explains | [Chorais](chorais.md) | Runtime explains execution, not the whole platform | H; R003 |
+| [E13](../relationships/index.md#e13) | [Runtime Governance](runtime-governance.md) | Governs | [Runtime](runtime.md) | Constrains permitted actions in runtime execution context | H; R008 |
 
 ## Key Distinctions
 
@@ -70,19 +70,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C01 Chorais](chorais.md)
+- [Chorais](chorais.md)
 
-Establish purpose before performed-work detail: LX-01 C04; LX-04 L2
+Establish purpose before performed-work detail: LX-01 Runtime; LX-04 L2
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 5](../foundations/handbook.md#5-chord-runtime-and-cognition), [6](../foundations/handbook.md#6-registry-and-participation); [Graph C04](../reference/concept-graph.md#3-concept-catalogue), E03/E13/E33/E45; [BR-08](../reference/boundary-register.md#br-08-replay--restart); [administrator/developer routes](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R003; F04.
+[Narrative 5](../foundations/handbook.md#5-chord-runtime-and-cognition), [6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E03/E13/E33/E45; [BR-08](../reference/boundary-register.md#br-08-replay--restart); [administrator/developer routes](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R003; F04.
 
 ## Current Status
 

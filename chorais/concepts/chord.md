@@ -1,5 +1,5 @@
 ---
-title: "C03 Chord"
+title: "Chord"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C03 Chord
+# Chord
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Chord describes behaviour and collaboration in the platform's language account.
 
 ## Related Concepts
 
-- [C01 Chorais](chorais.md)
-- [C36 Scena](scena.md)
+- [Chorais](chorais.md)
+- [Scena](scena.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E02](../relationships/index.md#e02) | [C03 Chord](chord.md) | Explains | [C01 Chorais](chorais.md) | Chord explains how collaboration is described | H; R003 |
-| [E44](../relationships/index.md#e44) | [C36 Scena](scena.md) | Explains | [C03 Chord](chord.md) | Scena declarations provide a later language example, not a first-contact prerequisite | M; R002/F03 |
+| [E02](../relationships/index.md#e02) | [Chord](chord.md) | Explains | [Chorais](chorais.md) | Chord explains how collaboration is described | H; R003 |
+| [E44](../relationships/index.md#e44) | [Scena](scena.md) | Explains | [Chord](chord.md) | Scena declarations provide a later language example, not a first-contact prerequisite | M; R002/F03 |
 
 ## Key Distinctions
 
@@ -60,19 +60,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C01 Chorais](chorais.md)
+- [Chorais](chorais.md)
 
-Establish purpose before language description: LX-01 C03; LX-04 L2/AC-57
+Establish purpose before language description: LX-01 Chord; LX-04 L2/AC-57
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Graph C03](../reference/concept-graph.md#3-concept-catalogue), E02/E44; [developer matrix route](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R001/R003; F03 via [source register](../evidence/sources.md#source-75).
+[Narrative 5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E02/E44; [developer matrix route](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R001/R003; F03 via [source register](../evidence/sources.md#source-75).
 
 ## Current Status
 

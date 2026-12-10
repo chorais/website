@@ -50,9 +50,9 @@ separate claims requiring separate evidence.
 
 ## Concept Lookup
 
-- [C01 Chorais](../concepts/chorais.md)
-- [C39 Participants](../concepts/participants.md)
-- [C40 Providers](../concepts/providers.md)
+- [Chorais](../concepts/chorais.md)
+- [Participants](../concepts/participants.md)
+- [Providers](../concepts/providers.md)
 
 ## Sources And Review Context
 

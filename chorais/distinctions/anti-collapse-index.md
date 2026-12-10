@@ -141,7 +141,7 @@ Performing permitted work does not confer authority ownership.
 
 Deciding, translating and performing are distinct roles, not an authority-transfer chain.
 
-**Source:** [N5](../foundations/handbook.md#5-chord-runtime-and-cognition); [GC](../reference/concept-graph.md#3-concept-catalogue) C14-C16
+**Source:** [N5](../foundations/handbook.md#5-chord-runtime-and-cognition); [GC](../reference/concept-graph.md#3-concept-catalogue) Host-Engine
 
 ## AC-15
 
@@ -205,7 +205,7 @@ Choosing differs from making a reference usable under a governing regime or fail
 
 Usability and participation permission remain distinct in the stated stage model.
 
-**Source:** [GC](../reference/concept-graph.md#3-concept-catalogue) C22/C23; [GE](../reference/concept-graph.md#4-edge-catalogue) E28
+**Source:** [GC](../reference/concept-graph.md#3-concept-catalogue) Resolution/Admission; [GE](../reference/concept-graph.md#4-edge-catalogue) E28
 
 ## AC-23
 
@@ -485,7 +485,7 @@ Contributors can have unlike capabilities and responsibilities.
 
 Later language and preparation examples need not be first-contact prerequisites.
 
-**Source:** [GC](../reference/concept-graph.md#3-concept-catalogue) C36/C37; [L2](../reference/entry-framework.md#level-2---execution)
+**Source:** [GC](../reference/concept-graph.md#3-concept-catalogue) Scena/EffectiveIR; [L2](../reference/entry-framework.md#level-2---execution)
 
 ## AC-58
 

@@ -45,7 +45,7 @@ repeatedly confuse them.
 | AC-11 | Architectural rule != proof of implementation conformance | A design rule does not establish that implementation follows it. | [N4]; [L5] |
 | AC-12 | Runtime permission != ADR amendment or programme-policy amendment | Scope-local permission does not change architecture or future programme policy. | [N4]; [BR-12] |
 | AC-13 | Host Authority != Engine Capability | Performing permitted work does not confer authority ownership. | [BR-05]; [N5] |
-| AC-14 | Host != Boundary; Host != Engine; Boundary != Engine | Deciding, translating and performing are distinct roles, not an authority-transfer chain. | [N5]; [GC] C14-C16 |
+| AC-14 | Host != Boundary; Host != Engine; Boundary != Engine | Deciding, translating and performing are distinct roles, not an authority-transfer chain. | [N5]; [GC] Host-Engine |
 | AC-15 | Boundary Translation != Governance | The translating role does not own governance or policy. | [BR-06] |
 | AC-16 | Crossing validation != Host policy/admissibility decisions | Rejecting an invalid exchange differs from deciding whether the activity is permitted. | [BR-06]; [N5] |
 | AC-17 | Delegation of capability work != transfer of authority | Work moves while authority ownership stays with Host. | [BR-05]; [N5] |
@@ -53,7 +53,7 @@ repeatedly confuse them.
 | AC-19 | Registry != API, store, database or Discovery alone | These views do not exhaust the participation concern. | [BR-01]; [N6]; [GE] E24 |
 | AC-20 | Discovery != Selection | Candidate visibility does not make the comparative choice. | [BR-02] |
 | AC-21 | Selection != Resolution | Choosing differs from making a reference usable under a governing regime or failing explicitly. | [BR-03] |
-| AC-22 | Resolution != Admission | Usability and participation permission remain distinct in the stated stage model. | [GC] C22/C23; [GE] E28 |
+| AC-22 | Resolution != Admission | Usability and participation permission remain distinct in the stated stage model. | [GC] Resolution/Admission; [GE] E28 |
 | AC-23 | Registry Identity != authority, permission or trust | Stable reference is not approval to use or trust an entry. | [BR-04]; [N6] |
 | AC-24 | Candidate Sets != selected outcome or authority grant | Possible inputs are not the chosen result or permission to participate. | [BR-02]; [GE] E25/E26 |
 | AC-25 | Scoped Selection -> Resolution -> Admission ordering != universal resolution pipeline | Stage and process senses must remain visible. | [BR-03]; [N6]; [L3] |
@@ -88,7 +88,7 @@ repeatedly confuse them.
 | AC-54 | Illustrative provider example != demonstrated workflow, measured improvement or ROI | Examples explain roles without proving execution or outcomes. | [N2]; [AS] |
 | AC-55 | Recommendation != authorised adoption decision | The evaluation account does not silently perform provider adoption. | [N4]; [AS] |
 | AC-56 | Participation != equal autonomy, trust or authority | Contributors can have unlike capabilities and responsibilities. | [N3]; [AI] |
-| AC-57 | Scena/EffectiveIR detail != a minimum platform explanation | Later language and preparation examples need not be first-contact prerequisites. | [GC] C36/C37; [L2] |
+| AC-57 | Scena/EffectiveIR detail != a minimum platform explanation | Later language and preparation examples need not be first-contact prerequisites. | [GC] Scena/EffectiveIR; [L2] |
 | AC-58 | Registry Identity != provenance or Admission | Naming an entry, recording provenance and permitting participation remain separate concerns. | [BR-04] |
 | AC-59 | Capability availability != participation permission | An available provider or capability is not automatically authorised for a request. | [AM]; [GE] E47 |
 | AC-60 | Memory Boundary != a third storage technology or a layer owned by either memory context | The first-class boundary mediates contexts without belonging to either layer. | [B2]; [BR-10] |

@@ -28,165 +28,165 @@ This is a browseable lookup of the forty LX-01 concepts, not a new dictionary.
 Each definition link leads to the exact reused summary plus scope, distinctions,
 relationships, review status and source evidence.
 
-## C23 Admission
+## Admission
 
-[C23 Admission](../concepts/admission.md)
+[Admission](../concepts/admission.md)
 
-## C12 Architectural Governance
+## Architectural Governance
 
-[C12 Architectural Governance](../concepts/architectural-governance.md)
+[Architectural Governance](../concepts/architectural-governance.md)
 
-## C32 Authority Domains
+## Authority Domains
 
-[C32 Authority Domains](../concepts/authority-domains.md)
+[Authority Domains](../concepts/authority-domains.md)
 
-## C15 Boundary
+## Boundary
 
-[C15 Boundary](../concepts/boundary.md)
+[Boundary](../concepts/boundary.md)
 
-## C20 Candidate Sets
+## Candidate Sets
 
-[C20 Candidate Sets](../concepts/candidate-sets.md)
+[Candidate Sets](../concepts/candidate-sets.md)
 
-## C01 Chorais
+## Chorais
 
-[C01 Chorais](../concepts/chorais.md)
+[Chorais](../concepts/chorais.md)
 
-## C03 Chord
+## Chord
 
-[C03 Chord](../concepts/chord.md)
+[Chord](../concepts/chord.md)
 
-## C05 Cognition
+## Cognition
 
-[C05 Cognition](../concepts/cognition.md)
+[Cognition](../concepts/cognition.md)
 
-## C19 Discovery
+## Discovery
 
-[C19 Discovery](../concepts/discovery.md)
+[Discovery](../concepts/discovery.md)
 
-## C37 EffectiveIR
+## EffectiveIR
 
-[C37 EffectiveIR](../concepts/effectiveir.md)
+[EffectiveIR](../concepts/effectiveir.md)
 
-## C16 Engine
+## Engine
 
-[C16 Engine](../concepts/engine.md)
+[Engine](../concepts/engine.md)
 
-## C09 Engine Boundaries
+## Engine Boundaries
 
-[C09 Engine Boundaries](../concepts/engine-boundaries.md)
+[Engine Boundaries](../concepts/engine-boundaries.md)
 
-## C38 Envelopes
+## Envelopes
 
-[C38 Envelopes](../concepts/envelopes.md)
+[Envelopes](../concepts/envelopes.md)
 
-## C29 Execution Memory
+## Execution Memory
 
-[C29 Execution Memory](../concepts/execution-memory.md)
+[Execution Memory](../concepts/execution-memory.md)
 
-## C08 Federation
+## Federation
 
-[C08 Federation](../concepts/federation.md)
+[Federation](../concepts/federation.md)
 
-## C24 Freeze
+## Freeze
 
-[C24 Freeze](../concepts/freeze.md)
+[Freeze](../concepts/freeze.md)
 
-## C10 Fugue
+## Fugue
 
-[C10 Fugue](../concepts/fugue.md)
+[Fugue](../concepts/fugue.md)
 
-## C02 Governance
+## Governance
 
-[C02 Governance](../concepts/governance.md)
+[Governance](../concepts/governance.md)
 
-## C14 Host
+## Host
 
-[C14 Host](../concepts/host.md)
+[Host](../concepts/host.md)
 
-## C07 Memory
+## Memory
 
-[C07 Memory](../concepts/memory.md)
+[Memory](../concepts/memory.md)
 
-## C31 Memory Boundary
+## Memory Boundary
 
-[C31 Memory Boundary](../concepts/memory-boundary.md)
+[Memory Boundary](../concepts/memory-boundary.md)
 
-## C39 Participants
+## Participants
 
-[C39 Participants](../concepts/participants.md)
+[Participants](../concepts/participants.md)
 
-## C35 Personas
+## Personas
 
-[C35 Personas](../concepts/personas.md)
+[Personas](../concepts/personas.md)
 
-## C13 Programme Governance
+## Programme Governance
 
-[C13 Programme Governance](../concepts/programme-governance.md)
+[Programme Governance](../concepts/programme-governance.md)
 
-## C33 Programme Records
+## Programme Records
 
-[C33 Programme Records](../concepts/programme-records.md)
+[Programme Records](../concepts/programme-records.md)
 
-## C30 Provider Memory
+## Provider Memory
 
-[C30 Provider Memory](../concepts/provider-memory.md)
+[Provider Memory](../concepts/provider-memory.md)
 
-## C40 Providers
+## Providers
 
-[C40 Providers](../concepts/providers.md)
+[Providers](../concepts/providers.md)
 
-## C27 Recorded-Artefact Replay
+## Recorded-Artefact Replay
 
-[C27 Recorded-Artefact Replay](../concepts/recorded-artefact-replay.md)
+[Recorded-Artefact Replay](../concepts/recorded-artefact-replay.md)
 
-## C06 Registry
+## Registry
 
-[C06 Registry](../concepts/registry.md)
+[Registry](../concepts/registry.md)
 
-## C18 Registry Identity
+## Registry Identity
 
-[C18 Registry Identity](../concepts/registry-identity.md)
+[Registry Identity](../concepts/registry-identity.md)
 
-## C17 RegistryHub
+## RegistryHub
 
-[C17 RegistryHub](../concepts/registryhub.md)
+[RegistryHub](../concepts/registryhub.md)
 
-## C25 Replay
+## Replay
 
-[C25 Replay](../concepts/replay.md)
+[Replay](../concepts/replay.md)
 
-## C22 Resolution
+## Resolution
 
-[C22 Resolution](../concepts/resolution.md)
+[Resolution](../concepts/resolution.md)
 
-## C28 Restart
+## Restart
 
-[C28 Restart](../concepts/restart.md)
+[Restart](../concepts/restart.md)
 
-## C04 Runtime
+## Runtime
 
-[C04 Runtime](../concepts/runtime.md)
+[Runtime](../concepts/runtime.md)
 
-## C11 Runtime Governance
+## Runtime Governance
 
-[C11 Runtime Governance](../concepts/runtime-governance.md)
+[Runtime Governance](../concepts/runtime-governance.md)
 
-## C36 Scena
+## Scena
 
-[C36 Scena](../concepts/scena.md)
+[Scena](../concepts/scena.md)
 
-## C21 Selection
+## Selection
 
-[C21 Selection](../concepts/selection.md)
+[Selection](../concepts/selection.md)
 
-## C26 Selection-Equivalence Replay
+## Selection-Equivalence Replay
 
-[C26 Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
+[Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
 
-## C34 Working State
+## Working State
 
-[C34 Working State](../concepts/working-state.md)
+[Working State](../concepts/working-state.md)
 
 ## Sources And Review Context
 

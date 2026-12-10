@@ -30,13 +30,13 @@ operator competence or authorisation. Arrows below indicate **reading order only
 
 - **Entry Point:** Learning Paths / Developer: "How is described work connected
   to governed execution?"
-- **Primary Route:** Common foundation -> C03/C04 and C05 role overview ->
-  C39/C40 -> C09/C14/C15/C16 ownership reminder at delegation ->
-  C06/C18 -> C19/C20/C21 -> C22/C23 scoped comparison and C24.
-- **Optional Route:** Relevant C25/C26/C27 versus C28, then C07/C29/C30/C31;
+- **Primary Route:** Common foundation -> Chord/Runtime and Cognition role overview ->
+  Participants/Providers -> Engine Boundaries/Host/Boundary/Engine ownership reminder at delegation ->
+  Registry/Registry Identity -> Discovery/Candidate Sets/Selection -> Resolution/Admission scoped comparison and Freeze.
+- **Optional Route:** Relevant Replay/Selection-Equivalence Replay/Recorded-Artefact Replay versus Restart, then Memory/Execution Memory/Provider Memory/Memory Boundary;
   return directly to the interrupted topic after a glossary lookup.
-- **Advanced Route:** C32/C08, detailed Engine Boundaries and independent
-  C36/C37/C38 lookups. Do not join those lookups into an inferred compiler path.
+- **Advanced Route:** Authority Domains/Federation, detailed Engine Boundaries and independent
+  Scena/EffectiveIR/Envelopes lookups. Do not join those lookups into an inferred compiler path.
 - **Reference Route:** LX-01 term entries, LX-03 scope-preserving E26-E32,
   LX-02 participation/replay distinctions; optional Programme for contribution
   decision lineage.
@@ -51,36 +51,36 @@ intermediate Registry/Resolution and advanced Federation/integration detail.
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C03 Chord](../concepts/chord.md)
-- [C04 Runtime](../concepts/runtime.md)
-- [C05 Cognition](../concepts/cognition.md)
-- [C39 Participants](../concepts/participants.md)
-- [C40 Providers](../concepts/providers.md)
-- [C09 Engine Boundaries](../concepts/engine-boundaries.md)
-- [C14 Host](../concepts/host.md)
-- [C15 Boundary](../concepts/boundary.md)
-- [C16 Engine](../concepts/engine.md)
-- [C06 Registry](../concepts/registry.md)
-- [C18 Registry Identity](../concepts/registry-identity.md)
-- [C19 Discovery](../concepts/discovery.md)
-- [C20 Candidate Sets](../concepts/candidate-sets.md)
-- [C21 Selection](../concepts/selection.md)
-- [C22 Resolution](../concepts/resolution.md)
-- [C23 Admission](../concepts/admission.md)
-- [C24 Freeze](../concepts/freeze.md)
-- [C25 Replay](../concepts/replay.md)
-- [C26 Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
-- [C27 Recorded-Artefact Replay](../concepts/recorded-artefact-replay.md)
-- [C28 Restart](../concepts/restart.md)
-- [C07 Memory](../concepts/memory.md)
-- [C29 Execution Memory](../concepts/execution-memory.md)
-- [C30 Provider Memory](../concepts/provider-memory.md)
-- [C31 Memory Boundary](../concepts/memory-boundary.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
-- [C08 Federation](../concepts/federation.md)
-- [C36 Scena](../concepts/scena.md)
-- [C37 EffectiveIR](../concepts/effectiveir.md)
-- [C38 Envelopes](../concepts/envelopes.md)
+- [Chord](../concepts/chord.md)
+- [Runtime](../concepts/runtime.md)
+- [Cognition](../concepts/cognition.md)
+- [Participants](../concepts/participants.md)
+- [Providers](../concepts/providers.md)
+- [Engine Boundaries](../concepts/engine-boundaries.md)
+- [Host](../concepts/host.md)
+- [Boundary](../concepts/boundary.md)
+- [Engine](../concepts/engine.md)
+- [Registry](../concepts/registry.md)
+- [Registry Identity](../concepts/registry-identity.md)
+- [Discovery](../concepts/discovery.md)
+- [Candidate Sets](../concepts/candidate-sets.md)
+- [Selection](../concepts/selection.md)
+- [Resolution](../concepts/resolution.md)
+- [Admission](../concepts/admission.md)
+- [Freeze](../concepts/freeze.md)
+- [Replay](../concepts/replay.md)
+- [Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
+- [Recorded-Artefact Replay](../concepts/recorded-artefact-replay.md)
+- [Restart](../concepts/restart.md)
+- [Memory](../concepts/memory.md)
+- [Execution Memory](../concepts/execution-memory.md)
+- [Provider Memory](../concepts/provider-memory.md)
+- [Memory Boundary](../concepts/memory-boundary.md)
+- [Authority Domains](../concepts/authority-domains.md)
+- [Federation](../concepts/federation.md)
+- [Scena](../concepts/scena.md)
+- [EffectiveIR](../concepts/effectiveir.md)
+- [Envelopes](../concepts/envelopes.md)
 
 ## Route Context
 

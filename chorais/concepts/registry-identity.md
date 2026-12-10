@@ -1,5 +1,5 @@
 ---
-title: "C18 Registry Identity"
+title: "Registry Identity"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C18 Registry Identity
+# Registry Identity
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ Registry Identity supports stable reference and comparison without granting auth
 
 ## Related Concepts
 
-- [C06 Registry](registry.md)
+- [Registry](registry.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E23](../relationships/index.md#e23) | [C18 Registry Identity](registry-identity.md) | Explains | [C06 Registry](registry.md) | Identity explains stable reference, not trust or authority | H; R005/F10 |
+| [E23](../relationships/index.md#e23) | [Registry Identity](registry-identity.md) | Explains | [Registry](registry.md) | Identity explains stable reference, not trust or authority | H; R005/F10 |
 
 ## Key Distinctions
 
@@ -57,20 +57,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C06 Registry](registry.md)
-- [C02 Governance](governance.md)
+- [Registry](registry.md)
+- [Governance](governance.md)
 
-C06 supplies reference context, C02 the no-authority-grant contrast: LX-01 C18; LX-03 E23; AC-23
+Registry supplies reference context, Governance the no-authority-grant contrast: LX-01 Registry Identity; LX-03 E23; AC-23
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C18](../reference/concept-graph.md#3-concept-catalogue), E23; [BR-04](../reference/boundary-register.md#br-04-registry-identity--authority); [administrator route/invariants](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F10.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E23; [BR-04](../reference/boundary-register.md#br-04-registry-identity--authority); [administrator route/invariants](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F10.
 
 ## Current Status
 

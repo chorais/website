@@ -64,32 +64,32 @@ branding decision.
 
 ```mermaid
 flowchart BT
-    C01["Chorais"]
-    C02["Governance"] -->|Explains| C01
-    C03["Chord"] -->|Explains| C01
-    C04["Runtime"] -->|Explains| C01
-    C05["Cognition"] -->|Explains| C01
-    C06["Registry"] -->|Explains| C01
-    C07["Memory"] -->|Explains| C01
-    C08["Federation"] -->|Explains| C01
-    C09["Engine Boundaries"] -->|Explains| C01
-    C10["Fugue"] -->|Explains| C01
+    Chorais["Chorais"]
+    Governance["Governance"] -->|Explains| Chorais
+    Chord["Chord"] -->|Explains| Chorais
+    Runtime["Runtime"] -->|Explains| Chorais
+    Cognition["Cognition"] -->|Explains| Chorais
+    Registry["Registry"] -->|Explains| Chorais
+    Memory["Memory"] -->|Explains| Chorais
+    Federation["Federation"] -->|Explains| Chorais
+    EngineBoundaries["Engine Boundaries"] -->|Explains| Chorais
+    Fugue["Fugue"] -->|Explains| Chorais
 ```
 
 ### Governance and engine responsibilities
 
 ```mermaid
 flowchart TD
-    C02["Governance"] -->|Contains| C11["Runtime Governance"]
-    C02 -->|Contains| C12["Architectural Governance"]
-    C02 -->|Contains| C13["Programme Governance"]
-    C11 -->|Governs| C04["Runtime"]
-    C12 -->|Governs| C09["Engine Boundaries"]
-    C13 -->|Governs| C01["Chorais"]
-    C14["Host"] -->|Governs| C09
-    C14 -->|Participates In| C09
-    C15["Boundary"] -->|Participates In| C09
-    C16["Engine"] -->|Participates In| C09
+    Governance["Governance"] -->|Contains| RuntimeGovernance["Runtime Governance"]
+    Governance -->|Contains| ArchitecturalGovernance["Architectural Governance"]
+    Governance -->|Contains| ProgrammeGovernance["Programme Governance"]
+    RuntimeGovernance -->|Governs| Runtime["Runtime"]
+    ArchitecturalGovernance -->|Governs| EngineBoundaries["Engine Boundaries"]
+    ProgrammeGovernance -->|Governs| Chorais["Chorais"]
+    Host["Host"] -->|Governs| EngineBoundaries
+    Host -->|Participates In| EngineBoundaries
+    Boundary["Boundary"] -->|Participates In| EngineBoundaries
+    Engine["Engine"] -->|Participates In| EngineBoundaries
 ```
 
 Programme Governance governs Chorais's evolution, not all platform actions.
@@ -101,15 +101,15 @@ ownership of authority.
 
 ```mermaid
 flowchart TD
-    C07["Memory"] -->|Contains| C29["Execution Memory"]
-    C07 -->|Contains| C30["Provider Memory"]
-    C31["Memory Boundary"] -->|Participates In| C07
-    C29 -->|Explains| C31
-    C30 -->|Explains| C31
-    C25["Replay"] -->|Contains| C26["Selection-Equivalence Replay"]
-    C25 -->|Contains| C27["Recorded-Artefact Replay"]
-    C26 -->|Depends On| C24["Freeze"]
-    C28["Restart"] -->|Explains| C04["Runtime"]
+    Memory["Memory"] -->|Contains| ExecutionMemory["Execution Memory"]
+    Memory -->|Contains| ProviderMemory["Provider Memory"]
+    MemoryBoundary["Memory Boundary"] -->|Participates In| Memory
+    ExecutionMemory -->|Explains| MemoryBoundary
+    ProviderMemory -->|Explains| MemoryBoundary
+    Replay["Replay"] -->|Contains| SelectionEquivalenceReplay["Selection-Equivalence Replay"]
+    Replay -->|Contains| RecordedArtefactReplay["Recorded-Artefact Replay"]
+    SelectionEquivalenceReplay -->|Depends On| Freeze["Freeze"]
+    Restart["Restart"] -->|Explains| Runtime["Runtime"]
 ```
 
 Replay's grouping contains two explanatory scopes, not one uniform mechanism.
@@ -125,46 +125,46 @@ evidence in the source register linked in section 7.
 
 | ID | Concept | Explanatory role | Basis |
 |---|---|---|---|
-| C01 | Chorais | Governance-first platform; the introduction's anchor | R001/R002; commission |
-| C02 | Governance | Intrinsic accountability and control, distinguished by scope | R008 |
-| C03 | Chord | Describes behaviour and collaboration | R001/R003; F03 |
-| C04 | Runtime | Executes work | R003; F04 |
-| C05 | Cognition | Reasoning-oriented capability | R001/R003; F05 |
-| C06 | Registry | Governed logical surface making participation understandable | R005; F17 |
-| C07 | Memory | One memory concept with distinct contexts/layers | R007; F11 |
-| C08 | Federation | Interaction across independent authority domains | R003/R004; F12 |
-| C09 | Engine Boundaries | Separation of authority, translation and capability at engine integration | R004; F06 |
-| C10 | Fugue | Methodology for programme evolution and its records | R001/R008; F14 |
-| C11 | Runtime Governance | Governs actions in execution context | R008 |
-| C12 | Architectural Governance | Governs structure and responsibilities | R008 |
-| C13 | Programme Governance | Governs change, evidence and decisions | R008 |
-| C14 | Host | Owns authority throughout delegated capability work | R004; F06 |
-| C15 | Boundary | Owns translation and crossing validation, not governance | R004; F06 |
-| C16 | Engine | Owns capability, not authority | R004; F06 |
-| C17 | RegistryHub | Implementation/consultation mechanism, not the Registry concept | R005; F17 |
-| C18 | Registry Identity | Stable reference without an authority grant | R005; F10 |
-| C19 | Discovery | Contributes candidate visibility | R005; F07/F09 |
-| C20 | Candidate Sets | Candidate inputs consumed by Selection | F08 |
-| C21 | Selection | Chooses among candidates under the relevant policy | R005; F07/F08 |
-| C22 | Resolution | Makes a reference usable under governing authority/regime, or fails explicitly | R005; F09 |
-| C23 | Admission | Participation permission distinguished from resolution | R005; F08 |
-| C24 | Freeze | Records the selected choice in this family's execution context | R006; F07 |
-| C25 | Replay | Scope label, not a synonym for execution or recovery | R006 |
-| C26 | Selection-Equivalence Replay | Re-derives from recorded inputs and compares with the frozen outcome | R006; F07/F08 |
-| C27 | Recorded-Artefact Replay | Validates recorded exchanges without re-delegation | R006; F06 |
-| C28 | Restart | Continuation from known state; not automatically reselection | R006; operational support unverified |
-| C29 | Execution Memory | Execution-private working state | R007; F11 |
-| C30 | Provider Memory | Context-free, sanctioned cross-execution sharing surface | R007; F11 |
-| C31 | Memory Boundary | Mediates promotion/restoration, attribution and identity carriage | R007; F11 |
-| C32 | Authority Domains | Independently authoritative domains whose crossing defines federation | R003/R004; F12 |
-| C33 | Programme Records | Recorded programme evolution, distinct from staging state | R008; F14 |
-| C34 | Working State | Current working/staging role, not automatically a programme record | F14/F15 |
-| C35 | Personas | One expression of differing reasoning perspectives | R001/R009 |
-| C36 | Scena | Named declaration/execution concept introduced after the foundation | R002; F01/F03 |
-| C37 | EffectiveIR | Execution-preparation representation, not the platform itself | R002; F01/F03 |
-| C38 | Envelopes | Carry the engine boundary exchange | F06 |
-| C39 | Participants | People, systems, tools, services and knowledge-source contributors | R001/R009 |
-| C40 | Providers | Capability participants in the illustrative selection account | R005/R007 |
+| Chorais | Chorais | Governance-first platform; the introduction's anchor | R001/R002; commission |
+| Governance | Governance | Intrinsic accountability and control, distinguished by scope | R008 |
+| Chord | Chord | Describes behaviour and collaboration | R001/R003; F03 |
+| Runtime | Runtime | Executes work | R003; F04 |
+| Cognition | Cognition | Reasoning-oriented capability | R001/R003; F05 |
+| Registry | Registry | Governed logical surface making participation understandable | R005; F17 |
+| Memory | Memory | One memory concept with distinct contexts/layers | R007; F11 |
+| Federation | Federation | Interaction across independent authority domains | R003/R004; F12 |
+| Engine Boundaries | Engine Boundaries | Separation of authority, translation and capability at engine integration | R004; F06 |
+| Fugue | Fugue | Methodology for programme evolution and its records | R001/R008; F14 |
+| Runtime Governance | Runtime Governance | Governs actions in execution context | R008 |
+| Architectural Governance | Architectural Governance | Governs structure and responsibilities | R008 |
+| Programme Governance | Programme Governance | Governs change, evidence and decisions | R008 |
+| Host | Host | Owns authority throughout delegated capability work | R004; F06 |
+| Boundary | Boundary | Owns translation and crossing validation, not governance | R004; F06 |
+| Engine | Engine | Owns capability, not authority | R004; F06 |
+| RegistryHub | RegistryHub | Implementation/consultation mechanism, not the Registry concept | R005; F17 |
+| Registry Identity | Registry Identity | Stable reference without an authority grant | R005; F10 |
+| Discovery | Discovery | Contributes candidate visibility | R005; F07/F09 |
+| Candidate Sets | Candidate Sets | Candidate inputs consumed by Selection | F08 |
+| Selection | Selection | Chooses among candidates under the relevant policy | R005; F07/F08 |
+| Resolution | Resolution | Makes a reference usable under governing authority/regime, or fails explicitly | R005; F09 |
+| Admission | Admission | Participation permission distinguished from resolution | R005; F08 |
+| Freeze | Freeze | Records the selected choice in this family's execution context | R006; F07 |
+| Replay | Replay | Scope label, not a synonym for execution or recovery | R006 |
+| Selection-Equivalence Replay | Selection-Equivalence Replay | Re-derives from recorded inputs and compares with the frozen outcome | R006; F07/F08 |
+| Recorded-Artefact Replay | Recorded-Artefact Replay | Validates recorded exchanges without re-delegation | R006; F06 |
+| Restart | Restart | Continuation from known state; not automatically reselection | R006; operational support unverified |
+| Execution Memory | Execution Memory | Execution-private working state | R007; F11 |
+| Provider Memory | Provider Memory | Context-free, sanctioned cross-execution sharing surface | R007; F11 |
+| Memory Boundary | Memory Boundary | Mediates promotion/restoration, attribution and identity carriage | R007; F11 |
+| Authority Domains | Authority Domains | Independently authoritative domains whose crossing defines federation | R003/R004; F12 |
+| Programme Records | Programme Records | Recorded programme evolution, distinct from staging state | R008; F14 |
+| Working State | Working State | Current working/staging role, not automatically a programme record | F14/F15 |
+| Personas | Personas | One expression of differing reasoning perspectives | R001/R009 |
+| Scena | Scena | Named declaration/execution concept introduced after the foundation | R002; F01/F03 |
+| EffectiveIR | EffectiveIR | Execution-preparation representation, not the platform itself | R002; F01/F03 |
+| Envelopes | Envelopes | Carry the engine boundary exchange | F06 |
+| Participants | Participants | People, systems, tools, services and knowledge-source contributors | R001/R009 |
+| Providers | Providers | Capability participants in the illustrative selection account | R005/R007 |
 
 ## 4. Edge catalogue
 
@@ -175,53 +175,53 @@ implementation-confidence score; original answer confidence remains Unknown.
 
 | Edge | Source | Class | Target | Scoped relationship explanation | Support / basis |
 |---|---|---|---|---|---|
-| E01 | C02 | Explains | C01 | Intrinsic governance explains the platform's organising premise | H; R001/R002 |
-| E02 | C03 | Explains | C01 | Chord explains how collaboration is described | H; R003 |
-| E03 | C04 | Explains | C01 | Runtime explains execution, not the whole platform | H; R003 |
-| E04 | C05 | Explains | C01 | Cognition explains reasoning-oriented capability | H; R003 |
-| E05 | C06 | Explains | C01 | Registry explains understandable participation | H; R005 |
-| E06 | C07 | Explains | C01 | Memory explains scoped working state and continuity | H; R007 |
-| E07 | C08 | Explains | C01 | Federation explains interaction across authority domains | H; R003/R004 |
-| E08 | C09 | Explains | C01 | Engine Boundaries explain separation of responsibilities | H; R004 |
-| E09 | C10 | Explains | C01 | Fugue explains programme evolution, not runtime authority | H; R001/R008 |
-| E10 | C02 | Contains | C11 | The governance family includes the action-governance scope | H; R008 |
-| E11 | C02 | Contains | C12 | The governance family includes the structure-governance scope | H; R008 |
-| E12 | C02 | Contains | C13 | The governance family includes the evolution-governance scope | H; R008 |
-| E13 | C11 | Governs | C04 | Constrains permitted actions in runtime execution context | H; R008 |
-| E14 | C12 | Governs | C09 | Constrains the design of responsibility separation, not a specific invocation | H; R008/F06 |
-| E15 | C13 | Governs | C01 | Governs the evolution of the Chorais estate only | H; R008 |
-| E16 | C14 | Governs | C09 | Host decides whether the engine interaction is authorised/admissible | H; R004/F06 |
-| E17 | C15 | Participates In | C09 | Boundary contributes translation and crossing validation, not policy ownership | H; R004 |
-| E18 | C16 | Participates In | C09 | Engine performs the permitted capability work without owning authority | H; R004 |
-| E19 | C14 | Participates In | C09 | Host retains identity, policy and other recorded authorities | H; R004/F06 |
-| E20 | C05 | Participates In | C09 | Cognition is the recorded engine-integration example, not every possible engine | H; R003/F06 |
-| E21 | C38 | Participates In | C09 | Envelopes carry meaning across the integration seam | H; F06 |
-| E22 | C17 | Explains | C06 | A RegistryHub example helps explain Registry without defining the whole concept | M; R005/F17 |
-| E23 | C18 | Explains | C06 | Identity explains stable reference, not trust or authority | H; R005/F10 |
-| E24 | C19 | Explains | C06 | Candidate visibility explains one participation concern; Registry is not Discovery | M; R005/F17 |
-| E25 | C20 | Explains | C19 | Candidate sets make the candidates supplied to later choice intelligible | M; R005/F08 |
-| E26 | C21 | Depends On | C20 | Selection consumes Candidate Sets in the recorded stage model | H; F08 NR-2 |
-| E27 | C22 | Depends On | C21 | Stage-sense Resolution consumes Selection outcomes; not every process-sense use | H; F08 NR-3/F09 |
-| E28 | C23 | Depends On | C22 | Admission follows Resolution in that stage model | H; F08 NR-4 |
-| E29 | C24 | Depends On | C21 | This selection freeze needs the choice it records; not an API-freeze claim | H; R006/F07 |
-| E30 | C26 | Depends On | C24 | Equivalence checking needs the frozen comparison outcome as well as recorded inputs | H; R006/F07 |
-| E31 | C25 | Contains | C26 | Replay's explanatory grouping includes selection-equivalence checking | H; R006 |
-| E32 | C25 | Contains | C27 | The grouping also includes recorded-artefact validation, a distinct scope | H; R006 |
-| E33 | C28 | Explains | C04 | Restart explains operational continuation, not a replay subtype or recovery guarantee | H; R006 |
-| E34 | C07 | Contains | C29 | One memory concept includes the execution-private layer | H; R007/F11 |
-| E35 | C07 | Contains | C30 | It also includes the context-free sharing layer | H; R007/F11 |
-| E36 | C31 | Participates In | C07 | The first-class boundary mediates movement; neither layer owns it | H; R007/F11 |
-| E37 | C29 | Explains | C31 | The execution-private context explains one side of mediated movement | M; R007 |
-| E38 | C30 | Explains | C31 | The cross-execution context explains the other side | M; R007 |
-| E39 | C08 | Depends On | C32 | Federation requires a crossing between independent authority domains, not their existence alone | H; R003/F12 |
-| E40 | C10 | Participates In | C13 | Fugue supplies methodology for evolution without becoming decision authority | H; R008/F14 |
-| E41 | C33 | Explains | C10 | Programme records explain the preservation of programme reasoning/history | M; R001/F14 |
-| E42 | C34 | Explains | C10 | Working-state roles explain current reconstruction/staging, not automatic promotion | M; F14/F15 |
-| E43 | C35 | Participates In | C05 | Personas express differing perspectives in the cognition account | H; R001 |
-| E44 | C36 | Explains | C03 | Scena declarations provide a later language example, not a first-contact prerequisite | M; R002/F03 |
-| E45 | C37 | Explains | C04 | EffectiveIR illustrates preparation for execution, not all runtime responsibilities | M; F01/F03 |
-| E46 | C39 | Participates In | C01 | Diverse contributors participate under the relevant constraints, not equal authority | H; R001/R009 |
-| E47 | C40 | Participates In | C01 | Providers contribute capability in the illustrative account; availability is not permission | H; R005/R007 |
+| E01 | Governance | Explains | Chorais | Intrinsic governance explains the platform's organising premise | H; R001/R002 |
+| E02 | Chord | Explains | Chorais | Chord explains how collaboration is described | H; R003 |
+| E03 | Runtime | Explains | Chorais | Runtime explains execution, not the whole platform | H; R003 |
+| E04 | Cognition | Explains | Chorais | Cognition explains reasoning-oriented capability | H; R003 |
+| E05 | Registry | Explains | Chorais | Registry explains understandable participation | H; R005 |
+| E06 | Memory | Explains | Chorais | Memory explains scoped working state and continuity | H; R007 |
+| E07 | Federation | Explains | Chorais | Federation explains interaction across authority domains | H; R003/R004 |
+| E08 | Engine Boundaries | Explains | Chorais | Engine Boundaries explain separation of responsibilities | H; R004 |
+| E09 | Fugue | Explains | Chorais | Fugue explains programme evolution, not runtime authority | H; R001/R008 |
+| E10 | Governance | Contains | Runtime Governance | The governance family includes the action-governance scope | H; R008 |
+| E11 | Governance | Contains | Architectural Governance | The governance family includes the structure-governance scope | H; R008 |
+| E12 | Governance | Contains | Programme Governance | The governance family includes the evolution-governance scope | H; R008 |
+| E13 | Runtime Governance | Governs | Runtime | Constrains permitted actions in runtime execution context | H; R008 |
+| E14 | Architectural Governance | Governs | Engine Boundaries | Constrains the design of responsibility separation, not a specific invocation | H; R008/F06 |
+| E15 | Programme Governance | Governs | Chorais | Governs the evolution of the Chorais estate only | H; R008 |
+| E16 | Host | Governs | Engine Boundaries | Host decides whether the engine interaction is authorised/admissible | H; R004/F06 |
+| E17 | Boundary | Participates In | Engine Boundaries | Boundary contributes translation and crossing validation, not policy ownership | H; R004 |
+| E18 | Engine | Participates In | Engine Boundaries | Engine performs the permitted capability work without owning authority | H; R004 |
+| E19 | Host | Participates In | Engine Boundaries | Host retains identity, policy and other recorded authorities | H; R004/F06 |
+| E20 | Cognition | Participates In | Engine Boundaries | Cognition is the recorded engine-integration example, not every possible engine | H; R003/F06 |
+| E21 | Envelopes | Participates In | Engine Boundaries | Envelopes carry meaning across the integration seam | H; F06 |
+| E22 | RegistryHub | Explains | Registry | A RegistryHub example helps explain Registry without defining the whole concept | M; R005/F17 |
+| E23 | Registry Identity | Explains | Registry | Identity explains stable reference, not trust or authority | H; R005/F10 |
+| E24 | Discovery | Explains | Registry | Candidate visibility explains one participation concern; Registry is not Discovery | M; R005/F17 |
+| E25 | Candidate Sets | Explains | Discovery | Candidate sets make the candidates supplied to later choice intelligible | M; R005/F08 |
+| E26 | Selection | Depends On | Candidate Sets | Selection consumes Candidate Sets in the recorded stage model | H; F08 NR-2 |
+| E27 | Resolution | Depends On | Selection | Stage-sense Resolution consumes Selection outcomes; not every process-sense use | H; F08 NR-3/F09 |
+| E28 | Admission | Depends On | Resolution | Admission follows Resolution in that stage model | H; F08 NR-4 |
+| E29 | Freeze | Depends On | Selection | This selection freeze needs the choice it records; not an API-freeze claim | H; R006/F07 |
+| E30 | Selection-Equivalence Replay | Depends On | Freeze | Equivalence checking needs the frozen comparison outcome as well as recorded inputs | H; R006/F07 |
+| E31 | Replay | Contains | Selection-Equivalence Replay | Replay's explanatory grouping includes selection-equivalence checking | H; R006 |
+| E32 | Replay | Contains | Recorded-Artefact Replay | The grouping also includes recorded-artefact validation, a distinct scope | H; R006 |
+| E33 | Restart | Explains | Runtime | Restart explains operational continuation, not a replay subtype or recovery guarantee | H; R006 |
+| E34 | Memory | Contains | Execution Memory | One memory concept includes the execution-private layer | H; R007/F11 |
+| E35 | Memory | Contains | Provider Memory | It also includes the context-free sharing layer | H; R007/F11 |
+| E36 | Memory Boundary | Participates In | Memory | The first-class boundary mediates movement; neither layer owns it | H; R007/F11 |
+| E37 | Execution Memory | Explains | Memory Boundary | The execution-private context explains one side of mediated movement | M; R007 |
+| E38 | Provider Memory | Explains | Memory Boundary | The cross-execution context explains the other side | M; R007 |
+| E39 | Federation | Depends On | Authority Domains | Federation requires a crossing between independent authority domains, not their existence alone | H; R003/F12 |
+| E40 | Fugue | Participates In | Programme Governance | Fugue supplies methodology for evolution without becoming decision authority | H; R008/F14 |
+| E41 | Programme Records | Explains | Fugue | Programme records explain the preservation of programme reasoning/history | M; R001/F14 |
+| E42 | Working State | Explains | Fugue | Working-state roles explain current reconstruction/staging, not automatic promotion | M; F14/F15 |
+| E43 | Personas | Participates In | Cognition | Personas express differing perspectives in the cognition account | H; R001 |
+| E44 | Scena | Explains | Chord | Scena declarations provide a later language example, not a first-contact prerequisite | M; R002/F03 |
+| E45 | EffectiveIR | Explains | Runtime | EffectiveIR illustrates preparation for execution, not all runtime responsibilities | M; F01/F03 |
+| E46 | Participants | Participates In | Chorais | Diverse contributors participate under the relevant constraints, not equal authority | H; R001/R009 |
+| E47 | Providers | Participates In | Chorais | Providers contribute capability in the illustrative account; availability is not permission | H; R005/R007 |
 
 ## 5. Relationship explanations and anti-collapses
 

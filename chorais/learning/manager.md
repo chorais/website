@@ -30,10 +30,10 @@ operator competence or authorisation. Arrows below indicate **reading order only
 
 - **Entry Point:** Learning Paths / Manager: "How are work, decisions and
   change governed?"
-- **Primary Route:** Common foundation and scope distinctions -> C13/C10 ->
-  C33/C34 -> distinguish recommendation, acceptance and runtime permission.
+- **Primary Route:** Common foundation and scope distinctions -> Programme Governance/Fugue ->
+  Programme Records/Working State -> distinguish recommendation, acceptance and runtime permission.
 - **Optional Route:** The shared provider example's separate decisions;
-  short C09 ownership or C18 permission contrasts if relevant.
+  short Engine Boundaries ownership or Registry Identity permission contrasts if relevant.
 - **Advanced Route:** Runtime and Registry internals only when needed;
   no compiler or full participation-stage course precedes Programme.
 - **Reference Route:** LX-01 programme entries, LX-02 AC-09/10/45-49;
@@ -49,12 +49,12 @@ records/state. This is not the Executive path with a different label.
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C13 Programme Governance](../concepts/programme-governance.md)
-- [C10 Fugue](../concepts/fugue.md)
-- [C33 Programme Records](../concepts/programme-records.md)
-- [C34 Working State](../concepts/working-state.md)
-- [C09 Engine Boundaries](../concepts/engine-boundaries.md)
-- [C18 Registry Identity](../concepts/registry-identity.md)
+- [Programme Governance](../concepts/programme-governance.md)
+- [Fugue](../concepts/fugue.md)
+- [Programme Records](../concepts/programme-records.md)
+- [Working State](../concepts/working-state.md)
+- [Engine Boundaries](../concepts/engine-boundaries.md)
+- [Registry Identity](../concepts/registry-identity.md)
 
 ## Route Context
 

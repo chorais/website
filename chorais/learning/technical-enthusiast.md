@@ -29,9 +29,9 @@ Completion is an intended conceptual stopping point, not demonstrated learning,
 operator competence or authorisation. Arrows below indicate **reading order only**.
 
 - **Entry Point:** Home or Foundations / Organised Intelligence.
-- **Primary Route:** Common foundation -> C05 with the shared contribution
-  example -> C06 -> C32/C08, with authority-domain context inline.
-- **Optional Route:** C35 viewpoints, C07's continuity questions, or C10 and
+- **Primary Route:** Common foundation -> Cognition with the shared contribution
+  example -> Registry -> Authority Domains/Federation, with authority-domain context inline.
+- **Optional Route:** Personas viewpoints, Memory's continuity questions, or Fugue and
   interview-sourced history where curiosity leads; these are not new priority
   assignments to terms whose LX-04 cells are U.
 - **Advanced Route:** Scope-qualified architectural material and technical
@@ -51,13 +51,13 @@ turning the site into a capability showcase.
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C05 Cognition](../concepts/cognition.md)
-- [C06 Registry](../concepts/registry.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
-- [C08 Federation](../concepts/federation.md)
-- [C35 Personas](../concepts/personas.md)
-- [C07 Memory](../concepts/memory.md)
-- [C10 Fugue](../concepts/fugue.md)
+- [Cognition](../concepts/cognition.md)
+- [Registry](../concepts/registry.md)
+- [Authority Domains](../concepts/authority-domains.md)
+- [Federation](../concepts/federation.md)
+- [Personas](../concepts/personas.md)
+- [Memory](../concepts/memory.md)
+- [Fugue](../concepts/fugue.md)
 
 ## Route Context
 

@@ -1,5 +1,5 @@
 ---
-title: "C19 Discovery"
+title: "Discovery"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C19 Discovery
+# Discovery
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Discovery contributes visibility of candidates.
 
 ## Related Concepts
 
-- [C20 Candidate Sets](candidate-sets.md)
-- [C06 Registry](registry.md)
+- [Candidate Sets](candidate-sets.md)
+- [Registry](registry.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E25](../relationships/index.md#e25) | [C20 Candidate Sets](candidate-sets.md) | Explains | [C19 Discovery](discovery.md) | Candidate sets make the candidates supplied to later choice intelligible | M; R005/F08 |
-| [E24](../relationships/index.md#e24) | [C19 Discovery](discovery.md) | Explains | [C06 Registry](registry.md) | Candidate visibility explains one participation concern; Registry is not Discovery | M; R005/F17 |
+| [E25](../relationships/index.md#e25) | [Candidate Sets](candidate-sets.md) | Explains | [Discovery](discovery.md) | Candidate sets make the candidates supplied to later choice intelligible | M; R005/F08 |
+| [E24](../relationships/index.md#e24) | [Discovery](discovery.md) | Explains | [Registry](registry.md) | Candidate visibility explains one participation concern; Registry is not Discovery | M; R005/F17 |
 
 ## Key Distinctions
 
@@ -60,19 +60,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C06 Registry](registry.md)
+- [Registry](registry.md)
 
-Locate visibility within the participation concern: LX-01 C19; LX-03 E24
+Locate visibility within the participation concern: LX-01 Discovery; LX-03 E24
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C19](../reference/concept-graph.md#3-concept-catalogue), E24/E25; [BR-02](../reference/boundary-register.md#br-02-discovery--selection); [Registry-family audience projection](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F07/F09.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E24/E25; [BR-02](../reference/boundary-register.md#br-02-discovery--selection); [Registry-family audience projection](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F07/F09.
 
 ## Current Status
 

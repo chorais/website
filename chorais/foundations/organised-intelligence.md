@@ -49,9 +49,9 @@ does not redefine protected concepts such as Understanding or Confidence.
 
 ## Concept Lookup
 
-- [C05 Cognition](../concepts/cognition.md)
-- [C35 Personas](../concepts/personas.md)
-- [C39 Participants](../concepts/participants.md)
+- [Cognition](../concepts/cognition.md)
+- [Personas](../concepts/personas.md)
+- [Participants](../concepts/participants.md)
 
 ## Sources And Review Context
 

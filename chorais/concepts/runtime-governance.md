@@ -1,5 +1,5 @@
 ---
-title: "C11 Runtime Governance"
+title: "Runtime Governance"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C11 Runtime Governance
+# Runtime Governance
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Runtime Governance governs permitted actions in an execution context.
 
 ## Related Concepts
 
-- [C02 Governance](governance.md)
-- [C04 Runtime](runtime.md)
+- [Governance](governance.md)
+- [Runtime](runtime.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E10](../relationships/index.md#e10) | [C02 Governance](governance.md) | Contains | [C11 Runtime Governance](runtime-governance.md) | The governance family includes the action-governance scope | H; R008 |
-| [E13](../relationships/index.md#e13) | [C11 Runtime Governance](runtime-governance.md) | Governs | [C04 Runtime](runtime.md) | Constrains permitted actions in runtime execution context | H; R008 |
+| [E10](../relationships/index.md#e10) | [Governance](governance.md) | Contains | [Runtime Governance](runtime-governance.md) | The governance family includes the action-governance scope | H; R008 |
+| [E13](../relationships/index.md#e13) | [Runtime Governance](runtime-governance.md) | Governs | [Runtime](runtime.md) | Constrains permitted actions in runtime execution context | H; R008 |
 
 ## Key Distinctions
 
@@ -59,19 +59,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C02 Governance](governance.md)
+- [Governance](governance.md)
 
-Identify which governance scope is being introduced: LX-01 C11; LX-04 awareness placement
+Identify which governance scope is being introduced: LX-01 Runtime Governance; LX-04 awareness placement
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 4](../foundations/handbook.md#4-governance-first); [Graph C11](../reference/concept-graph.md#3-concept-catalogue), E10/E13; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [invariant 3](../learning/audience-matrix.md#3-invariants); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[4](../reference/entry-framework.md#level-4---boundaries). Basis: R008.
+[Narrative 4](../foundations/handbook.md#4-governance-first); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E10/E13; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [invariant 3](../learning/audience-matrix.md#3-invariants); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[4](../reference/entry-framework.md#level-4---boundaries). Basis: R008.
 
 ## Current Status
 

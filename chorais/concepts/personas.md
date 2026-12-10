@@ -1,5 +1,5 @@
 ---
-title: "C35 Personas"
+title: "Personas"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C35 Personas
+# Personas
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ Personas express differing reasoning perspectives, priorities, concerns and inte
 
 ## Related Concepts
 
-- [C05 Cognition](cognition.md)
+- [Cognition](cognition.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E43](../relationships/index.md#e43) | [C35 Personas](personas.md) | Participates In | [C05 Cognition](cognition.md) | Personas express differing perspectives in the cognition account | H; R001 |
+| [E43](../relationships/index.md#e43) | [Personas](personas.md) | Participates In | [Cognition](cognition.md) | Personas express differing perspectives in the cognition account | H; R001 |
 
 ## Key Distinctions
 
@@ -56,19 +56,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C05 Cognition](cognition.md)
+- [Cognition](cognition.md)
 
 Place differing perspectives in the cognition account: LX-03 E43; LX-04 AI first/EU intermediate
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 3](../foundations/handbook.md#3-organised-intelligence), [5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Graph C35](../reference/concept-graph.md#3-concept-catalogue), E43; [End User/AI Engineer routes](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R001/R009; no dedicated BR entry.
+[Narrative 3](../foundations/handbook.md#3-organised-intelligence), [5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E43; [End User/AI Engineer routes](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R001/R009; no dedicated BR entry.
 
 ## Current Status
 

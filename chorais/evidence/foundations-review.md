@@ -109,7 +109,7 @@ provided by this review.
 **Category:** Concept graph presentation; authority/governance scope  
 **Severity:** Minor
 
-**Description:** C09, Engine Boundaries, denotes responsibility separation in
+**Description:** Engine Boundaries, Engine Boundaries, denotes responsibility separation in
 the concept catalogue, but is the target of both design governance and
 per-interaction admission governance. The edge explanations distinguish
 these uses correctly. The visual projection retains only the word "Governs",
@@ -123,7 +123,7 @@ The existing caption substantially mitigates it.
 **Evidence:**
 
 - [B, concept catalogue](../reference/concept-graph.md#3-concept-catalogue),
-  line 110, describes C09 as separation of authority, translation and capability.
+  line 110, describes Engine Boundaries as separation of authority, translation and capability.
 - [B, edge catalogue](../reference/concept-graph.md#4-edge-catalogue),
   line 165, scopes E14 to design; line 167 scopes E16 to admission to an interaction.
 - [B, governance diagram](../reference/concept-graph.md#governance-and-engine-responsibilities),
@@ -158,7 +158,7 @@ this finding is not a storage-model defect.
   line 193, introduces "context-free"; line 207 describes interpretation in
   the new context.
 - [B, concept catalogue](../reference/concept-graph.md#3-concept-catalogue)
-  repeats the property for C30 without expanding it.
+  repeats the property for Provider Memory without expanding it.
 - [D, BR-09](../reference/boundary-register.md#br-09-execution-memory--provider-memory),
   line 205, cautions against execution-aware providers, again without a
   first-reader explanation.
@@ -172,10 +172,10 @@ clarity recommendation, not a publication-required amendment.
 
 | Area | Conclusion and evidence |
 |---|---|
-| A. Semantic consistency | A sections 1, 5 and 10; B C01-C10; and C invariants preserve platform-first identity and the same component roles. FND-01 is the narrow wording exception. |
+| A. Semantic consistency | A sections 1, 5 and 10; B Chorais-Fugue; and C invariants preserve platform-first identity and the same component roles. FND-01 is the narrow wording exception. |
 | B. Authority/responsibility | A section 5, B E16-E20 and D BR-05/06 consistently reserve authority to Host. Boundary validation is not policy ownership; capability work does not transfer authority. FND-02 concerns presentation only. |
 | C. Registry family | A section 6, B E22-E32 and D BR-01/04/07/08 preserve Registry/RegistryHub, discovery/choice/usability, stage/process scope, replay variants and Restart distinctions. No contradictory stage ordering was found. |
-| D. Memory model | A section 7, B C29-C31/E34-E38 and D BR-09/10 preserve private state, context-free sharing, attribution and mediation without storage reduction. FND-03 concerns explanation depth. |
+| D. Memory model | A section 7, B Execution Memory-Memory Boundary/E34-E38 and D BR-09/10 preserve private state, context-free sharing, attribution and mediation without storage reduction. FND-03 concerns explanation depth. |
 | E. Governance scopes | A section 4, B E10-E16, C invariant 3 and D BR-12 distinguish actions, structure and evolution. No explicit automatic cross-scope grant was found. |
 | F. Audience translation | All eight routes preserve the shared scenario and meanings. Outcomes are intended, not observed. Route-specific observations appear below. |
 | G. Concept graph | Counts, endpoints and diagram correspondence independently confirmed; no zero-degree orphan. No definitively incorrect class was established under B's own definitions. FND-02 and the scope limits below remain. |
@@ -225,8 +225,8 @@ In does not grant authority. The six Depends On edges retain their stated
 selection-stage, comparison or authority-crossing conditions. No universal
 resolution pipeline or topology-based federation dependency is asserted.
 
-C09's design/interaction uses merit FND-02. C01 remains platform-first even
-when E15 discusses its evolution; C25 is explicitly a replay-scope grouping,
+Engine Boundaries's design/interaction uses merit FND-02. Chorais remains platform-first even
+when E15 discusses its evolution; Replay is explicitly a replay-scope grouping,
 not a single mechanism. The remaining graph is bounded, not proven complete
 for every future documentation purpose. No density target or new edge is
 imposed by this review.

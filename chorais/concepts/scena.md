@@ -1,5 +1,5 @@
 ---
-title: "C36 Scena"
+title: "Scena"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C36 Scena
+# Scena
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -30,13 +30,13 @@ Scena is a named declaration/execution concept used in the later explanation of 
 
 **Purpose:** Provide a language-level example after the platform foundation.
 
-**Scope:** The declaration role recorded by C36/E44; syntax and lifecycle mechanics are not explained in these five drafts.
+**Scope:** The declaration role recorded by Scena/E44; syntax and lifecycle mechanics are not explained in these five drafts.
 
 **What It Is Not:** Not Chorais as a whole or a first-contact prerequisite.
 
 ## Related Concepts
 
-- [C03 Chord](chord.md)
+- [Chord](chord.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E44](../relationships/index.md#e44) | [C36 Scena](scena.md) | Explains | [C03 Chord](chord.md) | Scena declarations provide a later language example, not a first-contact prerequisite | M; R002/F03 |
+| [E44](../relationships/index.md#e44) | [Scena](scena.md) | Explains | [Chord](chord.md) | Scena declarations provide a later language example, not a first-contact prerequisite | M; R002/F03 |
 
 ## Key Distinctions
 
@@ -56,19 +56,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C03 Chord](chord.md)
+- [Chord](chord.md)
 
-Later language example, not a platform prerequisite: LX-03 E44; LX-04 C36; TG-01
+Later language example, not a platform prerequisite: LX-03 E44; LX-04 Scena; TG-01
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Graph C36](../reference/concept-graph.md#3-concept-catalogue), E44; [Level 2](../reference/entry-framework.md#level-2---execution); [developer route as family context](../learning/audience-matrix.md#1-translation-matrix). Basis: R002/F01/F03 via [source register](../evidence/sources.md#source-75). No standalone Narrative explanation or BR entry.
+[Concept graph](../reference/concept-graph.md#3-concept-catalogue), E44; [Level 2](../reference/entry-framework.md#level-2---execution); [developer route as family context](../learning/audience-matrix.md#1-translation-matrix). Basis: R002/F01/F03 via [source register](../evidence/sources.md#source-75). No standalone Narrative explanation or BR entry.
 
 ## Current Status
 

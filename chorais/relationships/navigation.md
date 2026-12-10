@@ -35,8 +35,8 @@ add an inverse edge.
    [findings](../evidence/findings.md) and [reservations](../evidence/reservations.md).
 5. Return through the concept, its suggested reading paths, or Browser Back.
 
-The graph is not a containment tree or universal execution sequence. C01, C32
-and C27 have incoming edges without outgoing edges in this bounded catalogue;
+The graph is not a containment tree or universal execution sequence. Chorais, Authority Domains
+and Recorded-Artefact Replay have incoming edges without outgoing edges in this bounded catalogue;
 no missing edge is invented to make navigation work.
 
 ## Sources And Review Context

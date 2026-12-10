@@ -1,5 +1,5 @@
 ---
-title: "C29 Execution Memory"
+title: "Execution Memory"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C29 Execution Memory
+# Execution Memory
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Execution Memory is private working state belonging to an execution scope.
 
 ## Related Concepts
 
-- [C31 Memory Boundary](memory-boundary.md)
-- [C07 Memory](memory.md)
+- [Memory Boundary](memory-boundary.md)
+- [Memory](memory.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E37](../relationships/index.md#e37) | [C29 Execution Memory](execution-memory.md) | Explains | [C31 Memory Boundary](memory-boundary.md) | The execution-private context explains one side of mediated movement | M; R007 |
-| [E34](../relationships/index.md#e34) | [C07 Memory](memory.md) | Contains | [C29 Execution Memory](execution-memory.md) | One memory concept includes the execution-private layer | H; R007/F11 |
+| [E37](../relationships/index.md#e37) | [Execution Memory](execution-memory.md) | Explains | [Memory Boundary](memory-boundary.md) | The execution-private context explains one side of mediated movement | M; R007 |
+| [E34](../relationships/index.md#e34) | [Memory](memory.md) | Contains | [Execution Memory](execution-memory.md) | One memory concept includes the execution-private layer | H; R007/F11 |
 
 ## Key Distinctions
 
@@ -59,19 +59,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C07 Memory](memory.md)
+- [Memory](memory.md)
 
-Place the private context within the single memory account: LX-03 E34/E37; LX-01 C29
+Place the private context within the single memory account: LX-03 E34/E37; LX-01 Execution Memory
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Graph C29](../reference/concept-graph.md#3-concept-catalogue), E34/E37; [BR-09](../reference/boundary-register.md#br-09-execution-memory--provider-memory); [memory invariant](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R007](../evidence/sources.md#source-83), F11.
+[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E34/E37; [BR-09](../reference/boundary-register.md#br-09-execution-memory--provider-memory); [memory invariant](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R007](../evidence/sources.md#source-83), F11.
 
 ## Current Status
 

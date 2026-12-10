@@ -1,5 +1,5 @@
 ---
-title: "C26 Selection-Equivalence Replay"
+title: "Selection-Equivalence Replay"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C26 Selection-Equivalence Replay
+# Selection-Equivalence Replay
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Selection-Equivalence Replay re-derives a choice from recorded inputs and compar
 
 ## Related Concepts
 
-- [C25 Replay](replay.md)
-- [C24 Freeze](freeze.md)
+- [Replay](replay.md)
+- [Freeze](freeze.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E31](../relationships/index.md#e31) | [C25 Replay](replay.md) | Contains | [C26 Selection-Equivalence Replay](selection-equivalence-replay.md) | Replay's explanatory grouping includes selection-equivalence checking | H; R006 |
-| [E30](../relationships/index.md#e30) | [C26 Selection-Equivalence Replay](selection-equivalence-replay.md) | Depends On | [C24 Freeze](freeze.md) | Equivalence checking needs the frozen comparison outcome as well as recorded inputs | H; R006/F07 |
+| [E31](../relationships/index.md#e31) | [Replay](replay.md) | Contains | [Selection-Equivalence Replay](selection-equivalence-replay.md) | Replay's explanatory grouping includes selection-equivalence checking | H; R006 |
+| [E30](../relationships/index.md#e30) | [Selection-Equivalence Replay](selection-equivalence-replay.md) | Depends On | [Freeze](freeze.md) | Equivalence checking needs the frozen comparison outcome as well as recorded inputs | H; R006/F07 |
 
 ## Key Distinctions
 
@@ -59,20 +59,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C25 Replay](replay.md)
-- [C24 Freeze](freeze.md)
+- [Replay](replay.md)
+- [Freeze](freeze.md)
 
-C25 identifies the replay scope; C24 supplies the frozen comparison outcome, alongside recorded inputs: LX-03 E30/E31
+Replay identifies the replay scope; Freeze supplies the frozen comparison outcome, alongside recorded inputs: LX-03 E30/E31
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C26](../reference/concept-graph.md#3-concept-catalogue), E30/E31; [BR-07](../reference/boundary-register.md#br-07-freeze--replay), [BR-08](../reference/boundary-register.md#br-08-replay--restart); [invariant 6](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R006](../evidence/sources.md#source-82), F07/F08.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E30/E31; [BR-07](../reference/boundary-register.md#br-07-freeze--replay), [BR-08](../reference/boundary-register.md#br-08-replay--restart); [invariant 6](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R006](../evidence/sources.md#source-82), F07/F08.
 
 ## Current Status
 

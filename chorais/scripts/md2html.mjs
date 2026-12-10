@@ -60,9 +60,13 @@ const stripBoilerplate = lines => {
   return out;
 };
 
-const rewriteTarget = target => target.endsWith('.md')
-  ? target.replace(/\.md$/, '.html')
-  : target;
+const rewriteTarget = target => {
+  const hash = target.indexOf('#');
+  const file = hash === -1 ? target : target.slice(0, hash);
+  if (!file.endsWith('.md')) return target;
+  const rewritten = file.replace(/\.md$/, '.html');
+  return hash === -1 ? rewritten : rewritten + target.slice(hash);
+};
 
 // Links that escape the website root target the chorais repository checkout
 // (the estate's documented "original source links require the repository").
@@ -104,16 +108,47 @@ const ACCENTS = {'Learning': 'amber', 'Reference': 'blue', 'Foundations': 'viole
 const ORDER_SECTIONS = ['foundations', 'learning', 'reference'];
 
 // Presentational markdown subset matching what the estate actually uses:
-// headings, paragraphs, flat lists, pipe tables, blockquotes, rules.
+// headings, fenced code blocks, paragraphs, flat lists, pipe tables, blockquotes, rules.
+// GitHub-style heading slugs so `file.md#fragment` links land after .html rewrite:
+// lowercase, strip non-word chars (JS \w is ASCII), spaces become single hyphens,
+// repeats deduped with -1/-2 suffixes exactly as GitHub renders them.
+const slugify = text => text
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/`([^`]*)`/g, '$1')
+  .replace(/\*\*([^*]*)\*\*/g, '$1')
+  .replace(/\*([^*]*)\*/g, '$1')
+  .trim().toLowerCase()
+  .replace(/[^\w\- ]/g, '')
+  .replace(/ /g, '-');
+
 const render = (lines, seen, pageDir) => {
+  const slugs = seen.slugs ?? (seen.slugs = new Map());
   const out = [];
   let i = 0;
   const cells = line => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
   while (i < lines.length) {
     const line = lines[i];
-    const heading = line.match(/^(#{1,6})\s+(.*)$/);
-    if (heading) {
-      out.push(`<h${heading[1].length}>${inline(heading[2], seen, pageDir)}</h${heading[1].length}>`);
+    const fence = line.match(/^\s*```\s*(\S*)\s*$/);
+    if (fence) {
+      const lang = fence[1];
+      const body = [];
+      i++;
+      while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) body.push(lines[i++]);
+      i++; // closing fence
+      const cls = lang ? ` class="language-${lang}"` : '';
+      out.push(`<pre><code${cls}>${escape(body.join('\n'))}</code></pre>`);
+    } else if (/^(#{1,6})\s+(.*)$/.test(line)) {
+      const heading = line.match(/^(#{1,6})\s+(.*)$/);
+      const html = inline(heading[2], seen, pageDir);
+      const slug = slugify(heading[2]);
+      const tag = `h${heading[1].length}`;
+      if (slug) {
+        const count = slugs.get(slug) ?? 0;
+        slugs.set(slug, count + 1);
+        out.push(`<${tag} id="${count ? `${slug}-${count}` : slug}">${html}</${tag}>`);
+      } else {
+        out.push(`<${tag}>${html}</${tag}>`);
+      }
       i++;
     } else if (/^\s*\|.*\|\s*$/.test(line)) {
       const block = [];

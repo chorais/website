@@ -50,7 +50,7 @@ Cognition can explain how the platform realises that purpose.
 
 ## Concept Lookup
 
-- [C01 Chorais](../concepts/chorais.md)
+- [Chorais](../concepts/chorais.md)
 
 ## Sources And Review Context
 

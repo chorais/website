@@ -1,5 +1,5 @@
 ---
-title: "C38 Envelopes"
+title: "Envelopes"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C38 Envelopes
+# Envelopes
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -30,13 +30,13 @@ Envelopes carry meaning across the engine integration exchange.
 
 **Purpose:** Name the exchange-carriage role in the boundary model.
 
-**Scope:** C38/E21's engine-seam account; payload fields and protocol mechanics are not specified here.
+**Scope:** Envelopes/E21's engine-seam account; payload fields and protocol mechanics are not specified here.
 
 **What It Is Not:** Not the Host's authority decision or an invented exchange schema.
 
 ## Related Concepts
 
-- [C09 Engine Boundaries](engine-boundaries.md)
+- [Engine Boundaries](engine-boundaries.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E21](../relationships/index.md#e21) | [C38 Envelopes](envelopes.md) | Participates In | [C09 Engine Boundaries](engine-boundaries.md) | Envelopes carry meaning across the integration seam | H; F06 |
+| [E21](../relationships/index.md#e21) | [Envelopes](envelopes.md) | Participates In | [Engine Boundaries](engine-boundaries.md) | Envelopes carry meaning across the integration seam | H; F06 |
 
 ## Key Distinctions
 
@@ -56,19 +56,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C09 Engine Boundaries](engine-boundaries.md)
+- [Engine Boundaries](engine-boundaries.md)
 
-Exchange carriage makes sense within the integration seam: LX-03 E21; LX-04 C38; TG-03
+Exchange carriage makes sense within the integration seam: LX-03 E21; LX-04 Envelopes; TG-03
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Graph C38](../reference/concept-graph.md#3-concept-catalogue), E21; [BR-06 as responsibility context](../reference/boundary-register.md#br-06-boundary-translation--governance); [Level 4](../reference/entry-framework.md#level-4---boundaries); [boundary-family audience projection](../learning/audience-matrix.md#1-translation-matrix). Basis: F06 via [source register](../evidence/sources.md#source-75). No Narrative term definition or dedicated BR entry.
+[Concept graph](../reference/concept-graph.md#3-concept-catalogue), E21; [BR-06 as responsibility context](../reference/boundary-register.md#br-06-boundary-translation--governance); [Level 4](../reference/entry-framework.md#level-4---boundaries); [boundary-family audience projection](../learning/audience-matrix.md#1-translation-matrix). Basis: F06 via [source register](../evidence/sources.md#source-75). No Narrative term definition or dedicated BR entry.
 
 ## Current Status
 

@@ -1,5 +1,5 @@
 ---
-title: "C23 Admission"
+title: "Admission"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C23 Admission
+# Admission
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ Admission concerns participation permission distinguished from Resolution in the
 
 ## Related Concepts
 
-- [C22 Resolution](resolution.md)
+- [Resolution](resolution.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E28](../relationships/index.md#e28) | [C23 Admission](admission.md) | Depends On | [C22 Resolution](resolution.md) | Admission follows Resolution in that stage model | H; F08 NR-4 |
+| [E28](../relationships/index.md#e28) | [Admission](admission.md) | Depends On | [Resolution](resolution.md) | Admission follows Resolution in that stage model | H; F08 NR-4 |
 
 ## Key Distinctions
 
@@ -58,20 +58,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C06 Registry](registry.md)
-- [C02 Governance](governance.md)
+- [Registry](registry.md)
+- [Governance](governance.md)
 
-C06 supplies the participation setting; C02 distinguishes permission from usability: LX-01 C23; AC-22/59
+Registry supplies the participation setting; Governance distinguishes permission from usability: LX-01 Admission; AC-22/59
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C23](../reference/concept-graph.md#3-concept-catalogue), E28; [BR-03](../reference/boundary-register.md#br-03-selection--resolution), [BR-04](../reference/boundary-register.md#br-04-registry-identity--authority); [permission themes, not term-specific guidance](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005; F08 NR-4.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E28; [BR-03](../reference/boundary-register.md#br-03-selection--resolution), [BR-04](../reference/boundary-register.md#br-04-registry-identity--authority); [permission themes, not term-specific guidance](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005; F08 NR-4.
 
 ## Current Status
 

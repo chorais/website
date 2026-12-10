@@ -1,5 +1,5 @@
 ---
-title: "C39 Participants"
+title: "Participants"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C39 Participants
+# Participants
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ Participants are people, systems, tools, services and knowledge-source contribut
 
 ## Related Concepts
 
-- [C01 Chorais](chorais.md)
+- [Chorais](chorais.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E46](../relationships/index.md#e46) | [C39 Participants](participants.md) | Participates In | [C01 Chorais](chorais.md) | Diverse contributors participate under the relevant constraints, not equal authority | H; R001/R009 |
+| [E46](../relationships/index.md#e46) | [Participants](participants.md) | Participates In | [Chorais](chorais.md) | Diverse contributors participate under the relevant constraints, not equal authority | H; R001/R009 |
 
 ## Key Distinctions
 
@@ -56,19 +56,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C01 Chorais](chorais.md)
+- [Chorais](chorais.md)
 
-Explain contributor roles after the participation premise: LX-01 C39; LX-04 L1 premise/L2 roles
+Explain contributor roles after the participation premise: LX-01 Participants; LX-04 L1 premise/L2 roles
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 2-3](../foundations/handbook.md#3-organised-intelligence); [Graph C39](../reference/concept-graph.md#3-concept-catalogue), E46; [End User route/invariant 2](../learning/audience-matrix.md#1-translation-matrix); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[2](../reference/entry-framework.md#level-2---execution). Basis: R001/R009; no dedicated BR entry.
+[Narrative 2-3](../foundations/handbook.md#3-organised-intelligence); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E46; [End User route/invariant 2](../learning/audience-matrix.md#1-translation-matrix); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[2](../reference/entry-framework.md#level-2---execution). Basis: R001/R009; no dedicated BR entry.
 
 ## Current Status
 

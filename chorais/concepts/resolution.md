@@ -1,5 +1,5 @@
 ---
-title: "C22 Resolution"
+title: "Resolution"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C22 Resolution
+# Resolution
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Resolution makes a reference usable under its governing authority or regime, or 
 
 ## Related Concepts
 
-- [C23 Admission](admission.md)
-- [C21 Selection](selection.md)
+- [Admission](admission.md)
+- [Selection](selection.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E28](../relationships/index.md#e28) | [C23 Admission](admission.md) | Depends On | [C22 Resolution](resolution.md) | Admission follows Resolution in that stage model | H; F08 NR-4 |
-| [E27](../relationships/index.md#e27) | [C22 Resolution](resolution.md) | Depends On | [C21 Selection](selection.md) | Stage-sense Resolution consumes Selection outcomes; not every process-sense use | H; F08 NR-3/F09 |
+| [E28](../relationships/index.md#e28) | [Admission](admission.md) | Depends On | [Resolution](resolution.md) | Admission follows Resolution in that stage model | H; F08 NR-4 |
+| [E27](../relationships/index.md#e27) | [Resolution](resolution.md) | Depends On | [Selection](selection.md) | Stage-sense Resolution consumes Selection outcomes; not every process-sense use | H; F08 NR-3/F09 |
 
 ## Key Distinctions
 
@@ -61,20 +61,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C06 Registry](registry.md)
-- [C02 Governance](governance.md)
+- [Registry](registry.md)
+- [Governance](governance.md)
 
-C06 supplies reference usability context; C02 preserves governing regime and explicit failure: LX-01 C22; AC-21/25
+Registry supplies reference usability context; Governance preserves governing regime and explicit failure: LX-01 Resolution; AC-21/25
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C22](../reference/concept-graph.md#3-concept-catalogue), E27/E28; [BR-03](../reference/boundary-register.md#br-03-selection--resolution); [developer/AI Engineer routes](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F09; F08 NR-3.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E27/E28; [BR-03](../reference/boundary-register.md#br-03-selection--resolution); [developer/AI Engineer routes](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F09; F08 NR-3.
 
 ## Current Status
 

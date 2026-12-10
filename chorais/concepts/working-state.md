@@ -1,5 +1,5 @@
 ---
-title: "C34 Working State"
+title: "Working State"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C34 Working State
+# Working State
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ Working State has a current reconstruction or staging role rather than automatic
 
 ## Related Concepts
 
-- [C10 Fugue](fugue.md)
+- [Fugue](fugue.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E42](../relationships/index.md#e42) | [C34 Working State](working-state.md) | Explains | [C10 Fugue](fugue.md) | Working-state roles explain current reconstruction/staging, not automatic promotion | M; F14/F15 |
+| [E42](../relationships/index.md#e42) | [Working State](working-state.md) | Explains | [Fugue](fugue.md) | Working-state roles explain current reconstruction/staging, not automatic promotion | M; F14/F15 |
 
 ## Key Distinctions
 
@@ -56,19 +56,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C10 Fugue](fugue.md)
+- [Fugue](fugue.md)
 
-Methodology context explains current/staging roles without promotion: LX-03 E42; LX-01 C34
+Methodology context explains current/staging roles without promotion: LX-03 E42; LX-01 Working State
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 9](../foundations/handbook.md#9-fugue-and-evolution); [Graph C34](../reference/concept-graph.md#3-concept-catalogue), E42; [manager route](../learning/audience-matrix.md#1-translation-matrix); [Level 5](../reference/entry-framework.md#level-5---programme). Basis: F14/F15; no dedicated BR entry.
+[Narrative 9](../foundations/handbook.md#9-fugue-and-evolution); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E42; [manager route](../learning/audience-matrix.md#1-translation-matrix); [Level 5](../reference/entry-framework.md#level-5---programme). Basis: F14/F15; no dedicated BR entry.
 
 ## Current Status
 

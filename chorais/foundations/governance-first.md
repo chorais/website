@@ -55,10 +55,10 @@ different concerns. A recommendation does not silently perform the adoption.
 
 ## Concept Lookup
 
-- [C02 Governance](../concepts/governance.md)
-- [C11 Runtime Governance](../concepts/runtime-governance.md)
-- [C12 Architectural Governance](../concepts/architectural-governance.md)
-- [C13 Programme Governance](../concepts/programme-governance.md)
+- [Governance](../concepts/governance.md)
+- [Runtime Governance](../concepts/runtime-governance.md)
+- [Architectural Governance](../concepts/architectural-governance.md)
+- [Programme Governance](../concepts/programme-governance.md)
 
 ## Sources And Review Context
 

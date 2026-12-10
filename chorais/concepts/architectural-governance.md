@@ -1,5 +1,5 @@
 ---
-title: "C12 Architectural Governance"
+title: "Architectural Governance"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C12 Architectural Governance
+# Architectural Governance
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Architectural Governance governs structure, responsibilities and allowed interac
 
 ## Related Concepts
 
-- [C09 Engine Boundaries](engine-boundaries.md)
-- [C02 Governance](governance.md)
+- [Engine Boundaries](engine-boundaries.md)
+- [Governance](governance.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E14](../relationships/index.md#e14) | [C12 Architectural Governance](architectural-governance.md) | Governs | [C09 Engine Boundaries](engine-boundaries.md) | Constrains the design of responsibility separation, not a specific invocation | H; R008/F06 |
-| [E11](../relationships/index.md#e11) | [C02 Governance](governance.md) | Contains | [C12 Architectural Governance](architectural-governance.md) | The governance family includes the structure-governance scope | H; R008 |
+| [E14](../relationships/index.md#e14) | [Architectural Governance](architectural-governance.md) | Governs | [Engine Boundaries](engine-boundaries.md) | Constrains the design of responsibility separation, not a specific invocation | H; R008/F06 |
+| [E11](../relationships/index.md#e11) | [Governance](governance.md) | Contains | [Architectural Governance](architectural-governance.md) | The governance family includes the structure-governance scope | H; R008 |
 
 ## Key Distinctions
 
@@ -59,19 +59,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C02 Governance](governance.md)
+- [Governance](governance.md)
 
-Distinguish structural scope from action/evolution scope: LX-01 C12; LX-04 awareness placement
+Distinguish structural scope from action/evolution scope: LX-01 Architectural Governance; LX-04 awareness placement
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 4](../foundations/handbook.md#4-governance-first); [Graph C12](../reference/concept-graph.md#3-concept-catalogue), E11/E14; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [invariant 3](../learning/audience-matrix.md#3-invariants); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[4](../reference/entry-framework.md#level-4---boundaries). Basis: R008; F06.
+[Narrative 4](../foundations/handbook.md#4-governance-first); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E11/E14; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [invariant 3](../learning/audience-matrix.md#3-invariants); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[4](../reference/entry-framework.md#level-4---boundaries). Basis: R008; F06.
 
 ## Current Status
 

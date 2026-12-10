@@ -29,12 +29,12 @@ Completion is an intended conceptual stopping point, not demonstrated learning,
 operator competence or authorisation. Arrows below indicate **reading order only**.
 
 - **Entry Point:** Learning Paths / AI Engineer: "How is reasoning organised?"
-- **Primary Route:** Common foundation -> C05/C35 and C39/C40 -> brief C04
-  context with C09/C14/C15/C16 ownership reminder -> C07/C29/C30/C31 ->
-  C22 process-sense explanation, with C06 overview context.
-- **Optional Route:** C19/C20/C21/C24/C25/C26 when comparing a recorded choice
+- **Primary Route:** Common foundation -> Cognition/Personas and Participants/Providers -> brief Runtime
+  context with Engine Boundaries/Host/Boundary/Engine ownership reminder -> Memory/Execution Memory/Provider Memory/Memory Boundary ->
+  Resolution process-sense explanation, with Registry overview context.
+- **Optional Route:** Discovery/Candidate Sets/Selection/Freeze/Replay/Selection-Equivalence Replay when comparing a recorded choice
   becomes relevant; this is not required for every explanation of Resolution.
-- **Advanced Route:** C32/C08 and C13/C10 programme evolution;
+- **Advanced Route:** Authority Domains/Federation and Programme Governance/Fugue programme evolution;
   compiler and full admission-stage detail only if the question requires them.
 - **Reference Route:** LX-01 Cognition/persona/memory terms; LX-02 AC-34-40/54/56;
   LX-05 TG-06/09/10/12/20.
@@ -43,38 +43,38 @@ operator competence or authorisation. Arrows below indicate **reading order only
 
 **Why:** Reuses DM-04's distinct AI Engineer route and the source's
 first Cognition/Personas, intermediate Memory/Resolution and advanced
-Federation/programme framing. C06's contextual mention does not change its U.
+Federation/programme framing. Registry's contextual mention does not change its U.
 
 ## Concept Lookup Stops
 
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C05 Cognition](../concepts/cognition.md)
-- [C35 Personas](../concepts/personas.md)
-- [C39 Participants](../concepts/participants.md)
-- [C40 Providers](../concepts/providers.md)
-- [C04 Runtime](../concepts/runtime.md)
-- [C09 Engine Boundaries](../concepts/engine-boundaries.md)
-- [C14 Host](../concepts/host.md)
-- [C15 Boundary](../concepts/boundary.md)
-- [C16 Engine](../concepts/engine.md)
-- [C07 Memory](../concepts/memory.md)
-- [C29 Execution Memory](../concepts/execution-memory.md)
-- [C30 Provider Memory](../concepts/provider-memory.md)
-- [C31 Memory Boundary](../concepts/memory-boundary.md)
-- [C22 Resolution](../concepts/resolution.md)
-- [C06 Registry](../concepts/registry.md)
-- [C19 Discovery](../concepts/discovery.md)
-- [C20 Candidate Sets](../concepts/candidate-sets.md)
-- [C21 Selection](../concepts/selection.md)
-- [C24 Freeze](../concepts/freeze.md)
-- [C25 Replay](../concepts/replay.md)
-- [C26 Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
-- [C08 Federation](../concepts/federation.md)
-- [C13 Programme Governance](../concepts/programme-governance.md)
-- [C10 Fugue](../concepts/fugue.md)
+- [Cognition](../concepts/cognition.md)
+- [Personas](../concepts/personas.md)
+- [Participants](../concepts/participants.md)
+- [Providers](../concepts/providers.md)
+- [Runtime](../concepts/runtime.md)
+- [Engine Boundaries](../concepts/engine-boundaries.md)
+- [Host](../concepts/host.md)
+- [Boundary](../concepts/boundary.md)
+- [Engine](../concepts/engine.md)
+- [Memory](../concepts/memory.md)
+- [Execution Memory](../concepts/execution-memory.md)
+- [Provider Memory](../concepts/provider-memory.md)
+- [Memory Boundary](../concepts/memory-boundary.md)
+- [Resolution](../concepts/resolution.md)
+- [Registry](../concepts/registry.md)
+- [Discovery](../concepts/discovery.md)
+- [Candidate Sets](../concepts/candidate-sets.md)
+- [Selection](../concepts/selection.md)
+- [Freeze](../concepts/freeze.md)
+- [Replay](../concepts/replay.md)
+- [Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
+- [Authority Domains](../concepts/authority-domains.md)
+- [Federation](../concepts/federation.md)
+- [Programme Governance](../concepts/programme-governance.md)
+- [Fugue](../concepts/fugue.md)
 
 ## Route Context
 

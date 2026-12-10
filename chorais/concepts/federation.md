@@ -1,5 +1,5 @@
 ---
-title: "C08 Federation"
+title: "Federation"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C08 Federation
+# Federation
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Federation concerns interaction across independent authority boundaries.
 
 ## Related Concepts
 
-- [C32 Authority Domains](authority-domains.md)
-- [C01 Chorais](chorais.md)
+- [Authority Domains](authority-domains.md)
+- [Chorais](chorais.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E39](../relationships/index.md#e39) | [C08 Federation](federation.md) | Depends On | [C32 Authority Domains](authority-domains.md) | Federation requires a crossing between independent authority domains, not their existence alone | H; R003/F12 |
-| [E07](../relationships/index.md#e07) | [C08 Federation](federation.md) | Explains | [C01 Chorais](chorais.md) | Federation explains interaction across authority domains | H; R003/R004 |
+| [E39](../relationships/index.md#e39) | [Federation](federation.md) | Depends On | [Authority Domains](authority-domains.md) | Federation requires a crossing between independent authority domains, not their existence alone | H; R003/F12 |
+| [E07](../relationships/index.md#e07) | [Federation](federation.md) | Explains | [Chorais](chorais.md) | Federation explains interaction across authority domains | H; R003/R004 |
 
 ## Key Distinctions
 
@@ -61,19 +61,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C32 Authority Domains](authority-domains.md)
+- [Authority Domains](authority-domains.md)
 
-Identify the independent authority crossing, not merely domains' existence: LX-03 E39; LX-04 C32 deferral
+Identify the independent authority crossing, not merely domains' existence: LX-03 E39; LX-04 Authority Domains deferral
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 8](../foundations/handbook.md#8-federation-and-authority); [Graph C08](../reference/concept-graph.md#3-concept-catalogue), E07/E39; [BR-11](../reference/boundary-register.md#br-11-federation--multiple-machines); [scenario/invariants](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries). Basis: R003/R004; F12.
+[Narrative 8](../foundations/handbook.md#8-federation-and-authority); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E07/E39; [BR-11](../reference/boundary-register.md#br-11-federation--multiple-machines); [scenario/invariants](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries). Basis: R003/R004; F12.
 
 ## Current Status
 

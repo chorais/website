@@ -1,5 +1,5 @@
 ---
-title: "C06 Registry"
+title: "Registry"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C06 Registry
+# Registry
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,10 +36,10 @@ Registry is a governed logical surface that makes participation understandable.
 
 ## Related Concepts
 
-- [C19 Discovery](discovery.md)
-- [C01 Chorais](chorais.md)
-- [C17 RegistryHub](registryhub.md)
-- [C18 Registry Identity](registry-identity.md)
+- [Discovery](discovery.md)
+- [Chorais](chorais.md)
+- [RegistryHub](registryhub.md)
+- [Registry Identity](registry-identity.md)
 
 ### Recorded Relationships
 
@@ -47,10 +47,10 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E24](../relationships/index.md#e24) | [C19 Discovery](discovery.md) | Explains | [C06 Registry](registry.md) | Candidate visibility explains one participation concern; Registry is not Discovery | M; R005/F17 |
-| [E05](../relationships/index.md#e05) | [C06 Registry](registry.md) | Explains | [C01 Chorais](chorais.md) | Registry explains understandable participation | H; R005 |
-| [E22](../relationships/index.md#e22) | [C17 RegistryHub](registryhub.md) | Explains | [C06 Registry](registry.md) | A RegistryHub example helps explain Registry without defining the whole concept | M; R005/F17 |
-| [E23](../relationships/index.md#e23) | [C18 Registry Identity](registry-identity.md) | Explains | [C06 Registry](registry.md) | Identity explains stable reference, not trust or authority | H; R005/F10 |
+| [E24](../relationships/index.md#e24) | [Discovery](discovery.md) | Explains | [Registry](registry.md) | Candidate visibility explains one participation concern; Registry is not Discovery | M; R005/F17 |
+| [E05](../relationships/index.md#e05) | [Registry](registry.md) | Explains | [Chorais](chorais.md) | Registry explains understandable participation | H; R005 |
+| [E22](../relationships/index.md#e22) | [RegistryHub](registryhub.md) | Explains | [Registry](registry.md) | A RegistryHub example helps explain Registry without defining the whole concept | M; R005/F17 |
+| [E23](../relationships/index.md#e23) | [Registry Identity](registry-identity.md) | Explains | [Registry](registry.md) | Identity explains stable reference, not trust or authority | H; R005/F10 |
 
 ## Key Distinctions
 
@@ -66,20 +66,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C39 Participants](participants.md)
-- [C02 Governance](governance.md)
+- [Participants](participants.md)
+- [Governance](governance.md)
 
-C39 supplies contribution roles; C02 supplies the availability/permission contrast: LX-01 C06/C39; LX-04 L3
+Participants supplies contribution roles; Governance supplies the availability/permission contrast: LX-01 Registry/Participants; LX-04 L3
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C06](../reference/concept-graph.md#3-concept-catalogue), E05/E22-E24; [BR-01](../reference/boundary-register.md#br-01-registry--registryhub); [matrix](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005; F17 retains its recorded Submitted-header caveat.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E05/E22-E24; [BR-01](../reference/boundary-register.md#br-01-registry--registryhub); [matrix](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005; F17 retains its recorded Submitted-header caveat.
 
 ## Current Status
 

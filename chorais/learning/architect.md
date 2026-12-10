@@ -30,11 +30,11 @@ operator competence or authorisation. Arrows below indicate **reading order only
 
 - **Entry Point:** Learning Paths / Architect: "Where do responsibilities and
   authority domains differ?"
-- **Primary Route:** Common foundation -> short C03/C04/C05/C39 role orientation
-  -> C09/C14/C15/C16, retaining E14 design versus E16 invocation scope ->
-  C32/C08 -> C06/C18.
-- **Optional Route:** C13/C10/C33/C34 for rationale and recorded evolution.
-- **Advanced Route:** C19/C20/C21/C22/C23/C24 comparisons and C07/C29/C30/C31;
+- **Primary Route:** Common foundation -> short Chord/Runtime/Cognition/Participants role orientation
+  -> Engine Boundaries/Host/Boundary/Engine, retaining E14 design versus E16 invocation scope ->
+  Authority Domains/Federation -> Registry/Registry Identity.
+- **Optional Route:** Programme Governance/Fugue/Programme Records/Working State for rationale and recorded evolution.
+- **Advanced Route:** Discovery/Candidate Sets/Selection/Resolution/Admission/Freeze comparisons and Memory/Execution Memory/Provider Memory/Memory Boundary;
   technical representation detail remains an optional lookup.
 - **Reference Route:** LX-03 scoped edges, Graph captions, LX-02 AC-06-17/41-49;
   FR-01 FND-02 and its presentation reservation.
@@ -49,32 +49,32 @@ and advanced memory/resolution families without creating a deployment tree.
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C03 Chord](../concepts/chord.md)
-- [C04 Runtime](../concepts/runtime.md)
-- [C05 Cognition](../concepts/cognition.md)
-- [C39 Participants](../concepts/participants.md)
-- [C09 Engine Boundaries](../concepts/engine-boundaries.md)
-- [C14 Host](../concepts/host.md)
-- [C15 Boundary](../concepts/boundary.md)
-- [C16 Engine](../concepts/engine.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
-- [C08 Federation](../concepts/federation.md)
-- [C06 Registry](../concepts/registry.md)
-- [C18 Registry Identity](../concepts/registry-identity.md)
-- [C13 Programme Governance](../concepts/programme-governance.md)
-- [C10 Fugue](../concepts/fugue.md)
-- [C33 Programme Records](../concepts/programme-records.md)
-- [C34 Working State](../concepts/working-state.md)
-- [C19 Discovery](../concepts/discovery.md)
-- [C20 Candidate Sets](../concepts/candidate-sets.md)
-- [C21 Selection](../concepts/selection.md)
-- [C22 Resolution](../concepts/resolution.md)
-- [C23 Admission](../concepts/admission.md)
-- [C24 Freeze](../concepts/freeze.md)
-- [C07 Memory](../concepts/memory.md)
-- [C29 Execution Memory](../concepts/execution-memory.md)
-- [C30 Provider Memory](../concepts/provider-memory.md)
-- [C31 Memory Boundary](../concepts/memory-boundary.md)
+- [Chord](../concepts/chord.md)
+- [Runtime](../concepts/runtime.md)
+- [Cognition](../concepts/cognition.md)
+- [Participants](../concepts/participants.md)
+- [Engine Boundaries](../concepts/engine-boundaries.md)
+- [Host](../concepts/host.md)
+- [Boundary](../concepts/boundary.md)
+- [Engine](../concepts/engine.md)
+- [Authority Domains](../concepts/authority-domains.md)
+- [Federation](../concepts/federation.md)
+- [Registry](../concepts/registry.md)
+- [Registry Identity](../concepts/registry-identity.md)
+- [Programme Governance](../concepts/programme-governance.md)
+- [Fugue](../concepts/fugue.md)
+- [Programme Records](../concepts/programme-records.md)
+- [Working State](../concepts/working-state.md)
+- [Discovery](../concepts/discovery.md)
+- [Candidate Sets](../concepts/candidate-sets.md)
+- [Selection](../concepts/selection.md)
+- [Resolution](../concepts/resolution.md)
+- [Admission](../concepts/admission.md)
+- [Freeze](../concepts/freeze.md)
+- [Memory](../concepts/memory.md)
+- [Execution Memory](../concepts/execution-memory.md)
+- [Provider Memory](../concepts/provider-memory.md)
+- [Memory Boundary](../concepts/memory-boundary.md)
 
 ## Route Context
 

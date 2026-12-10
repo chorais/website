@@ -1,5 +1,5 @@
 ---
-title: "C21 Selection"
+title: "Selection"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C21 Selection
+# Selection
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,9 +36,9 @@ Selection chooses among candidates under the relevant policy.
 
 ## Related Concepts
 
-- [C24 Freeze](freeze.md)
-- [C22 Resolution](resolution.md)
-- [C20 Candidate Sets](candidate-sets.md)
+- [Freeze](freeze.md)
+- [Resolution](resolution.md)
+- [Candidate Sets](candidate-sets.md)
 
 ### Recorded Relationships
 
@@ -46,9 +46,9 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E29](../relationships/index.md#e29) | [C24 Freeze](freeze.md) | Depends On | [C21 Selection](selection.md) | This selection freeze needs the choice it records; not an API-freeze claim | H; R006/F07 |
-| [E27](../relationships/index.md#e27) | [C22 Resolution](resolution.md) | Depends On | [C21 Selection](selection.md) | Stage-sense Resolution consumes Selection outcomes; not every process-sense use | H; F08 NR-3/F09 |
-| [E26](../relationships/index.md#e26) | [C21 Selection](selection.md) | Depends On | [C20 Candidate Sets](candidate-sets.md) | Selection consumes Candidate Sets in the recorded stage model | H; F08 NR-2 |
+| [E29](../relationships/index.md#e29) | [Freeze](freeze.md) | Depends On | [Selection](selection.md) | This selection freeze needs the choice it records; not an API-freeze claim | H; R006/F07 |
+| [E27](../relationships/index.md#e27) | [Resolution](resolution.md) | Depends On | [Selection](selection.md) | Stage-sense Resolution consumes Selection outcomes; not every process-sense use | H; F08 NR-3/F09 |
+| [E26](../relationships/index.md#e26) | [Selection](selection.md) | Depends On | [Candidate Sets](candidate-sets.md) | Selection consumes Candidate Sets in the recorded stage model | H; F08 NR-2 |
 
 ## Key Distinctions
 
@@ -65,20 +65,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C20 Candidate Sets](candidate-sets.md)
-- [C19 Discovery](discovery.md)
+- [Candidate Sets](candidate-sets.md)
+- [Discovery](discovery.md)
 
-C20 supplies possible inputs; C19 makes finding versus choosing explicit: LX-03 E26; AC-20/24
+Candidate Sets supplies possible inputs; Discovery makes finding versus choosing explicit: LX-03 E26; AC-20/24
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C21](../reference/concept-graph.md#3-concept-catalogue), E26/E27/E29; [BR-02](../reference/boundary-register.md#br-02-discovery--selection), [BR-03](../reference/boundary-register.md#br-03-selection--resolution); [family-level audience projection](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F07/F08.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E26/E27/E29; [BR-02](../reference/boundary-register.md#br-02-discovery--selection), [BR-03](../reference/boundary-register.md#br-03-selection--resolution); [family-level audience projection](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F07/F08.
 
 ## Current Status
 

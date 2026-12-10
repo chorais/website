@@ -59,12 +59,12 @@ introduction does not reduce Chorais to the core runtime.
 
 ## Concept Lookup
 
-- [C03 Chord](../concepts/chord.md)
-- [C04 Runtime](../concepts/runtime.md)
-- [C05 Cognition](../concepts/cognition.md)
-- [C14 Host](../concepts/host.md)
-- [C15 Boundary](../concepts/boundary.md)
-- [C16 Engine](../concepts/engine.md)
+- [Chord](../concepts/chord.md)
+- [Runtime](../concepts/runtime.md)
+- [Cognition](../concepts/cognition.md)
+- [Host](../concepts/host.md)
+- [Boundary](../concepts/boundary.md)
+- [Engine](../concepts/engine.md)
 
 ## Sources And Review Context
 

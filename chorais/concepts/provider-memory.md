@@ -1,5 +1,5 @@
 ---
-title: "C30 Provider Memory"
+title: "Provider Memory"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C30 Provider Memory
+# Provider Memory
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Provider Memory is the context-free, sanctioned surface for cross-execution shar
 
 ## Related Concepts
 
-- [C07 Memory](memory.md)
-- [C31 Memory Boundary](memory-boundary.md)
+- [Memory](memory.md)
+- [Memory Boundary](memory-boundary.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E35](../relationships/index.md#e35) | [C07 Memory](memory.md) | Contains | [C30 Provider Memory](provider-memory.md) | It also includes the context-free sharing layer | H; R007/F11 |
-| [E38](../relationships/index.md#e38) | [C30 Provider Memory](provider-memory.md) | Explains | [C31 Memory Boundary](memory-boundary.md) | The cross-execution context explains the other side | M; R007 |
+| [E35](../relationships/index.md#e35) | [Memory](memory.md) | Contains | [Provider Memory](provider-memory.md) | It also includes the context-free sharing layer | H; R007/F11 |
+| [E38](../relationships/index.md#e38) | [Provider Memory](provider-memory.md) | Explains | [Memory Boundary](memory-boundary.md) | The cross-execution context explains the other side | M; R007 |
 
 ## Key Distinctions
 
@@ -59,19 +59,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C07 Memory](memory.md)
+- [Memory](memory.md)
 
-Place the sharing context without reducing it to storage: LX-03 E35/E38; LX-01 C30; TG-06
+Place the sharing context without reducing it to storage: LX-03 E35/E38; LX-01 Provider Memory; TG-06
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Graph C30](../reference/concept-graph.md#3-concept-catalogue), E35/E38; [BR-09](../reference/boundary-register.md#br-09-execution-memory--provider-memory); [memory invariant](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R007](../evidence/sources.md#source-83), F11.
+[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E35/E38; [BR-09](../reference/boundary-register.md#br-09-execution-memory--provider-memory); [memory invariant](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R007](../evidence/sources.md#source-83), F11.
 
 ## Current Status
 

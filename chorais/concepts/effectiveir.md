@@ -1,5 +1,5 @@
 ---
-title: "C37 EffectiveIR"
+title: "EffectiveIR"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C37 EffectiveIR
+# EffectiveIR
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -30,13 +30,13 @@ EffectiveIR is the execution-preparation representation used as a later Runtime 
 
 **Purpose:** Illustrate preparation for execution after the basic role distinction is understood.
 
-**Scope:** C37/E45's representation role; the drafts do not specify its full shape or transformation pipeline.
+**Scope:** EffectiveIR/E45's representation role; the drafts do not specify its full shape or transformation pipeline.
 
 **What It Is Not:** Not the platform, all Runtime responsibilities or an introductory prerequisite.
 
 ## Related Concepts
 
-- [C04 Runtime](runtime.md)
+- [Runtime](runtime.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E45](../relationships/index.md#e45) | [C37 EffectiveIR](effectiveir.md) | Explains | [C04 Runtime](runtime.md) | EffectiveIR illustrates preparation for execution, not all runtime responsibilities | M; F01/F03 |
+| [E45](../relationships/index.md#e45) | [EffectiveIR](effectiveir.md) | Explains | [Runtime](runtime.md) | EffectiveIR illustrates preparation for execution, not all runtime responsibilities | M; F01/F03 |
 
 ## Key Distinctions
 
@@ -56,19 +56,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C04 Runtime](runtime.md)
+- [Runtime](runtime.md)
 
-Later preparation example, without inventing a compiler pipeline: LX-03 E45; LX-04 C37; TG-02
+Later preparation example, without inventing a compiler pipeline: LX-03 E45; LX-04 EffectiveIR; TG-02
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Graph C37](../reference/concept-graph.md#3-concept-catalogue), E45; [Level 2](../reference/entry-framework.md#level-2---execution); [developer technical-depth context](../learning/audience-matrix.md#1-translation-matrix). Basis: R002/F01/F03 via [source register](../evidence/sources.md#source-75). No standalone Narrative explanation or BR entry.
+[Concept graph](../reference/concept-graph.md#3-concept-catalogue), E45; [Level 2](../reference/entry-framework.md#level-2---execution); [developer technical-depth context](../learning/audience-matrix.md#1-translation-matrix). Basis: R002/F01/F03 via [source register](../evidence/sources.md#source-75). No standalone Narrative explanation or BR entry.
 
 ## Current Status
 

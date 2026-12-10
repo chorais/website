@@ -1,5 +1,5 @@
 ---
-title: "C17 RegistryHub"
+title: "RegistryHub"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C17 RegistryHub
+# RegistryHub
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ RegistryHub is an implementation and consultation mechanism illustrating Registr
 
 ## Related Concepts
 
-- [C06 Registry](registry.md)
+- [Registry](registry.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E22](../relationships/index.md#e22) | [C17 RegistryHub](registryhub.md) | Explains | [C06 Registry](registry.md) | A RegistryHub example helps explain Registry without defining the whole concept | M; R005/F17 |
+| [E22](../relationships/index.md#e22) | [RegistryHub](registryhub.md) | Explains | [Registry](registry.md) | A RegistryHub example helps explain Registry without defining the whole concept | M; R005/F17 |
 
 ## Key Distinctions
 
@@ -56,19 +56,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C06 Registry](registry.md)
+- [Registry](registry.md)
 
-Concept before implementation example: LX-01 C17; LX-03 E22; AC-18
+Concept before implementation example: LX-01 RegistryHub; LX-03 E22; AC-18
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C17](../reference/concept-graph.md#3-concept-catalogue), E22; [BR-01](../reference/boundary-register.md#br-01-registry--registryhub); [Registry audience family](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F17; F17's Submitted header is not promoted.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E22; [BR-01](../reference/boundary-register.md#br-01-registry--registryhub); [Registry audience family](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: R005/F17; F17's Submitted header is not promoted.
 
 ## Current Status
 

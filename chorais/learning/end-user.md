@@ -29,13 +29,13 @@ Completion is an intended conceptual stopping point, not demonstrated learning,
 operator competence or authorisation. Arrows below indicate **reading order only**.
 
 - **Entry Point:** Home's "What is Chorais?" question, then Foundations.
-- **Primary Route:** C01/C02 -> participation premise and C39 example ->
-  C05/C35 perspectives -> C07 memory overview, with a brief C04 context reminder.
-- **Optional Route:** C29/C30 contrast for privacy and sharing questions;
+- **Primary Route:** Chorais/Governance -> participation premise and Participants example ->
+  Cognition/Personas perspectives -> Memory memory overview, with a brief Runtime context reminder.
+- **Optional Route:** Execution Memory/Provider Memory contrast for privacy and sharing questions;
   show TG-06 rather than expand context-free from inference.
-- **Advanced Route:** C06 overview or C32/C08 if the reader asks how participation
+- **Advanced Route:** Registry overview or Authority Domains/Federation if the reader asks how participation
   is referenced or when cooperation is federated; no required internals.
-- **Reference Route:** LX-01 C01/C05/C35/C07; LX-02 AC-54/56/63, with the
+- **Reference Route:** LX-01 Chorais/Cognition/Personas/Memory; LX-02 AC-54/56/63, with the
   memory contrasts when that branch is used.
 - **Completion Point:** Can explain the coordination premise and distinguish
   multiple contributions from a guaranteed better answer.
@@ -49,18 +49,18 @@ developer course disguised as onboarding.
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C01 Chorais](../concepts/chorais.md)
-- [C02 Governance](../concepts/governance.md)
-- [C39 Participants](../concepts/participants.md)
-- [C05 Cognition](../concepts/cognition.md)
-- [C35 Personas](../concepts/personas.md)
-- [C07 Memory](../concepts/memory.md)
-- [C04 Runtime](../concepts/runtime.md)
-- [C29 Execution Memory](../concepts/execution-memory.md)
-- [C30 Provider Memory](../concepts/provider-memory.md)
-- [C06 Registry](../concepts/registry.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
-- [C08 Federation](../concepts/federation.md)
+- [Chorais](../concepts/chorais.md)
+- [Governance](../concepts/governance.md)
+- [Participants](../concepts/participants.md)
+- [Cognition](../concepts/cognition.md)
+- [Personas](../concepts/personas.md)
+- [Memory](../concepts/memory.md)
+- [Runtime](../concepts/runtime.md)
+- [Execution Memory](../concepts/execution-memory.md)
+- [Provider Memory](../concepts/provider-memory.md)
+- [Registry](../concepts/registry.md)
+- [Authority Domains](../concepts/authority-domains.md)
+- [Federation](../concepts/federation.md)
 
 ## Route Context
 

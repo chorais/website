@@ -1,5 +1,5 @@
 ---
-title: "C27 Recorded-Artefact Replay"
+title: "Recorded-Artefact Replay"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C27 Recorded-Artefact Replay
+# Recorded-Artefact Replay
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ Recorded-Artefact Replay validates recorded exchanges without re-delegating capa
 
 ## Related Concepts
 
-- [C25 Replay](replay.md)
+- [Replay](replay.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E32](../relationships/index.md#e32) | [C25 Replay](replay.md) | Contains | [C27 Recorded-Artefact Replay](recorded-artefact-replay.md) | The grouping also includes recorded-artefact validation, a distinct scope | H; R006 |
+| [E32](../relationships/index.md#e32) | [Replay](replay.md) | Contains | [Recorded-Artefact Replay](recorded-artefact-replay.md) | The grouping also includes recorded-artefact validation, a distinct scope | H; R006 |
 
 ## Key Distinctions
 
@@ -57,20 +57,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C25 Replay](replay.md)
-- [C09 Engine Boundaries](engine-boundaries.md)
+- [Replay](replay.md)
+- [Engine Boundaries](engine-boundaries.md)
 
-C25 separates replay scopes; C09 explains the delegated exchange that is not re-delegated: LX-01 C27; LX-03 E32; AC-31
+Replay separates replay scopes; Engine Boundaries explains the delegated exchange that is not re-delegated: LX-01 Recorded-Artefact Replay; LX-03 E32; AC-31
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C27](../reference/concept-graph.md#3-concept-catalogue), E32; [BR-07](../reference/boundary-register.md#br-07-freeze--replay), [BR-08](../reference/boundary-register.md#br-08-replay--restart); [invariant 6](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R006](../evidence/sources.md#source-82), F06.
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E32; [BR-07](../reference/boundary-register.md#br-07-freeze--replay), [BR-08](../reference/boundary-register.md#br-08-replay--restart); [invariant 6](../learning/audience-matrix.md#3-invariants); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R006](../evidence/sources.md#source-82), F06.
 
 ## Current Status
 

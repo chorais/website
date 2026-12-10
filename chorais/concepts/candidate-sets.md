@@ -1,5 +1,5 @@
 ---
-title: "C20 Candidate Sets"
+title: "Candidate Sets"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C20 Candidate Sets
+# Candidate Sets
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,8 +36,8 @@ Candidate Sets are candidate inputs consumed by Selection in the recorded stage 
 
 ## Related Concepts
 
-- [C19 Discovery](discovery.md)
-- [C21 Selection](selection.md)
+- [Discovery](discovery.md)
+- [Selection](selection.md)
 
 ### Recorded Relationships
 
@@ -45,8 +45,8 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E25](../relationships/index.md#e25) | [C20 Candidate Sets](candidate-sets.md) | Explains | [C19 Discovery](discovery.md) | Candidate sets make the candidates supplied to later choice intelligible | M; R005/F08 |
-| [E26](../relationships/index.md#e26) | [C21 Selection](selection.md) | Depends On | [C20 Candidate Sets](candidate-sets.md) | Selection consumes Candidate Sets in the recorded stage model | H; F08 NR-2 |
+| [E25](../relationships/index.md#e25) | [Candidate Sets](candidate-sets.md) | Explains | [Discovery](discovery.md) | Candidate sets make the candidates supplied to later choice intelligible | M; R005/F08 |
+| [E26](../relationships/index.md#e26) | [Selection](selection.md) | Depends On | [Candidate Sets](candidate-sets.md) | Selection consumes Candidate Sets in the recorded stage model | H; F08 NR-2 |
 
 ## Key Distinctions
 
@@ -58,19 +58,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C06 Registry](registry.md)
+- [Registry](registry.md)
 
-Explain candidate input in the family without inventing its structure: LX-01 C20; LX-03 E25/E26; TG-04
+Explain candidate input in the family without inventing its structure: LX-01 Candidate Sets; LX-03 E25/E26; TG-04
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Graph C20](../reference/concept-graph.md#3-concept-catalogue), E25/E26; [BR-02](../reference/boundary-register.md#br-02-discovery--selection); [family-level audience projection](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: F08 NR-2 via [source register](../evidence/sources.md#source-75).
+[Narrative 6](../foundations/handbook.md#6-registry-and-participation); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E25/E26; [BR-02](../reference/boundary-register.md#br-02-discovery--selection); [family-level audience projection](../learning/audience-matrix.md#1-translation-matrix); [Level 3](../reference/entry-framework.md#level-3---participation). Basis: F08 NR-2 via [source register](../evidence/sources.md#source-75).
 
 ## Current Status
 

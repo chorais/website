@@ -61,15 +61,15 @@ different from continuing an interrupted workflow.
 
 ## Concept Lookup
 
-- [C06 Registry](../concepts/registry.md)
-- [C18 Registry Identity](../concepts/registry-identity.md)
-- [C19 Discovery](../concepts/discovery.md)
-- [C20 Candidate Sets](../concepts/candidate-sets.md)
-- [C21 Selection](../concepts/selection.md)
-- [C22 Resolution](../concepts/resolution.md)
-- [C23 Admission](../concepts/admission.md)
-- [C39 Participants](../concepts/participants.md)
-- [C40 Providers](../concepts/providers.md)
+- [Registry](../concepts/registry.md)
+- [Registry Identity](../concepts/registry-identity.md)
+- [Discovery](../concepts/discovery.md)
+- [Candidate Sets](../concepts/candidate-sets.md)
+- [Selection](../concepts/selection.md)
+- [Resolution](../concepts/resolution.md)
+- [Admission](../concepts/admission.md)
+- [Participants](../concepts/participants.md)
+- [Providers](../concepts/providers.md)
 
 ## Sources And Review Context
 

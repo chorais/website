@@ -40,14 +40,14 @@ not substitutes for absent specifications.
 
 | Gap | Terms | What remains limited | Evidence / extraction treatment |
 |---|---|---|---|
-| TG-01 | Scena (C36) | Named declaration/execution role, but no self-contained explanation of the construct's mechanics | [GC](concept-graph.md#3-concept-catalogue) C36/E44 and [L2](entry-framework.md#level-2---execution). Entry preserves the limited description; no syntax or lifecycle invented. |
-| TG-02 | EffectiveIR (C37) | Representation role, but no full shape or transformation pipeline in the five inputs | [GC](concept-graph.md#3-concept-catalogue) C37/E45 and [L2](entry-framework.md#level-2---execution). No compiler ordering is inferred. |
-| TG-03 | Envelopes (C38) | Exchange-carriage role, without payload/schema/protocol detail | [GC](concept-graph.md#3-concept-catalogue) C38/E21 and [L4](entry-framework.md#level-4---boundaries). Entry does not fabricate fields. |
-| TG-04 | Candidate Sets (C20) | Input role is clear; structure and membership rules are not explained here | [GC](concept-graph.md#3-concept-catalogue) C20; [GE](concept-graph.md#4-edge-catalogue) E25/E26; [BR-02](boundary-register.md#br-02-discovery--selection). No collection schema is assumed. |
-| TG-05 | Admission (C23) | Permission role and stage ordering, not a complete account of criteria or mechanism | [GC](concept-graph.md#3-concept-catalogue) C23; [GE](concept-graph.md#4-edge-catalogue) E28; [BR-03](boundary-register.md#br-03-selection--resolution). Resolution is not silently made permission. |
-| TG-06 | Provider Memory (C30) | "Context-free" is retained without a plain-language expansion in the five inputs | [N7](../foundations/handbook.md#7-memory-and-continuity); [BR-09](boundary-register.md#br-09-execution-memory--provider-memory). The entry marks the limit instead of supplying a new interpretation. |
-| TG-07 | Providers (C40) | Illustrative capability role, not a complete provider taxonomy or interface | [GC](concept-graph.md#3-concept-catalogue) C40; [AS](../learning/audience-matrix.md#2-shared-example-should-an-organisation-adopt-a-new-ai-provider). The name is not treated as an alias for the Provider Memory layer. |
-| TG-08 | Authority Domains (C32) | Independent authority/crossing condition, not detailed membership or granularity rules | [N8](../foundations/handbook.md#8-federation-and-authority); [GE](concept-graph.md#4-edge-catalogue) E39. The entry does not substitute machines or organisational labels for authority evidence. |
+| TG-01 | Scena | Named declaration/execution role, but no self-contained explanation of the construct's mechanics | [GC](concept-graph.md#3-concept-catalogue) Scena/E44 and [L2](entry-framework.md#level-2---execution). Entry preserves the limited description; no syntax or lifecycle invented. |
+| TG-02 | EffectiveIR | Representation role, but no full shape or transformation pipeline in the five inputs | [GC](concept-graph.md#3-concept-catalogue) EffectiveIR/E45 and [L2](entry-framework.md#level-2---execution). No compiler ordering is inferred. |
+| TG-03 | Envelopes | Exchange-carriage role, without payload/schema/protocol detail | [GC](concept-graph.md#3-concept-catalogue) Envelopes/E21 and [L4](entry-framework.md#level-4---boundaries). Entry does not fabricate fields. |
+| TG-04 | Candidate Sets | Input role is clear; structure and membership rules are not explained here | [GC](concept-graph.md#3-concept-catalogue) Candidate Sets; [GE](concept-graph.md#4-edge-catalogue) E25/E26; [BR-02](boundary-register.md#br-02-discovery--selection). No collection schema is assumed. |
+| TG-05 | Admission | Permission role and stage ordering, not a complete account of criteria or mechanism | [GC](concept-graph.md#3-concept-catalogue) Admission; [GE](concept-graph.md#4-edge-catalogue) E28; [BR-03](boundary-register.md#br-03-selection--resolution). Resolution is not silently made permission. |
+| TG-06 | Provider Memory | "Context-free" is retained without a plain-language expansion in the five inputs | [N7](../foundations/handbook.md#7-memory-and-continuity); [BR-09](boundary-register.md#br-09-execution-memory--provider-memory). The entry marks the limit instead of supplying a new interpretation. |
+| TG-07 | Providers | Illustrative capability role, not a complete provider taxonomy or interface | [GC](concept-graph.md#3-concept-catalogue) Providers; [AS](../learning/audience-matrix.md#2-shared-example-should-an-organisation-adopt-a-new-ai-provider). The name is not treated as an alias for the Provider Memory layer. |
+| TG-08 | Authority Domains | Independent authority/crossing condition, not detailed membership or granularity rules | [N8](../foundations/handbook.md#8-federation-and-authority); [GE](concept-graph.md#4-edge-catalogue) E39. The entry does not substitute machines or organisational labels for authority evidence. |
 
 ## Terms lacking fully specified boundaries
 
@@ -56,12 +56,12 @@ having a complete, separately evidenced boundary specification.
 
 | Gap | Terms | Boundary limit | Source and retained treatment |
 |---|---|---|---|
-| TG-09 | Memory, Execution Memory, Provider Memory, Memory Boundary (C07/C29-C31) | Detailed access, retention, promotion and restoration policies are outside this explanatory account | [N7](../foundations/handbook.md#7-memory-and-continuity) and [NU](../foundations/handbook.md#unresolved-uncertainties) U-05. No policy, universal visibility or deletion rule is invented. |
-| TG-10 | Memory Boundary (C31) | Neither memory layer owns it; this does not establish another owner here | [BR-10](boundary-register.md#br-10-memory-boundary--storage-synchronisation); [GC](concept-graph.md#3-concept-catalogue) C31. The extraction preserves the negative boundary without assigning ownership. |
-| TG-11 | Programme Records / Working State (C33/C34) | Roles are distinguished, but there is no universal precedence rule for every state/history question | [N9](../foundations/handbook.md#9-fugue-and-evolution). No directory convention is promoted into authority doctrine. |
-| TG-12 | Personas (C35) | Perspective role is explained, but no complete construction, autonomy or evaluation model is provided | [N5](../foundations/handbook.md#5-chord-runtime-and-cognition); [GC](concept-graph.md#3-concept-catalogue) C35; [NU](../foundations/handbook.md#unresolved-uncertainties) U-04. No effectiveness or independent authority is inferred. |
-| TG-13 | RegistryHub (C17) | Concept/implementation boundary is clear, but full mechanism responsibilities and current conformance are not established here | [BR-01](boundary-register.md#br-01-registry--registryhub); [NU](../foundations/handbook.md#unresolved-uncertainties) U-02. Submitted source-header context is preserved, not repaired. |
-| TG-14 | Scena, EffectiveIR, Envelopes, Participants, Providers (C36-C40) | No dedicated BR entry for each individual term | [GC](concept-graph.md#3-concept-catalogue); [BR](boundary-register.md). LX-01 uses role-based limits from the existing account, not new prohibitions or an invented register history. |
+| TG-09 | Memory, Execution Memory, Provider Memory, Memory Boundary (Memory/Execution Memory-Memory Boundary) | Detailed access, retention, promotion and restoration policies are outside this explanatory account | [N7](../foundations/handbook.md#7-memory-and-continuity) and [NU](../foundations/handbook.md#unresolved-uncertainties) U-05. No policy, universal visibility or deletion rule is invented. |
+| TG-10 | Memory Boundary | Neither memory layer owns it; this does not establish another owner here | [BR-10](boundary-register.md#br-10-memory-boundary--storage-synchronisation); [GC](concept-graph.md#3-concept-catalogue) Memory Boundary. The extraction preserves the negative boundary without assigning ownership. |
+| TG-11 | Programme Records / Working State (Programme Records/Working State) | Roles are distinguished, but there is no universal precedence rule for every state/history question | [N9](../foundations/handbook.md#9-fugue-and-evolution). No directory convention is promoted into authority doctrine. |
+| TG-12 | Personas | Perspective role is explained, but no complete construction, autonomy or evaluation model is provided | [N5](../foundations/handbook.md#5-chord-runtime-and-cognition); [GC](concept-graph.md#3-concept-catalogue) Personas; [NU](../foundations/handbook.md#unresolved-uncertainties) U-04. No effectiveness or independent authority is inferred. |
+| TG-13 | RegistryHub | Concept/implementation boundary is clear, but full mechanism responsibilities and current conformance are not established here | [BR-01](boundary-register.md#br-01-registry--registryhub); [NU](../foundations/handbook.md#unresolved-uncertainties) U-02. Submitted source-header context is preserved, not repaired. |
+| TG-14 | Scena, EffectiveIR, Envelopes, Participants, Providers (Scena-Providers) | No dedicated BR entry for each individual term | [GC](concept-graph.md#3-concept-catalogue); [BR](boundary-register.md). LX-01 uses role-based limits from the existing account, not new prohibitions or an invented register history. |
 
 ## Terms lacking direct audience guidance
 
@@ -107,7 +107,7 @@ that sentence's intended meaning or amend the source. Its Federation entry
 uses the explicit authority-crossing account in [N8](../foundations/handbook.md#8-federation-and-authority), [BR-11](boundary-register.md#br-11-federation--multiple-machines) and [GE](concept-graph.md#4-edge-catalogue) E39.
 Any author clarification remains separate work.
 
-Graph C09 likewise spans design responsibility and the interaction context.
+Concept graph likewise spans design responsibility and the interaction context.
 E14 is design-scoped and E16 invocation-scoped; the lexicon preserves both
 qualifications rather than inventing a universal Governs meaning.
 

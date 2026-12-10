@@ -1,5 +1,5 @@
 ---
-title: "C02 Governance"
+title: "Governance"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C02 Governance
+# Governance
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,10 +36,10 @@ Governance is intrinsic accountability and control, distinguished by the actions
 
 ## Related Concepts
 
-- [C12 Architectural Governance](architectural-governance.md)
-- [C13 Programme Governance](programme-governance.md)
-- [C11 Runtime Governance](runtime-governance.md)
-- [C01 Chorais](chorais.md)
+- [Architectural Governance](architectural-governance.md)
+- [Programme Governance](programme-governance.md)
+- [Runtime Governance](runtime-governance.md)
+- [Chorais](chorais.md)
 
 ### Recorded Relationships
 
@@ -47,10 +47,10 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E11](../relationships/index.md#e11) | [C02 Governance](governance.md) | Contains | [C12 Architectural Governance](architectural-governance.md) | The governance family includes the structure-governance scope | H; R008 |
-| [E12](../relationships/index.md#e12) | [C02 Governance](governance.md) | Contains | [C13 Programme Governance](programme-governance.md) | The governance family includes the evolution-governance scope | H; R008 |
-| [E10](../relationships/index.md#e10) | [C02 Governance](governance.md) | Contains | [C11 Runtime Governance](runtime-governance.md) | The governance family includes the action-governance scope | H; R008 |
-| [E01](../relationships/index.md#e01) | [C02 Governance](governance.md) | Explains | [C01 Chorais](chorais.md) | Intrinsic governance explains the platform's organising premise | H; R001/R002 |
+| [E11](../relationships/index.md#e11) | [Governance](governance.md) | Contains | [Architectural Governance](architectural-governance.md) | The governance family includes the structure-governance scope | H; R008 |
+| [E12](../relationships/index.md#e12) | [Governance](governance.md) | Contains | [Programme Governance](programme-governance.md) | The governance family includes the evolution-governance scope | H; R008 |
+| [E10](../relationships/index.md#e10) | [Governance](governance.md) | Contains | [Runtime Governance](runtime-governance.md) | The governance family includes the action-governance scope | H; R008 |
+| [E01](../relationships/index.md#e01) | [Governance](governance.md) | Explains | [Chorais](chorais.md) | Intrinsic governance explains the platform's organising premise | H; R001/R002 |
 
 ## Key Distinctions
 
@@ -67,17 +67,17 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-No formal prerequisite is recorded for C01/C02. Start from purpose and accountability.
+No formal prerequisite is recorded for Chorais/Governance. Start from purpose and accountability.
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 4](../foundations/handbook.md#4-governance-first); [Graph C02](../reference/concept-graph.md#3-concept-catalogue), E01/E10-E12; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [matrix/invariants](../learning/audience-matrix.md#3-invariants); [Level 1](../reference/entry-framework.md#level-1---foundations). Basis: R008.
+[Narrative 4](../foundations/handbook.md#4-governance-first); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E01/E10-E12; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [matrix/invariants](../learning/audience-matrix.md#3-invariants); [Level 1](../reference/entry-framework.md#level-1---foundations). Basis: R008.
 
 ## Current Status
 

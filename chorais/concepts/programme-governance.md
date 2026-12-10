@@ -1,5 +1,5 @@
 ---
-title: "C13 Programme Governance"
+title: "Programme Governance"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C13 Programme Governance
+# Programme Governance
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,9 +36,9 @@ Programme Governance governs evolution through commissioned change, evidence, re
 
 ## Related Concepts
 
-- [C10 Fugue](fugue.md)
-- [C02 Governance](governance.md)
-- [C01 Chorais](chorais.md)
+- [Fugue](fugue.md)
+- [Governance](governance.md)
+- [Chorais](chorais.md)
 
 ### Recorded Relationships
 
@@ -46,9 +46,9 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E40](../relationships/index.md#e40) | [C10 Fugue](fugue.md) | Participates In | [C13 Programme Governance](programme-governance.md) | Fugue supplies methodology for evolution without becoming decision authority | H; R008/F14 |
-| [E12](../relationships/index.md#e12) | [C02 Governance](governance.md) | Contains | [C13 Programme Governance](programme-governance.md) | The governance family includes the evolution-governance scope | H; R008 |
-| [E15](../relationships/index.md#e15) | [C13 Programme Governance](programme-governance.md) | Governs | [C01 Chorais](chorais.md) | Governs the evolution of the Chorais estate only | H; R008 |
+| [E40](../relationships/index.md#e40) | [Fugue](fugue.md) | Participates In | [Programme Governance](programme-governance.md) | Fugue supplies methodology for evolution without becoming decision authority | H; R008/F14 |
+| [E12](../relationships/index.md#e12) | [Governance](governance.md) | Contains | [Programme Governance](programme-governance.md) | The governance family includes the evolution-governance scope | H; R008 |
+| [E15](../relationships/index.md#e15) | [Programme Governance](programme-governance.md) | Governs | [Chorais](chorais.md) | Governs the evolution of the Chorais estate only | H; R008 |
 
 ## Key Distinctions
 
@@ -61,19 +61,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C02 Governance](governance.md)
+- [Governance](governance.md)
 
-Distinguish evolution scope before methodology detail: LX-01 C13; LX-04 awareness placement
+Distinguish evolution scope before methodology detail: LX-01 Programme Governance; LX-04 awareness placement
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 4](../foundations/handbook.md#4-governance-first), [9](../foundations/handbook.md#9-fugue-and-evolution); [Graph C13](../reference/concept-graph.md#3-concept-catalogue), E12/E15/E40; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [manager route/invariants](../learning/audience-matrix.md#1-translation-matrix); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[5](../reference/entry-framework.md#level-5---programme). Basis: R008.
+[Narrative 4](../foundations/handbook.md#4-governance-first), [9](../foundations/handbook.md#9-fugue-and-evolution); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E12/E15/E40; [BR-12](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [manager route/invariants](../learning/audience-matrix.md#1-translation-matrix); [Levels 1](../reference/entry-framework.md#level-1---foundations)/[5](../reference/entry-framework.md#level-5---programme). Basis: R008.
 
 ## Current Status
 

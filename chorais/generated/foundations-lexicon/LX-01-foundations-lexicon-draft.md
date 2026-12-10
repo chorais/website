@@ -29,14 +29,14 @@ every term/audience pair; LX-05 records those limitations.
 
 ## Finding a term
 
-- [Admission](#c23-admission); [Architectural Governance](#c12-architectural-governance); [Authority Domains](#c32-authority-domains).
-- [Boundary](#c15-boundary); [Candidate Sets](#c20-candidate-sets); [Chord](#c03-chord); [Chorais](#c01-chorais); [Cognition](#c05-cognition).
-- [Discovery](#c19-discovery); [EffectiveIR](#c37-effectiveir); [Engine](#c16-engine); [Engine Boundaries](#c09-engine-boundaries); [Envelopes](#c38-envelopes); [Execution Memory](#c29-execution-memory).
-- [Federation](#c08-federation); [Freeze](#c24-freeze); [Fugue](#c10-fugue); [Governance](#c02-governance); [Host](#c14-host).
-- [Memory](#c07-memory); [Memory Boundary](#c31-memory-boundary); [Participants](#c39-participants); [Personas](#c35-personas).
-- [Programme Governance](#c13-programme-governance); [Programme Records](#c33-programme-records); [Provider Memory](#c30-provider-memory); [Providers](#c40-providers).
-- [Recorded-Artefact Replay](#c27-recorded-artefact-replay); [Registry](#c06-registry); [RegistryHub](#c17-registryhub); [Registry Identity](#c18-registry-identity); [Replay](#c25-replay); [Resolution](#c22-resolution); [Restart](#c28-restart).
-- [Runtime](#c04-runtime); [Runtime Governance](#c11-runtime-governance); [Scena](#c36-scena); [Selection](#c21-selection); [Selection-Equivalence Replay](#c26-selection-equivalence-replay); [Working State](#c34-working-state).
+- [Admission](#admission); [Architectural Governance](#architectural-governance); [Authority Domains](#authority-domains).
+- [Boundary](#boundary); [Candidate Sets](#candidate-sets); [Chord](#chord); [Chorais](#chorais); [Cognition](#cognition).
+- [Discovery](#discovery); [EffectiveIR](#effectiveir); [Engine](#engine); [Engine Boundaries](#engine-boundaries); [Envelopes](#envelopes); [Execution Memory](#execution-memory).
+- [Federation](#federation); [Freeze](#freeze); [Fugue](#fugue); [Governance](#governance); [Host](#host).
+- [Memory](#memory); [Memory Boundary](#memory-boundary); [Participants](#participants); [Personas](#personas).
+- [Programme Governance](#programme-governance); [Programme Records](#programme-records); [Provider Memory](#provider-memory); [Providers](#providers).
+- [Recorded-Artefact Replay](#recorded-artefact-replay); [Registry](#registry); [RegistryHub](#registryhub); [Registry Identity](#registry-identity); [Replay](#replay); [Resolution](#resolution); [Restart](#restart).
+- [Runtime](#runtime); [Runtime Governance](#runtime-governance); [Scena](#scena); [Selection](#selection); [Selection-Equivalence Replay](#selection-equivalence-replay); [Working State](#working-state).
 
 ## Reading the relationships
 
@@ -59,7 +59,7 @@ is not permission for an invocation; an authority-domain dependency requires
 an actual crossing; stage dependencies do not define every use of Resolution.
 See [LX-03](LX-03-relationship-index-draft.md) for all 47 original triples.
 
-## C01 Chorais
+## Chorais
 
 **Term:** Chorais  
 **Category:** Platform Concept  
@@ -75,15 +75,15 @@ See [LX-03](LX-03-relationship-index-draft.md) for all 47 original triples.
 - Contains: None.
 - Contained By: None.
 - Explains: None.
-- Explained By: [Governance](#c02-governance) (E01); [Chord](#c03-chord) (E02); [Runtime](#c04-runtime) (E03); [Cognition](#c05-cognition) (E04); [Registry](#c06-registry) (E05); [Memory](#c07-memory) (E06); [Federation](#c08-federation) (E07); [Engine Boundaries](#c09-engine-boundaries) (E08); [Fugue](#c10-fugue) (E09).
+- Explained By: [Governance](#governance) (E01); [Chord](#chord) (E02); [Runtime](#runtime) (E03); [Cognition](#cognition) (E04); [Registry](#registry) (E05); [Memory](#memory) (E06); [Federation](#federation) (E07); [Engine Boundaries](#engine-boundaries) (E08); [Fugue](#fugue) (E09).
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
-- Governed By: [Programme Governance](#c13-programme-governance), evolution only (E15).
+- Governed By: [Programme Governance](#programme-governance), evolution only (E15).
 
 Incoming edges, original direction: Participants Participates In Chorais (E46); Providers Participates In Chorais (E47).
 
-**Related Terms:** [Governance](#c02-governance), [Chord](#c03-chord), [Runtime](#c04-runtime), [Cognition](#c05-cognition), [Registry](#c06-registry), [Memory](#c07-memory), [Federation](#c08-federation), [Engine Boundaries](#c09-engine-boundaries), [Fugue](#c10-fugue), [Programme Governance](#c13-programme-governance), [Participants](#c39-participants), [Providers](#c40-providers).
+**Related Terms:** [Governance](#governance), [Chord](#chord), [Runtime](#runtime), [Cognition](#cognition), [Registry](#registry), [Memory](#memory), [Federation](#federation), [Engine Boundaries](#engine-boundaries), [Fugue](#fugue), [Programme Governance](#programme-governance), [Participants](#participants), [Providers](#providers).
 
 **Audience Notes:**
 - End User: Explains why several contributions can inform one question.
@@ -95,11 +95,11 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 - Manager: Connects work, decisions and governed evolution.
 - Technical Enthusiast: Introduces the organising idea without promising superiority.
 
-**Evidence:** [Narrative 1][N1], [2][N2], [3][N3]; [Graph C01][GC], E01-E09/E15/E46/E47; [audience matrix][AM], [invariants][AI]; [Level 1][L1]. Basis: R001/R002.
+**Evidence:** [Narrative 1][N1], [2][N2], [3][N3]; [Concept graph][GC], E01-E09/E15/E46/E47; [audience matrix][AM], [invariants][AI]; [Level 1][L1]. Basis: R001/R002.
 
 **Status:** Draft
 
-## C02 Governance
+## Governance
 
 **Term:** Governance  
 **Category:** Governance Concept  
@@ -112,16 +112,16 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 **What It Is Not:** Not an optional compliance wrapper or one universal approval mechanism.
 
 **Relationships:**
-- Contains: [Runtime Governance](#c11-runtime-governance) (E10); [Architectural Governance](#c12-architectural-governance) (E11); [Programme Governance](#c13-programme-governance) (E12).
+- Contains: [Runtime Governance](#runtime-governance) (E10); [Architectural Governance](#architectural-governance) (E11); [Programme Governance](#programme-governance) (E12).
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E01).
+- Explains: [Chorais](#chorais) (E01).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chorais](#c01-chorais), [Runtime Governance](#c11-runtime-governance), [Architectural Governance](#c12-architectural-governance), [Programme Governance](#c13-programme-governance).
+**Related Terms:** [Chorais](#chorais), [Runtime Governance](#runtime-governance), [Architectural Governance](#architectural-governance), [Programme Governance](#programme-governance).
 
 **Audience Notes:**
 - End User: Separates contributions from authorised decisions.
@@ -133,11 +133,11 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 - Manager: Distinguishes execution permission from change acceptance.
 - Technical Enthusiast: Shows why governance is part of the organising premise.
 
-**Evidence:** [Narrative 4][N4]; [Graph C02][GC], E01/E10-E12; [BR-12][D12]; [matrix/invariants][AI]; [Level 1][L1]. Basis: R008.
+**Evidence:** [Narrative 4][N4]; [Concept graph][GC], E01/E10-E12; [BR-12][D12]; [matrix/invariants][AI]; [Level 1][L1]. Basis: R008.
 
 **Status:** Draft
 
-## C03 Chord
+## Chord
 
 **Term:** Chord  
 **Category:** Language Concept  
@@ -152,14 +152,14 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E02).
-- Explained By: [Scena](#c36-scena) (E44).
+- Explains: [Chorais](#chorais) (E02).
+- Explained By: [Scena](#scena) (E44).
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chorais](#c01-chorais), [Scena](#c36-scena).
+**Related Terms:** [Chorais](#chorais), [Scena](#scena).
 
 **Audience Notes:**
 - End User: Distinguishes an intended activity from its outcome.
@@ -171,11 +171,11 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 - Manager: Distinguishes described work from authorised or completed work.
 - Technical Enthusiast: Offers the score analogy without equating it with performance.
 
-**Evidence:** [Narrative 5][N5]; [Graph C03][GC], E02/E44; [developer matrix route][AM]; [Level 2][L2]. Basis: R001/R003; F03 via [source register][SR].
+**Evidence:** [Narrative 5][N5]; [Concept graph][GC], E02/E44; [developer matrix route][AM]; [Level 2][L2]. Basis: R001/R003; F03 via [source register][SR].
 
 **Status:** Draft
 
-## C04 Runtime
+## Runtime
 
 **Term:** Runtime  
 **Category:** Execution Concept  
@@ -190,14 +190,14 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E03).
-- Explained By: [Restart](#c28-restart) (E33); [EffectiveIR](#c37-effectiveir) (E45).
+- Explains: [Chorais](#chorais) (E03).
+- Explained By: [Restart](#restart) (E33); [EffectiveIR](#effectiveir) (E45).
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
-- Governed By: [Runtime Governance](#c11-runtime-governance), permitted actions (E13).
+- Governed By: [Runtime Governance](#runtime-governance), permitted actions (E13).
 
-**Related Terms:** [Chorais](#c01-chorais), [Runtime Governance](#c11-runtime-governance), [Restart](#c28-restart), [EffectiveIR](#c37-effectiveir).
+**Related Terms:** [Chorais](#chorais), [Runtime Governance](#runtime-governance), [Restart](#restart), [EffectiveIR](#effectiveir).
 
 **Audience Notes:**
 - End User: Separates asking or describing from work being performed.
@@ -209,11 +209,11 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 - Manager: Distinguishes execution permission from programme acceptance.
 - Technical Enthusiast: Explains how described activity becomes performed work.
 
-**Evidence:** [Narrative 5][N5], [6][N6]; [Graph C04][GC], E03/E13/E33/E45; [BR-08][D8]; [administrator/developer routes][AM]; [Level 2][L2]. Basis: R003; F04.
+**Evidence:** [Narrative 5][N5], [6][N6]; [Concept graph][GC], E03/E13/E33/E45; [BR-08][D8]; [administrator/developer routes][AM]; [Level 2][L2]. Basis: R003; F04.
 
 **Status:** Draft
 
-## C05 Cognition
+## Cognition
 
 **Term:** Cognition  
 **Category:** Cognition Concept  
@@ -228,16 +228,16 @@ Incoming edges, original direction: Participants Participates In Chorais (E46); 
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E04).
+- Explains: [Chorais](#chorais) (E04).
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Engine Boundaries](#c09-engine-boundaries), recorded integration example (E20).
+- Participates In: [Engine Boundaries](#engine-boundaries), recorded integration example (E20).
 - Governs: None.
 - Governed By: None.
 
 Incoming edge, original direction: Personas Participates In Cognition (E43).
 
-**Related Terms:** [Chorais](#c01-chorais), [Engine Boundaries](#c09-engine-boundaries), [Personas](#c35-personas).
+**Related Terms:** [Chorais](#chorais), [Engine Boundaries](#engine-boundaries), [Personas](#personas).
 
 **Audience Notes:**
 - End User: Explains why different perspectives can contribute.
@@ -249,11 +249,11 @@ Incoming edge, original direction: Personas Participates In Cognition (E43).
 - Manager: Keeps recommendations separate from decisions.
 - Technical Enthusiast: Opens the perspective-driven exploration without superiority claims.
 
-**Evidence:** [Narrative 3][N3], [5][N5]; [Graph C05][GC], E04/E20/E43; [BR-05][D5]; [AI Engineer route][AM]; [Level 2][L2]. Basis: R001/R003; F05.
+**Evidence:** [Narrative 3][N3], [5][N5]; [Concept graph][GC], E04/E20/E43; [BR-05][D5]; [AI Engineer route][AM]; [Level 2][L2]. Basis: R001/R003; F05.
 
 **Status:** Draft
 
-## C06 Registry
+## Registry
 
 **Term:** Registry  
 **Category:** Registry Concept  
@@ -268,14 +268,14 @@ Incoming edge, original direction: Personas Participates In Cognition (E43).
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E05).
-- Explained By: [RegistryHub](#c17-registryhub) (E22); [Registry Identity](#c18-registry-identity) (E23); [Discovery](#c19-discovery) (E24).
+- Explains: [Chorais](#chorais) (E05).
+- Explained By: [RegistryHub](#registryhub) (E22); [Registry Identity](#registry-identity) (E23); [Discovery](#discovery) (E24).
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chorais](#c01-chorais), [RegistryHub](#c17-registryhub), [Registry Identity](#c18-registry-identity), [Discovery](#c19-discovery).
+**Related Terms:** [Chorais](#chorais), [RegistryHub](#registryhub), [Registry Identity](#registry-identity), [Discovery](#discovery).
 
 **Audience Notes:**
 - End User: Explains how contributors become understandable rather than interchangeable.
@@ -287,11 +287,11 @@ Incoming edge, original direction: Personas Participates In Cognition (E43).
 - Manager: Distinguishes participant information from approval decisions.
 - Technical Enthusiast: Connects platform participation with its resolution family.
 
-**Evidence:** [Narrative 6][N6]; [Graph C06][GC], E05/E22-E24; [BR-01][D1]; [matrix][AM]; [Level 3][L3]. Basis: R005; F17 retains its recorded Submitted-header caveat.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E05/E22-E24; [BR-01][D1]; [matrix][AM]; [Level 3][L3]. Basis: R005; F17 retains its recorded Submitted-header caveat.
 
 **Status:** Draft
 
-## C07 Memory
+## Memory
 
 **Term:** Memory  
 **Category:** Memory Concept  
@@ -304,9 +304,9 @@ Incoming edge, original direction: Personas Participates In Cognition (E43).
 **What It Is Not:** Not a generic persistence label or three interchangeable storage technologies.
 
 **Relationships:**
-- Contains: [Execution Memory](#c29-execution-memory) (E34); [Provider Memory](#c30-provider-memory) (E35).
+- Contains: [Execution Memory](#execution-memory) (E34); [Provider Memory](#provider-memory) (E35).
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E06).
+- Explains: [Chorais](#chorais) (E06).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
@@ -315,7 +315,7 @@ Incoming edge, original direction: Personas Participates In Cognition (E43).
 
 Incoming edge, original direction: Memory Boundary Participates In Memory (E36).
 
-**Related Terms:** [Chorais](#c01-chorais), [Execution Memory](#c29-execution-memory), [Provider Memory](#c30-provider-memory), [Memory Boundary](#c31-memory-boundary).
+**Related Terms:** [Chorais](#chorais), [Execution Memory](#execution-memory), [Provider Memory](#provider-memory), [Memory Boundary](#memory-boundary).
 
 **Audience Notes:**
 - End User: Separates private exploration from material shared later.
@@ -327,11 +327,11 @@ Incoming edge, original direction: Memory Boundary Participates In Memory (E36).
 - Manager: Distinguishes recorded knowledge from tentative working material.
 - Technical Enthusiast: Introduces continuity as more than persistence.
 
-**Evidence:** [Narrative 7][N7]; [Graph C07][GC], E06/E34-E36; [BR-09][D9], [BR-10][D10]; [matrix][AM]; [Level 4][L4]. Basis: R007; F11.
+**Evidence:** [Narrative 7][N7]; [Concept graph][GC], E06/E34-E36; [BR-09][D9], [BR-10][D10]; [matrix][AM]; [Level 4][L4]. Basis: R007; F11.
 
 **Status:** Draft
 
-## C08 Federation
+## Federation
 
 **Term:** Federation  
 **Category:** Federation Concept  
@@ -346,14 +346,14 @@ Incoming edge, original direction: Memory Boundary Participates In Memory (E36).
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E07).
+- Explains: [Chorais](#chorais) (E07).
 - Explained By: None.
-- Depends On: [Authority Domains](#c32-authority-domains), with an actual crossing (E39).
+- Depends On: [Authority Domains](#authority-domains), with an actual crossing (E39).
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chorais](#c01-chorais), [Authority Domains](#c32-authority-domains).
+**Related Terms:** [Chorais](#chorais), [Authority Domains](#authority-domains).
 
 **Audience Notes:**
 - End User: Explains why remote participation need not mean shared authority.
@@ -365,11 +365,11 @@ Incoming edge, original direction: Memory Boundary Participates In Memory (E36).
 - Manager: Avoids treating cooperation as transfer of decision rights.
 - Technical Enthusiast: Distinguishes federation from ordinary distribution.
 
-**Evidence:** [Narrative 8][N8]; [Graph C08][GC], E07/E39; [BR-11][D11]; [scenario/invariants][AI]; [Level 4][L4]. Basis: R003/R004; F12.
+**Evidence:** [Narrative 8][N8]; [Concept graph][GC], E07/E39; [BR-11][D11]; [scenario/invariants][AI]; [Level 4][L4]. Basis: R003/R004; F12.
 
 **Status:** Draft
 
-## C09 Engine Boundaries
+## Engine Boundaries
 
 **Term:** Engine Boundaries  
 **Category:** Boundary Concept  
@@ -384,16 +384,16 @@ Incoming edge, original direction: Memory Boundary Participates In Memory (E36).
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E08).
+- Explains: [Chorais](#chorais) (E08).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
-- Governed By: [Architectural Governance](#c12-architectural-governance), design only (E14); [Host](#c14-host), permission for the interaction (E16).
+- Governed By: [Architectural Governance](#architectural-governance), design only (E14); [Host](#host), permission for the interaction (E16).
 
 Incoming edges, original direction: Boundary Participates In Engine Boundaries (E17); Engine Participates In Engine Boundaries (E18); Host Participates In Engine Boundaries (E19); Cognition Participates In Engine Boundaries (E20); Envelopes Participates In Engine Boundaries (E21).
 
-**Related Terms:** [Chorais](#c01-chorais), [Architectural Governance](#c12-architectural-governance), [Host](#c14-host), [Boundary](#c15-boundary), [Engine](#c16-engine), [Cognition](#c05-cognition), [Envelopes](#c38-envelopes).
+**Related Terms:** [Chorais](#chorais), [Architectural Governance](#architectural-governance), [Host](#host), [Boundary](#boundary), [Engine](#engine), [Cognition](#cognition), [Envelopes](#envelopes).
 
 **Audience Notes:**
 - End User: Shows why a capable participant does not decide its own authority.
@@ -405,11 +405,11 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 - Manager: Keeps authorisation distinct from task delegation.
 - Technical Enthusiast: Clarifies how unlike responsibilities cooperate.
 
-**Evidence:** [Narrative 5][N5], [8][N8]; [Graph C09][GC], E08/E14/E16-E21; [BR-05][D5], [BR-06][D6]; [architect route][AM]; [Levels 2][L2]/[4][L4]. Basis: R004; F06.
+**Evidence:** [Narrative 5][N5], [8][N8]; [Concept graph][GC], E08/E14/E16-E21; [BR-05][D5], [BR-06][D6]; [architect route][AM]; [Levels 2][L2]/[4][L4]. Basis: R004; F06.
 
 **Status:** Draft
 
-## C10 Fugue
+## Fugue
 
 **Term:** Fugue  
 **Category:** Programme Concept  
@@ -424,14 +424,14 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chorais](#c01-chorais) (E09).
-- Explained By: [Programme Records](#c33-programme-records) (E41); [Working State](#c34-working-state) (E42).
+- Explains: [Chorais](#chorais) (E09).
+- Explained By: [Programme Records](#programme-records) (E41); [Working State](#working-state) (E42).
 - Depends On: None.
-- Participates In: [Programme Governance](#c13-programme-governance), methodology rather than decision authority (E40).
+- Participates In: [Programme Governance](#programme-governance), methodology rather than decision authority (E40).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chorais](#c01-chorais), [Programme Governance](#c13-programme-governance), [Programme Records](#c33-programme-records), [Working State](#c34-working-state).
+**Related Terms:** [Chorais](#chorais), [Programme Governance](#programme-governance), [Programme Records](#programme-records), [Working State](#working-state).
 
 **Audience Notes:**
 - End User: Distinguishes the platform's evolution from its execution.
@@ -443,11 +443,11 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 - Manager: Provides the primary methodology entrance into governed evolution.
 - Technical Enthusiast: Supports exploration of decisions and historical reasoning.
 
-**Evidence:** [Narrative 9][N9]; [Graph C10][GC], E09/E40-E42; [BR-12/additional safeguards][D12]; [manager route][AM]; [Level 5][L5]. Basis: R001/R008; F14.
+**Evidence:** [Narrative 9][N9]; [Concept graph][GC], E09/E40-E42; [BR-12/additional safeguards][D12]; [manager route][AM]; [Level 5][L5]. Basis: R001/R008; F14.
 
 **Status:** Draft
 
-## C11 Runtime Governance
+## Runtime Governance
 
 **Term:** Runtime Governance  
 **Category:** Governance Concept  
@@ -461,15 +461,15 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 
 **Relationships:**
 - Contains: None.
-- Contained By: [Governance](#c02-governance) (E10).
+- Contained By: [Governance](#governance) (E10).
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
-- Governs: [Runtime](#c04-runtime), actions in context (E13).
+- Governs: [Runtime](#runtime), actions in context (E13).
 - Governed By: None.
 
-**Related Terms:** [Governance](#c02-governance), [Runtime](#c04-runtime).
+**Related Terms:** [Governance](#governance), [Runtime](#runtime).
 
 **Audience Notes:**
 - End User: Separates a suggestion from an authorised action.
@@ -481,11 +481,11 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 - Manager: Prevents change acceptance being treated as runtime approval.
 - Technical Enthusiast: Explains one concrete scope of intrinsic governance.
 
-**Evidence:** [Narrative 4][N4]; [Graph C11][GC], E10/E13; [BR-12][D12]; [invariant 3][AI]; [Levels 1][L1]/[4][L4]. Basis: R008.
+**Evidence:** [Narrative 4][N4]; [Concept graph][GC], E10/E13; [BR-12][D12]; [invariant 3][AI]; [Levels 1][L1]/[4][L4]. Basis: R008.
 
 **Status:** Draft
 
-## C12 Architectural Governance
+## Architectural Governance
 
 **Term:** Architectural Governance  
 **Category:** Governance Concept  
@@ -499,15 +499,15 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 
 **Relationships:**
 - Contains: None.
-- Contained By: [Governance](#c02-governance) (E11).
+- Contained By: [Governance](#governance) (E11).
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
-- Governs: [Engine Boundaries](#c09-engine-boundaries), design of responsibility separation (E14).
+- Governs: [Engine Boundaries](#engine-boundaries), design of responsibility separation (E14).
 - Governed By: None.
 
-**Related Terms:** [Governance](#c02-governance), [Engine Boundaries](#c09-engine-boundaries).
+**Related Terms:** [Governance](#governance), [Engine Boundaries](#engine-boundaries).
 
 **Audience Notes:**
 - End User: Explains why capability and authority have different roles.
@@ -519,11 +519,11 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 - Manager: Separates design decisions from programme acceptance.
 - Technical Enthusiast: Explains why boundaries have recorded rationale.
 
-**Evidence:** [Narrative 4][N4]; [Graph C12][GC], E11/E14; [BR-12][D12]; [invariant 3][AI]; [Levels 1][L1]/[4][L4]. Basis: R008; F06.
+**Evidence:** [Narrative 4][N4]; [Concept graph][GC], E11/E14; [BR-12][D12]; [invariant 3][AI]; [Levels 1][L1]/[4][L4]. Basis: R008; F06.
 
 **Status:** Draft
 
-## C13 Programme Governance
+## Programme Governance
 
 **Term:** Programme Governance  
 **Category:** Governance Concept  
@@ -537,17 +537,17 @@ Incoming edges, original direction: Boundary Participates In Engine Boundaries (
 
 **Relationships:**
 - Contains: None.
-- Contained By: [Governance](#c02-governance) (E12).
+- Contained By: [Governance](#governance) (E12).
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
-- Governs: [Chorais](#c01-chorais), evolution only (E15).
+- Governs: [Chorais](#chorais), evolution only (E15).
 - Governed By: None.
 
 Incoming edge, original direction: Fugue Participates In Programme Governance (E40).
 
-**Related Terms:** [Governance](#c02-governance), [Chorais](#c01-chorais), [Fugue](#c10-fugue).
+**Related Terms:** [Governance](#governance), [Chorais](#chorais), [Fugue](#fugue).
 
 **Audience Notes:**
 - End User: Distinguishes platform change from permission for current work.
@@ -559,11 +559,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Manager: Provides a direct route into decisions, reviews and lineage.
 - Technical Enthusiast: Makes architectural evolution and objections discoverable.
 
-**Evidence:** [Narrative 4][N4], [9][N9]; [Graph C13][GC], E12/E15/E40; [BR-12][D12]; [manager route/invariants][AM]; [Levels 1][L1]/[5][L5]. Basis: R008.
+**Evidence:** [Narrative 4][N4], [9][N9]; [Concept graph][GC], E12/E15/E40; [BR-12][D12]; [manager route/invariants][AM]; [Levels 1][L1]/[5][L5]. Basis: R008.
 
 **Status:** Draft
 
-## C14 Host
+## Host
 
 **Term:** Host  
 **Category:** Boundary Concept  
@@ -581,11 +581,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Engine Boundaries](#c09-engine-boundaries), retaining authority (E19).
-- Governs: [Engine Boundaries](#c09-engine-boundaries), interaction permission only (E16).
+- Participates In: [Engine Boundaries](#engine-boundaries), retaining authority (E19).
+- Governs: [Engine Boundaries](#engine-boundaries), interaction permission only (E16).
 - Governed By: None.
 
-**Related Terms:** [Engine Boundaries](#c09-engine-boundaries).
+**Related Terms:** [Engine Boundaries](#engine-boundaries).
 
 **Audience Notes:**
 - End User: Identifies who authorises work rather than merely suggesting it.
@@ -597,11 +597,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Manager: Distinguishes task assignment from transfer of decision rights.
 - Technical Enthusiast: Explains the "decides" role in the boundary example.
 
-**Evidence:** [Narrative 5][N5]; [Graph C14][GC], E16/E19; [BR-05][D5], [BR-06][D6]; [invariant 4][AI]; [Levels 2][L2]/[4][L4]; [R004][R4], F06.
+**Evidence:** [Narrative 5][N5]; [Concept graph][GC], E16/E19; [BR-05][D5], [BR-06][D6]; [invariant 4][AI]; [Levels 2][L2]/[4][L4]; [R004][R4], F06.
 
 **Status:** Draft
 
-## C15 Boundary
+## Boundary
 
 **Term:** Boundary  
 **Category:** Boundary Concept  
@@ -619,11 +619,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Engine Boundaries](#c09-engine-boundaries), translation and validation (E17).
+- Participates In: [Engine Boundaries](#engine-boundaries), translation and validation (E17).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Engine Boundaries](#c09-engine-boundaries).
+**Related Terms:** [Engine Boundaries](#engine-boundaries).
 
 **Audience Notes:**
 - End User: Separates conveying a request from deciding it is permitted.
@@ -635,11 +635,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Manager: Distinguishes communication responsibilities from approval.
 - Technical Enthusiast: Explains the "translates" role without a conductor analogy.
 
-**Evidence:** [Narrative 5][N5]; [Graph C15][GC], E17; [BR-06][D6]; [architect route/invariant 4][AI]; [Levels 2][L2]/[4][L4]; [R004][R4], F06.
+**Evidence:** [Narrative 5][N5]; [Concept graph][GC], E17; [BR-06][D6]; [architect route/invariant 4][AI]; [Levels 2][L2]/[4][L4]; [R004][R4], F06.
 
 **Status:** Draft
 
-## C16 Engine
+## Engine
 
 **Term:** Engine  
 **Category:** Boundary Concept  
@@ -657,11 +657,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Engine Boundaries](#c09-engine-boundaries), capability work only (E18).
+- Participates In: [Engine Boundaries](#engine-boundaries), capability work only (E18).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Engine Boundaries](#c09-engine-boundaries).
+**Related Terms:** [Engine Boundaries](#engine-boundaries).
 
 **Audience Notes:**
 - End User: Distinguishes useful work from decision authority.
@@ -673,11 +673,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Manager: Distinguishes performing a task from approving its consequences.
 - Technical Enthusiast: Explains the "performs" role in the model.
 
-**Evidence:** [Narrative 5][N5]; [Graph C16][GC], E18; [BR-05][D5]; [invariant 4][AI]; [Levels 2][L2]/[4][L4]; [R004][R4], F06.
+**Evidence:** [Narrative 5][N5]; [Concept graph][GC], E18; [BR-05][D5]; [invariant 4][AI]; [Levels 2][L2]/[4][L4]; [R004][R4], F06.
 
 **Status:** Draft
 
-## C17 RegistryHub
+## RegistryHub
 
 **Term:** RegistryHub  
 **Category:** Registry Concept  
@@ -692,14 +692,14 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Registry](#c06-registry), implementation example only (E22).
+- Explains: [Registry](#registry), implementation example only (E22).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Registry](#c06-registry).
+**Related Terms:** [Registry](#registry).
 
 **Audience Notes:**
 - End User: Keeps an implementation name from obscuring participation's purpose.
@@ -711,11 +711,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Manager: Keeps implementation references from becoming approval claims.
 - Technical Enthusiast: Supplies a concrete example rather than a complete definition.
 
-**Evidence:** [Narrative 6][N6]; [Graph C17][GC], E22; [BR-01][D1]; [Registry audience family][AM]; [Level 3][L3]. Basis: R005/F17; F17's Submitted header is not promoted.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E22; [BR-01][D1]; [Registry audience family][AM]; [Level 3][L3]. Basis: R005/F17; F17's Submitted header is not promoted.
 
 **Status:** Draft
 
-## C18 Registry Identity
+## Registry Identity
 
 **Term:** Registry Identity  
 **Category:** Registry Concept  
@@ -730,14 +730,14 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Registry](#c06-registry) (E23).
+- Explains: [Registry](#registry) (E23).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Registry](#c06-registry).
+**Related Terms:** [Registry](#registry).
 
 **Audience Notes:**
 - End User: Separates knowing a contributor's identity from trusting it.
@@ -749,11 +749,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Manager: Distinguishes who is named from who may decide.
 - Technical Enthusiast: Explains why an identifier alone does not authorise participation.
 
-**Evidence:** [Narrative 6][N6]; [Graph C18][GC], E23; [BR-04][D4]; [administrator route/invariants][AM]; [Level 3][L3]. Basis: R005/F10.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E23; [BR-04][D4]; [administrator route/invariants][AM]; [Level 3][L3]. Basis: R005/F10.
 
 **Status:** Draft
 
-## C19 Discovery
+## Discovery
 
 **Term:** Discovery  
 **Category:** Registry Concept  
@@ -768,14 +768,14 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Registry](#c06-registry), one concern only (E24).
-- Explained By: [Candidate Sets](#c20-candidate-sets) (E25).
+- Explains: [Registry](#registry), one concern only (E24).
+- Explained By: [Candidate Sets](#candidate-sets) (E25).
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Registry](#c06-registry), [Candidate Sets](#c20-candidate-sets).
+**Related Terms:** [Registry](#registry), [Candidate Sets](#candidate-sets).
 
 **Audience Notes:**
 - End User: Separates seeing options from selecting one.
@@ -787,11 +787,11 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 - Manager: Separates awareness of an option from an adoption decision.
 - Technical Enthusiast: Explains the finding side of the resolution family.
 
-**Evidence:** [Narrative 6][N6]; [Graph C19][GC], E24/E25; [BR-02][D2]; [Registry-family audience projection][AM]; [Level 3][L3]. Basis: R005/F07/F09.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E24/E25; [BR-02][D2]; [Registry-family audience projection][AM]; [Level 3][L3]. Basis: R005/F07/F09.
 
 **Status:** Draft
 
-## C20 Candidate Sets
+## Candidate Sets
 
 **Term:** Candidate Sets  
 **Category:** Registry Concept  
@@ -806,7 +806,7 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Discovery](#c19-discovery) (E25).
+- Explains: [Discovery](#discovery) (E25).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
@@ -815,7 +815,7 @@ Incoming edge, original direction: Fugue Participates In Programme Governance (E
 
 Incoming edge, original direction: Selection Depends On Candidate Sets (E26).
 
-**Related Terms:** [Discovery](#c19-discovery), [Selection](#c21-selection).
+**Related Terms:** [Discovery](#discovery), [Selection](#selection).
 
 **Audience Notes:**
 - End User: Distinguishes possible options from the chosen option.
@@ -827,11 +827,11 @@ Incoming edge, original direction: Selection Depends On Candidate Sets (E26).
 - Manager: Distinguishes consideration from commitment.
 - Technical Enthusiast: Makes the find/choose distinction concrete.
 
-**Evidence:** [Narrative 6][N6]; [Graph C20][GC], E25/E26; [BR-02][D2]; [family-level audience projection][AM]; [Level 3][L3]. Basis: F08 NR-2 via [source register][SR].
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E25/E26; [BR-02][D2]; [family-level audience projection][AM]; [Level 3][L3]. Basis: F08 NR-2 via [source register][SR].
 
 **Status:** Draft
 
-## C21 Selection
+## Selection
 
 **Term:** Selection  
 **Category:** Registry Concept  
@@ -848,14 +848,14 @@ Incoming edge, original direction: Selection Depends On Candidate Sets (E26).
 - Contained By: None.
 - Explains: None.
 - Explained By: None.
-- Depends On: [Candidate Sets](#c20-candidate-sets), stage-model inputs (E26).
+- Depends On: [Candidate Sets](#candidate-sets), stage-model inputs (E26).
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
 Incoming edges, original direction: Resolution Depends On Selection (E27); Freeze Depends On Selection (E29).
 
-**Related Terms:** [Candidate Sets](#c20-candidate-sets), [Resolution](#c22-resolution), [Freeze](#c24-freeze).
+**Related Terms:** [Candidate Sets](#candidate-sets), [Resolution](#resolution), [Freeze](#freeze).
 
 **Audience Notes:**
 - End User: Explains choosing rather than merely seeing options.
@@ -867,11 +867,11 @@ Incoming edges, original direction: Resolution Depends On Selection (E27); Freez
 - Manager: Keeps option selection distinct from a decision-right transfer.
 - Technical Enthusiast: Connects finding candidates with recording a choice.
 
-**Evidence:** [Narrative 6][N6]; [Graph C21][GC], E26/E27/E29; [BR-02][D2], [BR-03][D3]; [family-level audience projection][AM]; [Level 3][L3]. Basis: R005/F07/F08.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E26/E27/E29; [BR-02][D2], [BR-03][D3]; [family-level audience projection][AM]; [Level 3][L3]. Basis: R005/F07/F08.
 
 **Status:** Draft
 
-## C22 Resolution
+## Resolution
 
 **Term:** Resolution  
 **Category:** Registry Concept  
@@ -888,14 +888,14 @@ Incoming edges, original direction: Resolution Depends On Selection (E27); Freez
 - Contained By: None.
 - Explains: None.
 - Explained By: None.
-- Depends On: [Selection](#c21-selection), stage-sense outcomes only (E27).
+- Depends On: [Selection](#selection), stage-sense outcomes only (E27).
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
 Incoming edge, original direction: Admission Depends On Resolution (E28).
 
-**Related Terms:** [Selection](#c21-selection), [Admission](#c23-admission).
+**Related Terms:** [Selection](#selection), [Admission](#admission).
 
 **Audience Notes:**
 - End User: Separates an option being chosen from being usable.
@@ -907,11 +907,11 @@ Incoming edge, original direction: Admission Depends On Resolution (E28).
 - Manager: Separates preparation for use from approval.
 - Technical Enthusiast: Explains why finding and choosing do not finish the story.
 
-**Evidence:** [Narrative 6][N6]; [Graph C22][GC], E27/E28; [BR-03][D3]; [developer/AI Engineer routes][AM]; [Level 3][L3]. Basis: R005/F09; F08 NR-3.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E27/E28; [BR-03][D3]; [developer/AI Engineer routes][AM]; [Level 3][L3]. Basis: R005/F09; F08 NR-3.
 
 **Status:** Draft
 
-## C23 Admission
+## Admission
 
 **Term:** Admission  
 **Category:** Registry Concept  
@@ -928,12 +928,12 @@ Incoming edge, original direction: Admission Depends On Resolution (E28).
 - Contained By: None.
 - Explains: None.
 - Explained By: None.
-- Depends On: [Resolution](#c22-resolution), recorded stage model only (E28).
+- Depends On: [Resolution](#resolution), recorded stage model only (E28).
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Resolution](#c22-resolution).
+**Related Terms:** [Resolution](#resolution).
 
 **Audience Notes:**
 - End User: Separates an available contribution from permitted participation.
@@ -945,11 +945,11 @@ Incoming edge, original direction: Admission Depends On Resolution (E28).
 - Manager: Separates participation permission from programme approval.
 - Technical Enthusiast: Shows why usability and permission are different questions.
 
-**Evidence:** [Narrative 6][N6]; [Graph C23][GC], E28; [BR-03][D3], [BR-04][D4]; [permission themes, not term-specific guidance][AM]; [Level 3][L3]. Basis: R005; F08 NR-4.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E28; [BR-03][D3], [BR-04][D4]; [permission themes, not term-specific guidance][AM]; [Level 3][L3]. Basis: R005; F08 NR-4.
 
 **Status:** Draft
 
-## C24 Freeze
+## Freeze
 
 **Term:** Freeze  
 **Category:** Registry Concept  
@@ -966,14 +966,14 @@ Incoming edge, original direction: Admission Depends On Resolution (E28).
 - Contained By: None.
 - Explains: None.
 - Explained By: None.
-- Depends On: [Selection](#c21-selection), the choice being recorded (E29).
+- Depends On: [Selection](#selection), the choice being recorded (E29).
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
 Incoming edge, original direction: Selection-Equivalence Replay Depends On Freeze (E30).
 
-**Related Terms:** [Selection](#c21-selection), [Selection-Equivalence Replay](#c26-selection-equivalence-replay).
+**Related Terms:** [Selection](#selection), [Selection-Equivalence Replay](#selection-equivalence-replay).
 
 **Audience Notes:**
 - End User: Distinguishes remembering a choice from making it again.
@@ -985,11 +985,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Distinguishes evidence of selection from renewed decision-making.
 - Technical Enthusiast: Connects choice preservation with replay's comparison question.
 
-**Evidence:** [Narrative 6][N6]; [Graph C24][GC], E29/E30; [BR-07][D7]; [invariant 6][AI]; [Levels 3][L3]/[4][L4]; [R006][R6], F07.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E29/E30; [BR-07][D7]; [invariant 6][AI]; [Levels 3][L3]/[4][L4]; [R006][R6], F07.
 
 **Status:** Draft
 
-## C25 Replay
+## Replay
 
 **Term:** Replay  
 **Category:** Execution Concept  
@@ -1002,7 +1002,7 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 **What It Is Not:** Not Freeze, Restart, fresh live selection or a promise to reproduce side effects.
 
 **Relationships:**
-- Contains: [Selection-Equivalence Replay](#c26-selection-equivalence-replay) (E31); [Recorded-Artefact Replay](#c27-recorded-artefact-replay) (E32).
+- Contains: [Selection-Equivalence Replay](#selection-equivalence-replay) (E31); [Recorded-Artefact Replay](#recorded-artefact-replay) (E32).
 - Contained By: None.
 - Explains: None.
 - Explained By: None.
@@ -1011,7 +1011,7 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Selection-Equivalence Replay](#c26-selection-equivalence-replay), [Recorded-Artefact Replay](#c27-recorded-artefact-replay).
+**Related Terms:** [Selection-Equivalence Replay](#selection-equivalence-replay), [Recorded-Artefact Replay](#recorded-artefact-replay).
 
 **Audience Notes:**
 - End User: Separates checking past evidence from doing the work again.
@@ -1023,11 +1023,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Prevents validation being mistaken for resumed activity.
 - Technical Enthusiast: Offers two precise meanings rather than one broad metaphor.
 
-**Evidence:** [Narrative 6][N6]; [Graph C25][GC], E31/E32; [BR-07][D7], [BR-08][D8]; [administrator route/invariants][AM]; [Level 4][L4]; [R006][R6].
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E31/E32; [BR-07][D7], [BR-08][D8]; [administrator route/invariants][AM]; [Level 4][L4]; [R006][R6].
 
 **Status:** Draft
 
-## C26 Selection-Equivalence Replay
+## Selection-Equivalence Replay
 
 **Term:** Selection-Equivalence Replay  
 **Category:** Execution Concept  
@@ -1041,15 +1041,15 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 
 **Relationships:**
 - Contains: None.
-- Contained By: [Replay](#c25-replay) (E31).
+- Contained By: [Replay](#replay) (E31).
 - Explains: None.
 - Explained By: None.
-- Depends On: [Freeze](#c24-freeze), comparison outcome plus recorded inputs (E30).
+- Depends On: [Freeze](#freeze), comparison outcome plus recorded inputs (E30).
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Replay](#c25-replay), [Freeze](#c24-freeze).
+**Related Terms:** [Replay](#replay), [Freeze](#freeze).
 
 **Audience Notes:**
 - End User: Explains checking whether the recorded choice can be re-derived.
@@ -1061,11 +1061,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Distinguishes checking a decision trail from reopening adoption.
 - Technical Enthusiast: Makes the compare-versus-continue distinction concrete.
 
-**Evidence:** [Narrative 6][N6]; [Graph C26][GC], E30/E31; [BR-07][D7], [BR-08][D8]; [invariant 6][AI]; [Level 4][L4]; [R006][R6], F07/F08.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E30/E31; [BR-07][D7], [BR-08][D8]; [invariant 6][AI]; [Level 4][L4]; [R006][R6], F07/F08.
 
 **Status:** Draft
 
-## C27 Recorded-Artefact Replay
+## Recorded-Artefact Replay
 
 **Term:** Recorded-Artefact Replay  
 **Category:** Execution Concept  
@@ -1079,7 +1079,7 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 
 **Relationships:**
 - Contains: None.
-- Contained By: [Replay](#c25-replay) (E32).
+- Contained By: [Replay](#replay) (E32).
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
@@ -1087,7 +1087,7 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Replay](#c25-replay).
+**Related Terms:** [Replay](#replay).
 
 **Audience Notes:**
 - End User: Separates examining a record from repeating an action.
@@ -1099,11 +1099,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Distinguishes examining evidence from continuing work.
 - Technical Enthusiast: Explains why replay need not mean performing again.
 
-**Evidence:** [Narrative 6][N6]; [Graph C27][GC], E32; [BR-07][D7], [BR-08][D8]; [invariant 6][AI]; [Level 4][L4]; [R006][R6], F06.
+**Evidence:** [Narrative 6][N6]; [Concept graph][GC], E32; [BR-07][D7], [BR-08][D8]; [invariant 6][AI]; [Level 4][L4]; [R006][R6], F06.
 
 **Status:** Draft
 
-## C28 Restart
+## Restart
 
 **Term:** Restart  
 **Category:** Execution Concept  
@@ -1118,14 +1118,14 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Runtime](#c04-runtime), continuation without a recovery guarantee (E33).
+- Explains: [Runtime](#runtime), continuation without a recovery guarantee (E33).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Runtime](#c04-runtime).
+**Related Terms:** [Runtime](#runtime).
 
 **Audience Notes:**
 - End User: Distinguishes continuing an activity from checking its past record.
@@ -1137,11 +1137,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Distinguishes resumed work from validation or renewed approval.
 - Technical Enthusiast: Explains the "continue" question beside compare and validate.
 
-**Evidence:** [Narrative 6][N6], [U-03][NU]; [Graph C28][GC], E33; [BR-08][D8]; [administrator route/invariants][AM]; [Level 4][L4]; [R006][R6].
+**Evidence:** [Narrative 6][N6], [U-03][NU]; [Concept graph][GC], E33; [BR-08][D8]; [administrator route/invariants][AM]; [Level 4][L4]; [R006][R6].
 
 **Status:** Draft
 
-## C29 Execution Memory
+## Execution Memory
 
 **Term:** Execution Memory  
 **Category:** Memory Concept  
@@ -1155,15 +1155,15 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 
 **Relationships:**
 - Contains: None.
-- Contained By: [Memory](#c07-memory) (E34).
-- Explains: [Memory Boundary](#c31-memory-boundary), execution-private side (E37).
+- Contained By: [Memory](#memory) (E34).
+- Explains: [Memory Boundary](#memory-boundary), execution-private side (E37).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Memory](#c07-memory), [Memory Boundary](#c31-memory-boundary).
+**Related Terms:** [Memory](#memory), [Memory Boundary](#memory-boundary).
 
 **Audience Notes:**
 - End User: Explains why private exploration is not automatically shared knowledge.
@@ -1175,11 +1175,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Distinguishes working alternatives from shared conclusions.
 - Technical Enthusiast: Explains why temporary-versus-permanent is insufficient.
 
-**Evidence:** [Narrative 7][N7]; [Graph C29][GC], E34/E37; [BR-09][D9]; [memory invariant][AI]; [Level 4][L4]; [R007][R7], F11.
+**Evidence:** [Narrative 7][N7]; [Concept graph][GC], E34/E37; [BR-09][D9]; [memory invariant][AI]; [Level 4][L4]; [R007][R7], F11.
 
 **Status:** Draft
 
-## C30 Provider Memory
+## Provider Memory
 
 **Term:** Provider Memory  
 **Category:** Memory Concept  
@@ -1193,15 +1193,15 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 
 **Relationships:**
 - Contains: None.
-- Contained By: [Memory](#c07-memory) (E35).
-- Explains: [Memory Boundary](#c31-memory-boundary), cross-execution side (E38).
+- Contained By: [Memory](#memory) (E35).
+- Explains: [Memory Boundary](#memory-boundary), cross-execution side (E38).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Memory](#c07-memory), [Memory Boundary](#c31-memory-boundary).
+**Related Terms:** [Memory](#memory), [Memory Boundary](#memory-boundary).
 
 **Audience Notes:**
 - End User: Explains continuity without promising every execution sees everything.
@@ -1213,11 +1213,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Separates shared conclusions from automatic approval.
 - Technical Enthusiast: Explains continuity beyond one execution without storage reduction.
 
-**Evidence:** [Narrative 7][N7]; [Graph C30][GC], E35/E38; [BR-09][D9]; [memory invariant][AI]; [Level 4][L4]; [R007][R7], F11.
+**Evidence:** [Narrative 7][N7]; [Concept graph][GC], E35/E38; [BR-09][D9]; [memory invariant][AI]; [Level 4][L4]; [R007][R7], F11.
 
 **Status:** Draft
 
-## C31 Memory Boundary
+## Memory Boundary
 
 **Term:** Memory Boundary  
 **Category:** Boundary Concept  
@@ -1233,13 +1233,13 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Contains: None.
 - Contained By: None.
 - Explains: None.
-- Explained By: [Execution Memory](#c29-execution-memory) (E37); [Provider Memory](#c30-provider-memory) (E38).
+- Explained By: [Execution Memory](#execution-memory) (E37); [Provider Memory](#provider-memory) (E38).
 - Depends On: None.
-- Participates In: [Memory](#c07-memory), mediated movement (E36).
+- Participates In: [Memory](#memory), mediated movement (E36).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Memory](#c07-memory), [Execution Memory](#c29-execution-memory), [Provider Memory](#c30-provider-memory).
+**Related Terms:** [Memory](#memory), [Execution Memory](#execution-memory), [Provider Memory](#provider-memory).
 
 **Audience Notes:**
 - End User: Explains why private material is not shared invisibly.
@@ -1251,11 +1251,11 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 - Manager: Keeps tentative work distinct from promoted material.
 - Technical Enthusiast: Highlights interpretation as well as transport.
 
-**Evidence:** [Narrative 7][N7]; [Graph C31][GC], E36-E38; [BR-10][D10]; [architect route/memory invariant][AM]; [Level 4][L4]; [R007][R7], F11.
+**Evidence:** [Narrative 7][N7]; [Concept graph][GC], E36-E38; [BR-10][D10]; [architect route/memory invariant][AM]; [Level 4][L4]; [R007][R7], F11.
 
 **Status:** Draft
 
-## C32 Authority Domains
+## Authority Domains
 
 **Term:** Authority Domains  
 **Category:** Federation Concept  
@@ -1279,7 +1279,7 @@ Incoming edge, original direction: Selection-Equivalence Replay Depends On Freez
 
 Incoming edge, original direction: Federation Depends On Authority Domains, with an actual crossing required (E39).
 
-**Related Terms:** [Federation](#c08-federation).
+**Related Terms:** [Federation](#federation).
 
 **Audience Notes:**
 - End User: Separates remote participation from shared control.
@@ -1291,11 +1291,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Separates collaboration from transfer of decision rights.
 - Technical Enthusiast: Explains why two named domains alone are insufficient.
 
-**Evidence:** [Narrative 8][N8]; [Graph C32][GC], E39; [BR-11][D11]; [federation invariant][AI]; [Level 4][L4]. Basis: R003/R004/F12.
+**Evidence:** [Narrative 8][N8]; [Concept graph][GC], E39; [BR-11][D11]; [federation invariant][AI]; [Level 4][L4]. Basis: R003/R004/F12.
 
 **Status:** Draft
 
-## C33 Programme Records
+## Programme Records
 
 **Term:** Programme Records  
 **Category:** Programme Concept  
@@ -1310,14 +1310,14 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Fugue](#c10-fugue), preserving programme reasoning/history (E41).
+- Explains: [Fugue](#fugue), preserving programme reasoning/history (E41).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Fugue](#c10-fugue).
+**Related Terms:** [Fugue](#fugue).
 
 **Audience Notes:**
 - End User: Provides context for why the platform changed.
@@ -1329,11 +1329,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Makes decision and programme history understandable.
 - Technical Enthusiast: Opens the historical account beyond current implementation.
 
-**Evidence:** [Narrative 9][N9]; [Graph C33][GC], E41; [manager route][AM]; [Level 5][L5]. Basis: R008/F14; no dedicated BR entry.
+**Evidence:** [Narrative 9][N9]; [Concept graph][GC], E41; [manager route][AM]; [Level 5][L5]. Basis: R008/F14; no dedicated BR entry.
 
 **Status:** Draft
 
-## C34 Working State
+## Working State
 
 **Term:** Working State  
 **Category:** Programme Concept  
@@ -1348,14 +1348,14 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Fugue](#c10-fugue), current/staging role only (E42).
+- Explains: [Fugue](#fugue), current/staging role only (E42).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Fugue](#c10-fugue).
+**Related Terms:** [Fugue](#fugue).
 
 **Audience Notes:**
 - End User: Distinguishes current preparation from settled recorded history.
@@ -1367,11 +1367,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Distinguishes programme work in progress from permanent records.
 - Technical Enthusiast: Makes the evolution process visible without flattening its records.
 
-**Evidence:** [Narrative 9][N9]; [Graph C34][GC], E42; [manager route][AM]; [Level 5][L5]. Basis: F14/F15; no dedicated BR entry.
+**Evidence:** [Narrative 9][N9]; [Concept graph][GC], E42; [manager route][AM]; [Level 5][L5]. Basis: F14/F15; no dedicated BR entry.
 
 **Status:** Draft
 
-## C35 Personas
+## Personas
 
 **Term:** Personas  
 **Category:** Cognition Concept  
@@ -1389,11 +1389,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Cognition](#c05-cognition), perspective contribution (E43).
+- Participates In: [Cognition](#cognition), perspective contribution (E43).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Cognition](#c05-cognition).
+**Related Terms:** [Cognition](#cognition).
 
 **Audience Notes:**
 - End User: Explains differing views on the same question.
@@ -1405,11 +1405,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Distinguishes differing viewpoints from authorised decisions.
 - Technical Enthusiast: Supports exploration of challenge and dissent beside agreement.
 
-**Evidence:** [Narrative 3][N3], [5][N5]; [Graph C35][GC], E43; [End User/AI Engineer routes][AM]; [Level 2][L2]. Basis: R001/R009; no dedicated BR entry.
+**Evidence:** [Narrative 3][N3], [5][N5]; [Concept graph][GC], E43; [End User/AI Engineer routes][AM]; [Level 2][L2]. Basis: R001/R009; no dedicated BR entry.
 
 **Status:** Draft
 
-## C36 Scena
+## Scena
 
 **Term:** Scena  
 **Category:** Language Concept  
@@ -1417,21 +1417,21 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 
 **Purpose:** Provide a language-level example after the platform foundation.
 
-**Scope:** The declaration role recorded by C36/E44; syntax and lifecycle mechanics are not explained in these five drafts.
+**Scope:** The declaration role recorded by Scena/E44; syntax and lifecycle mechanics are not explained in these five drafts.
 
 **What It Is Not:** Not Chorais as a whole or a first-contact prerequisite.
 
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Chord](#c03-chord), later declaration example (E44).
+- Explains: [Chord](#chord), later declaration example (E44).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chord](#c03-chord).
+**Related Terms:** [Chord](#chord).
 
 **Audience Notes:**
 - End User: Can defer language detail without losing the platform purpose.
@@ -1443,11 +1443,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Does not need its mechanics to understand programme evolution.
 - Technical Enthusiast: Offers a later route into the language account.
 
-**Evidence:** [Graph C36][GC], E44; [Level 2][L2]; [developer route as family context][AM]. Basis: R002/F01/F03 via [source register][SR]. No standalone Narrative explanation or BR entry.
+**Evidence:** [Concept graph][GC], E44; [Level 2][L2]; [developer route as family context][AM]. Basis: R002/F01/F03 via [source register][SR]. No standalone Narrative explanation or BR entry.
 
 **Status:** Draft
 
-## C37 EffectiveIR
+## EffectiveIR
 
 **Term:** EffectiveIR  
 **Category:** Execution Concept  
@@ -1455,21 +1455,21 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 
 **Purpose:** Illustrate preparation for execution after the basic role distinction is understood.
 
-**Scope:** C37/E45's representation role; the drafts do not specify its full shape or transformation pipeline.
+**Scope:** EffectiveIR/E45's representation role; the drafts do not specify its full shape or transformation pipeline.
 
 **What It Is Not:** Not the platform, all Runtime responsibilities or an introductory prerequisite.
 
 **Relationships:**
 - Contains: None.
 - Contained By: None.
-- Explains: [Runtime](#c04-runtime), preparation example only (E45).
+- Explains: [Runtime](#runtime), preparation example only (E45).
 - Explained By: None.
 - Depends On: None.
 - Participates In: None.
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Runtime](#c04-runtime).
+**Related Terms:** [Runtime](#runtime).
 
 **Audience Notes:**
 - End User: Can defer representation detail while understanding performed work.
@@ -1481,11 +1481,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Can understand decision lineage without compiler internals.
 - Technical Enthusiast: Provides a later technical route without inventing a pipeline.
 
-**Evidence:** [Graph C37][GC], E45; [Level 2][L2]; [developer technical-depth context][AM]. Basis: R002/F01/F03 via [source register][SR]. No standalone Narrative explanation or BR entry.
+**Evidence:** [Concept graph][GC], E45; [Level 2][L2]; [developer technical-depth context][AM]. Basis: R002/F01/F03 via [source register][SR]. No standalone Narrative explanation or BR entry.
 
 **Status:** Draft
 
-## C38 Envelopes
+## Envelopes
 
 **Term:** Envelopes  
 **Category:** Boundary Concept  
@@ -1493,7 +1493,7 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 
 **Purpose:** Name the exchange-carriage role in the boundary model.
 
-**Scope:** C38/E21's engine-seam account; payload fields and protocol mechanics are not specified here.
+**Scope:** Envelopes/E21's engine-seam account; payload fields and protocol mechanics are not specified here.
 
 **What It Is Not:** Not the Host's authority decision or an invented exchange schema.
 
@@ -1503,11 +1503,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Engine Boundaries](#c09-engine-boundaries), exchange carriage (E21).
+- Participates In: [Engine Boundaries](#engine-boundaries), exchange carriage (E21).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Engine Boundaries](#c09-engine-boundaries).
+**Related Terms:** [Engine Boundaries](#engine-boundaries).
 
 **Audience Notes:**
 - End User: Shows that carrying a request is distinct from deciding it.
@@ -1519,11 +1519,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Distinguishes carried information from programme approval.
 - Technical Enthusiast: Names how meaning crosses an integration seam.
 
-**Evidence:** [Graph C38][GC], E21; [BR-06 as responsibility context][D6]; [Level 4][L4]; [boundary-family audience projection][AM]. Basis: F06 via [source register][SR]. No Narrative term definition or dedicated BR entry.
+**Evidence:** [Concept graph][GC], E21; [BR-06 as responsibility context][D6]; [Level 4][L4]; [boundary-family audience projection][AM]. Basis: F06 via [source register][SR]. No Narrative term definition or dedicated BR entry.
 
 **Status:** Draft
 
-## C39 Participants
+## Participants
 
 **Term:** Participants  
 **Category:** Participation Concept  
@@ -1541,11 +1541,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Chorais](#c01-chorais), constrained contributions (E46).
+- Participates In: [Chorais](#chorais), constrained contributions (E46).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chorais](#c01-chorais).
+**Related Terms:** [Chorais](#chorais).
 
 **Audience Notes:**
 - End User: Explains whose contributions inform an answer.
@@ -1557,11 +1557,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Separates involvement from decision rights.
 - Technical Enthusiast: Opens the multi-participant premise without outcome guarantees.
 
-**Evidence:** [Narrative 2-3][N3]; [Graph C39][GC], E46; [End User route/invariant 2][AM]; [Levels 1][L1]/[2][L2]. Basis: R001/R009; no dedicated BR entry.
+**Evidence:** [Narrative 2-3][N3]; [Concept graph][GC], E46; [End User route/invariant 2][AM]; [Levels 1][L1]/[2][L2]. Basis: R001/R009; no dedicated BR entry.
 
 **Status:** Draft
 
-## C40 Providers
+## Providers
 
 **Term:** Providers  
 **Category:** Participation Concept  
@@ -1579,11 +1579,11 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Explains: None.
 - Explained By: None.
 - Depends On: None.
-- Participates In: [Chorais](#c01-chorais), illustrative capability contribution (E47).
+- Participates In: [Chorais](#chorais), illustrative capability contribution (E47).
 - Governs: None.
 - Governed By: None.
 
-**Related Terms:** [Chorais](#c01-chorais).
+**Related Terms:** [Chorais](#chorais).
 
 **Audience Notes:**
 - End User: Makes the shared evaluation question concrete.
@@ -1595,7 +1595,7 @@ Incoming edge, original direction: Federation Depends On Authority Domains, with
 - Manager: Keeps recommendation and adoption decision separate.
 - Technical Enthusiast: Connects the scenario with governed participation.
 
-**Evidence:** [Narrative 2][N2], [6][N6]; [Graph C40][GC], E47; [shared audience scenario][AS]; [Level 3 as family placement][L3]. Basis: R005/R007; no dedicated BR entry or complete taxonomy.
+**Evidence:** [Narrative 2][N2], [6][N6]; [Concept graph][GC], E47; [shared audience scenario][AS]; [Level 3 as family placement][L3]. Basis: R005/R007; no dedicated BR entry or complete taxonomy.
 
 **Status:** Draft
 

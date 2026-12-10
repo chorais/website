@@ -29,14 +29,14 @@ Completion is an intended conceptual stopping point, not demonstrated learning,
 operator competence or authorisation. Arrows below indicate **reading order only**.
 
 - **Entry Point:** Home's purpose statement, then "Why Chorais Exists".
-- **Primary Route:** Common foundation -> shared C39/C40 example ->
-  accountability and limits -> selected C06 overview and C18/authority contrast,
+- **Primary Route:** Common foundation -> shared Participants/Providers example ->
+  accountability and limits -> selected Registry overview and Registry Identity/authority contrast,
   with context supplied inline rather than registry mechanics.
-- **Optional Route:** C32/C08's basic crossing distinction or C13/C10/C33/C34
+- **Optional Route:** Authority Domains/Federation's basic crossing distinction or Programme Governance/Fugue/Programme Records/Working State
   if change lineage matters.
 - **Advanced Route:** Registry/Federation internals and engineering references
   are available, not prerequisites for understanding purpose.
-- **Reference Route:** LX-01 C01/C02 and relevant accountability terms;
+- **Reference Route:** LX-01 Chorais/Governance and relevant accountability terms;
   Evidence / Reservations and publication status.
 - **Completion Point:** Can state the organisational purpose and what evidence
   would still be needed for trust, adoption or ROI.
@@ -49,18 +49,18 @@ internals. It does not convert an intended outcome into a business case.
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C39 Participants](../concepts/participants.md)
-- [C40 Providers](../concepts/providers.md)
-- [C06 Registry](../concepts/registry.md)
-- [C18 Registry Identity](../concepts/registry-identity.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
-- [C08 Federation](../concepts/federation.md)
-- [C13 Programme Governance](../concepts/programme-governance.md)
-- [C10 Fugue](../concepts/fugue.md)
-- [C33 Programme Records](../concepts/programme-records.md)
-- [C34 Working State](../concepts/working-state.md)
-- [C01 Chorais](../concepts/chorais.md)
-- [C02 Governance](../concepts/governance.md)
+- [Participants](../concepts/participants.md)
+- [Providers](../concepts/providers.md)
+- [Registry](../concepts/registry.md)
+- [Registry Identity](../concepts/registry-identity.md)
+- [Authority Domains](../concepts/authority-domains.md)
+- [Federation](../concepts/federation.md)
+- [Programme Governance](../concepts/programme-governance.md)
+- [Fugue](../concepts/fugue.md)
+- [Programme Records](../concepts/programme-records.md)
+- [Working State](../concepts/working-state.md)
+- [Chorais](../concepts/chorais.md)
+- [Governance](../concepts/governance.md)
 
 ## Route Context
 

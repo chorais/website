@@ -1,5 +1,5 @@
 ---
-title: "C16 Engine"
+title: "Engine"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C16 Engine
+# Engine
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,7 +36,7 @@ Engine owns capability and performs the permitted request within Host-owned auth
 
 ## Related Concepts
 
-- [C09 Engine Boundaries](engine-boundaries.md)
+- [Engine Boundaries](engine-boundaries.md)
 
 ### Recorded Relationships
 
@@ -44,7 +44,7 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E18](../relationships/index.md#e18) | [C16 Engine](engine.md) | Participates In | [C09 Engine Boundaries](engine-boundaries.md) | Engine performs the permitted capability work without owning authority | H; R004 |
+| [E18](../relationships/index.md#e18) | [Engine](engine.md) | Participates In | [Engine Boundaries](engine-boundaries.md) | Engine performs the permitted capability work without owning authority | H; R004 |
 
 ## Key Distinctions
 
@@ -59,19 +59,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C09 Engine Boundaries](engine-boundaries.md)
+- [Engine Boundaries](engine-boundaries.md)
 
-Locate capability without transferring authority: LX-01 C16; LX-03 E18
+Locate capability without transferring authority: LX-01 Engine; LX-03 E18
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Graph C16](../reference/concept-graph.md#3-concept-catalogue), E18; [BR-05](../reference/boundary-register.md#br-05-host-authority--engine-capability); [invariant 4](../learning/audience-matrix.md#3-invariants); [Levels 2](../reference/entry-framework.md#level-2---execution)/[4](../reference/entry-framework.md#level-4---boundaries); [R004](../evidence/sources.md#source-80), F06.
+[Narrative 5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E18; [BR-05](../reference/boundary-register.md#br-05-host-authority--engine-capability); [invariant 4](../learning/audience-matrix.md#3-invariants); [Levels 2](../reference/entry-framework.md#level-2---execution)/[4](../reference/entry-framework.md#level-4---boundaries); [R004](../evidence/sources.md#source-80), F06.
 
 ## Current Status
 

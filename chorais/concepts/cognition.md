@@ -1,5 +1,5 @@
 ---
-title: "C05 Cognition"
+title: "Cognition"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C05 Cognition
+# Cognition
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,9 +36,9 @@ Cognition supplies reasoning-oriented capability within governed platform activi
 
 ## Related Concepts
 
-- [C01 Chorais](chorais.md)
-- [C09 Engine Boundaries](engine-boundaries.md)
-- [C35 Personas](personas.md)
+- [Chorais](chorais.md)
+- [Engine Boundaries](engine-boundaries.md)
+- [Personas](personas.md)
 
 ### Recorded Relationships
 
@@ -46,9 +46,9 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E04](../relationships/index.md#e04) | [C05 Cognition](cognition.md) | Explains | [C01 Chorais](chorais.md) | Cognition explains reasoning-oriented capability | H; R003 |
-| [E20](../relationships/index.md#e20) | [C05 Cognition](cognition.md) | Participates In | [C09 Engine Boundaries](engine-boundaries.md) | Cognition is the recorded engine-integration example, not every possible engine | H; R003/F06 |
-| [E43](../relationships/index.md#e43) | [C35 Personas](personas.md) | Participates In | [C05 Cognition](cognition.md) | Personas express differing perspectives in the cognition account | H; R001 |
+| [E04](../relationships/index.md#e04) | [Cognition](cognition.md) | Explains | [Chorais](chorais.md) | Cognition explains reasoning-oriented capability | H; R003 |
+| [E20](../relationships/index.md#e20) | [Cognition](cognition.md) | Participates In | [Engine Boundaries](engine-boundaries.md) | Cognition is the recorded engine-integration example, not every possible engine | H; R003/F06 |
+| [E43](../relationships/index.md#e43) | [Personas](personas.md) | Participates In | [Cognition](cognition.md) | Personas express differing perspectives in the cognition account | H; R001 |
 
 ## Key Distinctions
 
@@ -62,19 +62,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C01 Chorais](chorais.md)
+- [Chorais](chorais.md)
 
-Place reasoning in the platform rather than make it the platform: LX-01 C05; AC-01/03
+Place reasoning in the platform rather than make it the platform: LX-01 Cognition; AC-01/03
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 3](../foundations/handbook.md#3-organised-intelligence), [5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Graph C05](../reference/concept-graph.md#3-concept-catalogue), E04/E20/E43; [BR-05](../reference/boundary-register.md#br-05-host-authority--engine-capability); [AI Engineer route](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R001/R003; F05.
+[Narrative 3](../foundations/handbook.md#3-organised-intelligence), [5](../foundations/handbook.md#5-chord-runtime-and-cognition); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E04/E20/E43; [BR-05](../reference/boundary-register.md#br-05-host-authority--engine-capability); [AI Engineer route](../learning/audience-matrix.md#1-translation-matrix); [Level 2](../reference/entry-framework.md#level-2---execution). Basis: R001/R003; F05.
 
 ## Current Status
 

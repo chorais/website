@@ -41,15 +41,15 @@ workflow or evidence of improved reasoning, trust or ROI.
 
 ## Key Concepts
 
-- [C02 Governance](concepts/governance.md)
-- [C03 Chord](concepts/chord.md)
-- [C04 Runtime](concepts/runtime.md)
-- [C05 Cognition](concepts/cognition.md)
-- [C06 Registry](concepts/registry.md)
-- [C07 Memory](concepts/memory.md)
-- [C08 Federation](concepts/federation.md)
-- [C09 Engine Boundaries](concepts/engine-boundaries.md)
-- [C10 Fugue](concepts/fugue.md)
+- [Governance](concepts/governance.md)
+- [Chord](concepts/chord.md)
+- [Runtime](concepts/runtime.md)
+- [Cognition](concepts/cognition.md)
+- [Registry](concepts/registry.md)
+- [Memory](concepts/memory.md)
+- [Federation](concepts/federation.md)
+- [Engine Boundaries](concepts/engine-boundaries.md)
+- [Fugue](concepts/fugue.md)
 
 Use the [40-concept index](concepts/index.md), [63 distinctions](distinctions/anti-collapse-index.md)
 and [47 scoped relationships](relationships/index.md) for precise lookup.

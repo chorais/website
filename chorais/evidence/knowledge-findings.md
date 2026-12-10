@@ -37,7 +37,7 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q037](sources.md#source-35),
   Q039, Q200.
-- **Concepts:** C01-C40; the link-component failure applies to every term.
+- **Concepts:** Chorais-Providers; the link-component failure applies to every term.
 - **Affected Artefacts:** Narrative, original five Foundations, LX-01/LX-03;
   IA-01/IA-08 supply an alternative but unlinked entrance.
 - **Evidence References:** [Narrative](../foundations/handbook.md), [LX-01](../reference/lexicon.md), [IA-01](sources.md#source-25);
@@ -59,7 +59,7 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q038](sources.md#source-35),
   Q039, Q156, Q193, Q195.
-- **Concepts:** C08/C32 and the shared corpus's review/publication context.
+- **Concepts:** Federation/Authority Domains and the shared corpus's review/publication context.
 - **Affected Artefacts:** FR-03/05, LX-05 TG-21, DM-01/05/07/08, AM-01, IA-08/09.
 - **Evidence References:** [FR-03](amendment-requirement.md), [LX-05](../reference/known-gaps.md), [DM-07](sources.md#source-22),
   [AM-01](am-01.md), [IA-08](sources.md#source-32).
@@ -77,9 +77,9 @@ defects. No source has been repaired.
 ## KGF-03 - Context-free remains unexplained at the requested plain-language depth
 
 - **Question ID:** [Q124](sources.md#source-35).
-- **Concepts:** C30 Provider Memory.
-- **Affected Artefacts:** Narrative 7, LX-01 C30, LX-05 TG-06, FR-01 FND-03.
-- **Evidence References:** [C30](../concepts/provider-memory.md), [LX-05](../reference/known-gaps.md), [FR-01](foundations-review.md).
+- **Concepts:** Provider Memory.
+- **Affected Artefacts:** Narrative 7, LX-01 Provider Memory, LX-05 TG-06, FR-01 FND-03.
+- **Evidence References:** [Provider Memory](../concepts/provider-memory.md), [LX-05](../reference/known-gaps.md), [FR-01](foundations-review.md).
 - **Severity:** **Minor**.
 - **Gap record:** Reader looked at the definition/scope and found sanctioned
   cross-execution sharing, but not which context context-free excludes.
@@ -92,9 +92,9 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q077](sources.md#source-35),
   Q078, Q090, Q184.
-- **Concepts:** C21/C22/C23.
-- **Affected Artefacts:** Narrative 6, BR-03, LX-01 C22, DM-03, IA-03.
-- **Evidence References:** [C22](../concepts/resolution.md), [Narrative 6](../foundations/handbook.md#6-registry-and-participation), [DM-03](sources.md#source-18).
+- **Concepts:** Selection/Resolution/Admission.
+- **Affected Artefacts:** Narrative 6, BR-03, LX-01 Resolution, DM-03, IA-03.
+- **Evidence References:** [Resolution](../concepts/resolution.md), [Narrative 6](../foundations/handbook.md#6-registry-and-participation), [DM-03](sources.md#source-18).
 - **Severity:** **Moderate**.
 - **Gap record:** Reader found explicit process/stage warnings and a
   stage-only Selection dependency. The reviewed corpus does not supply paired
@@ -109,7 +109,7 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q057](sources.md#source-35),
   Q044, Q052, Q056.
-- **Concepts:** C09/C12/C13/C14.
+- **Concepts:** Engine Boundaries/Architectural Governance/Programme Governance/Host.
 - **Affected Artefacts:** Graph governance projection/caption; IA-06.
 - **Evidence References:** [Graph projection](../reference/concept-graph.md#2-visual-hierarchy), [FR-01 FND-02](foundations-review.md).
 - **Severity:** **Minor**.
@@ -125,7 +125,7 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q046](sources.md#source-35),
   Q047, Q048, Q064, Q066, Q067, Q083-Q087, Q099, Q183; Q030 for installation.
-- **Concepts:** C01/C06/C17/C18/C19/C20/C21/C23/C36/C37/C38/C39/C40.
+- **Concepts:** Chorais/Registry/RegistryHub/Registry Identity/Discovery/Candidate Sets/Selection/Admission/Scena/EffectiveIR/Envelopes/Participants/Providers.
 - **Affected Artefacts:** LX-01 role entries, LX-05 TG-01-05/07/13/14/19,
   Graph class explanation and source routes.
 - **Evidence References:** [LX-05](../reference/known-gaps.md), [Graph](../reference/concept-graph.md), [LX-01](../reference/lexicon.md),
@@ -145,8 +145,8 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q128](sources.md#source-35),
   Q129, Q132, Q133, Q138, Q140.
-- **Concepts:** C07/C29/C30/C31.
-- **Affected Artefacts:** Narrative 7/U-05, LX-01 C31, LX-05 TG-09/10, FR-02 RSV-06.
+- **Concepts:** Memory/Execution Memory/Provider Memory/Memory Boundary.
+- **Affected Artefacts:** Narrative 7/U-05, LX-01 Memory Boundary, LX-05 TG-09/10, FR-02 RSV-06.
 - **Evidence References:** [Narrative 7](../foundations/handbook.md#7-memory-and-continuity), [LX-05](../reference/known-gaps.md), [FR-02](reservations.md).
 - **Severity:** **Observation**.
 - **Gap record:** Reader found mediated movement, attribution and a negative
@@ -161,8 +161,8 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q151](sources.md#source-35),
   Q152, Q153, Q159.
-- **Concepts:** C08/C32.
-- **Affected Artefacts:** Narrative 8/U-06, LX-01 C32, LX-05 TG-08/20, FR-02.
+- **Concepts:** Federation/Authority Domains.
+- **Affected Artefacts:** Narrative 8/U-06, LX-01 Authority Domains, LX-05 TG-08/20, FR-02.
 - **Evidence References:** [Narrative 8](../foundations/handbook.md#8-federation-and-authority), [LX-05](../reference/known-gaps.md), [FR-02](reservations.md).
 - **Severity:** **Observation**.
 - **Gap record:** Reader found the actual independent-authority-crossing
@@ -177,7 +177,7 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q012](sources.md#source-35),
   Q013, Q018, Q169, Q196.
-- **Concepts:** C01/C05/C35/C39/C40; programme-history context.
+- **Concepts:** Chorais/Cognition/Personas/Participants/Providers; programme-history context.
 - **Affected Artefacts:** Narrative 2/3/9/U-01/04/07, Audience scenario, FR-02.
 - **Evidence References:** [Narrative uncertainties](../foundations/handbook.md#unresolved-uncertainties), [shared scenario](../learning/audience-matrix.md#2-shared-example-should-an-organisation-adopt-a-new-ai-provider),
   [FR-02](reservations.md).
@@ -211,7 +211,7 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q179](sources.md#source-35),
   Q171-Q178, Q180.
-- **Concepts:** C01-C40 across all eight audiences.
+- **Concepts:** Chorais-Providers across all eight audiences.
 - **Affected Artefacts:** Audience Matrix, LX-01 notes, LX-04, LX-05 TG-15-17,
   DM-04, IA-04.
 - **Evidence References:** [Audience Matrix](../learning/audience-matrix.md#1-translation-matrix), [LX-04](sources.md#source-14), [LX-05](../reference/known-gaps.md).
@@ -227,7 +227,7 @@ defects. No source has been repaired.
 ## KGF-12 - No universal working/history precedence rule is supplied
 
 - **Question ID:** [Q166](sources.md#source-35).
-- **Concepts:** C33/C34.
+- **Concepts:** Programme Records/Working State.
 - **Affected Artefacts:** Narrative 9, LX-01 record/state entries, LX-05 TG-11.
 - **Evidence References:** [Narrative 9](../foundations/handbook.md#9-fugue-and-evolution), [LX-05](../reference/known-gaps.md).
 - **Severity:** **Observation**.
@@ -242,7 +242,7 @@ defects. No source has been repaired.
 
 - **Question IDs:** [Q065](sources.md#source-35),
   Q111-Q114.
-- **Concepts:** C24/C25/C26/C27/C28/C38.
+- **Concepts:** Freeze/Replay/Selection-Equivalence Replay/Recorded-Artefact Replay/Restart/Envelopes.
 - **Affected Artefacts:** Narrative 6/U-03, LX-01 replay/restart entries,
   LX-05 TG-20 and FR-02 RSV-04.
 - **Evidence References:** [Narrative 6](../foundations/handbook.md#6-registry-and-participation), [uncertainties](../foundations/handbook.md#unresolved-uncertainties), [FR-02](reservations.md).

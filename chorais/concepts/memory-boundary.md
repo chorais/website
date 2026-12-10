@@ -1,5 +1,5 @@
 ---
-title: "C31 Memory Boundary"
+title: "Memory Boundary"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C31 Memory Boundary
+# Memory Boundary
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,9 +36,9 @@ Memory Boundary mediates movement between memory contexts, including promotion, 
 
 ## Related Concepts
 
-- [C29 Execution Memory](execution-memory.md)
-- [C07 Memory](memory.md)
-- [C30 Provider Memory](provider-memory.md)
+- [Execution Memory](execution-memory.md)
+- [Memory](memory.md)
+- [Provider Memory](provider-memory.md)
 
 ### Recorded Relationships
 
@@ -46,9 +46,9 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E37](../relationships/index.md#e37) | [C29 Execution Memory](execution-memory.md) | Explains | [C31 Memory Boundary](memory-boundary.md) | The execution-private context explains one side of mediated movement | M; R007 |
-| [E36](../relationships/index.md#e36) | [C31 Memory Boundary](memory-boundary.md) | Participates In | [C07 Memory](memory.md) | The first-class boundary mediates movement; neither layer owns it | H; R007/F11 |
-| [E38](../relationships/index.md#e38) | [C30 Provider Memory](provider-memory.md) | Explains | [C31 Memory Boundary](memory-boundary.md) | The cross-execution context explains the other side | M; R007 |
+| [E37](../relationships/index.md#e37) | [Execution Memory](execution-memory.md) | Explains | [Memory Boundary](memory-boundary.md) | The execution-private context explains one side of mediated movement | M; R007 |
+| [E36](../relationships/index.md#e36) | [Memory Boundary](memory-boundary.md) | Participates In | [Memory](memory.md) | The first-class boundary mediates movement; neither layer owns it | H; R007/F11 |
+| [E38](../relationships/index.md#e38) | [Provider Memory](provider-memory.md) | Explains | [Memory Boundary](memory-boundary.md) | The cross-execution context explains the other side | M; R007 |
 
 ## Key Distinctions
 
@@ -62,20 +62,20 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C29 Execution Memory](execution-memory.md)
-- [C30 Provider Memory](provider-memory.md)
+- [Execution Memory](execution-memory.md)
+- [Provider Memory](provider-memory.md)
 
-Both contexts make mediated movement meaningful: LX-03 E37/E38; LX-01 C31; no new boundary owner
+Both contexts make mediated movement meaningful: LX-03 E37/E38; LX-01 Memory Boundary; no new boundary owner
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Graph C31](../reference/concept-graph.md#3-concept-catalogue), E36-E38; [BR-10](../reference/boundary-register.md#br-10-memory-boundary--storage-synchronisation); [architect route/memory invariant](../learning/audience-matrix.md#1-translation-matrix); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R007](../evidence/sources.md#source-83), F11.
+[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E36-E38; [BR-10](../reference/boundary-register.md#br-10-memory-boundary--storage-synchronisation); [architect route/memory invariant](../learning/audience-matrix.md#1-translation-matrix); [Level 4](../reference/entry-framework.md#level-4---boundaries); [R007](../evidence/sources.md#source-83), F11.
 
 ## Current Status
 

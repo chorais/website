@@ -30,14 +30,14 @@ operator competence or authorisation. Arrows below indicate **reading order only
 
 - **Entry Point:** Learning Paths / Administrator: "What is running, who
   authorised it, and which records exist?"
-- **Primary Route:** Common foundation -> C04 -> identity versus permission
-  (C18, with C06's role supplied inline) -> C25's scope chooser ->
-  C26/C27 contrasted with C28 -> C06's fuller participation overview.
-- **Optional Route:** C19/C20/C21, C22/C23 in their stated stage comparison,
-  and C24 when recorded selection is the question; use DM's scoped contexts.
-- **Advanced Route:** C09/C14/C15/C16 integration detail and C32/C08 crossing;
-  C07/C29/C30/C31 for memory-boundary questions.
-- **Reference Route:** LX-01 C04/C18/C25-C28; LX-02 AC-23/26-33;
+- **Primary Route:** Common foundation -> Runtime -> identity versus permission
+  (Registry Identity, with Registry's role supplied inline) -> Replay's scope chooser ->
+  Selection-Equivalence Replay/Recorded-Artefact Replay contrasted with Restart -> Registry's fuller participation overview.
+- **Optional Route:** Discovery/Candidate Sets/Selection, Resolution/Admission in their stated stage comparison,
+  and Freeze when recorded selection is the question; use DM's scoped contexts.
+- **Advanced Route:** Engine Boundaries/Host/Boundary/Engine integration detail and Authority Domains/Federation crossing;
+  Memory/Execution Memory/Provider Memory/Memory Boundary for memory-boundary questions.
+- **Reference Route:** LX-01 Runtime/Registry Identity/Replay-Restart; LX-02 AC-23/26-33;
   relevant available evidence, not an invented operational checklist.
 - **Completion Point:** Can distinguish availability, permission, recorded
   validation and known-state continuation, while identifying unverified support.
@@ -51,29 +51,29 @@ configuration, recovery procedures or proof of complete observability.
 The narrative above supplies the order and optionality. This lookup list is not
 a second ordered curriculum.
 
-- [C04 Runtime](../concepts/runtime.md)
-- [C18 Registry Identity](../concepts/registry-identity.md)
-- [C06 Registry](../concepts/registry.md)
-- [C25 Replay](../concepts/replay.md)
-- [C26 Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
-- [C27 Recorded-Artefact Replay](../concepts/recorded-artefact-replay.md)
-- [C28 Restart](../concepts/restart.md)
-- [C19 Discovery](../concepts/discovery.md)
-- [C20 Candidate Sets](../concepts/candidate-sets.md)
-- [C21 Selection](../concepts/selection.md)
-- [C22 Resolution](../concepts/resolution.md)
-- [C23 Admission](../concepts/admission.md)
-- [C24 Freeze](../concepts/freeze.md)
-- [C09 Engine Boundaries](../concepts/engine-boundaries.md)
-- [C14 Host](../concepts/host.md)
-- [C15 Boundary](../concepts/boundary.md)
-- [C16 Engine](../concepts/engine.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
-- [C08 Federation](../concepts/federation.md)
-- [C07 Memory](../concepts/memory.md)
-- [C29 Execution Memory](../concepts/execution-memory.md)
-- [C30 Provider Memory](../concepts/provider-memory.md)
-- [C31 Memory Boundary](../concepts/memory-boundary.md)
+- [Runtime](../concepts/runtime.md)
+- [Registry Identity](../concepts/registry-identity.md)
+- [Registry](../concepts/registry.md)
+- [Replay](../concepts/replay.md)
+- [Selection-Equivalence Replay](../concepts/selection-equivalence-replay.md)
+- [Recorded-Artefact Replay](../concepts/recorded-artefact-replay.md)
+- [Restart](../concepts/restart.md)
+- [Discovery](../concepts/discovery.md)
+- [Candidate Sets](../concepts/candidate-sets.md)
+- [Selection](../concepts/selection.md)
+- [Resolution](../concepts/resolution.md)
+- [Admission](../concepts/admission.md)
+- [Freeze](../concepts/freeze.md)
+- [Engine Boundaries](../concepts/engine-boundaries.md)
+- [Host](../concepts/host.md)
+- [Boundary](../concepts/boundary.md)
+- [Engine](../concepts/engine.md)
+- [Authority Domains](../concepts/authority-domains.md)
+- [Federation](../concepts/federation.md)
+- [Memory](../concepts/memory.md)
+- [Execution Memory](../concepts/execution-memory.md)
+- [Provider Memory](../concepts/provider-memory.md)
+- [Memory Boundary](../concepts/memory-boundary.md)
 
 ## Route Context
 

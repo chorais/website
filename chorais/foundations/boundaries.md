@@ -80,13 +80,13 @@ The other concerns cooperation between independently authoritative domains.
 
 ## Concept Lookup
 
-- [C07 Memory](../concepts/memory.md)
-- [C08 Federation](../concepts/federation.md)
-- [C09 Engine Boundaries](../concepts/engine-boundaries.md)
-- [C29 Execution Memory](../concepts/execution-memory.md)
-- [C30 Provider Memory](../concepts/provider-memory.md)
-- [C31 Memory Boundary](../concepts/memory-boundary.md)
-- [C32 Authority Domains](../concepts/authority-domains.md)
+- [Memory](../concepts/memory.md)
+- [Federation](../concepts/federation.md)
+- [Engine Boundaries](../concepts/engine-boundaries.md)
+- [Execution Memory](../concepts/execution-memory.md)
+- [Provider Memory](../concepts/provider-memory.md)
+- [Memory Boundary](../concepts/memory-boundary.md)
+- [Authority Domains](../concepts/authority-domains.md)
 
 ## Sources And Review Context
 

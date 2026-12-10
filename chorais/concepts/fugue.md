@@ -1,5 +1,5 @@
 ---
-title: "C10 Fugue"
+title: "Fugue"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C10 Fugue
+# Fugue
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,10 +36,10 @@ Fugue is a programme methodology for governed evolution of the estate and its re
 
 ## Related Concepts
 
-- [C01 Chorais](chorais.md)
-- [C13 Programme Governance](programme-governance.md)
-- [C33 Programme Records](programme-records.md)
-- [C34 Working State](working-state.md)
+- [Chorais](chorais.md)
+- [Programme Governance](programme-governance.md)
+- [Programme Records](programme-records.md)
+- [Working State](working-state.md)
 
 ### Recorded Relationships
 
@@ -47,10 +47,10 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E09](../relationships/index.md#e09) | [C10 Fugue](fugue.md) | Explains | [C01 Chorais](chorais.md) | Fugue explains programme evolution, not runtime authority | H; R001/R008 |
-| [E40](../relationships/index.md#e40) | [C10 Fugue](fugue.md) | Participates In | [C13 Programme Governance](programme-governance.md) | Fugue supplies methodology for evolution without becoming decision authority | H; R008/F14 |
-| [E41](../relationships/index.md#e41) | [C33 Programme Records](programme-records.md) | Explains | [C10 Fugue](fugue.md) | Programme records explain the preservation of programme reasoning/history | M; R001/F14 |
-| [E42](../relationships/index.md#e42) | [C34 Working State](working-state.md) | Explains | [C10 Fugue](fugue.md) | Working-state roles explain current reconstruction/staging, not automatic promotion | M; F14/F15 |
+| [E09](../relationships/index.md#e09) | [Fugue](fugue.md) | Explains | [Chorais](chorais.md) | Fugue explains programme evolution, not runtime authority | H; R001/R008 |
+| [E40](../relationships/index.md#e40) | [Fugue](fugue.md) | Participates In | [Programme Governance](programme-governance.md) | Fugue supplies methodology for evolution without becoming decision authority | H; R008/F14 |
+| [E41](../relationships/index.md#e41) | [Programme Records](programme-records.md) | Explains | [Fugue](fugue.md) | Programme records explain the preservation of programme reasoning/history | M; R001/F14 |
+| [E42](../relationships/index.md#e42) | [Working State](working-state.md) | Explains | [Fugue](fugue.md) | Working-state roles explain current reconstruction/staging, not automatic promotion | M; F14/F15 |
 
 ## Key Distinctions
 
@@ -65,19 +65,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C13 Programme Governance](programme-governance.md)
+- [Programme Governance](programme-governance.md)
 
-Distinguish programme evolution from runtime authority before methodology: LX-01 C10; LX-03 E40
+Distinguish programme evolution from runtime authority before methodology: LX-01 Fugue; LX-03 E40
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 9](../foundations/handbook.md#9-fugue-and-evolution); [Graph C10](../reference/concept-graph.md#3-concept-catalogue), E09/E40-E42; [BR-12/additional safeguards](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [manager route](../learning/audience-matrix.md#1-translation-matrix); [Level 5](../reference/entry-framework.md#level-5---programme). Basis: R001/R008; F14.
+[Narrative 9](../foundations/handbook.md#9-fugue-and-evolution); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E09/E40-E42; [BR-12/additional safeguards](../reference/boundary-register.md#br-12-runtime-governance--architectural-governance--programme-governance); [manager route](../learning/audience-matrix.md#1-translation-matrix); [Level 5](../reference/entry-framework.md#level-5---programme). Basis: R001/R008; F14.
 
 ## Current Status
 

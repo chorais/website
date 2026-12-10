@@ -1,5 +1,5 @@
 ---
-title: "C07 Memory"
+title: "Memory"
 generated: 2026-12-01
 generated_at: 2026-12-01
 generator: CHORAIS-WEBSITE-GENERATION-01
@@ -14,7 +14,7 @@ publication_stage: PRE-RC
 publication_status: PENDING REVIEW
 ---
 
-# C07 Memory
+# Memory
 
 **DRAFT / PRE-RC / PENDING REVIEW**
 
@@ -36,10 +36,10 @@ Memory is one concept expressed through private execution state, cross-execution
 
 ## Related Concepts
 
-- [C29 Execution Memory](execution-memory.md)
-- [C30 Provider Memory](provider-memory.md)
-- [C01 Chorais](chorais.md)
-- [C31 Memory Boundary](memory-boundary.md)
+- [Execution Memory](execution-memory.md)
+- [Provider Memory](provider-memory.md)
+- [Chorais](chorais.md)
+- [Memory Boundary](memory-boundary.md)
 
 ### Recorded Relationships
 
@@ -47,10 +47,10 @@ These are the original directed edges, not reading prerequisites.
 
 | Edge | Source | Relationship | Target | Scope | Support / Basis |
 |---|---|---|---|---|---|
-| [E34](../relationships/index.md#e34) | [C07 Memory](memory.md) | Contains | [C29 Execution Memory](execution-memory.md) | One memory concept includes the execution-private layer | H; R007/F11 |
-| [E35](../relationships/index.md#e35) | [C07 Memory](memory.md) | Contains | [C30 Provider Memory](provider-memory.md) | It also includes the context-free sharing layer | H; R007/F11 |
-| [E06](../relationships/index.md#e06) | [C07 Memory](memory.md) | Explains | [C01 Chorais](chorais.md) | Memory explains scoped working state and continuity | H; R007 |
-| [E36](../relationships/index.md#e36) | [C31 Memory Boundary](memory-boundary.md) | Participates In | [C07 Memory](memory.md) | The first-class boundary mediates movement; neither layer owns it | H; R007/F11 |
+| [E34](../relationships/index.md#e34) | [Memory](memory.md) | Contains | [Execution Memory](execution-memory.md) | One memory concept includes the execution-private layer | H; R007/F11 |
+| [E35](../relationships/index.md#e35) | [Memory](memory.md) | Contains | [Provider Memory](provider-memory.md) | It also includes the context-free sharing layer | H; R007/F11 |
+| [E06](../relationships/index.md#e06) | [Memory](memory.md) | Explains | [Chorais](chorais.md) | Memory explains scoped working state and continuity | H; R007 |
+| [E36](../relationships/index.md#e36) | [Memory Boundary](memory-boundary.md) | Participates In | [Memory](memory.md) | The first-class boundary mediates movement; neither layer owns it | H; R007/F11 |
 
 ## Key Distinctions
 
@@ -69,19 +69,19 @@ semantic edges or empirical evidence of misunderstanding. See the
 
 ## Context For This Explanation
 
-- [C04 Runtime](runtime.md)
+- [Runtime](runtime.md)
 
-Execution context makes the later memory-context contrast intelligible: LX-01 C07/C29; LX-04 L4
+Execution context makes the later memory-context contrast intelligible: LX-01 Memory/Execution Memory; LX-04 L4
 
-Context is a reading aid, not runtime order or authority. Detailed C06 teaching
-may supply C03/C04 role awareness inline rather than require completed pages.
+Context is a reading aid, not runtime order or authority. Detailed Registry teaching
+may supply Chord/Runtime role awareness inline rather than require completed pages.
 In particular,
-C22 -> C21 applies only to stage comparison, C23 -> C22 to that stage model,
+Resolution -> Selection applies only to stage comparison, Admission -> Resolution to that stage model,
 and Freeze is context for selection-equivalence replay, not all replay.
 
 ## Relevant Evidence
 
-[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Graph C07](../reference/concept-graph.md#3-concept-catalogue), E06/E34-E36; [BR-09](../reference/boundary-register.md#br-09-execution-memory--provider-memory), [BR-10](../reference/boundary-register.md#br-10-memory-boundary--storage-synchronisation); [matrix](../learning/audience-matrix.md#1-translation-matrix); [Level 4](../reference/entry-framework.md#level-4---boundaries). Basis: R007; F11.
+[Narrative 7](../foundations/handbook.md#7-memory-and-continuity); [Concept graph](../reference/concept-graph.md#3-concept-catalogue), E06/E34-E36; [BR-09](../reference/boundary-register.md#br-09-execution-memory--provider-memory), [BR-10](../reference/boundary-register.md#br-10-memory-boundary--storage-synchronisation); [matrix](../learning/audience-matrix.md#1-translation-matrix); [Level 4](../reference/entry-framework.md#level-4---boundaries). Basis: R007; F11.
 
 ## Current Status
 
