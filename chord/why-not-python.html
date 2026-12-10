@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why Chord is not written in Python: the host-language question, what describing buys over programming, and the multi-runtime, multi-mesh stretch goal — one score, many orchestras.">
+<title>Why not Python? · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="why-chord.html">Why Chord?</a></li>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">The host-language question</p>
+      <h1>Why not Python?</h1>
+      <p class="sub">Chorais runs on Python today — deliberately. Python has the strongest LLM and provider ecosystem in the world. But Chord is not written <em>in</em> Python; it is executed <em>by</em> it. That distinction is the whole strategy.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a> · <a href="why-chord.html">Why Chord?</a></p>
+
+      <h2>Python as the first runtime</h2>
+      <p>The current Chorais runtime is Python, and that is a considered choice, not a compromise. Python has the deepest ecosystem for AI work — model providers, embeddings, tool protocols, and the rapid iteration the platform itself needs. The full compiler pipeline (grammar → AST → IR → EffectiveIR → runtime) is implemented and exercised there.</p>
+      <p>So the question is not "why not Python" as a runtime. It is: <strong>why not make Python the language</strong> — why is orchestration not simply Python code calling a framework?</p>
+
+      <h2>What describing buys over programming</h2>
+      <p>If orchestration lives in host-language code, then the language of the audit is the host language — its entire surface, its mutability, its runtime behaviour. A reviewer must read the whole program to see the plan. Extracting the description into its own language changes the terms:</p>
+      <table>
+        <thead>
+          <tr><th>As host-language code</th><th>As a Chord score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>The contract is an entire programming language, versioned by whoever edits it</td><td>The contract is a small, frozen language surface (<code>X.M.1</code>)</td></tr>
+          <tr><td>Validation is whatever the code happens to check</td><td>The compiler validates the whole score before execution</td></tr>
+          <tr><td>Replay means re-running the same code and hoping</td><td>Replay is a standard: same score, same capabilities, same performance</td></tr>
+          <tr><td>The orchestration is welded to its runtime</td><td>The score outlives any one runtime — it is text, not machinery</td></tr>
+        </tbody>
+      </table>
+      <p>Python is excellent machinery. It is a poor <em>description</em> — too expressive to audit, too mutable to freeze, too entangled with its interpreter to port.</p>
+
+      <h2>The stretch goal — one score, many orchestras</h2>
+      <p>Chord's long-term goal is <strong>multi-runtime, multi-mesh execution</strong>: the same score executed by different runtimes, each chosen for what it does best. The groundwork for this is architectural, and already in place — the language's single source of truth is the platform-agnostic EBNF spec (<code>spec/chord.ebnf</code>), from which the ANTLR grammar is a generated, hash-stamped artifact. Any ANTLR target language can consume that grammar:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>the grammar path, per the multi-runtime architecture</em></span>
+        <pre><code><span class="tk-kw">spec/chord.ebnf</span>          <span class="tk-cmt">-- single source of truth</span>
+      │
+      ▼
+<span class="tk-kw">chord/grammar/Chord.g4</span>   <span class="tk-cmt">-- generated, EBNF-hash stamped</span>
+      │
+      ├── Python      <span class="tk-cmt">-- today's runtime</span>
+      ├── Go          <span class="tk-cmt">-- stretch goal (v1.1+)</span>
+      ├── Rust        <span class="tk-cmt">-- stretch goal (v1.1+)</span>
+      ├── TypeScript  <span class="tk-cmt">-- stretch goal (v1.1+)</span>
+      └── Java        <span class="tk-cmt">-- stretch goal (v1.1+)</span></code></pre>
+      </div>
+
+      <p>The ambition is to borrow each runtime's strengths without fragmenting the language:</p>
+      <ul>
+        <li><strong>Python</strong> — LLM integration and provider breadth. Already real: it is the runtime Chorais ships with.</li>
+        <li><strong>Go</strong> — a concurrency model built from the language up: cheap lightweight threads and channels, natural for fan-out stages, joins and mesh nodes. Chord's <a href="concurrency.html">declared concurrency qualifiers</a> map cleanly onto that model.</li>
+        <li><strong>Rust</strong> — memory management without a garbage collector: predictable, low-footprint execution suited to embedded and edge runtimes where an orchestration language has rarely been welcome before.</li>
+      </ul>
+      <p>A score never changes to use them. The runtime changes underneath it.</p>
+
+      <aside class="signal-note">
+        <p><strong>Status:</strong> multi-runtime is a <strong>stretch goal, not a shipped feature</strong>. Phase 1 — consolidating EBNF as the single source of truth with hash-stamped grammar generation — is complete. Parser generation per target and cross-runtime equivalence validation are the planned v1.1+ phases. Today, the supported runtime is Python.</p>
+      </aside>
+
+      <h2>Multi-mesh: runtime choice becomes a deployment property</h2>
+      <p>Multi-runtime is what makes <strong>meshes</strong> interesting. A mesh is a fabric of nodes cooperating on execution; when runtimes differ, a score can run on the mesh whose runtime fits it — a Python mesh with the full provider ecosystem, a Go mesh for high-fan-out work, a Rust node at the edge — without the score knowing or caring.</p>
+      <p>The node-and-mesh membership model already separates <em>membership</em> from <em>implementation</em>: a node's standing in a fabric is independent of how it executes a score. The language itself deliberately carries no multi-mesh semantics — cross-mesh federation is deferred — precisely so that runtime and topology choices can evolve without changing the language or the scores written in it.</p>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>docs/audit/BATCH-G/MULTI-RUNTIME-ARCHITECTURE.md</code>, <code>docs/audit/BATCH-G/EBNF-AS-SOURCE-OF-TRUTH.md</code>, <code>docs/adr/ADR-0143-node-and-mesh-membership-model.md</code> and <code>README.md</code> in the chorais repository. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="why-chord.html">Why Chord?</a>
+        <a class="next" href="language.html">The language</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

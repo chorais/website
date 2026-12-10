@@ -18,10 +18,10 @@
   <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
   <nav class="site-nav" aria-label="Main">
     <ul>
+      <li><a href="why-chord.html">Why Chord?</a></li>
       <li><a href="language.html">Language</a></li>
       <li><a href="scena.html" aria-current="page">Scena</a></li>
       <li><a href="cli.html">CLI</a></li>
-      <li><a href="editor.html">Editor</a></li>
       <li><a href="examples.html">Examples</a></li>
     </ul>
   </nav>
@@ -118,6 +118,20 @@
       </table>
       <p>The full allowed/prohibited matrix lives on the <a href="language.html">language page</a>.</p>
 
+      <h2>Staging in parallel</h2>
+      <p>Stages are sequential by default. A stage qualifier after the stage name changes that — fan-out, joins, aggregation, barriers and sealed deterministic steps, all declared on the page:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>stage qualifiers</em></span>
+        <pre><code><span class="tk-kw">stage</span> Ingest &gt; parallel { ... }
+<span class="tk-kw">stage</span> JoinAll &gt; wait ResearchA, ResearchB { ... }
+<span class="tk-kw">stage</span> Totals  &gt; aggregate { ... }
+<span class="tk-kw">stage</span> Sync    &gt; barrier ResearchC { ... }
+<span class="tk-kw">stage</span> Seal    &gt; deterministic { ... }</code></pre>
+      </div>
+
+      <p>Parallel stages can also carry deadlines — <code>parallel timeout 2m continue</code> — with expiry modes <code>continue</code>, <code>partial</code> and <code>freeze</code>. The full concurrency vocabulary, with worked examples from the fixture corpus, is on the <a href="concurrency.html">concurrency page</a>.</p>
+
       <h2>A governed example</h2>
       <p>A scena can carry a profile and posture directly, as this pattern-library template does:</p>
       <div class="chord-block">
@@ -148,7 +162,7 @@
       </aside>
 
       <nav class="pager">
-        <a class="prev" href="language.html">The language</a>
+        <a class="prev" href="concurrency.html">Concurrency</a>
         <a class="next" href="cli.html">The CLI</a>
       </nav>
     </div>

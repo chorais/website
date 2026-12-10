@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Clusters in Chord: coordinated voices with cluster-scoped cognition and configuration, consensus behaviour, and fan-out io multiplicity.">
+<title>Clusters · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="why-chord.html">Why Chord?</a></li>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Coordinated voices</p>
+      <h1>Clusters</h1>
+      <p class="sub">A cluster is the coordinated form of a persona: cluster-scoped cognition and configuration that govern how member voices fan out, deliberate and converge — including first-class consensus behaviour.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>Declaration shape</h2>
+      <p>Clusters use the same split cognition/config shape as personas, under the <code>cluster</code> keyword:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>declaration shapes</em></span>
+        <pre><code><span class="tk-kw">cluster</span> &gt; <span class="tk-kw">cognition</span> Name@Version { ... }
+<span class="tk-kw">cluster</span> &gt; <span class="tk-kw">config</span> Name@Version { ... }</code></pre>
+      </div>
+
+      <div class="chord-block">
+        <span class="chord-label"><span class="chord-file">minimal_cluster.chord</span></span>
+        <pre><code><span class="tk-kw">cluster</span> &gt; <span class="tk-kw">cognition</span> LiteCluster@1.0 {
+  profile: <span class="tk-str">"minor"</span>
+  description: <span class="tk-str">"minimal cluster"</span>
+}</code></pre>
+      </div>
+
+      <h2>Cluster cognition</h2>
+      <p>Cluster cognition carries the same style fields as persona cognition — plus the coordination surfaces that make a cluster more than a list of voices:</p>
+      <ul>
+        <li><code>description</code>, <code>profile</code>, <code>reasoning_modality</code>, <code>cognitive_priorities</code>, <code>weighting_preferences</code>, <code>temperament</code>, <code>signature_hierarchy</code></li>
+        <li><code>composability</code> — primary and secondary composition roles</li>
+        <li><code>weights</code> — base weights plus dynamic rules keyed by user intent, cluster type and risk level</li>
+        <li><code>inheritance_rules</code> — per-surface inheritance switches (<code>inherit_temperament</code>, <code>inherit_weighting_tendencies</code>, …)</li>
+        <li><code>governance_boundaries</code>, <code>interaction_rights</code>, <code>hooks</code>, <code>signals</code>, <code>memory</code></li>
+        <li><code>consensus_behaviour</code> — vote and dissent participation, weighted rules, thresholds</li>
+        <li><code>aggregation_modes</code> — default and allowed aggregation modes</li>
+        <li><code>epistemic_operations</code>, <code>quantitative_capabilities</code>, <code>transformation_rules</code>, <code>authority_model</code>, <code>behaviour_modes</code></li>
+      </ul>
+
+      <h3>Consensus behaviour</h3>
+      <p>Consensus is a first-class, materialised surface — not a convention. A cluster cognition declares whether the cluster can cast votes and dissents, how vote weights are computed, and what thresholds gate outcomes:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>consensus surface</em></span>
+        <pre><code>consensus_behaviour {
+  can_cast_vote: true
+  can_cast_dissent: true
+  vote_type: <span class="tk-str">"weighted"</span>
+
+  vote_weight_rules {
+    base_weight: 1.0
+    signature_weight_multiplier: true
+    user_intent_multiplier: false
+  }
+
+  threshold_rules {
+    veto_threshold: 0.9
+    dissent_threshold: 0.2
+  }
+}
+
+aggregation_modes {
+  default: <span class="tk-str">"weighted_majority"</span>
+  allowed: [<span class="tk-str">"majority"</span>, <span class="tk-str">"weighted_majority"</span>]
+}</code></pre>
+      </div>
+
+      <h2>Cluster config</h2>
+      <p>Cluster config governs the fan-out mechanics the pipeline enforces <em>before</em> any member runs:</p>
+      <table>
+        <thead>
+          <tr><th>Field</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>io_multiplicity</code></td><td>Input/output multiplicity with hard constraints — e.g. <code>min_inputs: 2, max_inputs: 12</code>; ceilings are checked <em>before fan-out</em></td></tr>
+          <tr><td><code>metadata_requirements</code></td><td>Metadata each member output must carry — confidence, dissent, argument weights</td></tr>
+          <tr><td><code>metadata_propagation</code></td><td>Field preservation, dropping and merge strategy into the forwarded record</td></tr>
+          <tr><td><code>io_schema</code></td><td>Declared input/output types, multiplicities and required/optional fields</td></tr>
+          <tr><td><code>profile</code> / <code>use profile</code></td><td>Governance profile selection</td></tr>
+          <tr><td><code>identity</code> / <code>governance</code> / <code>compatibility</code></td><td>Operational identity, limits and supported envelopes</td></tr>
+          <tr><td><code>hooks</code> / <code>signals</code> / <code>memory</code></td><td>Hook wiring, signal declarations, memory semantics</td></tr>
+        </tbody>
+      </table>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>fan-out config</em></span>
+        <pre><code>io_multiplicity {
+  inputs: <span class="tk-str">"multiple"</span>
+  outputs: <span class="tk-str">"single"</span>
+  constraints {
+    min_inputs: 2
+    max_inputs: 12
+    min_outputs: 1
+    max_outputs: 1
+  }
+}</code></pre>
+      </div>
+
+      <h2>Clusters and their members</h2>
+      <p>A cluster does not enumerate its members by name inside the declaration — member personas are declared alongside it in the same file and coordinate through the shared cognition/config surfaces. A governed deliberation cluster declares its member voices as ordinary personas, and the cluster declares <em>how they deliberate</em>: weighted-majority aggregation, explicit dissent recording, and a forwarded record carrying the consensus metadata the config demands.</p>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>chord/grammar/Chord.g4</code> (<code>clusterCognitionDecl</code>, <code>clusterConfigDecl</code>, <code>clusterField</code>) and the fixture corpus <code>tests/fixtures/minor/minimal_cluster.chord</code> and <code>tests/fixtures/hitl_3/reference_corpus/batch_o/cluster_materialisation_consensus.chord</code> in the chorais repository. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="personas.html">Personas</a>
+        <a class="next" href="concurrency.html">Concurrency</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

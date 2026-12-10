@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Concurrency in Chord: parallel stage qualifiers — fan-out with timeouts, wait joins, aggregation, barriers and deterministic stages.">
+<title>Concurrency · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="why-chord.html">Why Chord?</a></li>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Stages in parallel</p>
+      <h1>Concurrency</h1>
+      <p class="sub">Scena stages are sequential by default. Stage qualifiers turn that sequence into a scored ensemble — fan-out, joins, aggregation, barriers and sealed deterministic steps — all written declaratively, none bolted on at runtime.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>The five qualifiers</h2>
+      <p>Concurrency lives in the <a href="scena.html">scena stage qualifier</a> — the part after the stage name. There are five:</p>
+
+      <table>
+        <thead>
+          <tr><th>Qualifier</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>&gt; parallel</code></td><td>Fan out — the stage's invocations run concurrently</td></tr>
+          <tr><td><code>&gt; wait A, B</code></td><td>Join — run only after the named stages complete</td></tr>
+          <tr><td><code>&gt; aggregate</code></td><td>Collect and combine the results of prior parallel work</td></tr>
+          <tr><td><code>&gt; barrier X</code></td><td>Synchronise behind stage X before proceeding</td></tr>
+          <tr><td><code>&gt; deterministic</code></td><td>Sealed, replay-deterministic step — no concurrency</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Parallel with timeouts</h2>
+      <p>A parallel stage can carry a deadline and an expiry mode, plus an optional explicit strategy:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>spec · parallel qualifier</em></span>
+        <pre><code>ScenaParallelQualifier ::= "&gt;" "parallel" [ TimeoutClause ] [ StrategyQualifier ] ;
+
+TimeoutClause      ::= "timeout" Duration timeoutMode ;
+timeoutMode        ::= "continue" | "partial" | "freeze" ;
+StrategyQualifier  ::= "strategy" Identifier ;</code></pre>
+      </div>
+
+      <p>The three expiry modes decide what happens when the clock runs out:</p>
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>On expiry</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>continue</code></td><td>Move on with whatever the stage has produced</td></tr>
+          <tr><td><code>partial</code></td><td>Proceed with partial results, marked as partial</td></tr>
+          <tr><td><code>freeze</code></td><td>Stop and hold — the run freezes at the expired stage</td></tr>
+        </tbody>
+      </table>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>timeout modes in use</em></span>
+        <pre><code><span class="tk-kw">stage</span> ResearchA &gt; parallel timeout 2m continue strategy fanout {}
+<span class="tk-kw">stage</span> ResearchB &gt; parallel timeout 10s partial {}
+<span class="tk-kw">stage</span> ResearchC &gt; parallel timeout 5s freeze {}</code></pre>
+      </div>
+
+      <h2>Fan-out, join, aggregate, barrier, seal</h2>
+      <p>The full concurrency shape, from the fixture corpus — a research pipeline that fans out, synchronises, joins, aggregates and seals:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><span class="chord-file">concurrency/full.chord</span> · <em>fixture corpus</em></span>
+        <pre><code><span class="tk-kw">scena</span> &gt; ConcurrencyFull@1.0 {
+  <span class="tk-kw">run</span> {
+    chorus: MainSuite@1.0
+  }
+  <span class="tk-kw">stage</span> Ingest &gt; parallel {
+    <span class="tk-kw">tool</span> FetchMetrics
+    <span class="tk-kw">tool</span> FetchLogs
+    <span class="tk-kw">tool</span> FetchTraces
+  }
+  <span class="tk-kw">stage</span> ResearchA &gt; parallel timeout 2m continue strategy fanout {}
+  <span class="tk-kw">stage</span> ResearchB &gt; parallel timeout 10s partial {}
+  <span class="tk-kw">stage</span> ResearchC &gt; parallel timeout 5s freeze {}
+  <span class="tk-kw">stage</span> BarrierSync &gt; barrier ResearchC {
+    <span class="tk-kw">tool</span> VerifyCheckpoint
+  }
+  <span class="tk-kw">stage</span> JoinAll &gt; wait ResearchA, ResearchB {
+    <span class="tk-kw">tool</span> ProcessResults
+  }
+  <span class="tk-kw">stage</span> AggregateResults &gt; aggregate {
+    <span class="tk-kw">tool</span> Normalize
+    <span class="tk-kw">tool</span> Summarize
+  }
+  <span class="tk-kw">stage</span> Seal &gt; deterministic {
+    <span class="tk-kw">tool</span> CanonHash
+  }
+  entry_stage: Ingest
+}</code></pre>
+      </div>
+
+      <p>Reading the flow: <code>Ingest</code> fans three fetches out concurrently; the three research stages run against independent deadlines with different expiry postures; <code>BarrierSync</code> refuses to proceed until <code>ResearchC</code> lands; <code>JoinAll</code> waits for both <code>ResearchA</code> and <code>ResearchB</code>; <code>AggregateResults</code> normalises and summarises the combined output; and <code>Seal</code> runs deterministically — replay-sealed, no concurrency — to hash the canon.</p>
+
+      <h3>Barriers vs waits</h3>
+      <p>Both <code>barrier</code> and <code>wait</code> synchronise, but they read differently on the page: a <code>barrier X</code> is a checkpoint — "nothing past here until stage X is verified" — and it is the natural place for verification work (<code>VerifyCheckpoint</code> above). A <code>wait A, B</code> is a data join — this stage's invocations consume the outputs of the named stages. Use the barrier when ordering must be enforced; use the wait when values must be available.</p>
+
+      <h3>Minimal fan-out</h3>
+      <div class="chord-block">
+        <span class="chord-label"><span class="chord-file">concurrency/parallel_fanout.chord</span></span>
+        <pre><code><span class="tk-kw">scena</span> &gt; ParallelFanout@1.0 {
+  <span class="tk-kw">run</span> {
+    chorus: MainSuite@1.0
+  }
+  <span class="tk-kw">stage</span> ResearcherA &gt; parallel {}
+  <span class="tk-kw">stage</span> ResearcherB &gt; parallel {}
+  <span class="tk-kw">stage</span> ResearcherC &gt; parallel {}
+  entry_stage: ResearcherA
+}</code></pre>
+      </div>
+      <p>Every stage here is declared parallel and the entry stage starts the run; the declarative shape <em>is</em> the concurrency policy — the runtime follows the score rather than improvising scheduling.</p>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>chord/grammar/Chord.g4</code> (<code>scenaStageQualifier</code>, <code>timeoutClause</code>, <code>timeoutMode</code>) and the fixture corpus <code>tests/fixtures/concurrency/</code> in the chorais repository. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="clusters.html">Clusters</a>
+        <a class="next" href="scena.html">Scena</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

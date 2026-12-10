@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interpolation in Chord: the two markers, filter chains, namespaces, and the fail-closed resolution posture with explicit default and exists escape valves.">
+<title>Interpolation · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="why-chord.html">Why Chord?</a></li>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Weaving values into text</p>
+      <h1>Interpolation</h1>
+      <p class="sub">Interpolation pulls resolved values into strings — prompts, summaries, echo fields — through dotted references and deterministic filter chains. It is resolved while the score is being compiled, <strong>before the performance</strong>.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>Two markers, one meaning</h2>
+      <p>Chord accepts two interpolation markers and treats them as <strong>exactly equivalent</strong>:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>equivalent forms</em></span>
+        <pre><code><span class="tk-str">"{{gather.output.summary}}"</span>
+<span class="tk-str">"${gather.output.summary}"</span>
+
+<span class="tk-str">"{{memory.assembly.topic}} complete"</span>
+<span class="tk-str">"${memory.assembly.topic} complete"</span></code></pre>
+      </div>
+
+      <p>Both parse to the same internal representation — a dotted reference wrapped in an interpolation node — and compile to byte-identical output. The choice is <strong>pure authoring preference</strong>. The one practical consideration is tooling:</p>
+      <ul>
+        <li>If you generate Chord from a template engine whose own delimiters are <code>{{ }}</code> (Jinja, Nunjucks, Handlebars), write Chord interpolation as <code>${...}</code> so the two syntaxes never collide.</li>
+        <li>If you generate Chord from shell tooling — heredocs, <code>printf</code>, <code>cat</code> — where <code>${...}</code> is shell expansion, write <code>{{...}}</code> so the shell leaves it alone.</li>
+      </ul>
+
+      <h2>Filter chains</h2>
+      <p>Inside <code>${...}</code>, a reference can be followed by a pipe chain of filters. Filters apply <strong>left to right</strong>, deterministically:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>filter chains</em></span>
+        <pre><code><span class="tk-str">"${input.query | lower}"</span>
+<span class="tk-str">"${"a,b" | split(",") | join("-")}"</span>   <span class="tk-cmt">-- a-b</span>
+<span class="tk-str">"${prev.message | trim | upper}"</span>
+<span class="tk-str">"${source.payload | json}"</span></code></pre>
+      </div>
+
+      <p>The built-in filters:</p>
+      <table>
+        <thead>
+          <tr><th>Filter</th><th>Effect</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>upper</code></td><td>Uppercase the text</td></tr>
+          <tr><td><code>lower</code></td><td>Lowercase the text</td></tr>
+          <tr><td><code>trim</code></td><td>Strip leading and trailing whitespace</td></tr>
+          <tr><td><code>replace(old, new [, count])</code></td><td>Literal substring replacement</td></tr>
+          <tr><td><code>json</code></td><td>Canonical JSON — sorted keys, compact separators</td></tr>
+          <tr><td><code>indent([spaces])</code></td><td>Indent every line (default 2 spaces)</td></tr>
+          <tr><td><code>split([sep])</code></td><td>Split text into a list; whitespace-split when the separator is omitted</td></tr>
+          <tr><td><code>join([sep])</code></td><td>Join a list with a separator</td></tr>
+          <tr><td><code>regex_match(pattern [, flags])</code></td><td>True if the pattern matches anywhere</td></tr>
+          <tr><td><code>regex_replace(pattern, replacement [, flags])</code></td><td>Regex substitution; <code>$1</code> group references</td></tr>
+          <tr><td><code>regex_extract(pattern [, group] [, flags])</code></td><td>Extract a capture group (default group 0; named groups allowed)</td></tr>
+          <tr><td><code>regex_findall(pattern [, flags])</code></td><td>All matches as a list</td></tr>
+          <tr><td><code>length</code></td><td>Length of a string, list or map</td></tr>
+          <tr><td><code>default(value)</code></td><td><em>Resolution-aware</em> — substitute <code>value</code> only when the target is missing</td></tr>
+          <tr><td><code>exists</code></td><td><em>Resolution-aware</em> — answer <code>"true"</code>/<code>"false"</code> for presence</td></tr>
+        </tbody>
+      </table>
+      <p>Regex flags: <code>i</code> (case-insensitive), <code>m</code> (multiline), <code>s</code> (dot matches newline), combinable — e.g. <code>regex_match("err", "is")</code>.</p>
+
+      <h3>The two resolution-aware filters</h3>
+      <p><code>default</code> and <code>exists</code> are not text transforms — they can see whether the reference resolved at all, which the pure filters deliberately cannot. They are the language's <strong>only</strong> sanctioned way to write an interpolation that tolerates a missing value:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>escape valves</em></span>
+        <pre><code><span class="tk-str">"${memory.user.nickname | default("friend")}"</span>
+<span class="tk-str">"${source.result | exists}"</span>      <span class="tk-cmt">-- "true" or "false"</span></code></pre>
+      </div>
+      <p><code>exists</code> is a probe: it short-circuits the whole chain and answers presence — everything else in the chain is ignored. <code>default</code> substitutes only on absence; when the value is present the chain flows through the remaining filters unchanged.</p>
+
+      <h2>Fail-closed resolution</h2>
+      <p>Interpolation is resolved during compilation and effective-build, and its posture is deliberately strict. There is <strong>no silent raw-text fallback</strong> — an interpolation never quietly degrades to the literal text inside its markers. What happens instead:</p>
+
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>Behaviour</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Missing value, no <code>default</code>/<code>exists</code></td><td><strong>Fails loudly</strong> — the node fails with the resolution error</td></tr>
+          <tr><td>Missing value + <code>default("...")</code></td><td>Fallback substituted</td></tr>
+          <tr><td>Missing value + <code>exists</code></td><td>Resolves to <code>"false"</code></td></tr>
+          <tr><td>Unknown reference root</td><td><strong>Always fails</strong>, even with <code>default</code> — structural errors are never masked</td></tr>
+          <tr><td>Unknown filter name</td><td><strong>Always fails</strong></td></tr>
+          <tr><td>Unknown field on an alias</td><td><strong>Always fails</strong></td></tr>
+        </tbody>
+      </table>
+
+      <p>This is a deliberate hardening choice for a prompt-facing language: a silently-empty or silently-raw interpolation is a content-confusion and injection hazard — a model receives text that looks intentional but is not. Substitution happens only where the score explicitly asks for it, via an auditable <code>default("...")</code> or an explicit <code>exists</code> probe. The unknown-root distinction matters too: <code>default</code> covers <em>values that may be absent</em>, not <em>paths that cannot exist</em> — a typo in a reference path is still a compile-time error.</p>
+
+      <h2>Namespaces and roots</h2>
+      <p>Interpolation references are dotted paths. The validator recognises these namespace heads:</p>
+      <table>
+        <thead>
+          <tr><th>Namespace</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>input</code></td><td>Input parameters passed to the chord/scena execution</td></tr>
+          <tr><td><code>prev</code></td><td>The previous stage's output</td></tr>
+          <tr><td><code>memory</code></td><td>The memory provider store</td></tr>
+          <tr><td><code>execution</code></td><td>Execution metadata and context</td></tr>
+          <tr><td><code>config</code></td><td>Configuration values</td></tr>
+          <tr><td><code>env</code></td><td>Environment-sourced configuration variables</td></tr>
+        </tbody>
+      </table>
+      <p>Within assemblies, references additionally resolve against concrete roots: <code>inputs.&lt;key&gt;...</code> for declared assembly inputs, node ids as output roots (<code>gather.output.summary</code>), and <code>uses</code> aliases with their resolved field maps. Unknown roots fail with <code>UnknownReferenceResolutionError</code>; malformed paths with <code>InvalidReferencePathError</code>.</p>
+
+      <aside class="signal-note">
+        <p><strong>Environment values:</strong> the <code>env</code> namespace is for configuration — paths, model names, feature addresses — read from the execution environment. Keep secrets out of interpolated prompt text: a secret routed through interpolation becomes part of the prompt and therefore part of logs and replay. The fail-closed posture works in your favour here — a missing environment value fails loudly rather than interpolating as empty.</p>
+      </aside>
+
+      <h2>Boundary rules</h2>
+      <p>Interpolation filters are compile-time helpers with a fixed contract:</p>
+      <ul>
+        <li>They run during IR and EffectiveIR construction — <strong>deterministically</strong>, left to right, no wall-clock or randomness.</li>
+        <li>They are distinct from the runtime's governed pipe registries: interpolation filters participate in no governance contract enforcement, no protected-core identity, and no replay sealing.</li>
+        <li>Every filter accepts and returns primitive values; type violations are structured errors, not silent coercions.</li>
+      </ul>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>docs/design/chord/interpolation.md</code>, <code>docs/design/chord/filters.md</code>, <code>chord/ir/interpolation_validator.py</code> and <code>chord/ir/filter_registry.py</code> in the chorais repository. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="language.html">The language</a>
+        <a class="next" href="personas.html">Personas</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>

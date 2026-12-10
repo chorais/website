@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why Chord exists: AI orchestration as a description language — personas, tools, providers and knowledge declared together, compiled and governed, with AI as a first-class construct.">
+<title>Why Chord? · Chord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/chord-logo.PNG" alt=""> <span class="brand-word">Chord</span> <small>· the written score</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="why-chord.html" aria-current="page">Why Chord?</a></li>
+      <li><a href="language.html">Language</a></li>
+      <li><a href="scena.html">Scena</a></li>
+      <li><a href="cli.html">CLI</a></li>
+      <li><a href="examples.html">Examples</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-ink.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">The case for a description language</p>
+      <h1>Why Chord?</h1>
+      <p class="sub">Every AI system today is orchestration code — prompts, providers, agents and guardrails tangled in a host language's control flow. Chord takes the orchestration out of the code and puts it in a language: a written score, <strong>compiled, governed and replayable</strong>.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">Chord</a></p>
+
+      <h2>Orchestration is code today — and that is the problem</h2>
+      <p>Most AI frameworks are libraries for a host language. You assemble agents as objects, wire providers with builders, and express sequencing with loops. It works — but the <strong>plan</strong> becomes indistinguishable from the <strong>implementation</strong>:</p>
+      <ul>
+        <li>The intent is buried in implementation detail. You cannot diff a decision; you can only diff a codebase.</li>
+        <li>Nothing stands between you and the runtime. Mistakes surface during execution, not before it.</li>
+        <li>Every audit is archaeology — reconstructing <em>what ran, under which capabilities, and why</em> from stack traces and logs.</li>
+        <li>The orchestration is only portable to another runtime by rewrite, because it was never written down as anything but host-language code.</li>
+      </ul>
+
+      <h2>AI as a first-class construct</h2>
+      <p>Chord's top-level declarations are AI constructs, not library types. Personas, clusters, choruses, assemblies, scena, profiles and postures are <strong>syntax of the language itself</strong> — each one parsed, validated and lowered through the same compiler pipeline as any other:</p>
+
+      <div class="chord-block">
+        <span class="chord-label"><em>examples/chord/basic.chord</em></span>
+        <pre><code><span class="tk-kw">persona</span> &gt; <span class="tk-kw">cognition</span> BasicWorker@<span class="tk-str">1.0.0</span> {
+  <span class="tk-kw">profile</span>: <span class="tk-str">"chorais@1.0"</span>
+  <span class="tk-kw">description</span>: <span class="tk-str">"basic intrinsic persona"</span>
+}
+
+<span class="tk-kw">scena</span> &gt; BasicIntrinsicScena@<span class="tk-str">1.0.0</span> {
+  <span class="tk-kw">stage</span> ReadFile {
+    <span class="tk-kw">tool</span> FileRead(path: <span class="tk-str">"tests/fixtures/scena/minimal.chord"</span>, provider_id: <span class="tk-str">"intrinsic.local"</span>)
+    <span class="tk-kw">goto</span> ValidateAndSplit
+  }
+  <span class="tk-kw">stage</span> ValidateAndSplit {
+    <span class="tk-kw">tool</span> JsonValidate(json_text: <span class="tk-str">"{\"alpha\":1}"</span>, provider_id: <span class="tk-str">"intrinsic.local"</span>)
+    <span class="tk-kw">on_error</span> Complete
+  }
+  <span class="tk-kw">stage</span> Complete {}
+}</code></pre>
+      </div>
+
+      <p>This is the core idea: <strong>tools, personas, LLM providers, content and knowledge are declared together</strong> — in one file, under one grammar, resolved in one pipeline. They are not glued together at runtime by framework code; they meet each other in the score, where the compiler can see all of them at once. A persona's cognition is a declaration. A tool call is a declaration with typed arguments and a governed provider binding. An LLM generation is a capability, not a REST client. Interpolation is compile-time, not string formatting (see <a href="interpolation.html">Interpolation</a>).</p>
+
+      <h2>What the language layer buys you</h2>
+      <p>Because the orchestration is a language, it inherits everything a language can do that a framework cannot:</p>
+      <table>
+        <thead>
+          <tr><th>Property</th><th>What it means in practice</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Compilation</strong></td><td>Grammar → AST → IR → EffectiveIR. The whole score is validated before a single token reaches a model. A typo in a reference path is a compile error, not a runtime surprise.</td></tr>
+          <tr><td><strong>Deterministic resolution</strong></td><td>Interpolation, filter chains and concurrency qualifiers are resolved by declared rules — no hidden control flow, no wall-clock, no randomness.</td></tr>
+          <tr><td><strong>Governance that travels</strong></td><td>Capabilities are bound by contract — canonical tool ids to canonical capabilities to providers — not by convention. Governance is part of the declaration, not bolted on afterwards.</td></tr>
+          <tr><td><strong>Replay</strong></td><td>A scena can be re-executed under strict replay and proven to have produced the same performance. "It worked" becomes provable.</td></tr>
+          <tr><td><strong>Portability</strong></td><td>The score is a text artifact. It diffs, reviews, versions and transfers like any other source file — and it does not belong to any one runtime. See <a href="why-not-python.html">Why not Python?</a>.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>The score, not the improvisation</h2>
+      <p>The name is the metaphor. A scena is a <strong>written score</strong>: every voice (persona), every entrance (stage), every chord of concurrent activity is notated before the performance begins. The runtime is the orchestra — it executes what is written, and replay proves the performance matched the notation.</p>
+      <p>A framework gives you instruments. Chord gives you the score.</p>
+
+      <aside class="signal-note">
+        <p><strong>Basis:</strong> derived from <code>docs/chord/language_overview.md</code>, <code>README.md</code> ("Why Chorais exists") and <code>examples/chord/basic.chord</code> in the chorais repository. Draft (PRE-RC, pending review).</p>
+      </aside>
+
+      <nav class="pager">
+        <a class="prev" href="index.html">Chord</a>
+        <a class="next" href="why-not-python.html">Why not Python?</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Chord · the description language of the <a href="../index.html">chorais.dev family</a>. Sibling sites: <a href="../chorais/index.html">Chorais</a> (the platform) and <a href="../lattice/index.html">Lattice</a> (a map of thought).</p>
+    <p>Language contract frozen (X.M.1). Documentation draft (PRE-RC, pending review).</p>
+  </div>
+</footer>
+
+</body>
+</html>
