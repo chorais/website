@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reconciliation in Fugue: the five-state disposition taxonomy, the path-and-locator citation rule, read-only rehearsal, and why reconciliation never closes or ratifies anything.">
+<title>Reconciliation · Fugue concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/fugue-icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/fugue-icon.png" alt=""> <span class="brand-word">Fugue</span> <small>· the orchestration method</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="the-method.html">The Method</a></li>
+      <li><a href="conversation-orchestration.html">Conversations</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="skills-suite.html">Skills Suite</a></li>
+      <li><a aria-current="page" href="concepts.html">Concepts</a></li>
+      <li><a href="two-stacks.html">Two Stacks</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-score.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Concepts · closure evidence</p>
+      <h1>Reconciliation</h1>
+      <p class="sub">Before a tranche can close, its declared work has to be verified against what the record actually holds. Reconciliation is that verification: <strong>dispositions, citations, and a hard line between evidence and optimism</strong>.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="concepts.html">← Concepts</a></p>
+
+      <h2>What reconciliation is</h2>
+      <p>Declared work and recorded work are two different things, and the gap between them is where governance fails quietly. Reconciliation closes a tranche's books: every DECOR item and every work item is dispositioned against recorded programme outputs, deferred items are routed to recorded destinations, and the whole result becomes a reconciliation report, the evidence package closure consumes.</p>
+      <p>The skill's own posture is worth stating up front: reconciliation <strong>implements no product work, closes nothing, ratifies nothing</strong>. Closure and ratification remain separate tech-lead decisions, outside the suite.</p>
+
+      <h2>The five-state taxonomy</h2>
+      <p>Every declared item lands in exactly one of five states:</p>
+      <table>
+        <thead><tr><th>State</th><th>Meaning</th><th>Resolution path</th></tr></thead>
+        <tbody>
+          <tr><td><code>RECORDED</code></td><td>Declared work has complete recorded outputs, including an acceptance or closure ruling</td><td>None. Cite evidence: <code>path + locator</code></td></tr>
+          <tr><td><code>PARTIAL-RECORDED</code></td><td>Some outputs recorded; a remainder is evidenced</td><td>Remainder queued for routing</td></tr>
+          <tr><td><code>UNRECORDED</code></td><td>Declared, but no recorded outputs found</td><td>User dispositions: complete it, route it, or accept it as a recorded risk</td></tr>
+          <tr><td><code>UNDECLARED</code></td><td>Recorded outputs exist that no declared item covers</td><td>Scope-drift review: adopt into scope, descope, or escalate to the tech lead</td></tr>
+          <tr><td><code>DEFERRED</code></td><td>Formally routed out by a recorded ruling</td><td>Routing table, destination cited</td></tr>
+        </tbody>
+      </table>
+      <p>The taxonomy is modelled on the five-state precondition taxonomy that <code>fugue-tranche-open</code> uses to gate the inter-tranche transition: the same shape, evidence decides rather than optimism, at both ends of the tranche lifecycle.</p>
+
+      <h2>The citation rule</h2>
+      <p>Two rules make the taxonomy mean something:</p>
+      <ul>
+        <li><strong>Every disposition cites <code>path + locator</code>.</strong> An uncited disposition is invalid, not merely weak.</li>
+        <li><strong>Never upgrade <code>UNRECORDED</code> or <code>PARTIAL-RECORDED</code> to <code>RECORDED</code> without documentary acceptance evidence.</strong> The recorded formulation is the concept's motto: <em>absence of evidence is not acceptance</em>.</li>
+      </ul>
+      <p>The interview phase handles only queued items, and proposes defaults derived from evidence where possible. It never fabricates. Paused items evidenced by standing rulings are recorded with their pause citations, and are never treated as <code>UNRECORDED</code> failures of the tranche.</p>
+
+      <h2>Where reconciliation sits</h2>
+      <p>It holds a precise position in the suite's chain:</p>
+      <p><code>fugue-initialise</code> → <code>fugue-startup</code> → <code>fugue-tranche-open</code> → <em>(tranche work)</em> → <code>fugue-reconcile</code> → closure and ratification, which are tech-lead authority acts outside the skills suite.</p>
+      <p>Reconciliation's output, the report with its disposition counts, routing table and open risks, is the evidence package that <a href="skills/fugue-tranche-closure.html">fugue-tranche-closure</a> later reconstructs in its reconciliation phase. Nothing closes on reconciliation's word alone.</p>
+
+      <h2>Rehearsal mode</h2>
+      <p>The full reconciliation, inventory, taxonomy, routing and report, can be run read-only as a dry run. Nothing is written to the repository. A team can find out what closure would look like before committing to closing, which is the same rehearsal posture <code>fugue-tranche-open</code> offers at the other end of the lifecycle.</p>
+
+      <div class="signal-note">
+        <p><strong>In the v2.4 stack.</strong> The specification carries the same concept as reconciled DECOR: DECOR is the reconciliation baseline, drift is classified against it, and the reconciled surface becomes part of the governance record (see <code>fugue/contracts/reconciled-decor-contract.md</code> and <code>decor-specification.md</code> §11).</p>
+      </div>
+
+      <div class="sources">
+        <p><strong>Recorded sources</strong></p>
+        <p><code>fugue/agents/fugue-reconcile/SKILL.md</code> (Phase 3 taxonomy, Phase 5 interview, restrictions) · <code>fugue/contracts/reconciled-decor-contract.md</code> · <code>fugue/contracts/decor-specification.md</code> §11</p>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="Concept pages">
+      <a class="prev" href="decor.html">DECOR</a>
+      <a class="next" href="project-history.html">Project History</a>
+    </nav>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Fugue · hand-built static reading room. Part of the chorais.dev documentation family.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise.</p>
+  </div>
+</footer>
+
+</body>
+</html>

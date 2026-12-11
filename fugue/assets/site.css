@@ -1,0 +1,326 @@
+/* Fugue site theme — the counterpoint ground: Deep Ink stage,
+   Midnight Navy panels, Brass Gold and Petrol Blue voices on a Warm Ivory score.
+   One site family with Chorais, Lattice and Chord: shared skeleton, distinct ground.
+
+   Fugue Brand Palette (finalised from the hero artwork + Metropolitan Fugue identity).
+   Canonical record: fugue/assets/BRAND-PALETTE.md.
+
+   Core five:
+     Midnight Navy  #10243A  structure, foundation, composition
+                            wordmark, titles, app icon ground, navigation, primary UI
+     Slate Steel    #5C7082  counterpoint, response, variation
+                            secondary graphic elements, supporting voice lanes
+     Warm Ivory     #EFE7D6  score, manuscript, space
+                            canvas, backgrounds, hero sections, posters
+     Brass Gold     #C99B45  theme, subject, recurrence
+                            key paths, highlights, active states, brand accents
+     Petrol Blue    #2D6A85  evolution, continuation
+                            supporting visual accents, charts and diagrams
+
+   Extended:
+     Soft Cream             #F7F1E4  cards, panels, secondary backgrounds
+     Deep Ink               #0B1725  high-contrast typography, dark mode surfaces
+     Warm Brass Highlight   #D8AA52  hover states, interactive emphasis
+
+   Design rule: gold is the recurring subject. In diagrams, animations, flows and
+   journeys, the gold path is the one that recurs and reappears, mirroring the role
+   of the subject in a musical fugue.
+
+   Derived tokens below lift Slate Steel and Petrol Blue for text contrast on the
+   Deep Ink ground; the core five remain untouched. */
+
+:root {
+  color-scheme: dark;
+  /* Core five */
+  --navy: #10243A;                  /* Midnight Navy — panels, primary UI */
+  --steel: #5C7082;                 /* Slate Steel — graphic secondary, lanes */
+  --ivory: #EFE7D6;                 /* Warm Ivory — canvas, primary text on dark */
+  --brass: #C99B45;                 /* Brass Gold — the recurring subject */
+  --petrol: #2D6A85;                /* Petrol Blue — continuation lane */
+  /* Extended */
+  --cream: #F7F1E4;                 /* Soft Cream — panels, light plates */
+  --ink: #0B1725;                   /* Deep Ink — dark surfaces */
+  --brass-bright: #D8AA52;          /* Warm Brass Highlight — hover, emphasis */
+  /* Derived for text contrast on Deep Ink */
+  --mist: #93A5B8;                  /* Slate Steel lifted — secondary text */
+  --petrol-bright: #6FA3C0;         /* Petrol Blue lifted — accent text */
+  --brass-deep: #A87F33;            /* Brass Gold darkened — small text on light */
+  /* Role aliases */
+  --stage: var(--ink);              /* the console ground */
+  --card: var(--navy);              /* the raised panel */
+  --line: rgba(239, 231, 214, 0.13);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--stage);
+  color: var(--ivory);
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: "Space Grotesk", sans-serif; line-height: 1.2; }
+h2 { font-size: 1.45rem; margin: 2.2rem 0 0.8rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 0.5rem; }
+a { color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--brass-bright); text-decoration-thickness: 2px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--card); color: var(--ivory);
+  padding: 0.6rem 1rem; border-radius: 8px; z-index: 10;
+  border: 1px solid var(--line);
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Chrome */
+
+.site-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap;
+  max-width: 1080px; margin: 0 auto; padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 0.65rem;
+  text-decoration: none; color: var(--ivory);
+}
+.brand-logo {
+  height: 28px; width: auto; display: block;
+  border-radius: 7px; border: 1px solid var(--line);
+}
+.brand-word {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600; font-size: 1.3rem; letter-spacing: 0.02em;
+}
+.brand small { color: var(--mist); font-weight: 400; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; margin: 0; padding: 0; }
+.site-nav a { text-decoration: none; color: var(--mist); font-size: 0.92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ivory); }
+.site-nav a[aria-current="page"] { color: var(--brass); }
+
+/* Hero */
+
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero--slim .hero-inner { padding: 3.6rem 1.5rem 3.2rem; }
+.hero-fabric {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+.hero-inner {
+  position: relative; max-width: 1080px; margin: 0 auto;
+  padding: 4.5rem 1.5rem 4rem;
+}
+.hero-kicker {
+  color: var(--petrol-bright); font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.6rem;
+}
+.hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: 0 0 1rem; }
+.hero .sub { max-width: 46rem; color: var(--mist); font-size: 1.05rem; margin: 0; }
+.hero .sub strong { color: var(--ivory); font-weight: 500; }
+
+/* Split hero: portrait plate left (one third), text right */
+
+.hero-split {
+  position: relative; max-width: 1080px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2.2rem; align-items: center;
+  padding: 3rem 1.5rem;
+}
+.hero-split .hero-inner { max-width: none; margin: 0; padding: 0; }
+.hero-portrait { margin: 0; }
+.hero-portrait img {
+  display: block; width: 100%; height: auto;
+  max-height: 440px; object-fit: cover;
+  border-radius: 12px; border: 1px solid var(--line);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+.hero-wordmark {
+  display: block; width: auto; height: 100px;
+  background: var(--ivory);
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+  margin: 0 0 1.1rem;
+}
+.hero h1.hero-logo-h1 { margin: 0 0 1.1rem; }
+
+@media (max-width: 700px) {
+  .hero-split { grid-template-columns: 1fr; gap: 1.4rem; padding: 2.4rem 1.5rem 2.8rem; }
+  .hero-portrait img { max-height: 260px; }
+  .hero-wordmark { height: 64px; padding: 0.45rem 0.9rem; margin-bottom: 0.9rem; }
+}
+
+/* Content */
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+.wrap--narrow { max-width: 860px; padding-bottom: 3rem; }
+.prose { padding-top: 0.5rem; }
+.prose p { margin: 0.9rem 0; }
+.prose ul, .prose ol { margin: 0.9rem 0; padding-left: 1.4rem; }
+.prose li { margin: 0.35rem 0; }
+.prose strong { font-weight: 600; }
+
+.crumb { margin: 1.4rem 0 0; font-size: 0.88rem; }
+.crumb a { text-decoration: none; font-weight: 500; }
+
+.signal-note {
+  margin: 2rem 0 0; padding: 0.85rem 1.1rem;
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--petrol);
+  border-radius: 10px; font-size: 0.88rem; color: var(--mist);
+}
+.signal-note p { margin: 0; }
+.signal-note strong { color: var(--ivory); }
+
+.sources {
+  margin: 2.4rem 0 0; padding: 0.9rem 1.1rem;
+  background: rgba(16, 36, 58, 0.7);
+  border: 1px dashed var(--line); border-radius: 10px;
+  font-size: 0.84rem; color: var(--mist);
+}
+.sources p { margin: 0 0 0.35rem; }
+.sources p:last-child { margin-bottom: 0; }
+.sources strong { color: var(--ivory); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.sources code { font-size: 0.8rem; }
+
+blockquote {
+  margin: 1.2rem 0; padding: 0.8rem 1.2rem;
+  border-left: 3px solid var(--brass);
+  background: var(--card); border-radius: 0 10px 10px 0;
+  color: var(--ivory); font-size: 0.95rem;
+}
+blockquote p { margin: 0.4rem 0; }
+
+code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.86em;
+  background: rgba(201, 155, 69, 0.10);
+  border-radius: 5px; padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  margin: 0; padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+}
+.prose pre code { background: none; padding: 0; font-size: 0.84rem; line-height: 1.6; }
+
+/* Stack cards (the two stacks, landing) */
+
+.stack-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+  margin: 1.4rem 0;
+}
+@media (max-width: 760px) { .stack-grid { grid-template-columns: 1fr; } }
+.stack-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 1.2rem 1.3rem; position: relative; overflow: hidden;
+}
+.stack-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.stack-card--contracts::before { background: linear-gradient(90deg, #0B1725, #C99B45, #EFE7D6); }
+.stack-card--skills::before { background: linear-gradient(90deg, #0B1725, #2D6A85, #EFE7D6); }
+.stack-card h3 { margin: 0 0 0.2rem; font-size: 1.15rem; }
+.stack-card .stack-tag {
+  margin: 0 0 0.7rem; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.stack-card--contracts .stack-tag { color: var(--brass); }
+.stack-card--skills .stack-tag { color: var(--petrol-bright); }
+.stack-card p { margin: 0 0 0.8rem; color: var(--mist); font-size: 0.92rem; }
+.stack-card p strong { color: var(--ivory); font-weight: 500; }
+
+/* Voice tiles (four conversations) */
+
+.voice-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem;
+  margin: 1.2rem 0;
+}
+@media (max-width: 700px) { .voice-grid { grid-template-columns: 1fr; } }
+.voice {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.95rem 1.1rem;
+}
+.voice h3 { margin: 0 0 0.1rem; font-size: 1.02rem; }
+.voice .voice-mode { margin: 0 0 0.55rem; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--petrol-bright); }
+.voice p { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--mist); }
+.voice p:first-of-type { margin-top: 0; }
+
+/* Flow strips */
+
+.flow {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+  margin: 1.2rem 0; padding: 1rem 1.1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  font-family: "JetBrains Mono", monospace; font-size: 0.82rem;
+}
+.flow span { padding: 0.25rem 0.6rem; border-radius: 6px; background: rgba(45, 106, 133, 0.16); white-space: nowrap; }
+.flow i { color: var(--mist); font-style: normal; }
+
+/* Page tile grid (landing index) */
+
+.page-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem;
+  margin: 1.2rem 0;
+}
+@media (max-width: 700px) { .page-grid { grid-template-columns: 1fr; } }
+.page-tile {
+  display: block; text-decoration: none;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+}
+.page-tile:hover { border-color: var(--brass); }
+.page-tile h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.page-tile p { margin: 0; font-size: 0.88rem; color: var(--mist); }
+.page-tile > a { text-decoration: none; }
+.page-tile > a:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Tables */
+
+.prose table {
+  width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.92rem;
+}
+.prose th, .prose td {
+  text-align: left; padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.prose th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mist); }
+.prose td code { font-size: 0.8rem; }
+@media (max-width: 700px) {
+  .prose table { display: block; overflow-x: auto; }
+}
+
+/* Skill family listing */
+
+.skill-family { margin: 1.1rem 0; }
+.skill-family h3 { margin-bottom: 0.3rem; }
+.skill-list {
+  display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0.5rem 0; padding: 0;
+}
+.skill-list li {
+  font-family: "JetBrains Mono", monospace; font-size: 0.8rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  padding: 0.25rem 0.6rem; color: var(--mist);
+}
+
+/* Pager */
+
+.pager {
+  display: flex; justify-content: space-between; gap: 1rem;
+  margin: 2.2rem 0 0; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.pager a { text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.pager a.prev::before { content: "← "; color: var(--mist); }
+.pager a.next::after { content: " →"; color: var(--mist); }
+
+/* Footer */
+
+.site-foot { border-top: 1px solid var(--line); margin-top: 2rem; }
+.site-foot .wrap { padding-top: 1.4rem; padding-bottom: 1.8rem; }
+.site-foot p { color: var(--mist); font-size: 0.88rem; margin: 0 0 0.4rem; }
+.site-foot a { color: var(--mist); }

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DECOR, the Declarative Contract of Record: what D-E-C-O-R stands for, its six sections, its four governance layers, and the persona boundaries that protect it.">
+<title>DECOR · Fugue concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/fugue-icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/fugue-icon.png" alt=""> <span class="brand-word">Fugue</span> <small>· the orchestration method</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="the-method.html">The Method</a></li>
+      <li><a href="conversation-orchestration.html">Conversations</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="skills-suite.html">Skills Suite</a></li>
+      <li><a aria-current="page" href="concepts.html">Concepts</a></li>
+      <li><a href="two-stacks.html">Two Stacks</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-score.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Concepts · the semantic anchor</p>
+      <h1>DECOR</h1>
+      <p class="sub">The <strong>Declarative Contract of Record</strong>: not a design document, but the structural, governance, constraint and risk artefact every persona, conversation and substrate reads from.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="concepts.html">← Concepts</a></p>
+
+      <h2>What DECOR is</h2>
+      <p>The name unpacks into the five things a governance layer must declare:</p>
+      <div class="skill-list">
+        <li><strong>D</strong>esign</li>
+        <li><strong>E</strong>xtensions</li>
+        <li><strong>C</strong>onsiderations</li>
+        <li><strong>O</strong>pportunities</li>
+        <li><strong>R</strong>isks</li>
+      </div>
+      <p>The specification is explicit about what DECOR is not: it is not a design document. It is the source of truth for invariants, governance envelopes, architectural constraints, identity propagation rules, structural risks, feasibility boundaries, metadata-driven persona routing, Ticket Map metadata, documentation requirements, naming and namespace constraints, and hierarchy-level inheritance. That is a long list for a five-letter word, and it is the point: DECOR is the single semantic anchor, so nothing else has to hold the truth on its own.</p>
+
+      <h2>Four layers, one inheritance chain</h2>
+      <p>In v2.4 DECOR exists at four governance layers, each with its own scope, each inheriting from the layer above:</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Scope</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Project</strong></td><td>Global invariants, constraints, envelopes, naming and namespace roots, identity propagation rules, global risks. The root substrate.</td></tr>
+          <tr><td><strong>Branch</strong></td><td>Branch-level architectural direction within the project's invariants</td></tr>
+          <tr><td><strong>Theme</strong></td><td>Theme-level structure within the branch's direction</td></tr>
+          <tr><td><strong>Tranche</strong></td><td>The active tranche's concrete DECOR, informed by Implementer ingress analysis</td></tr>
+        </tbody>
+      </table>
+      <p>All lower layers must inherit from the ones above. A tranche cannot declare an invariant that contradicts its project.</p>
+
+      <h2>The six sections</h2>
+      <p>Every DECOR surface, at every layer, carries the same six sections:</p>
+      <table>
+        <thead><tr><th>Section</th><th>Carries</th><th>Standing</th></tr></thead>
+        <tbody>
+          <tr><td>Design</td><td>System shape, architectural direction, structural patterns, identity propagation model, evaluator semantics, runtime invariants</td><td>Intent extracted from preambles and context</td></tr>
+          <tr><td>Extensions</td><td>Extension points, future capabilities, optional refactors, potential abstractions</td><td>MUST NOT be implemented unless explicitly ticketed</td></tr>
+          <tr><td>Considerations</td><td>Invariants, architectural constraints, governance envelopes, dependency and sequencing constraints, trade-offs, assumptions</td><td>The governance and invariants core: the thinking boundaries for all personas</td></tr>
+          <tr><td>Opportunities</td><td>Performance, simplification, consolidation, developer-experience and test-harness improvements</td><td>Not commitments</td></tr>
+          <tr><td>Risks</td><td>Architectural, governance, feasibility, ambiguity, dependency and identity-propagation risks, drift surfaces</td><td>Explicit, never implied</td></tr>
+          <tr><td>Open Questions</td><td>Unresolved issues</td><td>Clarification is requested from the Conductor</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Surface metadata</h2>
+      <p>Each DECOR surface may declare three metadata flags: <code>content-required</code>, <code>implementation-required</code> and <code>architect-required</code>. These govern Ticket Map persona routing, Architect Fill Phase scope, documentation routing, Auditor enforcement, and Conductor lifecycle transitions, and must be preserved in all updates.</p>
+
+      <h2>Who may touch it</h2>
+      <p>The persona boundaries are the sharpest part of the specification, and they are one-directional on purpose:</p>
+      <table>
+        <thead><tr><th>Persona</th><th>May</th><th>May not</th></tr></thead>
+        <tbody>
+          <tr><td>Architect</td><td>Derive and update Design, Extensions, Considerations, Opportunities and Risks</td><td>Nothing else may do this: the Architect is the only persona allowed</td></tr>
+          <tr><td>Sponsor</td><td>Define mission, boundaries, acceptance criteria, governance posture</td><td>Derive, modify or interpret DECOR</td></tr>
+          <tr><td>Conductor</td><td>Interpret, enforce, route, refine tickets based on DECOR</td><td>Modify DECOR</td></tr>
+          <tr><td>Implementer</td><td>Read, follow invariants, surface contradictions and feasibility issues</td><td>Derive or modify DECOR</td></tr>
+          <tr><td>Auditor</td><td>Read, classify drift, surface contradictions</td><td>Modify DECOR</td></tr>
+        </tbody>
+      </table>
+      <p>One exception is marked as non-canonical: <strong>Implementer ingress analysis</strong> may inform DECOR but must never produce or modify it. It is evidence, not authority.</p>
+
+      <h2>DECOR in the skills suite</h2>
+      <p>The lighter stack uses the same anchor with less ceremony. <code>fugue-startup</code> generates Initial Decor for a session, <code>fugue-tranche-open</code> creates tranche-level DECOR as part of the authoritative opening state, and <code>fugue-reconcile</code> dispositions every DECOR item against recorded outputs. The persona boundaries collapse, because there are no personas, but the structural role survives: DECOR remains the thing declared work is reconciled against.</p>
+
+      <h2>Reconciled DECOR</h2>
+      <p>After reconciliation, drift is classified against DECOR as the baseline: what was declared, what was recorded, and what the difference means. That discipline is documented on <a href="reconciliation.html">Reconciliation</a>.</p>
+
+      <div class="signal-note">
+        <p><strong>Reading note.</strong> The specification's Considerations section and the adr-decor skill's five lenses use slightly different third-letter words (Considerations versus Constraints). Both are recorded as written: the contract is authoritative for DECOR structure, the skill for its own assessment lenses.</p>
+      </div>
+
+      <div class="sources">
+        <p><strong>Recorded sources</strong></p>
+        <p><code>fugue/contracts/decor-specification.md</code> §2, §3, §6, §7, §8, §11 · <code>fugue/agents/fugue-startup/SKILL.md</code> · <code>fugue/agents/fugue-tranche-open/SKILL.md</code> · <code>fugue/agents/adr-decor/SKILL.md</code></p>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="Concept pages">
+      <span></span>
+      <a class="next" href="reconciliation.html">Reconciliation</a>
+    </nav>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Fugue · hand-built static reading room. Part of the chorais.dev documentation family.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise.</p>
+  </div>
+</footer>
+
+</body>
+</html>

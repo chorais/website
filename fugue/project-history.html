@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Project history in Fugue: the History Root, the five record classes and their mutation rules, and how closure converts lifecycle evidence into durable programme history.">
+<title>Project History · Fugue concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/fugue-icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/fugue-icon.png" alt=""> <span class="brand-word">Fugue</span> <small>· the orchestration method</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="the-method.html">The Method</a></li>
+      <li><a href="conversation-orchestration.html">Conversations</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="skills-suite.html">Skills Suite</a></li>
+      <li><a aria-current="page" href="concepts.html">Concepts</a></li>
+      <li><a href="two-stacks.html">Two Stacks</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-score.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Concepts · the record that survives</p>
+      <h1>Project History</h1>
+      <p class="sub">Conversations end. The method's answer is a record that does not: the <strong>History Root</strong>, guarded by the record-class model, where programme evidence becomes durable history instead of scrollback.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="concepts.html">← Concepts</a></p>
+
+      <h2>Why history is the method</h2>
+      <p>Fugue exists because AI-assisted work loses state: a session ends, and its context, decisions and authority are gone. The method's founding move is to invert that. The score is the repository, and the repository keeps history that survives every session boundary. Everything else in the method, restartability, auditable claims, recorded authority, is downstream of one commitment: <strong>state lives in records, not in memory</strong>.</p>
+
+      <h2>The History Root</h2>
+      <p>The History Root is where the durable records live. It holds eight record families:</p>
+      <div class="skill-list">
+        <li>programme records</li>
+        <li>tranche records</li>
+        <li>authority records</li>
+        <li>reconciliation records</li>
+        <li>ratification records</li>
+        <li>closure records</li>
+        <li>determination records</li>
+        <li>governance records</li>
+      </div>
+      <p>Skills never hard-code its location. The canonical path is resolved by documented precedence: configuration in <code>.fugue/fugue-config.yaml</code> first, then <code>.fugue/history/</code>, then legacy <code>conversation_history/</code> paths for compatibility with earlier repositories. A relocation note in the governance core records that the legacy locations map to the new ones and the originals were retired, so old and new repositories read the same way.</p>
+
+      <h2>Five classes of record</h2>
+      <p>Not all records are equally changeable, and the mutation rules differ by class. This is the governance core's record-class model:</p>
+      <table>
+        <thead><tr><th>Class</th><th>Location</th><th>Mutation rule</th></tr></thead>
+        <tbody>
+          <tr><td>Working State</td><td><code>.fugue/state/</code></td><td>Mutable. The current operational view, rebuilt by <code>fugue-startup</code></td></tr>
+          <tr><td>Programme Records</td><td>history root plus <code>docs/</code></td><td>Mutable only while a tranche is open</td></tr>
+          <tr><td>Ratified</td><td>protected</td><td>Change requires a recorded authority act</td></tr>
+          <tr><td>Archived</td><td><code>archive/</code></td><td>Never modified</td></tr>
+          <tr><td>Project Artefacts</td><td>informative</td><td>Never create authority by themselves</td></tr>
+        </tbody>
+      </table>
+      <p>The classes give the method its gradation of trust. Working state is a convenience. Programme records are commitments while work is live. Ratified records are authority. Archived records are history, and the rule "never modified" is what makes them history rather than an editable narrative.</p>
+
+      <h2>How history is made</h2>
+      <p>Two lifecycle skills do the writing, at the end of each scale:</p>
+      <ul>
+        <li><strong><a href="skills/fugue-tranche-closure.html">fugue-tranche-closure</a></strong> closes a ratified tranche and, in its own words, converts "complete lifecycle evidence into durable programme history": fourteen phases that reconstruct state, authority, execution, reconciliation and capability evidence from the record, then derive the historical interpretation and the successor's starting point.</li>
+        <li><strong><a href="skills/programme-close.html">programme-close</a></strong> retires a completed programme: it verifies closure preconditions (determination exists, completion authority recorded, no active tranches, successor state known), freezes and archives programme artefacts into the History Root, and retires operational state.</li>
+      </ul>
+      <p>Both consume the reconciliation evidence prepared by <a href="reconciliation.html">reconciliation</a>. Neither invents history: closure interprets evidence that the record already holds.</p>
+
+      <h2>Why it matters</h2>
+      <p>Project history is what makes the rest of the method honest. A successor programme opens by reading inherited obligations from the record, not from anyone's recollection. A startup briefing reconstructs state from evidence, not from a summary someone wrote from memory. Authority claims are checked against authority records, not asserted. When the record and a claim disagree, the record wins, and if the record itself is silent, that silence is recorded as such: absence of evidence is not acceptance.</p>
+
+      <div class="sources">
+        <p><strong>Recorded sources</strong></p>
+        <p><code>fugue/agents/fugue-governance/SKILL.md</code> §7 (History Root), §8 (record-class model) · <code>fugue/agents/fugue-tranche-closure/SKILL.md</code> (purpose) · <code>fugue/agents/programme-close/SKILL.md</code> (preconditions, archiving)</p>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="Concept pages">
+      <a class="prev" href="reconciliation.html">Reconciliation</a>
+      <span></span>
+    </nav>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Fugue · hand-built static reading room. Part of the chorais.dev documentation family.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise.</p>
+  </div>
+</footer>
+
+</body>
+</html>

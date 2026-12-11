@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Fugue persona system v2.4: nine personas in two layers, four conceptual and five practical, with strict boundaries and lifecycle alignment.">
+<title>Fugue · Personas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/fugue-icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/fugue-icon.png" alt=""> <span class="brand-word">Fugue</span> <small>· the orchestration method</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="the-method.html">The Method</a></li>
+      <li><a href="conversation-orchestration.html">Conversations</a></li>
+      <li><a aria-current="page" href="personas.html">Personas</a></li>
+      <li><a href="skills-suite.html">Skills Suite</a></li>
+      <li><a href="concepts.html">Concepts</a></li>
+      <li><a href="two-stacks.html">Two Stacks</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-score.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Stack one · the specification</p>
+      <h1>Personas</h1>
+      <p class="sub">Fugue v2.4 defines <strong>nine personas in two layers</strong>: four conceptual voices that govern the methodology, and five practical voices that execute it inside a project. Each has strict cognitive boundaries; none of them crosses.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">← Fugue</a> · <a href="conversation-orchestration.html">← Conversations</a></p>
+
+      <h2>The core insight</h2>
+      <p>The persona system exists because of one empirical claim, stated in the method's own rationale: <strong>AI performs best when it is given one type of reasoning at a time</strong>. Mixing architectural reasoning with implementation, or governance with execution, produces drift, hallucination and loss of invariants. Personas are the mechanism that keeps each kind of reasoning in its own voice.</p>
+
+      <h2>The conceptual personas (governance layer)</h2>
+      <p>These operate in the methodology domain. They do not implement, and they do not orchestrate implementation.</p>
+      <ul>
+        <li><strong>Curator</strong>, governance authority: defines intent, posture, boundaries and acceptance criteria; approves transitions and closure</li>
+        <li><strong>Methodologist</strong>, the meta-layer: drafts and evolves the methodology, templates and lifecycle rules</li>
+        <li><strong>Conductor (conceptual mode)</strong>, conceptual orchestration voice: orchestrates methodology refinement</li>
+        <li><strong>Architect</strong>, structural reasoning voice: derives DECOR, invariants, constraints and conceptual artefacts</li>
+      </ul>
+
+      <h2>The practical personas (execution layer)</h2>
+      <p>These operate in the execution domain. They do not modify methodology and do not draft conceptual artefacts.</p>
+      <ul>
+        <li><strong>Initiator</strong>, bootstraps the tranche workspace and produces the preamble</li>
+        <li><strong>Orchestrator (practical mode)</strong>, the implementation governance cortex: manages the ticket loop and persona routing</li>
+        <li><strong>Implementer</strong>, executes tickets: code, tests, logs, traces</li>
+        <li><strong>Auditor</strong>, drift classification and validation</li>
+        <li><strong>Verifier</strong>, final validation and tranche closure authority</li>
+      </ul>
+      <p>The split of Conductor and Orchestrator into conceptual and practical modes was a v2.4 change: the same orchestration function appears once governing the methodology and once governing implementation, and the split keeps those two concerns from bleeding into each other.</p>
+
+      <h2>Lifecycle alignment</h2>
+      <p>Each persona participates in defined lifecycle phases, giving deterministic routing:</p>
+
+      <table>
+        <thead>
+          <tr><th>Phase</th><th>Personas present</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bootstrap</td><td>Initiator</td></tr>
+          <tr><td>Conceptual design</td><td>Curator, Methodologist, Conductor (conceptual), Architect</td></tr>
+          <tr><td>Implementation orchestration</td><td>Orchestrator (practical)</td></tr>
+          <tr><td>Execution</td><td>Implementer</td></tr>
+          <tr><td>Verification</td><td>Auditor</td></tr>
+          <tr><td>Final validation and closure</td><td>Verifier, Curator</td></tr>
+        </tbody>
+      </table>
+
+      <h2>The boundaries</h2>
+      <p>The persona index states the boundaries as prohibitions, not guidance. Conceptual personas must not implement, generate implementation tickets, or reconcile implementation artefacts. Practical personas must not modify methodology, draft persona definitions, or derive DECOR. All personas must remain in persona, deterministic and governance-aligned, respecting identity propagation and naming and namespace rules.</p>
+      <p>Persona instructions and persona contracts live under <code>fugue/personas/conceptual/</code> and <code>fugue/personas/practical/</code>, each pair versioned and immutable once published. Changes require Curator approval, Methodologist drafting, Conductor orchestration and Architect structural validation.</p>
+
+      <div class="signal-note">
+        <p><strong>Where the personas went.</strong> The skills suite that runs today contains zero persona text. The recorded gap analysis found that the functions survived while the apparatus did not, and that the Curator "was the human all along". That story, including the one recommendation that says "do not resurrect the persona", is on <a href="two-stacks.html">Two Stacks</a>.</p>
+      </div>
+
+      <div class="sources">
+        <p><strong>Recorded sources</strong></p>
+        <p><code>fugue/personas/persona-index.md</code> · <code>fugue/docs/methodology-overview.md</code> · <code>fugue/docs/why-this-works.md</code></p>
+      </div>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a class="prev" href="conversation-orchestration.html">Conversations</a>
+        <a class="next" href="skills-suite.html">Skills Suite</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Fugue · hand-built static reading room. Part of the chorais.dev documentation family.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise.</p>
+  </div>
+</footer>
+
+</body>
+</html>

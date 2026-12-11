@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The core differences between Fugue's two stacks: how the skills suite's one-agent, evidence-recorded model operates differently from the v2.4 contract specification's strict persona separation, frozen contracts and five envelopes.">
+<title>Core Differences · Fugue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/fugue-icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/fugue-icon.png" alt=""> <span class="brand-word">Fugue</span> <small>· the orchestration method</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="the-method.html">The Method</a></li>
+      <li><a href="conversation-orchestration.html">Conversations</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="skills-suite.html">Skills Suite</a></li>
+      <li><a href="concepts.html">Concepts</a></li>
+      <li><a href="two-stacks.html">Two Stacks</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-score.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">One method, two carriers</p>
+      <h1>Core Differences</h1>
+      <p class="sub">The v2.4 specification is <strong>strict by structure</strong>: separate personas, separate conversations, frozen contracts. The skills suite is <strong>strict by evidence</strong>: one agent, hard prohibitions, everything recorded. Same anchor, same lifecycle shape, opposite enforcement philosophy.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="two-stacks.html">← Two Stacks</a></p>
+
+      <h2>Two ways to be strict</h2>
+      <p>Both stacks govern AI-assisted work with the same anchor (DECOR) and the same goal (deterministic, auditable, reproducible execution). They differ in where the strictness lives:</p>
+      <p>v2.4 puts it in <strong>structure</strong>. Reasoning is separated by construction: nine personas, each confined to its own conversation, each forbidden from touching what another owns. The Architect derives DECOR and no one else modifies it. The Sponsor states intent and never interprets it. Boundaries are enforced by the shape of the system, and a violation is structurally impossible rather than merely forbidden.</p>
+      <p>The skills suite puts it in <strong>evidence</strong>. There are no personas and one agent, so nothing is structurally separated. Instead, every skill carries hard prohibitions in its own text, the shared governance core adds anti-hallucination and mutation-discipline rules, and every claim must cite <code>path + locator</code>. A violation is not impossible, but it is <em>immediately visible</em>: the record shows what was done, against what authority, from what evidence.</p>
+
+      <h2>Dimension by dimension</h2>
+      <table>
+        <thead><tr><th>Dimension</th><th>v2.4 specification</th><th>Skills suite</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Unit of governance</strong></td><td>A frozen contract suite: the hierarchy, envelopes, persona contracts, each marked authoritative and versioned</td><td>26 executable skills in four families, bound by one shared governance core</td></tr>
+          <tr><td><strong>Who does the work</strong></td><td>Nine personas, four persistent conversations, operator-mediated dispatch between them</td><td>One agent, zero persona text, moving through skill phases in a recorded position chain</td></tr>
+          <tr><td><strong>Separation of reasoning</strong></td><td>Structural: a conversation per persona, a persona per phase, enforced by the orchestrator</td><td>Textual: scoped skill phases with hard prohibitions, plus governance-core discipline on the shared context</td></tr>
+          <tr><td><strong>Authority</strong></td><td>The Curator persona, a governance role held by the operator</td><td>Verbatim recorded grants: opening grants, standing rules, ratification and closure acts, all auditable after the fact</td></tr>
+          <tr><td><strong>Correctness machinery</strong></td><td>Five envelopes (governance, determinism, documentation, identity propagation, namespace) that may not be bypassed</td><td>Evidence discipline: citations required, confidence scoring, contradiction handling, five-state preconditions</td></tr>
+          <tr><td><strong>DECOR production</strong></td><td>Derived by the Architect persona, the only persona allowed; updated only by the Architect</td><td>Generated by skills: Initial Decor at startup, tranche DECOR at opening, dispositioned at reconciliation</td></tr>
+          <tr><td><strong>Lifecycle</strong></td><td>Six fixed phases, persona-per-phase, must not be skipped or reordered</td><td>Same shape, carried by skill phases: five-state preconditions gate opening and reconciliation alike</td></tr>
+          <tr><td><strong>Human capture</strong></td><td>Not specified: intent arrives through preambles established by the Curator</td><td>The interviewer function: structured interviews convert human authority into verbatim records</td></tr>
+          <tr><td><strong>Verification</strong></td><td>A separate Verifier pass after execution</td><td>Per-unit declared gates, checked during execution: oracle replay, corpus-as-oracle fidelity, grounding matrices</td></tr>
+          <tr><td><strong>Coordination cost</strong></td><td>The operator moves reasoning between context windows by hand</td><td>Artefact-mediated: skills consume and produce records directly, the repository is the handoff</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What the separation bought, and what replaced it</h2>
+      <p>The sharpest recorded finding about the difference concerns why v2.4 separates at all. Persona isolation existed to prevent unbounded mixed-reasoning context from degrading behaviour, and that concern is still substantially true. But the recorded gap analysis reached a clear verdict about the mechanism: a conversation per persona was <strong>a context-window technology</strong>, valuable when hand-dispatch was the only way to bound a context.</p>
+      <p>The suite absorbs the same value differently: skill-scoped phases bound what reasoning happens together, hard prohibitions bound what it may do, and verbatim records bound what it may claim. The verdict on the Curator makes the authority difference vivid: the persona was retired because it "was the human all along", and a recorded human grant is stronger than a simulated role precisely because it can be audited.</p>
+
+      <h2>The trade, honestly stated</h2>
+      <p>Neither stack is free:</p>
+      <ul>
+        <li><strong>v2.4's cost is ceremony.</strong> Nine personas, four conversations, operator dispatch and a frozen contract suite produce a large artefact surface. What it buys is maximal separation and deterministic replay by construction, the strongest posture when the executor cannot be trusted to police itself.</li>
+        <li><strong>The suite's cost is trust in the record.</strong> One agent with boundaries written in text is a smaller system, but its guarantees are evidential rather than structural: if the record is falsified, the boundary has failed. The suite answers this by making the record hard to falsify quietly (citations, preconditions, evidence sessions), not by pretending the risk away.</li>
+      </ul>
+      <p>A practical consequence: v2.4 is the reference for what governance <em>should</em> be, and the suite is what <em>runs</em>. When the suite finds something the specification lacks, like interviews, it invents it and records it. When the specification demands something the suite cannot cheaply provide, like replay determinism, the suite does not fake it: it goes without and says so.</p>
+
+      <h2>Reading on</h2>
+      <ul>
+        <li><a href="two-stacks.html">Two Stacks</a> holds the recorded evidence behind this comparison: the gap analysis that ran the suite through a full tranche and scored every v2.4 component on demonstrated value</li>
+        <li><a href="the-method.html">The Method</a> details the v2.4 side: hierarchy, six phases, five envelopes, restart continuity</li>
+        <li><a href="personas.html">Personas</a> and <a href="conversation-orchestration.html">Conversation Orchestration</a> show the separation machinery the suite retired</li>
+        <li><a href="skills-suite.html">Skills Suite</a> and the <a href="skills/index.html">full skill reference</a> show what replaced it</li>
+        <li><a href="concepts.html">Concepts</a> covers what both stacks share: DECOR, reconciliation, project history</li>
+      </ul>
+
+      <div class="sources">
+        <p><strong>Recorded sources</strong></p>
+        <p><code>fugue/agents/FUGUE_SKILLS_VS_V24_GAP_ANALYSIS.md</code> (§1 two systems, §2 persona analysis, §3 context-window dependence, §9 verdicts) · <code>fugue/contracts/decor-specification.md</code> §8 · <code>fugue/contracts/contract-suite-index.md</code> · <code>fugue/agents/fugue-governance/SKILL.md</code></p>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="Page navigation">
+      <a class="prev" href="two-stacks.html">Two Stacks</a>
+      <span></span>
+    </nav>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Fugue · hand-built static reading room. Part of the chorais.dev documentation family.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise.</p>
+  </div>
+</footer>
+
+</body>
+</html>

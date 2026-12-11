@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Fugue Method v2.4: the governance hierarchy, the six-phase lifecycle, DECOR the Declarative Contract of Record, the envelopes, and restart continuity.">
+<title>Fugue · The Method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/fugue-icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/fugue-icon.png" alt=""> <span class="brand-word">Fugue</span> <small>· the orchestration method</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a aria-current="page" href="the-method.html">The Method</a></li>
+      <li><a href="conversation-orchestration.html">Conversations</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="skills-suite.html">Skills Suite</a></li>
+      <li><a href="concepts.html">Concepts</a></li>
+      <li><a href="two-stacks.html">Two Stacks</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-score.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Stack one · the specification</p>
+      <h1>The Method</h1>
+      <p class="sub">The Fugue Orchestration Method v2.4 in outline: a <strong>governance hierarchy</strong>, a <strong>six-phase lifecycle</strong>, one semantic anchor (DECOR), five correctness envelopes, and rules that make work restartable after any break.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">← Fugue</a> · <a href="two-stacks.html">Two Stacks →</a></p>
+
+      <h2>What the method guarantees</h2>
+      <p>Fugue is a governance-first, persona-driven methodology for building AI-assisted software. Its own overview states the promise plainly: execution is deterministic, governance is enforced, documentation is complete, replay is reproducible, and drift is detected, classified and reconciled. Everything else on this page is machinery for that promise.</p>
+
+      <blockquote>
+        <p>The Fugue Orchestration Method is a governance-first, persona-driven methodology for building <strong>deterministic, auditable, and reproducible AI-assisted software systems</strong>.</p>
+        <p><code>docs/methodology-overview.md</code>, §1</p>
+      </blockquote>
+
+      <h2>The governance hierarchy</h2>
+      <p>Governed work is held in a five-level hierarchy. Each level owns its own DECOR, Ticket Map, governance envelope and bootstrap rules, so intent never has to be remembered: it is written down at the level where it belongs.</p>
+
+      <div class="flow" role="img" aria-label="Project to Branch to Theme to Tranche to Ticket">
+        <span>Project</span><i>→</i><span>Branch</span><i>→</i><span>Theme</span><i>→</i><span>Tranche</span><i>→</i><span>Ticket</span>
+      </div>
+
+      <p>One distinction matters more than the rest: the <strong>tranche</strong> is the atomic <em>lifecycle</em> unit (it runs the full six phases and produces DECOR, Ticket Map, reconciliation and closure), while the <strong>ticket</strong> is the atomic <em>execution</em> unit (a single piece of work producing code, tests, logs and traces). A tranche contains many tickets.</p>
+
+      <h2>The six-phase lifecycle</h2>
+      <p>Every tranche runs the same deterministic lifecycle. Phases must not be skipped or reordered.</p>
+
+      <div class="voice-grid">
+        <div class="voice"><h3>1 · Bootstrap</h3><p class="voice-mode">Intent established</p><p>The Curator establishes tranche intent; the Initiator produces the tranche preamble; the Conductor validates metadata and namespace setup.</p></div>
+        <div class="voice"><h3>2 · Interpretation</h3><p class="voice-mode">DECOR formalised</p><p>The Architect formalises DECOR, the schema is validated, naming, namespace and identity alignment are checked, and the Ticket Map is initialised. Method A or B grounding is selected here.</p></div>
+        <div class="voice"><h3>3 · Implementation</h3><p class="voice-mode">Ticket loop</p><p>The Orchestrator dispatches tickets; Implementers execute each in isolation, producing implementation logs and replay traces. DECOR updates are triggered when reality contradicts it.</p></div>
+        <div class="voice"><h3>4 · Reconciliation</h3><p class="voice-mode">Drift classified</p><p>The Auditor performs drift classification, the Architect performs structural reconciliation, DECOR updates are formalised, and Reconciled DECOR is produced.</p></div>
+        <div class="voice"><h3>5 · Verification</h3><p class="voice-mode">Gates run</p><p>Test suite execution (dark, golden, governance, replay), evaluator behaviour validation, metadata, identity and namespace validation, and the Verifier's final validation.</p></div>
+        <div class="voice"><h3>6 · Closure</h3><p class="voice-mode">Lineage frozen</p><p>The Curator approves closure, epilogue actions execute, and the tranche is archived as immutable lineage.</p></div>
+      </div>
+
+      <h2>DECOR: the Declarative Contract of Record</h2>
+      <p>DECOR is the single semantic anchor of the method. It is the canonical architectural contract for a tranche: architectural intent, invariants, constraints, metadata, naming and namespace rules, identity propagation rules, evaluator metadata and reconciliation surfaces, validated against the DECOR JSON Schema.</p>
+      <p>Two rules give DECOR its force. First, only the Architect may formalise or update it. Second, <strong>Reconciled DECOR</strong> (produced during reconciliation, in the Auditor Conversation) is the final authoritative baseline of the tranche, and is what a restart reads back.</p>
+
+      <h2>The envelopes</h2>
+      <p>Correctness is enforced by five envelopes, none of which may be bypassed:</p>
+      <ul>
+        <li><strong>Governance Envelope</strong>: global governance posture, invariants, persona and lifecycle safety</li>
+        <li><strong>Determinism Envelope</strong>: deterministic ordering, evaluator behaviour, replay determinism</li>
+        <li><strong>Documentation Envelope</strong>: documentation namespaces, persona authorship, drift classification</li>
+        <li><strong>Identity Propagation Contract</strong>: identity lineage across all hierarchy layers and phases</li>
+        <li><strong>Namespace Scheme Contract</strong>: the governed folder structure for everything</li>
+      </ul>
+
+      <h2>Restartability by construction</h2>
+      <p>Because every material fact lives in a governed artefact, work can stop and resume without re-deriving anything. The Restart Continuity Contract (RCC) defines deterministic restart after a break: architectural state is restored from Reconciled DECOR, tranche intent from the Preamble, and execution state from the Ticket Map. The Tranche Resume Pattern (TRP) covers the mid-execution case. The contract's own summary: restart is a <em>continuity wrapper</em> around the Orchestrator bootstrap process; it introduces no new personas, phases or lifecycle stages, and no architectural or intent re-derivation occurs.</p>
+      <p>This is the property the user of the method actually feels: multiple long-running conversations across weeks, projects and machines, all resuming from the record rather than from anyone's memory.</p>
+
+      <h2>The invariants</h2>
+      <p>The methodology names the conditions that must always hold, among them: DECOR is the single semantic anchor and only the Architect formalises it; Implementer conversations are isolated per ticket; naming, namespace and identity propagation rules are preserved; DECOR updates occur only in Interpretation or Reconciliation; and all governed artefacts are preserved for audit.</p>
+
+      <div class="sources">
+        <p><strong>Recorded sources</strong></p>
+        <p><code>fugue/docs/methodology-overview.md</code> · <code>fugue/contracts/restart-continuity-contract.md</code> · <code>fugue/contracts/contract-suite-index.md</code></p>
+      </div>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a class="next" href="conversation-orchestration.html">The four conversations</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Fugue · hand-built static reading room. Part of the chorais.dev documentation family.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise.</p>
+  </div>
+</footer>
+
+</body>
+</html>

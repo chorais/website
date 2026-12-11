@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Fugue four-conversation model: Initiator, Conductor, Implementer and Auditor conversations, strict persona isolation, governed DECOR flow, and deterministic lifecycle execution.">
+<title>Fugue · Conversation Orchestration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/fugue-icon.png" type="image/png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/fugue-icon.png" alt=""> <span class="brand-word">Fugue</span> <small>· the orchestration method</small></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="the-method.html">The Method</a></li>
+      <li><a aria-current="page" href="conversation-orchestration.html">Conversations</a></li>
+      <li><a href="personas.html">Personas</a></li>
+      <li><a href="skills-suite.html">Skills Suite</a></li>
+      <li><a href="concepts.html">Concepts</a></li>
+      <li><a href="two-stacks.html">Two Stacks</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="hero hero--slim">
+    <img class="hero-fabric" src="assets/hero-score.svg" alt="" aria-hidden="true">
+    <div class="hero-inner">
+      <p class="hero-kicker">Stack one · the specification</p>
+      <h1>Conversation Orchestration</h1>
+      <p class="sub">Fugue v2.4 uses exactly <strong>four persistent conversations</strong>. Each keeps strict persona isolation and operates only in its assigned mode. Between them they carry a tranche from intent to reconciliation, and every conversation can stop and restart without losing anything.</p>
+    </div>
+  </section>
+
+  <div class="wrap wrap--narrow">
+    <div class="prose">
+      <p class="crumb"><a href="index.html">← Fugue</a> · <a href="the-method.html">← The Method</a></p>
+
+      <h2>Why four conversations?</h2>
+      <p>Large models are powerful but not stable when asked to mix kinds of reasoning: governance with execution, verification with design, architectural decisions with implementation. Fugue's answer is structural rather than hopeful. Reasoning is separated into conversations, each bound to one mode, and the boundaries between them are enforced rather than trusted. The four conversations are the concrete form of that separation.</p>
+
+      <h2>The four conversations</h2>
+
+      <div class="voice-grid">
+        <div class="voice">
+          <h3>Initiator Conversation</h3>
+          <p class="voice-mode">Intake Mode · Sponsor persona</p>
+          <p>Produces the tranche preamble: mission, scope, boundaries, acceptance criteria, and tranche identity. It must not perform orchestration, implementation or verification.</p>
+        </div>
+        <div class="voice">
+          <h3>Conductor Conversation</h3>
+          <p class="voice-mode">Orchestration Mode · Conductor, Architect, Auditor</p>
+          <p>Interprets tranche intent, enforces DECOR, generates the Ticket Map, routes personas, dispatches tickets, validates Implementer outputs, manages lifecycle transitions and initiates reconciliation. It is the <strong>only</strong> conversation where canonical DECOR may be created or modified.</p>
+        </div>
+        <div class="voice">
+          <h3>Implementer Conversations</h3>
+          <p class="voice-mode">Implementation Mode · Implementer persona</p>
+          <p>Plural by design: one isolated conversation per ticket. Each executes a ticket, produces implementation artefacts, logs, replay traces and ingress analysis, and surfaces evidence for the Architect. They must never modify DECOR, perform governance, or touch naming and namespaces.</p>
+        </div>
+        <div class="voice">
+          <h3>Auditor Conversation</h3>
+          <p class="voice-mode">Verification Mode · Auditor, Architect</p>
+          <p>Consumes all tranche artefacts, validates DECOR, Ticket Map, metadata, naming and identity alignment, classifies drift, and produces Reconciled DECOR and tranche closure artefacts. It is the <strong>final authority</strong> on tranche correctness.</p>
+        </div>
+      </div>
+
+      <div class="signal-note">
+        <p><strong>Nine personas, four conversations.</strong> The conversations are the rooms; the personas are the voices allowed in each. The Conductor and Auditor Conversations can invoke the Architect when required, and the persona map (see <a href="personas.html">Personas</a>) is stricter than the room count: no persona crosses a conversation boundary.</p>
+      </div>
+
+      <h2>How DECOR flows through them</h2>
+      <p>DECOR moves between conversations under governance, changing status but never changing hands informally:</p>
+      <div class="flow" role="img" aria-label="Ingress analysis, Architect formalisation, DECOR updates, Reconciled DECOR">
+        <span>ingress analysis (evidence only)</span><i>→</i>
+        <span>Architect formalisation (canonical DECOR)</span><i>→</i>
+        <span>DECOR updates (via ticket execution)</span><i>→</i>
+        <span>Reconciled DECOR (Auditor Conversation)</span>
+      </div>
+      <p>Implementer ingress analysis deserves its own rule, because it is where the boundary is most often tempted. The Implementer acts as a <strong>technical probe</strong>: it may inspect code, extract invariants, identify risks, constraints and governance surfaces. Everything it finds is treated as evidence, not decisions, and it never produces canonical DECOR or makes architectural choices.</p>
+
+      <h2>Method A and Method B: timing the first formalisation</h2>
+      <p>The two conversations that matter most to DECOR timing are the Implementer's and the Architect's, and v2.4 offers two grounding strategies for how they are sequenced, selected by the Architect during Phase 2:</p>
+      <ul>
+        <li><strong>Method A, product grounding.</strong> Product intent is clear and invariants are known early, so the Architect formalises DECOR from a product-first preamble. Implementer ingress analysis is optional.</li>
+        <li><strong>Method B, technical grounding.</strong> System behaviour is unknown and architecture must be discovered, so Implementer ingress analysis is mandatory and the Architect formalises DECOR from that evidence.</li>
+      </ul>
+      <p>Both methods follow the same conversation structure and persona boundaries; they only change how DECOR is initially formalised.</p>
+
+      <h2>The lifecycle across conversations</h2>
+      <p>The four conversations map directly onto the tranche lifecycle: <strong>bootstrap</strong> happens in the Conductor Conversation (interpret intent, produce DECOR and Ticket Map, initialise logs); the <strong>ticket loop</strong> alternates between Implementer Conversations executing and the Conductor Conversation validating, with the Ticket Map evolving under governance; and <strong>reconciliation</strong> closes the tranche in the Auditor Conversation, where Reconciled DECOR and closure artefacts are produced.</p>
+
+      <h2>Restartable by design</h2>
+      <p>Because the conversations are persistent but not permanent, Fugue pairs them with the Restart Continuity Contract: after a break, a conversation is re-seeded from governed artefacts (Preamble, Reconciled DECOR, Closure Report, Ticket Map) rather than from anyone's recollection of what was said. This is the practical meaning of deterministic orchestration: the same tranche can be picked up next week, by a different engineer or a different machine, and continue from the record.</p>
+
+      <div class="signal-note">
+        <p><strong>Stack two, in one line.</strong> The skills suite that runs today does not operate four conversations: it keeps the artefact-mediated handoffs and drops the copy-paste dispatch between them. Whether that trade was worth it is the subject of <a href="two-stacks.html">Two Stacks</a>.</p>
+      </div>
+
+      <div class="sources">
+        <p><strong>Recorded sources</strong></p>
+        <p><code>fugue/contracts/conversation-orchestration.md</code> · <code>fugue/contracts/restart-continuity-contract.md</code> · <code>fugue/docs/methodology-overview.md</code></p>
+      </div>
+
+      <nav class="pager" aria-label="Page navigation">
+        <a class="prev" href="the-method.html">The Method</a>
+        <a class="next" href="personas.html">Personas</a>
+      </nav>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Fugue · hand-built static reading room. Part of the chorais.dev documentation family.</p>
+    <p>All published material is <strong>draft (PRE-RC, pending review)</strong> unless marked otherwise.</p>
+  </div>
+</footer>
+
+</body>
+</html>
