@@ -4,7 +4,7 @@
 <title>family.go · Lattice</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<script type="application/json" id="page-metadata">{"id":"source:src-d4fa225027e4c6ec9622","title":"family.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d4fa225027e4c6ec9622"],"source_passages":[{"source_id":"src-d4fa225027e4c6ec9622","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d4fa225027e4c6ec9622","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c","graph_revision":"c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script type="application/json" id="page-metadata">{"id":"source:src-d4fa225027e4c6ec9622","title":"family.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d4fa225027e4c6ec9622"],"source_passages":[{"source_id":"src-d4fa225027e4c6ec9622","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d4fa225027e4c6ec9622","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
 <script defer src="../assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
 <nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
@@ -15,7 +15,7 @@
 <header><p class="eyebrow">index · Active</p><h1>family.go</h1><span class="badge Draft">Draft</span>
 <p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
 <aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
-    <p>SHA-256: <code>3a56a87d4606f8f33ae22785ab8f35d62fb2b843f176a015935cb3fff3b732e5</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Registry Families (ADR-0147 REG-6..REG-8, F14-1 backlog BL-R-2..BL-R-6):</span>
+    <p>SHA-256: <code>bc37d8b6a448d391d4e313b3eed6becb6da7de001ce6a5f1debce994ee10810a</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Registry Families (ADR-0147 REG-6..REG-8, F14-1 backlog BL-R-2..BL-R-6):</span>
 <span id="L2"><a href="#L2" aria-label="Line 2">2</a> // governance constructs that group declared contract classes into governed</span>
 <span id="L3"><a href="#L3" aria-label="Line 3">3</a> // registry scopes.</span>
 <span id="L4"><a href="#L4" aria-label="Line 4">4</a> //</span>
@@ -254,77 +254,89 @@
 <span id="L237"><a href="#L237" aria-label="Line 237">237</a> 	return fr.reg.Query(ref)</span>
 <span id="L238"><a href="#L238" aria-label="Line 238">238</a> }</span>
 <span id="L239"><a href="#L239" aria-label="Line 239">239</a> </span>
-<span id="L240"><a href="#L240" aria-label="Line 240">240</a> // Validate evaluates one document&#39;s conformance conditions, additionally</span>
-<span id="L241"><a href="#L241" aria-label="Line 241">241</a> // disclosing an out-of-scope class as a condition. Still</span>
-<span id="L242"><a href="#L242" aria-label="Line 242">242</a> // conditions-never-records: no admission effect.</span>
-<span id="L243"><a href="#L243" aria-label="Line 243">243</a> func (fr *FamilyRegistry) Validate(document []byte) ValidationReport {</span>
-<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 	report := fr.reg.Validate(document)</span>
-<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 	env, err := store.ParseEnvelope(document)</span>
-<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 	if err == nil {</span>
-<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 		if scopeErr := fr.requireScope(env.Type); scopeErr != nil {</span>
-<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 			report.Findings = append(report.Findings,</span>
-<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 				fmt.Sprintf(&quot;F14-1-SCOPE: class %q is outside the declared scope of family %s&quot;, env.Type, fr.family))</span>
-<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 			report.Conformant = false</span>
-<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 		}</span>
-<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 	}</span>
-<span id="L253"><a href="#L253" aria-label="Line 253">253</a> 	return report</span>
-<span id="L254"><a href="#L254" aria-label="Line 254">254</a> }</span>
-<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
-<span id="L256"><a href="#L256" aria-label="Line 256">256</a> // Export produces the scoped export of one declared in-scope class.</span>
-<span id="L257"><a href="#L257" aria-label="Line 257">257</a> func (fr *FamilyRegistry) Export(class string) (Export, error) {</span>
-<span id="L258"><a href="#L258" aria-label="Line 258">258</a> 	if err := fr.requireScope(class); err != nil {</span>
-<span id="L259"><a href="#L259" aria-label="Line 259">259</a> 		return Export{}, err</span>
-<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 	}</span>
-<span id="L261"><a href="#L261" aria-label="Line 261">261</a> 	return fr.reg.Export(class)</span>
-<span id="L262"><a href="#L262" aria-label="Line 262">262</a> }</span>
-<span id="L263"><a href="#L263" aria-label="Line 263">263</a> </span>
-<span id="L264"><a href="#L264" aria-label="Line 264">264</a> // Reconcile evaluates the reconciliation posture of the family&#39;s declared</span>
-<span id="L265"><a href="#L265" aria-label="Line 265">265</a> // classes only. Read-only (conditions-never-records).</span>
-<span id="L266"><a href="#L266" aria-label="Line 266">266</a> func (fr *FamilyRegistry) Reconcile() (ReconciliationReport, error) {</span>
-<span id="L267"><a href="#L267" aria-label="Line 267">267</a> 	full, err := fr.reg.Reconcile()</span>
-<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 	if err != nil {</span>
-<span id="L269"><a href="#L269" aria-label="Line 269">269</a> 		return ReconciliationReport{}, err</span>
-<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 	}</span>
-<span id="L271"><a href="#L271" aria-label="Line 271">271</a> 	scoped := make(map[string]struct{})</span>
-<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 	for _, class := range FamilyClasses(fr.family) {</span>
-<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 		scoped[class] = struct{}{}</span>
-<span id="L274"><a href="#L274" aria-label="Line 274">274</a> 	}</span>
-<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 	report := ReconciliationReport{RegisterRevision: full.RegisterRevision, Classes: []ClassReconciliation{}}</span>
-<span id="L276"><a href="#L276" aria-label="Line 276">276</a> 	for _, cr := range full.Classes {</span>
-<span id="L277"><a href="#L277" aria-label="Line 277">277</a> 		if _, ok := scoped[cr.Class]; ok {</span>
-<span id="L278"><a href="#L278" aria-label="Line 278">278</a> 			report.Classes = append(report.Classes, cr)</span>
-<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 		}</span>
-<span id="L280"><a href="#L280" aria-label="Line 280">280</a> 	}</span>
-<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 	return report, nil</span>
-<span id="L282"><a href="#L282" aria-label="Line 282">282</a> }</span>
-<span id="L283"><a href="#L283" aria-label="Line 283">283</a> </span>
-<span id="L284"><a href="#L284" aria-label="Line 284">284</a> // Audit discloses the audited posture of the family&#39;s declared classes only.</span>
-<span id="L285"><a href="#L285" aria-label="Line 285">285</a> // Read-only.</span>
-<span id="L286"><a href="#L286" aria-label="Line 286">286</a> func (fr *FamilyRegistry) Audit() (AuditReport, error) {</span>
-<span id="L287"><a href="#L287" aria-label="Line 287">287</a> 	full, err := fr.reg.Audit()</span>
-<span id="L288"><a href="#L288" aria-label="Line 288">288</a> 	if err != nil {</span>
-<span id="L289"><a href="#L289" aria-label="Line 289">289</a> 		return AuditReport{}, err</span>
-<span id="L290"><a href="#L290" aria-label="Line 290">290</a> 	}</span>
-<span id="L291"><a href="#L291" aria-label="Line 291">291</a> 	scoped := make(map[string]struct{})</span>
-<span id="L292"><a href="#L292" aria-label="Line 292">292</a> 	for _, class := range FamilyClasses(fr.family) {</span>
-<span id="L293"><a href="#L293" aria-label="Line 293">293</a> 		scoped[class] = struct{}{}</span>
-<span id="L294"><a href="#L294" aria-label="Line 294">294</a> 	}</span>
-<span id="L295"><a href="#L295" aria-label="Line 295">295</a> 	report := full</span>
-<span id="L296"><a href="#L296" aria-label="Line 296">296</a> 	report.Classes = []ClassAudit{}</span>
-<span id="L297"><a href="#L297" aria-label="Line 297">297</a> 	report.Records, report.Active, report.Retired, report.Tombstones = 0, 0, 0, 0</span>
-<span id="L298"><a href="#L298" aria-label="Line 298">298</a> 	for _, ca := range full.Classes {</span>
-<span id="L299"><a href="#L299" aria-label="Line 299">299</a> 		if _, ok := scoped[ca.Class]; !ok {</span>
-<span id="L300"><a href="#L300" aria-label="Line 300">300</a> 			continue</span>
-<span id="L301"><a href="#L301" aria-label="Line 301">301</a> 		}</span>
-<span id="L302"><a href="#L302" aria-label="Line 302">302</a> 		report.Classes = append(report.Classes, ca)</span>
-<span id="L303"><a href="#L303" aria-label="Line 303">303</a> 		report.Records += ca.Records</span>
-<span id="L304"><a href="#L304" aria-label="Line 304">304</a> 		report.Active += ca.Active</span>
-<span id="L305"><a href="#L305" aria-label="Line 305">305</a> 		report.Retired += ca.Retired</span>
-<span id="L306"><a href="#L306" aria-label="Line 306">306</a> 		report.Tombstones += ca.Tombstones</span>
-<span id="L307"><a href="#L307" aria-label="Line 307">307</a> 	}</span>
-<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 	return report, nil</span>
-<span id="L309"><a href="#L309" aria-label="Line 309">309</a> }</span>
-<span id="L310"><a href="#L310" aria-label="Line 310">310</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> // Resolve resolves one registry identifier constrained to the family&#39;s</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> // declared scope (REG-6/REG-7: scope constrains, never empowers). A</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> // qualified identifier naming an out-of-scope class is refused typed</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> // (F14-1-SCOPE); a bare identifier is classified over the family&#39;s declared</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> // classes only — records outside the scope contribute nothing to the</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> // candidate population, so a bare identifier held only by out-of-scope</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> // classes resolves NOT_FOUND. The verdict model, grammar and found posture</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> // are identical to the unscoped surface.</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> func (fr *FamilyRegistry) Resolve(identifier string) (ResolveResult, error) {</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 	return fr.reg.resolve(identifier, fr)</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> }</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> </span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> // Validate evaluates one document&#39;s conformance conditions, additionally</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> // disclosing an out-of-scope class as a condition. Still</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> // conditions-never-records: no admission effect.</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> func (fr *FamilyRegistry) Validate(document []byte) ValidationReport {</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> 	report := fr.reg.Validate(document)</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> 	env, err := store.ParseEnvelope(document)</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> 	if err == nil {</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> 		if scopeErr := fr.requireScope(env.Type); scopeErr != nil {</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 			report.Findings = append(report.Findings,</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> 				fmt.Sprintf(&quot;F14-1-SCOPE: class %q is outside the declared scope of family %s&quot;, env.Type, fr.family))</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> 			report.Conformant = false</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> 		}</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> 	}</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> 	return report</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> }</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> </span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> // Export produces the scoped export of one declared in-scope class.</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> func (fr *FamilyRegistry) Export(class string) (Export, error) {</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 	if err := fr.requireScope(class); err != nil {</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> 		return Export{}, err</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 	}</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 	return fr.reg.Export(class)</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> }</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> </span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> // Reconcile evaluates the reconciliation posture of the family&#39;s declared</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> // classes only. Read-only (conditions-never-records).</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> func (fr *FamilyRegistry) Reconcile() (ReconciliationReport, error) {</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 	full, err := fr.reg.Reconcile()</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> 	if err != nil {</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 		return ReconciliationReport{}, err</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> 	}</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> 	scoped := make(map[string]struct{})</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> 	for _, class := range FamilyClasses(fr.family) {</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> 		scoped[class] = struct{}{}</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> 	}</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> 	report := ReconciliationReport{RegisterRevision: full.RegisterRevision, Classes: []ClassReconciliation{}}</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> 	for _, cr := range full.Classes {</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> 		if _, ok := scoped[cr.Class]; ok {</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> 			report.Classes = append(report.Classes, cr)</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> 		}</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> 	}</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> 	return report, nil</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> }</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> </span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> // Audit discloses the audited posture of the family&#39;s declared classes only.</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> // Read-only.</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> func (fr *FamilyRegistry) Audit() (AuditReport, error) {</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> 	full, err := fr.reg.Audit()</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> 	if err != nil {</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> 		return AuditReport{}, err</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> 	}</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> 	scoped := make(map[string]struct{})</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> 	for _, class := range FamilyClasses(fr.family) {</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> 		scoped[class] = struct{}{}</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> 	}</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> 	report := full</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 	report.Classes = []ClassAudit{}</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 	report.Records, report.Active, report.Retired, report.Tombstones = 0, 0, 0, 0</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> 	for _, ca := range full.Classes {</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> 		if _, ok := scoped[ca.Class]; !ok {</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> 			continue</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> 		}</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> 		report.Classes = append(report.Classes, ca)</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> 		report.Records += ca.Records</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> 		report.Active += ca.Active</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> 		report.Retired += ca.Retired</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> 		report.Tombstones += ca.Tombstones</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> 	}</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> 	return report, nil</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> }</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
     <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d4fa225027e4c6ec9622.html#L1">lattice/internal/registry/family.go:1</a></p></section>
 <details><summary>Page metadata</summary><pre>{
   &quot;id&quot;: &quot;source:src-d4fa225027e4c6ec9622&quot;,
@@ -374,8 +386,8 @@
   &quot;schema_version&quot;: &quot;1.0&quot;,
   &quot;generated&quot;: true,
   &quot;generator&quot;: &quot;docs-generate&quot;,
-  &quot;source_revision&quot;: &quot;584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c&quot;,
-  &quot;graph_revision&quot;: &quot;c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
   &quot;category&quot;: &quot;index&quot;,
   &quot;audience&quot;: [],
   &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;

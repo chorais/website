@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. IR-D7-CURRENT-VS-HISTORICAL-TRUTH-VERIFICATION.md — Draft.">
+<title>IR-D7-CURRENT-VS-HISTORICAL-TRUTH-VERIFICATION.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-932488c962e012a6c2a8","title":"IR-D7-CURRENT-VS-HISTORICAL-TRUTH-VERIFICATION.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-932488c962e012a6c2a8"],"source_passages":[{"source_id":"src-932488c962e012a6c2a8","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-932488c962e012a6c2a8","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>IR-D7-CURRENT-VS-HISTORICAL-TRUTH-VERIFICATION.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>9a53c619c02f16c48e06922eda49017987f4f8b38324359a58d7e04c97cb2415</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">IR-D7 — Current vs Historical Truth Verification</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>Has policy enforcement preventing <strong>historical truth</strong> from being served as <strong>current truth</strong> (IR-7) been realised, with acceptance exercised over Superseded / Retired / Tombstoned / Active chains?</p><p class="md-heading md-h2">2. Realisation of record</p><p>The current-truth boundary is enforced structurally across the registry resolve surface, the rehydration paths and the restore path — three independent enforcement points, so the boundary does not depend on any single surface behaving correctly.</p><p class="md-heading md-h3">2.1 Chain-posture enforcement at resolution</p><p>Registry resolution materialises <code>Document</code> bytes only for the <strong>active tip</strong> (and tombstone posture where bound): interior (superseded) revisions resolve with <code>Current</code> = tip and disclose their historical posture, but the served document is the current truth. Historical truth is *disclosed* (verdict, state, lineage, superseded flags) and never substituted for the current document at the resolution surface.</p><p class="md-heading md-h3">2.2 Enforcement at rehydration (PD-IPD-6a executable)</p><p>RH-1 current-state rehydration of an artefact whose chain resolves RETIRED is <strong>DENIED</strong> with the doctrine reason verbatim: &quot;retirement closes: a retired chain is disclosed as RETIRED, never served as current truth (DEL-3; PD-IPD-6a)&quot; (<code>rehydrate.go</code>; <code>TestIRT4CurrentTruthProtection</code> passes on a seeded superseded-then-retired chain). No federated read can merge historical truth into current truth at this node because the denial is posture-based, not access-based: no hook configuration, no credential and no future federation flag can flip it — only the chain posture itself determines it.</p><p class="md-heading md-h3">2.3 Enforcement at restore (DEL-3 terminality)</p><p><code>Restore</code> — the only path that returns material as operationally live (<code>State: RESTORE</code>) — is denied for retired chains at both possible disclosures: the catalogue lifecycle (a T3 custody act) and the registry chain posture (DEL-4 tombstone binding). Whichever surface knows the chain is terminal, restore is doctrine-denied: &quot;a retired chain can never be restored (DEL-3 terminality, IPD-D4 §3); retirement closes&quot;. Restore otherwise requires a recorded governing act (an applied T1/T2 transition) in the catalogue — there is no ungoverned restore path.</p><p class="md-heading md-h3">2.4 The four chain postures (acceptance coverage)</p><table class="md-table"><thead><tr><th>Chain posture</th><th>Current truth</th><th>Historical truth</th><th>Enforcement</th></tr></thead><tbody><tr><td>Active</td><td>Served (tip document; RH-1 rehydratable)</td><td>Disclosed via lineage spine</td><td>Resolution surface</td></tr><tr><td>Superseded</td><td>Served as the *successor&#39;s* tip (interior resolve discloses <code>Current</code> = tip)</td><td>Disclosed with superseded posture; RH-2 point-in-time reconstruction available</td><td>Resolution surface + RH-2</td></tr><tr><td>Retired</td><td><strong>Never served</strong> — RH-1 DENIED (PD-IPD-6a)</td><td>Disclosed as RETIRED; RH-2/RH-5 available; restore DENIED (DEL-3)</td><td>Rehydrate + Restore, dual-surface</td></tr><tr><td>Tombstoned</td><td>Addressable, never current</td><td>Disclosed with tombstone binding</td><td>Registry resolve + lineage disclosure</td></tr></tbody></table><p class="md-heading md-h3">2.5 Catalogue-side reinforcement</p><p>Custody transitions record lifecycle postures (ACTIVE/SUPERSEDED/RETIRED/TOMBSTONED) with their governing triggers, and the retired floor (IR-D3 §2.3) prevents any preservation downgrade of retired material — so the truth boundary cannot be eroded by a preservation-side posture change either.</p><p class="md-heading md-h2">3. Doctrine conformance</p><ul class="md-list"><li>IPD-PD-6: &quot;Retirement deletes nothing. Retirement closes.&quot; and &quot;historical truth shall be disclosed but shall not be served as current truth&quot; — both are executable denials with doctrine-cited reasons, not comments.</li><li>PD-IPD-6a..e: the enforcement map above realises each determination&#39;s posture discipline.</li><li>IRT-4 / IRT-5 acceptance tests pass against seeded superseded and retired chains.</li><li>Registry Resolve doctrine (RR-PD-1..PD-10) consumed unamended; RegistryHub semantics untouched.</li></ul><p class="md-heading md-h2">4. Evidence</p><p><code>internal/iceberg/rehydrate.go</code> (RH-1 retired denial; dual-surface Restore denial); <code>internal/iceberg/policy.go</code> (retired floor); <code>internal/registry</code> resolve surface (tip-only document materialisation, consumed unamended); tests <code>TestIRT4CurrentTruthProtection</code>, <code>TestIRT5RetiredChainPreservation</code>, <code>TestIRT15ReadinessReport</code> (DR-6/DR-7 live retired-chain denial evidence). All passing; <code>go vet</code> clean.</p><p class="md-heading md-h2">5. Determination</p><p>Current-vs-historical truth enforcement is <strong>REALISED</strong>: historical truth is disclosed but never served as current truth, at resolution, at rehydration and at restore; retirement and tombstone terminality are enforced on both the catalogue and registry surfaces; and the Superseded/Retired/Tombstoned/Active posture matrix is acceptance-covered. Implementation-ready posture is the executor&#39;s self-assessment; acceptance authority remains with the Authority.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # IR-D7 — Current vs Historical Truth Verification</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01-DISPOSITION-01)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## 1. Question of record</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Has policy enforcement preventing **historical truth** from being served as **current truth** (IR-7) been realised, with acceptance exercised over Superseded / Retired / Tombstoned / Active chains?</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ## 2. Realisation of record</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> The current-truth boundary is enforced structurally across the registry resolve surface, the rehydration paths and the restore path — three independent enforcement points, so the boundary does not depend on any single surface behaving correctly.</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ### 2.1 Chain-posture enforcement at resolution</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> Registry resolution materialises `Document` bytes only for the **active tip** (and tombstone posture where bound): interior (superseded) revisions resolve with `Current` = tip and disclose their historical posture, but the served document is the current truth. Historical truth is *disclosed* (verdict, state, lineage, superseded flags) and never substituted for the current document at the resolution surface.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ### 2.2 Enforcement at rehydration (PD-IPD-6a executable)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> RH-1 current-state rehydration of an artefact whose chain resolves RETIRED is **DENIED** with the doctrine reason verbatim: &quot;retirement closes: a retired chain is disclosed as RETIRED, never served as current truth (DEL-3; PD-IPD-6a)&quot; (`rehydrate.go`; `TestIRT4CurrentTruthProtection` passes on a seeded superseded-then-retired chain). No federated read can merge historical truth into current truth at this node because the denial is posture-based, not access-based: no hook configuration, no credential and no future federation flag can flip it — only the chain posture itself determines it.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ### 2.3 Enforcement at restore (DEL-3 terminality)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> `Restore` — the only path that returns material as operationally live (`State: RESTORE`) — is denied for retired chains at both possible disclosures: the catalogue lifecycle (a T3 custody act) and the registry chain posture (DEL-4 tombstone binding). Whichever surface knows the chain is terminal, restore is doctrine-denied: &quot;a retired chain can never be restored (DEL-3 terminality, IPD-D4 §3); retirement closes&quot;. Restore otherwise requires a recorded governing act (an applied T1/T2 transition) in the catalogue — there is no ungoverned restore path.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ### 2.4 The four chain postures (acceptance coverage)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | Chain posture | Current truth | Historical truth | Enforcement |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> |---|---|---|---|</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | Active | Served (tip document; RH-1 rehydratable) | Disclosed via lineage spine | Resolution surface |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | Superseded | Served as the *successor&#39;s* tip (interior resolve discloses `Current` = tip) | Disclosed with superseded posture; RH-2 point-in-time reconstruction available | Resolution surface + RH-2 |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | Retired | **Never served** — RH-1 DENIED (PD-IPD-6a) | Disclosed as RETIRED; RH-2/RH-5 available; restore DENIED (DEL-3) | Rehydrate + Restore, dual-surface |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | Tombstoned | Addressable, never current | Disclosed with tombstone binding | Registry resolve + lineage disclosure |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ### 2.5 Catalogue-side reinforcement</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> Custody transitions record lifecycle postures (ACTIVE/SUPERSEDED/RETIRED/TOMBSTONED) with their governing triggers, and the retired floor (IR-D3 §2.3) prevents any preservation downgrade of retired material — so the truth boundary cannot be eroded by a preservation-side posture change either.</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ## 3. Doctrine conformance</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> - IPD-PD-6: &quot;Retirement deletes nothing. Retirement closes.&quot; and &quot;historical truth shall be disclosed but shall not be served as current truth&quot; — both are executable denials with doctrine-cited reasons, not comments.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> - PD-IPD-6a..e: the enforcement map above realises each determination&#39;s posture discipline.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> - IRT-4 / IRT-5 acceptance tests pass against seeded superseded and retired chains.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - Registry Resolve doctrine (RR-PD-1..PD-10) consumed unamended; RegistryHub semantics untouched.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> </span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> ## 4. Evidence</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> `internal/iceberg/rehydrate.go` (RH-1 retired denial; dual-surface Restore denial); `internal/iceberg/policy.go` (retired floor); `internal/registry` resolve surface (tip-only document materialisation, consumed unamended); tests `TestIRT4CurrentTruthProtection`, `TestIRT5RetiredChainPreservation`, `TestIRT15ReadinessReport` (DR-6/DR-7 live retired-chain denial evidence). All passing; `go vet` clean.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> ## 5. Determination</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> Current-vs-historical truth enforcement is **REALISED**: historical truth is disclosed but never served as current truth, at resolution, at rehydration and at restore; retirement and tombstone terminality are enforced on both the catalogue and registry surfaces; and the Superseded/Retired/Tombstoned/Active posture matrix is acceptance-covered. Implementation-ready posture is the executor&#39;s self-assessment; acceptance authority remains with the Authority.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-932488c962e012a6c2a8.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/IR-D7-CURRENT-VS-HISTORICAL-TRUTH-VERIFICATION.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-932488c962e012a6c2a8&quot;,
+  &quot;title&quot;: &quot;IR-D7-CURRENT-VS-HISTORICAL-TRUTH-VERIFICATION.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-932488c962e012a6c2a8&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-932488c962e012a6c2a8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-932488c962e012a6c2a8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

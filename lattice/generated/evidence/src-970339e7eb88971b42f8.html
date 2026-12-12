@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. WSG-SYN-I5-REPLAY-COMPATIBILITY-ANALYSIS.md — Draft.">
+<title>WSG-SYN-I5-REPLAY-COMPATIBILITY-ANALYSIS.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-970339e7eb88971b42f8","title":"WSG-SYN-I5-REPLAY-COMPATIBILITY-ANALYSIS.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-970339e7eb88971b42f8"],"source_passages":[{"source_id":"src-970339e7eb88971b42f8","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-970339e7eb88971b42f8","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>WSG-SYN-I5-REPLAY-COMPATIBILITY-ANALYSIS.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>7f79f0fed88ddfc0c8db113686b3389780945984385895cf15d436f6e42f9727</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">SYN-I5 — Replay Compatibility Analysis</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-03 · Deliverable of §15 (SYN-I5) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-03-DISPOSITION-01)</p><p>Evidence discipline: <strong>Fact</strong> / <strong>Inference</strong> / <strong>Assumption</strong> as in SYN-I1.</p></blockquote><p class="md-heading md-h2">1. Purpose</p><p>Establishes that the Synthesis Service realisation preserves the accepted replay doctrine (SYN-X7, AC-SYN-9, TD-SYN-7): replay means *validate the captured formation*, never regenerate understanding; the service surface is byte-compatible with the replay semantics of record.</p><p class="md-heading md-h2">2. Replay mechanism of record (Fact)</p><p><code>internal/synthesis.Replay</code> performs <strong>QFG-2 per-stage re-derivation</strong> over a formed <code>Formation</code>: RS-9/RS-10 provider execution, RS-10 result, RS-11 proposal estate, RS-13 candidate estate, RS-14 Engram Candidate, RS-15 governance handoff — each re-derived from the formation&#39;s captured inputs and pinned against the formation digests. The only passing posture is <strong>zero divergence</strong>; any digest drift surfaces the runtime <code>ReplayEngramCandidate</code> typed refusal verbatim, classified <strong>RAT-RS14-F5</strong> (replay drift) — demonstrated by <code>TestReplayDetectsTamperedPin</code>.</p><p><strong>Replay before report:</strong> the CLI runs <code>synthesis.Replay</code> before emitting anything; every emitted formation therefore carries its own zero-divergence replay report (<code>replay: complete — zero divergence (TD-SYN-7)</code> observed on every realisation record in <code>/tmp/syn-evidence/</code>).</p><p class="md-heading md-h2">3. Compatibility determinations (Fact)</p><table class="md-table"><thead><tr><th>Doctrine</th><th>Compatibility evidence</th></tr></thead><tbody><tr><td>Replay = validate captured formation (RB-PC-1 §7)</td><td><code>Replay</code> re-derives and pins; it never consults an estate, never regenerates from sources, and performs no writes</td></tr><tr><td>No wall clock / byte-identical replay (UR-F3)</td><td>no timestamp or salt anywhere in the chain; <code>40-replay-identity.txt</code> shows byte-identical output across independent executions on a pristine estate copy</td></tr><tr><td>Deterministic echo posture (WS-D-UR-01 C5)</td><td>the surface consumes declared references verbatim; estate content behind identifiers does not enter formation — the posture the replay doctrine is defined against</td></tr><tr><td>Runtime replay semantics (RAT-RS14)</td><td>tampered-pin path routes through the runtime replay surface and carries the typed classification verbatim; no local re-classification, no silent mismatch</td></tr><tr><td><code>understand</code> command of record</td><td>RG-1 parity test: <code>runUnderstandingCore</code> and <code>synthesis.Formulate</code> derive identical digests at every stage over identical inputs — the replay surface is shared, not forked</td></tr><tr><td><code>lrv</code> (Permanent Reference Instrument)</td><td>untouched; the clean-room remains authoritative; no lrv surface or semantics referenced or modified</td></tr><tr><td>SDK gates SDK-C1..C6</td><td>no SDK surface touched; no protected mechanism crossed the SDK boundary; the CLI remains the realisation surface (SP-6 maturity posture)</td></tr></tbody></table><p class="md-heading md-h2">4. Replay evidence battery (Fact — <code>/tmp/syn-evidence/</code>)</p><table class="md-table"><thead><tr><th>Record</th><th>Scenario</th><th>Result</th></tr></thead><tbody><tr><td>01 / 02 / 03 / 10</td><td>first executions</td><td>each carries <code>replay RS-9/RS-10 … RS-15: match</code> for every stage + <code>replay: complete — zero divergence (TD-SYN-7)</code>; exit 0</td></tr><tr><td>20 replay-pristine</td><td>re-execution over a pristine copy of the Blue estate, identical inputs</td><td>exit 0; output <strong>byte-identical</strong> to 01 (<code>40-replay-identity.txt</code>: byte-identical — Fixture A equivalence at the service surface)</td></tr><tr><td>21 replay-conditioned-pristine</td><td>re-execution of the conditioned run over the pristine copy</td><td>exit 0; all six stage pins match; zero divergence</td></tr><tr><td>(package) TestReplayComplete</td><td>full replay of a formed formation</td><td>zero divergence</td></tr><tr><td>(package) TestReplayDetectsTamperedPin</td><td>pinned digest tampered</td><td>typed RAT-RS14-F5 replay-drift refusal — fail closed</td></tr></tbody></table><p class="md-heading md-h2">5. Estate interaction (Fact)</p><p>The Synthesis Service surface reads the declared estate and writes nothing (zero-estate-write statement on every output; baseline-relative assertion in tests). Replay therefore never touches an accepted estate, and the battery&#39;s pristine-copy discipline (<code>/tmp/syn-estate-pristine</code>) demonstrates replay independence from post-execution estate state.</p><p class="md-heading md-h2">6. Divergence register (Fact)</p><p>Zero replay divergences were observed anywhere in the battery or the test suite. The only divergence-producing path is deliberate tampering, which is typed (RAT-RS14-F5) and exits non-zero. TD-SYN-7: SATISFIED.</p><p class="md-heading md-h2">7. Determination</p><p>Replay compatibility is fully preserved: the Synthesis Service realisation is a consumer of the accepted replay semantics, not a variation of them. Every emitted formation is self-replaying, byte-reproducible, and fail-closed under tampering.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # SYN-I5 — Replay Compatibility Analysis</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-03 · Deliverable of §15 (SYN-I5) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-03-DISPOSITION-01)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Evidence discipline: **Fact** / **Inference** / **Assumption** as in SYN-I1.</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> ## 1. Purpose</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Establishes that the Synthesis Service realisation preserves the accepted replay doctrine (SYN-X7, AC-SYN-9, TD-SYN-7): replay means *validate the captured formation*, never regenerate understanding; the service surface is byte-compatible with the replay semantics of record.</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> ## 2. Replay mechanism of record (Fact)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> `internal/synthesis.Replay` performs **QFG-2 per-stage re-derivation** over a formed `Formation`: RS-9/RS-10 provider execution, RS-10 result, RS-11 proposal estate, RS-13 candidate estate, RS-14 Engram Candidate, RS-15 governance handoff — each re-derived from the formation&#39;s captured inputs and pinned against the formation digests. The only passing posture is **zero divergence**; any digest drift surfaces the runtime `ReplayEngramCandidate` typed refusal verbatim, classified **RAT-RS14-F5** (replay drift) — demonstrated by `TestReplayDetectsTamperedPin`.</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> **Replay before report:** the CLI runs `synthesis.Replay` before emitting anything; every emitted formation therefore carries its own zero-divergence replay report (`replay: complete — zero divergence (TD-SYN-7)` observed on every realisation record in `/tmp/syn-evidence/`).</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> ## 3. Compatibility determinations (Fact)</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> | Doctrine | Compatibility evidence |</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> |---|---|</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> | Replay = validate captured formation (RB-PC-1 §7) | `Replay` re-derives and pins; it never consults an estate, never regenerates from sources, and performs no writes |</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | No wall clock / byte-identical replay (UR-F3) | no timestamp or salt anywhere in the chain; `40-replay-identity.txt` shows byte-identical output across independent executions on a pristine estate copy |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | Deterministic echo posture (WS-D-UR-01 C5) | the surface consumes declared references verbatim; estate content behind identifiers does not enter formation — the posture the replay doctrine is defined against |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | Runtime replay semantics (RAT-RS14) | tampered-pin path routes through the runtime replay surface and carries the typed classification verbatim; no local re-classification, no silent mismatch |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | `understand` command of record | RG-1 parity test: `runUnderstandingCore` and `synthesis.Formulate` derive identical digests at every stage over identical inputs — the replay surface is shared, not forked |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | `lrv` (Permanent Reference Instrument) | untouched; the clean-room remains authoritative; no lrv surface or semantics referenced or modified |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | SDK gates SDK-C1..C6 | no SDK surface touched; no protected mechanism crossed the SDK boundary; the CLI remains the realisation surface (SP-6 maturity posture) |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ## 4. Replay evidence battery (Fact — `/tmp/syn-evidence/`)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | Record | Scenario | Result |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> |---|---|---|</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | 01 / 02 / 03 / 10 | first executions | each carries `replay RS-9/RS-10 … RS-15: match` for every stage + `replay: complete — zero divergence (TD-SYN-7)`; exit 0 |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | 20 replay-pristine | re-execution over a pristine copy of the Blue estate, identical inputs | exit 0; output **byte-identical** to 01 (`40-replay-identity.txt`: byte-identical — Fixture A equivalence at the service surface) |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | 21 replay-conditioned-pristine | re-execution of the conditioned run over the pristine copy | exit 0; all six stage pins match; zero divergence |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | (package) TestReplayComplete | full replay of a formed formation | zero divergence |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | (package) TestReplayDetectsTamperedPin | pinned digest tampered | typed RAT-RS14-F5 replay-drift refusal — fail closed |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ## 5. Estate interaction (Fact)</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> The Synthesis Service surface reads the declared estate and writes nothing (zero-estate-write statement on every output; baseline-relative assertion in tests). Replay therefore never touches an accepted estate, and the battery&#39;s pristine-copy discipline (`/tmp/syn-estate-pristine`) demonstrates replay independence from post-execution estate state.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ## 6. Divergence register (Fact)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> Zero replay divergences were observed anywhere in the battery or the test suite. The only divergence-producing path is deliberate tampering, which is typed (RAT-RS14-F5) and exits non-zero. TD-SYN-7: SATISFIED.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ## 7. Determination</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> Replay compatibility is fully preserved: the Synthesis Service realisation is a consumer of the accepted replay semantics, not a variation of them. Every emitted formation is self-replaying, byte-reproducible, and fail-closed under tampering.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-970339e7eb88971b42f8.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/WSG-SYN-I5-REPLAY-COMPATIBILITY-ANALYSIS.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-970339e7eb88971b42f8&quot;,
+  &quot;title&quot;: &quot;WSG-SYN-I5-REPLAY-COMPATIBILITY-ANALYSIS.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-970339e7eb88971b42f8&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-970339e7eb88971b42f8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-970339e7eb88971b42f8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

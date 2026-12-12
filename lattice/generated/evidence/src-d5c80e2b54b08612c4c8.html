@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. WSG-C1-CONFIDENCE-FAMILY-CANONICAL-EXAMPLE.md — Draft.">
+<title>WSG-C1-CONFIDENCE-FAMILY-CANONICAL-EXAMPLE.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-d5c80e2b54b08612c4c8","title":"WSG-C1-CONFIDENCE-FAMILY-CANONICAL-EXAMPLE.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-d5c80e2b54b08612c4c8"],"source_passages":[{"source_id":"src-d5c80e2b54b08612c4c8","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-d5c80e2b54b08612c4c8","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>WSG-C1-CONFIDENCE-FAMILY-CANONICAL-EXAMPLE.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>e1982f0b754c3f184d73995c8a08ae64bfb11e46177b1a7b0cebf77510ef83ba</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">WSG-C1 — Confidence Family Canonical Example (EX-CONF)</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-CANONICAL-01 (§4 EX-CONF; §11 WSG-C1)</p><p>Carry-forward of record: CF-WSG-1 EX-CONF (R-17-6) — now EXECUTED</p><p>Workstream: T17-W1 WS-G — Proof Of Usability</p><p>Deliverable class: WS-G canonical example (Tranche-17, mutable while ECOS-F:17 is open)</p><p>Date: 2026-12-10 · Status: EXECUTED — WALKTHROUGHS VERIFIED BY RUNTIME EXECUTION · ACCEPTED — CANONICAL CONFIDENCE EXAMPLE OF RECORD (CANONICAL-01-DISPOSITION-01 §3, 2026-12-10)</p><p>Validation: every command in §§4–6 was executed against throwaway sandboxes</p><p>(<code>/tmp/conf-lens-demo</code>, <code>/tmp/exch-demo</code>); quoted outputs are real run outputs.</p></blockquote><p class="md-heading md-h2">0. How to read this document</p><p>This example requires **no knowledge of RTM, CEM, verification packs,</p><p>validation harnesses or programme history** (commission AC-WSG-C10). It is</p><p>written to be followed by an operator or developer who has the <code>lattice</code></p><p>repository and nothing else. Two runtimes appear; they are deliberately</p><p>kept distinct (R-17-5; commission §8):</p><table class="md-table"><thead><tr><th>Runtime</th><th>Tool</th><th>Role in this example</th></tr></thead><tbody><tr><td>Reference Runtime</td><td><code>cmd/lrv</code></td><td>The clean-room instrument: descriptor-driven runs, journal replay, confidence-family carriage</td></tr><tr><td>Operational Runtime</td><td><code>cmd/lattice</code></td><td>The day-to-day CLI: assertions, query, understanding</td></tr><tr><td>Application Runtime</td><td>*(none yet)*</td><td>Future; no application runtime is realised in ECOS-F:17 (WSG-D5 P5 deferred)</td></tr></tbody></table><p class="md-heading md-h2">1. Purpose and question (commission §4)</p><p><strong>Purpose:</strong> explain confidence families to a normal user.</p><p><strong>Question:</strong> *What does confidence mean? What does confidence not mean?*</p><p class="md-heading md-h2">2. Canonical explanation — &quot;What is confidence?&quot;</p><p>When Lattice records a statement, it records two different things about</p><p>how sure the statement is:</p><ol class="md-list"><li>**Confidence Family — what *kind* of belief this is.** A direct</li></ol><p>   observation, a legal ruling, a theological claim, an oral tradition and</p><p>   an archaeological inference are not the same *species* of confidence.</p><p>   Two statements can both say &quot;0.95&quot; and mean entirely different things:</p><p>   a *Historical-Belief* 0.95 and a *Scientific-Model* 0.95 remain</p><p>   distinguishable (<code>lattice:internal/confidence/confidence.go L18–21</code>).</p><p>   The family is the classification; it is independent of any value.</p><ol class="md-list"><li><strong>Confidence Value — how strong the belief is, as a decimal.</strong> All</li></ol><p>   confidence values are decimal values in the closed range 0.0 through</p><p>   1.0 inclusive. Integer scales (0–5, 0–100) are prohibited except as</p><p>   presentation/export formats, and confidence is continuous, not</p><p>   categorical (<code>ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L30–106</code>,</p><p>   rules CONF-7/CONF-8/CONF-9).</p><p>Together with Interpretation, Evidence Basis and Knowledge Status these</p><p>form the five-dimensional epistemic model of record</p><p>(<code>ECOS-F/AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01-R2.md L39–43</code>).</p><p><strong>What confidence does NOT mean:</strong></p><ul class="md-list"><li><strong>It is not a decision.</strong> &quot;Confidence participates… Confidence never</li></ul><p>  decides&quot; (<code>ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L320–359</code>).</p><p>  Confidence informs review, challenge and governance thresholds; it never</p><p>  promotes, demotes or approves anything by itself.</p><ul class="md-list"><li><strong>It is not a probability of truth.</strong> A 0.86 confidence on an assertion</li></ul><p>  does not mean &quot;86% likely to be true&quot;. It means the *declared* strength</p><p>  of the evidence position, in the declared family.</p><ul class="md-list"><li><strong>It is not a single number per belief.</strong> An assertion carries a</li></ul><p>  *canonical* confidence, and perspectives may carry additional</p><p>  perspective-specific confidence profiles simultaneously (DP-1;</p><p>  <code>ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L133–162</code>;</p><p>  <code>ECOS-F/shared-understanding/knowledge-foundations.md L185–204, L606–624</code>).</p><ul class="md-list"><li><strong>It is not silent.</strong> Confidence evolution is evidence-backed and</li></ul><p>  policy-approved; handlers recommend, policies decide; decay operates</p><p>  through recorded decline signals — no silent decay, no confidence</p><p>  promotion ladder, and evolution never moves a record across governance</p><p>  states (<code>ECOS-F/Tranche-15-Understanding-Realisation/WS-B-1-D2-confidence-evolution-model.md L19–69</code>).</p><p><strong>The family registry is closed and governed:</strong> exactly 50 confidence</p><p>families of record, ceiling fixed at 50</p><p>(<code>ECOS-F/AUTHORITY-ECOS-F-15-LRV-CONFIDENCE-FAMILY-REGISTRY-01.md L12–19</code>;</p><p><code>ECOS-F/AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01-R2.md L45–77</code>),</p><p>all replay-safe (AC-CFR-5, same review L104–110). The runtime binds this</p><p>vocabulary as a closed surface (<code>lattice:internal/confidence/confidence.go L44–101</code>)</p><p>with a test enforcing the bound (<code>lattice:internal/confidence/confidence_test.go L106–150</code>;</p><p><code>go test ./internal/confidence -run TestFamilyVocabularyBound</code> → <code>ok</code>, verified).</p><p class="md-heading md-h2">3. Coverage disposition (commission §4 coverage list)</p><table class="md-table"><thead><tr><th>Coverage item</th><th>Where realised</th><th>Status</th></tr></thead><tbody><tr><td>Confidence Family</td><td>50-family closed vocabulary; descriptor carriage on <code>lrv</code>; classification carried on understanding events</td><td>REALISED — demonstrated §4–§6</td></tr><tr><td>Confidence Value</td><td>Decimal 0.0–1.0 (CONF-7); <code>--confidence</code> on lifecycle; <code>-confidence</code> on understand/lrv</td><td>REALISED — demonstrated §4</td></tr><tr><td>Confidence Source</td><td>Evidence records carry a declared <code>source:</code> field (e.g. <code>EX-B1.yaml</code> &quot;direct observation record&quot;); assertion records carry declared provenance</td><td>REALISED as declared evidence provenance. <strong>Say-so:</strong> no standalone ratified &quot;Confidence Source&quot; definition act was found in ECOS-F or the shared-understanding models; the term appears as a coverage item and as a dark-path posture (&quot;multiple confidence sources → conflict surfaced&quot;, <code>ECOS-F/AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-02.md L220–221</code>). This example teaches the realised form and does not invent a definition.</td></tr><tr><td>Confidence Evolution</td><td>Governed candidate/succession channels C-1..C-5; evidence-backed, policy-approved</td><td>REALISED at model level (<code>WS-B-1-D2-confidence-evolution-model.md L47–55</code>); not CLI-reachable as a standalone command — lifecycle stewardship, not a button</td></tr><tr><td>Confidence Replay</td><td>Replay twin re-derives evaluation; weighting survives replay</td><td>REALISED — demonstrated §6</td></tr></tbody></table><p class="md-heading md-h2">4. Operator walkthrough (VERIFIED — commands executed)</p><p>Prerequisites: the <code>lattice</code> repository; a filesystem store directory.</p><p>```sh</p><p>cd /path/to/lattice</p><p>go build -o /tmp/lattice ./cmd/lattice     # or use go run ./cmd/lattice</p><p>mkdir -p /tmp/ex-conf-store</p><p class="md-heading md-h1">1. Create an assertion that DECLARES its confidence (0.0–1.0 decimal)</p><p>/tmp/lattice assertion create EX-CONF-001 \</p><p>  -provider filesystem -location /tmp/ex-conf-store \</p><p>  --statement &quot;The Lattice runtime carries canonical confidence as a first-class, declared value on assertions of record&quot; \</p><p>  --confidence 0.86</p><p class="md-heading md-h1">→ ASSERTION: CREATED FA-ASSERTION/EX-CONF-001 address assertion://EX-CONF-001</p><p class="md-heading md-h1">2. Read the record back — confidence is a first-class field</p><p>/tmp/lattice assertion show EX-CONF-001 -provider filesystem -location /tmp/ex-conf-store</p><p class="md-heading md-h1">→ record fields include:</p><p class="md-heading md-h1">Canonical Confidence: &quot;0.86&quot;</p><p class="md-heading md-h1">Perspective Confidence Profiles: {}</p><p class="md-heading md-h1">Fact Status: Evidenced · Provenance: Declared · Visibility Classification: Standard</p><p>```</p><p><strong>What the operator just learned:</strong> confidence is *declared* on the</p><p>artefact, stored as a decimal, and separated from perspective confidence</p><p>(the profiles map is empty here — perspective profiles are a distinct</p><p>surface, DP-1).</p><p><strong>Querying by confidence</strong> (B-9 query surface; grammar: <code>from:</code> is a</p><p>sequence, filters use numeric comparators on <code>canonical confidence</code>):</p><p>```sh</p><p>/tmp/lattice query -provider filesystem -location /tmp/ex-conf-store \</p><p>  -payload $&#39;from:\n  - FA-ASSERTION\nwhere:\n  - canonical confidence&gt;0.7&#39;</p><p class="md-heading md-h1">→ count: 1 … identifier: EX-CONF-001</p><p class="md-heading md-h1">the same record disappears below a higher threshold — filtering is real</p><p>/tmp/lattice query … -payload $&#39;from:\n  - FA-ASSERTION\nwhere:\n  - canonical confidence&gt;0.9&#39;</p><p class="md-heading md-h1">→ count: 0 … results: []</p><p>```</p><p><strong>Seeing confidence participate in understanding</strong> (and fail closed):</p><p>```sh</p><p>/tmp/lattice understand -location /tmp/ex-conf-store -perspective lens-observer \</p><p>  -question &quot;What does the declared canonical confidence of the evidence corpus establish?&quot; \</p><p>  -evidence EX-CONF-001,EX-CONF-002 -confidence 0.86</p><p class="md-heading md-h1">→ UNDERSTAND: OK · provider: generation-echo v1</p><p class="md-heading md-h1">result digest: 5f545405ceb396d5…   document digest: 85ec9ea25451ae24…</p><p class="md-heading md-h1">same command with -confidence 0.5 → different result/document digests</p><p class="md-heading md-h1">(3181441d1b84392a… / f2a5da00ede42e88…): the declared basis visibly</p><p class="md-heading md-h1">changes the understanding while the working set digest is unchanged.</p><p class="md-heading md-h1">out-of-range value is REFUSED, not clamped (fail closed):</p><p class="md-heading md-h1">-confidence 1.2 → ET-1: Canonical Confidence &quot;1.2&quot; is not a canonical</p><p class="md-heading md-h1">confidence value: the value exceeds 1</p><p>```</p><p><strong>Family evidence on the Reference Runtime</strong> (<code>lrv</code>; echo provider is the</p><p>default — no LLM needed):</p><p>```sh</p><p>go build -o /tmp/lrv ./cmd/lrv</p><p>/tmp/lrv -descriptor tests/descriptors/EX-B1.yaml -confidence 0.85 \</p><p>  -root /tmp/ex-conf-lrv-root -journal-out /tmp/journal-exb1.yaml</p><p class="md-heading md-h1">→ descriptor: EX-B1 (schema v1, digest 1574a731…)</p><p class="md-heading md-h1">stages: 11 replay entries · 11 proposals · 11 candidates</p><p class="md-heading md-h1">journal digest: 29617c3e56e1e482…</p><p>```</p><p>The journal carries a <code>Confidence Family</code> per evidence record — Observed,</p><p>Archaeological, Theological, Mythological, Oral-Tradition, Textual,</p><p>Historical-Belief, Inferred, Disputed — because each evidence record in</p><p><code>tests/descriptors/EX-B1.yaml</code> declares <code>source:</code> and <code>confidence_family:</code></p><p>(<code>lattice:tests/descriptors/EX-B1.yaml L76–158</code>). This is the cleanest</p><p>single demonstration that *family* and *value* are orthogonal: one run,</p><p>eleven evidence records, nine different families, one declared value</p><p>(0.85) carried on the event.</p><p>Practical note: perspectives must be <strong>Active</strong> to execute. A lifecycle-</p><p>created perspective in <code>Draft</code> state is refused fail-closed — verified:</p><p>`ET-1 invoke [E-ENUM-MEMBERSHIP] … only an Active (governance-released)</p><p>perspective is executable<code>. Use </code>lens-observer` (Active in the LV-02</p><p>estate) or release your perspective through governance first.</p><p class="md-heading md-h2">5. Developer walkthrough (VERIFIED)</p><p>What a developer needs to know to build against confidence:</p><ol class="md-list"><li><strong>Canonical Confidence is a first-class query field.</strong> It resolves via</li></ol><p>   the register capability advertisement and supports numeric comparators</p><p>   (<code>lattice:internal/query/request.go L77–81, L300–308</code>). Filter on it</p><p>   exactly as shown in §4.</p><ol class="md-list"><li><strong>The family vocabulary is a closed surface</strong>, not a free-text field:</li></ol><p>   <code>internal/confidence.FamilyVocabulary</code> (50 members) is bound by test;</p><p>   new families are an Authority-scope change (registry ceiling fixed at</p><p>   50), not a code change.</p><ol class="md-list"><li><strong>The LLM wire contract carries <code>confidence_family</code></strong> on proposed</li></ol><p>   assertions (<code>lattice:cmd/lrv/provider_llm.go L436–449</code>); family is</p><p>   validated against the vocabulary and made visible at journal input</p><p>   surface J-4 (<code>lattice:cmd/lrv/main.go L1003–1011</code>).</p><ol class="md-list"><li><strong>Declared confidence is validated at RS-4 and fail-closed</strong> — never</li></ol><p>   clamped, defaulted or silently dropped.</p><ol class="md-list"><li><strong>Family is not settable through <code>assertion create</code> CLI flags</strong> — the</li></ol><p>   lifecycle surface has no family flag. Family evidence enters through</p><p>   descriptors (<code>lrv</code>), perspective confidence profiles, and the closed</p><p>   vocabulary package. Do not present family selection as an operator CLI</p><p>   capability; it is not one (Presence ≠ Influence).</p><p class="md-heading md-h2">6. Replay walkthrough (commission AC-WSG-C4)</p><p>Two replay postures exist; keep them distinct:</p><p><strong>6.1 Determinism on the Operational Runtime.</strong> Re-running the identical</p><p><code>understand</code> command produced byte-identical digests (goal, strategy,</p><p>working set, result <code>5f545405…</code>, document <code>85ec9ea2…</code>), and <code>understand</code></p><p>wrote nothing to the store (verified by file census — it is a read-side</p><p>surface). Same input → same understanding, every time.</p><p><strong>6.2 The Replay Twin on the Reference Runtime.</strong> Full replay of a</p><p>recorded run is a <code>cmd/lrv</code> / <code>cmd/lifecycle</code> capability, <strong>not</strong> a</p><p><code>cmd/lattice</code> subcommand (the <code>cmd/lattice</code> usage surface contains no</p><p>replay verb — <code>lattice:cmd/lattice/main.go L344–379</code>; say-so recorded so</p><p>nobody goes looking for one). Demonstrated:</p><p>```sh</p><p>/tmp/lrv -descriptor tests/descriptors/EX-B1.yaml -confidence 0.85 \</p><p>  -root /tmp/ex-conf-lrv-root-2 -journal-out /tmp/journal-exb1-replay.yaml</p><p class="md-heading md-h1">→ journal digest: 29617c3e56e1e482…   (identical to the first run)</p><p>```</p><p>The re-derived journal is byte-identical except the disclosed, never-</p><p>digested <code>Execution Timestamp</code>. <code>lrv</code> &quot;re-derives every replayable stage</p><p>through its realised Replay twin&quot; and refuses replay-uncovered journals</p><p>(<code>lattice:cmd/lrv/main.go L15–19</code>); the weighted-evaluation stage — the</p><p>confidence-evaluation stage — is among the replayable stages</p><p>(<code>lattice:internal/journal/journal.go L84–94</code>). Accepted disposition of</p><p>record: &quot;Perspective-driven weighting survives replay and reproduces</p><p>equivalent evaluation behaviour&quot; — PASS</p><p>(<code>ECOS-F/AUTHORITY-ECOS-F-15-WS-C-M-C1-3-DISPOSITION-01.md L60–64</code>).</p><p>Practical note: replay into the *same* <code>-root</code> is refused — `ET-1 persist:</p><p>record already exists` — because the reference runtime is a clean-room,</p><p>write-once posture. Use a fresh root for replay runs; that refusal is the</p><p>clean-room discipline working, not a bug.</p><p class="md-heading md-h2">7. Governance explanation (commission AC-WSG-C5)</p><ul class="md-list"><li><strong>Confidence never decides.</strong> It feeds governance thresholds (review,</li></ul><p>  challenge) but no governance act is produced by a confidence value</p><p>  (<code>ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L320–359</code>).</p><ul class="md-list"><li><strong>Evolution is governed.</strong> Handlers *recommend*; policies *decide*</li></ul><p>  (IA-07 §10.3/§12.4; <code>WS-B-1-D2-confidence-evolution-model.md L251–252</code>).</p><p>  There is no confidence promotion ladder and evolution never moves a</p><p>  record across governance states (<code>WS-B-1-D2 L69</code>).</p><ul class="md-list"><li><strong>The family registry is a governed instrument</strong>: 50 families ratified,</li></ul><p>  ceiling fixed, RETAIN dispositions recorded (Epidemiological/Genomic),</p><p>  replay-safety verified per family (registry review, R2 L45–77,</p><p>  L104–110).</p><ul class="md-list"><li><strong>Fail-closed everywhere:</strong> out-of-range values refused (§4); family</li></ul><p>  vocabulary bound (§5); Draft perspectives refused (§4 note).</p><p class="md-heading md-h2">8. Stewardship mapping (commission §7)</p><table class="md-table"><thead><tr><th>Stewardship domain</th><th>Role in this example</th></tr></thead><tbody><tr><td><strong>Lattice</strong></td><td>Owns knowledge artefact inspection: assertions carry and expose Canonical Confidence (<code>assertion create/show</code>, <code>query</code>)</td></tr><tr><td><strong>Synthesis</strong></td><td>Owns understanding generation: declared confidence basis conditions understanding (digest-influence demonstrated)</td></tr><tr><td><strong>Governance Framework</strong></td><td>Owns the never-decides rule, evolution policy approval, and the challenge/review thresholds confidence feeds</td></tr><tr><td><strong>RegistryHub</strong></td><td>Owns family registry administration: the 50-family closed vocabulary and its ceiling are registry concerns</td></tr><tr><td>Synaptic / Pathfinder / Iceberg</td><td>Not exercised by this example (no relationships, discovery or preservation surfaces) — recorded as not-applicable rather than forced</td></tr></tbody></table><p class="md-heading md-h2">9. Traceability register (TD-WSG-C5)</p><table class="md-table"><thead><tr><th>Claim</th><th>Evidence</th></tr></thead><tbody><tr><td>Family/value orthogonality</td><td><code>ECOS-F/AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01-R2.md L39–43</code>; <code>lattice:internal/confidence/confidence.go L18–21, L44–101</code>; EX-B1 journal (§4)</td></tr><tr><td>Decimal 0.0–1.0, continuous</td><td><code>ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L30–106</code></td></tr><tr><td>Participates, never decides</td><td>same file L320–359</td></tr><tr><td>Canonical + perspective profiles (DP-1)</td><td>same file L133–162; <code>ECOS-F/shared-understanding/knowledge-foundations.md L185–204, L606–624</code></td></tr><tr><td>Evolution channels</td><td><code>ECOS-F/Tranche-15-Understanding-Realisation/WS-B-1-D2-confidence-evolution-model.md L19–69</code></td></tr><tr><td>Replay PASS disposition</td><td><code>ECOS-F/AUTHORITY-ECOS-F-15-WS-C-M-C1-3-DISPOSITION-01.md L60–64</code></td></tr><tr><td>Verified runtime behaviour</td><td>/tmp executions recorded verbatim in §4–§6 (store <code>records/FA-ASSERTION/EX-CONF-001.yaml</code>, journals <code>journal-exb1.yaml</code>, <code>journal-exb1-replay.yaml</code>)</td></tr><tr><td>Prior scheduling</td><td><code>ECOS-F/Tranche-17-Applications-Trust/WSG-D4-DEVELOPER-SURFACE-INVENTORY.md L68–73</code> (CF-WSG-1 ADOPTED — SCHEDULED)</td></tr></tbody></table><p><strong>Confidence Score: 87 · Level: HIGH</strong> — walkthroughs verified by actual</p><p>execution; every quoted output is real; the two honest edges (Confidence</p><p>Source definition act; replay not CLI-reachable from <code>cmd/lattice</code>) are</p><p>recorded as say-so findings, not smoothed over.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # WSG-C1 — Confidence Family Canonical Example (EX-CONF)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-CANONICAL-01 (§4 EX-CONF; §11 WSG-C1)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Carry-forward of record: CF-WSG-1 EX-CONF (R-17-6) — now EXECUTED</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Workstream: T17-W1 WS-G — Proof Of Usability</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Deliverable class: WS-G canonical example (Tranche-17, mutable while ECOS-F:17 is open)</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> &gt; Date: 2026-12-10 · Status: EXECUTED — WALKTHROUGHS VERIFIED BY RUNTIME EXECUTION · ACCEPTED — CANONICAL CONFIDENCE EXAMPLE OF RECORD (CANONICAL-01-DISPOSITION-01 §3, 2026-12-10)</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> &gt; Validation: every command in §§4–6 was executed against throwaway sandboxes</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> &gt; (`/tmp/conf-lens-demo`, `/tmp/exch-demo`); quoted outputs are real run outputs.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 0. How to read this document</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> This example requires **no knowledge of RTM, CEM, verification packs,</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> validation harnesses or programme history** (commission AC-WSG-C10). It is</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> written to be followed by an operator or developer who has the `lattice`</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> repository and nothing else. Two runtimes appear; they are deliberately</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> kept distinct (R-17-5; commission §8):</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> | Runtime | Tool | Role in this example |</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> |---|---|---|</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | Reference Runtime | `cmd/lrv` | The clean-room instrument: descriptor-driven runs, journal replay, confidence-family carriage |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | Operational Runtime | `cmd/lattice` | The day-to-day CLI: assertions, query, understanding |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | Application Runtime | *(none yet)* | Future; no application runtime is realised in ECOS-F:17 (WSG-D5 P5 deferred) |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## 1. Purpose and question (commission §4)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> **Purpose:** explain confidence families to a normal user.</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> **Question:** *What does confidence mean? What does confidence not mean?*</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> ## 2. Canonical explanation — &quot;What is confidence?&quot;</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> When Lattice records a statement, it records two different things about</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> how sure the statement is:</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 1. **Confidence Family — what *kind* of belief this is.** A direct</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a>    observation, a legal ruling, a theological claim, an oral tradition and</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    an archaeological inference are not the same *species* of confidence.</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    Two statements can both say &quot;0.95&quot; and mean entirely different things:</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>    a *Historical-Belief* 0.95 and a *Scientific-Model* 0.95 remain</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    distinguishable (`lattice:internal/confidence/confidence.go L18–21`).</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>    The family is the classification; it is independent of any value.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> 2. **Confidence Value — how strong the belief is, as a decimal.** All</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>    confidence values are decimal values in the closed range 0.0 through</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>    1.0 inclusive. Integer scales (0–5, 0–100) are prohibited except as</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>    presentation/export formats, and confidence is continuous, not</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>    categorical (`ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L30–106`,</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>    rules CONF-7/CONF-8/CONF-9).</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> Together with Interpretation, Evidence Basis and Knowledge Status these</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> form the five-dimensional epistemic model of record</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> (`ECOS-F/AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01-R2.md L39–43`).</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> **What confidence does NOT mean:**</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - **It is not a decision.** &quot;Confidence participates… Confidence never</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   decides&quot; (`ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L320–359`).</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   Confidence informs review, challenge and governance thresholds; it never</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   promotes, demotes or approves anything by itself.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> - **It is not a probability of truth.** A 0.86 confidence on an assertion</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   does not mean &quot;86% likely to be true&quot;. It means the *declared* strength</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   of the evidence position, in the declared family.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> - **It is not a single number per belief.** An assertion carries a</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   *canonical* confidence, and perspectives may carry additional</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   perspective-specific confidence profiles simultaneously (DP-1;</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   `ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L133–162`;</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   `ECOS-F/shared-understanding/knowledge-foundations.md L185–204, L606–624`).</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> - **It is not silent.** Confidence evolution is evidence-backed and</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   policy-approved; handlers recommend, policies decide; decay operates</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   through recorded decline signals — no silent decay, no confidence</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   promotion ladder, and evolution never moves a record across governance</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   states (`ECOS-F/Tranche-15-Understanding-Realisation/WS-B-1-D2-confidence-evolution-model.md L19–69`).</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> **The family registry is closed and governed:** exactly 50 confidence</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> families of record, ceiling fixed at 50</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> (`ECOS-F/AUTHORITY-ECOS-F-15-LRV-CONFIDENCE-FAMILY-REGISTRY-01.md L12–19`;</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> `ECOS-F/AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01-R2.md L45–77`),</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> all replay-safe (AC-CFR-5, same review L104–110). The runtime binds this</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> vocabulary as a closed surface (`lattice:internal/confidence/confidence.go L44–101`)</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> with a test enforcing the bound (`lattice:internal/confidence/confidence_test.go L106–150`;</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> `go test ./internal/confidence -run TestFamilyVocabularyBound` → `ok`, verified).</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> </span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> ## 3. Coverage disposition (commission §4 coverage list)</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> | Coverage item | Where realised | Status |</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> |---|---|---|</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | Confidence Family | 50-family closed vocabulary; descriptor carriage on `lrv`; classification carried on understanding events | REALISED — demonstrated §4–§6 |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | Confidence Value | Decimal 0.0–1.0 (CONF-7); `--confidence` on lifecycle; `-confidence` on understand/lrv | REALISED — demonstrated §4 |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | Confidence Source | Evidence records carry a declared `source:` field (e.g. `EX-B1.yaml` &quot;direct observation record&quot;); assertion records carry declared provenance | REALISED as declared evidence provenance. **Say-so:** no standalone ratified &quot;Confidence Source&quot; definition act was found in ECOS-F or the shared-understanding models; the term appears as a coverage item and as a dark-path posture (&quot;multiple confidence sources → conflict surfaced&quot;, `ECOS-F/AUTHORITY-ECOS-F-15-WS-B-5-COMMISSION-ADDENDUM-02.md L220–221`). This example teaches the realised form and does not invent a definition. |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | Confidence Evolution | Governed candidate/succession channels C-1..C-5; evidence-backed, policy-approved | REALISED at model level (`WS-B-1-D2-confidence-evolution-model.md L47–55`); not CLI-reachable as a standalone command — lifecycle stewardship, not a button |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | Confidence Replay | Replay twin re-derives evaluation; weighting survives replay | REALISED — demonstrated §6 |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> ## 4. Operator walkthrough (VERIFIED — commands executed)</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> </span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> Prerequisites: the `lattice` repository; a filesystem store directory.</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> </span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> ```sh</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> cd /path/to/lattice</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> go build -o /tmp/lattice ./cmd/lattice     # or use go run ./cmd/lattice</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> </span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> mkdir -p /tmp/ex-conf-store</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> </span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> # 1. Create an assertion that DECLARES its confidence (0.0–1.0 decimal)</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> /tmp/lattice assertion create EX-CONF-001 \</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   -provider filesystem -location /tmp/ex-conf-store \</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   --statement &quot;The Lattice runtime carries canonical confidence as a first-class, declared value on assertions of record&quot; \</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   --confidence 0.86</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> # → ASSERTION: CREATED FA-ASSERTION/EX-CONF-001 address assertion://EX-CONF-001</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> # 2. Read the record back — confidence is a first-class field</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> /tmp/lattice assertion show EX-CONF-001 -provider filesystem -location /tmp/ex-conf-store</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> # → record fields include:</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> #      Canonical Confidence: &quot;0.86&quot;</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> #      Perspective Confidence Profiles: {}</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> #      Fact Status: Evidenced · Provenance: Declared · Visibility Classification: Standard</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> ```</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> </span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> **What the operator just learned:** confidence is *declared* on the</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> artefact, stored as a decimal, and separated from perspective confidence</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> (the profiles map is empty here — perspective profiles are a distinct</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> surface, DP-1).</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> **Querying by confidence** (B-9 query surface; grammar: `from:` is a</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> sequence, filters use numeric comparators on `canonical confidence`):</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> </span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> ```sh</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> /tmp/lattice query -provider filesystem -location /tmp/ex-conf-store \</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   -payload $&#39;from:\n  - FA-ASSERTION\nwhere:\n  - canonical confidence&gt;0.7&#39;</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> # → count: 1 … identifier: EX-CONF-001</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> </span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> # the same record disappears below a higher threshold — filtering is real</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> /tmp/lattice query … -payload $&#39;from:\n  - FA-ASSERTION\nwhere:\n  - canonical confidence&gt;0.9&#39;</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> # → count: 0 … results: []</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> ```</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> **Seeing confidence participate in understanding** (and fail closed):</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> </span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> ```sh</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> /tmp/lattice understand -location /tmp/ex-conf-store -perspective lens-observer \</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>   -question &quot;What does the declared canonical confidence of the evidence corpus establish?&quot; \</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>   -evidence EX-CONF-001,EX-CONF-002 -confidence 0.86</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> # → UNDERSTAND: OK · provider: generation-echo v1</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> #    result digest: 5f545405ceb396d5…   document digest: 85ec9ea25451ae24…</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> # same command with -confidence 0.5 → different result/document digests</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> # (3181441d1b84392a… / f2a5da00ede42e88…): the declared basis visibly</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> # changes the understanding while the working set digest is unchanged.</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> # out-of-range value is REFUSED, not clamped (fail closed):</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> # -confidence 1.2 → ET-1: Canonical Confidence &quot;1.2&quot; is not a canonical</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> #   confidence value: the value exceeds 1</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> ```</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> **Family evidence on the Reference Runtime** (`lrv`; echo provider is the</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> default — no LLM needed):</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> </span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> ```sh</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> go build -o /tmp/lrv ./cmd/lrv</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> /tmp/lrv -descriptor tests/descriptors/EX-B1.yaml -confidence 0.85 \</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a>   -root /tmp/ex-conf-lrv-root -journal-out /tmp/journal-exb1.yaml</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> # → descriptor: EX-B1 (schema v1, digest 1574a731…)</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> #    stages: 11 replay entries · 11 proposals · 11 candidates</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> #    journal digest: 29617c3e56e1e482…</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> ```</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> </span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> The journal carries a `Confidence Family` per evidence record — Observed,</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> Archaeological, Theological, Mythological, Oral-Tradition, Textual,</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> Historical-Belief, Inferred, Disputed — because each evidence record in</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> `tests/descriptors/EX-B1.yaml` declares `source:` and `confidence_family:`</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> (`lattice:tests/descriptors/EX-B1.yaml L76–158`). This is the cleanest</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> single demonstration that *family* and *value* are orthogonal: one run,</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> eleven evidence records, nine different families, one declared value</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> (0.85) carried on the event.</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> </span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> Practical note: perspectives must be **Active** to execute. A lifecycle-</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> created perspective in `Draft` state is refused fail-closed — verified:</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> `ET-1 invoke [E-ENUM-MEMBERSHIP] … only an Active (governance-released)</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> perspective is executable`. Use `lens-observer` (Active in the LV-02</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> estate) or release your perspective through governance first.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> ## 5. Developer walkthrough (VERIFIED)</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> What a developer needs to know to build against confidence:</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> 1. **Canonical Confidence is a first-class query field.** It resolves via</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>    the register capability advertisement and supports numeric comparators</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>    (`lattice:internal/query/request.go L77–81, L300–308`). Filter on it</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>    exactly as shown in §4.</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 2. **The family vocabulary is a closed surface**, not a free-text field:</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>    `internal/confidence.FamilyVocabulary` (50 members) is bound by test;</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>    new families are an Authority-scope change (registry ceiling fixed at</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>    50), not a code change.</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 3. **The LLM wire contract carries `confidence_family`** on proposed</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a>    assertions (`lattice:cmd/lrv/provider_llm.go L436–449`); family is</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a>    validated against the vocabulary and made visible at journal input</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>    surface J-4 (`lattice:cmd/lrv/main.go L1003–1011`).</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 4. **Declared confidence is validated at RS-4 and fail-closed** — never</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a>    clamped, defaulted or silently dropped.</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 5. **Family is not settable through `assertion create` CLI flags** — the</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>    lifecycle surface has no family flag. Family evidence enters through</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>    descriptors (`lrv`), perspective confidence profiles, and the closed</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>    vocabulary package. Do not present family selection as an operator CLI</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>    capability; it is not one (Presence ≠ Influence).</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> ## 6. Replay walkthrough (commission AC-WSG-C4)</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> Two replay postures exist; keep them distinct:</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> </span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> **6.1 Determinism on the Operational Runtime.** Re-running the identical</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> `understand` command produced byte-identical digests (goal, strategy,</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> working set, result `5f545405…`, document `85ec9ea2…`), and `understand`</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> wrote nothing to the store (verified by file census — it is a read-side</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> surface). Same input → same understanding, every time.</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> **6.2 The Replay Twin on the Reference Runtime.** Full replay of a</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> recorded run is a `cmd/lrv` / `cmd/lifecycle` capability, **not** a</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> `cmd/lattice` subcommand (the `cmd/lattice` usage surface contains no</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> replay verb — `lattice:cmd/lattice/main.go L344–379`; say-so recorded so</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> nobody goes looking for one). Demonstrated:</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> </span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> ```sh</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> /tmp/lrv -descriptor tests/descriptors/EX-B1.yaml -confidence 0.85 \</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a>   -root /tmp/ex-conf-lrv-root-2 -journal-out /tmp/journal-exb1-replay.yaml</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> # → journal digest: 29617c3e56e1e482…   (identical to the first run)</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> ```</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> </span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> The re-derived journal is byte-identical except the disclosed, never-</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> digested `Execution Timestamp`. `lrv` &quot;re-derives every replayable stage</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> through its realised Replay twin&quot; and refuses replay-uncovered journals</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> (`lattice:cmd/lrv/main.go L15–19`); the weighted-evaluation stage — the</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> confidence-evaluation stage — is among the replayable stages</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> (`lattice:internal/journal/journal.go L84–94`). Accepted disposition of</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> record: &quot;Perspective-driven weighting survives replay and reproduces</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> equivalent evaluation behaviour&quot; — PASS</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> (`ECOS-F/AUTHORITY-ECOS-F-15-WS-C-M-C1-3-DISPOSITION-01.md L60–64`).</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> </span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> Practical note: replay into the *same* `-root` is refused — `ET-1 persist:</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> record already exists` — because the reference runtime is a clean-room,</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> write-once posture. Use a fresh root for replay runs; that refusal is the</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> clean-room discipline working, not a bug.</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> </span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> ## 7. Governance explanation (commission AC-WSG-C5)</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> </span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> - **Confidence never decides.** It feeds governance thresholds (review,</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a>   challenge) but no governance act is produced by a confidence value</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a>   (`ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L320–359`).</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> - **Evolution is governed.** Handlers *recommend*; policies *decide*</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a>   (IA-07 §10.3/§12.4; `WS-B-1-D2-confidence-evolution-model.md L251–252`).</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a>   There is no confidence promotion ladder and evolution never moves a</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>   record across governance states (`WS-B-1-D2 L69`).</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> - **The family registry is a governed instrument**: 50 families ratified,</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>   ceiling fixed, RETAIN dispositions recorded (Epidemiological/Genomic),</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>   replay-safety verified per family (registry review, R2 L45–77,</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>   L104–110).</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> - **Fail-closed everywhere:** out-of-range values refused (§4); family</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>   vocabulary bound (§5); Draft perspectives refused (§4 note).</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> </span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> ## 8. Stewardship mapping (commission §7)</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> </span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> | Stewardship domain | Role in this example |</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> |---|---|</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> | **Lattice** | Owns knowledge artefact inspection: assertions carry and expose Canonical Confidence (`assertion create/show`, `query`) |</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> | **Synthesis** | Owns understanding generation: declared confidence basis conditions understanding (digest-influence demonstrated) |</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> | **Governance Framework** | Owns the never-decides rule, evolution policy approval, and the challenge/review thresholds confidence feeds |</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> | **RegistryHub** | Owns family registry administration: the 50-family closed vocabulary and its ceiling are registry concerns |</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> | Synaptic / Pathfinder / Iceberg | Not exercised by this example (no relationships, discovery or preservation surfaces) — recorded as not-applicable rather than forced |</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> </span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> ## 9. Traceability register (TD-WSG-C5)</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> </span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> | Claim | Evidence |</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> |---|---|</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> | Family/value orthogonality | `ECOS-F/AUTHORITY-ECOS-F-15-LRV-GOVERNANCE-DISPOSITION-01-R2.md L39–43`; `lattice:internal/confidence/confidence.go L18–21, L44–101`; EX-B1 journal (§4) |</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> | Decimal 0.0–1.0, continuous | `ECOS-F/AUTHORITY-ECOS-F-15-D13-DISPOSITION-01.md L30–106` |</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> | Participates, never decides | same file L320–359 |</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> | Canonical + perspective profiles (DP-1) | same file L133–162; `ECOS-F/shared-understanding/knowledge-foundations.md L185–204, L606–624` |</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> | Evolution channels | `ECOS-F/Tranche-15-Understanding-Realisation/WS-B-1-D2-confidence-evolution-model.md L19–69` |</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> | Replay PASS disposition | `ECOS-F/AUTHORITY-ECOS-F-15-WS-C-M-C1-3-DISPOSITION-01.md L60–64` |</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> | Verified runtime behaviour | /tmp executions recorded verbatim in §4–§6 (store `records/FA-ASSERTION/EX-CONF-001.yaml`, journals `journal-exb1.yaml`, `journal-exb1-replay.yaml`) |</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> | Prior scheduling | `ECOS-F/Tranche-17-Applications-Trust/WSG-D4-DEVELOPER-SURFACE-INVENTORY.md L68–73` (CF-WSG-1 ADOPTED — SCHEDULED) |</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> </span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> **Confidence Score: 87 · Level: HIGH** — walkthroughs verified by actual</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> execution; every quoted output is real; the two honest edges (Confidence</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> Source definition act; replay not CLI-reachable from `cmd/lattice`) are</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> recorded as say-so findings, not smoothed over.</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-d5c80e2b54b08612c4c8.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/WSG-C1-CONFIDENCE-FAMILY-CANONICAL-EXAMPLE.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-d5c80e2b54b08612c4c8&quot;,
+  &quot;title&quot;: &quot;WSG-C1-CONFIDENCE-FAMILY-CANONICAL-EXAMPLE.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-d5c80e2b54b08612c4c8&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d5c80e2b54b08612c4c8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-d5c80e2b54b08612c4c8&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

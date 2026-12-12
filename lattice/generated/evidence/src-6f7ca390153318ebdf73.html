@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. SYN-I05-D7-GOVERNANCE-INTEGRATION-SPEC.md — Draft.">
+<title>SYN-I05-D7-GOVERNANCE-INTEGRATION-SPEC.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-6f7ca390153318ebdf73","title":"SYN-I05-D7-GOVERNANCE-INTEGRATION-SPEC.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-6f7ca390153318ebdf73"],"source_passages":[{"source_id":"src-6f7ca390153318ebdf73","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-6f7ca390153318ebdf73","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>SYN-I05-D7-GOVERNANCE-INTEGRATION-SPEC.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>384f7e3c590615c9f4e423766f24ef60048133b167e17f218c02724e5e186e7a</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">SYN-I05-D7 — Governance Integration Specification</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05 · Deliverable D7 (act §&quot;Required Deliverables&quot;; resolves F3-FC1 governance classification alongside D2 §3)</p><p>Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: T17-W1 (WS-G) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05-DISPOSITION-01)</p><p>Evidence discipline: <strong>Fact</strong> (verified in doctrine, code or run evidence, cited), <strong>Inference</strong> (reasoned from facts), <strong>Assumption</strong> (unverified).</p></blockquote><p class="md-heading md-h2">1. Purpose</p><p>This deliverable specifies how the realised Synaptic integrates with governance (admissibility), with Synthesis (consumption), with Pathfinder (consumption surface), and how the ownership boundaries of the act (C-1..C-4) are preserved in the realised code path.</p><p class="md-heading md-h2">2. Governance integration model (Fact)</p><p>Synaptic&#39;s integration with governance is the <strong>propose/decide split</strong> (ADR-0124 D-3): Synaptic proposes and classifies mechanically; governance decides admissibly.</p><ul class="md-list"><li><strong>Mechanical execution:</strong> <code>classify</code> executes the pinned policy <code>synaptic-governance-policy-v1</code> with precedence escalation &gt; review &gt; acceptance (D3 §4). The policy is a constant of the realisation, not a runtime judgment.</li><li><strong>Decision records:</strong> every governed outcome persists an <code>FB-GOVERNANCE-RECORDS</code> decision (<code>rel-decision-*</code>) carrying authority class <code>Acceptance</code>, instrument <code>Promotion</code>, the policy of record, and attribution <code>Approved By=synaptic-policy:synaptic-governance-policy-v1</code> (evidence <code>21-trace-accepted-relationship.txt</code>). <strong>Fact:</strong> acceptance is attributed to the policy, never to a fabricated reviewer — the declared-surface-actor discipline holds.</li><li><strong>Escalation routing:</strong> ESCALATION REQUIRED and REVIEW REQUIRED outcomes persist candidate + assertion records and surface reasons and routing keys, but <strong>no accepted relationship</strong> — the promotion path is closed until governance disposes (TM-6 escalation supported, verified <code>11-ce2-beta-negation.txt</code>).</li></ul><p><strong>F3-FC1 governance classification (Determination, full statement in D2 §3):</strong> the Relationship Assertion is transient in governance role (the object under review) and permanent as an immutable lineage artefact (Iceberg-preserved promotion-chain link). Its confidence treatment: the assertion carries the declared confidence of its submission; it confers no authority; acceptance transfers the claim to the accepted rung via the decision record.</p><p class="md-heading md-h2">3. Synthesis integration (Fact — consumption only)</p><p>Synthesis consumes relationship records from the shared estate through the ratified dereference/projection model (DESIGN-04): relationship blocks enter formation as corpus-scoped projections with type, direction, acceptance state, confidence, strength (act D4-I2 lineage).</p><p>Verified influence reproduction (AC-7, evidence <code>34-influence-comparison.txt</code>): identical declared knowledge, identical question and perspective — an accepted <code>Supports</code> relationship versus an accepted <code>Contradicts</code> relationship produced <strong>different result digests</strong> (<code>0a645d04…</code> vs <code>d3a46e3d…</code>), the relationship type visible in both materialised renders (6 type hits each), and <strong>3 FA-RELATIONSHIP projection blocks</strong> declared in the dereference manifest. Relationship influence is therefore operationally reproduced on the Synaptic-realised estate — TM-14 / AC-7 satisfied.</p><p class="md-heading md-h2">4. Pathfinder integration surface (Fact + Inference)</p><p><strong>Fact:</strong> the pathfinder participation pin is reconciled into the extended vocabulary (<code>Contains</code>, <code>References</code>, <code>Governs</code> + the pin&#39;s core members — D4 §2). <strong>Inference:</strong> Pathfinder consumes the same estate records (relationship blocks over corpus) rather than a Synaptic service call — consistent with the estate-record integration posture used by Synthesis (TM-13 integration evidence is the estate-record availability demonstrated by legs 20–22 and 32–34; no service-to-service coupling exists).</p><p class="md-heading md-h2">5. Boundary preservation audit (Fact — C-1..C-4)</p><table class="md-table"><thead><tr><th>Constraint</th><th>Audit result</th></tr></thead><tbody><tr><td>C-1 Separation of responsibilities</td><td><code>internal/synaptic</code> contains no understanding, engram, governance-doctrine or preservation logic; it persists relationship lifecycle records only (code audit)</td></tr><tr><td>C-2 Synthesis Boundary</td><td>Synthesis ownership untouched; consumption via estate records; influence legs prove consumption without ownership transfer</td></tr><tr><td>C-3 Governance Boundary</td><td>closed outcome set, pinned policy, decision records with policy attribution; escalations cannot self-promote</td></tr><tr><td>C-4 LRV Protection</td><td><code>cmd/lrv</code>, lens behaviour, MPV, conditioning untouched; <code>go build ./...</code>, <code>go vet</code>, <code>go test ./internal/synaptic/</code> clean</td></tr></tbody></table><p>TM-24 (no Synthesis ownership violation) and TM-25 (no governance bypass) — satisfied by audit; no code path writes understanding/engram records or promotes without a decision record.</p><p class="md-heading md-h2">6. Rejected-relationship routing (Fact)</p><p>AUTO REJECT and DUPLICATE RECORDED are terminal governed verdicts with typed reasons (D3 §4). No rejected claim persists as a relationship; duplicate claims are recorded against the standing relationship (duplicate-of disclosure in the outcome), preserving the single-authority-per-claim posture of the graph.</p><p class="md-heading md-h2">7. Determination</p><p>Governance integration is realised as the propose/decide split with decision-record evidence, closed outcome sets and verified boundary preservation across C-1..C-4. Determination: <strong>REALISED</strong>.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # SYN-I05-D7 — Governance Integration Specification</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05 · Deliverable D7 (act §&quot;Required Deliverables&quot;; resolves F3-FC1 governance classification alongside D2 §3)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: T17-W1 (WS-G) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05-DISPOSITION-01)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Evidence discipline: **Fact** (verified in doctrine, code or run evidence, cited), **Inference** (reasoned from facts), **Assumption** (unverified).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Purpose</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> This deliverable specifies how the realised Synaptic integrates with governance (admissibility), with Synthesis (consumption), with Pathfinder (consumption surface), and how the ownership boundaries of the act (C-1..C-4) are preserved in the realised code path.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 2. Governance integration model (Fact)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Synaptic&#39;s integration with governance is the **propose/decide split** (ADR-0124 D-3): Synaptic proposes and classifies mechanically; governance decides admissibly.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - **Mechanical execution:** `classify` executes the pinned policy `synaptic-governance-policy-v1` with precedence escalation &gt; review &gt; acceptance (D3 §4). The policy is a constant of the realisation, not a runtime judgment.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> - **Decision records:** every governed outcome persists an `FB-GOVERNANCE-RECORDS` decision (`rel-decision-*`) carrying authority class `Acceptance`, instrument `Promotion`, the policy of record, and attribution `Approved By=synaptic-policy:synaptic-governance-policy-v1` (evidence `21-trace-accepted-relationship.txt`). **Fact:** acceptance is attributed to the policy, never to a fabricated reviewer — the declared-surface-actor discipline holds.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> - **Escalation routing:** ESCALATION REQUIRED and REVIEW REQUIRED outcomes persist candidate + assertion records and surface reasons and routing keys, but **no accepted relationship** — the promotion path is closed until governance disposes (TM-6 escalation supported, verified `11-ce2-beta-negation.txt`).</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> **F3-FC1 governance classification (Determination, full statement in D2 §3):** the Relationship Assertion is transient in governance role (the object under review) and permanent as an immutable lineage artefact (Iceberg-preserved promotion-chain link). Its confidence treatment: the assertion carries the declared confidence of its submission; it confers no authority; acceptance transfers the claim to the accepted rung via the decision record.</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ## 3. Synthesis integration (Fact — consumption only)</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> Synthesis consumes relationship records from the shared estate through the ratified dereference/projection model (DESIGN-04): relationship blocks enter formation as corpus-scoped projections with type, direction, acceptance state, confidence, strength (act D4-I2 lineage).</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> Verified influence reproduction (AC-7, evidence `34-influence-comparison.txt`): identical declared knowledge, identical question and perspective — an accepted `Supports` relationship versus an accepted `Contradicts` relationship produced **different result digests** (`0a645d04…` vs `d3a46e3d…`), the relationship type visible in both materialised renders (6 type hits each), and **3 FA-RELATIONSHIP projection blocks** declared in the dereference manifest. Relationship influence is therefore operationally reproduced on the Synaptic-realised estate — TM-14 / AC-7 satisfied.</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> ## 4. Pathfinder integration surface (Fact + Inference)</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> **Fact:** the pathfinder participation pin is reconciled into the extended vocabulary (`Contains`, `References`, `Governs` + the pin&#39;s core members — D4 §2). **Inference:** Pathfinder consumes the same estate records (relationship blocks over corpus) rather than a Synaptic service call — consistent with the estate-record integration posture used by Synthesis (TM-13 integration evidence is the estate-record availability demonstrated by legs 20–22 and 32–34; no service-to-service coupling exists).</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ## 5. Boundary preservation audit (Fact — C-1..C-4)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | Constraint | Audit result |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> |---|---|</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | C-1 Separation of responsibilities | `internal/synaptic` contains no understanding, engram, governance-doctrine or preservation logic; it persists relationship lifecycle records only (code audit) |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | C-2 Synthesis Boundary | Synthesis ownership untouched; consumption via estate records; influence legs prove consumption without ownership transfer |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | C-3 Governance Boundary | closed outcome set, pinned policy, decision records with policy attribution; escalations cannot self-promote |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | C-4 LRV Protection | `cmd/lrv`, lens behaviour, MPV, conditioning untouched; `go build ./...`, `go vet`, `go test ./internal/synaptic/` clean |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> TM-24 (no Synthesis ownership violation) and TM-25 (no governance bypass) — satisfied by audit; no code path writes understanding/engram records or promotes without a decision record.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ## 6. Rejected-relationship routing (Fact)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> AUTO REJECT and DUPLICATE RECORDED are terminal governed verdicts with typed reasons (D3 §4). No rejected claim persists as a relationship; duplicate claims are recorded against the standing relationship (duplicate-of disclosure in the outcome), preserving the single-authority-per-claim posture of the graph.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ## 7. Determination</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> Governance integration is realised as the propose/decide split with decision-record evidence, closed outcome sets and verified boundary preservation across C-1..C-4. Determination: **REALISED**.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-6f7ca390153318ebdf73.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/SYN-I05-D7-GOVERNANCE-INTEGRATION-SPEC.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-6f7ca390153318ebdf73&quot;,
+  &quot;title&quot;: &quot;SYN-I05-D7-GOVERNANCE-INTEGRATION-SPEC.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-6f7ca390153318ebdf73&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-6f7ca390153318ebdf73&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-6f7ca390153318ebdf73&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

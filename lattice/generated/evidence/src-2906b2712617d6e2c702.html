@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. RR-D1-RESOLUTION-DESIGN.md — Draft.">
+<title>RR-D1-RESOLUTION-DESIGN.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-2906b2712617d6e2c702","title":"RR-D1-RESOLUTION-DESIGN.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-2906b2712617d6e2c702"],"source_passages":[{"source_id":"src-2906b2712617d6e2c702","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-2906b2712617d6e2c702","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>RR-D1-RESOLUTION-DESIGN.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>783ae095ffb2bc00abf9cc593ab14b901e8f88b6c3a343acde8a6b7383967e8d</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">RR-D1 — Resolution Design</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-REGISTRY-RESOLVE-IMPLEMENTATION-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-REGISTRY-RESOLVE-IMPLEMENTATION-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>RegistryHub owns Meaning Stewardship through Registration, Definition Management, Revision Disclosure, Meaning Governance and Resolution. All Phase-1 capabilities are realised except Resolution. This deliverable records the design of the realised capability: deterministic resolution of registry entries into authoritative registry targets, per RR-1 through RR-7 of the commission.</p><p>Resolve means: <strong>given an identifier, determine the authoritative registry target.</strong> It does not mean Search, Inference, Discovery, Understanding or Recommendation (RR-6).</p><p class="md-heading md-h2">2. Design decisions of record</p><p class="md-heading md-h3">D-1 — Verdict model: classification, not lookup</p><p>Resolve is an identifier classification operation, not an exact-reference lookup. Three structured verdicts are carried on <code>ResolveResult</code>:</p><p>```text</p><p>FOUND       exactly one authoritative target resolved</p><p>NOT_FOUND   the identifier matches no registry target</p><p>AMBIGUOUS   the identifier matches more than one target; no silent winner selected (CE-2)</p><p>```</p><p>NOT_FOUND and AMBIGUOUS are definitive, honest outcomes of the classification itself — they are verdicts, not errors.</p><p>Invalid identifiers are structurally different: an identifier that cannot be classified cannot produce a resolution posture at all, so invalidity is a typed ET-1 refusal (<code>F14-1-RESOLVE-IDENTIFIER</code>). This is a documented divergence from Query, whose absent reference is ET-2: Query performs an exact reference lookup, where absence is failure to find a known-shaped thing; Resolve classifies an identifier against the register, where &quot;no target&quot; and &quot;no unique target&quot; are determinate classification outcomes. The divergence is disclosed in the package header of record (<code>internal/registry/resolve.go</code>) and is behaviour, not doctrine amendment.</p><p class="md-heading md-h3">D-2 — Identifier grammar (RR-1), verbatim</p><p>No trimming, no inference:</p><p>```text</p><p>CLASS/ID   qualified — exactly one separator, both segments non-empty,</p><p>           the class declared (RM-2 read path)</p><p>ID         bare — no separator, non-empty</p><p>otherwise  invalid — typed ET-1 (F14-1-RESOLVE-IDENTIFIER)</p><p>```</p><p>Undeclared classes and out-of-scope qualified identifiers also refuse typed (F14-1-CLASS / F14-1-SCOPE): scope constrains, never empowers (REG-6/REG-7).</p><p class="md-heading md-h3">D-3 — Candidate population: canonical order only</p><p>Bare resolution scans <code>EnumerateAllState()</code> — the canonical listing, already in sorted order — and preserves that order in the match set. Zero matches → NOT_FOUND; one match → FOUND; more than one → AMBIGUOUS with the sorted competing set disclosed. No candidate is invented, expanded, ranked or filtered by relevance. This is the structural guarantee behind RR-6: the operation is a deterministic classification over register truth.</p><p class="md-heading md-h3">D-4 — Found posture mirrors Query exactly</p><p>For a present reference, the FOUND posture reuses the Query posture machinery rather than inventing a parallel truth model:</p><table class="md-table"><thead><tr><th>Posture field</th><th>Source</th></tr></thead><tbody><tr><td><code>State</code>, <code>Current</code> (tip)</td><td><code>CurrentOf</code></td></tr><tr><td><code>RetiredBy</code>, <code>TombstoneFor</code></td><td>canonical listing</td></tr><tr><td><code>Superseded</code></td><td><code>ref != tip &amp;&amp; TombstoneFor empty</code></td></tr><tr><td><code>Lineage</code></td><td><code>SpineOf</code> (root→tip)</td></tr><tr><td><code>Document</code>, <code>DerivedFrom</code></td><td>materialised <strong>only</strong> when <code>ChainActive</code> or the resolved ref is itself the tombstone</td></tr></tbody></table><p>The document materialisation rule is Query&#39;s current-truth rule verbatim, including the interior-ref behaviour: the served document is the <strong>tip&#39;s</strong> document even when the resolved reference is an interior (superseded) revision — resolution discloses posture; it never serves stale content as current truth (RR-D3 §4).</p><p class="md-heading md-h3">D-5 — Deprecated determination (RR-3)</p><p>The registry lifecycle declares no separate deprecated state. The terminal postures are:</p><ul class="md-list"><li><strong>superseded-interior</strong> — disclosed via <code>Superseded</code> with the current tip and lineage</li><li><strong>retired</strong> — disclosed via <code>State</code>/<code>RetiredBy</code> with the tombstone</li><li><strong>resolved tombstone</strong> — discloses itself as current truth of the retirement act</li></ul><p>Revision disclosure (<code>RegisterRevision</code>) is carried on <strong>every</strong> verdict, per SP-4/RM-1.</p><p class="md-heading md-h3">D-6 — Read-plane purity (RR-5)</p><p><code>Resolve</code> holds no mutable state, consults no wall clock, no randomness and no environment, and writes nothing. The only records admitted anywhere in the evidence programme entered through the governed CLI write plane (RR-D6 §2). Zero-mutation is proven by digest manifest before/after (RRV-6).</p><p class="md-heading md-h3">D-7 — Discovery isolation (RR-6)</p><p>Resolve shall Locate, Identify and Return. It shall not Search, Expand, Recommend, Infer or Discover. No resolve path invokes Pathfinder, generates candidates, ranks by relevance, or writes a discovery record. The boundary is structurally enforced and behaviourally proven in RR-D4.</p><p class="md-heading md-h3">D-8 — Scoped views</p><p><code>FamilyRegistry.Resolve</code> implements scoped resolution: qualified identifiers outside the family scope refuse ET-1 (<code>F14-1-SCOPE</code>); bare identifiers filter to the family&#39;s declared classes only. The unscoped surface requires declared classes (RM-2).</p><p class="md-heading md-h2">3. Rejected alternatives</p><table class="md-table"><thead><tr><th>Rejected</th><th>Reason</th></tr></thead><tbody><tr><td>NOT_FOUND/AMBIGUOUS as ET-2 errors</td><td>They are classification outcomes; erroring them would erase the RR-4 requirement that the caller distinguish which failure occurred from the verdict alone</td></tr><tr><td>Silent winner on ambiguity (first match)</td><td>Prohibited by CE-2; would introduce ordering-dependent truth</td></tr><tr><td>Ranking or relevance ordering of candidates</td><td>Discovery behaviour; prohibited by RR-6</td></tr><tr><td>Trimming / normalising identifiers before grammar evaluation</td><td>Grammar is verbatim (RR-1); normalisation is inference</td></tr><tr><td>Separate truth model for resolve posture</td><td>Parallel truth models drift; Query posture is the accepted current-truth machinery</td></tr><tr><td>Persisting resolution outcomes</td><td>Resolve is stateless read plane (SP-2); outcomes are derivable on demand</td></tr></tbody></table><p class="md-heading md-h2">4. Traceability</p><p>```text</p><p>Finding:                                   Resolution is identifier classification, not reference lookup.</p><p>Evidence:  internal/registry/resolve.go header; resolve_test.go (NOT_FOUND/AMBIGUOUS as verdicts).</p><p>Determination:  Documented divergence from Query ET-2 behaviour.</p><p>Implication:    Callers distinguish failure kinds from the verdict itself (RR-4).</p><p>Finding:     Bare scan reads canonical sorted order.</p><p>Evidence:    resolveBare over EnumerateAllState; rrv3-01 sorted candidate disclosure.</p><p>Determination:  Deterministic candidate population.</p><p>Implication:    Replay equivalence and discovery isolation (RR-7, RR-6).</p><p>```</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # RR-D1 — Resolution Design</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-REGISTRY-RESOLVE-IMPLEMENTATION-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-REGISTRY-RESOLVE-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## 1. Question of record</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> RegistryHub owns Meaning Stewardship through Registration, Definition Management, Revision Disclosure, Meaning Governance and Resolution. All Phase-1 capabilities are realised except Resolution. This deliverable records the design of the realised capability: deterministic resolution of registry entries into authoritative registry targets, per RR-1 through RR-7 of the commission.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Resolve means: **given an identifier, determine the authoritative registry target.** It does not mean Search, Inference, Discovery, Understanding or Recommendation (RR-6).</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 2. Design decisions of record</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ### D-1 — Verdict model: classification, not lookup</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> Resolve is an identifier classification operation, not an exact-reference lookup. Three structured verdicts are carried on `ResolveResult`:</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ```text</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> FOUND       exactly one authoritative target resolved</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> NOT_FOUND   the identifier matches no registry target</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> AMBIGUOUS   the identifier matches more than one target; no silent winner selected (CE-2)</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ```</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> NOT_FOUND and AMBIGUOUS are definitive, honest outcomes of the classification itself — they are verdicts, not errors.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> Invalid identifiers are structurally different: an identifier that cannot be classified cannot produce a resolution posture at all, so invalidity is a typed ET-1 refusal (`F14-1-RESOLVE-IDENTIFIER`). This is a documented divergence from Query, whose absent reference is ET-2: Query performs an exact reference lookup, where absence is failure to find a known-shaped thing; Resolve classifies an identifier against the register, where &quot;no target&quot; and &quot;no unique target&quot; are determinate classification outcomes. The divergence is disclosed in the package header of record (`internal/registry/resolve.go`) and is behaviour, not doctrine amendment.</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> ### D-2 — Identifier grammar (RR-1), verbatim</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> No trimming, no inference:</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ```text</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> CLASS/ID   qualified — exactly one separator, both segments non-empty,</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>            the class declared (RM-2 read path)</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ID         bare — no separator, non-empty</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> otherwise  invalid — typed ET-1 (F14-1-RESOLVE-IDENTIFIER)</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ```</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> Undeclared classes and out-of-scope qualified identifiers also refuse typed (F14-1-CLASS / F14-1-SCOPE): scope constrains, never empowers (REG-6/REG-7).</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ### D-3 — Candidate population: canonical order only</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> Bare resolution scans `EnumerateAllState()` — the canonical listing, already in sorted order — and preserves that order in the match set. Zero matches → NOT_FOUND; one match → FOUND; more than one → AMBIGUOUS with the sorted competing set disclosed. No candidate is invented, expanded, ranked or filtered by relevance. This is the structural guarantee behind RR-6: the operation is a deterministic classification over register truth.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ### D-4 — Found posture mirrors Query exactly</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> For a present reference, the FOUND posture reuses the Query posture machinery rather than inventing a parallel truth model:</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | Posture field | Source |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> |---|---|</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | `State`, `Current` (tip) | `CurrentOf` |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | `RetiredBy`, `TombstoneFor` | canonical listing |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | `Superseded` | `ref != tip &amp;&amp; TombstoneFor empty` |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | `Lineage` | `SpineOf` (root→tip) |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | `Document`, `DerivedFrom` | materialised **only** when `ChainActive` or the resolved ref is itself the tombstone |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> The document materialisation rule is Query&#39;s current-truth rule verbatim, including the interior-ref behaviour: the served document is the **tip&#39;s** document even when the resolved reference is an interior (superseded) revision — resolution discloses posture; it never serves stale content as current truth (RR-D3 §4).</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> ### D-5 — Deprecated determination (RR-3)</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> The registry lifecycle declares no separate deprecated state. The terminal postures are:</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> - **superseded-interior** — disclosed via `Superseded` with the current tip and lineage</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> - **retired** — disclosed via `State`/`RetiredBy` with the tombstone</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> - **resolved tombstone** — discloses itself as current truth of the retirement act</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> Revision disclosure (`RegisterRevision`) is carried on **every** verdict, per SP-4/RM-1.</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> ### D-6 — Read-plane purity (RR-5)</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> `Resolve` holds no mutable state, consults no wall clock, no randomness and no environment, and writes nothing. The only records admitted anywhere in the evidence programme entered through the governed CLI write plane (RR-D6 §2). Zero-mutation is proven by digest manifest before/after (RRV-6).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ### D-7 — Discovery isolation (RR-6)</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> Resolve shall Locate, Identify and Return. It shall not Search, Expand, Recommend, Infer or Discover. No resolve path invokes Pathfinder, generates candidates, ranks by relevance, or writes a discovery record. The boundary is structurally enforced and behaviourally proven in RR-D4.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> ### D-8 — Scoped views</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> `FamilyRegistry.Resolve` implements scoped resolution: qualified identifiers outside the family scope refuse ET-1 (`F14-1-SCOPE`); bare identifiers filter to the family&#39;s declared classes only. The unscoped surface requires declared classes (RM-2).</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> ## 3. Rejected alternatives</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> | Rejected | Reason |</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> |---|---|</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> | NOT_FOUND/AMBIGUOUS as ET-2 errors | They are classification outcomes; erroring them would erase the RR-4 requirement that the caller distinguish which failure occurred from the verdict alone |</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> | Silent winner on ambiguity (first match) | Prohibited by CE-2; would introduce ordering-dependent truth |</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | Ranking or relevance ordering of candidates | Discovery behaviour; prohibited by RR-6 |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | Trimming / normalising identifiers before grammar evaluation | Grammar is verbatim (RR-1); normalisation is inference |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | Separate truth model for resolve posture | Parallel truth models drift; Query posture is the accepted current-truth machinery |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | Persisting resolution outcomes | Resolve is stateless read plane (SP-2); outcomes are derivable on demand |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> </span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> ## 4. Traceability</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> ```text</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> Finding:                                   Resolution is identifier classification, not reference lookup.</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> Evidence:  internal/registry/resolve.go header; resolve_test.go (NOT_FOUND/AMBIGUOUS as verdicts).</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> Determination:  Documented divergence from Query ET-2 behaviour.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> Implication:    Callers distinguish failure kinds from the verdict itself (RR-4).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> Finding:     Bare scan reads canonical sorted order.</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> Evidence:    resolveBare over EnumerateAllState; rrv3-01 sorted candidate disclosure.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> Determination:  Deterministic candidate population.</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> Implication:    Replay equivalence and discovery isolation (RR-7, RR-6).</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> ```</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-2906b2712617d6e2c702.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/RR-D1-RESOLUTION-DESIGN.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-2906b2712617d6e2c702&quot;,
+  &quot;title&quot;: &quot;RR-D1-RESOLUTION-DESIGN.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-2906b2712617d6e2c702&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2906b2712617d6e2c702&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2906b2712617d6e2c702&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

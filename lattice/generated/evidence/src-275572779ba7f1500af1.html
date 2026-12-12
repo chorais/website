@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. UT-D4-REPLAY-INTEGRATION-ASSESSMENT.md — Draft.">
+<title>UT-D4-REPLAY-INTEGRATION-ASSESSMENT.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-275572779ba7f1500af1","title":"UT-D4-REPLAY-INTEGRATION-ASSESSMENT.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-275572779ba7f1500af1"],"source_passages":[{"source_id":"src-275572779ba7f1500af1","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-275572779ba7f1500af1","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>UT-D4-REPLAY-INTEGRATION-ASSESSMENT.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>f62a8e15cc95709a7414f5e64d891e2a6ced658eaf0bb455404e2d1a86b8c4f4</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">UT-D4 — Replay Integration Assessment</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 (+ Addendum A1) · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>Does Understanding Tension satisfy Equivalent Inputs → Equivalent Outputs with <strong>Variance = NONE</strong>, integrated with the accepted Understanding Replay, Rehydration and Replay Metadata machinery?</p><p class="md-heading md-h2">2. Replay posture of record</p><p>Understanding Tension is <strong>derived, never persisted</strong> (ADR-0160 §7 — the tension primitive does not persist; persistence is Lattice&#39;s, preservation Iceberg&#39;s). Replay therefore means: the same admitted estate bytes plus the same versioned derivation constants must regenerate the identical assessments — byte-for-byte — on every invocation, on any node, in any order of admission that yields the same estate.</p><p>Four replay guarantees are realised:</p><ol class="md-list"><li><strong>Revision pinning</strong> — every assessment carries <code>Policy.Revision = tension-derivation-r1</code> (<code>UnderstandingDerivationRevision</code>). <code>tension.Replay</code> refuses to recompute an assessment whose recorded revision differs from the policy revision: the derivation semantics of record are versioned, and older assessments are disclosed as stale rather than silently recomputed (<code>TestUnderstandingDerivationRevisionPinned</code>).</li><li><strong>Derivation purity</strong> — <code>DeriveUnderstandingTensionSignals</code> is a pure function over the estate: no wall clock, no randomness, no map-iteration-order leakage (contributor sets are sorted via <code>sortContributorSet</code>; opposition pairs are keyed <code>first+&quot;\x00&quot;+second</code> and deduped by unordered pair). Assessment identity, score, band and contributor ordering are fully determined by estate bytes + constants.</li><li><strong>R1 deterministic recompute at the surface</strong> — every disclosure (CLI and SDK-adjacent) replays the assessment through <code>tension.Replay</code> before printing, and a divergence is disclosed, never repaired (<code>replay: identity/score/band matched — variance NONE (R1; TIT-3)</code> on every assessment line of record).</li><li><strong>Cross-estate determinism</strong> — the derivation result is identical when the estate is copied byte-for-byte to a fresh location and re-derived (<code>TestUTT12IcebergCompatibility</code> uses <code>copyEstate</code> to prove estate-location independence).</li></ol><p class="md-heading md-h2">3. Integration with accepted machinery</p><table class="md-table"><thead><tr><th>Accepted machinery</th><th>Integration</th></tr></thead><tbody><tr><td>Understanding Replay (formation replay pins)</td><td>The <code>reasoning-goal</code> pin — the formation-scope identity of record — is consumed as declared carriage; a missing/empty pin is a typed refusal, never an assumed scope</td></tr><tr><td>Replay Metadata (<code>CanonicalProductionDigest</code>)</td><td>Verified against <code>understanding.ComputeDigest</code> before any understanding may contribute; corruption is a typed refusal (UTT-N1)</td></tr><tr><td><code>tension.Replay</code> / <code>tension.ReplayReport</code> / <code>tension.Witness</code></td><td>Consumed unchanged — the understanding axis rides the same replay engine the relationship axis already accepted (TI-D3); no new replay code</td></tr><tr><td>Iceberg (RH-1..RH-5, RP-1..RP-4)</td><td>Understanding Tension assessments are RP-compatible derived artefacts: replayable from rehydrated estate state (RH-2/RH-3) with the same variance NONE obligation — evidenced cross-estate in <code>TestUTT12IcebergCompatibility</code></td></tr></tbody></table><p class="md-heading md-h2">4. Acceptance evidence (UTT-4, UTT-10, UT-G3)</p><p>Required gate evidence — replay traces, replay fingerprints, identity preservation, with the pass condition *equivalent replay inputs → equivalent tension outputs, Variance NONE*:</p><table class="md-table"><thead><tr><th>Test</th><th>What it proves</th><th>Outcome</th></tr></thead><tbody><tr><td><code>TestUTT4ReplayConsistencyVarianceNone</code></td><td>3× <code>tension.Replay</code> over the same assessment: <code>ReplayReport.Match()</code> true every time; variance NONE</td><td>PASS</td></tr><tr><td><code>TestUTT7AdvisoryIntegrity</code> (purity arm)</td><td>two full <code>AssessUnderstandingTension</code> invocations over the same estate produce identical assessment sets</td><td>PASS</td></tr><tr><td><code>TestUTT12IcebergCompatibility</code></td><td>estate copied to a fresh root re-derives the identical assessments (cross-estate determinism + RP/RH compatibility)</td><td>PASS</td></tr><tr><td><code>TestSynthesisTensionDisclosure</code> (<code>cmd/lattice/synthesis_test.go</code>)</td><td>two identical CLI invocations produce byte-identical disclosure output (purity at the surface); every disclosure line carries the R1 replay line with variance NONE</td><td>PASS</td></tr><tr><td><code>TestUTTN1CorruptReplayMetadata</code></td><td>corrupted digest carriage → typed refusal, no tension generated</td><td>PASS (negative battery)</td></tr></tbody></table><p class="md-heading md-h2">5. Finding / Evidence / Determination / Implication</p><ul class="md-list"><li><strong>Finding</strong>: Understanding Tension is fully replay-integrated — revision-pinned, pure over estate bytes, R1-replayed at every disclosure, and estate-location independent.</li><li><strong>Evidence</strong>: the test set in §4, all PASS; <code>tension.Replay</code>, <code>ReplayReport.Match</code>, <code>tension.Witness</code> consumed unchanged from the accepted tension plane.</li><li><strong>Determination</strong>: equivalent inputs → equivalent outputs holds with Variance NONE across repeated, cross-estate and surface-level replay.</li><li><strong>Implication</strong>: Understanding Tension inherits the accepted replay doctrine wholesale; Understanding Replay remains PERPETUAL under IPD-PD doctrine, and tension replay obligations ride the same ladder.</li></ul><p class="md-heading md-h2">6. Determination</p><p>Replay integration is complete and evidenced: Variance = NONE for Understanding Tension across repeated replay, cross-estate re-derivation and CLI-surface disclosure, with revision pinning and digest verification enforcing fail-closed replay discipline. No Iceberg replay regressions were introduced (AC-UT-14 — <code>internal/iceberg</code> suite green, untouched).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # UT-D4 — Replay Integration Assessment</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 (+ Addendum A1) · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01-DISPOSITION-01)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## 1. Question of record</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Does Understanding Tension satisfy Equivalent Inputs → Equivalent Outputs with **Variance = NONE**, integrated with the accepted Understanding Replay, Rehydration and Replay Metadata machinery?</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ## 2. Replay posture of record</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> Understanding Tension is **derived, never persisted** (ADR-0160 §7 — the tension primitive does not persist; persistence is Lattice&#39;s, preservation Iceberg&#39;s). Replay therefore means: the same admitted estate bytes plus the same versioned derivation constants must regenerate the identical assessments — byte-for-byte — on every invocation, on any node, in any order of admission that yields the same estate.</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Four replay guarantees are realised:</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> 1. **Revision pinning** — every assessment carries `Policy.Revision = tension-derivation-r1` (`UnderstandingDerivationRevision`). `tension.Replay` refuses to recompute an assessment whose recorded revision differs from the policy revision: the derivation semantics of record are versioned, and older assessments are disclosed as stale rather than silently recomputed (`TestUnderstandingDerivationRevisionPinned`).</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> 2. **Derivation purity** — `DeriveUnderstandingTensionSignals` is a pure function over the estate: no wall clock, no randomness, no map-iteration-order leakage (contributor sets are sorted via `sortContributorSet`; opposition pairs are keyed `first+&quot;\x00&quot;+second` and deduped by unordered pair). Assessment identity, score, band and contributor ordering are fully determined by estate bytes + constants.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> 3. **R1 deterministic recompute at the surface** — every disclosure (CLI and SDK-adjacent) replays the assessment through `tension.Replay` before printing, and a divergence is disclosed, never repaired (`replay: identity/score/band matched — variance NONE (R1; TIT-3)` on every assessment line of record).</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> 4. **Cross-estate determinism** — the derivation result is identical when the estate is copied byte-for-byte to a fresh location and re-derived (`TestUTT12IcebergCompatibility` uses `copyEstate` to prove estate-location independence).</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ## 3. Integration with accepted machinery</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | Accepted machinery | Integration |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> |---|---|</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | Understanding Replay (formation replay pins) | The `reasoning-goal` pin — the formation-scope identity of record — is consumed as declared carriage; a missing/empty pin is a typed refusal, never an assumed scope |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | Replay Metadata (`CanonicalProductionDigest`) | Verified against `understanding.ComputeDigest` before any understanding may contribute; corruption is a typed refusal (UTT-N1) |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | `tension.Replay` / `tension.ReplayReport` / `tension.Witness` | Consumed unchanged — the understanding axis rides the same replay engine the relationship axis already accepted (TI-D3); no new replay code |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | Iceberg (RH-1..RH-5, RP-1..RP-4) | Understanding Tension assessments are RP-compatible derived artefacts: replayable from rehydrated estate state (RH-2/RH-3) with the same variance NONE obligation — evidenced cross-estate in `TestUTT12IcebergCompatibility` |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> ## 4. Acceptance evidence (UTT-4, UTT-10, UT-G3)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> Required gate evidence — replay traces, replay fingerprints, identity preservation, with the pass condition *equivalent replay inputs → equivalent tension outputs, Variance NONE*:</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | Test | What it proves | Outcome |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> |---|---|---|</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | `TestUTT4ReplayConsistencyVarianceNone` | 3× `tension.Replay` over the same assessment: `ReplayReport.Match()` true every time; variance NONE | PASS |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | `TestUTT7AdvisoryIntegrity` (purity arm) | two full `AssessUnderstandingTension` invocations over the same estate produce identical assessment sets | PASS |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | `TestUTT12IcebergCompatibility` | estate copied to a fresh root re-derives the identical assessments (cross-estate determinism + RP/RH compatibility) | PASS |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | `TestSynthesisTensionDisclosure` (`cmd/lattice/synthesis_test.go`) | two identical CLI invocations produce byte-identical disclosure output (purity at the surface); every disclosure line carries the R1 replay line with variance NONE | PASS |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | `TestUTTN1CorruptReplayMetadata` | corrupted digest carriage → typed refusal, no tension generated | PASS (negative battery) |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> ## 5. Finding / Evidence / Determination / Implication</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - **Finding**: Understanding Tension is fully replay-integrated — revision-pinned, pure over estate bytes, R1-replayed at every disclosure, and estate-location independent.</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - **Evidence**: the test set in §4, all PASS; `tension.Replay`, `ReplayReport.Match`, `tension.Witness` consumed unchanged from the accepted tension plane.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - **Determination**: equivalent inputs → equivalent outputs holds with Variance NONE across repeated, cross-estate and surface-level replay.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - **Implication**: Understanding Tension inherits the accepted replay doctrine wholesale; Understanding Replay remains PERPETUAL under IPD-PD doctrine, and tension replay obligations ride the same ladder.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ## 6. Determination</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> Replay integration is complete and evidenced: Variance = NONE for Understanding Tension across repeated replay, cross-estate re-derivation and CLI-surface disclosure, with revision pinning and digest verification enforcing fail-closed replay discipline. No Iceberg replay regressions were introduced (AC-UT-14 — `internal/iceberg` suite green, untouched).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-275572779ba7f1500af1.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/UT-D4-REPLAY-INTEGRATION-ASSESSMENT.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-275572779ba7f1500af1&quot;,
+  &quot;title&quot;: &quot;UT-D4-REPLAY-INTEGRATION-ASSESSMENT.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-275572779ba7f1500af1&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-275572779ba7f1500af1&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-275572779ba7f1500af1&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

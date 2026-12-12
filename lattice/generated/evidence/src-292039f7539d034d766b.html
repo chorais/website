@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. IR-D2-TRIGGER-ENGINE-REALISATION.md — Draft.">
+<title>IR-D2-TRIGGER-ENGINE-REALISATION.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-292039f7539d034d766b","title":"IR-D2-TRIGGER-ENGINE-REALISATION.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-292039f7539d034d766b"],"source_passages":[{"source_id":"src-292039f7539d034d766b","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-292039f7539d034d766b","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>IR-D2-TRIGGER-ENGINE-REALISATION.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>4c197d457c2cf9f5199445c34d40c0e986dbb12de8eaacf705e1260e370cff04</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">IR-D2 — Trigger Engine Realisation</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>Has the archival trigger engine — T1..T6 evaluation and resolution under the accepted precedence hierarchy (IR-2; IPD-PD-3) — been realised deterministically, fail-closed and replayably?</p><p class="md-heading md-h2">2. Realisation of record</p><p>The trigger engine is realised in <code>internal/iceberg/trigger.go</code> (499 lines) as a <strong>pure</strong> resolution function: <code>ResolveTriggers(class Class, current PolicyLevel, set TriggerSet) (Resolution, error)</code> contains no wall clock, no randomness and no environment reads — the same input set against the same class and current posture always yields the same resolution (IRT-2, IRT-31, IRT-26).</p><p class="md-heading md-h3">2.1 The trigger vocabulary</p><p><code>TriggerType</code> carries exactly the six accepted triggers, mapped to the ATP hierarchy of record: <code>T1ManualPreservation</code> (ATP-1), <code>T2GovernanceHold</code> (ATP-2), <code>T3Retirement</code> (ATP-3), <code>T4Supersession</code> (ATP-4), <code>T5Closure</code> (ATP-5), <code>T6PolicyRetention</code> (ATP-6), with the fixed precedence T1 &gt; T2 &gt; T3 &gt; T4 &gt; T5 &gt; T6. <code>ParseTriggerType</code> is fail-closed: any string outside the vocabulary is a typed error — there is <strong>no fallback classification</strong> (IRT-29).</p><p class="md-heading md-h3">2.2 Instruction well-formedness (IRT-30)</p><p>An <code>Instruction</code> must carry: a non-empty ID; at least one direction; and <strong>mandatory precedence metadata that exactly equals its trigger type&#39;s precedence</strong>. An instruction with zero or mismatched precedence is refused as ill-formed before any evaluation — &quot;Trigger set lacking precedence metadata → INVALID, fail closed&quot; is enforced structurally, not by convention (IRT-30; <code>trigger_test.go TestIRT30MissingPrecedenceInformation</code>).</p><p class="md-heading md-h3">2.3 Direction vocabularies</p><p>Each trigger type admits exactly its lawful directions: T1 all nine preservation directions; T2 hold/release; T3 retire; T4 supersede; T5 archive; T6 expire. A direction outside its type&#39;s vocabulary is a typed refusal. This is what makes contradictory-duplicate cases *impossible to express lawfully* for T3/T4/T5/T6 (each has a single direction), confining genuine direction conflicts to T1 and T2 — where the engine still refuses them explicitly (T2 hold + release → INVALID; IRT-26).</p><p class="md-heading md-h3">2.4 Validation order (deterministic, fail closed)</p><p><code>ResolveTriggers</code> evaluates in fixed order, each stage refusing before the next:</p><ol class="md-list"><li><strong>Unknown type</strong> → INVALID (IRT-29).</li><li><strong>Missing/incorrect precedence metadata</strong> → INVALID (IRT-30).</li><li><strong>Empty directions</strong> → INVALID.</li><li><strong>Direction vocabulary violation</strong> → INVALID.</li><li><strong>Intra-instruction contradiction</strong> → INVALID: T1 preserve-forever + not-preserved (IRT-28); T2 hold + release (IRT-26 variant).</li><li><strong>Dependency cycles</strong> (<code>DependsOn</code>) → INVALID: circular or self-referential preservation instructions are refused, never unwound heuristically (IRT-27).</li><li><strong>Duplicate same-type instructions</strong>: byte-identical duplicates deduplicate to a single instruction (IRT-26 determinism); conflicting duplicates → INVALID.</li><li><strong>Winner selection</strong>: highest-precedence surviving trigger wins (IRT-21: T1..T6 all active → T1 wins; same input → same result).</li></ol><p class="md-heading md-h3">2.5 Composition semantics</p><p>The winner composes with suppressed triggers, never silently discarding them:</p><ul class="md-list"><li><strong>T2 governance hold</strong> ⇒ <code>Access = HELD</code>, policy level unchanged (hold is an access act, not a level act), and any T5/T6 in the same set is recorded as <code>Suppressed</code> (IRT-22, IRT-23: closure cannot override a hold — the archival action is suppressed, the hold remains effective).</li><li><strong>T1 manual preservation</strong> ⇒ all lower triggers recorded as <code>Overridden</code> (IRT-21 dominance).</li><li><strong>T3 retirement / T4 supersession</strong> ⇒ lifecycle transitions (RETIRED / SUPERSEDED) with a structural preservation floor: the posture cannot descend below PL-2 by composition (retirement deletes nothing — DEL-3; IPD-D3 §6 retired floor).</li><li><strong>T6 expiry</strong> ⇒ level resolution by class: Class F → PL-0 (the taxonomy floor, IPD-D3 §3); Class E → PL-2 archival-reference; <strong>Classes A–D → typed refusal</strong> (an authority act, ADR, determination or runtime record cannot be expired into non-preservation — only Class F can reach Not Preserved, per the accepted IPD-D1 taxonomy).</li><li><strong>T2 hold + T3 retirement</strong> compose without state collapse: lifecycle becomes Retired while access remains Held — both postures preserved simultaneously (IRT-24). <strong>T2 hold + T4 supersession</strong> likewise produce a single effective preservation state carrying both the superseded posture and the hold (IRT-25).</li></ul><p class="md-heading md-h2">3. Doctrine conformance</p><ul class="md-list"><li>IPD-PD-3: precedence ATP-1 &gt; ATP-2 &gt; ATP-3 &gt; ATP-4 &gt; ATP-5 &gt; ATP-6 is enforced, not documented.</li><li>Addendum A1 IP-G9: every malformed, unknown, contradictory and ambiguous instruction scenario produces an explicit typed failure with <strong>no silent action</strong> — proven by the dedicated negative battery IRT-27..IRT-30 and the composition battery IRT-21..IRT-26.</li><li>&quot;Archival precedence shall be deterministic and replayable&quot; (IPD-PD-3): purity plus mandatory precedence metadata makes resolution a pure function of recorded inputs (IRT-31).</li><li>AG-4: no transport, no listeners; the engine is an in-process library function consumed by <code>Service.ApplyTriggers</code>.</li></ul><p class="md-heading md-h2">4. Evidence</p><p><code>internal/iceberg/trigger.go</code>; <code>internal/iceberg/policy.go</code> (composition into lawful transitions); tests <code>TestIRT2TriggerPrecedence</code>, <code>TestIRT3MalformedInstructionFailsClosed</code>, and the addendum battery <code>TestIRT21TriggerPrecedenceDominance</code> through <code>TestIRT32CatalogueCapturesTriggerResolutionLineage</code> in <code>trigger_test.go</code>. All passing; <code>go vet</code> clean.</p><p class="md-heading md-h2">5. Determination</p><p>The archival trigger engine is <strong>REALISED</strong>: T1..T6 resolve deterministically under the accepted precedence hierarchy; every ill-formed, contradictory, circular, unknown and ambiguous instruction is refused explicitly with no archival action; composition preserves rather than collapses concurrent postures; and resolution is a pure function of recorded inputs, making archival decisions replayable with zero variance. Implementation-ready posture is the executor&#39;s self-assessment; acceptance authority remains with the Authority.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # IR-D2 — Trigger Engine Realisation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-ICEBERG-PRESERVATION-REALISATION-01-DISPOSITION-01)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## 1. Question of record</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> Has the archival trigger engine — T1..T6 evaluation and resolution under the accepted precedence hierarchy (IR-2; IPD-PD-3) — been realised deterministically, fail-closed and replayably?</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ## 2. Realisation of record</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> The trigger engine is realised in `internal/iceberg/trigger.go` (499 lines) as a **pure** resolution function: `ResolveTriggers(class Class, current PolicyLevel, set TriggerSet) (Resolution, error)` contains no wall clock, no randomness and no environment reads — the same input set against the same class and current posture always yields the same resolution (IRT-2, IRT-31, IRT-26).</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ### 2.1 The trigger vocabulary</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> `TriggerType` carries exactly the six accepted triggers, mapped to the ATP hierarchy of record: `T1ManualPreservation` (ATP-1), `T2GovernanceHold` (ATP-2), `T3Retirement` (ATP-3), `T4Supersession` (ATP-4), `T5Closure` (ATP-5), `T6PolicyRetention` (ATP-6), with the fixed precedence T1 &gt; T2 &gt; T3 &gt; T4 &gt; T5 &gt; T6. `ParseTriggerType` is fail-closed: any string outside the vocabulary is a typed error — there is **no fallback classification** (IRT-29).</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ### 2.2 Instruction well-formedness (IRT-30)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> An `Instruction` must carry: a non-empty ID; at least one direction; and **mandatory precedence metadata that exactly equals its trigger type&#39;s precedence**. An instruction with zero or mismatched precedence is refused as ill-formed before any evaluation — &quot;Trigger set lacking precedence metadata → INVALID, fail closed&quot; is enforced structurally, not by convention (IRT-30; `trigger_test.go TestIRT30MissingPrecedenceInformation`).</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> ### 2.3 Direction vocabularies</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> Each trigger type admits exactly its lawful directions: T1 all nine preservation directions; T2 hold/release; T3 retire; T4 supersede; T5 archive; T6 expire. A direction outside its type&#39;s vocabulary is a typed refusal. This is what makes contradictory-duplicate cases *impossible to express lawfully* for T3/T4/T5/T6 (each has a single direction), confining genuine direction conflicts to T1 and T2 — where the engine still refuses them explicitly (T2 hold + release → INVALID; IRT-26).</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ### 2.4 Validation order (deterministic, fail closed)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> `ResolveTriggers` evaluates in fixed order, each stage refusing before the next:</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> 1. **Unknown type** → INVALID (IRT-29).</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 2. **Missing/incorrect precedence metadata** → INVALID (IRT-30).</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> 3. **Empty directions** → INVALID.</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> 4. **Direction vocabulary violation** → INVALID.</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> 5. **Intra-instruction contradiction** → INVALID: T1 preserve-forever + not-preserved (IRT-28); T2 hold + release (IRT-26 variant).</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> 6. **Dependency cycles** (`DependsOn`) → INVALID: circular or self-referential preservation instructions are refused, never unwound heuristically (IRT-27).</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> 7. **Duplicate same-type instructions**: byte-identical duplicates deduplicate to a single instruction (IRT-26 determinism); conflicting duplicates → INVALID.</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 8. **Winner selection**: highest-precedence surviving trigger wins (IRT-21: T1..T6 all active → T1 wins; same input → same result).</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ### 2.5 Composition semantics</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> The winner composes with suppressed triggers, never silently discarding them:</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> - **T2 governance hold** ⇒ `Access = HELD`, policy level unchanged (hold is an access act, not a level act), and any T5/T6 in the same set is recorded as `Suppressed` (IRT-22, IRT-23: closure cannot override a hold — the archival action is suppressed, the hold remains effective).</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - **T1 manual preservation** ⇒ all lower triggers recorded as `Overridden` (IRT-21 dominance).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - **T3 retirement / T4 supersession** ⇒ lifecycle transitions (RETIRED / SUPERSEDED) with a structural preservation floor: the posture cannot descend below PL-2 by composition (retirement deletes nothing — DEL-3; IPD-D3 §6 retired floor).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - **T6 expiry** ⇒ level resolution by class: Class F → PL-0 (the taxonomy floor, IPD-D3 §3); Class E → PL-2 archival-reference; **Classes A–D → typed refusal** (an authority act, ADR, determination or runtime record cannot be expired into non-preservation — only Class F can reach Not Preserved, per the accepted IPD-D1 taxonomy).</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - **T2 hold + T3 retirement** compose without state collapse: lifecycle becomes Retired while access remains Held — both postures preserved simultaneously (IRT-24). **T2 hold + T4 supersession** likewise produce a single effective preservation state carrying both the superseded posture and the hold (IRT-25).</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ## 3. Doctrine conformance</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - IPD-PD-3: precedence ATP-1 &gt; ATP-2 &gt; ATP-3 &gt; ATP-4 &gt; ATP-5 &gt; ATP-6 is enforced, not documented.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> - Addendum A1 IP-G9: every malformed, unknown, contradictory and ambiguous instruction scenario produces an explicit typed failure with **no silent action** — proven by the dedicated negative battery IRT-27..IRT-30 and the composition battery IRT-21..IRT-26.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> - &quot;Archival precedence shall be deterministic and replayable&quot; (IPD-PD-3): purity plus mandatory precedence metadata makes resolution a pure function of recorded inputs (IRT-31).</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> - AG-4: no transport, no listeners; the engine is an in-process library function consumed by `Service.ApplyTriggers`.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> ## 4. Evidence</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> `internal/iceberg/trigger.go`; `internal/iceberg/policy.go` (composition into lawful transitions); tests `TestIRT2TriggerPrecedence`, `TestIRT3MalformedInstructionFailsClosed`, and the addendum battery `TestIRT21TriggerPrecedenceDominance` through `TestIRT32CatalogueCapturesTriggerResolutionLineage` in `trigger_test.go`. All passing; `go vet` clean.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> ## 5. Determination</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> The archival trigger engine is **REALISED**: T1..T6 resolve deterministically under the accepted precedence hierarchy; every ill-formed, contradictory, circular, unknown and ambiguous instruction is refused explicitly with no archival action; composition preserves rather than collapses concurrent postures; and resolution is a pure function of recorded inputs, making archival decisions replayable with zero variance. Implementation-ready posture is the executor&#39;s self-assessment; acceptance authority remains with the Authority.</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-292039f7539d034d766b.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/IR-D2-TRIGGER-ENGINE-REALISATION.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-292039f7539d034d766b&quot;,
+  &quot;title&quot;: &quot;IR-D2-TRIGGER-ENGINE-REALISATION.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-292039f7539d034d766b&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-292039f7539d034d766b&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-292039f7539d034d766b&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

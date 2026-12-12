@@ -68,7 +68,7 @@
       <p>Stripped of jargon, each event moves through a recognisable sequence:</p>
       <ol>
         <li><strong>Settle the goal.</strong> What question is actually being asked, and for which perspective? Ambiguity here is resolved explicitly, not guessed at.</li>
-        <li><strong>Choose a strategy.</strong> Given the goal, how should this reasoning proceed? Which lenses, which approach?</li>
+        <li><strong>Choose a strategy.</strong> Given the goal, how should this reasoning proceed? Which lenses, which approach? Where lenses are declared for the run, every declared chain step must resolve to a real lens record at its declared version; a lens named but not present is an explicit refusal, never a silent substitution.</li>
         <li><strong>Do the work.</strong> The chosen reasoning runs against the knowledge fabric, drawing on assertions, relationships and evidence.</li>
         <li><strong>Shape the outcome.</strong> The reasoning produces descriptive results: what was concluded in this run.</li>
         <li><strong>Propose, do not impose.</strong> Where the reasoning suggests new knowledge, it produces candidates. Proposals are not knowledge yet.</li>
@@ -111,7 +111,7 @@
 
       <h2>Every step can be re-derived</h2>
       <p>A distinctive property of the engine: each recorded stage has a replayable twin. In plain terms, the system does not just save an answer; it saves the reasoning in a form that can be re-run to confirm the same result falls out. If a conclusion matters, you do not have to trust the memory of it. You can re-derive it.</p>
-      <p>This is what lets Lattice be confident without being casual. A conclusion that cannot be traced back through its stages has a much weaker standing than one that can. The <a href="determinism-and-replay.html">determinism and replay deep dive</a> shows what "re-derive" means at the byte level, and the <a href="input-perturbations.html">input perturbations page</a> covers the one sanctioned way the inputs themselves may vary.</p>
+      <p>When a run is conditioned through lenses, the event carries the lens conditioning digest alongside the rest of its trace: the exact interpretive setup of the reasoning is part of the record, and replay verifies the conditioned reading reproduces the pinned one, refusing any drift rather than fabricating a plausible replay. This is what lets Lattice be confident without being casual. A conclusion that cannot be traced back through its stages has a much weaker standing than one that can. The <a href="determinism-and-replay.html">determinism and replay deep dive</a> shows what "re-derive" means at the byte level, and the <a href="input-perturbations.html">input perturbations page</a> covers the one sanctioned way the inputs themselves may vary.</p>
 
       <h2>Engines propose, governance decides</h2>
       <p>The reasoning engine is deliberately powerless in one respect: it cannot promote its own output into knowledge. It can produce results, construct candidates and record traces, but turning a candidate into real knowledge is a separate, governed decision. This is also why Lattice is not a language model, however often a language model plays the role of reasoner; the <a href="why-not-an-llm.html">concepts page on that distinction</a> takes it head on.</p>
@@ -120,7 +120,7 @@
       <p>The engine's other raw material deserves its own page too. Everything it reasons over arrives with confidence attached, and that confidence is richer than a score: a value plus a family that says what kind of belief it is. The <a href="confidence-families.html">confidence families deep dive</a> explains how the two dimensions work, and why they never merge.</p>
 
       <h2>Maturity: understanding that settles</h2>
-      <p>Understanding in Lattice has a notion of <strong>maturity</strong>: how stable a piece of understanding has proven over time. Fresh conclusions start young. As they survive re-examination, gather supporting evidence and hold up across perspectives, they mature. Maturity is earned, never declared.</p>
+      <p>Understanding in Lattice has a notion of <strong>maturity</strong>: how stable a piece of understanding has proven over time. Fresh conclusions start young. As they survive re-examination, gather supporting evidence and hold up across perspectives, they mature. Maturity is earned, never declared. One boundary stated in the implementation register of record: what is realised today is maturity as a recorded, evidenced property; governance-configured automatic grading of maturity is not implemented yet, and this page should be read as describing the model, not every dimension of realised behaviour.</p>
 
       <div class="signal-note">
         <p><strong>One habit worth remembering:</strong> reasoning in Lattice is always an event you can inspect: staged, recorded, re-derivable, and never able to make knowledge of itself.</p>

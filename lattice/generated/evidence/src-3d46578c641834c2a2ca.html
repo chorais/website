@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. WSG-OSSDRA01-ALL_DELIVERABLES.md — Draft.">
+<title>WSG-OSSDRA01-ALL_DELIVERABLES.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-3d46578c641834c2a2ca","title":"WSG-OSSDRA01-ALL_DELIVERABLES.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-3d46578c641834c2a2ca"],"source_passages":[{"source_id":"src-3d46578c641834c2a2ca","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-3d46578c641834c2a2ca","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>WSG-OSSDRA01-ALL_DELIVERABLES.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>ee62a3ec07d8cea6a95e6494ca777146351b19aa6cfcf16a5bb1c0bf64ed79e3</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">WSG-OSSDRA01 - OSSD-01 Reanalysis: Cross-Runtime Integration, Trust Entry Points and Service Boundary Reconsideration - All Deliverables (Aggregate)</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 (Reanalysis, with binding Addendum: Dual-Layer Runtime Exposure, Cross-Runtime Integration and Deferred Trust Hardening)</p><p>Byte-faithful concatenation of OSSD-RA-D1..OSSD-RA-D6. Verification hash recorded in session-log, not here.</p><hr><p class="md-heading md-h1">OSSD-RA-D1 — Reanalysis Scope, Method and Findings Review</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis (Authority Position: OSSD-01 Reanalysis Request, Cross-Runtime Integration, Trust Entry Points and Service Boundary Reconsideration, with binding Addendum: Dual-Layer Runtime Exposure, Cross-Runtime Integration and Deferred Trust Hardening) · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Scope of record</p><p>The Authority requested a supplemental reanalysis of OSSD-01 answering:</p><p>```text</p><p>Is there a viable architecture in which ECOS-F establishes stable service</p><p>contracts, transport boundaries and trust entry points now, while WS-S later</p><p>provides the concrete trust implementation operating behind those boundaries?</p><p>```</p><p>with Chorais↔Lattice cross-runtime integration treated as a <strong>primary architectural concern</strong>, not grouped with generic future external consumers.</p><p>Binding reanalysis inputs:</p><p>```text</p><p>CRI-1 .. CRI-6      Cross-runtime interface assessment questions</p><p>Q-1 .. Q-6          Additional investigation questions</p><p>RM-F                Dual-Layer Runtime Exposure model (new)</p><p>Doorway Principle   Doors (contracts/transport/hooks) vs Locks (enforcement)</p><p>Risk A / Risk B     Premature-exposure risk vs retrofit risk</p><p>OSSD-RA-1 .. RA-5   Required determinations</p><p>Outcome A .. D      Authorised outcome space</p><p>```</p><p>Explicit non-request honoured: no trust bypass, no governance bypass, no authentication/authorisation bypass, no AG-4 removal. WS-S trust ownership is not in dispute.</p><p class="md-heading md-h2">2. What the Authority does not dispute (and this reanalysis does not reopen)</p><p>```text</p><p>OSSD-D4  P3/P5 classifications</p><p>OSSD-D5  Trust dependency analysis (no networked surface better than TR-3)</p><p>OSSD-D8  Governance/trust interaction</p><p>OSSD-D10 Realisation strategy phasing</p><p>AG-4     P5 gate until Trust Fabric posture exists</p><p>```</p><p>The Authority&#39;s question is narrower and sharper: whether <code>&quot;no service interfaces until WS-S&quot;</code> is the only viable interpretation of the trust findings, given that the programme has ratified a dual-runtime future.</p><p class="md-heading md-h2">3. Method</p><p>Read-only re-examination of OSSD-01 conclusions against:</p><ol class="md-list"><li>The <strong>ratified dual-runtime doctrine</strong> (AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01, 2026-12-11): ECOS-F Knowledge Runtime (Lattice) · ECOS-G Content Providers (Chorais) · ECOS-H Data &amp; Flow (Chorais) · ECOS-I Cross-System Trust Expansion (Chorais + completed ECOS-F trust outputs) · ECOS-J Plugin Formalisation. Doctrine of record: *&quot;ECOS-F completes the trust model. ECOS-I consumes and extends the trust model.&quot;*</li><li><strong>Verified runtime facts</strong> in the Lattice codebase (SDK language surface, FFI absence, exchange-plane realisation, network-listener absence).</li><li>The Doorway Principle and the CRI/Q question batteries.</li><li>Consistent re-scoring where the addendum requires matrix work (RM-F, DM-1..18).</li></ol><p>Zero runtime changes made. Zero deliverable bodies of OSSD-01 modified.</p><p class="md-heading md-h2">4. Material finding 1 — the in-process-consumer assumption</p><p>The reanalysis confirms the Authority&#39;s observation at the strongest available evidentiary strength: OSSD-01 contained an assumption that does not survive the dual-runtime context.</p><p>```text</p><p>OSSD-D3-B of record:</p><p>  &quot;Chorais integration is served by SDK embedding (RM-B), not by services</p><p>   — no P5 contract is required for Chorais onboarding.&quot;</p><p>Verified reality:</p><p>  sdk/ is a pure Go library. The Lattice repository contains zero cgo:</p><p>  no <code>import &quot;C&quot;</code> and no <code>//export</code> directive exists anywhere in the</p><p>  codebase. No Python SDK, binding, or FFI surface exists or is authorised.</p><p>  A Python runtime cannot embed a Go library.</p><p>```</p><p>Therefore the D3 claim is architecturally unsound as stated: the Go SDK is embeddable only by <strong>Go</strong> consumers. Chorais — the ratified primary future consumer (ECOS-G/H/I) — can consume Lattice today only through process-external channels. The DM-17 score for RM-B (<code>SF — embed the runtime</code>) was scored from a Go-consumer perspective and is corrected in OSSD-RA-D2 for the cross-language reality.</p><p>This does not by itself overturn any P3/P5 boundary determination — the exchange plane already provides a sanctioned cross-runtime channel (OSSD-RA-D2) — but it converts the Authority&#39;s hypothesis (&quot;evaluated through the lens of Current Runtime Consumers&quot;) into a verified finding.</p><p class="md-heading md-h2">5. Material finding 2 — disclosed arithmetic defect in OSSD-D11 §2</p><p>During consistent-method verification for the RM-F assessment (OSSD-RA-D3), the stated decision-matrix totals in OSSD-D11 §2 were re-derived and do <strong>not</strong> reproduce from the published cells under the published scale (SF=+2, F=+1, N=0, U=−1, SU=−2):</p><table class="md-table"><thead><tr><th>Model</th><th>Published total</th><th>Recomputed total</th><th>Delta</th></tr></thead><tbody><tr><td>RM-A</td><td>+27</td><td><strong>+23</strong></td><td>−4</td></tr><tr><td>RM-B</td><td>+28</td><td>+28</td><td>✓</td></tr><tr><td>RM-C</td><td>−16</td><td><strong>−10</strong></td><td>+6</td></tr><tr><td>RM-D</td><td>+29</td><td><strong>+24</strong></td><td>−5</td></tr><tr><td>RM-E</td><td>+20</td><td><strong>+15</strong></td><td>−5</td></tr></tbody></table><p>Corrected ranking: <strong>RM-D +24 · RM-B +28 → RM-B now numerically leads; RM-A +23 · RM-E +15 · RM-C −10.</strong></p><p>Disclosed consequences, stated plainly:</p><ul class="md-list"><li>RM-B (+28) exceeds RM-D (+24) on corrected arithmetic. RM-B was previously reported second by one point; it now leads by four.</li><li><strong>No qualitative determination changes.</strong> RM-B remains insufficient alone (fails DM-9 operator usability: operators do not embed; and its DM-17 SF basis is the assumption corrected in §4). RM-C remains the only negative-scoring model and remains rejected. The recommendation remains RM-D as primary posture with RM-B and RM-A as its realised legs — the recommendation now rests on the qualitative insufficiency arguments and matrix structure rather than on the erroneous point totals.</li><li>This is an executor arithmetic defect in OSSD-D11 §2, disclosed here per evidence discipline. Per precedent (fixture-validity and methodology corrections in TIT-13, CF-PFR-2, RR-01), the correction is <strong>disclosed and Authority-directed, not self-executed</strong>: no OSSD-01 body was modified. The Authority may direct a totals-line correction at disposition.</li></ul><p class="md-heading md-h2">6. What survives reanalysis unchanged</p><p>```text</p><p>OSSD-D4   P3/P5 membership — unchanged by this reanalysis (see D6, RA-Outcome D)</p><p>OSSD-D5   Trust dependency findings — confirmed; the TR-3 set ≡ AG-4 gate holds</p><p>OSSD-D7   NR-1 required and sufficient for Tranche 17 — confirmed</p><p>OSSD-D8   Governance/trust interaction — confirmed and strengthened (D5)</p><p>OSSD-D10  Phased RM-D strategy — confirmed in structure, refined in basis (D3)</p><p>AG-4      Preserved without exception (D4, D5, D6)</p><p>```</p><p class="md-heading md-h2">7. Deliverable set of this reanalysis</p><p>```text</p><p>OSSD-RA-D1  Reanalysis Scope, Method and Findings Review        (this document)</p><p>OSSD-RA-D2  Cross-Runtime Integration Analysis (primary concern)</p><p>OSSD-RA-D3  RM-F Dual-Layer Runtime Exposure Assessment</p><p>OSSD-RA-D4  Doorway Analysis (Doors vs Locks; Q-1..Q-6; CRI-1..CRI-6)</p><p>OSSD-RA-D5  Trust Interface Assessment (hooks, stub taxonomy, SP-5)</p><p>OSSD-RA-D6  Retrofit Risk and Required Determinations (OSSD-RA-1..5)</p><p>```</p><p class="md-heading md-h2">8. Traceability</p><p>```text</p><p>Finding:      The in-process-consumer assumption (OSSD-D3-B) is verified unsound;</p><p>              a disclosed arithmetic defect exists in OSSD-D11 §2; the ratified</p><p>              dual-runtime doctrine makes cross-runtime integration first-order.</p><p>Evidence:     Zero cgo repo-wide (Lattice); sdk/ pure Go; RATIFICATION-01 tranche</p><p>              map; recomputed DM totals from published cells.</p><p>Determination: The reanalysis proceeds on corrected facts. OSSD-01&#39;s trust and</p><p>              boundary findings stand; its consumer-basis findings are corrected.</p><p>Implication:  The Authority&#39;s requested viability question (D4) is answered on</p><p>              verified ground, and the cross-runtime channel question (D2) has a</p><p>              realised, sanctioned answer that OSSD-01 underweighted.</p><p>```</p><p class="md-heading md-h1">OSSD-RA-D2 — Cross-Runtime Integration Analysis (Chorais ↔ Lattice)</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>Does Chorais↔Lattice cross-runtime integration (Go Knowledge Runtime ↔ Python Content Runtime) justify a different outcome than the OSSD-01 analysis produced under Go-consumer assumptions — and what channels exist, or should exist, between the two runtimes?</p><p class="md-heading md-h2">2. The dual-runtime structure is ratified doctrine, not speculation</p><p>AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01 (ratified 2026-12-11, in force) fixes the programme structure of record:</p><p>```text</p><p>ECOS-F   Knowledge Runtime        Lattice (Go)</p><p>ECOS-G   Content Providers        Chorais (Python)</p><p>ECOS-H   Data &amp; Flow              Chorais (Python)</p><p>ECOS-I   Cross-System Trust       Chorais + completed ECOS-F trust outputs</p><p>ECOS-J   Plugin Formalisation     Chorais + Canonical Documentation</p><p>```</p><p>Doctrine of record: *&quot;ECOS-F completes the trust model. ECOS-I consumes and extends the trust model.&quot;*</p><p>Consequence: the Go↔Python boundary is a <strong>ratified, scheduled architectural fact</strong> with three successor tranches (ECOS-G/H/I) depending on it. The OSSD-01 evaluation lens (in-process Go consumers) is therefore structurally incomplete for exactly the consumer class the programme has ratified as primary.</p><p class="md-heading md-h2">3. Verified current coupling state</p><p>```text</p><p>Lattice → Chorais:   zero. No Go code references Chorais.</p><p>Chorais → Lattice:   zero code coupling. Repository-wide search of the Chorais</p><p>                     Python estate finds no Lattice consumption (only incidental</p><p>                     token matches in governance scripts and test names).</p><p>FFI surface:         zero. No <code>import &quot;C&quot;</code>, no <code>//export</code>, anywhere in Lattice.</p><p>Network surface:     zero. No listeners (verified in OSSD-01, unchanged).</p><p>```</p><p>The two runtimes are fully decoupled today. Every integration statement in this document is therefore about *channels that exist unexercised* and *channels that are designed* — none about live coupling.</p><p class="md-heading md-h2">4. Cross-runtime channel matrix</p><table class="md-table"><thead><tr><th>#</th><th>Channel</th><th>Status</th><th>Mechanism</th><th>Trust posture</th><th>Determinism/replay</th></tr></thead><tbody><tr><td>C-1</td><td><strong>Exchange plane (file-mediated)</strong></td><td><strong>REALISED</strong></td><td><code>registry export</code> / <code>registry import</code>; SDK <code>ExchangeExport</code> / <code>ExchangeImport</code>; YAML manifests + records (<code>internal/exchange</code>); manifest-verified</td><td>TR-2 local flows (D5); no network</td><td>SF — manifest-verified, byte-faithful; replay doctrine already certified</td></tr><tr><td>C-2</td><td>CLI subprocess</td><td>REALISED (unexercised by Chorais)</td><td>Chorais executes <code>lattice</code> commands, parses output</td><td>TR-1 local</td><td>Output parsing is contract-by-convention — fragile long-term (RM-A DM-17 was scored U for exactly this reason)</td></tr><tr><td>C-3</td><td>FFI / cgo binding</td><td><strong>REJECTED</strong></td><td>Would require new cgo export surface</td><td>n/a</td><td>Would couple runtime lifecycles, add platform-specific builds, and dissolve the ratified independent-runtime structure</td></tr><tr><td>C-4</td><td>Layer-2 service contract</td><td>FUTURE — realisation post-WS-S (AG-4)</td><td>Contract + transport + trust hooks behind a boundary</td><td>TR-3 networked</td><td>Requires wire-stable serialisation + cross-language replay identity (see §6)</td></tr></tbody></table><p class="md-heading md-h2">5. Determinations</p><p>```text</p><p>OSSD-RA-D2-A  C-1 (exchange plane) is the sanctioned cross-runtime channel of</p><p>              record today. It is realised, Python-consumable (YAML),</p><p>              manifest-verified, deterministic, replayable, offline-capable and</p><p>              air-gappable. RM-E is thereby elevated: it is not merely a</p><p>              &quot;deployment posture&quot; (OSSD-D11) — it is the current canonical</p><p>              Chorais↔Lattice channel.</p><p>OSSD-RA-D2-B  C-2 (CLI subprocess) is viable and realised but is a convention,</p><p>              not a contract. It is acceptable for development and diagnostics;</p><p>              it is not accepted as the long-term integration mechanism.</p><p>OSSD-RA-D2-C  C-3 (FFI/cgo) is rejected permanently for cross-runtime</p><p>              integration. It contradicts the ratified independent-runtime</p><p>              structure (ECOS-F completes; ECOS-G/H/I consume) and would import</p><p>              Go build complexity into the Python estate.</p><p>OSSD-RA-D2-D  C-4 (Layer-2 service contracts) is the future cross-runtime</p><p>              channel, and its realisation remains AG-4-gated. What changes</p><p>              under reanalysis is the design priority: because the first real</p><p>              C-4 consumer is cross-language, the contracts must be specified</p><p>              at the wire boundary, not at Go-API ergonomics (see §6).</p><p>```</p><p class="md-heading md-h2">6. The wire-boundary requirement (new, first-order)</p><p>OSSD-01 assessed contracts against Go in-process semantics. A cross-language boundary adds a requirement class that OSSD-01 did not carry:</p><p>```text</p><p>WBR-1  Wire-stable serialisation: contract payloads must have a canonical,</p><p>       versioned serial form (the exchange plane&#39;s YAML-manifest discipline is</p><p>       the in-programme precedent).</p><p>WBR-2  Cross-language replay identity: Equivalent Inputs → Equivalent Outputs</p><p>       must hold at the wire boundary — a Python consumer replaying a captured</p><p>       exchange must be able to verify equivalence against the manifest, exactly</p><p>       as Go consumers do today.</p><p>WBR-3  Failure transparency: FOUND / NOT_FOUND / AMBIGUOUS / INVALID outcomes</p><p>       (RR-1 doctrine) must survive serialisation as explicit states, never as</p><p>       error-shaped silence.</p><p>```</p><p>Note the doctrinal fit: these requirements <strong>strengthen</strong> rather than strain existing doctrine. SP-4 (revision-disclosed dissemination), SP-5 (fail closed) and the replay model (R1/R2) already demand exactly this discipline in-process; WBR-1..3 extend the same discipline across the language boundary.</p><p class="md-heading md-h2">7. Answer to the Authority&#39;s framing question</p><p>```text</p><p>Q (framing):  &quot;Go Runtime ↔ Python Runtime differs materially from</p><p>               Go Runtime ↔ Go Consumer.&quot;</p><p>Answer:       Confirmed and materialised. The difference does not change which</p><p>              surfaces are P3 or P5, and does not change the AG-4 gate. It</p><p>              changes three things:</p><ol class="md-list"><li>the current sanctioned channel is the exchange plane (C-1),</li></ol><p>                 not SDK embedding — correcting OSSD-D3-B;</p><ol class="md-list"><li>future P5 contracts (S-1/S-2 first) must be designed to the</li></ol><p>                 wire boundary (WBR-1..3);</p><ol class="md-list"><li>cross-runtime integration becomes a named primary concern of</li></ol><p>                 the recommended posture — realised as RM-F (OSSD-RA-D3).</p><p>```</p><p class="md-heading md-h2">8. Traceability</p><p>```text</p><p>Finding:      Chorais cannot embed the Go SDK; the exchange plane is the only</p><p>              realised, contract-grade cross-runtime channel; FFI is absent and</p><p>              rejected; future contracts need wire-boundary requirements.</p><p>Evidence:     Zero cgo repo-wide; zero Chorais→Lattice coupling; internal/</p><p>              exchange YAML manifest discipline; RATIFICATION-01 tranche map;</p><p>              OSSD-D5 TR-2 exchange classification.</p><p>Determination: Cross-runtime integration justifies a different *design* outcome</p><p>              (wire-boundary contracts, RM-F layering) but not a different</p><p>              *boundary* outcome (P3/P5 membership and AG-4 unchanged).</p><p>Implication:  CRI-6 answered YES with limits; Chorais is a primary first-party</p><p>              consumer whose integration path is exchange plane now, designed</p><p>              contracts later, networked services post-WS-S.</p><p>```</p><p class="md-heading md-h1">OSSD-RA-D3 — RM-F Dual-Layer Runtime Exposure Assessment</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. RM-F as commissioned (addendum)</p><p>```text</p><p>RM-F  Dual-Layer Runtime Exposure</p><p>  Layer 1 — Local Runtime Surfaces</p><p>    Consumers:  CLI, SDK, automation, local development, embedded runtime</p><p>                consumers</p><p>    Character:  trust-light, developer-oriented, local process, no federated</p><p>                assumptions</p><p>    Examples:   lattice registry resolve · sdk.Resolve() · sdk.Formulate() ·</p><p>                sdk.Trace()</p><p>  Layer 2 — Network Service Surfaces</p><p>    Consumers:  cross-runtime consumers, Chorais, remote callers, future</p><p>                services</p><p>    Character:  trust-aware, network-addressable, identity-aware,</p><p>                authorization-aware</p><p>    Examples:   Resolve Service · Discover Service · Formulate Service ·</p><p>                Explain Service</p><p>```</p><p>Assessment question posed by the addendum: *can Layer-2 contracts exist before WS-S trust implementation, provided trust enforcement remains incomplete and is delivered during WS-S?* — analysed in OSSD-RA-D4/D5; this document assesses RM-F as a runtime model against DM-1..18.</p><p class="md-heading md-h2">2. RM-F scored on DM-1..18</p><p>Scale of record (unchanged): SF=+2 · F=+1 · N=0 · U=−1 · SU=−2. RM-F is scored against Tranche 17 conditions, with its Layer-2 leg scored at its *designed-but-not-listening* posture (see §3) — the same convention OSSD-D11 applied to RM-C/RM-D service legs (scored at future feasible posture).</p><table class="md-table"><thead><tr><th>Dimension</th><th>RM-F</th><th>Basis</th></tr></thead><tbody><tr><td>DM-1 Alignment with current realised runtime</td><td>F</td><td>Layer 1 fully realised today; Layer 2 designed-only</td></tr><tr><td>DM-2 RegistryHub architecture alignment</td><td>SF</td><td>Layer-1 realisation = SP-2 read plane + SP-3 write plane; S-1 design-ready via RR-D2</td></tr><tr><td>DM-3 Pathfinder architecture alignment</td><td>F</td><td>Layer-1 realised; any Layer-2 discovery contract remains bound by CF-PFR-2 reopening conditions FR-1..FR-4</td></tr><tr><td>DM-4 Synthesis architecture alignment</td><td>SF</td><td>Layer-1 realised incl. TI-5A advisory disclosure</td></tr><tr><td>DM-5 Synaptic architecture alignment</td><td>SF</td><td>Layer-1 realised (explain/trace/impact)</td></tr><tr><td>DM-6 Tension Primitive compatibility</td><td>SF</td><td>Tension remains derivation-surface + advisory disclosure in both layers; no standalone Layer-2 posture exists or is proposed</td></tr><tr><td>DM-7 Replayability</td><td>F</td><td>Layer 1 byte-identical batteries; Layer 2 requires WBR-2 cross-language replay identity before realisation</td></tr><tr><td>DM-8 Determinism preservation</td><td>F</td><td>Layer 1 certified; Layer-2 serialisation boundary must re-certify (as RM-D&#39;s phased legs)</td></tr><tr><td>DM-9 Operator usability</td><td>SF</td><td>Layer 1 is the realised operator surface</td></tr><tr><td>DM-10 SDK usability</td><td>SF</td><td>Layer 1 includes the Go SDK leg</td></tr><tr><td>DM-11 Service usability</td><td>F</td><td>Layer 2 designed; not listening; nothing consumable over network pre-WS-S</td></tr><tr><td>DM-12 Trust dependency</td><td>F</td><td>Layer 1 zero trust dependencies; Layer 2 carries the TR-3 set, gated</td></tr><tr><td>DM-13 WS-S dependency</td><td>F</td><td>Layer-2 *realisation* gated on WS-S; Layer-2 *design* is WS-S-independent (this is the RM-F delta)</td></tr><tr><td>DM-14 Complexity</td><td>U</td><td>Adds a versioned design-artefact layer (contracts, hook interfaces, fail-closed defaults) ahead of its realisation</td></tr><tr><td>DM-15 Maintainability</td><td>F</td><td>Design layer is versioned and small; avoids post-hoc retrofit churn</td></tr><tr><td>DM-16 Deployment flexibility</td><td>SF</td><td>Layer 1 embeds/serves everywhere Go embeds; C-1 exchange extends reach to any language with file access</td></tr><tr><td>DM-17 Future Chorais integration</td><td>SF</td><td>Now scored on the corrected basis: exchange plane (realised) + wire-boundary-designed Layer-2 contracts (WBR-1..3) — not on the unsound embedding assumption</td></tr><tr><td>DM-18 Programme risk</td><td>F</td><td>Retrofit risk (Risk B) materially reduced; residual risk = premature contract freeze, mitigated by versioned design status (D6)</td></tr></tbody></table><p><strong>Total: 8 SF + 9 F + 0 N + 1 U = 16 + 9 − 1 = +24.</strong></p><p class="md-heading md-h2">3. What RM-F adds to RM-D — and what it does not</p><p>RM-F scores +24, identical to the corrected RM-D total (OSSD-RA-D1 §5). This is not a coincidence to be argued away — it is the finding:</p><p>```text</p><p>RM-F is not a new runtime posture competing with RM-D.</p><p>RM-F is RM-D with its implicit structure made explicit and disciplined:</p><p>  Layer 1 = RM-D&#39;s realised legs (CLI + SDK + automation), plus the exchange</p><p>            plane as the named cross-runtime channel (RM-E absorbed).</p><p>  Layer 2 = RM-D&#39;s future service legs, now carrying a design obligation</p><p>            (P5-D) instead of a silence, and a trust-seam obligation instead</p><p>            of an assumed post-hoc retrofit.</p><p>```</p><p>Determination of record:</p><p>```text</p><p>OSSD-RA-D3-A  RM-F is ADOPTED as the structuring discipline of the recommended</p><p>              posture. The recommended runtime model of record becomes:</p><p>              &quot;RM-D phased, structured as RM-F dual-layer.&quot;</p><p>OSSD-RA-D3-B  The RM-F delta over RM-D is normative, not numeric:</p><p>              (i)  Layer-2 contracts may be DESIGNED before WS-S (P5-D layer;</p><p>                   OSSD-RA-D4/D5) — closing the Risk-B retrofit window;</p><p>              (ii) Layer-2 realisation remains AG-4/WS-S-gated without</p><p>                   exception;</p><p>              (iii) the exchange plane is the named Layer-1 cross-runtime</p><p>                   channel (correcting the D3-B embedding assumption).</p><p>OSSD-RA-D3-C  No surface moves between P3 and P5 under RM-F. Layer structure is</p><p>              a within-P5 design/realisation distinction (P5-D vs P5-R), not a</p><p>              reclassification. Outcome D (revised P3/P5 boundary) is NOT</p><p>              adopted — see OSSD-RA-D6.</p><p>```</p><p class="md-heading md-h2">4. Comparison at corrected totals</p><table class="md-table"><thead><tr><th>Model</th><th>Corrected total</th><th>Role of record</th></tr></thead><tbody><tr><td>RM-B (SDK-centric)</td><td>+28</td><td>Realised leg; insufficient alone (DM-9 U-class: operators do not embed; DM-17 basis corrected in D1/D2)</td></tr><tr><td><strong>RM-D as RM-F</strong></td><td><strong>+24</strong></td><td><strong>Recommended posture — dual-layer structured, phased</strong></td></tr><tr><td>RM-A (CLI-centric)</td><td>+23</td><td>Realised leg; insufficient alone (DM-17)</td></tr><tr><td>RM-E (exchange-mediated)</td><td>+15</td><td>Absorbed into RM-F Layer 1 as the cross-runtime channel; retained as deployment posture (air-gapped)</td></tr><tr><td>RM-C (service-oriented primary)</td><td>−10</td><td>Rejected as primary — unchanged</td></tr></tbody></table><p>The numeric lead of RM-B over RM-D/RM-F is acknowledged and does not alter the recommendation: RM-B&#39;s advantage is bought by its Go-consumer assumption, which this reanalysis has verified unsound for the ratified consumer set, and by its DM-9 deficit (operator surfaces cannot be embedded). RM-F retains RM-D&#39;s realised legs *and* adds the cross-runtime design discipline.</p><p class="md-heading md-h2">5. Traceability</p><p>```text</p><p>Finding:      RM-F scores +24 on the published scale and method; identical to</p><p>              corrected RM-D; the delta is the P5-D design obligation and the</p><p>              named cross-runtime channel.</p><p>Evidence:     §2 matrix (consistent scale); OSSD-RA-D1 §5 corrected totals;</p><p>              OSSD-RA-D2 channel determinations.</p><p>Determination: RM-F adopted as the structuring discipline of the recommended</p><p>              posture; no P3/P5 reclassification; RM-C remains rejected.</p><p>Implication:  The Authority&#39;s RM-F requirement is satisfied as an adoption of</p><p>              structure rather than a replacement of posture — the least</p><p>              disruptive outcome that still answers the dual-runtime reality.</p><p>```</p><p class="md-heading md-h1">OSSD-RA-D4 — Doorway Analysis: Doors vs Locks (Q-1..Q-6 · CRI-1..CRI-6)</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Definitions of record (Doorway Principle, as commissioned)</p><p>```text</p><p>DOOR   Contract + transport definition + authentication hook + authorization</p><p>       hook + audit hook — without a completed trust implementation behind it.</p><p>LOCK   Trust enforcement realisation (identity, authentication, authorization,</p><p>       RBAC, secrets, keys, encryption, federation, governance enforcement).</p><p>DOOR-HANGING  Transport instantiation: creating the listening/accepting surface</p><p>              that makes a door passable.</p><p>DEFAULT-LOCKED  A door whose hooks fail closed — deny/reject until locks are</p><p>                installed by WS-S.</p><p>```</p><p>The Authority&#39;s question is not whether trust may be bypassed (it may not) but whether the programme may build doors now and install locks during WS-S.</p><p class="md-heading md-h2">2. The three commissioned options, evaluated</p><p class="md-heading md-h3">Option A — build neither until WS-S (the implicit OSSD-01 posture)</p><ul class="md-list"><li>Preserves SP-5 trivially; zero surface; zero AG-4 engagement.</li><li>Carries Risk B in full: with ECOS-G/H/I ratified, deferring all contract design means Chorais integration patterns emerge implementation-driven, and trust becomes retrofitted rather than designed-in.</li><li>Verdict: safe but no longer cost-free. The retrofit window is now scheduled, not hypothetical.</li></ul><p class="md-heading md-h3">Option B — build the doors now, reserve the lock interfaces, install locks during WS-S</p><ul class="md-list"><li><strong>Raw Option B (doors passable, permissive stubs) is rejected</strong>: a permissive or pass-through trust stub is an open door — it creates the exact Risk-A exposure (weak trust posture, governance exposure, unauthorised access) and violates SP-5 Fail Closed. A door with no lock is not a door; it is a hole. (Full stub taxonomy: OSSD-RA-D5.)</li><li><strong>Refined Option B is viable</strong>: build doors as <strong>versioned design artefacts</strong> (typed contracts, transport definitions, hook interfaces) with <strong>fail-closed reference defaults</strong> (default-locked), defer door-hanging (transport instantiation) and lock installation to WS-S. Nothing listens; nothing accepts; every seam denies by default.</li><li>Verdict: <strong>adopted in refined form</strong> — &quot;design doors now; hang doors at WS-S entry; install locks during WS-S; doors default-locked until locks exist.&quot;</li></ul><p class="md-heading md-h3">Option C — build and harden everything during WS-S</p><ul class="md-list"><li>Carries Risk B with no design lead-time; contracts would be invented under WS-S implementation pressure against already-emerging Chorais integration patterns.</li><li>Verdict: rejected as the sole posture; retained as the posture for transport realisation even under refined Option B.</li></ul><p class="md-heading md-h2">3. Q-1 .. Q-6 (Authority&#39;s investigation questions)</p><p>```text</p><p>Q-1  Can service contracts exist without network listeners?</p><p>     YES — verified programme precedent. The Resolution Contract (RR-D2) is an</p><p>     accepted contract-as-design artefact with no listener; OSSD-D6 catalogued</p><p>     S-1..S-9 as analysis without AG-4 consequence. Contracts are types and</p><p>     specifications; listeners are transport realisation. The two are</p><p>     separable, and the separation is already accepted doctrine.</p><p>Q-2  Can identity hooks exist before identity providers?</p><p>     YES — as interfaces with fail-closed defaults (a RejectAll authenticator</p><p>     reference implementation). No identity provider is consumed, none is</p><p>     simulated as present, and no identity claim is accepted. The hook defines</p><p>     WHERE identity will enter; WS-S defines WHAT enters.</p><p>Q-3  Can authorization interfaces exist before authorization logic?</p><p>     YES — an Authorizer seam with a DenyAll default. Deny-by-default is not a</p><p>     stub authorization policy; it is the absence of one, explicitly typed.</p><p>     No RBAC is realised or implied.</p><p>Q-4  Can service boundaries be formalised before trust boundaries?</p><p>     YES — with a binding condition: the formal boundary must INCLUDE the</p><p>     trust seams (hooks as part of the contract), or the seam itself becomes</p><p>     the retrofit. A boundary designed without a principal/authz/audit seam is</p><p>     not door design; it is a door drawn without a frame.</p><p>Q-5  Would defining contracts now reduce future WS-S implementation risk?</p><p>     YES, conditionally. WS-S would implement enforcement against typed seams</p><p>     instead of inventing both enforcement and seam simultaneously. The</p><p>     condition: contracts must derive from accepted artefacts (RR-D2 contract</p><p>     model, OSSD-D6 catalogue S-1/S-2 first) and carry versioned design status.</p><p>     Otherwise the counter-risk (premature contract freeze — designing doors</p><p>     to the wrong aperture) replaces the retrofit risk it removes.</p><p>Q-6  Does Chorais↔Lattice integration justify a different outcome than</p><p>     external-application service exposure?</p><p>     YES, with limits. Chorais is a first-party, ratified, scheduled consumer</p><p>     (ECOS-G/H/I) — not speculative surface. This justifies designing C-4</p><p>     contracts to the wire boundary now (WBR-1..3, D2 §6). It does NOT justify</p><p>     early listening, permissive stubs, or AG-4 relief: Chorais&#39;s current</p><p>     sanctioned channel is the exchange plane (C-1), and its future channel</p><p>     realisation waits for WS-S like any other networked surface.</p><p>```</p><p class="md-heading md-h2">4. CRI-1 .. CRI-6 (addendum reassessment questions)</p><p>```text</p><p>CRI-1  Can service contracts be defined before trust implementation?</p><p>       YES — as versioned design artefacts (P5-D), derived from accepted</p><p>       contract models. Realisation (P5-R) remains post-WS-S.</p><p>CRI-2  Can transport boundaries be defined before trust implementation?</p><p>       YES — transport DEFINITION (wire form, serialisation, failure states)</p><p>       is design; transport INSTANTIATION (listeners, accepting sockets) is</p><p>       realisation and remains gated. WBR-1..3 make the definition</p><p>       cross-language grade.</p><p>CRI-3  Can identity entry points exist before identity providers?</p><p>       YES — as typed seams with fail-closed defaults (Q-2).</p><p>CRI-4  Can authorization interfaces exist before authorization logic?</p><p>       YES — deny-by-default typed seams (Q-3).</p><p>CRI-5  Can audit interfaces exist before governance realisation?</p><p>       YES — an AuditSink seam is definable as an interface now; nothing</p><p>       emits to it in WS-G because nothing listens and nothing decides. The</p><p>       seam reserves the audit obligation; Governance Stewardship realisation</p><p>       (WS-S-routed) fills it. Note: the in-band governance plane needs no</p><p>       principal today (D8 finding stands); the seam exists for the future</p><p>       service boundary only.</p><p>CRI-6  Does Chorais↔Lattice integration justify a different outcome than</p><p>       generic future external consumers?</p><p>       YES with limits — see Q-6.</p><p>```</p><p class="md-heading md-h2">5. AG-4 compatibility of refined Option B</p><p>AG-4 gates P5 service interfaces until Trust Fabric posture exists. Refined Option B creates:</p><p>```text</p><p>  no listener          (verified: zero network surface added)</p><p>  no accepting socket  (nothing instantiated)</p><p>  no runtime trust consumption (hooks are interfaces; defaults deny)</p><p>  no write path        (P5-D artefacts are design objects)</p><p>```</p><p>AG-4 gates *realisation*. Contract *design* is already accepted programme practice (RR-D2; OSSD-D6 catalogue; this reanalysis itself). Determination:</p><p>```text</p><p>OSSD-RA-D4-A  Refined Option B (design doors now, default-locked; hang doors</p><p>              and install locks during WS-S) is VIABLE and RECOMMENDED.</p><p>OSSD-RA-D4-B  Raw Option B (permissive/pass-through stubs) is REJECTED: it</p><p>              violates SP-5 Fail Closed and manufactures Risk A.</p><p>OSSD-RA-D4-C  Option C as sole posture is REJECTED for the ratified dual-</p><p>              runtime programme; its transport-realisation half is RETAINED</p><p>              as the WS-S entry posture.</p><p>OSSD-RA-D4-D  AG-4 is preserved without amendment. WS-S ownership of trust</p><p>              realisation is preserved without amendment. The Doorway</p><p>              Principle operates entirely inside the existing authority</p><p>              structure: WS-G may design seams; only WS-S may open them.</p><p>```</p><p class="md-heading md-h2">6. Traceability</p><p>```text</p><p>Finding:      All six Q questions and all six CRI questions answer YES in their</p><p>              designed (non-realised) form; the viable architecture is refined</p><p>              Option B with fail-closed defaults.</p><p>Evidence:     RR-D2 contract-as-design precedent; OSSD-D6 catalogue; SP-5</p><p>              doctrine; D5 trust classifications; D2 channel analysis; zero</p><p>              listener verification.</p><p>Determination: Doors may be designed in WS-G; doors may be hung only at WS-S;</p><p>              locks are WS-S property. Default-locked preserves SP-5 at every</p><p>              intermediate state.</p><p>Implication:  The Authority&#39;s requested viability question is answered</p><p>              affirmatively with a concrete, doctrine-compliant architecture —</p><p>              contract design now, enforcement behind typed seams later,</p><p>              nothing listening in between.</p><p>```</p><p class="md-heading md-h1">OSSD-RA-D5 — Trust Interface Assessment: Hooks, Stub Taxonomy and SP-5</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>May future service contracts expose Authentication, Authorization, Audit and Principal interfaces as Stub / Permissive / Pass-Through / No-Op implementations during WS-G, while actual trust enforcement is reserved to WS-S?</p><p class="md-heading md-h2">2. Stub taxonomy adjudication</p><p>The four stub classes commissioned by the addendum are not equivalent. Adjudicated against SP-5 Fail Closed (binding RegistryHub guidance), OSSD-D5 (write contracts TR-3 even locally), and the governance boundary:</p><table class="md-table"><thead><tr><th>Class</th><th>Meaning</th><th>Verdict</th><th>Basis</th></tr></thead><tbody><tr><td><strong>Permissive</strong></td><td>Allow-all authorisation; accept-all authentication</td><td><strong>REJECTED</strong></td><td>An allow-all stub is an open lock. It manufactures Risk A (unauthorised access, governance exposure) at the exact seam designed to prevent it, and contradicts SP-5. A permissive seam that later &quot;becomes strict&quot; is the definition of retrofitting trust.</td></tr><tr><td><strong>Pass-Through</strong></td><td>Claims accepted unverified; identity forwarded as-is</td><td><strong>REJECTED</strong></td><td>Same exposure class as permissive, with the added defect that unverified claims would flow into audit surfaces — poisoning future evidence chains.</td></tr><tr><td><strong>No-Op</strong></td><td>Interface present; implementation does nothing</td><td><strong>QUALIFIED — admissible only as no-op-DENY</strong></td><td>A no-op authorisation that denies, a no-op authentication that rejects: this is the absence of trust policy, explicitly typed and explicitly fail-closed. A no-op that *allows* is permissive by another name and is rejected under that class.</td></tr><tr><td><strong>Stub</strong></td><td>Typed interface + minimal reference implementation</td><td><strong>QUALIFIED — admissible as fail-closed reference default</strong></td><td>Permitted as: interface + DenyAll/RejectAll reference implementation + explicit design-version status. Forbidden as: a behavioural shortcut that skips the seam or simulates trust presence.</td></tr></tbody></table><p>Governing rule of record:</p><p>```text</p><p>Every trust seam shipped before WS-S must fail closed.</p><p>A seam that cannot fail closed must not exist.</p><p>```</p><p>This rule is not new doctrine — it is SP-5 extended to a surface class that did not previously exist (future service boundaries) and is exactly the discipline the runtime already applies to unknown references, invalid identifiers and ambiguous resolution.</p><p class="md-heading md-h2">3. Trust seam inventory of record (Layer-2 entry points)</p><p>Four seams, exactly as commissioned by the addendum — no more:</p><p>```text</p><p>TS-1  Principal seam</p><p>      PrincipalContext / PrincipalResolver — WHERE a principal identity enters</p><p>      a service call. Fail-closed default: anonymous/unresolved principal is</p><p>      unusable for any gated operation.</p><p>TS-2  Authentication seam</p><p>      Authenticator — verifies credential evidence to a principal.</p><p>      Fail-closed default: RejectAllAuthenticator.</p><p>TS-3  Authorization seam</p><p>      Authorizer — principal × operation × resource → allow/deny decision.</p><p>      Fail-closed default: DenyAllAuthorizer.</p><p>TS-4  Audit seam</p><p>      AuditSink — receives decision + evidence events at the boundary.</p><p>      Fail-closed posture in WS-G: nothing emits (nothing listens, nothing</p><p>      decides). The seam reserves the audit obligation for Governance</p><p>      Stewardship realisation (WS-S-routed per RESCOPING).</p><p>```</p><p>Deliberately <strong>excluded</strong> from the WS-G seam inventory:</p><p>```text</p><p>Federation seam   — federated trust is WS-S-owned doctrine (routed to the</p><p>                    future tranche structure). Designing a federation hook now</p><p>                    would pre-empt WS-S doctrine before WS-S exists. The</p><p>                    Authenticator/Authorizer seams are the extension points a</p><p>                    future federation layer would sit behind; no separate</p><p>                    federation interface is defined in WS-G.</p><p>Identity provider — providers are WS-S realisations; the Principal seam is the</p><p>                    entry point, not the provider.</p><p>```</p><p class="md-heading md-h2">4. Interaction with accepted doctrine — verified preserved</p><p>```text</p><p>SP-5 Fail Closed            strengthened: the fail-closed rule extends to the</p><p>                            seam layer (§2 governing rule).</p><p>SP-2 Stateless Read Plane   unaffected: seams sit at future service</p><p>                            boundaries, not in the read plane.</p><p>C-3 Governance Boundary     preserved: no governance outcome is coupled to any</p><p>                            seam (nothing listens, nothing decides in WS-G).</p><p>ADR-0160 / Tension          untouched: no tension seam exists — Tension is not</p><p>                            a service surface and never becomes one (S-6</p><p>                            rejection stands; RM-F Layer-2 examples contain</p><p>                            no tension service).</p><p>Discovery Influence         untouched: no Pathfinder behaviour is defined or</p><p>                            implied by any seam; CF-PFR-2 reopening conditions</p><p>                            continue to bind any discovery contract.</p><p>C-4 LRV Protection          untouched: no LRV surface is created or modified.</p><p>```</p><p class="md-heading md-h2">5. Placement and authority boundary of P5-D artefacts</p><p>This reanalysis is analysis-only: <strong>no code is created, no package created, no interface compiled.</strong> Determination of record:</p><p>```text</p><p>OSSD-RA-D5-A  The seam set of record is TS-1..TS-4 with the §2 governing rule</p><p>              (fail-closed or absent).</p><p>OSSD-RA-D5-B  Federation and identity-provider interfaces are NOT defined in</p><p>              WS-G; they are WS-S realisations behind TS-1/TS-2.</p><p>OSSD-RA-D5-C  If the Authority accepts the P5-D design layer (OSSD-RA-D6,</p><p>              OSSD-RA-2), the realisation of TS-1..TS-4 as typed design</p><p>              artefacts requires its own commission with its own placement</p><p>              determination — placement is not decided here, and this</p><p>              reanalysis creates no package.</p><p>```</p><p class="md-heading md-h2">6. Traceability</p><p>```text</p><p>Finding:      Permissive and pass-through trust stubs are incompatible with</p><p>              SP-5 and manufacture Risk A; no-op-DENY and fail-closed stub</p><p>              defaults are admissible; four seams (Principal, Authentication,</p><p>              Authorization, Audit) constitute the complete Layer-2 trust</p><p>              entry-point set; federation is deliberately deferred.</p><p>Evidence:     SP-1..SP-6 RegistryHub guidance; OSSD-D5 TR-3 write contracts;</p><p>              OSSD-D8 governance interaction; ADR-0160; CF-PFR-2 conditions;</p><p>              zero-listener verification.</p><p>Determination: Trust entry points CAN be established before trust</p><p>              implementation — as fail-closed typed seams only. Trust entry</p><p>              points CANNOT be established as permissive/pass-through surfaces</p><p>              under any authorised outcome.</p><p>Implication:  The Authority&#39;s Outcome C is admissible in exactly one form:</p><p>              fail-closed seams. This is the concrete trust-interface answer</p><p>              behind the Doorway determination of OSSD-RA-D4.</p><p>```</p><p class="md-heading md-h1">OSSD-RA-D6 — Retrofit Risk, Required Determinations and Outcome of Record</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Competing risks, evidenced</p><p class="md-heading md-h3">Risk A — create service surfaces prematurely → weak trust posture</p><p>Evidence basis: OSSD-D5 (every networked surface is TR-3), OSSD-D8 (P5 creates all six trust dependencies), SP-5.</p><p>Mitigation under the recommended architecture (refined Option B): near-total. No transport is instantiated, nothing listens, every seam fails closed (D5 governing rule). Risk A survives only as <strong>contract-freeze risk</strong> — doors designed now may be designed to the wrong aperture. Mitigation for that residual: P5-D artefacts carry explicit versioned design status, derive from accepted models (RR-D2, OSSD-D6 catalogue), and are amendable until door-hanging. Design freeze is deferred until realisation authorisation.</p><p class="md-heading md-h3">Risk B — defer service definitions entirely → retrofit; integration becomes implementation-driven</p><p>Evidence basis — Risk B is no longer hypothetical; three concrete instances are on record:</p><p>```text</p><p>RBE-1  OSSD-D3-B itself: the &quot;Chorais via SDK embedding&quot; assumption was an</p><p>       integration pattern assumed from Go-consumer habits and did not survive</p><p>       contact with the cross-language reality (D1 §4). This is a retrofit</p><p>       event — discovered before it became load-bearing only because the</p><p>       Authority requested this reanalysis.</p><p>RBE-2  Ratified schedule pressure: ECOS-G (Content Providers), ECOS-H (Data &amp;</p><p>       Flow) and ECOS-I (Cross-System Trust Expansion) are ratified successors</p><p>       with Chorais↔Lattice consumption as their operating premise. Deferring</p><p>       all contract design means those tranches inherit whatever seams the</p><p>       WS-S implementation happens to produce, under implementation pressure.</p><p>RBE-3  Design anchors already exist and would otherwise be reconstructed</p><p>       post-hoc: the accepted Resolution Contract (RR-D2), the S-1..S-9</p><p>       catalogue, the TR matrix and the exchange-plane serialisation</p><p>       discipline.</p><p>```</p><p class="md-heading md-h3">Balance of record</p><p>Risk A is mitigated to a versioned, amendable residual; Risk B is evidenced, scheduled and currently unmitigated except by this reanalysis. <strong>Refined Option B is the risk-minimising posture.</strong> Raw Option B (permissive stubs) converts the solution into Risk A and is rejected (D5).</p><p class="md-heading md-h2">2. Required determinations — OSSD-RA-1 .. OSSD-RA-5</p><p>```text</p><p>OSSD-RA-1  Should service contracts remain entirely deferred?</p><p>           NO — design deferral is unnecessary and now evidenced as costly</p><p>           (Risk B). Realisation deferral STANDS without exception: P5-R</p><p>           (transport instantiation, listeners, enforcement) remains</p><p>           AG-4/WS-S-gated.</p><p>OSSD-RA-2  Should service contracts be defined now and implemented later?</p><p>           YES — the P5-D design layer is recommended: versioned contract</p><p>           designs (S-1 Resolve and S-2 Query/Enumerate first, per OSSD-D6</p><p>           sequencing), transport definitions (WBR-1..3), and the TS-1..TS-4</p><p>           fail-closed trust seams, all as design artefacts with no runtime</p><p>           exposure. Requires its own commission; nothing is created by this</p><p>           reanalysis.</p><p>OSSD-RA-3  Should service contracts and transport boundaries be realised now</p><p>           with permissive trust placeholders?</p><p>           NO as posed — permissive placeholders are rejected (D5 §2). The</p><p>           admissible variant is: transport boundaries DEFINED now (WBR-1..3),</p><p>           with fail-closed (no-op-DENY) seams, and no instantiation. Realised</p><p>           surfaces with permissive trust do not exist under any authorised</p><p>           outcome.</p><p>OSSD-RA-4  Would the proposed approach reduce future retrofit risk?</p><p>           YES — conditionally. It converts Risk B (retrofit) into the</p><p>           bounded, amendable contract-freeze residual (§1), provided P5-D</p><p>           artefacts derive from accepted contract models and carry versioned</p><p>           design status. Unconditional claims are not made: a badly designed</p><p>           door is its own retrofit.</p><p>OSSD-RA-5  Does the approach preserve AG-4, WS-S ownership, governance</p><p>           routing and Trust Fabric ownership?</p><p>           YES — verified point by point:</p><p>           · AG-4 gates realisation; P5-D is design (Q-1 precedent: RR-D2);</p><p>             no listener, no socket, no accepting surface is created.</p><p>           · WS-S ownership: WS-S designs nothing here and loses nothing —</p><p>             it implements enforcement behind seams it did not have to</p><p>             invent, which accelerates rather than pre-empts it.</p><p>           · Governance routing: Governance Stewardship remains WS-S-routed</p><p>             (RESCOPING); the audit seam (TS-4) reserves the obligation</p><p>             without exercising it.</p><p>           · Trust Fabric ownership: federation and identity providers are</p><p>             explicitly NOT defined in WS-G (D5 §3 exclusions).</p><p>```</p><p class="md-heading md-h2">3. Outcome of record</p><p>Against the Authority&#39;s authorised outcome space:</p><p>```text</p><p>Outcome A  OSSD conclusions remain unchanged ......... PARTIALLY ADOPTED</p><p>           Trust dependency, NR posture, P3/P5 membership, AG-4, and the</p><p>           rejection of service-primary postures all stand (D1 §6).</p><p>Outcome B  Service contracts may be introduced before WS-S; listeners</p><p>           remain gated ..................................... ADOPTED (DESIGN)</p><p>           Contracts may be DESIGNED before WS-S (P5-D); listeners remain</p><p>           gated without exception.</p><p>Outcome C  Trust entry points may be established before trust</p><p>           implementation ................................... ADOPTED (RESTRICTED)</p><p>           In exactly one form: fail-closed typed seams TS-1..TS-4 as design</p><p>           artefacts. Permissive/pass-through forms are rejected.</p><p>Outcome D  Cross-runtime integration justifies a revised P3/P5 boundary</p><p>           ................................................... NOT ADOPTED</p><p>           No surface moves class. What changes is that P5 acquires a</p><p>           design sub-layer (P5-D) ahead of its realisation sub-layer</p><p>           (P5-R), and Chorais↔Lattice becomes a named primary concern of</p><p>           the recommended posture (RM-F structuring, D3).</p><p>```</p><p><strong>Composite determination: the viable architecture the Authority asked about EXISTS, and is of record:</strong></p><p>```text</p><p>WS-G   designs   contracts (wire-boundary grade, WBR-1..3)</p><p>                 transport definitions</p><p>                 trust entry points (TS-1..TS-4, fail-closed)</p><p>                 versioned design status, no runtime exposure</p><p>WS-S   implements  identity, authentication, authorization, RBAC, secrets,</p><p>                   keys, encryption, federation, governance enforcement —</p><p>                   behind the seams WS-G typed</p><p>Between:          nothing listens. Every door is default-locked.</p><p>```</p><p class="md-heading md-h2">4. Recommended next activity (not self-executed)</p><p>If the Authority accepts the P5-D layer, the natural next commission is a contract-design investigation, suggested shape:</p><p>```text</p><p>AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01</p><p>  Scope:    S-1 Resolve + S-2 Query/Enumerate wire-grade contract designs</p><p>            (P5-D), transport definitions per WBR-1..3, TS-1..TS-4 seam</p><p>            specifications with fail-closed reference defaults.</p><p>  Excluded: transport instantiation, listeners, enforcement, federation,</p><p>            identity providers, governance realisation — all WS-S-gated.</p><p>  Binding:  ADR-0160 (no tension contract), CF-PFR-2 FR-1..FR-4 (discovery</p><p>            contracts), RR-1..RR-8 resolve doctrine, SP-1..SP-6, AG-4,</p><p>            C-1..C-4 boundaries.</p><p>```</p><p>No execution authority is assumed by this reanalysis. The executor awaits the disposition.</p><p class="md-heading md-h2">5. Impact statement on OSSD-01 of record</p><p>```text</p><p>UNCHANGED : D4 (P3/P5 membership), D5 (trust dependencies), D6 (catalogue</p><p>            sequencing), D7 (NR-1), D8 (governance interaction), D9</p><p>            (readiness), D10 (phased strategy structure).</p><p>REFINED   : D10&#39;s RM-D recommendation — now &quot;RM-D phased, structured as RM-F</p><p>            dual-layer&quot; with the exchange plane as named cross-runtime channel</p><p>            and a P5-D design layer ahead of P5-R.</p><p>CORRECTED : D3-B (Chorais served by SDK embedding — unsound; exchange plane is</p><p>            the channel of record); D11 DM-17 scoring basis for RM-B/RM-A.</p><p>DISCLOSED : D11 §2 arithmetic defect (D1 §5) — totals do not reproduce from</p><p>            published cells; ranking implications stated; correction reserved</p><p>            to the Authority at disposition.</p><p>```</p><p class="md-heading md-h2">6. Traceability</p><p>```text</p><p>Finding:      Risk B is evidenced (RBE-1..3) and scheduled; Risk A is mitigable</p><p>              to a versioned residual; the viable architecture is refined</p><p>              Option B with a P5-D layer; Outcomes B and C are admissible in</p><p>              restricted form; Outcome D is not adopted.</p><p>Evidence:     OSSD-RA-D1..D5; RATIFICATION-01; RR-D2; OSSD-D5/D6/D8/D11; zero-</p><p>              listener verification.</p><p>Determination: OSSD-RA-1 NO-with-realisation-deferral · OSSD-RA-2 YES ·</p><p>              OSSD-RA-3 NO-as-posed/fail-closed-variant-admissible ·</p><p>              OSSD-RA-4 YES-conditional · OSSD-RA-5 YES-verified.</p><p>Implication:  ECOS-G/H/I inherit typed, versioned, fail-closed seams and</p><p>              wire-grade contract designs instead of post-hoc integration</p><p>              patterns — the retrofit window is closed by design rather than</p><p>              by luck, and every authority boundary of record remains intact.</p><p>```</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # WSG-OSSDRA01 - OSSD-01 Reanalysis: Cross-Runtime Integration, Trust Entry Points and Service Boundary Reconsideration - All Deliverables (Aggregate)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 (Reanalysis, with binding Addendum: Dual-Layer Runtime Exposure, Cross-Runtime Integration and Deferred Trust Hardening)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Byte-faithful concatenation of OSSD-RA-D1..OSSD-RA-D6. Verification hash recorded in session-log, not here.</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> ---</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> # OSSD-RA-D1 — Reanalysis Scope, Method and Findings Review</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis (Authority Position: OSSD-01 Reanalysis Request, Cross-Runtime Integration, Trust Entry Points and Service Boundary Reconsideration, with binding Addendum: Dual-Layer Runtime Exposure, Cross-Runtime Integration and Deferred Trust Hardening) · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> ## 1. Scope of record</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> </span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> The Authority requested a supplemental reanalysis of OSSD-01 answering:</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> ```text</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> Is there a viable architecture in which ECOS-F establishes stable service</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> contracts, transport boundaries and trust entry points now, while WS-S later</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> provides the concrete trust implementation operating behind those boundaries?</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> ```</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> with Chorais↔Lattice cross-runtime integration treated as a **primary architectural concern**, not grouped with generic future external consumers.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> Binding reanalysis inputs:</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ```text</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> CRI-1 .. CRI-6      Cross-runtime interface assessment questions</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> Q-1 .. Q-6          Additional investigation questions</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> RM-F                Dual-Layer Runtime Exposure model (new)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> Doorway Principle   Doors (contracts/transport/hooks) vs Locks (enforcement)</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> Risk A / Risk B     Premature-exposure risk vs retrofit risk</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> OSSD-RA-1 .. RA-5   Required determinations</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> Outcome A .. D      Authorised outcome space</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> ```</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> Explicit non-request honoured: no trust bypass, no governance bypass, no authentication/authorisation bypass, no AG-4 removal. WS-S trust ownership is not in dispute.</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ## 2. What the Authority does not dispute (and this reanalysis does not reopen)</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ```text</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> OSSD-D4  P3/P5 classifications</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> OSSD-D5  Trust dependency analysis (no networked surface better than TR-3)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> OSSD-D8  Governance/trust interaction</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> OSSD-D10 Realisation strategy phasing</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> AG-4     P5 gate until Trust Fabric posture exists</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ```</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> The Authority&#39;s question is narrower and sharper: whether `&quot;no service interfaces until WS-S&quot;` is the only viable interpretation of the trust findings, given that the programme has ratified a dual-runtime future.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> ## 3. Method</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> Read-only re-examination of OSSD-01 conclusions against:</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> 1. The **ratified dual-runtime doctrine** (AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01, 2026-12-11): ECOS-F Knowledge Runtime (Lattice) · ECOS-G Content Providers (Chorais) · ECOS-H Data &amp; Flow (Chorais) · ECOS-I Cross-System Trust Expansion (Chorais + completed ECOS-F trust outputs) · ECOS-J Plugin Formalisation. Doctrine of record: *&quot;ECOS-F completes the trust model. ECOS-I consumes and extends the trust model.&quot;*</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> 2. **Verified runtime facts** in the Lattice codebase (SDK language surface, FFI absence, exchange-plane realisation, network-listener absence).</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> 3. The Doorway Principle and the CRI/Q question batteries.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> 4. Consistent re-scoring where the addendum requires matrix work (RM-F, DM-1..18).</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> Zero runtime changes made. Zero deliverable bodies of OSSD-01 modified.</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ## 4. Material finding 1 — the in-process-consumer assumption</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> The reanalysis confirms the Authority&#39;s observation at the strongest available evidentiary strength: OSSD-01 contained an assumption that does not survive the dual-runtime context.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ```text</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> OSSD-D3-B of record:</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   &quot;Chorais integration is served by SDK embedding (RM-B), not by services</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>    — no P5 contract is required for Chorais onboarding.&quot;</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> Verified reality:</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   sdk/ is a pure Go library. The Lattice repository contains zero cgo:</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   no `import &quot;C&quot;` and no `//export` directive exists anywhere in the</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a>   codebase. No Python SDK, binding, or FFI surface exists or is authorised.</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a>   A Python runtime cannot embed a Go library.</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> ```</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> Therefore the D3 claim is architecturally unsound as stated: the Go SDK is embeddable only by **Go** consumers. Chorais — the ratified primary future consumer (ECOS-G/H/I) — can consume Lattice today only through process-external channels. The DM-17 score for RM-B (`SF — embed the runtime`) was scored from a Go-consumer perspective and is corrected in OSSD-RA-D2 for the cross-language reality.</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> This does not by itself overturn any P3/P5 boundary determination — the exchange plane already provides a sanctioned cross-runtime channel (OSSD-RA-D2) — but it converts the Authority&#39;s hypothesis (&quot;evaluated through the lens of Current Runtime Consumers&quot;) into a verified finding.</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ## 5. Material finding 2 — disclosed arithmetic defect in OSSD-D11 §2</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> During consistent-method verification for the RM-F assessment (OSSD-RA-D3), the stated decision-matrix totals in OSSD-D11 §2 were re-derived and do **not** reproduce from the published cells under the published scale (SF=+2, F=+1, N=0, U=−1, SU=−2):</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> </span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | Model | Published total | Recomputed total | Delta |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> |---|---|---|---|</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | RM-A | +27 | **+23** | −4 |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> | RM-B | +28 | +28 | ✓ |</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> | RM-C | −16 | **−10** | +6 |</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> | RM-D | +29 | **+24** | −5 |</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> | RM-E | +20 | **+15** | −5 |</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> Corrected ranking: **RM-D +24 · RM-B +28 → RM-B now numerically leads; RM-A +23 · RM-E +15 · RM-C −10.**</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> Disclosed consequences, stated plainly:</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> </span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> - RM-B (+28) exceeds RM-D (+24) on corrected arithmetic. RM-B was previously reported second by one point; it now leads by four.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> - **No qualitative determination changes.** RM-B remains insufficient alone (fails DM-9 operator usability: operators do not embed; and its DM-17 SF basis is the assumption corrected in §4). RM-C remains the only negative-scoring model and remains rejected. The recommendation remains RM-D as primary posture with RM-B and RM-A as its realised legs — the recommendation now rests on the qualitative insufficiency arguments and matrix structure rather than on the erroneous point totals.</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> - This is an executor arithmetic defect in OSSD-D11 §2, disclosed here per evidence discipline. Per precedent (fixture-validity and methodology corrections in TIT-13, CF-PFR-2, RR-01), the correction is **disclosed and Authority-directed, not self-executed**: no OSSD-01 body was modified. The Authority may direct a totals-line correction at disposition.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> ## 6. What survives reanalysis unchanged</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> ```text</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> OSSD-D4   P3/P5 membership — unchanged by this reanalysis (see D6, RA-Outcome D)</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> OSSD-D5   Trust dependency findings — confirmed; the TR-3 set ≡ AG-4 gate holds</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> OSSD-D7   NR-1 required and sufficient for Tranche 17 — confirmed</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> OSSD-D8   Governance/trust interaction — confirmed and strengthened (D5)</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> OSSD-D10  Phased RM-D strategy — confirmed in structure, refined in basis (D3)</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> AG-4      Preserved without exception (D4, D5, D6)</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> ```</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> ## 7. Deliverable set of this reanalysis</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> ```text</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> OSSD-RA-D1  Reanalysis Scope, Method and Findings Review        (this document)</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> OSSD-RA-D2  Cross-Runtime Integration Analysis (primary concern)</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> OSSD-RA-D3  RM-F Dual-Layer Runtime Exposure Assessment</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> OSSD-RA-D4  Doorway Analysis (Doors vs Locks; Q-1..Q-6; CRI-1..CRI-6)</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> OSSD-RA-D5  Trust Interface Assessment (hooks, stub taxonomy, SP-5)</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> OSSD-RA-D6  Retrofit Risk and Required Determinations (OSSD-RA-1..5)</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> ```</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> ## 8. Traceability</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> </span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> ```text</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> Finding:      The in-process-consumer assumption (OSSD-D3-B) is verified unsound;</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>               a disclosed arithmetic defect exists in OSSD-D11 §2; the ratified</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>               dual-runtime doctrine makes cross-runtime integration first-order.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> Evidence:     Zero cgo repo-wide (Lattice); sdk/ pure Go; RATIFICATION-01 tranche</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>               map; recomputed DM totals from published cells.</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> Determination: The reanalysis proceeds on corrected facts. OSSD-01&#39;s trust and</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a>               boundary findings stand; its consumer-basis findings are corrected.</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> Implication:  The Authority&#39;s requested viability question (D4) is answered on</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a>               verified ground, and the cross-runtime channel question (D2) has a</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>               realised, sanctioned answer that OSSD-01 underweighted.</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> ```</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> </span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> # OSSD-RA-D2 — Cross-Runtime Integration Analysis (Chorais ↔ Lattice)</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> </span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> ## 1. Question of record</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> </span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> Does Chorais↔Lattice cross-runtime integration (Go Knowledge Runtime ↔ Python Content Runtime) justify a different outcome than the OSSD-01 analysis produced under Go-consumer assumptions — and what channels exist, or should exist, between the two runtimes?</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> ## 2. The dual-runtime structure is ratified doctrine, not speculation</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> AUTHORITY-ECOS-PROGRAMME-RATIFICATION-01 (ratified 2026-12-11, in force) fixes the programme structure of record:</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> </span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> ```text</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> ECOS-F   Knowledge Runtime        Lattice (Go)</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> ECOS-G   Content Providers        Chorais (Python)</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> ECOS-H   Data &amp; Flow              Chorais (Python)</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> ECOS-I   Cross-System Trust       Chorais + completed ECOS-F trust outputs</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> ECOS-J   Plugin Formalisation     Chorais + Canonical Documentation</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> ```</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> </span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> Doctrine of record: *&quot;ECOS-F completes the trust model. ECOS-I consumes and extends the trust model.&quot;*</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> </span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> Consequence: the Go↔Python boundary is a **ratified, scheduled architectural fact** with three successor tranches (ECOS-G/H/I) depending on it. The OSSD-01 evaluation lens (in-process Go consumers) is therefore structurally incomplete for exactly the consumer class the programme has ratified as primary.</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> ## 3. Verified current coupling state</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> ```text</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> Lattice → Chorais:   zero. No Go code references Chorais.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> Chorais → Lattice:   zero code coupling. Repository-wide search of the Chorais</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a>                      Python estate finds no Lattice consumption (only incidental</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a>                      token matches in governance scripts and test names).</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> FFI surface:         zero. No `import &quot;C&quot;`, no `//export`, anywhere in Lattice.</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> Network surface:     zero. No listeners (verified in OSSD-01, unchanged).</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> ```</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> The two runtimes are fully decoupled today. Every integration statement in this document is therefore about *channels that exist unexercised* and *channels that are designed* — none about live coupling.</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> </span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> ## 4. Cross-runtime channel matrix</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> </span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> | # | Channel | Status | Mechanism | Trust posture | Determinism/replay |</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> |---|---|---|---|---|---|</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> | C-1 | **Exchange plane (file-mediated)** | **REALISED** | `registry export` / `registry import`; SDK `ExchangeExport` / `ExchangeImport`; YAML manifests + records (`internal/exchange`); manifest-verified | TR-2 local flows (D5); no network | SF — manifest-verified, byte-faithful; replay doctrine already certified |</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> | C-2 | CLI subprocess | REALISED (unexercised by Chorais) | Chorais executes `lattice` commands, parses output | TR-1 local | Output parsing is contract-by-convention — fragile long-term (RM-A DM-17 was scored U for exactly this reason) |</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> | C-3 | FFI / cgo binding | **REJECTED** | Would require new cgo export surface | n/a | Would couple runtime lifecycles, add platform-specific builds, and dissolve the ratified independent-runtime structure |</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> | C-4 | Layer-2 service contract | FUTURE — realisation post-WS-S (AG-4) | Contract + transport + trust hooks behind a boundary | TR-3 networked | Requires wire-stable serialisation + cross-language replay identity (see §6) |</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> </span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> ## 5. Determinations</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> </span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> ```text</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> OSSD-RA-D2-A  C-1 (exchange plane) is the sanctioned cross-runtime channel of</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a>               record today. It is realised, Python-consumable (YAML),</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>               manifest-verified, deterministic, replayable, offline-capable and</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a>               air-gappable. RM-E is thereby elevated: it is not merely a</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a>               &quot;deployment posture&quot; (OSSD-D11) — it is the current canonical</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a>               Chorais↔Lattice channel.</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> </span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> OSSD-RA-D2-B  C-2 (CLI subprocess) is viable and realised but is a convention,</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a>               not a contract. It is acceptable for development and diagnostics;</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a>               it is not accepted as the long-term integration mechanism.</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> </span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> OSSD-RA-D2-C  C-3 (FFI/cgo) is rejected permanently for cross-runtime</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a>               integration. It contradicts the ratified independent-runtime</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a>               structure (ECOS-F completes; ECOS-G/H/I consume) and would import</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a>               Go build complexity into the Python estate.</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> </span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> OSSD-RA-D2-D  C-4 (Layer-2 service contracts) is the future cross-runtime</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a>               channel, and its realisation remains AG-4-gated. What changes</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>               under reanalysis is the design priority: because the first real</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>               C-4 consumer is cross-language, the contracts must be specified</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>               at the wire boundary, not at Go-API ergonomics (see §6).</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> ```</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> </span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> ## 6. The wire-boundary requirement (new, first-order)</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> </span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> OSSD-01 assessed contracts against Go in-process semantics. A cross-language boundary adds a requirement class that OSSD-01 did not carry:</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> ```text</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> WBR-1  Wire-stable serialisation: contract payloads must have a canonical,</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a>        versioned serial form (the exchange plane&#39;s YAML-manifest discipline is</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a>        the in-programme precedent).</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> WBR-2  Cross-language replay identity: Equivalent Inputs → Equivalent Outputs</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a>        must hold at the wire boundary — a Python consumer replaying a captured</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a>        exchange must be able to verify equivalence against the manifest, exactly</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a>        as Go consumers do today.</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> WBR-3  Failure transparency: FOUND / NOT_FOUND / AMBIGUOUS / INVALID outcomes</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a>        (RR-1 doctrine) must survive serialisation as explicit states, never as</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a>        error-shaped silence.</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> ```</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> </span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> Note the doctrinal fit: these requirements **strengthen** rather than strain existing doctrine. SP-4 (revision-disclosed dissemination), SP-5 (fail closed) and the replay model (R1/R2) already demand exactly this discipline in-process; WBR-1..3 extend the same discipline across the language boundary.</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> </span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> ## 7. Answer to the Authority&#39;s framing question</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> </span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> ```text</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> Q (framing):  &quot;Go Runtime ↔ Python Runtime differs materially from</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a>                Go Runtime ↔ Go Consumer.&quot;</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> Answer:       Confirmed and materialised. The difference does not change which</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a>               surfaces are P3 or P5, and does not change the AG-4 gate. It</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a>               changes three things:</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a>               1) the current sanctioned channel is the exchange plane (C-1),</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a>                  not SDK embedding — correcting OSSD-D3-B;</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a>               2) future P5 contracts (S-1/S-2 first) must be designed to the</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a>                  wire boundary (WBR-1..3);</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a>               3) cross-runtime integration becomes a named primary concern of</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a>                  the recommended posture — realised as RM-F (OSSD-RA-D3).</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> ```</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> </span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> ## 8. Traceability</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> </span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> ```text</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> Finding:      Chorais cannot embed the Go SDK; the exchange plane is the only</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>               realised, contract-grade cross-runtime channel; FFI is absent and</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a>               rejected; future contracts need wire-boundary requirements.</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> Evidence:     Zero cgo repo-wide; zero Chorais→Lattice coupling; internal/</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a>               exchange YAML manifest discipline; RATIFICATION-01 tranche map;</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>               OSSD-D5 TR-2 exchange classification.</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> Determination: Cross-runtime integration justifies a different *design* outcome</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a>               (wire-boundary contracts, RM-F layering) but not a different</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a>               *boundary* outcome (P3/P5 membership and AG-4 unchanged).</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> Implication:  CRI-6 answered YES with limits; Chorais is a primary first-party</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a>               consumer whose integration path is exchange plane now, designed</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a>               contracts later, networked services post-WS-S.</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> ```</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> </span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> # OSSD-RA-D3 — RM-F Dual-Layer Runtime Exposure Assessment</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> </span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> </span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> ## 1. RM-F as commissioned (addendum)</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> </span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> ```text</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> RM-F  Dual-Layer Runtime Exposure</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> </span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a>   Layer 1 — Local Runtime Surfaces</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a>     Consumers:  CLI, SDK, automation, local development, embedded runtime</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a>                 consumers</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a>     Character:  trust-light, developer-oriented, local process, no federated</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a>                 assumptions</span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a>     Examples:   lattice registry resolve · sdk.Resolve() · sdk.Formulate() ·</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a>                 sdk.Trace()</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> </span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a>   Layer 2 — Network Service Surfaces</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a>     Consumers:  cross-runtime consumers, Chorais, remote callers, future</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a>                 services</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a>     Character:  trust-aware, network-addressable, identity-aware,</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a>                 authorization-aware</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a>     Examples:   Resolve Service · Discover Service · Formulate Service ·</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a>                 Explain Service</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> ```</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> </span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> Assessment question posed by the addendum: *can Layer-2 contracts exist before WS-S trust implementation, provided trust enforcement remains incomplete and is delivered during WS-S?* — analysed in OSSD-RA-D4/D5; this document assesses RM-F as a runtime model against DM-1..18.</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> </span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> ## 2. RM-F scored on DM-1..18</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> </span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> Scale of record (unchanged): SF=+2 · F=+1 · N=0 · U=−1 · SU=−2. RM-F is scored against Tranche 17 conditions, with its Layer-2 leg scored at its *designed-but-not-listening* posture (see §3) — the same convention OSSD-D11 applied to RM-C/RM-D service legs (scored at future feasible posture).</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> </span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> | Dimension | RM-F | Basis |</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> |---|---|---|</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> | DM-1 Alignment with current realised runtime | F | Layer 1 fully realised today; Layer 2 designed-only |</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> | DM-2 RegistryHub architecture alignment | SF | Layer-1 realisation = SP-2 read plane + SP-3 write plane; S-1 design-ready via RR-D2 |</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> | DM-3 Pathfinder architecture alignment | F | Layer-1 realised; any Layer-2 discovery contract remains bound by CF-PFR-2 reopening conditions FR-1..FR-4 |</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> | DM-4 Synthesis architecture alignment | SF | Layer-1 realised incl. TI-5A advisory disclosure |</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> | DM-5 Synaptic architecture alignment | SF | Layer-1 realised (explain/trace/impact) |</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> | DM-6 Tension Primitive compatibility | SF | Tension remains derivation-surface + advisory disclosure in both layers; no standalone Layer-2 posture exists or is proposed |</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> | DM-7 Replayability | F | Layer 1 byte-identical batteries; Layer 2 requires WBR-2 cross-language replay identity before realisation |</span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> | DM-8 Determinism preservation | F | Layer 1 certified; Layer-2 serialisation boundary must re-certify (as RM-D&#39;s phased legs) |</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> | DM-9 Operator usability | SF | Layer 1 is the realised operator surface |</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> | DM-10 SDK usability | SF | Layer 1 includes the Go SDK leg |</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> | DM-11 Service usability | F | Layer 2 designed; not listening; nothing consumable over network pre-WS-S |</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> | DM-12 Trust dependency | F | Layer 1 zero trust dependencies; Layer 2 carries the TR-3 set, gated |</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> | DM-13 WS-S dependency | F | Layer-2 *realisation* gated on WS-S; Layer-2 *design* is WS-S-independent (this is the RM-F delta) |</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> | DM-14 Complexity | U | Adds a versioned design-artefact layer (contracts, hook interfaces, fail-closed defaults) ahead of its realisation |</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> | DM-15 Maintainability | F | Design layer is versioned and small; avoids post-hoc retrofit churn |</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> | DM-16 Deployment flexibility | SF | Layer 1 embeds/serves everywhere Go embeds; C-1 exchange extends reach to any language with file access |</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> | DM-17 Future Chorais integration | SF | Now scored on the corrected basis: exchange plane (realised) + wire-boundary-designed Layer-2 contracts (WBR-1..3) — not on the unsound embedding assumption |</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> | DM-18 Programme risk | F | Retrofit risk (Risk B) materially reduced; residual risk = premature contract freeze, mitigated by versioned design status (D6) |</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> </span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> **Total: 8 SF + 9 F + 0 N + 1 U = 16 + 9 − 1 = +24.**</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> </span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> ## 3. What RM-F adds to RM-D — and what it does not</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> </span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> RM-F scores +24, identical to the corrected RM-D total (OSSD-RA-D1 §5). This is not a coincidence to be argued away — it is the finding:</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> </span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> ```text</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> RM-F is not a new runtime posture competing with RM-D.</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> RM-F is RM-D with its implicit structure made explicit and disciplined:</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> </span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a>   Layer 1 = RM-D&#39;s realised legs (CLI + SDK + automation), plus the exchange</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a>             plane as the named cross-runtime channel (RM-E absorbed).</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a>   Layer 2 = RM-D&#39;s future service legs, now carrying a design obligation</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a>             (P5-D) instead of a silence, and a trust-seam obligation instead</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a>             of an assumed post-hoc retrofit.</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> ```</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> </span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> Determination of record:</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> </span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> ```text</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> OSSD-RA-D3-A  RM-F is ADOPTED as the structuring discipline of the recommended</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a>               posture. The recommended runtime model of record becomes:</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a>               &quot;RM-D phased, structured as RM-F dual-layer.&quot;</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> </span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> OSSD-RA-D3-B  The RM-F delta over RM-D is normative, not numeric:</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>               (i)  Layer-2 contracts may be DESIGNED before WS-S (P5-D layer;</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>                    OSSD-RA-D4/D5) — closing the Risk-B retrofit window;</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>               (ii) Layer-2 realisation remains AG-4/WS-S-gated without</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a>                    exception;</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a>               (iii) the exchange plane is the named Layer-1 cross-runtime</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a>                    channel (correcting the D3-B embedding assumption).</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> </span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> OSSD-RA-D3-C  No surface moves between P3 and P5 under RM-F. Layer structure is</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a>               a within-P5 design/realisation distinction (P5-D vs P5-R), not a</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a>               reclassification. Outcome D (revised P3/P5 boundary) is NOT</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a>               adopted — see OSSD-RA-D6.</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> ```</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> </span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> ## 4. Comparison at corrected totals</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> </span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> | Model | Corrected total | Role of record |</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> |---|---|---|</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a> | RM-B (SDK-centric) | +28 | Realised leg; insufficient alone (DM-9 U-class: operators do not embed; DM-17 basis corrected in D1/D2) |</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a> | **RM-D as RM-F** | **+24** | **Recommended posture — dual-layer structured, phased** |</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> | RM-A (CLI-centric) | +23 | Realised leg; insufficient alone (DM-17) |</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a> | RM-E (exchange-mediated) | +15 | Absorbed into RM-F Layer 1 as the cross-runtime channel; retained as deployment posture (air-gapped) |</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> | RM-C (service-oriented primary) | −10 | Rejected as primary — unchanged |</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a> </span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> The numeric lead of RM-B over RM-D/RM-F is acknowledged and does not alter the recommendation: RM-B&#39;s advantage is bought by its Go-consumer assumption, which this reanalysis has verified unsound for the ratified consumer set, and by its DM-9 deficit (operator surfaces cannot be embedded). RM-F retains RM-D&#39;s realised legs *and* adds the cross-runtime design discipline.</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a> </span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a> ## 5. Traceability</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a> </span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> ```text</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> Finding:      RM-F scores +24 on the published scale and method; identical to</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a>               corrected RM-D; the delta is the P5-D design obligation and the</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a>               named cross-runtime channel.</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> Evidence:     §2 matrix (consistent scale); OSSD-RA-D1 §5 corrected totals;</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a>               OSSD-RA-D2 channel determinations.</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> Determination: RM-F adopted as the structuring discipline of the recommended</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a>               posture; no P3/P5 reclassification; RM-C remains rejected.</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> Implication:  The Authority&#39;s RM-F requirement is satisfied as an adoption of</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a>               structure rather than a replacement of posture — the least</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a>               disruptive outcome that still answers the dual-runtime reality.</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> ```</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> </span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> # OSSD-RA-D4 — Doorway Analysis: Doors vs Locks (Q-1..Q-6 · CRI-1..CRI-6)</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> </span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> </span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> ## 1. Definitions of record (Doorway Principle, as commissioned)</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> </span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> ```text</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> DOOR   Contract + transport definition + authentication hook + authorization</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a>        hook + audit hook — without a completed trust implementation behind it.</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> </span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> LOCK   Trust enforcement realisation (identity, authentication, authorization,</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a>        RBAC, secrets, keys, encryption, federation, governance enforcement).</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> </span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> DOOR-HANGING  Transport instantiation: creating the listening/accepting surface</span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a>               that makes a door passable.</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> </span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> DEFAULT-LOCKED  A door whose hooks fail closed — deny/reject until locks are</span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a>                 installed by WS-S.</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> ```</span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> </span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> The Authority&#39;s question is not whether trust may be bypassed (it may not) but whether the programme may build doors now and install locks during WS-S.</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> </span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> ## 2. The three commissioned options, evaluated</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> </span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> ### Option A — build neither until WS-S (the implicit OSSD-01 posture)</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a> </span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> - Preserves SP-5 trivially; zero surface; zero AG-4 engagement.</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a> - Carries Risk B in full: with ECOS-G/H/I ratified, deferring all contract design means Chorais integration patterns emerge implementation-driven, and trust becomes retrofitted rather than designed-in.</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a> - Verdict: safe but no longer cost-free. The retrofit window is now scheduled, not hypothetical.</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a> </span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> ### Option B — build the doors now, reserve the lock interfaces, install locks during WS-S</span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> </span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> - **Raw Option B (doors passable, permissive stubs) is rejected**: a permissive or pass-through trust stub is an open door — it creates the exact Risk-A exposure (weak trust posture, governance exposure, unauthorised access) and violates SP-5 Fail Closed. A door with no lock is not a door; it is a hole. (Full stub taxonomy: OSSD-RA-D5.)</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> - **Refined Option B is viable**: build doors as **versioned design artefacts** (typed contracts, transport definitions, hook interfaces) with **fail-closed reference defaults** (default-locked), defer door-hanging (transport instantiation) and lock installation to WS-S. Nothing listens; nothing accepts; every seam denies by default.</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> - Verdict: **adopted in refined form** — &quot;design doors now; hang doors at WS-S entry; install locks during WS-S; doors default-locked until locks exist.&quot;</span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> </span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> ### Option C — build and harden everything during WS-S</span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> </span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> - Carries Risk B with no design lead-time; contracts would be invented under WS-S implementation pressure against already-emerging Chorais integration patterns.</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> - Verdict: rejected as the sole posture; retained as the posture for transport realisation even under refined Option B.</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> </span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> ## 3. Q-1 .. Q-6 (Authority&#39;s investigation questions)</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> </span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> ```text</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> Q-1  Can service contracts exist without network listeners?</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a>      YES — verified programme precedent. The Resolution Contract (RR-D2) is an</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a>      accepted contract-as-design artefact with no listener; OSSD-D6 catalogued</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a>      S-1..S-9 as analysis without AG-4 consequence. Contracts are types and</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a>      specifications; listeners are transport realisation. The two are</span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a>      separable, and the separation is already accepted doctrine.</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> </span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> Q-2  Can identity hooks exist before identity providers?</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a>      YES — as interfaces with fail-closed defaults (a RejectAll authenticator</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a>      reference implementation). No identity provider is consumed, none is</span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a>      simulated as present, and no identity claim is accepted. The hook defines</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a>      WHERE identity will enter; WS-S defines WHAT enters.</span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> </span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a> Q-3  Can authorization interfaces exist before authorization logic?</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a>      YES — an Authorizer seam with a DenyAll default. Deny-by-default is not a</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a>      stub authorization policy; it is the absence of one, explicitly typed.</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a>      No RBAC is realised or implied.</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a> </span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> Q-4  Can service boundaries be formalised before trust boundaries?</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>      YES — with a binding condition: the formal boundary must INCLUDE the</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>      trust seams (hooks as part of the contract), or the seam itself becomes</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a>      the retrofit. A boundary designed without a principal/authz/audit seam is</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a>      not door design; it is a door drawn without a frame.</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a> </span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> Q-5  Would defining contracts now reduce future WS-S implementation risk?</span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a>      YES, conditionally. WS-S would implement enforcement against typed seams</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a>      instead of inventing both enforcement and seam simultaneously. The</span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a>      condition: contracts must derive from accepted artefacts (RR-D2 contract</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a>      model, OSSD-D6 catalogue S-1/S-2 first) and carry versioned design status.</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a>      Otherwise the counter-risk (premature contract freeze — designing doors</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a>      to the wrong aperture) replaces the retrofit risk it removes.</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> </span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> Q-6  Does Chorais↔Lattice integration justify a different outcome than</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a>      external-application service exposure?</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a>      YES, with limits. Chorais is a first-party, ratified, scheduled consumer</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a>      (ECOS-G/H/I) — not speculative surface. This justifies designing C-4</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a>      contracts to the wire boundary now (WBR-1..3, D2 §6). It does NOT justify</span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a>      early listening, permissive stubs, or AG-4 relief: Chorais&#39;s current</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a>      sanctioned channel is the exchange plane (C-1), and its future channel</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a>      realisation waits for WS-S like any other networked surface.</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> ```</span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> </span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> ## 4. CRI-1 .. CRI-6 (addendum reassessment questions)</span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> </span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> ```text</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> CRI-1  Can service contracts be defined before trust implementation?</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a>        YES — as versioned design artefacts (P5-D), derived from accepted</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a>        contract models. Realisation (P5-R) remains post-WS-S.</span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> </span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> CRI-2  Can transport boundaries be defined before trust implementation?</span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a>        YES — transport DEFINITION (wire form, serialisation, failure states)</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a>        is design; transport INSTANTIATION (listeners, accepting sockets) is</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a>        realisation and remains gated. WBR-1..3 make the definition</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a>        cross-language grade.</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> </span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> CRI-3  Can identity entry points exist before identity providers?</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a>        YES — as typed seams with fail-closed defaults (Q-2).</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> </span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> CRI-4  Can authorization interfaces exist before authorization logic?</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a>        YES — deny-by-default typed seams (Q-3).</span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> </span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> CRI-5  Can audit interfaces exist before governance realisation?</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a>        YES — an AuditSink seam is definable as an interface now; nothing</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a>        emits to it in WS-G because nothing listens and nothing decides. The</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a>        seam reserves the audit obligation; Governance Stewardship realisation</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a>        (WS-S-routed) fills it. Note: the in-band governance plane needs no</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a>        principal today (D8 finding stands); the seam exists for the future</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a>        service boundary only.</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> </span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> CRI-6  Does Chorais↔Lattice integration justify a different outcome than</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a>        generic future external consumers?</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a>        YES with limits — see Q-6.</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> ```</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> </span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> ## 5. AG-4 compatibility of refined Option B</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> </span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> AG-4 gates P5 service interfaces until Trust Fabric posture exists. Refined Option B creates:</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> </span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> ```text</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a>   no listener          (verified: zero network surface added)</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a>   no accepting socket  (nothing instantiated)</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a>   no runtime trust consumption (hooks are interfaces; defaults deny)</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a>   no write path        (P5-D artefacts are design objects)</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> ```</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> </span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> AG-4 gates *realisation*. Contract *design* is already accepted programme practice (RR-D2; OSSD-D6 catalogue; this reanalysis itself). Determination:</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> </span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> ```text</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> OSSD-RA-D4-A  Refined Option B (design doors now, default-locked; hang doors</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a>               and install locks during WS-S) is VIABLE and RECOMMENDED.</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> </span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> OSSD-RA-D4-B  Raw Option B (permissive/pass-through stubs) is REJECTED: it</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a>               violates SP-5 Fail Closed and manufactures Risk A.</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> </span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> OSSD-RA-D4-C  Option C as sole posture is REJECTED for the ratified dual-</span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a>               runtime programme; its transport-realisation half is RETAINED</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a>               as the WS-S entry posture.</span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> </span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> OSSD-RA-D4-D  AG-4 is preserved without amendment. WS-S ownership of trust</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a>               realisation is preserved without amendment. The Doorway</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a>               Principle operates entirely inside the existing authority</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a>               structure: WS-G may design seams; only WS-S may open them.</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> ```</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> </span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> ## 6. Traceability</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> </span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> ```text</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> Finding:      All six Q questions and all six CRI questions answer YES in their</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a>               designed (non-realised) form; the viable architecture is refined</span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a>               Option B with fail-closed defaults.</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> Evidence:     RR-D2 contract-as-design precedent; OSSD-D6 catalogue; SP-5</span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a>               doctrine; D5 trust classifications; D2 channel analysis; zero</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a>               listener verification.</span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> Determination: Doors may be designed in WS-G; doors may be hung only at WS-S;</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a>               locks are WS-S property. Default-locked preserves SP-5 at every</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a>               intermediate state.</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> Implication:  The Authority&#39;s requested viability question is answered</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a>               affirmatively with a concrete, doctrine-compliant architecture —</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a>               contract design now, enforcement behind typed seams later,</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a>               nothing listening in between.</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> ```</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> </span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> # OSSD-RA-D5 — Trust Interface Assessment: Hooks, Stub Taxonomy and SP-5</span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> </span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> </span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> ## 1. Question of record</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> </span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> May future service contracts expose Authentication, Authorization, Audit and Principal interfaces as Stub / Permissive / Pass-Through / No-Op implementations during WS-G, while actual trust enforcement is reserved to WS-S?</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> </span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> ## 2. Stub taxonomy adjudication</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a> </span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a> The four stub classes commissioned by the addendum are not equivalent. Adjudicated against SP-5 Fail Closed (binding RegistryHub guidance), OSSD-D5 (write contracts TR-3 even locally), and the governance boundary:</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a> </span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a> | Class | Meaning | Verdict | Basis |</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a> |---|---|---|---|</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a> | **Permissive** | Allow-all authorisation; accept-all authentication | **REJECTED** | An allow-all stub is an open lock. It manufactures Risk A (unauthorised access, governance exposure) at the exact seam designed to prevent it, and contradicts SP-5. A permissive seam that later &quot;becomes strict&quot; is the definition of retrofitting trust. |</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a> | **Pass-Through** | Claims accepted unverified; identity forwarded as-is | **REJECTED** | Same exposure class as permissive, with the added defect that unverified claims would flow into audit surfaces — poisoning future evidence chains. |</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> | **No-Op** | Interface present; implementation does nothing | **QUALIFIED — admissible only as no-op-DENY** | A no-op authorisation that denies, a no-op authentication that rejects: this is the absence of trust policy, explicitly typed and explicitly fail-closed. A no-op that *allows* is permissive by another name and is rejected under that class. |</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a> | **Stub** | Typed interface + minimal reference implementation | **QUALIFIED — admissible as fail-closed reference default** | Permitted as: interface + DenyAll/RejectAll reference implementation + explicit design-version status. Forbidden as: a behavioural shortcut that skips the seam or simulates trust presence. |</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a> </span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a> Governing rule of record:</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a> </span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> ```text</span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> Every trust seam shipped before WS-S must fail closed.</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> A seam that cannot fail closed must not exist.</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> ```</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> </span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> This rule is not new doctrine — it is SP-5 extended to a surface class that did not previously exist (future service boundaries) and is exactly the discipline the runtime already applies to unknown references, invalid identifiers and ambiguous resolution.</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> </span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> ## 3. Trust seam inventory of record (Layer-2 entry points)</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> </span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> Four seams, exactly as commissioned by the addendum — no more:</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> </span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> ```text</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> TS-1  Principal seam</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a>       PrincipalContext / PrincipalResolver — WHERE a principal identity enters</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a>       a service call. Fail-closed default: anonymous/unresolved principal is</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a>       unusable for any gated operation.</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> </span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> TS-2  Authentication seam</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a>       Authenticator — verifies credential evidence to a principal.</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a>       Fail-closed default: RejectAllAuthenticator.</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> </span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> TS-3  Authorization seam</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a>       Authorizer — principal × operation × resource → allow/deny decision.</span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a>       Fail-closed default: DenyAllAuthorizer.</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> </span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> TS-4  Audit seam</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a>       AuditSink — receives decision + evidence events at the boundary.</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a>       Fail-closed posture in WS-G: nothing emits (nothing listens, nothing</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a>       decides). The seam reserves the audit obligation for Governance</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a>       Stewardship realisation (WS-S-routed per RESCOPING).</span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> ```</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> </span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> Deliberately **excluded** from the WS-G seam inventory:</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> </span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> ```text</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> Federation seam   — federated trust is WS-S-owned doctrine (routed to the</span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a>                     future tranche structure). Designing a federation hook now</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a>                     would pre-empt WS-S doctrine before WS-S exists. The</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a>                     Authenticator/Authorizer seams are the extension points a</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a>                     future federation layer would sit behind; no separate</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a>                     federation interface is defined in WS-G.</span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> </span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> Identity provider — providers are WS-S realisations; the Principal seam is the</span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a>                     entry point, not the provider.</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> ```</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> </span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> ## 4. Interaction with accepted doctrine — verified preserved</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> </span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> ```text</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> SP-5 Fail Closed            strengthened: the fail-closed rule extends to the</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a>                             seam layer (§2 governing rule).</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> SP-2 Stateless Read Plane   unaffected: seams sit at future service</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a>                             boundaries, not in the read plane.</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> C-3 Governance Boundary     preserved: no governance outcome is coupled to any</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a>                             seam (nothing listens, nothing decides in WS-G).</span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> ADR-0160 / Tension          untouched: no tension seam exists — Tension is not</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a>                             a service surface and never becomes one (S-6</span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a>                             rejection stands; RM-F Layer-2 examples contain</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a>                             no tension service).</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> Discovery Influence         untouched: no Pathfinder behaviour is defined or</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a>                             implied by any seam; CF-PFR-2 reopening conditions</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a>                             continue to bind any discovery contract.</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> C-4 LRV Protection          untouched: no LRV surface is created or modified.</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> ```</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> </span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> ## 5. Placement and authority boundary of P5-D artefacts</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> </span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> This reanalysis is analysis-only: **no code is created, no package created, no interface compiled.** Determination of record:</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> </span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> ```text</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> OSSD-RA-D5-A  The seam set of record is TS-1..TS-4 with the §2 governing rule</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a>               (fail-closed or absent).</span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> </span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> OSSD-RA-D5-B  Federation and identity-provider interfaces are NOT defined in</span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a>               WS-G; they are WS-S realisations behind TS-1/TS-2.</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> </span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> OSSD-RA-D5-C  If the Authority accepts the P5-D design layer (OSSD-RA-D6,</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a>               OSSD-RA-2), the realisation of TS-1..TS-4 as typed design</span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a>               artefacts requires its own commission with its own placement</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a>               determination — placement is not decided here, and this</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a>               reanalysis creates no package.</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> ```</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> </span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> ## 6. Traceability</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> </span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> ```text</span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> Finding:      Permissive and pass-through trust stubs are incompatible with</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a>               SP-5 and manufacture Risk A; no-op-DENY and fail-closed stub</span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a>               defaults are admissible; four seams (Principal, Authentication,</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a>               Authorization, Audit) constitute the complete Layer-2 trust</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a>               entry-point set; federation is deliberately deferred.</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> Evidence:     SP-1..SP-6 RegistryHub guidance; OSSD-D5 TR-3 write contracts;</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a>               OSSD-D8 governance interaction; ADR-0160; CF-PFR-2 conditions;</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a>               zero-listener verification.</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> Determination: Trust entry points CAN be established before trust</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a>               implementation — as fail-closed typed seams only. Trust entry</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a>               points CANNOT be established as permissive/pass-through surfaces</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a>               under any authorised outcome.</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a> Implication:  The Authority&#39;s Outcome C is admissible in exactly one form:</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a>               fail-closed seams. This is the concrete trust-interface answer</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a>               behind the Doorway determination of OSSD-RA-D4.</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a> ```</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a> </span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> # OSSD-RA-D6 — Retrofit Risk, Required Determinations and Outcome of Record</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> </span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 — Reanalysis · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> </span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> ## 1. Competing risks, evidenced</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> </span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> ### Risk A — create service surfaces prematurely → weak trust posture</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> </span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> Evidence basis: OSSD-D5 (every networked surface is TR-3), OSSD-D8 (P5 creates all six trust dependencies), SP-5.</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> </span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> Mitigation under the recommended architecture (refined Option B): near-total. No transport is instantiated, nothing listens, every seam fails closed (D5 governing rule). Risk A survives only as **contract-freeze risk** — doors designed now may be designed to the wrong aperture. Mitigation for that residual: P5-D artefacts carry explicit versioned design status, derive from accepted models (RR-D2, OSSD-D6 catalogue), and are amendable until door-hanging. Design freeze is deferred until realisation authorisation.</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> </span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> ### Risk B — defer service definitions entirely → retrofit; integration becomes implementation-driven</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> </span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> Evidence basis — Risk B is no longer hypothetical; three concrete instances are on record:</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a> </span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> ```text</span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a> RBE-1  OSSD-D3-B itself: the &quot;Chorais via SDK embedding&quot; assumption was an</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a>        integration pattern assumed from Go-consumer habits and did not survive</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a>        contact with the cross-language reality (D1 §4). This is a retrofit</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a>        event — discovered before it became load-bearing only because the</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a>        Authority requested this reanalysis.</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a> </span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a> RBE-2  Ratified schedule pressure: ECOS-G (Content Providers), ECOS-H (Data &amp;</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a>        Flow) and ECOS-I (Cross-System Trust Expansion) are ratified successors</span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a>        with Chorais↔Lattice consumption as their operating premise. Deferring</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a>        all contract design means those tranches inherit whatever seams the</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a>        WS-S implementation happens to produce, under implementation pressure.</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> </span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a> RBE-3  Design anchors already exist and would otherwise be reconstructed</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a>        post-hoc: the accepted Resolution Contract (RR-D2), the S-1..S-9</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a>        catalogue, the TR matrix and the exchange-plane serialisation</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a>        discipline.</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a> ```</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a> </span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a> ### Balance of record</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a> </span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a> Risk A is mitigated to a versioned, amendable residual; Risk B is evidenced, scheduled and currently unmitigated except by this reanalysis. **Refined Option B is the risk-minimising posture.** Raw Option B (permissive stubs) converts the solution into Risk A and is rejected (D5).</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a> </span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a> ## 2. Required determinations — OSSD-RA-1 .. OSSD-RA-5</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a> </span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a> ```text</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a> OSSD-RA-1  Should service contracts remain entirely deferred?</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a>            NO — design deferral is unnecessary and now evidenced as costly</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a>            (Risk B). Realisation deferral STANDS without exception: P5-R</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a>            (transport instantiation, listeners, enforcement) remains</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a>            AG-4/WS-S-gated.</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> </span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> OSSD-RA-2  Should service contracts be defined now and implemented later?</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a>            YES — the P5-D design layer is recommended: versioned contract</span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a>            designs (S-1 Resolve and S-2 Query/Enumerate first, per OSSD-D6</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a>            sequencing), transport definitions (WBR-1..3), and the TS-1..TS-4</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a>            fail-closed trust seams, all as design artefacts with no runtime</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a>            exposure. Requires its own commission; nothing is created by this</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a>            reanalysis.</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a> </span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a> OSSD-RA-3  Should service contracts and transport boundaries be realised now</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a>            with permissive trust placeholders?</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a>            NO as posed — permissive placeholders are rejected (D5 §2). The</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a>            admissible variant is: transport boundaries DEFINED now (WBR-1..3),</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a>            with fail-closed (no-op-DENY) seams, and no instantiation. Realised</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a>            surfaces with permissive trust do not exist under any authorised</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a>            outcome.</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a> </span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> OSSD-RA-4  Would the proposed approach reduce future retrofit risk?</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a>            YES — conditionally. It converts Risk B (retrofit) into the</span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a>            bounded, amendable contract-freeze residual (§1), provided P5-D</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a>            artefacts derive from accepted contract models and carry versioned</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a>            design status. Unconditional claims are not made: a badly designed</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a>            door is its own retrofit.</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> </span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> OSSD-RA-5  Does the approach preserve AG-4, WS-S ownership, governance</span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a>            routing and Trust Fabric ownership?</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a>            YES — verified point by point:</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a>            · AG-4 gates realisation; P5-D is design (Q-1 precedent: RR-D2);</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a>              no listener, no socket, no accepting surface is created.</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a>            · WS-S ownership: WS-S designs nothing here and loses nothing —</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a>              it implements enforcement behind seams it did not have to</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a>              invent, which accelerates rather than pre-empts it.</span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a>            · Governance routing: Governance Stewardship remains WS-S-routed</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a>              (RESCOPING); the audit seam (TS-4) reserves the obligation</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a>              without exercising it.</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a>            · Trust Fabric ownership: federation and identity providers are</span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a>              explicitly NOT defined in WS-G (D5 §3 exclusions).</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a> ```</span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> </span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> ## 3. Outcome of record</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a> </span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a> Against the Authority&#39;s authorised outcome space:</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a> </span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a> ```text</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> Outcome A  OSSD conclusions remain unchanged ......... PARTIALLY ADOPTED</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a>            Trust dependency, NR posture, P3/P5 membership, AG-4, and the</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a>            rejection of service-primary postures all stand (D1 §6).</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> </span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> Outcome B  Service contracts may be introduced before WS-S; listeners</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a>            remain gated ..................................... ADOPTED (DESIGN)</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a>            Contracts may be DESIGNED before WS-S (P5-D); listeners remain</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a>            gated without exception.</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a> </span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a> Outcome C  Trust entry points may be established before trust</span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a>            implementation ................................... ADOPTED (RESTRICTED)</span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a>            In exactly one form: fail-closed typed seams TS-1..TS-4 as design</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a>            artefacts. Permissive/pass-through forms are rejected.</span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a> </span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a> Outcome D  Cross-runtime integration justifies a revised P3/P5 boundary</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a>            ................................................... NOT ADOPTED</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a>            No surface moves class. What changes is that P5 acquires a</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a>            design sub-layer (P5-D) ahead of its realisation sub-layer</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a>            (P5-R), and Chorais↔Lattice becomes a named primary concern of</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a>            the recommended posture (RM-F structuring, D3).</span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a> ```</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a> </span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> **Composite determination: the viable architecture the Authority asked about EXISTS, and is of record:**</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> </span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a> ```text</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> WS-G   designs   contracts (wire-boundary grade, WBR-1..3)</span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a>                  transport definitions</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a>                  trust entry points (TS-1..TS-4, fail-closed)</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a>                  versioned design status, no runtime exposure</span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a> </span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> WS-S   implements  identity, authentication, authorization, RBAC, secrets,</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a>                    keys, encryption, federation, governance enforcement —</span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a>                    behind the seams WS-G typed</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a> </span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a> Between:          nothing listens. Every door is default-locked.</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a> ```</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a> </span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> ## 4. Recommended next activity (not self-executed)</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> </span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> If the Authority accepts the P5-D layer, the natural next commission is a contract-design investigation, suggested shape:</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> </span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a> ```text</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a> AUTHORITY-ECOS-F-17-WS-G-SERVICE-CONTRACT-DESIGN-01</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a>   Scope:    S-1 Resolve + S-2 Query/Enumerate wire-grade contract designs</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a>             (P5-D), transport definitions per WBR-1..3, TS-1..TS-4 seam</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a>             specifications with fail-closed reference defaults.</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a>   Excluded: transport instantiation, listeners, enforcement, federation,</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a>             identity providers, governance realisation — all WS-S-gated.</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a>   Binding:  ADR-0160 (no tension contract), CF-PFR-2 FR-1..FR-4 (discovery</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a>             contracts), RR-1..RR-8 resolve doctrine, SP-1..SP-6, AG-4,</span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a>             C-1..C-4 boundaries.</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a> ```</span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a> </span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a> No execution authority is assumed by this reanalysis. The executor awaits the disposition.</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a> </span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a> ## 5. Impact statement on OSSD-01 of record</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a> </span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a> ```text</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a> UNCHANGED : D4 (P3/P5 membership), D5 (trust dependencies), D6 (catalogue</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a>             sequencing), D7 (NR-1), D8 (governance interaction), D9</span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a>             (readiness), D10 (phased strategy structure).</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a> REFINED   : D10&#39;s RM-D recommendation — now &quot;RM-D phased, structured as RM-F</span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a>             dual-layer&quot; with the exchange plane as named cross-runtime channel</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a>             and a P5-D design layer ahead of P5-R.</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a> CORRECTED : D3-B (Chorais served by SDK embedding — unsound; exchange plane is</span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a>             the channel of record); D11 DM-17 scoring basis for RM-B/RM-A.</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a> DISCLOSED : D11 §2 arithmetic defect (D1 §5) — totals do not reproduce from</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a>             published cells; ranking implications stated; correction reserved</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a>             to the Authority at disposition.</span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a> ```</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a> </span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a> ## 6. Traceability</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a> </span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a> ```text</span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a> Finding:      Risk B is evidenced (RBE-1..3) and scheduled; Risk A is mitigable</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a>               to a versioned residual; the viable architecture is refined</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a>               Option B with a P5-D layer; Outcomes B and C are admissible in</span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a>               restricted form; Outcome D is not adopted.</span>
+<span id="L840"><a href="#L840" aria-label="Line 840">840</a> Evidence:     OSSD-RA-D1..D5; RATIFICATION-01; RR-D2; OSSD-D5/D6/D8/D11; zero-</span>
+<span id="L841"><a href="#L841" aria-label="Line 841">841</a>               listener verification.</span>
+<span id="L842"><a href="#L842" aria-label="Line 842">842</a> Determination: OSSD-RA-1 NO-with-realisation-deferral · OSSD-RA-2 YES ·</span>
+<span id="L843"><a href="#L843" aria-label="Line 843">843</a>               OSSD-RA-3 NO-as-posed/fail-closed-variant-admissible ·</span>
+<span id="L844"><a href="#L844" aria-label="Line 844">844</a>               OSSD-RA-4 YES-conditional · OSSD-RA-5 YES-verified.</span>
+<span id="L845"><a href="#L845" aria-label="Line 845">845</a> Implication:  ECOS-G/H/I inherit typed, versioned, fail-closed seams and</span>
+<span id="L846"><a href="#L846" aria-label="Line 846">846</a>               wire-grade contract designs instead of post-hoc integration</span>
+<span id="L847"><a href="#L847" aria-label="Line 847">847</a>               patterns — the retrofit window is closed by design rather than</span>
+<span id="L848"><a href="#L848" aria-label="Line 848">848</a>               by luck, and every authority boundary of record remains intact.</span>
+<span id="L849"><a href="#L849" aria-label="Line 849">849</a> ```</span>
+<span id="L850"><a href="#L850" aria-label="Line 850">850</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-3d46578c641834c2a2ca.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/WSG-OSSDRA01-ALL_DELIVERABLES.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-3d46578c641834c2a2ca&quot;,
+  &quot;title&quot;: &quot;WSG-OSSDRA01-ALL_DELIVERABLES.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-3d46578c641834c2a2ca&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-3d46578c641834c2a2ca&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-3d46578c641834c2a2ca&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

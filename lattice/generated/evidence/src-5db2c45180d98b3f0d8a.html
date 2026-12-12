@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. WSG-SR2-REGISTRY-COMMAND-MODEL.md — Draft.">
+<title>WSG-SR2-REGISTRY-COMMAND-MODEL.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-5db2c45180d98b3f0d8a","title":"WSG-SR2-REGISTRY-COMMAND-MODEL.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-5db2c45180d98b3f0d8a"],"source_passages":[{"source_id":"src-5db2c45180d98b3f0d8a","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-5db2c45180d98b3f0d8a","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>WSG-SR2-REGISTRY-COMMAND-MODEL.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>b9bd21bea6bf137cca7bba2cb23f41f6b760a1be1a86cc913b03b3e73d6b0d54</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">WSG-SR2 — Registry Command Model</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01 (§7 command model; §13 WSG-SR2)</p><p>Workstream: T17-W1 WS-G · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01-DISPOSITION-01)</p><p>Evidence discipline: Fact = verified; Inference = derived; confidence HIGH (~87%).</p></blockquote><p class="md-heading md-h2">1. Determination of record</p><p>**The six Phase-1 registry commands are realised through a Hybrid surface: CLI</p><p>for operators, SDK for developers, Service API deferred (OUTCOME-C).**</p><ul class="md-list"><li>The registry read plane <strong>already exists</strong> on both surfaces today: CLI</li></ul><p>  <code>lattice registry …</code> (F14-1-D5) and the SDK registry facade (SDK-P5,</p><p>  realised and accepted under SDK-REALISATION-01).</p><ul class="md-list"><li>No new command binary is required: registry commands are subcommands of the</li></ul><p>  existing <code>lattice</code> binary. <strong>Makefile consequence (standing instruction):</strong></p><p>  adding registry *subcommands* changes nothing in the Makefile <code>CMDS</code> list —</p><p>  <code>CMDS</code> enumerates binaries, and <code>lattice</code> is already listed. Any Phase-1</p><p>  implementation commission adds <code>case &quot;list&quot; | &quot;inspect&quot; | &quot;resolve&quot;</code> under</p><p>  <code>cmd/lattice/registry.go</code>, not a new <code>cmd/</code> directory.</p><ul class="md-list"><li>No Service API is authorised by this commission (§6 explicit exclusions;</li></ul><p>  OUTCOME-C behind AG-4/WS-S).</p><p class="md-heading md-h2">2. The six commands — semantics of record</p><table class="md-table"><thead><tr><th>Command</th><th>Determined semantic</th><th>Current surface</th><th>Surface verdict</th><th>Notes</th></tr></thead><tbody><tr><td><code>registry list</code></td><td>Enumerate declared records for one class (or search across classes with pattern/state selectors), disclosing ACTIVE / RETIRED / TOMBSTONE posture per entry</td><td>CLI <code>registry enumerate</code> + <code>registry search</code>; SDK <code>Enumerate</code> + <code>Search</code></td><td><strong>Hybrid (CLI + SDK)</strong> — <code>list</code> is the operator-facing composition; whether it becomes a new verb or stays as <code>enumerate</code>/<code>search</code> aliases is an implementation-naming decision under CF-WSG-4 (stewardship naming guidance)</td><td>No new capability; deterministic, stateless</td></tr><tr><td><code>registry inspect</code></td><td>One-record deep view (state, tip, retired-by, tombstone-for, document size/content) composed with estate posture (audit: register revision, registry mode, counts)</td><td>CLI <code>registry query</code> (record) + <code>registry audit</code> (estate); SDK <code>Query</code> + <code>Audit</code></td><td><strong>Hybrid</strong> — <code>inspect</code> = query-of-record + posture disclosure; presentation-layer composition over existing capabilities</td><td>No new capability; RM-11 posture discipline preserved</td></tr><tr><td><code>registry query</code></td><td>Exact-reference lookup returning state/tip/lineage pointers and (if visible) the document</td><td>CLI <code>registry query</code>; SDK <code>Registry.Query</code></td><td><strong>Hybrid — already realised both surfaces</strong></td><td>Fail-closed; silent fallback eliminated (ADR-0153 RC-05)</td></tr><tr><td><code>registry resolve</code></td><td><strong>New semantic defined by Phase 1:</strong> resolve one registry identity (<code>{namespace, name, version}</code> per ADR-0151) through the ADR-0153 canonical regimes (RG-1..RG-5) to a single record reference with a single failure classification — earliest-applicable-layer precedence (ADR-0153 D-6), silent fallback ELIMINATED (RC-05), fail-closed on non-resolution</td><td>CLI: <strong>not yet present</strong>; SDK: addressing-level <code>Session.Resolve</code> exists, registry-level resolve does not</td><td><strong>CLI + SDK</strong> — the only Phase-1 command requiring *new* surface implementation (a thin, deterministic composition over <code>Query</code> tip-resolution + family/class scoping per ADR-0153 D-3)</td><td>Requires Authority disposition of this model before implementation (lrv protection doctrine does not apply — this is operational-plane, not reference-runtime behaviour; no <code>lrv</code> change contemplated)</td></tr><tr><td><code>registry families</code></td><td>Disclose the five declared families and their mechanically sourced class scopes (REG-17); <code>-family F</code> narrows to one family&#39;s scope</td><td>CLI <code>registry families</code>; SDK <code>Families()</code> / <code>FamilyClasses()</code> / <code>Registry(f).Scope()</code></td><td><strong>Hybrid — already realised both surfaces</strong></td><td>Scope refusals are typed (F14-1-FAMILY / F14-1-SCOPE)</td></tr><tr><td><code>registry validate</code></td><td>Validate a document against generated-contract validation + registry conditions; conditions-never-records — nothing is admitted or persisted</td><td>CLI <code>registry validate</code>; SDK <code>Registry.Validate</code></td><td><strong>Hybrid — already realised both surfaces</strong></td><td>Read-only by definition (RM-10)</td></tr></tbody></table><p class="md-heading md-h2">3. Command-model rules of record</p><ol class="md-list"><li><strong>Fail-closed everywhere.</strong> Every command refuses rather than degrades;</li></ol><p>   non-conformant reports exit non-zero; no synthesised success</p><p>   (<code>cmd/lattice/registry.go:3–7</code> — existing posture, preserved).</p><ol class="md-list"><li><strong>Family scoping constrains classes, never the operation set</strong> (REG-6/7) —</li></ol><p>   all six commands accept the <code>-family</code> flag without semantic change.</p><ol class="md-list"><li><strong>Provider selection at capability level</strong> (<code>-provider filesystem|sqlite|postgres</code>)</li></ol><p>   — command model never exposes driver internals (SDK-C6 heritage).</p><ol class="md-list"><li><strong>No new vocabulary.</strong> Command names are operator grammar over declared</li></ol><p>   registry operations; class/family/state vocabularies remain registry-driven</p><p>   (SDK-C3 heritage; CF-WSG-5 invocation guidance respected).</p><ol class="md-list"><li><strong>Write commands remain outside the service model.</strong> <code>create</code>/<code>update</code>/</li></ol><p>   <code>remove</code> stay CLI steward acts through Registry Mode admission; they are</p><p>   <strong>not</strong> service commands in Phase 1 (commission §6 exclusions; SDK-M1 #7</p><p>   facade-bound posture).</p><p class="md-heading md-h2">4. Implementation-posture statement (Fact)</p><p>Phase 1 of this commission is definition-only (§3: define boundaries, contracts,</p><p>commands, runtime responsibilities, scaling characteristics <strong>before</strong> broader</p><p>service implementation occurs). No code was changed by this commission. The</p><p>command model above is the Phase-1 specification of record for a subsequent</p><p>implementation commission; the only genuinely new work item it defines is the</p><p><code>registry resolve</code> surface (a deterministic read-plane composition), with</p><p><code>list</code>/<code>inspect</code> as naming compositions over realised capabilities.</p><p><strong>Inference:</strong> an implementation commission realising this model would touch</p><p><code>cmd/lattice/registry.go</code> (subcommand cases) and <code>sdk/registry.go</code> (resolve</p><p>facade) only — additive, no runtime-behaviour change to existing operations,</p><p>Makefile unchanged (<code>lattice</code> already in <code>CMDS</code>).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # WSG-SR2 — Registry Command Model</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01 (§7 command model; §13 WSG-SR2)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Workstream: T17-W1 WS-G · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01-DISPOSITION-01)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Evidence discipline: Fact = verified; Inference = derived; confidence HIGH (~87%).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Determination of record</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> **The six Phase-1 registry commands are realised through a Hybrid surface: CLI</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> for operators, SDK for developers, Service API deferred (OUTCOME-C).**</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> </span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> - The registry read plane **already exists** on both surfaces today: CLI</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a>   `lattice registry …` (F14-1-D5) and the SDK registry facade (SDK-P5,</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a>   realised and accepted under SDK-REALISATION-01).</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - No new command binary is required: registry commands are subcommands of the</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   existing `lattice` binary. **Makefile consequence (standing instruction):**</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>   adding registry *subcommands* changes nothing in the Makefile `CMDS` list —</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a>   `CMDS` enumerates binaries, and `lattice` is already listed. Any Phase-1</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   implementation commission adds `case &quot;list&quot; | &quot;inspect&quot; | &quot;resolve&quot;` under</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   `cmd/lattice/registry.go`, not a new `cmd/` directory.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - No Service API is authorised by this commission (§6 explicit exclusions;</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   OUTCOME-C behind AG-4/WS-S).</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ## 2. The six commands — semantics of record</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | Command | Determined semantic | Current surface | Surface verdict | Notes |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> |---|---|---|---|---|</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | `registry list` | Enumerate declared records for one class (or search across classes with pattern/state selectors), disclosing ACTIVE / RETIRED / TOMBSTONE posture per entry | CLI `registry enumerate` + `registry search`; SDK `Enumerate` + `Search` | **Hybrid (CLI + SDK)** — `list` is the operator-facing composition; whether it becomes a new verb or stays as `enumerate`/`search` aliases is an implementation-naming decision under CF-WSG-4 (stewardship naming guidance) | No new capability; deterministic, stateless |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | `registry inspect` | One-record deep view (state, tip, retired-by, tombstone-for, document size/content) composed with estate posture (audit: register revision, registry mode, counts) | CLI `registry query` (record) + `registry audit` (estate); SDK `Query` + `Audit` | **Hybrid** — `inspect` = query-of-record + posture disclosure; presentation-layer composition over existing capabilities | No new capability; RM-11 posture discipline preserved |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | `registry query` | Exact-reference lookup returning state/tip/lineage pointers and (if visible) the document | CLI `registry query`; SDK `Registry.Query` | **Hybrid — already realised both surfaces** | Fail-closed; silent fallback eliminated (ADR-0153 RC-05) |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | `registry resolve` | **New semantic defined by Phase 1:** resolve one registry identity (`{namespace, name, version}` per ADR-0151) through the ADR-0153 canonical regimes (RG-1..RG-5) to a single record reference with a single failure classification — earliest-applicable-layer precedence (ADR-0153 D-6), silent fallback ELIMINATED (RC-05), fail-closed on non-resolution | CLI: **not yet present**; SDK: addressing-level `Session.Resolve` exists, registry-level resolve does not | **CLI + SDK** — the only Phase-1 command requiring *new* surface implementation (a thin, deterministic composition over `Query` tip-resolution + family/class scoping per ADR-0153 D-3) | Requires Authority disposition of this model before implementation (lrv protection doctrine does not apply — this is operational-plane, not reference-runtime behaviour; no `lrv` change contemplated) |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | `registry families` | Disclose the five declared families and their mechanically sourced class scopes (REG-17); `-family F` narrows to one family&#39;s scope | CLI `registry families`; SDK `Families()` / `FamilyClasses()` / `Registry(f).Scope()` | **Hybrid — already realised both surfaces** | Scope refusals are typed (F14-1-FAMILY / F14-1-SCOPE) |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | `registry validate` | Validate a document against generated-contract validation + registry conditions; conditions-never-records — nothing is admitted or persisted | CLI `registry validate`; SDK `Registry.Validate` | **Hybrid — already realised both surfaces** | Read-only by definition (RM-10) |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ## 3. Command-model rules of record</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> 1. **Fail-closed everywhere.** Every command refuses rather than degrades;</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    non-conformant reports exit non-zero; no synthesised success</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>    (`cmd/lattice/registry.go:3–7` — existing posture, preserved).</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> 2. **Family scoping constrains classes, never the operation set** (REG-6/7) —</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>    all six commands accept the `-family` flag without semantic change.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 3. **Provider selection at capability level** (`-provider filesystem|sqlite|postgres`)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    — command model never exposes driver internals (SDK-C6 heritage).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 4. **No new vocabulary.** Command names are operator grammar over declared</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a>    registry operations; class/family/state vocabularies remain registry-driven</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>    (SDK-C3 heritage; CF-WSG-5 invocation guidance respected).</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 5. **Write commands remain outside the service model.** `create`/`update`/</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a>    `remove` stay CLI steward acts through Registry Mode admission; they are</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>    **not** service commands in Phase 1 (commission §6 exclusions; SDK-M1 #7</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>    facade-bound posture).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ## 4. Implementation-posture statement (Fact)</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> Phase 1 of this commission is definition-only (§3: define boundaries, contracts,</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> commands, runtime responsibilities, scaling characteristics **before** broader</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> service implementation occurs). No code was changed by this commission. The</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> command model above is the Phase-1 specification of record for a subsequent</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> implementation commission; the only genuinely new work item it defines is the</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> `registry resolve` surface (a deterministic read-plane composition), with</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> `list`/`inspect` as naming compositions over realised capabilities.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> **Inference:** an implementation commission realising this model would touch</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> `cmd/lattice/registry.go` (subcommand cases) and `sdk/registry.go` (resolve</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> facade) only — additive, no runtime-behaviour change to existing operations,</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> Makefile unchanged (`lattice` already in `CMDS`).</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-5db2c45180d98b3f0d8a.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/WSG-SR2-REGISTRY-COMMAND-MODEL.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-5db2c45180d98b3f0d8a&quot;,
+  &quot;title&quot;: &quot;WSG-SR2-REGISTRY-COMMAND-MODEL.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-5db2c45180d98b3f0d8a&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5db2c45180d98b3f0d8a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-5db2c45180d98b3f0d8a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

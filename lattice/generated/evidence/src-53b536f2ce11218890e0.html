@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. SDK-D4-DEVELOPER-EXPERIENCE-ANALYSIS.md — Draft.">
+<title>SDK-D4-DEVELOPER-EXPERIENCE-ANALYSIS.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-53b536f2ce11218890e0","title":"SDK-D4-DEVELOPER-EXPERIENCE-ANALYSIS.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-53b536f2ce11218890e0"],"source_passages":[{"source_id":"src-53b536f2ce11218890e0","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-53b536f2ce11218890e0","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>SDK-D4-DEVELOPER-EXPERIENCE-ANALYSIS.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>3fe06e3908821498751dd48c92e1093954a7771ac2d0ef31aa019f49f84c2a86</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">SDK-D4 — Developer Experience Analysis</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SDK-SEAM-01 (§2 SDK-1/SDK-2, §5 SA-4) · ADDENDUM-01 (§5 runtime review)</p><p>Workstream: T17-W1 WS-G · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SDK-SEAM-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. SDK-1 — What does a developer actually need to build against Lattice?</p><p>Derived from the accepted developer-surface evidence (WSG-D4) and the canonical examples (WSG-C1..C3), a developer building against Lattice needs five capabilities, in descending frequency of need:</p><ol class="md-list"><li><strong>Deterministic query and inspection</strong> — ask the store structured questions and get stable, evidence-carrying answers (query dual form; show/list/enumerate/lookup/trace/verify/inspect/explain). *Fact:* 17 of 25 singleton <code>cmd/lattice</code> surfaces are reads (<code>SDK-D1 §2</code>).</li><li><strong>Governed ingestion</strong> — import knowledge artefacts (record + family import) with admission semantics intact, and materialise exports. *Fact:* import/export/persist are admission-wrapped (<code>SDK-D1 §2</code> rows 15–17; <code>internal/store/admission</code>).</li><li><strong>Deterministic execution of understanding</strong> — run lens chains and perspective sets and get replay-stable results (WSG-C3 §5–§7 digests stable).</li><li><strong>Executor flows</strong> — discovery/assessment/determination/foundation as invocable steps with structured outputs (ECOS-F:6:2, 7:1–7:3).</li><li><strong>A stable public vocabulary</strong> — confidence families (closed 50-family registry), generated contract types, addressing resolution — so tools speak the same language as the runtime without hand-parsing CLI text.</li></ol><p>What a developer does *not* need: journal/stimulus machinery, lens conditioning internals, governance gates as callables, driver types, or demonstration-binary behaviour (SDK-D2 §2).</p><p class="md-heading md-h2">2. SDK-2 — Which capabilities are currently only available through CLI invocation?</p><ul class="md-list"><li>Fact: the CLI is the current integration surface; no public SDK exists (WSG-D4 accepted finding; act §1).</li><li>Fact: <code>internal/</code> is not importable outside the module (Go internal-package semantics; <code>SDK-D2</code> header constraint).</li></ul><p>Therefore <strong>every capability listed in SDK-D1 §2–§4 — all 96 surfaces — is CLI-only today.</strong> The ones with genuine developer-only reach (no operator equivalent) are narrow: the dual-form query executor, the discovery/assessment/determination/foundation executor flows, <code>understand</code> formation execution, and exchange export/import. Everything else (diagnostics, stewardship writes, demonstration binaries) is legitimately operator-facing and should remain so.</p><p class="md-heading md-h2">3. SA-4 — Preferred developer experience per stewardship responsibility</p><table class="md-table"><thead><tr><th>Stewardship responsibility</th><th>Preferred surface</th><th>Reasoning</th></tr></thead><tbody><tr><td>Knowledge query / inspection / export</td><td><strong>SDK</strong></td><td>Deterministic, reusable, structured results; CLI coupling is the only obstacle (M1 #1/#2/#4)</td></tr><tr><td>Knowledge import / persist</td><td><strong>SDK via admission facade</strong></td><td>Deterministic primitive, but raw write exposure would bypass admission (SDK-X6; M1 #7 facade-bound)</td></tr><tr><td>Understanding execution (lens chains, perspective sets)</td><td><strong>SDK</strong></td><td>Verified determinism (WSG-C3); CF-WSG-5 triangle preserved in the seam (M1 #5)</td></tr><tr><td>Executor flows (discovery → determination)</td><td><strong>SDK</strong></td><td>Executor pattern via Runtime seam (M1 #6)</td></tr><tr><td>Exchange export</td><td><strong>SDK</strong></td><td>Write-once semantics in code (<code>internal/exchange/exchange.go:168</code>; M1 #8)</td></tr><tr><td>Exchange import</td><td><strong>SDK now → API later</strong></td><td>Cross-fabric multi-consumer orientation (M1 #9)</td></tr><tr><td>Stewardship writes (family create/update/retire; registry writes)</td><td><strong>CLI</strong></td><td>Human-attributed acts; declared requested/executed/reviewed/approved-by provenance (M1 #11/#12)</td></tr><tr><td>Diagnostics &amp; health (doctor/status/diagnostics/audit/validate/capabilities)</td><td><strong>CLI</strong></td><td>Procedural operator workflows (M1 #14)</td></tr><tr><td>Visualisation (topology, fabric)</td><td><strong>CLI</strong></td><td>Human-facing derived inspection (M1 #13)</td></tr><tr><td>Node test surface</td><td><strong>CLI</strong></td><td>Authority-boundary refusals are evidence, not API (M1 #16)</td></tr><tr><td>Provider configuration</td><td><strong>CLI</strong> (machine config via SDK facade later)</td><td>Local operator estate (M1 #15; SDK-D2 §3)</td></tr><tr><td>Demonstration instruments (cmd/lifecycle, cmd/understanding)</td><td><strong>CLI, internal classification</strong></td><td>Teach, do not contract (M1 #17/#18)</td></tr><tr><td>Replay &amp; evidence investigation</td><td><strong>lrv / CLI</strong></td><td>Reference instrument, protected (ADDENDUM-01 §6; DECOR R-17-2/3)</td></tr><tr><td>Multi-consumer services (registry writes, exchange import at scale, future Synthesis service)</td><td><strong>HTTP/API (future)</strong></td><td>OUTCOME-C posture behind AG-4/P5 (M1 §2)</td></tr></tbody></table><p class="md-heading md-h2">4. Verdict: Hybrid — deliberately</p><p><strong>SA-4 verdict: Hybrid.</strong> The developer experience should be a deliberate hybrid, not a migration:</p><ul class="md-list"><li><strong>SDK</strong> for deterministic read/query/import/export/execute — the 56 OUTCOME-B surfaces of SDK-D1 §6, reached through facades (<code>invocation.Runtime</code> seam, admission-wrapped writes, driver-free store seam).</li><li><strong>CLI</strong> for stewardship acts with human attribution, diagnostics, and visualisation — the 38 OUTCOME-A surfaces.</li><li><strong>Future HTTP/API</strong> for multi-consumer exchange/registry/synthesis postures — OUTCOME-C, deferred behind AG-4/P5, not assumed by this commission.</li><li><strong>lrv stays untouched</strong> — replay and evidence investigation remain with the Reference Runtime (ADDENDUM-01 §6, §10).</li></ul><p>This satisfies SDK-4&#39;s precondition analysis at the posture level: the hybrid keeps governance and replay mechanisms out of any public seam while giving developers the deterministic half they actually need (SDK-D4 §1).</p><p><strong>Confidence Score: 86 · Level: HIGH</strong> — every assignment traces to an SDK-M1 row and a verified surface classification in SDK-D1; no surface is assigned to more than one boundary class.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # SDK-D4 — Developer Experience Analysis</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SDK-SEAM-01 (§2 SDK-1/SDK-2, §5 SA-4) · ADDENDUM-01 (§5 runtime review)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Workstream: T17-W1 WS-G · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SDK-SEAM-01-DISPOSITION-01)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> ## 1. SDK-1 — What does a developer actually need to build against Lattice?</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> Derived from the accepted developer-surface evidence (WSG-D4) and the canonical examples (WSG-C1..C3), a developer building against Lattice needs five capabilities, in descending frequency of need:</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> 1. **Deterministic query and inspection** — ask the store structured questions and get stable, evidence-carrying answers (query dual form; show/list/enumerate/lookup/trace/verify/inspect/explain). *Fact:* 17 of 25 singleton `cmd/lattice` surfaces are reads (`SDK-D1 §2`).</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> 2. **Governed ingestion** — import knowledge artefacts (record + family import) with admission semantics intact, and materialise exports. *Fact:* import/export/persist are admission-wrapped (`SDK-D1 §2` rows 15–17; `internal/store/admission`).</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> 3. **Deterministic execution of understanding** — run lens chains and perspective sets and get replay-stable results (WSG-C3 §5–§7 digests stable).</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> 4. **Executor flows** — discovery/assessment/determination/foundation as invocable steps with structured outputs (ECOS-F:6:2, 7:1–7:3).</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> 5. **A stable public vocabulary** — confidence families (closed 50-family registry), generated contract types, addressing resolution — so tools speak the same language as the runtime without hand-parsing CLI text.</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> </span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> What a developer does *not* need: journal/stimulus machinery, lens conditioning internals, governance gates as callables, driver types, or demonstration-binary behaviour (SDK-D2 §2).</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> ## 2. SDK-2 — Which capabilities are currently only available through CLI invocation?</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> </span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> - Fact: the CLI is the current integration surface; no public SDK exists (WSG-D4 accepted finding; act §1).</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> - Fact: `internal/` is not importable outside the module (Go internal-package semantics; `SDK-D2` header constraint).</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> Therefore **every capability listed in SDK-D1 §2–§4 — all 96 surfaces — is CLI-only today.** The ones with genuine developer-only reach (no operator equivalent) are narrow: the dual-form query executor, the discovery/assessment/determination/foundation executor flows, `understand` formation execution, and exchange export/import. Everything else (diagnostics, stewardship writes, demonstration binaries) is legitimately operator-facing and should remain so.</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## 3. SA-4 — Preferred developer experience per stewardship responsibility</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | Stewardship responsibility | Preferred surface | Reasoning |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> |---|---|---|</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | Knowledge query / inspection / export | **SDK** | Deterministic, reusable, structured results; CLI coupling is the only obstacle (M1 #1/#2/#4) |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | Knowledge import / persist | **SDK via admission facade** | Deterministic primitive, but raw write exposure would bypass admission (SDK-X6; M1 #7 facade-bound) |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | Understanding execution (lens chains, perspective sets) | **SDK** | Verified determinism (WSG-C3); CF-WSG-5 triangle preserved in the seam (M1 #5) |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | Executor flows (discovery → determination) | **SDK** | Executor pattern via Runtime seam (M1 #6) |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | Exchange export | **SDK** | Write-once semantics in code (`internal/exchange/exchange.go:168`; M1 #8) |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | Exchange import | **SDK now → API later** | Cross-fabric multi-consumer orientation (M1 #9) |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | Stewardship writes (family create/update/retire; registry writes) | **CLI** | Human-attributed acts; declared requested/executed/reviewed/approved-by provenance (M1 #11/#12) |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | Diagnostics &amp; health (doctor/status/diagnostics/audit/validate/capabilities) | **CLI** | Procedural operator workflows (M1 #14) |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | Visualisation (topology, fabric) | **CLI** | Human-facing derived inspection (M1 #13) |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | Node test surface | **CLI** | Authority-boundary refusals are evidence, not API (M1 #16) |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | Provider configuration | **CLI** (machine config via SDK facade later) | Local operator estate (M1 #15; SDK-D2 §3) |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | Demonstration instruments (cmd/lifecycle, cmd/understanding) | **CLI, internal classification** | Teach, do not contract (M1 #17/#18) |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | Replay &amp; evidence investigation | **lrv / CLI** | Reference instrument, protected (ADDENDUM-01 §6; DECOR R-17-2/3) |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> | Multi-consumer services (registry writes, exchange import at scale, future Synthesis service) | **HTTP/API (future)** | OUTCOME-C posture behind AG-4/P5 (M1 §2) |</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ## 4. Verdict: Hybrid — deliberately</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> **SA-4 verdict: Hybrid.** The developer experience should be a deliberate hybrid, not a migration:</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - **SDK** for deterministic read/query/import/export/execute — the 56 OUTCOME-B surfaces of SDK-D1 §6, reached through facades (`invocation.Runtime` seam, admission-wrapped writes, driver-free store seam).</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> - **CLI** for stewardship acts with human attribution, diagnostics, and visualisation — the 38 OUTCOME-A surfaces.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - **Future HTTP/API** for multi-consumer exchange/registry/synthesis postures — OUTCOME-C, deferred behind AG-4/P5, not assumed by this commission.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> - **lrv stays untouched** — replay and evidence investigation remain with the Reference Runtime (ADDENDUM-01 §6, §10).</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> This satisfies SDK-4&#39;s precondition analysis at the posture level: the hybrid keeps governance and replay mechanisms out of any public seam while giving developers the deterministic half they actually need (SDK-D4 §1).</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> </span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> **Confidence Score: 86 · Level: HIGH** — every assignment traces to an SDK-M1 row and a verified surface classification in SDK-D1; no surface is assigned to more than one boundary class.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-53b536f2ce11218890e0.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/SDK-D4-DEVELOPER-EXPERIENCE-ANALYSIS.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-53b536f2ce11218890e0&quot;,
+  &quot;title&quot;: &quot;SDK-D4-DEVELOPER-EXPERIENCE-ANALYSIS.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-53b536f2ce11218890e0&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-53b536f2ce11218890e0&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-53b536f2ce11218890e0&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. SYN-I05-D5-CONTRADICTION-HANDLING-SPEC.md — Draft.">
+<title>SYN-I05-D5-CONTRADICTION-HANDLING-SPEC.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-80d63e253ed2b4a7592a","title":"SYN-I05-D5-CONTRADICTION-HANDLING-SPEC.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-80d63e253ed2b4a7592a"],"source_passages":[{"source_id":"src-80d63e253ed2b4a7592a","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-80d63e253ed2b4a7592a","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>SYN-I05-D5-CONTRADICTION-HANDLING-SPEC.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>d410006016189bf04b23663ea2eaa7c4b3af93622d708596b27e4b0a4adeffbb</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">SYN-I05-D5 — Contradiction Handling Specification</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05 · Deliverable D5 (act §&quot;Required Deliverables&quot;; binds WSG-SYNP4 contradiction surfacing + ADDENDUM-01 Part I)</p><p>Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: T17-W1 (WS-G) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05-DISPOSITION-01)</p><p>Evidence discipline: <strong>Fact</strong> (verified in doctrine, code or run evidence, cited), <strong>Inference</strong> (reasoned from facts), <strong>Assumption</strong> (unverified).</p></blockquote><p class="md-heading md-h2">1. Purpose</p><p>This deliverable specifies contradiction surfacing as realised: incompatible relationships, opposing assertions and contradictory evidence become <strong>explicit operational artefacts</strong> (Contradiction Entities), never hidden state. Per ADDENDUM-01, contradiction handling is a first-order stewardship concern, not edge behaviour.</p><p class="md-heading md-h2">2. Contradiction entity of record (Fact)</p><p><code>ContradictionEntity</code> (<code>synaptic.go</code>): <code>contradiction_id</code> (<code>rel-con-*</code>, FA-RELATIONSHIP class), left/right relationship references, <code>conflict_type</code> (closed set: <strong>Logical / Temporal / Source / Classification / Semantic</strong> — ADR-0140 D-6), <code>severity</code> (high when the counterparty stands at the Accepted rung — an accepted meaning is being challenged; medium otherwise), <code>status</code>, participants, and <strong>Evidence references</strong> carried from the challenging submission&#39;s declared evidence.</p><p>Verified entity (<code>07-contradictions-impact.txt</code>):</p><p>```</p><p>contradiction entity: FA-RELATIONSHIP/rel-con-47d48bd37b900392</p><p>  conflict type: Logical</p><p>  severity: high</p><p>  participant: FA-ASSERTION/asrt-sun-001</p><p>  participant: FA-ASSERTION/asrt-heat-001</p><p>  contradicts: FA-RELATIONSHIP/rel-act-963782b7a3119ff8</p><p>  contradicts: FA-RELATIONSHIP/rel-assert-003876e32366b5c8</p><p>  impact: FA-RELATIONSHIP/rel-act-963782b7a3119ff8 (claim in tension — conflicting relationship of record)</p><p>```</p><p class="md-heading md-h2">3. Lifecycle-rung reduction (Fact — settled determination)</p><p>One claim chain (candidate → assertion → accepted relationship) is <strong>one claim at three lifecycle rungs</strong>, not three competing claims. Conflict classification therefore runs against the authoritative Accepted rung of a claim when one exists (<code>graph.go classifyAgainstGraph</code>, acceptedClaims map); lower rungs of a claim whose Accepted record stands are skipped so a single conflict surfaces <strong>exactly one</strong> contradiction entity. Submitter-declared contradictions (rule R-C1) are classified <strong>before</strong> the rung skip, keyed on relationship id — declared conflicts are always surfaced (F:3 §11). Duplicate-precedence (dup return before conflict handling in <code>Relate</code>) is intended posture.</p><p class="md-heading md-h2">4. Conflict detection classes (Fact — all verified in run evidence)</p><table class="md-table"><thead><tr><th>Class</th><th>Trigger</th><th>Verified leg</th></tr></thead><tbody><tr><td>Logical</td><td>explicit negation pair over same participants (Causes vs Does-Not-Cause)</td><td><code>11-ce2-beta-negation.txt</code></td></tr><tr><td>Semantic</td><td>support/oppose family crossing (Supports vs Contradicts) or R-C1 declaration</td><td><code>17-ce5-beta-contradicts.txt</code></td></tr><tr><td>Source</td><td>confidence reversal ≥ 0.50 (CE-3) or same claim, different declared source actor (CE-7)</td><td><code>13-ce3-beta-reversal.txt</code>, <code>19-ce7-beta-different-actor.txt</code></td></tr><tr><td>Temporal</td><td>disjoint declared validity windows → <strong>not</strong> a contradiction: temporally distinct claim entering review (CE-4)</td><td><code>15-ce4-beta-2026.txt</code></td></tr></tbody></table><p class="md-heading md-h2">5. A1 edge-case dispositions (Fact — each verified)</p><ul class="md-list"><li><strong>CE-1 same relationship, conflicting evidence:</strong> realised by the CE-2/CE-3 envelope — evidence-set disputes surface as escalation; negative evidence is never silently discarded (<code>11-</code>, <code>13-</code>).</li><li><strong>CE-2 competing trusted sources:</strong> both assertions retained, conflict exposed, no silent winner — ALPHA accept + BETA negation → <code>ESCALATION REQUIRED</code>, both records persist (<code>10-</code>, <code>11-</code>).</li><li><strong>CE-3 confidence reversal:</strong> 0.92 vs 0.12 (delta 0.80 ≥ ReversalDelta 0.50) → escalation; confidence history of both records preserved, never overwritten (<code>12-</code>, <code>13-</code>).</li><li><strong>CE-4 temporal contradiction:</strong> disjoint windows (2023 vs 2026) → <code>REVIEW REQUIRED</code> with reason prefix <code>temporal distinction:</code> — identified as temporal, not logical (<code>14-</code>, <code>15-</code>).</li><li><strong>CE-5 vocabulary contradiction:</strong> Supports vs Contradicts between identical entities → semantic escalation, governance classification required (<code>16-</code>, <code>17-</code>).</li><li><strong>CE-6 relationship-chain contradiction:</strong> impact visibility — the contradiction entity&#39;s <code>impact</code> map names the claims in tension first (&quot;claim in tension — conflicting relationship of record&quot;), then downstream dependents (<code>07-contradictions-impact.txt</code>). <strong>Fact:</strong> the flat test estate contains no downstream dependents beyond the claims in tension, so the impact set is the tension set; chain-propagation behaviour is exercised by the mechanism and demonstrated by the impact map.</li><li><strong>CE-7 provenance conflict:</strong> identical relationship, different declared source actors → source conflict; provenance chains retained in full, no provenance collapse (<code>18-</code>, <code>19-</code>).</li><li><strong>CE-8 mass contradiction event:</strong> 1203-submission batch → exactly 1 conflict surfaced and escalated, 1198 duplicates recorded, <strong>non-conflicting submissions continued processing</strong>; the batch was never wholesale rejected (<code>06-relate-batch-mass-import.txt</code>).</li></ul><p class="md-heading md-h2">6. Visibility model (Fact)</p><p>Contradictions are discoverable two ways: (1) inline in every <code>Relate</code> outcome (<code>Contradictions</code> field, rendered per submission); (2) as a queryable surface <code>synaptic contradictions [-impact]</code> over the estate (<code>ListContradictions</code>), making conflict visible to operators and available to Synthesis — never hidden (SYNP4-T3 posture; WSG-SYNP4 &quot;contradiction visibility model&quot;).</p><p class="md-heading md-h2">7. Governance boundary (Fact)</p><p>Synaptic surfaces conflict; <strong>governance determines admissibility</strong> (SYNAPTIC CONTRADICTION MODEL, act §CONTRADICTION MODEL; ADR-0124 D-3 propose/decide). Both competing claims persist as records; neither is promoted by the conflict itself. Escalation is the routing to governance, not the verdict.</p><p class="md-heading md-h2">8. Determination</p><p>Contradiction handling is realised as first-class, typed, evidenced, visible operational artefacts with lifecycle-rung deduplication of conflict records and full A1 Part I edge-case coverage. Determination: <strong>REALISED</strong>.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # SYN-I05-D5 — Contradiction Handling Specification</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05 · Deliverable D5 (act §&quot;Required Deliverables&quot;; binds WSG-SYNP4 contradiction surfacing + ADDENDUM-01 Part I)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: T17-W1 (WS-G) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05-DISPOSITION-01)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Evidence discipline: **Fact** (verified in doctrine, code or run evidence, cited), **Inference** (reasoned from facts), **Assumption** (unverified).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Purpose</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> This deliverable specifies contradiction surfacing as realised: incompatible relationships, opposing assertions and contradictory evidence become **explicit operational artefacts** (Contradiction Entities), never hidden state. Per ADDENDUM-01, contradiction handling is a first-order stewardship concern, not edge behaviour.</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 2. Contradiction entity of record (Fact)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> `ContradictionEntity` (`synaptic.go`): `contradiction_id` (`rel-con-*`, FA-RELATIONSHIP class), left/right relationship references, `conflict_type` (closed set: **Logical / Temporal / Source / Classification / Semantic** — ADR-0140 D-6), `severity` (high when the counterparty stands at the Accepted rung — an accepted meaning is being challenged; medium otherwise), `status`, participants, and **Evidence references** carried from the challenging submission&#39;s declared evidence.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> Verified entity (`07-contradictions-impact.txt`):</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ```</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> contradiction entity: FA-RELATIONSHIP/rel-con-47d48bd37b900392</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   conflict type: Logical</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   severity: high</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>   participant: FA-ASSERTION/asrt-sun-001</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a>   participant: FA-ASSERTION/asrt-heat-001</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a>   contradicts: FA-RELATIONSHIP/rel-act-963782b7a3119ff8</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a>   contradicts: FA-RELATIONSHIP/rel-assert-003876e32366b5c8</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a>   impact: FA-RELATIONSHIP/rel-act-963782b7a3119ff8 (claim in tension — conflicting relationship of record)</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ```</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> ## 3. Lifecycle-rung reduction (Fact — settled determination)</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> One claim chain (candidate → assertion → accepted relationship) is **one claim at three lifecycle rungs**, not three competing claims. Conflict classification therefore runs against the authoritative Accepted rung of a claim when one exists (`graph.go classifyAgainstGraph`, acceptedClaims map); lower rungs of a claim whose Accepted record stands are skipped so a single conflict surfaces **exactly one** contradiction entity. Submitter-declared contradictions (rule R-C1) are classified **before** the rung skip, keyed on relationship id — declared conflicts are always surfaced (F:3 §11). Duplicate-precedence (dup return before conflict handling in `Relate`) is intended posture.</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> </span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> ## 4. Conflict detection classes (Fact — all verified in run evidence)</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> </span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | Class | Trigger | Verified leg |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> |---|---|---|</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | Logical | explicit negation pair over same participants (Causes vs Does-Not-Cause) | `11-ce2-beta-negation.txt` |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | Semantic | support/oppose family crossing (Supports vs Contradicts) or R-C1 declaration | `17-ce5-beta-contradicts.txt` |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | Source | confidence reversal ≥ 0.50 (CE-3) or same claim, different declared source actor (CE-7) | `13-ce3-beta-reversal.txt`, `19-ce7-beta-different-actor.txt` |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | Temporal | disjoint declared validity windows → **not** a contradiction: temporally distinct claim entering review (CE-4) | `15-ce4-beta-2026.txt` |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> ## 5. A1 edge-case dispositions (Fact — each verified)</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> - **CE-1 same relationship, conflicting evidence:** realised by the CE-2/CE-3 envelope — evidence-set disputes surface as escalation; negative evidence is never silently discarded (`11-`, `13-`).</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> - **CE-2 competing trusted sources:** both assertions retained, conflict exposed, no silent winner — ALPHA accept + BETA negation → `ESCALATION REQUIRED`, both records persist (`10-`, `11-`).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> - **CE-3 confidence reversal:** 0.92 vs 0.12 (delta 0.80 ≥ ReversalDelta 0.50) → escalation; confidence history of both records preserved, never overwritten (`12-`, `13-`).</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - **CE-4 temporal contradiction:** disjoint windows (2023 vs 2026) → `REVIEW REQUIRED` with reason prefix `temporal distinction:` — identified as temporal, not logical (`14-`, `15-`).</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> - **CE-5 vocabulary contradiction:** Supports vs Contradicts between identical entities → semantic escalation, governance classification required (`16-`, `17-`).</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - **CE-6 relationship-chain contradiction:** impact visibility — the contradiction entity&#39;s `impact` map names the claims in tension first (&quot;claim in tension — conflicting relationship of record&quot;), then downstream dependents (`07-contradictions-impact.txt`). **Fact:** the flat test estate contains no downstream dependents beyond the claims in tension, so the impact set is the tension set; chain-propagation behaviour is exercised by the mechanism and demonstrated by the impact map.</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> - **CE-7 provenance conflict:** identical relationship, different declared source actors → source conflict; provenance chains retained in full, no provenance collapse (`18-`, `19-`).</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - **CE-8 mass contradiction event:** 1203-submission batch → exactly 1 conflict surfaced and escalated, 1198 duplicates recorded, **non-conflicting submissions continued processing**; the batch was never wholesale rejected (`06-relate-batch-mass-import.txt`).</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> ## 6. Visibility model (Fact)</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> Contradictions are discoverable two ways: (1) inline in every `Relate` outcome (`Contradictions` field, rendered per submission); (2) as a queryable surface `synaptic contradictions [-impact]` over the estate (`ListContradictions`), making conflict visible to operators and available to Synthesis — never hidden (SYNP4-T3 posture; WSG-SYNP4 &quot;contradiction visibility model&quot;).</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> ## 7. Governance boundary (Fact)</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> Synaptic surfaces conflict; **governance determines admissibility** (SYNAPTIC CONTRADICTION MODEL, act §CONTRADICTION MODEL; ADR-0124 D-3 propose/decide). Both competing claims persist as records; neither is promoted by the conflict itself. Escalation is the routing to governance, not the verdict.</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ## 8. Determination</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> Contradiction handling is realised as first-class, typed, evidenced, visible operational artefacts with lifecycle-rung deduplication of conflict records and full A1 Part I edge-case coverage. Determination: **REALISED**.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-80d63e253ed2b4a7592a.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/SYN-I05-D5-CONTRADICTION-HANDLING-SPEC.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-80d63e253ed2b4a7592a&quot;,
+  &quot;title&quot;: &quot;SYN-I05-D5-CONTRADICTION-HANDLING-SPEC.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-80d63e253ed2b4a7592a&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-80d63e253ed2b4a7592a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-80d63e253ed2b4a7592a&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

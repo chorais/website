@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. TI-D1-RUNTIME-IMPLEMENTATION.md — Draft.">
+<title>TI-D1-RUNTIME-IMPLEMENTATION.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-fed77c02be0728a45612","title":"TI-D1-RUNTIME-IMPLEMENTATION.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-fed77c02be0728a45612"],"source_passages":[{"source_id":"src-fed77c02be0728a45612","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-fed77c02be0728a45612","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>TI-D1-RUNTIME-IMPLEMENTATION.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>e6b204e94c75248d0777d4c0096bd71ba6e90e97013256e05dfd01aa45618948</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">TI-D1 — Runtime Implementation</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D1 (Runtime Implementation)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This deliverable records the realisation of the Tension primitive runtime</p><p>package <code>internal/tension</code> exactly as accepted in</p><p>TENSION-IMPLEMENTATION-DESIGN-01-DISPOSITION-01 (TDI-PD-1..TDI-PD-5) and</p><p>constrained by ADR-0160 and TENSION-DEFINITION-01-DISPOSITION-01. The</p><p>package realises the five-contract runtime model of record with no</p><p>authoritative persistence, no governance coupling and no record class.</p><p class="md-heading md-h2">2. Package of Record</p><p><code>internal/tension</code> — created, standard library only, five files matching</p><p>the accepted reference decomposition (TDI-PD-1):</p><table class="md-table"><thead><tr><th>File</th><th>Lines</th><th>Content</th></tr></thead><tbody><tr><td><code>model.go</code></td><td>105</td><td><code>TensionScore</code>, <code>TensionBand</code>, the five-band taxonomy (<code>NONE</code>/<code>LOW</code>/<code>MODERATE</code>/<code>HIGH</code>/<code>CRITICAL</code>), <code>BandFor</code>, band floor/ceiling combinators</td></tr><tr><td><code>contracts.go</code></td><td>127</td><td><code>TensionContributor</code>, <code>TensionSignal</code>, <code>TensionAssessment</code>, <code>DigestResolver</code>, <code>Policy</code>, <code>DefaultPolicy</code>, <code>AxisRelationship</code>, the closed driver set</td></tr><tr><td><code>assessment.go</code></td><td>178</td><td><code>Assess</code>, contributor validation, the score function of record, distinct-driver disclosure, deterministic identity derivation</td></tr><tr><td><code>derive.go</code></td><td>151</td><td>The closed side namespace, <code>ValidateSide</code>, contradiction-side and provenance-only scope detection, side weight-sum resolution, contributor deduplication and deterministic ordering</td></tr><tr><td><code>replay.go</code></td><td>93</td><td><code>Replay</code> (R1 Deterministic Recompute) and <code>Witness</code> (R2 Witnessed Disclosure)</td></tr></tbody></table><p>No sixth file, no store import, no serialisation layer. The</p><p><code>DigestResolver</code> contract keeps the store plane out of the primitive plane:</p><p>derivation surfaces resolve content digests; the assessment plane never</p><p>retrieves content.</p><p class="md-heading md-h2">3. Runtime Contract of Record (TDI-PD-2)</p><p><code>TensionAssessment</code> carries: <code>Revision</code> (derivation revision participation),</p><p><code>Scope</code>, <code>Axis</code>, <code>Score</code>, <code>Band</code>, <code>Identity</code> (deterministic content-scoped</p><p>identity), <code>Contributors</code> (the complete derivation witness, deduplicated and</p><p>deterministically ordered) and <code>Drivers</code> (distinct drivers, sorted). No</p><p>serial identities exist anywhere in the primitive; identity is derived at</p><p>assessment time.</p><p class="md-heading md-h2">4. Scoring Realisation (TI-2)</p><p><code>Assess</code> is a pure deterministic function: no wall clock, no randomness, no</p><p>environment dependence, no provider interaction.</p><ul class="md-list"><li><strong>Score of record</strong> over the top two distinct side weight-sums <code>W1 ≥ W2</code>:</li></ul><p>  <code>score = (2·W2/(W1+W2)) · min(1, (W1+W2)/2)</code>, clamped to [0, 1]. Fewer</p><p>  than two distinct sides is not tension — agreement, however loud, scores 0.</p><ul class="md-list"><li><strong>Bands of record</strong>: <code>NONE = 0</code>, <code>LOW ∈ (0, 0.20]</code>, <code>MODERATE ∈ (0.20, 0.50]</code>,</li></ul><p>  <code>HIGH ∈ (0.50, 0.75]</code>, <code>CRITICAL ∈ (0.75, 1]</code>.</p><ul class="md-list"><li><strong>Band adjustments</strong> (TDI-D6 matrix enforcement): any contradiction-side</li></ul><p>  contributor forces a <code>MODERATE</code> floor — a surfaced conflict is never</p><p>  assessed below the band that makes it visible; a provenance-only scope</p><p>  carries a <code>MODERATE</code> ceiling.</p><ul class="md-list"><li><strong>Identity of record</strong>: sha256 over <code>revision \0 scope \0 axis \0</code> plus the</li></ul><p>  sorted, deduplicated contributor set serialised as</p><p>  <code>type \0 id \0 digest \0 side \0 weight</code> (weight via</p><p>  <code>strconv.FormatFloat(w, &#39;f&#39;, -1, 64)</code>), NUL-joined. Equivalent inputs</p><p>  produce an identical identity; acceptable variance is none.</p><ul class="md-list"><li><strong>Fail-closed validation</strong>: unknown sides, unknown drivers, non-positive</li></ul><p>  or out-of-range weights, and empty provenance actors are typed refusals,</p><p>  never silent defaults.</p><p>The derivation revision is pinned at <code>tension-derivation-r1</code></p><p>(<code>DefaultPolicy().Revision</code>), pinned to the Synaptic surface declaration by</p><p>test (<code>TestTensionDerivationRevisionPinned</code>). Revision <code>r1</code> is retained: no</p><p>disposition has yet accepted any assessment of record, so no revision bump</p><p>is warranted; the rung-reduction semantics amendment recorded in TI-D2 §5 is</p><p>a derivation-surface correction within the same revision, disclosed in the</p><p>session log.</p><p class="md-heading md-h2">5. Doctrine Preservation</p><ul class="md-list"><li><strong>Derived Only (CAV-3)</strong>: no <code>FA-TENSION</code> record class exists; the</li></ul><p>  primitive performs no writes of any kind; no store dependency.</p><ul class="md-list"><li><strong>Advisory Signal (CAV-4)</strong>: the primitive has no governance surface and</li></ul><p>  no decision interface. <code>CRITICAL</code> is a visibility band, not a trigger.</p><ul class="md-list"><li><strong>Contradiction separation (CAV-6)</strong>: contradiction sides are derivation</li></ul><p>  inputs to tension; the primitive cannot create, merge or modify a</p><p>  contradiction artefact (one-way influence per TDI-PD-4).</p><p class="md-heading md-h2">6. Evidence</p><p>Determinism suite (TIT-1/TIT-2), replay suite (TIT-3), score/band mapping,</p><p>band-floor/ceiling, deduplication, fail-closed refusals and witness</p><p>determinism are proven in <code>internal/tension/tension_test.go</code> (14 tests, all</p><p>passing — see TI-D4, TI-D7).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # TI-D1 — Runtime Implementation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Deliverable: TI-D1 (Runtime Implementation)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Date: 2026-12-11</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ## 1. Purpose</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> This deliverable records the realisation of the Tension primitive runtime</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> package `internal/tension` exactly as accepted in</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> TENSION-IMPLEMENTATION-DESIGN-01-DISPOSITION-01 (TDI-PD-1..TDI-PD-5) and</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> constrained by ADR-0160 and TENSION-DEFINITION-01-DISPOSITION-01. The</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> package realises the five-contract runtime model of record with no</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> authoritative persistence, no governance coupling and no record class.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ## 2. Package of Record</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> `internal/tension` — created, standard library only, five files matching</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> the accepted reference decomposition (TDI-PD-1):</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | File | Lines | Content |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> |---|---|---|</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | `model.go` | 105 | `TensionScore`, `TensionBand`, the five-band taxonomy (`NONE`/`LOW`/`MODERATE`/`HIGH`/`CRITICAL`), `BandFor`, band floor/ceiling combinators |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | `contracts.go` | 127 | `TensionContributor`, `TensionSignal`, `TensionAssessment`, `DigestResolver`, `Policy`, `DefaultPolicy`, `AxisRelationship`, the closed driver set |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | `assessment.go` | 178 | `Assess`, contributor validation, the score function of record, distinct-driver disclosure, deterministic identity derivation |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | `derive.go` | 151 | The closed side namespace, `ValidateSide`, contradiction-side and provenance-only scope detection, side weight-sum resolution, contributor deduplication and deterministic ordering |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | `replay.go` | 93 | `Replay` (R1 Deterministic Recompute) and `Witness` (R2 Witnessed Disclosure) |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> No sixth file, no store import, no serialisation layer. The</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> `DigestResolver` contract keeps the store plane out of the primitive plane:</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> derivation surfaces resolve content digests; the assessment plane never</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> retrieves content.</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ## 3. Runtime Contract of Record (TDI-PD-2)</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> `TensionAssessment` carries: `Revision` (derivation revision participation),</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> `Scope`, `Axis`, `Score`, `Band`, `Identity` (deterministic content-scoped</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> identity), `Contributors` (the complete derivation witness, deduplicated and</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> deterministically ordered) and `Drivers` (distinct drivers, sorted). No</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> serial identities exist anywhere in the primitive; identity is derived at</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> assessment time.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ## 4. Scoring Realisation (TI-2)</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> `Assess` is a pure deterministic function: no wall clock, no randomness, no</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> environment dependence, no provider interaction.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> - **Score of record** over the top two distinct side weight-sums `W1 ≥ W2`:</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>   `score = (2·W2/(W1+W2)) · min(1, (W1+W2)/2)`, clamped to [0, 1]. Fewer</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   than two distinct sides is not tension — agreement, however loud, scores 0.</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> - **Bands of record**: `NONE = 0`, `LOW ∈ (0, 0.20]`, `MODERATE ∈ (0.20, 0.50]`,</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>   `HIGH ∈ (0.50, 0.75]`, `CRITICAL ∈ (0.75, 1]`.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> - **Band adjustments** (TDI-D6 matrix enforcement): any contradiction-side</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>   contributor forces a `MODERATE` floor — a surfaced conflict is never</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a>   assessed below the band that makes it visible; a provenance-only scope</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   carries a `MODERATE` ceiling.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> - **Identity of record**: sha256 over `revision \0 scope \0 axis \0` plus the</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>   sorted, deduplicated contributor set serialised as</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>   `type \0 id \0 digest \0 side \0 weight` (weight via</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a>   `strconv.FormatFloat(w, &#39;f&#39;, -1, 64)`), NUL-joined. Equivalent inputs</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   produce an identical identity; acceptable variance is none.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> - **Fail-closed validation**: unknown sides, unknown drivers, non-positive</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   or out-of-range weights, and empty provenance actors are typed refusals,</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a>   never silent defaults.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> The derivation revision is pinned at `tension-derivation-r1`</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> (`DefaultPolicy().Revision`), pinned to the Synaptic surface declaration by</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> test (`TestTensionDerivationRevisionPinned`). Revision `r1` is retained: no</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> disposition has yet accepted any assessment of record, so no revision bump</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> is warranted; the rung-reduction semantics amendment recorded in TI-D2 §5 is</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> a derivation-surface correction within the same revision, disclosed in the</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> session log.</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> ## 5. Doctrine Preservation</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> - **Derived Only (CAV-3)**: no `FA-TENSION` record class exists; the</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a>   primitive performs no writes of any kind; no store dependency.</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> - **Advisory Signal (CAV-4)**: the primitive has no governance surface and</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a>   no decision interface. `CRITICAL` is a visibility band, not a trigger.</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> - **Contradiction separation (CAV-6)**: contradiction sides are derivation</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   inputs to tension; the primitive cannot create, merge or modify a</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   contradiction artefact (one-way influence per TDI-PD-4).</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> ## 6. Evidence</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> Determinism suite (TIT-1/TIT-2), replay suite (TIT-3), score/band mapping,</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> band-floor/ceiling, deduplication, fail-closed refusals and witness</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> determinism are proven in `internal/tension/tension_test.go` (14 tests, all</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> passing — see TI-D4, TI-D7).</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-fed77c02be0728a45612.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/TI-D1-RUNTIME-IMPLEMENTATION.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-fed77c02be0728a45612&quot;,
+  &quot;title&quot;: &quot;TI-D1-RUNTIME-IMPLEMENTATION.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-fed77c02be0728a45612&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-fed77c02be0728a45612&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-fed77c02be0728a45612&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

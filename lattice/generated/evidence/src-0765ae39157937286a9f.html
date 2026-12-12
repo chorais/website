@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. SDK-R5-SDK-REPLAY-VALIDATION.md — Draft.">
+<title>SDK-R5-SDK-REPLAY-VALIDATION.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-0765ae39157937286a9f","title":"SDK-R5-SDK-REPLAY-VALIDATION.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-0765ae39157937286a9f"],"source_passages":[{"source_id":"src-0765ae39157937286a9f","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-0765ae39157937286a9f","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>SDK-R5-SDK-REPLAY-VALIDATION.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>76bc6704c164ff3d7eea41e9aa331048d998def3d5b471aa63b369bf9c8e30eb</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">SDK-R5 — SDK Replay Validation</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SDK-REALISATION-01 (§7 SDK-R5; §10 relationship to canonical examples) · ADDENDUM-01 (§4 AT-2 replay test, §3 RG-1/RG-2 rollback gates)</p><p>Workstream: T17-W1 WS-G · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SDK-REALISATION-01-DISPOSITION-01)</p><p>Evidence discipline: Fact = observed in the passing acceptance suite; confidence HIGH (~87%).</p></blockquote><p class="md-heading md-h2">1. Purpose</p><p>Evidence that SDK execution preserves replay behaviour and produces CLI-identical</p><p>results for identical inputs — the AT-2 column of the acceptance suite and the RG-1</p><p>(governance divergence) / RG-2 (conditioning divergence) rollback-gate posture.</p><p class="md-heading md-h2">2. Replay determinism tests of record</p><table class="md-table"><thead><tr><th>Test</th><th>What it proves</th></tr></thead><tbody><tr><td><code>TestSDKDispatchReplayDeterminism</code></td><td>identical query dispatch over the same estate yields byte-identical rendered results across repeated SDK execution — the executor seam is deterministic through the SDK</td></tr><tr><td><code>TestUnderstandReplayDeterminism</code></td><td>understanding execution is byte-deterministic through the SDK (same perspective, lens chain, conditioning → same rendered formation), replicating the WSG-C3 §5–§7 digest-stable posture</td></tr><tr><td><code>TestSDKVerifyAddressDeterminism</code></td><td>repeated address verification yields stable posture — addressing determinism carries through the facade</td></tr></tbody></table><p><strong>Fact:</strong> all three pass (<code>go test ./sdk/</code> → ok, 2026-12-10).</p><p class="md-heading md-h2">3. CLI ↔ SDK equivalence tests of record (AT-1 / TD-SDK-R8)</p><p>Parity is measured by building the real <code>lattice</code> / <code>lattice-exchange</code> binaries in</p><p><code>TestMain</code>, executing the same operation through the CLI, and comparing rendered or</p><p>byte-level output against the SDK result:</p><table class="md-table"><thead><tr><th>Surface</th><th>Parity test</th><th>Equivalence measured</th></tr></thead><tbody><tr><td>Query dispatch</td><td><code>TestSDKDispatchQueryCLIParity</code></td><td>rendered query results identical after banner stripping (<code>LATTICE: query</code> CLI stdout banner) and id materialisation normalisation (bare ids in <code>as: ids</code> form)</td></tr><tr><td>Discovery</td><td><code>TestSDKDiscoverCLIParity</code></td><td>rendered discovery results identical; request-ID appears twice in render (header + FD-DISCOVERY-RESULT-RECORDS prefix) and both are normalised on both sides</td></tr><tr><td>Object query</td><td><code>TestSDKObjectQueryCLIParity</code></td><td>status/document/trace identical (<code>--trace</code> flag enabled on CLI side for trace parity)</td></tr><tr><td>Verify record</td><td><code>TestSDKVerifyRecordParity</code></td><td>verify posture identical</td></tr><tr><td>Enumerate / list</td><td><code>TestSDKEnumerateListParity</code></td><td>listing identical</td></tr><tr><td>Lookup</td><td><code>TestSDKLookupParity</code></td><td>lookup results identical</td></tr><tr><td>Export</td><td><code>TestSDKExportCLIParity</code></td><td><strong>byte-identical export envelopes</strong> (MarshalIndent + trailing newline, identical JSON tags)</td></tr><tr><td>Persist</td><td><code>TestSDKPersistCLIParity</code></td><td>persisted document query-visible via CLI, byte-identical on SDK read-back, enumerable</td></tr><tr><td>Exchange cross-surface</td><td><code>TestSDKExchangeCrossSurfaceParity</code></td><td>export→import round trip identical across CLI and SDK surfaces</td></tr><tr><td>Exchange manifest</td><td><code>TestSDKExchangeManifestParity</code></td><td>manifest rendered identically by CLI and SDK</td></tr><tr><td>Import lifecycle</td><td><code>TestSDKImportOutcomes</code></td><td>CREATED / PRESENT-IDENTICAL / refusal postures match the Registry Mode doctrine of record</td></tr></tbody></table><p><strong>Fact:</strong> all parity tests pass. <strong>Inference:</strong> CLI ↔ SDK equivalence is 100% across</p><p>the realised surfaces (TD-SDK-R8 posture); no RG-1 governance divergence and no RG-2</p><p>conditioning divergence was observed anywhere in the suite.</p><p class="md-heading md-h2">4. Conditioning equivalence (AT-4 / SDK-C5)</p><table class="md-table"><thead><tr><th>Test</th><th>Equivalence proven</th></tr></thead><tbody><tr><td><code>TestUnderstandSinglePerspectiveEquivalence</code></td><td>single-perspective understanding through the SDK matches the accepted PC-02 posture</td></tr><tr><td><code>TestUnderstandLensChainEquivalence</code></td><td>lens-chain execution matches the accepted RL-2 posture</td></tr><tr><td><code>TestUnderstandPerspectiveSetEquivalence</code></td><td>multi-perspective execution matches the accepted MPV-RL-1 posture</td></tr><tr><td><code>TestUnderstandLensOrderingSensitivity</code></td><td>lens ordering changes the understanding exactly as accepted — sensitivity preserved, not suppressed (conditioned-lens fixtures carrying distinct vocabulary terms)</td></tr><tr><td><code>TestUnderstandSingleMemberDegrade</code></td><td>single-member perspective-set degradation posture preserved</td></tr></tbody></table><p><strong>Fact:</strong> all pass. <strong>Inference:</strong> SDK conditioning = CLI conditioning; the SDK</p><p>constructs the conditioning bundle only and never defines or alters a</p><p>multi-perspective semantic (SDK-C5 by construction).</p><p class="md-heading md-h2">5. Canonical-example validation (act §10)</p><p>The commission requires that future developers can reproduce EX-CONF, EX-EXCH and</p><p>EX-LENS-101 workflows through the SDK without shell commands. <strong>Fact:</strong> the</p><p>acceptance suite exercises the exact capabilities those examples walk through —</p><p>confidence-family query/inspection (EX-CONF row in SDK-R4), governed</p><p>export→exchange→import with agreement gate and lineage (EX-EXCH), and lens-chain</p><p>understanding with ordering sensitivity (EX-LENS-101). <strong>Inference:</strong> the canonical</p><p>example workflows are reproducible through the SDK surface; the parity tests double</p><p>as the machine-checkable form of each walkthrough&#39;s replay path (AC-SDK-R9 posture).</p><p class="md-heading md-h2">6. Rollback-gate statement (ADDENDUM-01 §3)</p><table class="md-table"><thead><tr><th>Gate</th><th>Trigger observed?</th><th>Evidence</th></tr></thead><tbody><tr><td>RG-1 Governance divergence</td><td><strong>No</strong></td><td>all AT-3 governance tests pass; write paths route through admission (SDK-R3 §2)</td></tr><tr><td>RG-2 Conditioning divergence</td><td><strong>No</strong></td><td>all AT-4 equivalence tests pass (§4)</td></tr><tr><td>RG-3 Traceability loss</td><td><strong>No</strong></td><td><code>TestSDKTracePreserved</code> passes; no lineage loss on exchange import (<code>TestSDKExchangeCrossSurfaceParity</code>)</td></tr><tr><td>RG-4 Stewardship boundary loss</td><td><strong>No</strong></td><td>no excluded internal imported (SDK-R3 §4); registry read-only by construction</td></tr><tr><td>RG-5 Contract instability</td><td><strong>No</strong></td><td>first realisation; envelopes byte-identical to CLI (§3)</td></tr></tbody></table><p><strong>SDK Recovery Ledger: empty.</strong> Zero rollback events, zero unclassified rollback</p><p>events (TD-SDK-R12 posture). No recovery protocol (RP-SDK-1..5) was invoked.</p><p class="md-heading md-h2">7. Estate-integrity statement</p><p><strong>Fact:</strong> the reference runtime <code>lrv</code> is untouched; no <code>internal/</code> or <code>cmd/</code> file</p><p>was modified; <code>git status</code> shows the SDK as additive-only. Replay, recovery,</p><p>governance and evidence-lineage doctrine were not altered in any respect — the SDK</p><p>is a surface over the runtime, never a second runtime (ADDENDUM-01 §11).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # SDK-R5 — SDK Replay Validation</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SDK-REALISATION-01 (§7 SDK-R5; §10 relationship to canonical examples) · ADDENDUM-01 (§4 AT-2 replay test, §3 RG-1/RG-2 rollback gates)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Workstream: T17-W1 WS-G · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SDK-REALISATION-01-DISPOSITION-01)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Evidence discipline: Fact = observed in the passing acceptance suite; confidence HIGH (~87%).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Purpose</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> Evidence that SDK execution preserves replay behaviour and produces CLI-identical</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> results for identical inputs — the AT-2 column of the acceptance suite and the RG-1</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> (governance divergence) / RG-2 (conditioning divergence) rollback-gate posture.</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ## 2. Replay determinism tests of record</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> | Test | What it proves |</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> |---|---|</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> | `TestSDKDispatchReplayDeterminism` | identical query dispatch over the same estate yields byte-identical rendered results across repeated SDK execution — the executor seam is deterministic through the SDK |</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> | `TestUnderstandReplayDeterminism` | understanding execution is byte-deterministic through the SDK (same perspective, lens chain, conditioning → same rendered formation), replicating the WSG-C3 §5–§7 digest-stable posture |</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> | `TestSDKVerifyAddressDeterminism` | repeated address verification yields stable posture — addressing determinism carries through the facade |</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> **Fact:** all three pass (`go test ./sdk/` → ok, 2026-12-10).</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> ## 3. CLI ↔ SDK equivalence tests of record (AT-1 / TD-SDK-R8)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> Parity is measured by building the real `lattice` / `lattice-exchange` binaries in</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> `TestMain`, executing the same operation through the CLI, and comparing rendered or</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> byte-level output against the SDK result:</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | Surface | Parity test | Equivalence measured |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> |---|---|---|</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | Query dispatch | `TestSDKDispatchQueryCLIParity` | rendered query results identical after banner stripping (`LATTICE: query` CLI stdout banner) and id materialisation normalisation (bare ids in `as: ids` form) |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | Discovery | `TestSDKDiscoverCLIParity` | rendered discovery results identical; request-ID appears twice in render (header + FD-DISCOVERY-RESULT-RECORDS prefix) and both are normalised on both sides |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | Object query | `TestSDKObjectQueryCLIParity` | status/document/trace identical (`--trace` flag enabled on CLI side for trace parity) |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | Verify record | `TestSDKVerifyRecordParity` | verify posture identical |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | Enumerate / list | `TestSDKEnumerateListParity` | listing identical |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | Lookup | `TestSDKLookupParity` | lookup results identical |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> | Export | `TestSDKExportCLIParity` | **byte-identical export envelopes** (MarshalIndent + trailing newline, identical JSON tags) |</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> | Persist | `TestSDKPersistCLIParity` | persisted document query-visible via CLI, byte-identical on SDK read-back, enumerable |</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> | Exchange cross-surface | `TestSDKExchangeCrossSurfaceParity` | export→import round trip identical across CLI and SDK surfaces |</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> | Exchange manifest | `TestSDKExchangeManifestParity` | manifest rendered identically by CLI and SDK |</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> | Import lifecycle | `TestSDKImportOutcomes` | CREATED / PRESENT-IDENTICAL / refusal postures match the Registry Mode doctrine of record |</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> **Fact:** all parity tests pass. **Inference:** CLI ↔ SDK equivalence is 100% across</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> the realised surfaces (TD-SDK-R8 posture); no RG-1 governance divergence and no RG-2</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> conditioning divergence was observed anywhere in the suite.</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> </span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> ## 4. Conditioning equivalence (AT-4 / SDK-C5)</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> </span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | Test | Equivalence proven |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> |---|---|</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | `TestUnderstandSinglePerspectiveEquivalence` | single-perspective understanding through the SDK matches the accepted PC-02 posture |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | `TestUnderstandLensChainEquivalence` | lens-chain execution matches the accepted RL-2 posture |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | `TestUnderstandPerspectiveSetEquivalence` | multi-perspective execution matches the accepted MPV-RL-1 posture |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | `TestUnderstandLensOrderingSensitivity` | lens ordering changes the understanding exactly as accepted — sensitivity preserved, not suppressed (conditioned-lens fixtures carrying distinct vocabulary terms) |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | `TestUnderstandSingleMemberDegrade` | single-member perspective-set degradation posture preserved |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> **Fact:** all pass. **Inference:** SDK conditioning = CLI conditioning; the SDK</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> constructs the conditioning bundle only and never defines or alters a</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> multi-perspective semantic (SDK-C5 by construction).</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> ## 5. Canonical-example validation (act §10)</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> </span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> The commission requires that future developers can reproduce EX-CONF, EX-EXCH and</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> EX-LENS-101 workflows through the SDK without shell commands. **Fact:** the</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> acceptance suite exercises the exact capabilities those examples walk through —</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> confidence-family query/inspection (EX-CONF row in SDK-R4), governed</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> export→exchange→import with agreement gate and lineage (EX-EXCH), and lens-chain</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> understanding with ordering sensitivity (EX-LENS-101). **Inference:** the canonical</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> example workflows are reproducible through the SDK surface; the parity tests double</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> as the machine-checkable form of each walkthrough&#39;s replay path (AC-SDK-R9 posture).</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> ## 6. Rollback-gate statement (ADDENDUM-01 §3)</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> | Gate | Trigger observed? | Evidence |</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> |---|---|---|</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> | RG-1 Governance divergence | **No** | all AT-3 governance tests pass; write paths route through admission (SDK-R3 §2) |</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> | RG-2 Conditioning divergence | **No** | all AT-4 equivalence tests pass (§4) |</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> | RG-3 Traceability loss | **No** | `TestSDKTracePreserved` passes; no lineage loss on exchange import (`TestSDKExchangeCrossSurfaceParity`) |</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> | RG-4 Stewardship boundary loss | **No** | no excluded internal imported (SDK-R3 §4); registry read-only by construction |</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> | RG-5 Contract instability | **No** | first realisation; envelopes byte-identical to CLI (§3) |</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> **SDK Recovery Ledger: empty.** Zero rollback events, zero unclassified rollback</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> events (TD-SDK-R12 posture). No recovery protocol (RP-SDK-1..5) was invoked.</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> </span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> ## 7. Estate-integrity statement</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> </span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> **Fact:** the reference runtime `lrv` is untouched; no `internal/` or `cmd/` file</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> was modified; `git status` shows the SDK as additive-only. Replay, recovery,</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> governance and evidence-lineage doctrine were not altered in any respect — the SDK</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> is a surface over the runtime, never a second runtime (ADDENDUM-01 §11).</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-0765ae39157937286a9f.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/SDK-R5-SDK-REPLAY-VALIDATION.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-0765ae39157937286a9f&quot;,
+  &quot;title&quot;: &quot;SDK-R5-SDK-REPLAY-VALIDATION.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-0765ae39157937286a9f&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-0765ae39157937286a9f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-0765ae39157937286a9f&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. WSG-C5-DEVELOPER-GUIDE-COMPANION.md — Draft.">
+<title>WSG-C5-DEVELOPER-GUIDE-COMPANION.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-b0c4216d145403c5533e","title":"WSG-C5-DEVELOPER-GUIDE-COMPANION.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-b0c4216d145403c5533e"],"source_passages":[{"source_id":"src-b0c4216d145403c5533e","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-b0c4216d145403c5533e","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>WSG-C5-DEVELOPER-GUIDE-COMPANION.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>268131485e5c810874884089e31fbd23a406d575e1756859e039aa733ced40bc</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">WSG-C5 — Developer Guide Companion</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-CANONICAL-01 (§11 WSG-C5)</p><p>Workstream: T17-W1 WS-G — Proof Of Usability</p><p>Date: 2026-12-10 · Status: EXECUTED · ACCEPTED (CANONICAL-01-DISPOSITION-01 §1, 2026-12-10)</p><p>Companion to WSG-C1/C2/C3. Written for developers and future agents; no programme-history knowledge required.</p></blockquote><p class="md-heading md-h2">1. What this companion is</p><p>The developer&#39;s map of the canonical examples: which packages realise</p><p>each behaviour, what invariants the code enforces, and the binding</p><p>documentation obligations any future WS-G developer work inherits. All</p><p>locator citations were verified against the realised repository.</p><p class="md-heading md-h2">2. Surface map — where each canonical behaviour lives</p><table class="md-table"><thead><tr><th>Behaviour</th><th>Realised in</th><th>Key locators</th></tr></thead><tbody><tr><td>Confidence value (declared, decimal, fail-closed)</td><td><code>cmd/lattice</code> lifecycle + understand</td><td><code>cmd/lattice/lifecycle.go L112, L136–151</code>; <code>cmd/lattice/understand.go L137–149</code></td></tr><tr><td>Confidence family (closed 50-vocabulary)</td><td><code>internal/confidence</code> (module-private closed surface)</td><td><code>internal/confidence/confidence.go L44–101</code> (vocabulary), <code>L131–150</code> (Profile), <code>L18–21</code> (orthogonality); bound by <code>confidence_test.go L106–150</code></td></tr><tr><td>Family carriage on descriptor runs</td><td><code>cmd/lrv</code></td><td><code>cmd/lrv/main.go L1003–1011</code> (validation), <code>L436–449</code> via <code>provider_llm.go</code> (wire contract); corpus vocabulary map <code>L1650–1690</code></td></tr><tr><td>Query by canonical confidence</td><td><code>internal/query</code></td><td><code>internal/query/request.go L77–81, L300–308</code></td></tr><tr><td>Exchange (export/gate/write-once)</td><td><code>internal/exchange</code> + <code>cmd/lattice-exchange</code></td><td><code>internal/exchange/exchange.go L163–288</code> (Export), <code>L314–327</code> (writeOnce, O_EXCL); <code>cmd/lattice-exchange/main.go L40–76</code> (flags, exit semantics)</td></tr><tr><td>Exchange (import/verify/extend/record)</td><td><code>internal/exchange</code></td><td><code>internal/exchange/import.go L95–254</code> (pipeline), <code>L219–231</code> (provenance extension), <code>L329–375</code> (extendAuthority, refuses fabrication)</td></tr><tr><td>Lens conditioning (canonical projection)</td><td><code>internal/lens</code></td><td><code>internal/lens/conditioning.go L1–38</code></td></tr><tr><td>Lens conflict doctrine</td><td><code>internal/lens</code></td><td><code>internal/lens/conflict.go L1–7</code></td></tr><tr><td>Lens replay (drift refused)</td><td><code>internal/lens</code></td><td><code>internal/lens/execute.go L252–262</code></td></tr><tr><td>Replayable journal stages</td><td><code>internal/journal</code></td><td><code>internal/journal/journal.go L33–43, L84–94</code> (weighted evaluation is replayable)</td></tr><tr><td>Multi-perspective execution (N runs)</td><td><code>cmd/lrv</code></td><td><code>cmd/lrv/main.go L105, L190–204</code> (not combinable with <code>-perspective-set</code>)</td></tr></tbody></table><p class="md-heading md-h2">3. Invariants the code enforces (do not weaken them)</p><p>These are the behaviours the canonical examples *teach*, and each is</p><p>load-bearing:</p><ol class="md-list"><li><strong>Fail-closed over silent repair</strong> — out-of-range confidence, Draft</li></ol><p>   perspectives, absent provenance mappings, digest mismatches: refused,</p><p>   never clamped/defaulted/fabricated.</p><ol class="md-list"><li><strong>Write-once evidence surfaces</strong> — exchange points, import reports,</li></ol><p>   exchange records. <code>O_EXCL</code>, ET-1 on collision, exit 1. Evidence is</p><p>   never a mutable workspace.</p><ol class="md-list"><li><strong>Provenance extend-never-replace</strong> — <code>extendAuthority</code> preserves all</li></ol><p>   pre-existing keys and refuses to act where provenance is not genuinely</p><p>   declared (KEM §10).</p><ol class="md-list"><li><strong>Gate twice</strong> — authority-trust evaluated at origin *and* at receiver</li></ol><p>   on the artefact as received, before extension: &quot;provenance may travel,</p><p>   trust remains local&quot;.</p><ol class="md-list"><li><strong>Determinism with disclosed variance</strong> — reruns are byte-identical</li></ol><p>   except explicitly disclosed, never-digested fields (e.g. execution</p><p>   timestamp). Lens replay drift is an error.</p><ol class="md-list"><li><strong>Conflict is visible, not decided</strong> — visibility strategy attributes</li></ol><p>   all matches; protected-lens conflicts resolve only by declared</p><p>   governance values.</p><ol class="md-list"><li><strong>Governance gates interpretation instruments</strong> — only Active</li></ol><p>   perspectives/lenses execute (E-ENUM-MEMBERSHIP refusal).</p><p class="md-heading md-h2">4. Invocation guidance (CF-WSG-5 — binding)</p><p>Keep two deliberately distinct paths distinct in any code or docs you</p><p>write:</p><ul class="md-list"><li><strong>Lens conditioning — ONE formation:</strong> <code>-lenses</code> on <code>lattice understand</code></li></ul><p>  conditions a single understanding (chain, vocabularies, conditioning</p><p>  carried on the event; ordering significant).</p><ul class="md-list"><li><strong>Multi-perspective — N independent runs:</strong> <code>-multi-perspective</code> on</li></ul><p>  <code>lrv</code> executes one independent run per declared perspective of a</p><p>  descriptor. Not combinable with <code>-perspective-set</code> (<code>cmd/lrv/main.go L190–204</code>).</p><ul class="md-list"><li><strong>Perspective sets condition one formation</strong> — <code>-perspective-set</code> +</li></ul><p>  <code>-conflict-strategy {priority|weighted|ordered|visibility|hybrid}</code> on</p><p>  <code>understand</code>.</p><p>Any future SDK/API work must preserve this triangle; collapsing them</p><p>would silently change understanding semantics.</p><p class="md-heading md-h2">5. The SDK gap (honest boundary)</p><p><code>internal/</code> packages are module-private and not importable outside the</p><p><code>lattice</code> module — the realised integration surface today is the CLI.</p><p>There is <strong>no SDK yet</strong>; scheduled P2-5 (WSG-D5 §1). Do not describe the</p><p>CLI as an SDK, and do not import <code>internal/...</code> from external code.</p><p class="md-heading md-h2">6. Runtime distinction for developers (R-17-5)</p><table class="md-table"><thead><tr><th>Runtime</th><th>Entry points</th><th>Modification regime</th></tr></thead><tbody><tr><td>Reference Runtime</td><td><code>cmd/lrv</code></td><td>Protected Programme Asset: behavioural change classes LC-1..LC-9 require an explicit Authority act; routine no-behavioural-change work (bug fix, refactor, docs, perf, build, ergonomics) proceeds freely</td></tr><tr><td>Operational Runtime</td><td><code>cmd/lattice</code>, <code>cmd/lattice-exchange</code>, <code>cmd/lifecycle</code>, <code>cmd/understanding</code>, …</td><td>WS-G commissioning regime (serial commissions, R-17-4)</td></tr><tr><td>Application Runtime</td><td>none realised</td><td>Future (P5, deferred; AG-4)</td></tr></tbody></table><p>Canonical examples are teaching instruments built on the *operational*</p><p>runtime, with the reference runtime cited where it is the authoritative</p><p>evidence source (journal replay, corpus runs).</p><p class="md-heading md-h2">7. Documentation obligations inherited by this work (DP-1..DP-6, binding)</p><p>Every WS-G documentation artefact — including the three canonical</p><p>examples — must preserve explicitly:</p><table class="md-table"><thead><tr><th>DP</th><th>Behaviour</th><th>Where preserved in this programme</th></tr></thead><tbody><tr><td>DP-1</td><td>Lens Behaviour</td><td>WSG-C3 in full</td></tr><tr><td>DP-2</td><td>Perspective Conditioning</td><td>WSG-C3 §5–§6, §7</td></tr><tr><td>DP-3</td><td>Knowledge Evolution</td><td>WSG-C1 §2, §3 (evolution row), §7</td></tr><tr><td>DP-4</td><td>Governed Knowledge Transfer</td><td>WSG-C2 in full</td></tr><tr><td>DP-5</td><td>Operational Recovery</td><td>Recovery surfaces not yet built (P3/P4). Preserved here as: the doctrine pointer (lens vocabulary <code>recovery, availability, restart, failure, observability</code> — WSG-C3 §5) and the honest open-work record in WSG-C4 §7. Not claimed realised.</td></tr><tr><td>DP-6</td><td>Governed Runtime Behaviour</td><td>WSG-C1 §4 (fail-closed), WSG-C2 §6 (refusals), WSG-C3 §9 (governance gating); companions §4</td></tr></tbody></table><p class="md-heading md-h2">8. Extension guidance for future agents</p><ul class="md-list"><li><strong>Adding a stewardship surface?</strong> First name the stewardship</li></ul><p>  responsibility it exercises (WSG-D5 §0); if you cannot, it is</p><p>  technical decomposition and does not belong (WSG-D3 §3).</p><ul class="md-list"><li><strong>Adding a lens?</strong> New lens vocabulary beyond the harness map and the</li></ul><p>  four estate lenses touches lens-corpus scope — currently future-LRV2</p><p>  territory (CF-LRV2-3 routed; DECOR Routed Items); do not extend in</p><p>  WS-G without an Authority act.</p><ul class="md-list"><li><strong>Adding a store provider?</strong> Respect the storage spectrum findings</li></ul><p>  (WSG-D2 §1): single-owner vs multi-connection is a service-by-service</p><p>  decision; no postgres-everywhere.</p><ul class="md-list"><li><strong>Testing:</strong> the canonical walkthroughs double as integration-script</li></ul><p>  material — every command in WSG-C1 §4–§6, WSG-C2 §4–§6, WSG-C3 §5–§7</p><p>  is verified-executable against throwaway directories.</p><p><strong>Confidence Score: 86 · Level: HIGH</strong> — locators verified against the</p><p>realised repository; invariants stated as enforced behaviours observed in</p><p>execution, not aspirations.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # WSG-C5 — Developer Guide Companion</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-CANONICAL-01 (§11 WSG-C5)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Workstream: T17-W1 WS-G — Proof Of Usability</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Date: 2026-12-10 · Status: EXECUTED · ACCEPTED (CANONICAL-01-DISPOSITION-01 §1, 2026-12-10)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Companion to WSG-C1/C2/C3. Written for developers and future agents; no programme-history knowledge required.</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ## 1. What this companion is</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> The developer&#39;s map of the canonical examples: which packages realise</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> each behaviour, what invariants the code enforces, and the binding</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> documentation obligations any future WS-G developer work inherits. All</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> locator citations were verified against the realised repository.</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ## 2. Surface map — where each canonical behaviour lives</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> | Behaviour | Realised in | Key locators |</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> |---|---|---|</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> | Confidence value (declared, decimal, fail-closed) | `cmd/lattice` lifecycle + understand | `cmd/lattice/lifecycle.go L112, L136–151`; `cmd/lattice/understand.go L137–149` |</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> | Confidence family (closed 50-vocabulary) | `internal/confidence` (module-private closed surface) | `internal/confidence/confidence.go L44–101` (vocabulary), `L131–150` (Profile), `L18–21` (orthogonality); bound by `confidence_test.go L106–150` |</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> | Family carriage on descriptor runs | `cmd/lrv` | `cmd/lrv/main.go L1003–1011` (validation), `L436–449` via `provider_llm.go` (wire contract); corpus vocabulary map `L1650–1690` |</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> | Query by canonical confidence | `internal/query` | `internal/query/request.go L77–81, L300–308` |</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> | Exchange (export/gate/write-once) | `internal/exchange` + `cmd/lattice-exchange` | `internal/exchange/exchange.go L163–288` (Export), `L314–327` (writeOnce, O_EXCL); `cmd/lattice-exchange/main.go L40–76` (flags, exit semantics) |</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | Exchange (import/verify/extend/record) | `internal/exchange` | `internal/exchange/import.go L95–254` (pipeline), `L219–231` (provenance extension), `L329–375` (extendAuthority, refuses fabrication) |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> | Lens conditioning (canonical projection) | `internal/lens` | `internal/lens/conditioning.go L1–38` |</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | Lens conflict doctrine | `internal/lens` | `internal/lens/conflict.go L1–7` |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | Lens replay (drift refused) | `internal/lens` | `internal/lens/execute.go L252–262` |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | Replayable journal stages | `internal/journal` | `internal/journal/journal.go L33–43, L84–94` (weighted evaluation is replayable) |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | Multi-perspective execution (N runs) | `cmd/lrv` | `cmd/lrv/main.go L105, L190–204` (not combinable with `-perspective-set`) |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> ## 3. Invariants the code enforces (do not weaken them)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> These are the behaviours the canonical examples *teach*, and each is</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> load-bearing:</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 1. **Fail-closed over silent repair** — out-of-range confidence, Draft</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    perspectives, absent provenance mappings, digest mismatches: refused,</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    never clamped/defaulted/fabricated.</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> 2. **Write-once evidence surfaces** — exchange points, import reports,</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    exchange records. `O_EXCL`, ET-1 on collision, exit 1. Evidence is</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a>    never a mutable workspace.</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> 3. **Provenance extend-never-replace** — `extendAuthority` preserves all</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    pre-existing keys and refuses to act where provenance is not genuinely</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>    declared (KEM §10).</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 4. **Gate twice** — authority-trust evaluated at origin *and* at receiver</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a>    on the artefact as received, before extension: &quot;provenance may travel,</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>    trust remains local&quot;.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 5. **Determinism with disclosed variance** — reruns are byte-identical</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>    except explicitly disclosed, never-digested fields (e.g. execution</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a>    timestamp). Lens replay drift is an error.</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> 6. **Conflict is visible, not decided** — visibility strategy attributes</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>    all matches; protected-lens conflicts resolve only by declared</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a>    governance values.</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> 7. **Governance gates interpretation instruments** — only Active</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>    perspectives/lenses execute (E-ENUM-MEMBERSHIP refusal).</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> </span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> ## 4. Invocation guidance (CF-WSG-5 — binding)</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> Keep two deliberately distinct paths distinct in any code or docs you</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> write:</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> - **Lens conditioning — ONE formation:** `-lenses` on `lattice understand`</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   conditions a single understanding (chain, vocabularies, conditioning</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   carried on the event; ordering significant).</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> - **Multi-perspective — N independent runs:** `-multi-perspective` on</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   `lrv` executes one independent run per declared perspective of a</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   descriptor. Not combinable with `-perspective-set` (`cmd/lrv/main.go L190–204`).</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> - **Perspective sets condition one formation** — `-perspective-set` +</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   `-conflict-strategy {priority|weighted|ordered|visibility|hybrid}` on</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   `understand`.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> Any future SDK/API work must preserve this triangle; collapsing them</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> would silently change understanding semantics.</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> </span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> ## 5. The SDK gap (honest boundary)</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> `internal/` packages are module-private and not importable outside the</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> `lattice` module — the realised integration surface today is the CLI.</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> There is **no SDK yet**; scheduled P2-5 (WSG-D5 §1). Do not describe the</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> CLI as an SDK, and do not import `internal/...` from external code.</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ## 6. Runtime distinction for developers (R-17-5)</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> | Runtime | Entry points | Modification regime |</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> |---|---|---|</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> | Reference Runtime | `cmd/lrv` | Protected Programme Asset: behavioural change classes LC-1..LC-9 require an explicit Authority act; routine no-behavioural-change work (bug fix, refactor, docs, perf, build, ergonomics) proceeds freely |</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> | Operational Runtime | `cmd/lattice`, `cmd/lattice-exchange`, `cmd/lifecycle`, `cmd/understanding`, … | WS-G commissioning regime (serial commissions, R-17-4) |</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> | Application Runtime | none realised | Future (P5, deferred; AG-4) |</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> </span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> Canonical examples are teaching instruments built on the *operational*</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> runtime, with the reference runtime cited where it is the authoritative</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> evidence source (journal replay, corpus runs).</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> ## 7. Documentation obligations inherited by this work (DP-1..DP-6, binding)</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> Every WS-G documentation artefact — including the three canonical</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> examples — must preserve explicitly:</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> | DP | Behaviour | Where preserved in this programme |</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> |---|---|---|</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> | DP-1 | Lens Behaviour | WSG-C3 in full |</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> | DP-2 | Perspective Conditioning | WSG-C3 §5–§6, §7 |</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> | DP-3 | Knowledge Evolution | WSG-C1 §2, §3 (evolution row), §7 |</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> | DP-4 | Governed Knowledge Transfer | WSG-C2 in full |</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> | DP-5 | Operational Recovery | Recovery surfaces not yet built (P3/P4). Preserved here as: the doctrine pointer (lens vocabulary `recovery, availability, restart, failure, observability` — WSG-C3 §5) and the honest open-work record in WSG-C4 §7. Not claimed realised. |</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> | DP-6 | Governed Runtime Behaviour | WSG-C1 §4 (fail-closed), WSG-C2 §6 (refusals), WSG-C3 §9 (governance gating); companions §4 |</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ## 8. Extension guidance for future agents</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> </span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> - **Adding a stewardship surface?** First name the stewardship</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   responsibility it exercises (WSG-D5 §0); if you cannot, it is</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   technical decomposition and does not belong (WSG-D3 §3).</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> - **Adding a lens?** New lens vocabulary beyond the harness map and the</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a>   four estate lenses touches lens-corpus scope — currently future-LRV2</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   territory (CF-LRV2-3 routed; DECOR Routed Items); do not extend in</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>   WS-G without an Authority act.</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> - **Adding a store provider?** Respect the storage spectrum findings</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>   (WSG-D2 §1): single-owner vs multi-connection is a service-by-service</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>   decision; no postgres-everywhere.</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> - **Testing:** the canonical walkthroughs double as integration-script</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>   material — every command in WSG-C1 §4–§6, WSG-C2 §4–§6, WSG-C3 §5–§7</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>   is verified-executable against throwaway directories.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> </span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> **Confidence Score: 86 · Level: HIGH** — locators verified against the</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> realised repository; invariants stated as enforced behaviours observed in</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> execution, not aspirations.</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-b0c4216d145403c5533e.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/WSG-C5-DEVELOPER-GUIDE-COMPANION.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-b0c4216d145403c5533e&quot;,
+  &quot;title&quot;: &quot;WSG-C5-DEVELOPER-GUIDE-COMPANION.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-b0c4216d145403c5533e&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b0c4216d145403c5533e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-b0c4216d145403c5533e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. UT-D2-UNDERSTANDING-DIVERGENCE-MODEL.md — Draft.">
+<title>UT-D2-UNDERSTANDING-DIVERGENCE-MODEL.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-63242ccee0bc94b14425","title":"UT-D2-UNDERSTANDING-DIVERGENCE-MODEL.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-63242ccee0bc94b14425"],"source_passages":[{"source_id":"src-63242ccee0bc94b14425","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-63242ccee0bc94b14425","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>UT-D2-UNDERSTANDING-DIVERGENCE-MODEL.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>784e4684e40e37b0eabc972f0780e906f3201328406dc0c5554626d3767ab82e</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">UT-D2 — Understanding Divergence Model</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 (+ Addendum A1) · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>When do two understandings stand as equivalent, competing or divergent — and what is the divergence of record from which Understanding Tension is derived?</p><p class="md-heading md-h2">2. Divergence digest of record</p><p>The divergence digest is <code>DivergenceDigest</code> (<code>internal/synthesis/tension.go</code>): SHA-256 over the canonical YAML marshalling of</p><p>```go</p><p>type understandingDivergenceDigestInput struct {</p><p>    UnderstandingResults   []map[string]any</p><p>    UnderstandingSignals   []map[string]any</p><p>    CanonicalInputDigests  map[string]any</p><p>}</p><p>```</p><p><strong>Record identity is deliberately excluded from the digest input.</strong> Two understandings formed over equivalent inputs producing equivalent formed outcomes therefore carry *the same divergence digest* — equivalent formed outcomes never compete, no matter which record carries them. This is the replay-identity principle (UTT-1) expressed structurally rather than by special case.</p><p>The digest is <strong>verified against carriage</strong>: each admitted understanding&#39;s <code>ComputeDigest</code> result is checked against its carried <code>CanonicalProductionDigest</code> before it may contribute (UTT-N1 — a corrupted digest is a typed refusal, not a derivation input).</p><p class="md-heading md-h2">3. Classification of record</p><table class="md-table"><thead><tr><th>Class</th><th>Condition</th><th>Consequence</th></tr></thead><tbody><tr><td><strong>Equivalent</strong></td><td>Same divergence digest within the same formation scope</td><td>No signal, no contributor — no tension produced</td></tr><tr><td><strong>Competing</strong></td><td>Distinct divergence digests within the same formation scope (<code>reasoning-goal</code> pin)</td><td>Formation-scope assessment over <code>ECOS-UNDERSTANDING-SCOPE:&lt;goal&gt;</code></td></tr><tr><td><strong>Divergent (recorded opposition)</strong></td><td><code>conceptual-opposition</code> marker naming an existing, non-superseded understanding with a distinct divergence digest</td><td>Pairwise assessment over <code>ECOS-UNDERSTANDING:&lt;idA&gt;-&gt;ECOS-UNDERSTANDING:&lt;idB&gt;</code> (both sides class-qualified, sorted, unordered-pair dedupe)</td></tr></tbody></table><p>Superseded understandings — any record on a Supersedes chain, or named as a supersession target — are excluded from every class of derivation (UTT-N5).</p><p class="md-heading md-h2">4. Weight and band of record</p><p>All contributors carry the uniform <code>UnderstandingDivergenceWeight = 0.6</code>. Score resolution rides the accepted <code>tension.Assess</code> formula (<code>2·W2/(W1+W2) · min(1, (W1+W2)/2)</code>) with no understanding-axis adjustments, and band resolution rides the accepted <code>tension.BandFor</code> ladder:</p><ul class="md-list"><li>canonical two-way pair (0.6 vs 0.6) → score 0.6 → <strong>HIGH</strong>;</li><li>volume effects (one understanding declaring opposition against multiple holders: 1.2 vs 0.6) → score 0.6 → <strong>HIGH</strong> — declared opposition is not diluted below HIGH, and never exceeds it.</li></ul><p>The weighting model is deliberately degenerate (uniform) so no future contributor-count heuristic can silently change band resolution without a derivation-revision change.</p><p class="md-heading md-h2">5. Formation scope of record</p><p><code>formationScopeOf</code> resolves the declared formation scope from the <code>reasoning-goal</code> replay pin. The pin is the commission&#39;s declared replay pin for formation (the formation scope declared at formation time, carried verbatim). A missing, non-string or empty pin is a typed refusal — formation scope is declared, never assumed. Scope identity is <code>ECOS-UNDERSTANDING-SCOPE:&lt;goal&gt;</code>, keeping the scope namespace disjoint from record-pair scopes.</p><p class="md-heading md-h2">6. Scenario battery (UT-G1)</p><p><code>TestUTG1DivergenceScenarios</code> (<code>internal/synthesis/tension_test.go</code>) evidences the formal derivation explanation across the required scenarios:</p><table class="md-table"><thead><tr><th>Scenario</th><th>Divergence axis exercised</th><th>Expected posture</th></tr></thead><tbody><tr><td>(a) results divergence</td><td><code>UnderstandingResults</code> differ, same goal</td><td>formation-scope assessment, HIGH, 2 contributors</td></tr><tr><td>(b) signals divergence</td><td><code>UnderstandingSignals</code> differ, same goal</td><td>formation-scope assessment, HIGH, 2 contributors</td></tr><tr><td>(c) recorded opposition</td><td>explicit <code>conceptual-opposition</code> marker, distinct digests</td><td>pair-scope assessment, HIGH, 2 contributors</td></tr><tr><td>(d) volume</td><td>mutual declarations A↔B</td><td>single deduped pair assessment (UTT-N4)</td></tr><tr><td>(e) equivalence</td><td>identical divergence digests, same goal</td><td><strong>no</strong> assessment over the scope — equivalence arm signalled</td></tr></tbody></table><p class="md-heading md-h2">7. Finding / Evidence / Determination / Implication</p><ul class="md-list"><li><strong>Finding</strong>: divergence of record is fully specified — digest input, classification, weight, band and scope identity are all closed and versioned under <code>tension-derivation-r1</code>.</li><li><strong>Evidence</strong>: <code>DivergenceDigest</code>, <code>formationScopeOf</code>, <code>oppositionTargets</code>, <code>understandingContributor</code> and <code>DeriveUnderstandingTensionSignals</code> in <code>internal/synthesis/tension.go</code>; <code>TestUTT1EquivalenceProducesNoTension</code>, <code>TestUTT2CompetingUnderstandingsSignal</code>, <code>TestUTG1DivergenceScenarios</code>, <code>TestEqualDivergenceOppositionProducesNoContributors</code>, <code>TestUTTN5SupersededChainExcluded</code> — all PASS.</li><li><strong>Determination</strong>: the Understanding Divergence Model of record is realised and evidenced; equivalent understandings do not create tension, divergent understandings do.</li><li><strong>Implication</strong>: future divergence-driver extensions (TDI-D6) require a derivation-revision change, not an amendment to accepted doctrine.</li></ul><p class="md-heading md-h2">8. Determination</p><p>The Understanding Divergence Model is accepted as realised: SHA-256 divergence digest over results/signals/canonical-input-digests with record identity excluded; Equivalent/Competing/Divergent classification; uniform 0.6 weight with HIGH canonical band; declared formation scope with fail-closed pin discipline; superseded exclusion throughout.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # UT-D2 — Understanding Divergence Model</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01 (+ Addendum A1) · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-UNDERSTANDING-TENSION-REALISATION-01-DISPOSITION-01)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## 1. Question of record</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> When do two understandings stand as equivalent, competing or divergent — and what is the divergence of record from which Understanding Tension is derived?</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ## 2. Divergence digest of record</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> The divergence digest is `DivergenceDigest` (`internal/synthesis/tension.go`): SHA-256 over the canonical YAML marshalling of</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> ```go</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> type understandingDivergenceDigestInput struct {</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a>     UnderstandingResults   []map[string]any</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>     UnderstandingSignals   []map[string]any</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>     CanonicalInputDigests  map[string]any</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> }</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> ```</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> **Record identity is deliberately excluded from the digest input.** Two understandings formed over equivalent inputs producing equivalent formed outcomes therefore carry *the same divergence digest* — equivalent formed outcomes never compete, no matter which record carries them. This is the replay-identity principle (UTT-1) expressed structurally rather than by special case.</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> The digest is **verified against carriage**: each admitted understanding&#39;s `ComputeDigest` result is checked against its carried `CanonicalProductionDigest` before it may contribute (UTT-N1 — a corrupted digest is a typed refusal, not a derivation input).</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> ## 3. Classification of record</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | Class | Condition | Consequence |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> |---|---|---|</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | **Equivalent** | Same divergence digest within the same formation scope | No signal, no contributor — no tension produced |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | **Competing** | Distinct divergence digests within the same formation scope (`reasoning-goal` pin) | Formation-scope assessment over `ECOS-UNDERSTANDING-SCOPE:&lt;goal&gt;` |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | **Divergent (recorded opposition)** | `conceptual-opposition` marker naming an existing, non-superseded understanding with a distinct divergence digest | Pairwise assessment over `ECOS-UNDERSTANDING:&lt;idA&gt;-&gt;ECOS-UNDERSTANDING:&lt;idB&gt;` (both sides class-qualified, sorted, unordered-pair dedupe) |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> Superseded understandings — any record on a Supersedes chain, or named as a supersession target — are excluded from every class of derivation (UTT-N5).</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ## 4. Weight and band of record</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> All contributors carry the uniform `UnderstandingDivergenceWeight = 0.6`. Score resolution rides the accepted `tension.Assess` formula (`2·W2/(W1+W2) · min(1, (W1+W2)/2)`) with no understanding-axis adjustments, and band resolution rides the accepted `tension.BandFor` ladder:</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> - canonical two-way pair (0.6 vs 0.6) → score 0.6 → **HIGH**;</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> - volume effects (one understanding declaring opposition against multiple holders: 1.2 vs 0.6) → score 0.6 → **HIGH** — declared opposition is not diluted below HIGH, and never exceeds it.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> The weighting model is deliberately degenerate (uniform) so no future contributor-count heuristic can silently change band resolution without a derivation-revision change.</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> ## 5. Formation scope of record</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> `formationScopeOf` resolves the declared formation scope from the `reasoning-goal` replay pin. The pin is the commission&#39;s declared replay pin for formation (the formation scope declared at formation time, carried verbatim). A missing, non-string or empty pin is a typed refusal — formation scope is declared, never assumed. Scope identity is `ECOS-UNDERSTANDING-SCOPE:&lt;goal&gt;`, keeping the scope namespace disjoint from record-pair scopes.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> ## 6. Scenario battery (UT-G1)</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> `TestUTG1DivergenceScenarios` (`internal/synthesis/tension_test.go`) evidences the formal derivation explanation across the required scenarios:</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | Scenario | Divergence axis exercised | Expected posture |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> |---|---|---|</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | (a) results divergence | `UnderstandingResults` differ, same goal | formation-scope assessment, HIGH, 2 contributors |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | (b) signals divergence | `UnderstandingSignals` differ, same goal | formation-scope assessment, HIGH, 2 contributors |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | (c) recorded opposition | explicit `conceptual-opposition` marker, distinct digests | pair-scope assessment, HIGH, 2 contributors |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | (d) volume | mutual declarations A↔B | single deduped pair assessment (UTT-N4) |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | (e) equivalence | identical divergence digests, same goal | **no** assessment over the scope — equivalence arm signalled |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ## 7. Finding / Evidence / Determination / Implication</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> - **Finding**: divergence of record is fully specified — digest input, classification, weight, band and scope identity are all closed and versioned under `tension-derivation-r1`.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> - **Evidence**: `DivergenceDigest`, `formationScopeOf`, `oppositionTargets`, `understandingContributor` and `DeriveUnderstandingTensionSignals` in `internal/synthesis/tension.go`; `TestUTT1EquivalenceProducesNoTension`, `TestUTT2CompetingUnderstandingsSignal`, `TestUTG1DivergenceScenarios`, `TestEqualDivergenceOppositionProducesNoContributors`, `TestUTTN5SupersededChainExcluded` — all PASS.</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> - **Determination**: the Understanding Divergence Model of record is realised and evidenced; equivalent understandings do not create tension, divergent understandings do.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> - **Implication**: future divergence-driver extensions (TDI-D6) require a derivation-revision change, not an amendment to accepted doctrine.</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ## 8. Determination</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> </span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> The Understanding Divergence Model is accepted as realised: SHA-256 divergence digest over results/signals/canonical-input-digests with record identity excluded; Equivalent/Competing/Divergent classification; uniform 0.6 weight with HIGH canonical band; declared formation scope with fail-closed pin discipline; superseded exclusion throughout.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-63242ccee0bc94b14425.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/UT-D2-UNDERSTANDING-DIVERGENCE-MODEL.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-63242ccee0bc94b14425&quot;,
+  &quot;title&quot;: &quot;UT-D2-UNDERSTANDING-DIVERGENCE-MODEL.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-63242ccee0bc94b14425&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-63242ccee0bc94b14425&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-63242ccee0bc94b14425&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

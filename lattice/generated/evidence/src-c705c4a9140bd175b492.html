@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. WSG-SR7-REGISTRYHUB-DETERMINATION-REPORT.md — Draft.">
+<title>WSG-SR7-REGISTRYHUB-DETERMINATION-REPORT.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-c705c4a9140bd175b492","title":"WSG-SR7-REGISTRYHUB-DETERMINATION-REPORT.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-c705c4a9140bd175b492"],"source_passages":[{"source_id":"src-c705c4a9140bd175b492","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-c705c4a9140bd175b492","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>WSG-SR7-REGISTRYHUB-DETERMINATION-REPORT.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>9a5879d02da07071af8292370323fce69cb602dfba483ed106b97b308e90a5cc</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">WSG-SR7 — RegistryHub Determination Report</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01 (§13 WSG-SR7; §14 acceptance criteria; §16 authority intent)</p><p>Workstream: T17-W1 WS-G · Programme: ECOS-F:17 · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01-DISPOSITION-01)</p><p>Consolidates: WSG-SR1 (inventory) · WSG-SR2 (command model) · WSG-SR3 (surface matrix) · WSG-SR4 (scaling) · WSG-SR5 (storage) · WSG-SR6 (authority boundary).</p><p>Evidence discipline: Fact = verified; Inference = derived; confidence HIGH (~87%).</p></blockquote><p class="md-heading md-h2">1. Determination of record</p><p>**RegistryHub is definable as the first fully-defined stewardship service</p><p>implementation pattern — a stateless, read-plane service over the authoritative</p><p>registry estate, with governance-coupled writes remaining at the steward surface</p><p>and dissemination flowing one-way with disclosed register revision.**</p><ul class="md-list"><li>Phase-1 scope was definition-only (commission §3); <strong>no code was changed</strong> and</li></ul><p>  no service was implemented. The determination defines the pattern a subsequent</p><p>  implementation commission realises.</p><ul class="md-list"><li>The registry read plane already exists on CLI and SDK surfaces (Fact); Phase 1</li></ul><p>  contributes the *service pattern*, not new capability — except one defined</p><p>  new semantic: <code>registry resolve</code> (ADR-0153-conformant, fail-closed,</p><p>  single-classification).</p><p class="md-heading md-h2">2. The Phase-1 core question answered</p><p>**How does an operational runtime consume registry functionality without</p><p>coupling itself to registry implementation?**</p><p>Through the service pattern of record:</p><ol class="md-list"><li><strong>Consume through declared operation surfaces, not implementation.</strong> Consumers</li></ol><p>   use the registry operation set (list/inspect/query/resolve/families/validate)</p><p>   over the certified provider contract — never registry internals. The gating</p><p>   discipline is repository-layer Registry Mode, provider-portable by</p><p>   construction (WSG-SR5 §1), so consumers are decoupled from store engine,</p><p>   estate layout and admission internals alike.</p><ol class="md-list"><li><strong>Consume revision-consistent meaning.</strong> Every read is conformed to</li></ol><p>   RegisterRevision 18 (RM-1, sourced never invented); every disseminated copy</p><p>   discloses its revision; staleness refuses rather than silently serves</p><p>   (RC-05 posture). Consumers couple to *revision-stamped meaning*, not to</p><p>   estate state.</p><ol class="md-list"><li><strong>Consume through stewardship ownership.</strong> The service surface is the</li></ol><p>   RegistryHub stewardship domain&#39;s declared duty (Family Review, Registry</p><p>   Inspection; WSG-D3/D5), so consumer coupling is to a stewardship</p><p>   responsibility, which is precisely the commission §2 principle.</p><p class="md-heading md-h2">3. Acceptance criteria (commission §14)</p><table class="md-table"><thead><tr><th>AC</th><th>Criterion</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody><tr><td>AC-WSG-SR1</td><td>Registry capabilities mapped</td><td><strong>SATISFIED</strong></td><td>10-capability inventory with doctrine bases (WSG-SR1 §2)</td></tr><tr><td>AC-WSG-SR2</td><td>Command surfaces defined</td><td><strong>SATISFIED</strong></td><td>six-command model with semantics + surface verdicts (WSG-SR2 §2), Makefile posture explicit (WSG-SR2 §1, §4)</td></tr><tr><td>AC-WSG-SR3</td><td>Authority boundaries explicit</td><td><strong>SATISFIED</strong></td><td>role table + steward placement (WSG-SR6 §2–§3)</td></tr><tr><td>AC-WSG-SR4</td><td>Scaling characteristics documented</td><td><strong>SATISFIED</strong></td><td>SR-1..SR-4 answered with verdicts (WSG-SR4 §2–§6)</td></tr><tr><td>AC-WSG-SR5</td><td>Storage suitability documented</td><td><strong>SATISFIED</strong></td><td>fs/sqlite/postgres verdicts + AR-1..AR-3 (WSG-SR5 §1–§4)</td></tr><tr><td>AC-WSG-SR6</td><td>Authority vs dissemination split explained</td><td><strong>SATISFIED</strong></td><td>one-directional flow + independent role classification (WSG-SR6 §1–§4)</td></tr><tr><td>AC-WSG-SR7</td><td>Independent reviewer can explain why RegistryHub exists</td><td><strong>SATISFIED</strong></td><td>§2 of this report: consume registry capability without coupling to registry implementation, under stewardship ownership</td></tr><tr><td>AC-WSG-SR8</td><td>Independent reviewer can explain how RegistryHub differs from the Registry</td><td><strong>SATISFIED</strong></td><td>steward vs authority; stateless service plane vs authoritative estate; gatekeeping vs authorship; four structural preventions of the §15 failure mode (WSG-SR6 §3–§4)</td></tr></tbody></table><p class="md-heading md-h2">4. Commission questions ledger</p><table class="md-table"><thead><tr><th>Question</th><th>Answer of record</th><th>Where</th></tr></thead><tbody><tr><td>SR-1 readers without coordination</td><td>Yes — stateless read plane, revision-consistent</td><td>WSG-SR4 §2</td></tr><tr><td>SR-2 write governance coupling</td><td>Yes — mandatory (RM-1/RM-2)</td><td>WSG-SR4 §3</td></tr><tr><td>SR-3 reads from disseminated copies</td><td>Yes, conditionally — revision-disclosed</td><td>WSG-SR4 §4</td></tr><tr><td>SR-4 caches without authority</td><td>Yes, conditionally — governed promotion only</td><td>WSG-SR4 §5</td></tr><tr><td>AR-1 filesystem operation</td><td>Yes — operational today (default provider)</td><td>WSG-SR5 §2</td></tr><tr><td>AR-2 SQLite insufficiency point</td><td>Concurrent writers / networked fan-in / definition fan-in growth</td><td>WSG-SR5 §3</td></tr><tr><td>AR-3 Postgres-preferred functions</td><td>Concurrent definition writes; multi-service fan-in; operational-scale reconcile/audit; future write APIs</td><td>WSG-SR5 §4</td></tr><tr><td>AR-4 dissemination location</td><td>Exchange/locality boundary, never the authoritative store</td><td>WSG-SR5 §5</td></tr><tr><td>AR-5 authority</td><td>The Registry (ADR-0151..0159 + estates); RegistryHub is steward</td><td>WSG-SR5 §6, WSG-SR6 §5</td></tr><tr><td>Command surfaces CLI/SDK/API/Hybrid</td><td>Hybrid — CLI + SDK; Service API deferred (OUTCOME-C)</td><td>WSG-SR2 §1</td></tr></tbody></table><p class="md-heading md-h2">5. The service pattern of record (commission §16 — reference model for successor services)</p><p>The RegistryHub pattern, generalised for Pathfinder, Synthesis, Governance,</p><p>Iceberg and future service realisation:</p><p>```</p><p>STEWARDSHIP DOMAIN (responsibility of record — WSG-D3/D5)</p><p>   ↓ derives (never invents) the service boundary</p><p>SERVICE PLANE</p><p>   ├─ read plane: stateless resolution against primary truth (SI-1 posture)</p><p>   ├─ write plane: governance-gated at the single authoritative boundary</p><p>   │   (steward surface in early phases; service APIs only by later,</p><p>   │    explicitly gated commission)</p><p>   └─ dissemination: one-way, revision-disclosed, subordinate copies</p><p>AUTHORITY remains doctrine + estate; the service never accumulates it</p><p>FAILURE posture: fail-closed everywhere; staleness refuses; no silent fallback</p><p>STORAGE: chosen per scale posture (responsibility-property, WSG-D2), never</p><p>   per convenience; governance portability is structural</p><p>COMMANDS: operator grammar (CLI) + developer facade (SDK) + deferred service</p><p>   API — hybrid, per maturity, never everything-public</p><p>```</p><p><strong>Inference:</strong> the pattern&#39;s transferable invariants are (1) stewardship</p><p>derivation, (2) stateless read plane, (3) governance-gated write plane,</p><p>(4) revision-disclosed one-way dissemination, (5) fail-closed posture, and</p><p>(6) hybrid surface maturity. Each successor service must disposition these six</p><p>explicitly — they are the proposed standing constraints on Phases 2–6.</p><p class="md-heading md-h2">6. Carry-forward and next steps of record</p><ul class="md-list"><li><strong>New work item defined:</strong> <code>registry resolve</code> (CLI subcommand + SDK facade)</li></ul><p>  per ADR-0153 — the only Phase-1 item requiring new implementation; additive;</p><p>  no runtime-behaviour change to existing operations; Makefile unchanged</p><p>  (<code>lattice</code> already in <code>CMDS</code>; subcommands are not binaries — standing</p><p>  instruction honoured).</p><ul class="md-list"><li><strong>Naming decisions deferred to implementation under CF-WSG-4:</strong> whether</li></ul><p>  <code>list</code>/<code>inspect</code> land as new verbs or as operator aliases over</p><p>  <code>enumerate</code>/<code>search</code>/<code>query</code>/<code>audit</code> (WSG-SR2 §2).</p><ul class="md-list"><li><strong>Phases 2–6 queue:</strong> Pathfinder → Synthesis → Governance → Iceberg →</li></ul><p>  Cross-Service Integration Assessment, each consuming the §5 pattern.</p><ul class="md-list"><li><strong>Standing constraints proposed of record:</strong> SDK-C1..C6 heritage applies to</li></ul><p>  any SDK-side service facade; AG-4/WS-S gates all service write APIs and trust</p><p>  claims; CF-WSS-1/2 remain WS-S-scope.</p><ul class="md-list"><li><strong>Not done here (by scope):</strong> no service implementation, no Service API, no</li></ul><p>  registry write API, no federation/trust realisation, no <code>lrv</code> change, no</p><p>  commit, no registry mutation.</p><p class="md-heading md-h2">7. Authority observation echoed</p><p>The most important outcome of Phase 1 is clarity, and the clarity achieved is</p><p>this: **RegistryHub exists to serve the Registry, and everything about the</p><p>defined pattern — statelessness, one-way dissemination, revision disclosure,</p><p>governance-gated writes — is arranged so that it can never quietly become the</p><p>Registry.** The pattern is ready to be the reference model for the operational</p><p>service layer of Lattice.</p><p><strong>Posture:</strong> EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-</p><p>SERVICE-REALISATION-01-DISPOSITION-01) · ALL PHASE-1 ACCEPTANCE CRITERIA</p><p>SATISFIED · UNCOMMITTED (G-11/G-12). SP-1..SP-6 elevated to programme</p><p>guidance by the disposition (§9); Phases 2–6 shall disposition them</p><p>explicitly before implementation (disposition §11).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # WSG-SR7 — RegistryHub Determination Report</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01 (§13 WSG-SR7; §14 acceptance criteria; §16 authority intent)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Workstream: T17-W1 WS-G · Programme: ECOS-F:17 · Date: 2026-12-10 · Status: EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-01-DISPOSITION-01)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Consolidates: WSG-SR1 (inventory) · WSG-SR2 (command model) · WSG-SR3 (surface matrix) · WSG-SR4 (scaling) · WSG-SR5 (storage) · WSG-SR6 (authority boundary).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> &gt; Evidence discipline: Fact = verified; Inference = derived; confidence HIGH (~87%).</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ## 1. Determination of record</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> **RegistryHub is definable as the first fully-defined stewardship service</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> implementation pattern — a stateless, read-plane service over the authoritative</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> registry estate, with governance-coupled writes remaining at the steward surface</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> and dissemination flowing one-way with disclosed register revision.**</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> - Phase-1 scope was definition-only (commission §3); **no code was changed** and</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a>   no service was implemented. The determination defines the pattern a subsequent</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a>   implementation commission realises.</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> - The registry read plane already exists on CLI and SDK surfaces (Fact); Phase 1</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a>   contributes the *service pattern*, not new capability — except one defined</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a>   new semantic: `registry resolve` (ADR-0153-conformant, fail-closed,</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a>   single-classification).</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> ## 2. The Phase-1 core question answered</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> **How does an operational runtime consume registry functionality without</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> coupling itself to registry implementation?**</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> Through the service pattern of record:</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> 1. **Consume through declared operation surfaces, not implementation.** Consumers</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a>    use the registry operation set (list/inspect/query/resolve/families/validate)</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a>    over the certified provider contract — never registry internals. The gating</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a>    discipline is repository-layer Registry Mode, provider-portable by</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a>    construction (WSG-SR5 §1), so consumers are decoupled from store engine,</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a>    estate layout and admission internals alike.</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> 2. **Consume revision-consistent meaning.** Every read is conformed to</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a>    RegisterRevision 18 (RM-1, sourced never invented); every disseminated copy</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a>    discloses its revision; staleness refuses rather than silently serves</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a>    (RC-05 posture). Consumers couple to *revision-stamped meaning*, not to</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a>    estate state.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> 3. **Consume through stewardship ownership.** The service surface is the</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a>    RegistryHub stewardship domain&#39;s declared duty (Family Review, Registry</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a>    Inspection; WSG-D3/D5), so consumer coupling is to a stewardship</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a>    responsibility, which is precisely the commission §2 principle.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> ## 3. Acceptance criteria (commission §14)</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> </span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | AC | Criterion | Verdict | Evidence |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> |---|---|---|---|</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> | AC-WSG-SR1 | Registry capabilities mapped | **SATISFIED** | 10-capability inventory with doctrine bases (WSG-SR1 §2) |</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> | AC-WSG-SR2 | Command surfaces defined | **SATISFIED** | six-command model with semantics + surface verdicts (WSG-SR2 §2), Makefile posture explicit (WSG-SR2 §1, §4) |</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | AC-WSG-SR3 | Authority boundaries explicit | **SATISFIED** | role table + steward placement (WSG-SR6 §2–§3) |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> | AC-WSG-SR4 | Scaling characteristics documented | **SATISFIED** | SR-1..SR-4 answered with verdicts (WSG-SR4 §2–§6) |</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | AC-WSG-SR5 | Storage suitability documented | **SATISFIED** | fs/sqlite/postgres verdicts + AR-1..AR-3 (WSG-SR5 §1–§4) |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | AC-WSG-SR6 | Authority vs dissemination split explained | **SATISFIED** | one-directional flow + independent role classification (WSG-SR6 §1–§4) |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | AC-WSG-SR7 | Independent reviewer can explain why RegistryHub exists | **SATISFIED** | §2 of this report: consume registry capability without coupling to registry implementation, under stewardship ownership |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | AC-WSG-SR8 | Independent reviewer can explain how RegistryHub differs from the Registry | **SATISFIED** | steward vs authority; stateless service plane vs authoritative estate; gatekeeping vs authorship; four structural preventions of the §15 failure mode (WSG-SR6 §3–§4) |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> </span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> ## 4. Commission questions ledger</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> </span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> | Question | Answer of record | Where |</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> |---|---|---|</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> | SR-1 readers without coordination | Yes — stateless read plane, revision-consistent | WSG-SR4 §2 |</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> | SR-2 write governance coupling | Yes — mandatory (RM-1/RM-2) | WSG-SR4 §3 |</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> | SR-3 reads from disseminated copies | Yes, conditionally — revision-disclosed | WSG-SR4 §4 |</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> | SR-4 caches without authority | Yes, conditionally — governed promotion only | WSG-SR4 §5 |</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> | AR-1 filesystem operation | Yes — operational today (default provider) | WSG-SR5 §2 |</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> | AR-2 SQLite insufficiency point | Concurrent writers / networked fan-in / definition fan-in growth | WSG-SR5 §3 |</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> | AR-3 Postgres-preferred functions | Concurrent definition writes; multi-service fan-in; operational-scale reconcile/audit; future write APIs | WSG-SR5 §4 |</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> | AR-4 dissemination location | Exchange/locality boundary, never the authoritative store | WSG-SR5 §5 |</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> | AR-5 authority | The Registry (ADR-0151..0159 + estates); RegistryHub is steward | WSG-SR5 §6, WSG-SR6 §5 |</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> | Command surfaces CLI/SDK/API/Hybrid | Hybrid — CLI + SDK; Service API deferred (OUTCOME-C) | WSG-SR2 §1 |</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> ## 5. The service pattern of record (commission §16 — reference model for successor services)</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> </span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> The RegistryHub pattern, generalised for Pathfinder, Synthesis, Governance,</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> Iceberg and future service realisation:</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> ```</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> STEWARDSHIP DOMAIN (responsibility of record — WSG-D3/D5)</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a>    ↓ derives (never invents) the service boundary</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> SERVICE PLANE</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>    ├─ read plane: stateless resolution against primary truth (SI-1 posture)</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>    ├─ write plane: governance-gated at the single authoritative boundary</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>    │   (steward surface in early phases; service APIs only by later,</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>    │    explicitly gated commission)</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>    └─ dissemination: one-way, revision-disclosed, subordinate copies</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> AUTHORITY remains doctrine + estate; the service never accumulates it</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> FAILURE posture: fail-closed everywhere; staleness refuses; no silent fallback</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> STORAGE: chosen per scale posture (responsibility-property, WSG-D2), never</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a>    per convenience; governance portability is structural</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> COMMANDS: operator grammar (CLI) + developer facade (SDK) + deferred service</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a>    API — hybrid, per maturity, never everything-public</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> ```</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> </span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> **Inference:** the pattern&#39;s transferable invariants are (1) stewardship</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> derivation, (2) stateless read plane, (3) governance-gated write plane,</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> (4) revision-disclosed one-way dissemination, (5) fail-closed posture, and</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> (6) hybrid surface maturity. Each successor service must disposition these six</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> explicitly — they are the proposed standing constraints on Phases 2–6.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> ## 6. Carry-forward and next steps of record</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> </span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> - **New work item defined:** `registry resolve` (CLI subcommand + SDK facade)</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a>   per ADR-0153 — the only Phase-1 item requiring new implementation; additive;</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a>   no runtime-behaviour change to existing operations; Makefile unchanged</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a>   (`lattice` already in `CMDS`; subcommands are not binaries — standing</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a>   instruction honoured).</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> - **Naming decisions deferred to implementation under CF-WSG-4:** whether</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   `list`/`inspect` land as new verbs or as operator aliases over</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   `enumerate`/`search`/`query`/`audit` (WSG-SR2 §2).</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> - **Phases 2–6 queue:** Pathfinder → Synthesis → Governance → Iceberg →</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   Cross-Service Integration Assessment, each consuming the §5 pattern.</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> - **Standing constraints proposed of record:** SDK-C1..C6 heritage applies to</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a>   any SDK-side service facade; AG-4/WS-S gates all service write APIs and trust</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a>   claims; CF-WSS-1/2 remain WS-S-scope.</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> - **Not done here (by scope):** no service implementation, no Service API, no</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a>   registry write API, no federation/trust realisation, no `lrv` change, no</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a>   commit, no registry mutation.</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> </span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> ## 7. Authority observation echoed</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> </span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> The most important outcome of Phase 1 is clarity, and the clarity achieved is</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> this: **RegistryHub exists to serve the Registry, and everything about the</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> defined pattern — statelessness, one-way dissemination, revision disclosure,</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> governance-gated writes — is arranged so that it can never quietly become the</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> Registry.** The pattern is ready to be the reference model for the operational</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> service layer of Lattice.</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> </span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> **Posture:** EXECUTED — ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> SERVICE-REALISATION-01-DISPOSITION-01) · ALL PHASE-1 ACCEPTANCE CRITERIA</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> SATISFIED · UNCOMMITTED (G-11/G-12). SP-1..SP-6 elevated to programme</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> guidance by the disposition (§9); Phases 2–6 shall disposition them</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> explicitly before implementation (disposition §11).</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-c705c4a9140bd175b492.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/WSG-SR7-REGISTRYHUB-DETERMINATION-REPORT.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-c705c4a9140bd175b492&quot;,
+  &quot;title&quot;: &quot;WSG-SR7-REGISTRYHUB-DETERMINATION-REPORT.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-c705c4a9140bd175b492&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c705c4a9140bd175b492&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c705c4a9140bd175b492&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

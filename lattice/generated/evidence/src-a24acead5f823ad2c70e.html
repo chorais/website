@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. TDI-D1-RUNTIME-CONTRACT.md — Draft.">
+<title>TDI-D1-RUNTIME-CONTRACT.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-a24acead5f823ad2c70e","title":"TDI-D1-RUNTIME-CONTRACT.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-a24acead5f823ad2c70e"],"source_passages":[{"source_id":"src-a24acead5f823ad2c70e","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-a24acead5f823ad2c70e","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>TDI-D1-RUNTIME-CONTRACT.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-DESIGN-01-DISPOSITION-01). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>8e7bc41674a7b75fa2effec5266ccf6432ebe1e291f72c0e741c3406c5941426</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">TDI-D1 — Tension Runtime Contract</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-DESIGN-01</p><p>Deliverable: TDI-D1 (Runtime Contract)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-DESIGN-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This deliverable defines the runtime contract for the Tension primitive as</p><p>ratified doctrine requires it to exist: **derived, recreatable,</p><p>cross-domain, non-authoritative** (ADR-0160 §2, §7, §10). It specifies the</p><p>five contract types named by the commission — <code>TensionAssessment</code>,</p><p><code>TensionContributor</code>, <code>TensionSignal</code>, <code>TensionBand</code>, <code>TensionScore</code> —</p><p>together with required fields, optional fields, identity rules and replay</p><p>requirements.</p><p>This is a design deliverable. No Go files are created and no package is</p><p>created under this commission. All Go notation below is specification</p><p>notation, not runtime code.</p><p class="md-heading md-h2">2. Binding Doctrine Inputs</p><table class="md-table"><thead><tr><th>Source</th><th>Obligation carried into this contract</th></tr></thead><tbody><tr><td>ADR-0160 §2</td><td>Ratified definition: &quot;a derived, recreatable analytical signal representing unresolved opposing influence between records of record&quot;</td></tr><tr><td>ADR-0160 §5</td><td>No service owns the primitive; services own derivation surfaces</td></tr><tr><td>ADR-0160 §7</td><td>Tension is Derived (P-2); FA-TENSION not authorised; any materialisation is evidence only</td></tr><tr><td>ADR-0160 §8</td><td>Deterministic, replayable, reconstructable; equivalent inputs → equivalent outputs</td></tr><tr><td>ADR-0160 §9</td><td>Advisory signal; informs/highlights/prioritises/surfaces only</td></tr><tr><td>TD1 §3</td><td>Formal tuple (id, scope, elements, axis, magnitude, …) — refined here into the runtime contract</td></tr><tr><td>TD1 taxonomy</td><td>Four axes: Assertion, Relationship, Understanding, Governance</td></tr><tr><td>DESIGN-04 D-6</td><td>Engram candidates never directly consumed</td></tr><tr><td>C-4 (I05)</td><td>LRV protection — no provider-LLM behaviour participates in tension derivation</td></tr></tbody></table><p class="md-heading md-h2">3. Contract Types</p><p class="md-heading md-h3">3.1 TensionScore</p><p>```</p><p>TensionScore float64   // range [0.0, 1.0]</p><p>```</p><p>Required semantics:</p><ul class="md-list"><li>A pure function output of recorded state. It carries no units, no</li></ul><p>  provenance and no authority of its own.</p><ul class="md-list"><li><code>0.0</code> = no opposing influence observable in scope; <code>1.0</code> = maximal</li></ul><p>  unresolved opposition expressible under the derivation revision of record.</p><ul class="md-list"><li>Monotone in the strength of opposition: holding the derivation revision</li></ul><p>  fixed, strictly more opposing recorded influence must not decrease the</p><p>  score.</p><p>T-I1 (implication): no assessment may carry a score outside [0.0, 1.0]; a</p><p>score must always be reproducible from the contributors recorded alongside</p><p>it.</p><p class="md-heading md-h3">3.2 TensionBand</p><p>```</p><p>TensionBand string     // &quot;NONE&quot; | &quot;LOW&quot; | &quot;MODERATE&quot; | &quot;HIGH&quot; | &quot;CRITICAL&quot;</p><p>```</p><p>Required semantics:</p><ul class="md-list"><li>A <strong>versioned policy constant mapping</strong> from TensionScore to band,</li></ul><p>  declared alongside the derivation revision (see TDI-D7 for the mapping of</p><p>  record). Bands are labels for advisory surfacing, never gates.</p><ul class="md-list"><li>Optional field on the assessment in the sense that a producer may emit a</li></ul><p>  score alone; any emitted band must be exactly the band the versioned</p><p>  mapping yields for that score. A band that disagrees with its own score</p><p>  under the revision of record is a contract violation.</p><p>T-I2 (implication): band computation must be a pure, shared policy function,</p><p>not a per-provider interpretation. This prevents five services from</p><p>independently re-defining what &quot;HIGH&quot; means.</p><p class="md-heading md-h3">3.3 TensionContributor</p><p>```</p><p>TensionContributor := {</p><p>  Axis:        string   // REQUIRED — taxonomic axis (Assertion | Relationship | Understanding | Governance)</p><p>  RecordType:  string   // REQUIRED — the record class of the source record (e.g. &quot;relationship&quot;, &quot;understanding&quot;, &quot;governance outcome&quot;)</p><p>  RecordID:    string   // REQUIRED — identity-of-record of the source record</p><p>  Digest:      string   // REQUIRED — content digest of the source record state at derivation time</p><p>  Side:        string   // REQUIRED — the polarity or role of this contributor within the opposition (e.g. &quot;support&quot;, &quot;oppose&quot;, &quot;affirm&quot;, &quot;deny&quot;)</p><p>  Weight:      float64  // REQUIRED — deterministic contribution weight in [0.0, 1.0], derived from recorded state (confidence, strength, count, policy constants)</p><p>}</p><p>```</p><p>Required semantics:</p><ul class="md-list"><li>Every contributor is a **reference to a record of record plus its state</li></ul><p>  digest** — never a tension-native object. This is what makes the</p><p>  assessment recreatable: the contributor set is fully reconstructable from</p><p>  the underlying records.</p><ul class="md-list"><li><code>Digest</code> is the state anchor for replay (TDI-D5): an assessment is valid</li></ul><p>  for the record states whose digests it carries.</p><ul class="md-list"><li>At least two contributors with opposing <code>Side</code> values must be present for</li></ul><p>  any emitted signal; a lone contributor expresses certainty, not tension.</p><p>T-I3 (implication): contributor identity is content-scoped</p><p>(RecordType+RecordID+Digest), not serial-scoped, which is what allows the</p><p>assessment identity rule in §4 to be deterministic.</p><p class="md-heading md-h3">3.4 TensionSignal</p><p>```</p><p>TensionSignal := {</p><p>  Scope:               string               // REQUIRED — the shared relevance scope within which opposition exists (TD1 §3 &#39;scope&#39;)</p><p>  Axis:                string               // REQUIRED — taxonomic axis of the opposition</p><p>  Contributors:        []TensionContributor // REQUIRED — ≥ 2, opposing sides</p><p>  DerivationRevision:  string               // REQUIRED — the versioned identity of the derivation policy that produced this signal</p><p>}</p><p>```</p><p>Required semantics:</p><ul class="md-list"><li><code>Scope</code> is the correlation key. TD1 requires opposition to be measured</li></ul><p>  &quot;over the same scope of relevance&quot;; the signal carries that scope</p><p>  explicitly so that cross-service consumers can align assessments without</p><p>  importing each other.</p><ul class="md-list"><li>A TensionSignal is a <strong>derivation input artefact</strong>: it is what a provider</li></ul><p>  service emits into the tension plane. It carries no score and no band —</p><p>  scoring is the tension plane&#39;s responsibility, not the provider&#39;s.</p><p>  This enforces the ADR-0160 §5 ownership model: providers describe</p><p>  opposition; the primitive assesses it.</p><p>T-I4 (implication): provider services never compute TensionScore themselves.</p><p>A service that computes a score has violated derivation-without-ownership.</p><p class="md-heading md-h3">3.5 TensionAssessment</p><p>```</p><p>TensionAssessment := {</p><p>  Scope:               string               // REQUIRED — as TensionSignal</p><p>  Axis:                string               // REQUIRED — as TensionSignal</p><p>  Contributors:        []TensionContributor // REQUIRED — the contributor set the score was computed over</p><p>  Score:               TensionScore         // REQUIRED</p><p>  Band:                TensionBand          // OPTIONAL to emit; when present must match the versioned mapping (§3.2)</p><p>  DerivationRevision:  string               // REQUIRED</p><p>  DerivedAt:           string               // OPTIONAL — advisory wall-clock stamp only; excluded from identity and replay equality</p><p>}</p><p>```</p><p>Required semantics:</p><ul class="md-list"><li>The assessment is the <strong>output artefact</strong> of the tension plane: the</li></ul><p>  deterministic result of assessing a TensionSignal under a derivation</p><p>  revision.</p><ul class="md-list"><li>The assessment is <strong>not a record of record</strong> (ADR-0160 §2, §7). It exists</li></ul><p>  in memory, in logs, or as evidence-grade materialisation only. No</p><p>  authoritative persistence, no FA-TENSION record class.</p><ul class="md-list"><li><code>DerivedAt</code> is expressly excluded from identity and from replay equality</li></ul><p>  comparison; two assessments with identical contract identity are the same</p><p>  assessment regardless of when each was derived.</p><p>T-I5 (implication): consumers may rely on the assessment as advisory</p><p>evidence but must never treat it as an admissible record. Governance</p><p>consumption remains subject to ADR-0160 §9 (inform/highlight/prioritise/</p><p>surface only).</p><p class="md-heading md-h2">4. Identity Rules</p><p><strong>Rule TID-ID1 (deterministic content-scoped identity).</strong> The identity of a</p><p>TensionAssessment is:</p><p>```</p><p>identity = H(scope, axis, canonical(contributors), derivationRevision)</p><p>```</p><p>where:</p><ul class="md-list"><li><code>H</code> is the runtime&#39;s canonical content digest function (the same digest</li></ul><p>  discipline used across records of record);</p><ul class="md-list"><li><code>canonical(contributors)</code> sorts contributors by</li></ul><p>  (Axis, RecordType, RecordID, Digest, Side, Weight) before hashing, so</p><p>  contributor order never affects identity;</p><ul class="md-list"><li>no serial number, no timestamp, no provider name and no wall-clock value</li></ul><p>  participates in identity.</p><p><strong>Rule TID-ID2 (no serial identity).</strong> Tension assessments MUST NOT be</p><p>assigned serial identities. This follows from the non-authoritative</p><p>doctrine: a serial would imply a registry of tension objects, i.e. an</p><p>authoritative record class, which is expressly not authorised (ADR-0160 §7;</p><p>FA-TENSION rejected).</p><p><strong>Rule TID-ID3 (identity carries derivation revision).</strong> Two assessments</p><p>over identical inputs under different derivation revisions are different</p><p>assessments. This is what allows policy evolution without silent</p><p>re-interpretation of historical evidence: an assessment is always</p><p>self-identifying as to which policy produced it.</p><p><strong>Rule TID-ID4 (evidence-grade materialisation identity).</strong> Where</p><p>evidence-grade materialisation is separately authorised (TDI-D4), the</p><p>materialised artefact carries the assessment identity above plus a</p><p>materialisation provenance record. The materialised artefact is evidence of</p><p>what was derived, never the source of what is derivable.</p><p class="md-heading md-h2">5. Replay Requirements (summary; full treatment in TDI-D5)</p><ul class="md-list"><li><strong>Equivalent Inputs → Equivalent Outputs (ADR-0160 §8):</strong> the same</li></ul><p>  (scope, axis, contributors, derivationRevision) must yield the same</p><p>  (score, band) on every re-derivation, on every host, at any time.</p><ul class="md-list"><li>Determinism obligations on the derivation function: no randomness, no</li></ul><p>  wall-clock input, no provider-LLM participation, no implicit</p><p>  environment-dependent behaviour. All weights and thresholds are policy</p><p>  constants carried by <code>DerivationRevision</code>.</p><ul class="md-list"><li>The replay split of record (R1 deterministic recompute / R2 witnessed</li></ul><p>  disclosure) is specified in TDI-D5 §3 and binds this contract through</p><p>  <code>Digest</code> on every contributor.</p><p class="md-heading md-h2">6. Traceability</p><table class="md-table"><thead><tr><th>#</th><th>Finding</th><th>Evidence</th><th>Determination</th><th>Implication</th></tr></thead><tbody><tr><td>TR-D1-1</td><td>The primitive must be cross-domain yet owned by no service</td><td>ADR-0160 §5; TD7 service interaction matrix</td><td>The contract separates provider input (TensionSignal) from plane output (TensionAssessment)</td><td>Providers describe opposition; the primitive assesses it (T-I4)</td></tr><tr><td>TR-D1-2</td><td>Assessments must be recreatable from records alone</td><td>ADR-0160 §2 &quot;derived, recreatable&quot;; ADR-0160 §8</td><td>Contributors are record references + digests; no tension-native state</td><td>T-I3; identity is content-scoped (TID-ID1)</td></tr><tr><td>TR-D1-3</td><td>Authoritative persistence is expressly rejected</td><td>ADR-0160 §7; FA-TENSION not authorised</td><td>No serial identities; assessments are not records of record</td><td>TID-ID2; T-I5</td></tr><tr><td>TR-D1-4</td><td>Historical assessments must remain interpretable under policy evolution</td><td>I05 precedent: policy constants of record (<code>AcceptanceFloor</code> synaptic.go:85, <code>ReversalDelta</code> synaptic.go:86) are versioned alongside determinations</td><td><code>DerivationRevision</code> participates in identity</td><td>TID-ID3</td></tr><tr><td>TR-D1-5</td><td>Band drift between services would silently re-scale advisory pressure</td><td>Tension is advisory (ADR-0160 §9); advisory signals lose meaning if scales diverge</td><td>Band mapping is a shared versioned policy function</td><td>T-I2 (full mapping in TDI-D7)</td></tr><tr><td>TR-D1-6</td><td>Derivation must not import provider behaviour (LRV protection)</td><td>C-4 (I05); <code>cmd/lrv/provider_llm.go:173</code> disclosure sense subsumed on implementation only</td><td>No provider-LLM field, callback or dependency exists anywhere in the contract</td><td>TDI-D5 determinism obligations</td></tr></tbody></table><p class="md-heading md-h2">7. Assumption Register (this deliverable)</p><table class="md-table"><thead><tr><th>ID</th><th>Assumption</th><th>Status</th></tr></thead><tbody><tr><td>A-1</td><td>Tension remains deterministic</td><td>Verified by contract construction (no non-deterministic inputs permitted)</td></tr><tr><td>A-2</td><td>Replay requirements are achievable</td><td>Verified: contributors are record refs + digests; digest discipline already runtime-standard</td></tr><tr><td>A-3</td><td>All derivation providers share a common contract</td><td>Verified by TensionSignal design; provider matrix in TDI-D3</td></tr><tr><td>A-4</td><td>No authoritative persistence required</td><td><strong>Ratified</strong> (ADR-0160 §7) — not an open assumption</td></tr><tr><td>A-5</td><td>Existing service boundaries remain valid</td><td>Verify at implementation: contract assumes sibling services do not import each other (observed runtime discipline, §33 audit)</td></tr></tbody></table><p class="md-heading md-h2">8. Deliverable Tracking (TDI series)</p><table class="md-table"><thead><tr><th>Deliverable</th><th>Not Started</th><th>In Progress</th><th>Delivered</th><th>Accepted</th></tr></thead><tbody><tr><td>TDI-D1 Runtime Contract</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D2 Package Architecture</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D3 Derivation Provider Model</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D4 Assessment Generation Model</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D5 Replay &amp; Determinism</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D6 Derivation Matrix</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D7 Assessment Taxonomy</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D8 Service Integration Design</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D9 Contradiction Integration</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr><tr><td>TDI-D10 Implementation Recommendation</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr></tbody></table><p>(Consolidated status, acceptance criteria mapping and full assumption</p><p>register in TDI-D10.)</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # TDI-D1 — Tension Runtime Contract</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-DESIGN-01</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Deliverable: TDI-D1 (Runtime Contract)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-DESIGN-01-DISPOSITION-01)</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> Date: 2026-12-11</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> ## 1. Purpose</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> This deliverable defines the runtime contract for the Tension primitive as</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ratified doctrine requires it to exist: **derived, recreatable,</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> cross-domain, non-authoritative** (ADR-0160 §2, §7, §10). It specifies the</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> five contract types named by the commission — `TensionAssessment`,</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> `TensionContributor`, `TensionSignal`, `TensionBand`, `TensionScore` —</span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> together with required fields, optional fields, identity rules and replay</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> requirements.</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> </span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> This is a design deliverable. No Go files are created and no package is</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> created under this commission. All Go notation below is specification</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> notation, not runtime code.</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> </span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ## 2. Binding Doctrine Inputs</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> | Source | Obligation carried into this contract |</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> |---|---|</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> | ADR-0160 §2 | Ratified definition: &quot;a derived, recreatable analytical signal representing unresolved opposing influence between records of record&quot; |</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> | ADR-0160 §5 | No service owns the primitive; services own derivation surfaces |</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> | ADR-0160 §7 | Tension is Derived (P-2); FA-TENSION not authorised; any materialisation is evidence only |</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | ADR-0160 §8 | Deterministic, replayable, reconstructable; equivalent inputs → equivalent outputs |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | ADR-0160 §9 | Advisory signal; informs/highlights/prioritises/surfaces only |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | TD1 §3 | Formal tuple (id, scope, elements, axis, magnitude, …) — refined here into the runtime contract |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | TD1 taxonomy | Four axes: Assertion, Relationship, Understanding, Governance |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | DESIGN-04 D-6 | Engram candidates never directly consumed |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | C-4 (I05) | LRV protection — no provider-LLM behaviour participates in tension derivation |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> </span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> ## 3. Contract Types</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> ### 3.1 TensionScore</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ```</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> TensionScore float64   // range [0.0, 1.0]</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ```</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> Required semantics:</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> </span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> - A pure function output of recorded state. It carries no units, no</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a>   provenance and no authority of its own.</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> - `0.0` = no opposing influence observable in scope; `1.0` = maximal</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a>   unresolved opposition expressible under the derivation revision of record.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> - Monotone in the strength of opposition: holding the derivation revision</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a>   fixed, strictly more opposing recorded influence must not decrease the</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a>   score.</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> </span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> T-I1 (implication): no assessment may carry a score outside [0.0, 1.0]; a</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> score must always be reproducible from the contributors recorded alongside</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> it.</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> </span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> ### 3.2 TensionBand</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> ```</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> TensionBand string     // &quot;NONE&quot; | &quot;LOW&quot; | &quot;MODERATE&quot; | &quot;HIGH&quot; | &quot;CRITICAL&quot;</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ```</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> Required semantics:</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> - A **versioned policy constant mapping** from TensionScore to band,</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   declared alongside the derivation revision (see TDI-D7 for the mapping of</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   record). Bands are labels for advisory surfacing, never gates.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> - Optional field on the assessment in the sense that a producer may emit a</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a>   score alone; any emitted band must be exactly the band the versioned</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   mapping yields for that score. A band that disagrees with its own score</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   under the revision of record is a contract violation.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> T-I2 (implication): band computation must be a pure, shared policy function,</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> not a per-provider interpretation. This prevents five services from</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> independently re-defining what &quot;HIGH&quot; means.</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> </span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> ### 3.3 TensionContributor</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> </span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> ```</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> TensionContributor := {</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a>   Axis:        string   // REQUIRED — taxonomic axis (Assertion | Relationship | Understanding | Governance)</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a>   RecordType:  string   // REQUIRED — the record class of the source record (e.g. &quot;relationship&quot;, &quot;understanding&quot;, &quot;governance outcome&quot;)</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a>   RecordID:    string   // REQUIRED — identity-of-record of the source record</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   Digest:      string   // REQUIRED — content digest of the source record state at derivation time</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a>   Side:        string   // REQUIRED — the polarity or role of this contributor within the opposition (e.g. &quot;support&quot;, &quot;oppose&quot;, &quot;affirm&quot;, &quot;deny&quot;)</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   Weight:      float64  // REQUIRED — deterministic contribution weight in [0.0, 1.0], derived from recorded state (confidence, strength, count, policy constants)</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> }</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> ```</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> </span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> Required semantics:</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> </span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> - Every contributor is a **reference to a record of record plus its state</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a>   digest** — never a tension-native object. This is what makes the</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a>   assessment recreatable: the contributor set is fully reconstructable from</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a>   the underlying records.</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> - `Digest` is the state anchor for replay (TDI-D5): an assessment is valid</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a>   for the record states whose digests it carries.</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> - At least two contributors with opposing `Side` values must be present for</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a>   any emitted signal; a lone contributor expresses certainty, not tension.</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> </span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> T-I3 (implication): contributor identity is content-scoped</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> (RecordType+RecordID+Digest), not serial-scoped, which is what allows the</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> assessment identity rule in §4 to be deterministic.</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> ### 3.4 TensionSignal</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> ```</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> TensionSignal := {</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a>   Scope:               string               // REQUIRED — the shared relevance scope within which opposition exists (TD1 §3 &#39;scope&#39;)</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a>   Axis:                string               // REQUIRED — taxonomic axis of the opposition</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a>   Contributors:        []TensionContributor // REQUIRED — ≥ 2, opposing sides</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a>   DerivationRevision:  string               // REQUIRED — the versioned identity of the derivation policy that produced this signal</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> }</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> ```</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> </span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> Required semantics:</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> - `Scope` is the correlation key. TD1 requires opposition to be measured</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>   &quot;over the same scope of relevance&quot;; the signal carries that scope</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a>   explicitly so that cross-service consumers can align assessments without</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>   importing each other.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> - A TensionSignal is a **derivation input artefact**: it is what a provider</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   service emits into the tension plane. It carries no score and no band —</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>   scoring is the tension plane&#39;s responsibility, not the provider&#39;s.</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>   This enforces the ADR-0160 §5 ownership model: providers describe</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a>   opposition; the primitive assesses it.</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> </span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> T-I4 (implication): provider services never compute TensionScore themselves.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> A service that computes a score has violated derivation-without-ownership.</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> </span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> ### 3.5 TensionAssessment</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> ```</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> TensionAssessment := {</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a>   Scope:               string               // REQUIRED — as TensionSignal</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a>   Axis:                string               // REQUIRED — as TensionSignal</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a>   Contributors:        []TensionContributor // REQUIRED — the contributor set the score was computed over</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a>   Score:               TensionScore         // REQUIRED</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a>   Band:                TensionBand          // OPTIONAL to emit; when present must match the versioned mapping (§3.2)</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a>   DerivationRevision:  string               // REQUIRED</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a>   DerivedAt:           string               // OPTIONAL — advisory wall-clock stamp only; excluded from identity and replay equality</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> }</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> ```</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> </span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> Required semantics:</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> </span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> - The assessment is the **output artefact** of the tension plane: the</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a>   deterministic result of assessing a TensionSignal under a derivation</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a>   revision.</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> - The assessment is **not a record of record** (ADR-0160 §2, §7). It exists</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a>   in memory, in logs, or as evidence-grade materialisation only. No</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a>   authoritative persistence, no FA-TENSION record class.</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> - `DerivedAt` is expressly excluded from identity and from replay equality</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a>   comparison; two assessments with identical contract identity are the same</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a>   assessment regardless of when each was derived.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> T-I5 (implication): consumers may rely on the assessment as advisory</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> evidence but must never treat it as an admissible record. Governance</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> consumption remains subject to ADR-0160 §9 (inform/highlight/prioritise/</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> surface only).</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> </span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> ## 4. Identity Rules</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> </span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> **Rule TID-ID1 (deterministic content-scoped identity).** The identity of a</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> TensionAssessment is:</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> ```</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> identity = H(scope, axis, canonical(contributors), derivationRevision)</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> ```</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> </span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> where:</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> </span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> - `H` is the runtime&#39;s canonical content digest function (the same digest</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a>   discipline used across records of record);</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> - `canonical(contributors)` sorts contributors by</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a>   (Axis, RecordType, RecordID, Digest, Side, Weight) before hashing, so</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a>   contributor order never affects identity;</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> - no serial number, no timestamp, no provider name and no wall-clock value</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a>   participates in identity.</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> </span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> **Rule TID-ID2 (no serial identity).** Tension assessments MUST NOT be</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> assigned serial identities. This follows from the non-authoritative</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> doctrine: a serial would imply a registry of tension objects, i.e. an</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> authoritative record class, which is expressly not authorised (ADR-0160 §7;</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> FA-TENSION rejected).</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> </span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> **Rule TID-ID3 (identity carries derivation revision).** Two assessments</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> over identical inputs under different derivation revisions are different</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> assessments. This is what allows policy evolution without silent</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> re-interpretation of historical evidence: an assessment is always</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> self-identifying as to which policy produced it.</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> </span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> **Rule TID-ID4 (evidence-grade materialisation identity).** Where</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> evidence-grade materialisation is separately authorised (TDI-D4), the</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> materialised artefact carries the assessment identity above plus a</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> materialisation provenance record. The materialised artefact is evidence of</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> what was derived, never the source of what is derivable.</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> </span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> ## 5. Replay Requirements (summary; full treatment in TDI-D5)</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> </span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> - **Equivalent Inputs → Equivalent Outputs (ADR-0160 §8):** the same</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a>   (scope, axis, contributors, derivationRevision) must yield the same</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a>   (score, band) on every re-derivation, on every host, at any time.</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> - Determinism obligations on the derivation function: no randomness, no</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a>   wall-clock input, no provider-LLM participation, no implicit</span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a>   environment-dependent behaviour. All weights and thresholds are policy</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a>   constants carried by `DerivationRevision`.</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> - The replay split of record (R1 deterministic recompute / R2 witnessed</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a>   disclosure) is specified in TDI-D5 §3 and binds this contract through</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a>   `Digest` on every contributor.</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> </span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> ## 6. Traceability</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> </span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> | # | Finding | Evidence | Determination | Implication |</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> |---|---|---|---|---|</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> | TR-D1-1 | The primitive must be cross-domain yet owned by no service | ADR-0160 §5; TD7 service interaction matrix | The contract separates provider input (TensionSignal) from plane output (TensionAssessment) | Providers describe opposition; the primitive assesses it (T-I4) |</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> | TR-D1-2 | Assessments must be recreatable from records alone | ADR-0160 §2 &quot;derived, recreatable&quot;; ADR-0160 §8 | Contributors are record references + digests; no tension-native state | T-I3; identity is content-scoped (TID-ID1) |</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> | TR-D1-3 | Authoritative persistence is expressly rejected | ADR-0160 §7; FA-TENSION not authorised | No serial identities; assessments are not records of record | TID-ID2; T-I5 |</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> | TR-D1-4 | Historical assessments must remain interpretable under policy evolution | I05 precedent: policy constants of record (`AcceptanceFloor` synaptic.go:85, `ReversalDelta` synaptic.go:86) are versioned alongside determinations | `DerivationRevision` participates in identity | TID-ID3 |</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> | TR-D1-5 | Band drift between services would silently re-scale advisory pressure | Tension is advisory (ADR-0160 §9); advisory signals lose meaning if scales diverge | Band mapping is a shared versioned policy function | T-I2 (full mapping in TDI-D7) |</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> | TR-D1-6 | Derivation must not import provider behaviour (LRV protection) | C-4 (I05); `cmd/lrv/provider_llm.go:173` disclosure sense subsumed on implementation only | No provider-LLM field, callback or dependency exists anywhere in the contract | TDI-D5 determinism obligations |</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> </span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> ## 7. Assumption Register (this deliverable)</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> </span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> | ID | Assumption | Status |</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> |---|---|---|</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> | A-1 | Tension remains deterministic | Verified by contract construction (no non-deterministic inputs permitted) |</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> | A-2 | Replay requirements are achievable | Verified: contributors are record refs + digests; digest discipline already runtime-standard |</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> | A-3 | All derivation providers share a common contract | Verified by TensionSignal design; provider matrix in TDI-D3 |</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> | A-4 | No authoritative persistence required | **Ratified** (ADR-0160 §7) — not an open assumption |</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> | A-5 | Existing service boundaries remain valid | Verify at implementation: contract assumes sibling services do not import each other (observed runtime discipline, §33 audit) |</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> </span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> ## 8. Deliverable Tracking (TDI series)</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> </span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> | Deliverable | Not Started | In Progress | Delivered | Accepted |</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> |---|---|---|---|---|</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> | TDI-D1 Runtime Contract | — | — | ✓ | — |</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> | TDI-D2 Package Architecture | — | — | ✓ | — |</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> | TDI-D3 Derivation Provider Model | — | — | ✓ | — |</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> | TDI-D4 Assessment Generation Model | — | — | ✓ | — |</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> | TDI-D5 Replay &amp; Determinism | — | — | ✓ | — |</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> | TDI-D6 Derivation Matrix | — | — | ✓ | — |</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> | TDI-D7 Assessment Taxonomy | — | — | ✓ | — |</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> | TDI-D8 Service Integration Design | — | — | ✓ | — |</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> | TDI-D9 Contradiction Integration | — | — | ✓ | — |</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> | TDI-D10 Implementation Recommendation | — | — | ✓ | — |</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> </span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> (Consolidated status, acceptance criteria mapping and full assumption</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> register in TDI-D10.)</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-a24acead5f823ad2c70e.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/TDI-D1-RUNTIME-CONTRACT.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-a24acead5f823ad2c70e&quot;,
+  &quot;title&quot;: &quot;TDI-D1-RUNTIME-CONTRACT.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-a24acead5f823ad2c70e&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a24acead5f823ad2c70e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-a24acead5f823ad2c70e&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

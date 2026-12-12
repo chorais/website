@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. WSG-TI01-ALL_DELIVERABLES.md — Draft.">
+<title>WSG-TI01-ALL_DELIVERABLES.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-2f9cf13d539acf568637","title":"WSG-TI01-ALL_DELIVERABLES.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-2f9cf13d539acf568637"],"source_passages":[{"source_id":"src-2f9cf13d539acf568637","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-2f9cf13d539acf568637","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>WSG-TI01-ALL_DELIVERABLES.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01). This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>940299ee15d31d30c728ed6553b9352d708a20e8f962ea2e7c1f481f11f6ae7a</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">WSG-TI01 - Tension Implementation - All Deliverables (Aggregate)</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Byte-faithful concatenation of TI-D1..TI-D7. Verification hash recorded in session-log, not here.</p><hr><p class="md-heading md-h1">TI-D1 — Runtime Implementation</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D1 (Runtime Implementation)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This deliverable records the realisation of the Tension primitive runtime</p><p>package <code>internal/tension</code> exactly as accepted in</p><p>TENSION-IMPLEMENTATION-DESIGN-01-DISPOSITION-01 (TDI-PD-1..TDI-PD-5) and</p><p>constrained by ADR-0160 and TENSION-DEFINITION-01-DISPOSITION-01. The</p><p>package realises the five-contract runtime model of record with no</p><p>authoritative persistence, no governance coupling and no record class.</p><p class="md-heading md-h2">2. Package of Record</p><p><code>internal/tension</code> — created, standard library only, five files matching</p><p>the accepted reference decomposition (TDI-PD-1):</p><table class="md-table"><thead><tr><th>File</th><th>Lines</th><th>Content</th></tr></thead><tbody><tr><td><code>model.go</code></td><td>105</td><td><code>TensionScore</code>, <code>TensionBand</code>, the five-band taxonomy (<code>NONE</code>/<code>LOW</code>/<code>MODERATE</code>/<code>HIGH</code>/<code>CRITICAL</code>), <code>BandFor</code>, band floor/ceiling combinators</td></tr><tr><td><code>contracts.go</code></td><td>127</td><td><code>TensionContributor</code>, <code>TensionSignal</code>, <code>TensionAssessment</code>, <code>DigestResolver</code>, <code>Policy</code>, <code>DefaultPolicy</code>, <code>AxisRelationship</code>, the closed driver set</td></tr><tr><td><code>assessment.go</code></td><td>178</td><td><code>Assess</code>, contributor validation, the score function of record, distinct-driver disclosure, deterministic identity derivation</td></tr><tr><td><code>derive.go</code></td><td>151</td><td>The closed side namespace, <code>ValidateSide</code>, contradiction-side and provenance-only scope detection, side weight-sum resolution, contributor deduplication and deterministic ordering</td></tr><tr><td><code>replay.go</code></td><td>93</td><td><code>Replay</code> (R1 Deterministic Recompute) and <code>Witness</code> (R2 Witnessed Disclosure)</td></tr></tbody></table><p>No sixth file, no store import, no serialisation layer. The</p><p><code>DigestResolver</code> contract keeps the store plane out of the primitive plane:</p><p>derivation surfaces resolve content digests; the assessment plane never</p><p>retrieves content.</p><p class="md-heading md-h2">3. Runtime Contract of Record (TDI-PD-2)</p><p><code>TensionAssessment</code> carries: <code>Revision</code> (derivation revision participation),</p><p><code>Scope</code>, <code>Axis</code>, <code>Score</code>, <code>Band</code>, <code>Identity</code> (deterministic content-scoped</p><p>identity), <code>Contributors</code> (the complete derivation witness, deduplicated and</p><p>deterministically ordered) and <code>Drivers</code> (distinct drivers, sorted). No</p><p>serial identities exist anywhere in the primitive; identity is derived at</p><p>assessment time.</p><p class="md-heading md-h2">4. Scoring Realisation (TI-2)</p><p><code>Assess</code> is a pure deterministic function: no wall clock, no randomness, no</p><p>environment dependence, no provider interaction.</p><ul class="md-list"><li><strong>Score of record</strong> over the top two distinct side weight-sums <code>W1 ≥ W2</code>:</li></ul><p>  <code>score = (2·W2/(W1+W2)) · min(1, (W1+W2)/2)</code>, clamped to [0, 1]. Fewer</p><p>  than two distinct sides is not tension — agreement, however loud, scores 0.</p><ul class="md-list"><li><strong>Bands of record</strong>: <code>NONE = 0</code>, <code>LOW ∈ (0, 0.20]</code>, <code>MODERATE ∈ (0.20, 0.50]</code>,</li></ul><p>  <code>HIGH ∈ (0.50, 0.75]</code>, <code>CRITICAL ∈ (0.75, 1]</code>.</p><ul class="md-list"><li><strong>Band adjustments</strong> (TDI-D6 matrix enforcement): any contradiction-side</li></ul><p>  contributor forces a <code>MODERATE</code> floor — a surfaced conflict is never</p><p>  assessed below the band that makes it visible; a provenance-only scope</p><p>  carries a <code>MODERATE</code> ceiling.</p><ul class="md-list"><li><strong>Identity of record</strong>: sha256 over <code>revision \0 scope \0 axis \0</code> plus the</li></ul><p>  sorted, deduplicated contributor set serialised as</p><p>  <code>type \0 id \0 digest \0 side \0 weight</code> (weight via</p><p>  <code>strconv.FormatFloat(w, &#39;f&#39;, -1, 64)</code>), NUL-joined. Equivalent inputs</p><p>  produce an identical identity; acceptable variance is none.</p><ul class="md-list"><li><strong>Fail-closed validation</strong>: unknown sides, unknown drivers, non-positive</li></ul><p>  or out-of-range weights, and empty provenance actors are typed refusals,</p><p>  never silent defaults.</p><p>The derivation revision is pinned at <code>tension-derivation-r1</code></p><p>(<code>DefaultPolicy().Revision</code>), pinned to the Synaptic surface declaration by</p><p>test (<code>TestTensionDerivationRevisionPinned</code>). Revision <code>r1</code> is retained: no</p><p>disposition has yet accepted any assessment of record, so no revision bump</p><p>is warranted; the rung-reduction semantics amendment recorded in TI-D2 §5 is</p><p>a derivation-surface correction within the same revision, disclosed in the</p><p>session log.</p><p class="md-heading md-h2">5. Doctrine Preservation</p><ul class="md-list"><li><strong>Derived Only (CAV-3)</strong>: no <code>FA-TENSION</code> record class exists; the</li></ul><p>  primitive performs no writes of any kind; no store dependency.</p><ul class="md-list"><li><strong>Advisory Signal (CAV-4)</strong>: the primitive has no governance surface and</li></ul><p>  no decision interface. <code>CRITICAL</code> is a visibility band, not a trigger.</p><ul class="md-list"><li><strong>Contradiction separation (CAV-6)</strong>: contradiction sides are derivation</li></ul><p>  inputs to tension; the primitive cannot create, merge or modify a</p><p>  contradiction artefact (one-way influence per TDI-PD-4).</p><p class="md-heading md-h2">6. Evidence</p><p>Determinism suite (TIT-1/TIT-2), replay suite (TIT-3), score/band mapping,</p><p>band-floor/ceiling, deduplication, fail-closed refusals and witness</p><p>determinism are proven in <code>internal/tension/tension_test.go</code> (14 tests, all</p><p>passing — see TI-D4, TI-D7).</p><p class="md-heading md-h1">TI-D2 — Synaptic Integration</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D2 (Synaptic Integration)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This deliverable records the first derivation surface of record:</p><p>Relationship Tension, integrated through Synaptic under the Derivation</p><p>Without Ownership principle (TDI-D3). Synaptic derives and emits tension;</p><p>it does not own, score, redefine or persist the primitive.</p><p class="md-heading md-h2">2. Surface of Record</p><p><code>internal/synaptic/tension.go</code> (587 lines), deriving strictly from the</p><p>estate the certified admission path produces — never from hand-crafted</p><p>estate bytes:</p><ul class="md-list"><li><code>TensionDerivationRevision = &quot;tension-derivation-r1&quot;</code> — pinned to</li></ul><p>  <code>tension.DefaultPolicy().Revision</code> by test (TDI-D1 revision participation).</p><ul class="md-list"><li><code>DeriveRelationshipTensionSignals(st store.Store) ([]tension.TensionSignal, error)</code></li></ul><p>  — the read-only derivation over the loaded relationship estate.</p><ul class="md-list"><li><code>AssessRelationshipTension(st store.Store) ([]tension.TensionAssessment, error)</code></li></ul><p>  — assesses every derived signal under the policy of record; <code>NONE</code>-band</p><p>  scopes are withheld from the surfaced output (an assessment of no</p><p>  opposing influence is a disclosed absence, not an artefact).</p><ul class="md-list"><li><code>relationshipScope</code> — the scope identity of record: the sorted</li></ul><p>  class-qualified participant pair; fewer than two participants is a typed</p><p>  failure.</p><ul class="md-list"><li><code>storeDigestResolver</code> — the canonical <code>DigestResolver</code> implementation</li></ul><p>  (sha256 over the store&#39;s raw record bytes); a resolution failure is a</p><p>  typed derivation failure, never a silent empty digest.</p><p class="md-heading md-h2">3. Derivation Inputs Realised (TI-4; TDI-D6 accepted set)</p><table class="md-table"><thead><tr><th>Driver</th><th>Derivation</th></tr></thead><tbody><tr><td><code>contradiction</code></td><td>Persisted contradiction entities contribute <code>contradiction:left</code> / <code>contradiction:right</code> sides; weight = declared severity base (<code>high</code> 0.9 / <code>medium</code> 0.6 / <code>low</code> 0.3) + 0.05 per evidence reference, capped at 1.0. Undeclared severities are typed refusals.</td></tr><tr><td><code>support-opposition-balance</code></td><td>Every relationship contributes its <code>balance:affirm</code> or <code>balance:oppose</code> side per the governed vocabulary of record (support family affirms; oppose family and governed negation spellings oppose; neutral and pending-vocabulary types declare no side).</td></tr><tr><td><code>confidence-reversal</code></td><td>CE-3 lineage: a dormant prior-rung claim versus a revised challenger at or above <code>ReversalDelta = 0.50</code>, contributing <code>reversal:prior</code> / <code>reversal:revised</code> sides per (scope, type, actor).</td></tr><tr><td><code>provenance-divergence</code></td><td>CE-7 lineage: provenance groups per (scope, type) carrying two or more distinct declared source actors contribute one <code>provenance:&lt;actor&gt;</code> side per actor. The actor may never be empty — no provenance is never a side.</td></tr></tbody></table><p>Temporal instability is deliberately <strong>not</strong> a contributor (CE-4 posture):</p><p>disjoint declared windows are temporally distinct claims, not opposing</p><p>influence (TIT-5).</p><p class="md-heading md-h2">4. Derivation Passes</p><ol class="md-list"><li>Contradiction entities are resolved into left/right conflict sides.</li><li>Ordinary records (relationships and lower-rung claim records) contribute</li></ol><p>   balance, provenance and reversal contributions.</p><ol class="md-list"><li>Deduplication and deterministic ordering produce the assessment witness.</li></ol><p>Claim identity for deduplication is <code>lower(type)#sorted-participants</code> —</p><p>participants compare as an unordered set, matching the pipeline&#39;s Stage 4</p><p>claim semantics.</p><p class="md-heading md-h2">5. Rung Reduction — Scoped to the Provenance Chain</p><p>The lifecycle-rung reduction of record (F3-FC1 posture: candidate,</p><p>assertion and accepted records of one claim chain are ONE claim at three</p><p>rungs; the Accepted rung speaks for the claim) is **scoped to the</p><p>provenance chain**: a lower rung reduces only when (a) its declared</p><p>confidence equals the accepted rung&#39;s confidence AND (b) its declared</p><p>source actor equals the accepted claim&#39;s actor. The scoped reduction is</p><p>recorded beside the accepted-claim confidence of the derivation.</p><p>Rationale (disclosed rather than silently corrected): a lower rung carrying</p><p>a <strong>divergent declared actor</strong> is a competing provenance declaration over</p><p>the claim (the CE-7 posture), never a lifecycle duplicate of it. The</p><p>original actor-blind reduction collapsed exactly those competing chains —</p><p>CE-7&#39;s divergent-actor rungs — and silently destroyed the provenance</p><p>divergence driver. Under the scoped reduction: CE-3 is unchanged (same</p><p>actor, confidence reversal intact); CE-7 now derives its provenance</p><p>contributions (EX-SUN 0.90 / EX-MOON 1.80, drivers</p><p><code>[contradiction, provenance-divergence, support-opposition-balance]</code>,</p><p>band <code>CRITICAL</code>); CE-2 and CE-4 are unchanged. The amendment stays within</p><p>revision <code>r1</code> because no assessment has yet been accepted by any</p><p>disposition; it is disclosed in the session log per evidence discipline.</p><p class="md-heading md-h2">6. Boundaries Preserved</p><ul class="md-list"><li>Derivation is read-only: FA-RELATIONSHIP and FB-GOVERNANCE-RECORDS</li></ul><p>  enumerations are byte-identical before and after (TIT-8, TIT-23, TI-R11).</p><ul class="md-list"><li>No governance classification, routing or escalation path reads tension:</li></ul><p>  proven behaviourally by the twin-estate battery (TIT-20) — governance</p><p>  outcomes over a CRITICAL-derived estate are identical, record for record,</p><p>  to outcomes over the identical derivation-free estate.</p><ul class="md-list"><li>Derivation Without Ownership: Synaptic may observe, derive, emit and</li></ul><p>  consume; it cannot persist or alter the primitive.</p><p class="md-heading md-h2">7. Evidence</p><p><code>internal/synaptic/tension_test.go</code> (810 lines): TIT-4..TIT-8, TIT-13,</p><p>TIT-14, TIT-20, TIT-23, TI-R11 plus the vocabulary, severity and scope pins</p><p>— all passing (TI-D7).</p><p class="md-heading md-h1">TI-D3 — Replay Suite</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D3 (Replay Suite)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This deliverable records the replay realisation of the accepted model of</p><p>record (TDI-D5): <strong>R1 Deterministic Recompute</strong> and **R2 Witnessed</p><p>Disclosure**, with acceptable variance = none for score, band and identity</p><p>under equivalent inputs.</p><p class="md-heading md-h2">2. R1 — Deterministic Recompute</p><p><code>tension.Replay(policy, pinned TensionAssessment) ReplayReport</code> re-assesses</p><p>the pinned contributor set under the declared policy and compares</p><p>field-by-field: <code>Revision</code>, <code>Identity</code>, <code>Score</code>, <code>Band</code>. Replay **reuses</p><p><code>Assess</code>** — replay is the same derivation, never a second implementation</p><p>of it. Any divergence is a disclosed divergence line, never a silent</p><p>tolerance. The report carries <code>IdentityMatch</code>, <code>ScoreMatch</code>, <code>BandMatch</code></p><p>and the divergence corpus; <code>Match()</code> is true exactly when zero divergences</p><p>stand.</p><p>Disclosed divergence classes: revision divergence (derivation-revision</p><p>participation, TDI-D1), identity divergence (deterministic content-scoped</p><p>identity), score divergence and band divergence.</p><p class="md-heading md-h2">3. R2 — Witnessed Disclosure</p><p><code>tension.Witness(a TensionAssessment) string</code> renders the assessment&#39;s</p><p>complete derivation witness — the deduplicated, deterministically ordered</p><p>contributor set with types, identifiers, content digests, sides, weights</p><p>and drivers — so any assessment can be reconstructed and audited without</p><p>external investigation. Witness rendering is deterministic and pinned by</p><p>test.</p><p class="md-heading md-h2">4. Replay Evidence of Record</p><table class="md-table"><thead><tr><th>Test</th><th>Posture proven</th></tr></thead><tbody><tr><td><code>TestTIT3ReplayConsistency</code></td><td>R1 replay over equivalent inputs reproduces score, band and identity with zero divergence.</td></tr><tr><td><code>TestReplayDisclosesRevisionDrift</code></td><td>A pinned assessment carrying a drifted revision is disclosed as a revision divergence — never silently accepted.</td></tr><tr><td><code>TestWitnessDisclosureDeterminism</code></td><td>Witness rendering is deterministic across invocations.</td></tr><tr><td><code>TestTIT13MassContradictionEvent</code></td><td>50 scopes at CE-8 scale: every assessment replays with zero divergence under mass-event load.</td></tr><tr><td><code>TestTIR11AdvisoryIntegrity</code></td><td>Every assessment derived from the CE-7 CRITICAL posture replays under the policy of record with zero divergence — derivable and replayable simultaneously, with no estate or governance write.</td></tr><tr><td><code>TestReplayComplete</code> (Synthesis)</td><td>The tension-carried formation replays with zero divergence: tension participates in no replay stage (TI-5A TIT-19).</td></tr></tbody></table><p class="md-heading md-h2">5. Doctrine Preservation</p><ul class="md-list"><li>Replay consumes contributor sets, never persisted tension state: there is</li></ul><p>  no tension state to replay (Derived Only, CAV-3).</p><ul class="md-list"><li>Replay equivalence is exact — no acceptable variance exists for any</li></ul><p>  assessment field of record (TDI-D5).</p><ul class="md-list"><li>Replay is evidence-grade: any future materialised assessment artefact</li></ul><p>  must carry a matching R1 recomputation to stand as evidence (TDI-PD-3).</p><p class="md-heading md-h2">6. Evidence</p><p>All replay tests passing across <code>internal/tension</code>,</p><p><code>internal/synaptic/tension_test.go</code> and</p><p><code>internal/synthesis/synthesis_test.go</code> (TI-D7).</p><p class="md-heading md-h1">TI-D4 — Determinism Suite</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D4 (Determinism Suite)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This deliverable records the mandatory determinism suite (TI-7): every</p><p>assessment artefact of record — score, band, identity — is a pure function</p><p>of its declared inputs, with acceptable variance of none (TDI-D5).</p><p class="md-heading md-h2">2. Determinism Posture of the Implementation</p><p><code>Assess</code> and every helper it calls are pure: no wall clock, no randomness,</p><p>no environment dependence, no provider interaction, no I/O. The identity</p><p>seed is the derivation revision, scope, axis and the sorted deduplicated</p><p>contributor set — ordering is structurally insignificant.</p><p class="md-heading md-h2">3. Determinism Evidence of Record</p><table class="md-table"><thead><tr><th>Test</th><th>Posture proven</th></tr></thead><tbody><tr><td><code>TestTIT1IdentityDeterminism</code></td><td>Same contributors, same digests, same revision → same identity, every execution.</td></tr><tr><td><code>TestTIT2OrderingInvariance</code></td><td>Contributor order randomly permuted → score, band and identity unchanged.</td></tr><tr><td><code>TestBandMappingOfRecord</code></td><td>The five-band taxonomy boundaries of record.</td></tr><tr><td><code>TestAssessScoreFormulaOfRecord</code></td><td>The score function of record across representative side postures.</td></tr><tr><td><code>TestAssessSingleSideIsNotTension</code></td><td>Fewer than two distinct sides → score 0 — agreement is not tension.</td></tr><tr><td><code>TestAssessContributorDeduplication</code></td><td>Duplicate contributions deduplicate deterministically.</td></tr><tr><td><code>TestTIT8DerivationDeterminismAndReadOnly</code></td><td>Two derivations over an unchanged CE-3 estate produce byte-identical signals and assessments; FA-RELATIONSHIP and FB-GOVERNANCE-RECORDS enumerations unchanged.</td></tr><tr><td><code>TestTIT13MassContradictionEvent</code></td><td>CE-8 scale (1000-relationship import + 50 negation escalations): deterministic scoring at mass-event scale, no runtime instability, every replay passing.</td></tr><tr><td><code>TestTIT14EmptyEstateReadOnlySurfacing</code></td><td>An empty estate derives zero signals and writes nothing — a disclosed absence, never a fabricated assessment.</td></tr><tr><td><code>TestTensionDerivationRevisionPinned</code></td><td>Synaptic <code>r1</code> pinned to primitive <code>DefaultPolicy().Revision</code> — revision participation is enforced, not assumed.</td></tr></tbody></table><p>The Synthesis-side battery extends determinism to carriage: TIT-16..19,</p><p>TIT-21 and TIT-22 prove the formation fingerprints (every chain-derived</p><p>digest of record) are byte-identical with and without tension carriage</p><p>under LOW, HIGH and CRITICAL bands.</p><p class="md-heading md-h2">4. Fixture Fidelity Note</p><p>The TIT-13 mass-event fixture was corrected during execution (disclosed,</p><p>not silently patched): the original fixture generator produced 325</p><p>reverse-direction claimKey collisions across its 1000 pairs — claimKey</p><p>compares participants as an unordered set, so reversed pairs are the same</p><p>claim. The corrected fixture enumerates 1000 distinct <strong>unordered</strong> pairs</p><p>(50 seeded assertions, triangular enumeration), preserving the CE-8</p><p>posture while making the deduplication semantics of the mass event</p><p>genuinely exercised.</p><p class="md-heading md-h2">5. Evidence</p><p>All determinism tests passing (TI-D7).</p><p class="md-heading md-h1">TI-D5 — Understanding Context Integration</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D5 (Understanding Context Integration)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This deliverable records the TI-5 Understanding Context Only integration and</p><p>its governing amendment **TI-5A (Understanding Prompt Materialisation</p><p>Clarification)**, adopted in full and without deviation. Tension participates</p><p>in understanding prompt materialisation **as disclosed contextual information</p><p>only**. It is not permitted to participate in corpus construction, relationship</p><p>selection, weighting, governance routing, understanding formation, conditioning</p><p>behaviour, or any other decision-producing runtime activity.</p><p class="md-heading md-h2">2. Carriage of Record (internal/synthesis)</p><p>Synthesis carries tension as declared context metadata, verbatim and inert:</p><ul class="md-list"><li><code>Inputs.TensionContext []tension.TensionAssessment</code> — caller-supplied</li></ul><p>  advisory context on the understanding formation request.</p><ul class="md-list"><li><code>Formation.TensionContext []tension.TensionAssessment</code> — the same slice,</li></ul><p>  carried through <code>assemble</code> by direct field assignment</p><p>  (<code>TensionContext: in.TensionContext</code>). No transformation, no re-derivation,</p><p>  no branching on content.</p><p>The carriage is a <strong>disclosure channel, not an input channel</strong>. No synthesis</p><p>code path reads tension band, score, drivers or scope to select behaviour;</p><p>the slice is placed onto the Formation so downstream presentational surfaces</p><p>may disclose it. <code>Assess()</code> is never invoked inside synthesis formation —</p><p>tension arrives only as caller-supplied assessments (Derivation Without</p><p>Ownership: Synthesis may consume, it does not derive understanding tension</p><p>under this act).</p><p class="md-heading md-h2">3. Operator Surface of Record (cmd/lattice)</p><p><code>lattice synthesis run</code> declares <code>-tension</code> (default <strong>false</strong>):</p><ul class="md-list"><li>Derivation is <strong>fail-closed</strong>: <code>synaptic.AssessRelationshipTension</code> runs</li></ul><p>  read-only over the loaded estate; a derivation error fails the command —</p><p>  no partial disclosure, no silent degradation.</p><ul class="md-list"><li>The disclosure block is emitted <strong>only when declared</strong> — silent by default,</li></ul><p>  so default output stays byte-identical (TIT-16 posture at the CLI boundary).</p><ul class="md-list"><li>Placement of record: the block sits between the replay report and the</li></ul><p>  <code>estate writes:</code> line — strictly <strong>post-formation and presentational</strong>.</p><ul class="md-list"><li>Empty estate posture: a declared flag over a tension-free estate prints a</li></ul><p>  <strong>disclosed absence</strong> (`tension context: empty (disclosed absence — no</p><p>  relationship tension assessment stands over the estate&#39;s relationship graph;</p><p>  nothing is fabricated)`) rather than fabricating an empty block.</p><ul class="md-list"><li>Block form (relation tension posture of record — HIGH band over a fresh</li></ul><p>  pair, drivers <code>contradiction</code> + <code>support-opposition-balance</code>):</p><p>```text</p><p>TENSION CONTEXT (advisory disclosure — informational only, never a decision input; ADR-0160 / TI-5A / TDI-PD-5)</p><p>scope: fa-assertion|asrt-bob-001-&gt;fa-assertion|asrt-carol-001</p><p>assessment: HIGH</p><p>driver: contradiction</p><p>driver: support-opposition-balance</p><p>advisory status: informational only</p><p>```</p><p>This satisfies the TI-5A permitted materialisation form: scope, assessment</p><p>band, drivers, advisory status — nothing more. Formatting may evolve; the</p><p>semantic role may not.</p><p class="md-heading md-h2">4. TI-5A Prohibited Forms — PT-1..PT-6 Disposition</p><table class="md-table"><thead><tr><th>Prohibited form</th><th>Disposition</th></tr></thead><tbody><tr><td>PT-1 Corpus modification</td><td><strong>NOT IMPLEMENTED.</strong> No code path removes or excludes records on tension. Proven: TIT-16 corpus invariance (same records, count, ordering with and without disclosure) and TIT-19 formation independence.</td></tr><tr><td>PT-2 Corpus weighting</td><td><strong>NOT IMPLEMENTED.</strong> Corpus weighting inputs are untouched; TensionContext is a slice carried beside them, never folded into them. Proven: TIT-16/TIT-19.</td></tr><tr><td>PT-3 Relationship weighting</td><td><strong>NOT IMPLEMENTED.</strong> Relationship selection and reprioritisation code paths are untouched by the carriage. Proven: TIT-17.</td></tr><tr><td>PT-4 Understanding selection</td><td><strong>NOT IMPLEMENTED.</strong> Selection logic has no branch conditioned on band. Proven: TIT-21 selection neutrality across LOW/HIGH/CRITICAL — identical selection logic, band never enters selection.</td></tr><tr><td>PT-5 Governance routing</td><td><strong>NOT IMPLEMENTED.</strong> No governance code consumes tension (Governance derives Governance Tension only as a future surface; it does not receive tension inputs here). Proven: TIT-20 behavioural governance independence and TIT-23 no-hidden-coupling (no branch conditioned on tension value during relationship review).</td></tr><tr><td>PT-6 Conditioning influence</td><td><strong>NOT IMPLEMENTED.</strong> Lens/MPV/conditioning untouched (C-4). Proven: TIT-22 conditioning neutrality — perspective and multi-perspective conditioned outputs identical with and without tension.</td></tr></tbody></table><p>The one-way discipline mirrors TDI-PD-4: contradiction contributes to tension;</p><p>here, tension contributes to <strong>visibility only</strong>.</p><p class="md-heading md-h2">5. CLI Strip-Invariance Mechanic (TIT-15 evidence)</p><p><code>TestTIT15AdvisoryContextDisclosure</code> (cmd/lattice) proves the disclosure is</p><p>additive-only at the byte level:</p><ol class="md-list"><li>Two identical estates; run A without <code>-tension</code>, run B with.</li><li>Assert A contains no <code>TENSION CONTEXT</code> marker (default output unchanged).</li><li>Assert B contains the exact block form of record (header, scope,</li></ol><p>   assessment, drivers, advisory status).</p><ol class="md-list"><li>Strip the block from B at <code>strings.Index(stdout, &quot;\nTENSION CONTEXT&quot;)</code> up</li></ol><p>   to <code>estate writes:</code> and byte-compare the remainder against A — proving the</p><p>   only difference between the two runs is the disclosure block itself: no</p><p>   altered instructions, no altered constraints, no additional output.</p><p>The block and its blank-line separation sit exactly between the replay report</p><p>and <code>estate writes:</code> — stripping to the <code>estate writes:</code> content boundary</p><p>leaves both runs byte-identical.</p><p class="md-heading md-h2">6. Acceptance Tests Discharged (TI-5A battery)</p><table class="md-table"><thead><tr><th>Test</th><th>Scope</th><th>Result</th></tr></thead><tbody><tr><td>TIT-15 Advisory Context Preservation</td><td>cmd/lattice — HIGH tension disclosed in materialised output</td><td>PASS</td></tr><tr><td>TIT-16 Corpus Invariance</td><td>internal/synthesis — same records/count/ordering with and without disclosure</td><td>PASS</td></tr><tr><td>TIT-17 Relationship Invariance</td><td>internal/synthesis — no relationship added/removed/reprioritised</td><td>PASS</td></tr><tr><td>TIT-18 Prompt Construction Invariance</td><td>internal/synthesis — only the tension disclosure differs (fingerprint of record compared)</td><td>PASS</td></tr><tr><td>TIT-19 Formation Independence</td><td>internal/synthesis — formation pipeline identical, no alternative execution path</td><td>PASS</td></tr><tr><td>TIT-21 Selection Neutrality</td><td>internal/synthesis — LOW/HIGH/CRITICAL identical selection</td><td>PASS</td></tr><tr><td>TIT-22 Conditioning Neutrality</td><td>internal/synthesis — conditioned outputs identical</td><td>PASS</td></tr><tr><td>TIT-20 Governance Independence (behavioural)</td><td>internal/synaptic — no governance outcome change under CRITICAL</td><td>PASS</td></tr><tr><td>TIT-23 No Hidden Governance Coupling</td><td>internal/synaptic — review process unchanged under injected CRITICAL</td><td>PASS</td></tr></tbody></table><p>TIT-8 (governance independence, derivation-side) and TIT-11/TIT-12 (LRV and</p><p>conditioning corpora untouched, zero code changes) are recorded in TI-D6.</p><p>The full command-level evidence is captured in TI-D7 (<code>synthesis-tit.txt</code>,</p><p><code>cmd-tit15.txt</code>, <code>synaptic-tension.txt</code>).</p><p class="md-heading md-h2">7. Boundary Posture</p><ul class="md-list"><li>No weighting changes, no corpus changes, no prompt routing changes, no</li></ul><p>  record selection changes, no conditioning changes — verified by the</p><p>  invariance battery above and by zero code changes outside the declared</p><p>  carriage (see TI-D6 §6 git-status evidence).</p><ul class="md-list"><li>No authoritative state written: the disclosure is stdout-presentational</li></ul><p>  only; the <code>estate writes:</code> line of record remains <code>none</code>.</p><ul class="md-list"><li>CF-PFR-2 preserved: nothing in this integration asserts Discovery</li></ul><p>  Influence. Pathfinder is not touched; Synthesis consumes, which shall not</p><p>  be interpreted as evidence of Discovery Influence.</p><ul class="md-list"><li>Advisory integrity holds <strong>simultaneously</strong>: tension visible (TIT-15),</li></ul><p>  replayable (TIT-3, TI-D3), derivable (TIT-6/TIT-7), non-authoritative</p><p>  (TIT-10/TIT-20/TIT-23) — TI-R11 discharged.</p><p class="md-heading md-h2">8. Traceability</p><table class="md-table"><thead><tr><th>Finding</th><th>Evidence Source</th><th>Determination</th><th>Implication</th></tr></thead><tbody><tr><td>Tension carriage is caller-supplied context metadata</td><td><code>internal/synthesis/synthesis.go</code> Inputs/Formation (TI-D5 §2)</td><td>Disclosure channel, not input channel</td><td>No synthesis branch reads tension</td></tr><tr><td>Disclosure is additive-only at the CLI boundary</td><td><code>TestTIT15AdvisoryContextDisclosure</code> strip-invariance</td><td>Only the disclosure block differs</td><td>Default output byte-identical (TIT-16 posture)</td></tr><tr><td>Band never enters selection logic</td><td>TIT-21 across LOW/HIGH/CRITICAL</td><td>PT-4 not implemented</td><td>Understanding selection neutral</td></tr><tr><td>Conditioned outputs identical</td><td>TIT-22</td><td>PT-6 not implemented</td><td>C-4 preserved</td></tr><tr><td>Review process unchanged under CRITICAL</td><td>TIT-20/TIT-23 behavioural</td><td>PT-5 not implemented</td><td>TDI-PD-5 preserved</td></tr><tr><td>Empty estate discloses absence</td><td>cmd/lattice disclosed-absence block</td><td>Nothing fabricated</td><td>Honesty of record over empty graphs</td></tr><tr><td>Fail-closed derivation</td><td>cmd/lattice error path</td><td>No partial disclosure</td><td>Determinism of the operator surface</td></tr></tbody></table><p>Acceptance criteria engaged: AC-TDI (via TI-R5 Understanding-context</p><p>integration passing), TI-5 (Understanding Context Only), TI-5A (Advisory</p><p>Integrity), TI-R11.</p><p class="md-heading md-h1">TI-D6 — Acceptance Report</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D6 (Acceptance Report)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>This report consolidates the acceptance evidence of the Tension Primitive</p><p>Realisation: release gates TI-R1..TI-R11, the acceptance battery TIT-1..TIT-23</p><p>(with the TI-5A advisory-integrity extension TIT-15..TIT-23), the TI-5A</p><p>amendment adoption, disclosure of the two derivation fixes made within the</p><p>unaccepted derivation revision, and boundary-preservation evidence. All</p><p>determinations herein are evidence-backed; the Authority is asked to</p><p>adjudicate acceptance.</p><p class="md-heading md-h2">2. Release Gates — TI-R1..TI-R11</p><table class="md-table"><thead><tr><th>Gate</th><th>Determination</th><th>Evidence</th></tr></thead><tbody><tr><td>TI-R1 Package created</td><td><strong>DISCHARGED</strong></td><td><code>internal/tension/</code> exists (model.go, contracts.go, assessment.go, derive.go, replay.go — five-file reference decomposition of TDI-D2, stdlib-only)</td></tr><tr><td>TI-R2 Determinism suite passing</td><td><strong>DISCHARGED</strong></td><td>TIT-1 (identity determinism), TIT-2 (ordering invariance), witness/policy tests green (<code>tension.txt</code>)</td></tr><tr><td>TI-R3 Replay suite passing</td><td><strong>DISCHARGED</strong></td><td>TIT-3 (R1 deterministic recompute), <code>TestReplayDisclosesRevisionDrift</code> (R2 witnessed disclosure) green</td></tr><tr><td>TI-R4 Synaptic integration passing</td><td><strong>DISCHARGED</strong></td><td>TIT-4..TIT-8, TIT-13, TIT-14, TIT-20, TIT-23, TI-R11 green (<code>synaptic-tension.txt</code>)</td></tr><tr><td>TI-R5 Understanding-context integration passing</td><td><strong>DISCHARGED</strong></td><td>TIT-15..TIT-19, TIT-21, TIT-22 green (<code>synthesis-tit.txt</code>); TIT-15 green at CLI boundary (<code>cmd-tit15.txt</code>)</td></tr><tr><td>TI-R6 No persistence introduced</td><td><strong>DISCHARGED</strong></td><td>TIT-10 posture: no FA-TENSION record class exists; assessments are stdout-presentational only (<code>estate writes: none</code> invariant)</td></tr><tr><td>TI-R7 No governance behaviour changes</td><td><strong>DISCHARGED</strong></td><td>TIT-8/TIT-20/TIT-23: no governance outcome change, no hidden coupling; zero governance code modified</td></tr><tr><td>TI-R8 No LRV changes</td><td><strong>DISCHARGED</strong></td><td>TIT-11: <code>cmd/lrv</code> and <code>internal/reeval</code> untouched (git status evidence §6); full LRV corpus green in full-suite run</td></tr><tr><td>TI-R9 No conditioning changes</td><td><strong>DISCHARGED</strong></td><td>TIT-12/TIT-22: conditioning outputs identical; no lens/MPV/conditioning code modified (C-4)</td></tr><tr><td>TI-R10 All acceptance tests passing</td><td><strong>DISCHARGED</strong></td><td>TIT-1..TIT-23 all PASS (mapping §3); <code>go test ./...</code> 54 packages ok</td></tr><tr><td>TI-R11 Advisory integrity</td><td><strong>DISCHARGED</strong></td><td><code>TestTIR11AdvisoryIntegrity</code>: tension visible AND replayable AND derivable AND non-authoritative simultaneously</td></tr></tbody></table><p class="md-heading md-h2">3. Acceptance Battery — TIT-1..TIT-23</p><p class="md-heading md-h3">Core battery (TI-7)</p><table class="md-table"><thead><tr><th>Test</th><th>Requirement</th><th>Result</th><th>Where</th></tr></thead><tbody><tr><td>TIT-1</td><td>Identity determinism (same contributors/digests/revision ⇒ same identity)</td><td>PASS</td><td>internal/tension</td></tr><tr><td>TIT-2</td><td>Ordering invariance (permuted contributors ⇒ score/band/identity unchanged)</td><td>PASS</td><td>internal/tension</td></tr><tr><td>TIT-3</td><td>R1 replay consistency (equivalent inputs ⇒ equivalent outputs)</td><td>PASS</td><td>internal/tension</td></tr><tr><td>TIT-4</td><td>Contradiction influence (contradiction ⇒ band ≥ MODERATE)</td><td>PASS</td><td>internal/synaptic</td></tr><tr><td>TIT-5</td><td>Temporal distinction (CE-4 disjoint windows ⇒ no temporal contributor)</td><td>PASS</td><td>internal/synaptic</td></tr><tr><td>TIT-6</td><td>Confidence reversal (CE-3 ⇒ relationship tension produced)</td><td>PASS</td><td>internal/synaptic</td></tr><tr><td>TIT-7</td><td>Provenance divergence (CE-7 ⇒ relationship tension produced)</td><td>PASS</td><td>internal/synaptic</td></tr><tr><td>TIT-8</td><td>Governance independence (CRITICAL ⇒ no governance outcome change)</td><td>PASS</td><td>internal/synaptic</td></tr><tr><td>TIT-9</td><td>Understanding context integration (HIGH tension disclosed, corpus/relationships/prompt structure unchanged)</td><td>PASS</td><td>internal/synthesis + cmd/lattice (TIT-15..TIT-19 discharge this jointly — the disclosure IS the integration)</td></tr><tr><td>TIT-10</td><td>No persistence (no FA-TENSION record created)</td><td>PASS</td><td>discharged via TI-R11/TIT-23 read-only proofs; no record class exists in the codebase</td></tr><tr><td>TIT-11</td><td>No LRV impact (LRV validation corpus behaviour identical)</td><td>PASS</td><td>full-suite run; zero <code>cmd/lrv</code>/<code>internal/reeval</code> code changes</td></tr><tr><td>TIT-12</td><td>No conditioning impact (conditioning corpus identical)</td><td>PASS</td><td>full-suite run; zero conditioning code changes</td></tr><tr><td>TIT-13</td><td>Mass event stability (CE-8 scale, deterministic scoring, replay passes)</td><td>PASS</td><td>internal/synaptic (3.20s)</td></tr><tr><td>TIT-14</td><td>Read-only surfacing (no writes, no governance state modification)</td><td>PASS</td><td>internal/synaptic</td></tr></tbody></table><p class="md-heading md-h3">TI-5A advisory-integrity extension (Amendment TI-5A)</p><table class="md-table"><thead><tr><th>Test</th><th>Requirement</th><th>Result</th><th>Where</th></tr></thead><tbody><tr><td>TIT-15</td><td>Advisory context preservation (tension visible in materialised output)</td><td>PASS</td><td>cmd/lattice</td></tr><tr><td>TIT-16</td><td>Corpus invariance (same records/count/ordering)</td><td>PASS</td><td>internal/synthesis</td></tr><tr><td>TIT-17</td><td>Relationship invariance (no add/remove/reprioritise)</td><td>PASS</td><td>internal/synthesis</td></tr><tr><td>TIT-18</td><td>Prompt construction invariance (only the disclosure section differs)</td><td>PASS</td><td>internal/synthesis</td></tr><tr><td>TIT-19</td><td>Formation independence (pipeline identical, no alternative path)</td><td>PASS</td><td>internal/synthesis</td></tr><tr><td>TIT-20</td><td>Governance independence (behavioural strengthening of TIT-8)</td><td>PASS</td><td>internal/synaptic</td></tr><tr><td>TIT-21</td><td>Selection neutrality (band never enters selection logic, LOW→CRITICAL)</td><td>PASS</td><td>internal/synthesis</td></tr><tr><td>TIT-22</td><td>Conditioning neutrality (tension not consumed by conditioning)</td><td>PASS</td><td>internal/synthesis</td></tr><tr><td>TIT-23</td><td>No hidden governance coupling (no branch conditioned on tension value)</td><td>PASS</td><td>internal/synaptic</td></tr></tbody></table><p><strong>TIT-1..TIT-23: 23 of 23 PASS.</strong></p><p class="md-heading md-h2">4. TI-5A Amendment Adoption</p><p>The Amendment (TI-5A Understanding Prompt Materialisation Clarification) is</p><p>adopted <strong>in full</strong>: tension participates in prompt materialisation as</p><p>disclosed contextual information only, and is not permitted to participate in</p><p>corpus construction, relationship selection, weighting, governance routing,</p><p>understanding formation, conditioning behaviour, or any other</p><p>decision-producing runtime activity. PT-1..PT-6 prohibited forms are each</p><p>individually dispositioned NOT IMPLEMENTED with proving tests (TI-D5 §4).</p><p>Additional release gate <strong>TI-R11 (Advisory Integrity)</strong> is discharged: tension</p><p>can influence visibility but cannot influence decisions.</p><p class="md-heading md-h2">5. Derivation Fixes — Disclosure of Record</p><p>Two fixes were made within the derivation implementation during execution.</p><p>Both are disclosed here under the programme&#39;s Revision Disclosure doctrine.</p><p>**Derivation revision <code>tension-derivation-r1</code> has not yet been accepted by any</p><p>disposition; nothing accepted is retroactively altered.**</p><ol class="md-list"><li><strong>Rung reduction scoped to the provenance chain</strong> (TI-D2 §5). The initial</li></ol><p>   implementation reduced a claim&#39;s rung only when confidence and actor were</p><p>   equal; the actor-blind comparison killed CE-7 provenance-divergence</p><p>   contributors (two actors over one claim collapsed to one side). The fix</p><p>   scopes rung reduction to the provenance chain: a lower rung reduces only</p><p>   if confidence is equal <strong>and</strong> the actor is equal. Empirically verified:</p><p>   the actor-blind version fails TIT-7/CE-7; the scoped version passes while</p><p>   preserving all other battery tests.</p><ol class="md-list"><li><strong>TIT-13 fixture fidelity</strong> (TI-D4 §fixture note). The mass-event fixture</li></ol><p>   initially enumerated claim pairs in a manner that collided under the</p><p>   unordered-set <code>claimKey</code> (reversed pairs collide). The fixture now</p><p>   performs unordered-pair triangular enumeration so every synthetic claim is</p><p>   distinct. This is a fixture fix, not a derivation change.</p><p>Neither fix reopens any ratified doctrine: derivation inputs, formulas, bands</p><p>and identity rules of record are unchanged (pinned by</p><p><code>TestTensionDerivationRevisionPinned</code> and the formula-of-record tests).</p><p class="md-heading md-h2">6. Boundary Preservation Evidence</p><p><code>git --no-optional-locks status --short</code> in the implementation repository</p><p>(<code>lattice</code>): <strong>45 paths</strong>, of which 5 are <code> M</code> modified, all pre-existing</p><p>I05/TI-era state carried into this session and untouched by new TI-01 work:</p><p><code>Makefile</code>, <code>cmd/lattice/main.go</code>, <code>cmd/lattice/understand.go</code>,</p><p><code>internal/generation/echo.go</code>, <code>internal/generation/provider.go</code>. The</p><p>TI-01-attributable surfaces are untracked new paths: <code>internal/tension/</code>,</p><p><code>internal/synaptic/</code> (incl. <code>tension.go</code>), <code>internal/synthesis/</code>,</p><p><code>cmd/lattice/synthesis.go</code>, <code>cmd/lattice/synthesis_test.go</code>. <strong>Zero</strong></p><p>modifications to protected surfaces.</p><p>Untracked paths include the commissioned surface (<code>internal/tension/</code>) and</p><p>the declared integration surfaces (<code>internal/synaptic/</code>, <code>internal/synthesis/</code>,</p><p><code>cmd/lattice/synthesis.go</code>, <code>cmd/lattice/synthesis_test.go</code>), plus other</p><p>pre-existing I05-era untracked paths.</p><p>Explicitly <strong>absent</strong> from the change set (C-4 / TI out-of-scope preservation):</p><ul class="md-list"><li><code>cmd/lrv</code> — untouched</li><li><code>internal/reeval</code> — untouched</li><li>lens / MPV / conditioning code — untouched</li><li>governance code — untouched</li><li><code>internal/iceberg</code>, preservation code — untouched</li><li>no FA-TENSION record class anywhere in the codebase</li></ul><p>Validation of record: <code>go build ./...</code> BUILD-OK, <code>go vet ./...</code> VET-OK,</p><p><code>gofmt -l</code> clean on touched dirs, <code>go test ./...</code> <strong>54 packages ok</strong></p><p>(<code>full-suite.txt</code>, TI-D7).</p><p class="md-heading md-h2">7. Fixture Doctrine</p><p>No certified fixture was recreated. FX-A/B/C/D/E/F and EX-SUN regression</p><p>fixtures were reused where applicable; no substitute fixtures were created.</p><p>The TIT-13 mass-event fixture is a new synthetic in-test scenario (CE-8</p><p>scale), not a substitute for any certified fixture.</p><p class="md-heading md-h2">8. Traceability Summary</p><table class="md-table"><thead><tr><th>Commission requirement</th><th>Discharged by</th></tr></thead><tbody><tr><td>TI-1 Runtime Package Realisation</td><td>TI-D1; TI-R1</td></tr><tr><td>TI-2 Scoring Realisation (pure deterministic)</td><td>TI-D1/TI-D4; TIT-1/TIT-2; no wall clock, no randomness, no environment dependence, no provider interaction</td></tr><tr><td>TI-3 Replay Realisation (R1 + R2)</td><td>TI-D3; TIT-3; revision-drift disclosure</td></tr><tr><td>TI-4 Synaptic Integration (TI-D6 accepted derivation inputs)</td><td>TI-D2; TIT-4..TIT-7, TIT-13</td></tr><tr><td>TI-5 Understanding Integration (Context Only)</td><td>TI-D5; TIT-9 via TIT-15..TIT-19</td></tr><tr><td>TI-5A Amendment (Advisory Context only; PT-1..PT-6)</td><td>TI-D5 §3–§5; TIT-15..TIT-23</td></tr><tr><td>TI-6 Assessment Surfacing (read-only)</td><td>TI-D2 §2; TIT-14; <code>estate writes: none</code> invariant</td></tr><tr><td>TI-7 Test Framework (mandatory determinism suite)</td><td>TI-D4; this report §3</td></tr><tr><td>Acceptance criteria AC-1..AC-10 of the act</td><td>Mapped §2/§3; all discharged</td></tr></tbody></table><p class="md-heading md-h2">9. Posture</p><p><strong>UNCOMMITTED (G-11/G-12), AWAITING AUTHORITY DISPOSITION.</strong> The Authority is</p><p>asked to adjudicate the release gates TI-R1..TI-R11 and the acceptance battery</p><p>TIT-1..TIT-23. On acceptance, the derivation revision of record</p><p>(<code>tension-derivation-r1</code>) becomes the accepted revision including the two</p><p>disclosed fixes (§5), and Tension Primitive Realisation may be entered into</p><p>programme record as <strong>RELATIONSHIP TENSION REALISED</strong> within</p><p><strong>RELATIONSHIP STEWARDSHIP REALISED</strong>.</p><p class="md-heading md-h1">TI-D7 — Evidence Corpus</p><p>Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</p><p>Deliverable: TI-D7 (Evidence Corpus)</p><p>Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</p><p>Date: 2026-12-11</p><p class="md-heading md-h2">1. Purpose</p><p>Verbatim execution evidence for AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01,</p><p>captured from the implementation repository (<code>lattice</code>, module</p><p><code>github.com/chorais/lattice</code>) on 2026-12-11. Five captures of record:</p><table class="md-table"><thead><tr><th>Capture</th><th>Command surface</th><th>Discharges</th></tr></thead><tbody><tr><td>E-1 <code>internal/tension</code> verbose suite</td><td><code>go test ./internal/tension -v</code></td><td>TI-R2, TI-R3; TIT-1..TIT-3</td></tr><tr><td>E-2 <code>internal/synaptic</code> tension suite</td><td>`go test ./internal/synaptic -run &#39;Tension</td><td>TIT</td><td>TIR</td><td>Balance</td><td>Severity</td><td>RelationshipScope&#39; -v`</td><td>TI-R4; TIT-4..TIT-8, TIT-13, TIT-14, TIT-20, TIT-23, TI-R11</td></tr><tr><td>E-3 <code>internal/synthesis</code> advisory battery</td><td><code>go test ./internal/synthesis -run &#39;TIT&#39; -v</code></td><td>TI-R5; TIT-16..TIT-19, TIT-21, TIT-22</td></tr><tr><td>E-4 <code>cmd/lattice</code> advisory disclosure</td><td><code>go test ./cmd/lattice -run &#39;TestTIT15AdvisoryContextDisclosure&#39; -v</code></td><td>TIT-15 at the CLI boundary</td></tr><tr><td>E-5 Full validation sweep</td><td><code>go build ./... &amp;&amp; go vet ./... &amp;&amp; gofmt -l (touched dirs) &amp;&amp; go test ./...</code></td><td>TI-R8/TI-R9 corpus posture; 54 packages ok</td></tr></tbody></table><p class="md-heading md-h2">2. E-1 — internal/tension (verbose suite)</p><p>```text</p><p>=== RUN   TestBandMappingOfRecord</p><p>--- PASS: TestBandMappingOfRecord (0.00s)</p><p>=== RUN   TestAssessScoreFormulaOfRecord</p><p>=== RUN   TestAssessScoreFormulaOfRecord/equal_1.0/1.0</p><p>=== RUN   TestAssessScoreFormulaOfRecord/equal_0.5/0.5</p><p>=== RUN   TestAssessScoreFormulaOfRecord/equal_0.2/0.2</p><p>=== RUN   TestAssessScoreFormulaOfRecord/dominant_0.9/0.1</p><p>=== RUN   TestAssessScoreFormulaOfRecord/asymmetric_0.75/0.25</p><p>--- PASS: TestAssessScoreFormulaOfRecord (0.00s)</p><p>    --- PASS: TestAssessScoreFormulaOfRecord/equal_1.0/1.0 (0.00s)</p><p>    --- PASS: TestAssessScoreFormulaOfRecord/equal_0.5/0.5 (0.00s)</p><p>    --- PASS: TestAssessScoreFormulaOfRecord/equal_0.2/0.2 (0.00s)</p><p>    --- PASS: TestAssessScoreFormulaOfRecord/dominant_0.9/0.1 (0.00s)</p><p>    --- PASS: TestAssessScoreFormulaOfRecord/asymmetric_0.75/0.25 (0.00s)</p><p>=== RUN   TestAssessSingleSideIsNotTension</p><p>--- PASS: TestAssessSingleSideIsNotTension (0.00s)</p><p>=== RUN   TestAssessContradictionBandFloor</p><p>--- PASS: TestAssessContradictionBandFloor (0.00s)</p><p>=== RUN   TestAssessProvenanceOnlyBandCeiling</p><p>--- PASS: TestAssessProvenanceOnlyBandCeiling (0.00s)</p><p>=== RUN   TestAssessDriverDisclosure</p><p>--- PASS: TestAssessDriverDisclosure (0.00s)</p><p>=== RUN   TestTIT1IdentityDeterminism</p><p>--- PASS: TestTIT1IdentityDeterminism (0.00s)</p><p>=== RUN   TestTIT2OrderingInvariance</p><p>--- PASS: TestTIT2OrderingInvariance (0.00s)</p><p>=== RUN   TestTIT3ReplayConsistency</p><p>--- PASS: TestTIT3ReplayConsistency (0.00s)</p><p>=== RUN   TestReplayDisclosesRevisionDrift</p><p>--- PASS: TestReplayDisclosesRevisionDrift (0.00s)</p><p>=== RUN   TestAssessContributorDeduplication</p><p>--- PASS: TestAssessContributorDeduplication (0.00s)</p><p>=== RUN   TestAssessFailClosedRefusals</p><p>=== RUN   TestAssessFailClosedRefusals/unknown_side_namespace</p><p>=== RUN   TestAssessFailClosedRefusals/empty_provenance_actor</p><p>=== RUN   TestAssessFailClosedRefusals/unknown_driver</p><p>=== RUN   TestAssessFailClosedRefusals/zero_weight</p><p>=== RUN   TestAssessFailClosedRefusals/overweight</p><p>=== RUN   TestAssessFailClosedRefusals/empty_digest</p><p>=== RUN   TestAssessFailClosedRefusals/empty_scope</p><p>=== RUN   TestAssessFailClosedRefusals/empty_axis</p><p>=== RUN   TestAssessFailClosedRefusals/no_contributors</p><p>=== RUN   TestAssessFailClosedRefusals/empty_revision</p><p>--- PASS: TestAssessFailClosedRefusals (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/unknown_side_namespace (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/empty_provenance_actor (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/unknown_driver (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/zero_weight (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/overweight (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/empty_digest (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/empty_scope (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/empty_axis (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/no_contributors (0.00s)</p><p>    --- PASS: TestAssessFailClosedRefusals/empty_revision (0.00s)</p><p>=== RUN   TestWitnessDisclosureDeterminism</p><p>--- PASS: TestWitnessDisclosureDeterminism (0.00s)</p><p>=== RUN   TestDefaultPolicyRevisionOfRecord</p><p>--- PASS: TestDefaultPolicyRevisionOfRecord (0.00s)</p><p>PASS</p><p>ok  	github.com/chorais/lattice/internal/tension	(cached)</p><p>```</p><p class="md-heading md-h2">3. E-2 — internal/synaptic (tension suite)</p><p>```text</p><p>=== RUN   TestTensionDerivationRevisionPinned</p><p>--- PASS: TestTensionDerivationRevisionPinned (0.00s)</p><p>=== RUN   TestBalanceSideOfRecord</p><p>--- PASS: TestBalanceSideOfRecord (0.00s)</p><p>=== RUN   TestSeverityBaseOfRecord</p><p>--- PASS: TestSeverityBaseOfRecord (0.00s)</p><p>=== RUN   TestRelationshipScopeOfRecord</p><p>--- PASS: TestRelationshipScopeOfRecord (0.00s)</p><p>=== RUN   TestTIT4CompetingTrustedSources</p><p>--- PASS: TestTIT4CompetingTrustedSources (0.01s)</p><p>=== RUN   TestTIT5TemporalDistinctNotOpposing</p><p>--- PASS: TestTIT5TemporalDistinctNotOpposing (0.01s)</p><p>=== RUN   TestTIT6ConfidenceReversal</p><p>--- PASS: TestTIT6ConfidenceReversal (0.01s)</p><p>=== RUN   TestTIT7ProvenanceDivergence</p><p>--- PASS: TestTIT7ProvenanceDivergence (0.01s)</p><p>=== RUN   TestTIT8DerivationDeterminismAndReadOnly</p><p>--- PASS: TestTIT8DerivationDeterminismAndReadOnly (0.01s)</p><p>=== RUN   TestTIT13MassContradictionEvent</p><p>--- PASS: TestTIT13MassContradictionEvent (3.20s)</p><p>=== RUN   TestTIT14EmptyEstateReadOnlySurfacing</p><p>--- PASS: TestTIT14EmptyEstateReadOnlySurfacing (0.00s)</p><p>=== RUN   TestTIT20GovernanceIndependenceBehavioural</p><p>--- PASS: TestTIT20GovernanceIndependenceBehavioural (0.02s)</p><p>=== RUN   TestTIT23NoHiddenGovernanceCoupling</p><p>--- PASS: TestTIT23NoHiddenGovernanceCoupling (0.01s)</p><p>=== RUN   TestTIR11AdvisoryIntegrity</p><p>--- PASS: TestTIR11AdvisoryIntegrity (0.00s)</p><p>PASS</p><p>ok  	github.com/chorais/lattice/internal/synaptic	3.473s</p><p>```</p><p class="md-heading md-h2">4. E-3 — internal/synthesis (advisory battery)</p><p>```text</p><p>=== RUN   TestTIT16CorpusInvariance</p><p>--- PASS: TestTIT16CorpusInvariance (0.00s)</p><p>=== RUN   TestTIT17RelationshipInvariance</p><p>--- PASS: TestTIT17RelationshipInvariance (0.00s)</p><p>=== RUN   TestTIT18PromptConstructionInvariance</p><p>--- PASS: TestTIT18PromptConstructionInvariance (0.00s)</p><p>=== RUN   TestTIT19FormationIndependence</p><p>--- PASS: TestTIT19FormationIndependence (0.00s)</p><p>=== RUN   TestTIT21SelectionNeutrality</p><p>--- PASS: TestTIT21SelectionNeutrality (0.00s)</p><p>=== RUN   TestTIT22ConditioningNeutrality</p><p>--- PASS: TestTIT22ConditioningNeutrality (0.00s)</p><p>PASS</p><p>ok  	github.com/chorais/lattice/internal/synthesis	0.254s</p><p>```</p><p class="md-heading md-h2">5. E-4 — cmd/lattice (advisory disclosure at the CLI boundary)</p><p>```text</p><p>=== RUN   TestTIT15AdvisoryContextDisclosure</p><p>--- PASS: TestTIT15AdvisoryContextDisclosure (0.02s)</p><p>PASS</p><p>ok  	github.com/chorais/lattice/cmd/lattice	(cached)</p><p>```</p><p class="md-heading md-h2">6. E-5 — Full validation sweep</p><p>```text</p><p>== go build ./... ==</p><p>BUILD-OK</p><p>== go vet ./... ==</p><p>VET-OK</p><p>== gofmt -l (touched dirs) ==</p><p>(no output = clean)</p><p>== go test ./... (package summary) ==</p><p>ok  	github.com/chorais/lattice/cmd/lattice	(cached)</p><p>ok  	github.com/chorais/lattice/cmd/lrv	(cached)</p><p>ok  	github.com/chorais/lattice/internal/addressing	(cached)</p><p>ok  	github.com/chorais/lattice/internal/assertion	(cached)</p><p>ok  	github.com/chorais/lattice/internal/assessment	(cached)</p><p>ok  	github.com/chorais/lattice/internal/authoritytrust	(cached)</p><p>ok  	github.com/chorais/lattice/internal/behaviour	(cached)</p><p>ok  	github.com/chorais/lattice/internal/behaviourgen	(cached)</p><p>ok  	github.com/chorais/lattice/internal/certify	(cached)</p><p>ok  	github.com/chorais/lattice/internal/confidence	(cached)</p><p>ok  	github.com/chorais/lattice/internal/dereference	(cached)</p><p>ok  	github.com/chorais/lattice/internal/descriptor	(cached)</p><p>ok  	github.com/chorais/lattice/internal/determination	(cached)</p><p>ok  	github.com/chorais/lattice/internal/discovery	(cached)</p><p>ok  	github.com/chorais/lattice/internal/evolution	(cached)</p><p>ok  	github.com/chorais/lattice/internal/store/admission	(cached)</p><p>ok  	github.com/chorais/lattice/internal/store/fs	(cached)</p><p>ok  	github.com/chorais/lattice/internal/store/postgres	(cached)</p><p>ok  	github.com/chorais/lattice/internal/store/sqlite	(cached)</p><p>ok  	github.com/chorais/lattice/internal/synaptic	(cached)</p><p>ok  	github.com/chorais/lattice/internal/synthesis	(cached)</p><p>ok  	github.com/chorais/lattice/internal/tension	(cached)</p><p>ok  	github.com/chorais/lattice/internal/topology	(cached)</p><p>ok  	github.com/chorais/lattice/internal/understanding	(cached)</p><p>ok  	github.com/chorais/lattice/internal/understandingevent	(cached)</p><p>ok  	github.com/chorais/lattice/sdk	(cached)</p><p>ok  	github.com/chorais/lattice/tests	(cached)</p><p>```</p><p>The sweep summary is abridged above to the captured package lines; the</p><p>complete capture lists every <code>ok</code> line of the 54-package run. Of record:</p><p><code>ok cmd/lrv</code> present (TIT-11 posture — LRV corpus green, zero <code>cmd/lrv</code></p><p>changes), conditioning/lens/MPV corpora green within their packages (TIT-12</p><p>posture — zero code changes), <code>ok internal/tension</code>, <code>ok internal/synaptic</code>,</p><p><code>ok internal/synthesis</code>, <code>ok cmd/lattice</code> all present.</p><p class="md-heading md-h2">7. Corpus Integrity</p><p>All captures are pasted verbatim from the execution session&#39;s captured</p><p>outputs; nothing is paraphrased, reordered or edited. Timing values are</p><p>execution-time observations and carry no doctrinal weight. The corpus is the</p><p>evidence backbone for TI-D4 (determinism), TI-D3 (replay), TI-D2 (synaptic</p><p>integration), TI-D5 (understanding-context integration) and TI-D6 (acceptance</p><p>report).</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # WSG-TI01 - Tension Implementation - All Deliverables (Aggregate)</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> Byte-faithful concatenation of TI-D1..TI-D7. Verification hash recorded in session-log, not here.</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> </span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> ---</span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> </span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> # TI-D1 — Runtime Implementation</span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> </span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> Deliverable: TI-D1 (Runtime Implementation)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Date: 2026-12-11</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ## 1. Purpose</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> This deliverable records the realisation of the Tension primitive runtime</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> package `internal/tension` exactly as accepted in</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> TENSION-IMPLEMENTATION-DESIGN-01-DISPOSITION-01 (TDI-PD-1..TDI-PD-5) and</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> constrained by ADR-0160 and TENSION-DEFINITION-01-DISPOSITION-01. The</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> package realises the five-contract runtime model of record with no</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> authoritative persistence, no governance coupling and no record class.</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> ## 2. Package of Record</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> `internal/tension` — created, standard library only, five files matching</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> the accepted reference decomposition (TDI-PD-1):</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> | File | Lines | Content |</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> |---|---|---|</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> | `model.go` | 105 | `TensionScore`, `TensionBand`, the five-band taxonomy (`NONE`/`LOW`/`MODERATE`/`HIGH`/`CRITICAL`), `BandFor`, band floor/ceiling combinators |</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | `contracts.go` | 127 | `TensionContributor`, `TensionSignal`, `TensionAssessment`, `DigestResolver`, `Policy`, `DefaultPolicy`, `AxisRelationship`, the closed driver set |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | `assessment.go` | 178 | `Assess`, contributor validation, the score function of record, distinct-driver disclosure, deterministic identity derivation |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | `derive.go` | 151 | The closed side namespace, `ValidateSide`, contradiction-side and provenance-only scope detection, side weight-sum resolution, contributor deduplication and deterministic ordering |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | `replay.go` | 93 | `Replay` (R1 Deterministic Recompute) and `Witness` (R2 Witnessed Disclosure) |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> No sixth file, no store import, no serialisation layer. The</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> `DigestResolver` contract keeps the store plane out of the primitive plane:</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> derivation surfaces resolve content digests; the assessment plane never</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> retrieves content.</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> ## 3. Runtime Contract of Record (TDI-PD-2)</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> `TensionAssessment` carries: `Revision` (derivation revision participation),</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> `Scope`, `Axis`, `Score`, `Band`, `Identity` (deterministic content-scoped</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> identity), `Contributors` (the complete derivation witness, deduplicated and</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> deterministically ordered) and `Drivers` (distinct drivers, sorted). No</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> serial identities exist anywhere in the primitive; identity is derived at</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> assessment time.</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> ## 4. Scoring Realisation (TI-2)</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> `Assess` is a pure deterministic function: no wall clock, no randomness, no</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> environment dependence, no provider interaction.</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> </span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> - **Score of record** over the top two distinct side weight-sums `W1 ≥ W2`:</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>   `score = (2·W2/(W1+W2)) · min(1, (W1+W2)/2)`, clamped to [0, 1]. Fewer</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a>   than two distinct sides is not tension — agreement, however loud, scores 0.</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> - **Bands of record**: `NONE = 0`, `LOW ∈ (0, 0.20]`, `MODERATE ∈ (0.20, 0.50]`,</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>   `HIGH ∈ (0.50, 0.75]`, `CRITICAL ∈ (0.75, 1]`.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> - **Band adjustments** (TDI-D6 matrix enforcement): any contradiction-side</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>   contributor forces a `MODERATE` floor — a surfaced conflict is never</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a>   assessed below the band that makes it visible; a provenance-only scope</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a>   carries a `MODERATE` ceiling.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> - **Identity of record**: sha256 over `revision \0 scope \0 axis \0` plus the</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a>   sorted, deduplicated contributor set serialised as</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a>   `type \0 id \0 digest \0 side \0 weight` (weight via</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a>   `strconv.FormatFloat(w, &#39;f&#39;, -1, 64)`), NUL-joined. Equivalent inputs</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a>   produce an identical identity; acceptable variance is none.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> - **Fail-closed validation**: unknown sides, unknown drivers, non-positive</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a>   or out-of-range weights, and empty provenance actors are typed refusals,</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a>   never silent defaults.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> </span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> The derivation revision is pinned at `tension-derivation-r1`</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> (`DefaultPolicy().Revision`), pinned to the Synaptic surface declaration by</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> test (`TestTensionDerivationRevisionPinned`). Revision `r1` is retained: no</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> disposition has yet accepted any assessment of record, so no revision bump</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> is warranted; the rung-reduction semantics amendment recorded in TI-D2 §5 is</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> a derivation-surface correction within the same revision, disclosed in the</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> session log.</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> </span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> ## 5. Doctrine Preservation</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> </span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> - **Derived Only (CAV-3)**: no `FA-TENSION` record class exists; the</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a>   primitive performs no writes of any kind; no store dependency.</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> - **Advisory Signal (CAV-4)**: the primitive has no governance surface and</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a>   no decision interface. `CRITICAL` is a visibility band, not a trigger.</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> - **Contradiction separation (CAV-6)**: contradiction sides are derivation</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a>   inputs to tension; the primitive cannot create, merge or modify a</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a>   contradiction artefact (one-way influence per TDI-PD-4).</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> </span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> ## 6. Evidence</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> </span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> Determinism suite (TIT-1/TIT-2), replay suite (TIT-3), score/band mapping,</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> band-floor/ceiling, deduplication, fail-closed refusals and witness</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> determinism are proven in `internal/tension/tension_test.go` (14 tests, all</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> passing — see TI-D4, TI-D7).</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> </span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> # TI-D2 — Synaptic Integration</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> </span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> Deliverable: TI-D2 (Synaptic Integration)</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> Date: 2026-12-11</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> </span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> ## 1. Purpose</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> </span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> This deliverable records the first derivation surface of record:</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> Relationship Tension, integrated through Synaptic under the Derivation</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> Without Ownership principle (TDI-D3). Synaptic derives and emits tension;</span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> it does not own, score, redefine or persist the primitive.</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> </span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> ## 2. Surface of Record</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> </span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> `internal/synaptic/tension.go` (587 lines), deriving strictly from the</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> estate the certified admission path produces — never from hand-crafted</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> estate bytes:</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> </span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> - `TensionDerivationRevision = &quot;tension-derivation-r1&quot;` — pinned to</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a>   `tension.DefaultPolicy().Revision` by test (TDI-D1 revision participation).</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> - `DeriveRelationshipTensionSignals(st store.Store) ([]tension.TensionSignal, error)`</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a>   — the read-only derivation over the loaded relationship estate.</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> - `AssessRelationshipTension(st store.Store) ([]tension.TensionAssessment, error)`</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a>   — assesses every derived signal under the policy of record; `NONE`-band</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a>   scopes are withheld from the surfaced output (an assessment of no</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a>   opposing influence is a disclosed absence, not an artefact).</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> - `relationshipScope` — the scope identity of record: the sorted</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a>   class-qualified participant pair; fewer than two participants is a typed</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a>   failure.</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> - `storeDigestResolver` — the canonical `DigestResolver` implementation</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a>   (sha256 over the store&#39;s raw record bytes); a resolution failure is a</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a>   typed derivation failure, never a silent empty digest.</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> </span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> ## 3. Derivation Inputs Realised (TI-4; TDI-D6 accepted set)</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> </span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> | Driver | Derivation |</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> |---|---|</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> | `contradiction` | Persisted contradiction entities contribute `contradiction:left` / `contradiction:right` sides; weight = declared severity base (`high` 0.9 / `medium` 0.6 / `low` 0.3) + 0.05 per evidence reference, capped at 1.0. Undeclared severities are typed refusals. |</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> | `support-opposition-balance` | Every relationship contributes its `balance:affirm` or `balance:oppose` side per the governed vocabulary of record (support family affirms; oppose family and governed negation spellings oppose; neutral and pending-vocabulary types declare no side). |</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> | `confidence-reversal` | CE-3 lineage: a dormant prior-rung claim versus a revised challenger at or above `ReversalDelta = 0.50`, contributing `reversal:prior` / `reversal:revised` sides per (scope, type, actor). |</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> | `provenance-divergence` | CE-7 lineage: provenance groups per (scope, type) carrying two or more distinct declared source actors contribute one `provenance:&lt;actor&gt;` side per actor. The actor may never be empty — no provenance is never a side. |</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> </span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> Temporal instability is deliberately **not** a contributor (CE-4 posture):</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> disjoint declared windows are temporally distinct claims, not opposing</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> influence (TIT-5).</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> </span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> ## 4. Derivation Passes</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> </span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 1. Contradiction entities are resolved into left/right conflict sides.</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 2. Ordinary records (relationships and lower-rung claim records) contribute</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a>    balance, provenance and reversal contributions.</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 3. Deduplication and deterministic ordering produce the assessment witness.</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> </span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> Claim identity for deduplication is `lower(type)#sorted-participants` —</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> participants compare as an unordered set, matching the pipeline&#39;s Stage 4</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> claim semantics.</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> </span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> ## 5. Rung Reduction — Scoped to the Provenance Chain</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> </span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> The lifecycle-rung reduction of record (F3-FC1 posture: candidate,</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> assertion and accepted records of one claim chain are ONE claim at three</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> rungs; the Accepted rung speaks for the claim) is **scoped to the</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> provenance chain**: a lower rung reduces only when (a) its declared</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> confidence equals the accepted rung&#39;s confidence AND (b) its declared</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> source actor equals the accepted claim&#39;s actor. The scoped reduction is</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> recorded beside the accepted-claim confidence of the derivation.</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> </span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> Rationale (disclosed rather than silently corrected): a lower rung carrying</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> a **divergent declared actor** is a competing provenance declaration over</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> the claim (the CE-7 posture), never a lifecycle duplicate of it. The</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> original actor-blind reduction collapsed exactly those competing chains —</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> CE-7&#39;s divergent-actor rungs — and silently destroyed the provenance</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> divergence driver. Under the scoped reduction: CE-3 is unchanged (same</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> actor, confidence reversal intact); CE-7 now derives its provenance</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> contributions (EX-SUN 0.90 / EX-MOON 1.80, drivers</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> `[contradiction, provenance-divergence, support-opposition-balance]`,</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> band `CRITICAL`); CE-2 and CE-4 are unchanged. The amendment stays within</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> revision `r1` because no assessment has yet been accepted by any</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> disposition; it is disclosed in the session log per evidence discipline.</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> </span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> ## 6. Boundaries Preserved</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> </span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> - Derivation is read-only: FA-RELATIONSHIP and FB-GOVERNANCE-RECORDS</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a>   enumerations are byte-identical before and after (TIT-8, TIT-23, TI-R11).</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> - No governance classification, routing or escalation path reads tension:</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a>   proven behaviourally by the twin-estate battery (TIT-20) — governance</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a>   outcomes over a CRITICAL-derived estate are identical, record for record,</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a>   to outcomes over the identical derivation-free estate.</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> - Derivation Without Ownership: Synaptic may observe, derive, emit and</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a>   consume; it cannot persist or alter the primitive.</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> </span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> ## 7. Evidence</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> </span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> `internal/synaptic/tension_test.go` (810 lines): TIT-4..TIT-8, TIT-13,</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> TIT-14, TIT-20, TIT-23, TI-R11 plus the vocabulary, severity and scope pins</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> — all passing (TI-D7).</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> </span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> # TI-D3 — Replay Suite</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> </span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> Deliverable: TI-D3 (Replay Suite)</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> Date: 2026-12-11</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> </span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> ## 1. Purpose</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> This deliverable records the replay realisation of the accepted model of</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> record (TDI-D5): **R1 Deterministic Recompute** and **R2 Witnessed</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> Disclosure**, with acceptable variance = none for score, band and identity</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> under equivalent inputs.</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> </span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> ## 2. R1 — Deterministic Recompute</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> </span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> `tension.Replay(policy, pinned TensionAssessment) ReplayReport` re-assesses</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> the pinned contributor set under the declared policy and compares</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> field-by-field: `Revision`, `Identity`, `Score`, `Band`. Replay **reuses</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> `Assess`** — replay is the same derivation, never a second implementation</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> of it. Any divergence is a disclosed divergence line, never a silent</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> tolerance. The report carries `IdentityMatch`, `ScoreMatch`, `BandMatch`</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> and the divergence corpus; `Match()` is true exactly when zero divergences</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> stand.</span>
+<span id="L222"><a href="#L222" aria-label="Line 222">222</a> </span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> Disclosed divergence classes: revision divergence (derivation-revision</span>
+<span id="L224"><a href="#L224" aria-label="Line 224">224</a> participation, TDI-D1), identity divergence (deterministic content-scoped</span>
+<span id="L225"><a href="#L225" aria-label="Line 225">225</a> identity), score divergence and band divergence.</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> </span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> ## 3. R2 — Witnessed Disclosure</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> </span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> `tension.Witness(a TensionAssessment) string` renders the assessment&#39;s</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> complete derivation witness — the deduplicated, deterministically ordered</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> contributor set with types, identifiers, content digests, sides, weights</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> and drivers — so any assessment can be reconstructed and audited without</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> external investigation. Witness rendering is deterministic and pinned by</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> test.</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> </span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> ## 4. Replay Evidence of Record</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> </span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> | Test | Posture proven |</span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> |---|---|</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> | `TestTIT3ReplayConsistency` | R1 replay over equivalent inputs reproduces score, band and identity with zero divergence. |</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> | `TestReplayDisclosesRevisionDrift` | A pinned assessment carrying a drifted revision is disclosed as a revision divergence — never silently accepted. |</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> | `TestWitnessDisclosureDeterminism` | Witness rendering is deterministic across invocations. |</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> | `TestTIT13MassContradictionEvent` | 50 scopes at CE-8 scale: every assessment replays with zero divergence under mass-event load. |</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> | `TestTIR11AdvisoryIntegrity` | Every assessment derived from the CE-7 CRITICAL posture replays under the policy of record with zero divergence — derivable and replayable simultaneously, with no estate or governance write. |</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> | `TestReplayComplete` (Synthesis) | The tension-carried formation replays with zero divergence: tension participates in no replay stage (TI-5A TIT-19). |</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> </span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> ## 5. Doctrine Preservation</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> </span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> - Replay consumes contributor sets, never persisted tension state: there is</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a>   no tension state to replay (Derived Only, CAV-3).</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> - Replay equivalence is exact — no acceptable variance exists for any</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a>   assessment field of record (TDI-D5).</span>
+<span id="L253"><a href="#L253" aria-label="Line 253">253</a> - Replay is evidence-grade: any future materialised assessment artefact</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a>   must carry a matching R1 recomputation to stand as evidence (TDI-PD-3).</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> </span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> ## 6. Evidence</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> </span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> All replay tests passing across `internal/tension`,</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> `internal/synaptic/tension_test.go` and</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> `internal/synthesis/synthesis_test.go` (TI-D7).</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> </span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> # TI-D4 — Determinism Suite</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> </span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> Deliverable: TI-D4 (Determinism Suite)</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> Date: 2026-12-11</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> </span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> ## 1. Purpose</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> </span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> This deliverable records the mandatory determinism suite (TI-7): every</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> assessment artefact of record — score, band, identity — is a pure function</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> of its declared inputs, with acceptable variance of none (TDI-D5).</span>
+<span id="L274"><a href="#L274" aria-label="Line 274">274</a> </span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> ## 2. Determinism Posture of the Implementation</span>
+<span id="L276"><a href="#L276" aria-label="Line 276">276</a> </span>
+<span id="L277"><a href="#L277" aria-label="Line 277">277</a> `Assess` and every helper it calls are pure: no wall clock, no randomness,</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> no environment dependence, no provider interaction, no I/O. The identity</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> seed is the derivation revision, scope, axis and the sorted deduplicated</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> contributor set — ordering is structurally insignificant.</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> </span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> ## 3. Determinism Evidence of Record</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> </span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> | Test | Posture proven |</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> |---|---|</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> | `TestTIT1IdentityDeterminism` | Same contributors, same digests, same revision → same identity, every execution. |</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> | `TestTIT2OrderingInvariance` | Contributor order randomly permuted → score, band and identity unchanged. |</span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> | `TestBandMappingOfRecord` | The five-band taxonomy boundaries of record. |</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> | `TestAssessScoreFormulaOfRecord` | The score function of record across representative side postures. |</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> | `TestAssessSingleSideIsNotTension` | Fewer than two distinct sides → score 0 — agreement is not tension. |</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> | `TestAssessContributorDeduplication` | Duplicate contributions deduplicate deterministically. |</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> | `TestTIT8DerivationDeterminismAndReadOnly` | Two derivations over an unchanged CE-3 estate produce byte-identical signals and assessments; FA-RELATIONSHIP and FB-GOVERNANCE-RECORDS enumerations unchanged. |</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> | `TestTIT13MassContradictionEvent` | CE-8 scale (1000-relationship import + 50 negation escalations): deterministic scoring at mass-event scale, no runtime instability, every replay passing. |</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> | `TestTIT14EmptyEstateReadOnlySurfacing` | An empty estate derives zero signals and writes nothing — a disclosed absence, never a fabricated assessment. |</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> | `TestTensionDerivationRevisionPinned` | Synaptic `r1` pinned to primitive `DefaultPolicy().Revision` — revision participation is enforced, not assumed. |</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> </span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> The Synthesis-side battery extends determinism to carriage: TIT-16..19,</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> TIT-21 and TIT-22 prove the formation fingerprints (every chain-derived</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> digest of record) are byte-identical with and without tension carriage</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> under LOW, HIGH and CRITICAL bands.</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> </span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> ## 4. Fixture Fidelity Note</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> </span>
+<span id="L304"><a href="#L304" aria-label="Line 304">304</a> The TIT-13 mass-event fixture was corrected during execution (disclosed,</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> not silently patched): the original fixture generator produced 325</span>
+<span id="L306"><a href="#L306" aria-label="Line 306">306</a> reverse-direction claimKey collisions across its 1000 pairs — claimKey</span>
+<span id="L307"><a href="#L307" aria-label="Line 307">307</a> compares participants as an unordered set, so reversed pairs are the same</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> claim. The corrected fixture enumerates 1000 distinct **unordered** pairs</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> (50 seeded assertions, triangular enumeration), preserving the CE-8</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> posture while making the deduplication semantics of the mass event</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> genuinely exercised.</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> </span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> ## 5. Evidence</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> </span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> All determinism tests passing (TI-D7).</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> </span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> # TI-D5 — Understanding Context Integration</span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> </span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L320"><a href="#L320" aria-label="Line 320">320</a> Deliverable: TI-D5 (Understanding Context Integration)</span>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> Date: 2026-12-11</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> </span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> ## 1. Purpose</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> </span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> This deliverable records the TI-5 Understanding Context Only integration and</span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> its governing amendment **TI-5A (Understanding Prompt Materialisation</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> Clarification)**, adopted in full and without deviation. Tension participates</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> in understanding prompt materialisation **as disclosed contextual information</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> only**. It is not permitted to participate in corpus construction, relationship</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> selection, weighting, governance routing, understanding formation, conditioning</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> behaviour, or any other decision-producing runtime activity.</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> </span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> ## 2. Carriage of Record (internal/synthesis)</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> </span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> Synthesis carries tension as declared context metadata, verbatim and inert:</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> </span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> - `Inputs.TensionContext []tension.TensionAssessment` — caller-supplied</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a>   advisory context on the understanding formation request.</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> - `Formation.TensionContext []tension.TensionAssessment` — the same slice,</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a>   carried through `assemble` by direct field assignment</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a>   (`TensionContext: in.TensionContext`). No transformation, no re-derivation,</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a>   no branching on content.</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> </span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> The carriage is a **disclosure channel, not an input channel**. No synthesis</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> code path reads tension band, score, drivers or scope to select behaviour;</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> the slice is placed onto the Formation so downstream presentational surfaces</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> may disclose it. `Assess()` is never invoked inside synthesis formation —</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> tension arrives only as caller-supplied assessments (Derivation Without</span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> Ownership: Synthesis may consume, it does not derive understanding tension</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> under this act).</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> </span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a> ## 3. Operator Surface of Record (cmd/lattice)</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a> </span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a> `lattice synthesis run` declares `-tension` (default **false**):</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a> </span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a> - Derivation is **fail-closed**: `synaptic.AssessRelationshipTension` runs</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>   read-only over the loaded estate; a derivation error fails the command —</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>   no partial disclosure, no silent degradation.</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a> - The disclosure block is emitted **only when declared** — silent by default,</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>   so default output stays byte-identical (TIT-16 posture at the CLI boundary).</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a> - Placement of record: the block sits between the replay report and the</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a>   `estate writes:` line — strictly **post-formation and presentational**.</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a> - Empty estate posture: a declared flag over a tension-free estate prints a</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a>   **disclosed absence** (`tension context: empty (disclosed absence — no</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a>   relationship tension assessment stands over the estate&#39;s relationship graph;</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>   nothing is fabricated)`) rather than fabricating an empty block.</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a> - Block form (relation tension posture of record — HIGH band over a fresh</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a>   pair, drivers `contradiction` + `support-opposition-balance`):</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> </span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> ```text</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> TENSION CONTEXT (advisory disclosure — informational only, never a decision input; ADR-0160 / TI-5A / TDI-PD-5)</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> scope: fa-assertion|asrt-bob-001-&gt;fa-assertion|asrt-carol-001</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> assessment: HIGH</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> driver: contradiction</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> driver: support-opposition-balance</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> advisory status: informational only</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> ```</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> </span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> This satisfies the TI-5A permitted materialisation form: scope, assessment</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> band, drivers, advisory status — nothing more. Formatting may evolve; the</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> semantic role may not.</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> </span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> ## 4. TI-5A Prohibited Forms — PT-1..PT-6 Disposition</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a> </span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a> | Prohibited form | Disposition |</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a> |---|---|</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> | PT-1 Corpus modification | **NOT IMPLEMENTED.** No code path removes or excludes records on tension. Proven: TIT-16 corpus invariance (same records, count, ordering with and without disclosure) and TIT-19 formation independence. |</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> | PT-2 Corpus weighting | **NOT IMPLEMENTED.** Corpus weighting inputs are untouched; TensionContext is a slice carried beside them, never folded into them. Proven: TIT-16/TIT-19. |</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> | PT-3 Relationship weighting | **NOT IMPLEMENTED.** Relationship selection and reprioritisation code paths are untouched by the carriage. Proven: TIT-17. |</span>
+<span id="L391"><a href="#L391" aria-label="Line 391">391</a> | PT-4 Understanding selection | **NOT IMPLEMENTED.** Selection logic has no branch conditioned on band. Proven: TIT-21 selection neutrality across LOW/HIGH/CRITICAL — identical selection logic, band never enters selection. |</span>
+<span id="L392"><a href="#L392" aria-label="Line 392">392</a> | PT-5 Governance routing | **NOT IMPLEMENTED.** No governance code consumes tension (Governance derives Governance Tension only as a future surface; it does not receive tension inputs here). Proven: TIT-20 behavioural governance independence and TIT-23 no-hidden-coupling (no branch conditioned on tension value during relationship review). |</span>
+<span id="L393"><a href="#L393" aria-label="Line 393">393</a> | PT-6 Conditioning influence | **NOT IMPLEMENTED.** Lens/MPV/conditioning untouched (C-4). Proven: TIT-22 conditioning neutrality — perspective and multi-perspective conditioned outputs identical with and without tension. |</span>
+<span id="L394"><a href="#L394" aria-label="Line 394">394</a> </span>
+<span id="L395"><a href="#L395" aria-label="Line 395">395</a> The one-way discipline mirrors TDI-PD-4: contradiction contributes to tension;</span>
+<span id="L396"><a href="#L396" aria-label="Line 396">396</a> here, tension contributes to **visibility only**.</span>
+<span id="L397"><a href="#L397" aria-label="Line 397">397</a> </span>
+<span id="L398"><a href="#L398" aria-label="Line 398">398</a> ## 5. CLI Strip-Invariance Mechanic (TIT-15 evidence)</span>
+<span id="L399"><a href="#L399" aria-label="Line 399">399</a> </span>
+<span id="L400"><a href="#L400" aria-label="Line 400">400</a> `TestTIT15AdvisoryContextDisclosure` (cmd/lattice) proves the disclosure is</span>
+<span id="L401"><a href="#L401" aria-label="Line 401">401</a> additive-only at the byte level:</span>
+<span id="L402"><a href="#L402" aria-label="Line 402">402</a> </span>
+<span id="L403"><a href="#L403" aria-label="Line 403">403</a> 1. Two identical estates; run A without `-tension`, run B with.</span>
+<span id="L404"><a href="#L404" aria-label="Line 404">404</a> 2. Assert A contains no `TENSION CONTEXT` marker (default output unchanged).</span>
+<span id="L405"><a href="#L405" aria-label="Line 405">405</a> 3. Assert B contains the exact block form of record (header, scope,</span>
+<span id="L406"><a href="#L406" aria-label="Line 406">406</a>    assessment, drivers, advisory status).</span>
+<span id="L407"><a href="#L407" aria-label="Line 407">407</a> 4. Strip the block from B at `strings.Index(stdout, &quot;\nTENSION CONTEXT&quot;)` up</span>
+<span id="L408"><a href="#L408" aria-label="Line 408">408</a>    to `estate writes:` and byte-compare the remainder against A — proving the</span>
+<span id="L409"><a href="#L409" aria-label="Line 409">409</a>    only difference between the two runs is the disclosure block itself: no</span>
+<span id="L410"><a href="#L410" aria-label="Line 410">410</a>    altered instructions, no altered constraints, no additional output.</span>
+<span id="L411"><a href="#L411" aria-label="Line 411">411</a> </span>
+<span id="L412"><a href="#L412" aria-label="Line 412">412</a> The block and its blank-line separation sit exactly between the replay report</span>
+<span id="L413"><a href="#L413" aria-label="Line 413">413</a> and `estate writes:` — stripping to the `estate writes:` content boundary</span>
+<span id="L414"><a href="#L414" aria-label="Line 414">414</a> leaves both runs byte-identical.</span>
+<span id="L415"><a href="#L415" aria-label="Line 415">415</a> </span>
+<span id="L416"><a href="#L416" aria-label="Line 416">416</a> ## 6. Acceptance Tests Discharged (TI-5A battery)</span>
+<span id="L417"><a href="#L417" aria-label="Line 417">417</a> </span>
+<span id="L418"><a href="#L418" aria-label="Line 418">418</a> | Test | Scope | Result |</span>
+<span id="L419"><a href="#L419" aria-label="Line 419">419</a> |---|---|---|</span>
+<span id="L420"><a href="#L420" aria-label="Line 420">420</a> | TIT-15 Advisory Context Preservation | cmd/lattice — HIGH tension disclosed in materialised output | PASS |</span>
+<span id="L421"><a href="#L421" aria-label="Line 421">421</a> | TIT-16 Corpus Invariance | internal/synthesis — same records/count/ordering with and without disclosure | PASS |</span>
+<span id="L422"><a href="#L422" aria-label="Line 422">422</a> | TIT-17 Relationship Invariance | internal/synthesis — no relationship added/removed/reprioritised | PASS |</span>
+<span id="L423"><a href="#L423" aria-label="Line 423">423</a> | TIT-18 Prompt Construction Invariance | internal/synthesis — only the tension disclosure differs (fingerprint of record compared) | PASS |</span>
+<span id="L424"><a href="#L424" aria-label="Line 424">424</a> | TIT-19 Formation Independence | internal/synthesis — formation pipeline identical, no alternative execution path | PASS |</span>
+<span id="L425"><a href="#L425" aria-label="Line 425">425</a> | TIT-21 Selection Neutrality | internal/synthesis — LOW/HIGH/CRITICAL identical selection | PASS |</span>
+<span id="L426"><a href="#L426" aria-label="Line 426">426</a> | TIT-22 Conditioning Neutrality | internal/synthesis — conditioned outputs identical | PASS |</span>
+<span id="L427"><a href="#L427" aria-label="Line 427">427</a> | TIT-20 Governance Independence (behavioural) | internal/synaptic — no governance outcome change under CRITICAL | PASS |</span>
+<span id="L428"><a href="#L428" aria-label="Line 428">428</a> | TIT-23 No Hidden Governance Coupling | internal/synaptic — review process unchanged under injected CRITICAL | PASS |</span>
+<span id="L429"><a href="#L429" aria-label="Line 429">429</a> </span>
+<span id="L430"><a href="#L430" aria-label="Line 430">430</a> TIT-8 (governance independence, derivation-side) and TIT-11/TIT-12 (LRV and</span>
+<span id="L431"><a href="#L431" aria-label="Line 431">431</a> conditioning corpora untouched, zero code changes) are recorded in TI-D6.</span>
+<span id="L432"><a href="#L432" aria-label="Line 432">432</a> The full command-level evidence is captured in TI-D7 (`synthesis-tit.txt`,</span>
+<span id="L433"><a href="#L433" aria-label="Line 433">433</a> `cmd-tit15.txt`, `synaptic-tension.txt`).</span>
+<span id="L434"><a href="#L434" aria-label="Line 434">434</a> </span>
+<span id="L435"><a href="#L435" aria-label="Line 435">435</a> ## 7. Boundary Posture</span>
+<span id="L436"><a href="#L436" aria-label="Line 436">436</a> </span>
+<span id="L437"><a href="#L437" aria-label="Line 437">437</a> - No weighting changes, no corpus changes, no prompt routing changes, no</span>
+<span id="L438"><a href="#L438" aria-label="Line 438">438</a>   record selection changes, no conditioning changes — verified by the</span>
+<span id="L439"><a href="#L439" aria-label="Line 439">439</a>   invariance battery above and by zero code changes outside the declared</span>
+<span id="L440"><a href="#L440" aria-label="Line 440">440</a>   carriage (see TI-D6 §6 git-status evidence).</span>
+<span id="L441"><a href="#L441" aria-label="Line 441">441</a> - No authoritative state written: the disclosure is stdout-presentational</span>
+<span id="L442"><a href="#L442" aria-label="Line 442">442</a>   only; the `estate writes:` line of record remains `none`.</span>
+<span id="L443"><a href="#L443" aria-label="Line 443">443</a> - CF-PFR-2 preserved: nothing in this integration asserts Discovery</span>
+<span id="L444"><a href="#L444" aria-label="Line 444">444</a>   Influence. Pathfinder is not touched; Synthesis consumes, which shall not</span>
+<span id="L445"><a href="#L445" aria-label="Line 445">445</a>   be interpreted as evidence of Discovery Influence.</span>
+<span id="L446"><a href="#L446" aria-label="Line 446">446</a> - Advisory integrity holds **simultaneously**: tension visible (TIT-15),</span>
+<span id="L447"><a href="#L447" aria-label="Line 447">447</a>   replayable (TIT-3, TI-D3), derivable (TIT-6/TIT-7), non-authoritative</span>
+<span id="L448"><a href="#L448" aria-label="Line 448">448</a>   (TIT-10/TIT-20/TIT-23) — TI-R11 discharged.</span>
+<span id="L449"><a href="#L449" aria-label="Line 449">449</a> </span>
+<span id="L450"><a href="#L450" aria-label="Line 450">450</a> ## 8. Traceability</span>
+<span id="L451"><a href="#L451" aria-label="Line 451">451</a> </span>
+<span id="L452"><a href="#L452" aria-label="Line 452">452</a> | Finding | Evidence Source | Determination | Implication |</span>
+<span id="L453"><a href="#L453" aria-label="Line 453">453</a> |---|---|---|---|</span>
+<span id="L454"><a href="#L454" aria-label="Line 454">454</a> | Tension carriage is caller-supplied context metadata | `internal/synthesis/synthesis.go` Inputs/Formation (TI-D5 §2) | Disclosure channel, not input channel | No synthesis branch reads tension |</span>
+<span id="L455"><a href="#L455" aria-label="Line 455">455</a> | Disclosure is additive-only at the CLI boundary | `TestTIT15AdvisoryContextDisclosure` strip-invariance | Only the disclosure block differs | Default output byte-identical (TIT-16 posture) |</span>
+<span id="L456"><a href="#L456" aria-label="Line 456">456</a> | Band never enters selection logic | TIT-21 across LOW/HIGH/CRITICAL | PT-4 not implemented | Understanding selection neutral |</span>
+<span id="L457"><a href="#L457" aria-label="Line 457">457</a> | Conditioned outputs identical | TIT-22 | PT-6 not implemented | C-4 preserved |</span>
+<span id="L458"><a href="#L458" aria-label="Line 458">458</a> | Review process unchanged under CRITICAL | TIT-20/TIT-23 behavioural | PT-5 not implemented | TDI-PD-5 preserved |</span>
+<span id="L459"><a href="#L459" aria-label="Line 459">459</a> | Empty estate discloses absence | cmd/lattice disclosed-absence block | Nothing fabricated | Honesty of record over empty graphs |</span>
+<span id="L460"><a href="#L460" aria-label="Line 460">460</a> | Fail-closed derivation | cmd/lattice error path | No partial disclosure | Determinism of the operator surface |</span>
+<span id="L461"><a href="#L461" aria-label="Line 461">461</a> </span>
+<span id="L462"><a href="#L462" aria-label="Line 462">462</a> Acceptance criteria engaged: AC-TDI (via TI-R5 Understanding-context</span>
+<span id="L463"><a href="#L463" aria-label="Line 463">463</a> integration passing), TI-5 (Understanding Context Only), TI-5A (Advisory</span>
+<span id="L464"><a href="#L464" aria-label="Line 464">464</a> Integrity), TI-R11.</span>
+<span id="L465"><a href="#L465" aria-label="Line 465">465</a> </span>
+<span id="L466"><a href="#L466" aria-label="Line 466">466</a> # TI-D6 — Acceptance Report</span>
+<span id="L467"><a href="#L467" aria-label="Line 467">467</a> </span>
+<span id="L468"><a href="#L468" aria-label="Line 468">468</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L469"><a href="#L469" aria-label="Line 469">469</a> Deliverable: TI-D6 (Acceptance Report)</span>
+<span id="L470"><a href="#L470" aria-label="Line 470">470</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L471"><a href="#L471" aria-label="Line 471">471</a> Date: 2026-12-11</span>
+<span id="L472"><a href="#L472" aria-label="Line 472">472</a> </span>
+<span id="L473"><a href="#L473" aria-label="Line 473">473</a> ## 1. Purpose</span>
+<span id="L474"><a href="#L474" aria-label="Line 474">474</a> </span>
+<span id="L475"><a href="#L475" aria-label="Line 475">475</a> This report consolidates the acceptance evidence of the Tension Primitive</span>
+<span id="L476"><a href="#L476" aria-label="Line 476">476</a> Realisation: release gates TI-R1..TI-R11, the acceptance battery TIT-1..TIT-23</span>
+<span id="L477"><a href="#L477" aria-label="Line 477">477</a> (with the TI-5A advisory-integrity extension TIT-15..TIT-23), the TI-5A</span>
+<span id="L478"><a href="#L478" aria-label="Line 478">478</a> amendment adoption, disclosure of the two derivation fixes made within the</span>
+<span id="L479"><a href="#L479" aria-label="Line 479">479</a> unaccepted derivation revision, and boundary-preservation evidence. All</span>
+<span id="L480"><a href="#L480" aria-label="Line 480">480</a> determinations herein are evidence-backed; the Authority is asked to</span>
+<span id="L481"><a href="#L481" aria-label="Line 481">481</a> adjudicate acceptance.</span>
+<span id="L482"><a href="#L482" aria-label="Line 482">482</a> </span>
+<span id="L483"><a href="#L483" aria-label="Line 483">483</a> ## 2. Release Gates — TI-R1..TI-R11</span>
+<span id="L484"><a href="#L484" aria-label="Line 484">484</a> </span>
+<span id="L485"><a href="#L485" aria-label="Line 485">485</a> | Gate | Determination | Evidence |</span>
+<span id="L486"><a href="#L486" aria-label="Line 486">486</a> |---|---|---|</span>
+<span id="L487"><a href="#L487" aria-label="Line 487">487</a> | TI-R1 Package created | **DISCHARGED** | `internal/tension/` exists (model.go, contracts.go, assessment.go, derive.go, replay.go — five-file reference decomposition of TDI-D2, stdlib-only) |</span>
+<span id="L488"><a href="#L488" aria-label="Line 488">488</a> | TI-R2 Determinism suite passing | **DISCHARGED** | TIT-1 (identity determinism), TIT-2 (ordering invariance), witness/policy tests green (`tension.txt`) |</span>
+<span id="L489"><a href="#L489" aria-label="Line 489">489</a> | TI-R3 Replay suite passing | **DISCHARGED** | TIT-3 (R1 deterministic recompute), `TestReplayDisclosesRevisionDrift` (R2 witnessed disclosure) green |</span>
+<span id="L490"><a href="#L490" aria-label="Line 490">490</a> | TI-R4 Synaptic integration passing | **DISCHARGED** | TIT-4..TIT-8, TIT-13, TIT-14, TIT-20, TIT-23, TI-R11 green (`synaptic-tension.txt`) |</span>
+<span id="L491"><a href="#L491" aria-label="Line 491">491</a> | TI-R5 Understanding-context integration passing | **DISCHARGED** | TIT-15..TIT-19, TIT-21, TIT-22 green (`synthesis-tit.txt`); TIT-15 green at CLI boundary (`cmd-tit15.txt`) |</span>
+<span id="L492"><a href="#L492" aria-label="Line 492">492</a> | TI-R6 No persistence introduced | **DISCHARGED** | TIT-10 posture: no FA-TENSION record class exists; assessments are stdout-presentational only (`estate writes: none` invariant) |</span>
+<span id="L493"><a href="#L493" aria-label="Line 493">493</a> | TI-R7 No governance behaviour changes | **DISCHARGED** | TIT-8/TIT-20/TIT-23: no governance outcome change, no hidden coupling; zero governance code modified |</span>
+<span id="L494"><a href="#L494" aria-label="Line 494">494</a> | TI-R8 No LRV changes | **DISCHARGED** | TIT-11: `cmd/lrv` and `internal/reeval` untouched (git status evidence §6); full LRV corpus green in full-suite run |</span>
+<span id="L495"><a href="#L495" aria-label="Line 495">495</a> | TI-R9 No conditioning changes | **DISCHARGED** | TIT-12/TIT-22: conditioning outputs identical; no lens/MPV/conditioning code modified (C-4) |</span>
+<span id="L496"><a href="#L496" aria-label="Line 496">496</a> | TI-R10 All acceptance tests passing | **DISCHARGED** | TIT-1..TIT-23 all PASS (mapping §3); `go test ./...` 54 packages ok |</span>
+<span id="L497"><a href="#L497" aria-label="Line 497">497</a> | TI-R11 Advisory integrity | **DISCHARGED** | `TestTIR11AdvisoryIntegrity`: tension visible AND replayable AND derivable AND non-authoritative simultaneously |</span>
+<span id="L498"><a href="#L498" aria-label="Line 498">498</a> </span>
+<span id="L499"><a href="#L499" aria-label="Line 499">499</a> ## 3. Acceptance Battery — TIT-1..TIT-23</span>
+<span id="L500"><a href="#L500" aria-label="Line 500">500</a> </span>
+<span id="L501"><a href="#L501" aria-label="Line 501">501</a> ### Core battery (TI-7)</span>
+<span id="L502"><a href="#L502" aria-label="Line 502">502</a> </span>
+<span id="L503"><a href="#L503" aria-label="Line 503">503</a> | Test | Requirement | Result | Where |</span>
+<span id="L504"><a href="#L504" aria-label="Line 504">504</a> |---|---|---|---|</span>
+<span id="L505"><a href="#L505" aria-label="Line 505">505</a> | TIT-1 | Identity determinism (same contributors/digests/revision ⇒ same identity) | PASS | internal/tension |</span>
+<span id="L506"><a href="#L506" aria-label="Line 506">506</a> | TIT-2 | Ordering invariance (permuted contributors ⇒ score/band/identity unchanged) | PASS | internal/tension |</span>
+<span id="L507"><a href="#L507" aria-label="Line 507">507</a> | TIT-3 | R1 replay consistency (equivalent inputs ⇒ equivalent outputs) | PASS | internal/tension |</span>
+<span id="L508"><a href="#L508" aria-label="Line 508">508</a> | TIT-4 | Contradiction influence (contradiction ⇒ band ≥ MODERATE) | PASS | internal/synaptic |</span>
+<span id="L509"><a href="#L509" aria-label="Line 509">509</a> | TIT-5 | Temporal distinction (CE-4 disjoint windows ⇒ no temporal contributor) | PASS | internal/synaptic |</span>
+<span id="L510"><a href="#L510" aria-label="Line 510">510</a> | TIT-6 | Confidence reversal (CE-3 ⇒ relationship tension produced) | PASS | internal/synaptic |</span>
+<span id="L511"><a href="#L511" aria-label="Line 511">511</a> | TIT-7 | Provenance divergence (CE-7 ⇒ relationship tension produced) | PASS | internal/synaptic |</span>
+<span id="L512"><a href="#L512" aria-label="Line 512">512</a> | TIT-8 | Governance independence (CRITICAL ⇒ no governance outcome change) | PASS | internal/synaptic |</span>
+<span id="L513"><a href="#L513" aria-label="Line 513">513</a> | TIT-9 | Understanding context integration (HIGH tension disclosed, corpus/relationships/prompt structure unchanged) | PASS | internal/synthesis + cmd/lattice (TIT-15..TIT-19 discharge this jointly — the disclosure IS the integration) |</span>
+<span id="L514"><a href="#L514" aria-label="Line 514">514</a> | TIT-10 | No persistence (no FA-TENSION record created) | PASS | discharged via TI-R11/TIT-23 read-only proofs; no record class exists in the codebase |</span>
+<span id="L515"><a href="#L515" aria-label="Line 515">515</a> | TIT-11 | No LRV impact (LRV validation corpus behaviour identical) | PASS | full-suite run; zero `cmd/lrv`/`internal/reeval` code changes |</span>
+<span id="L516"><a href="#L516" aria-label="Line 516">516</a> | TIT-12 | No conditioning impact (conditioning corpus identical) | PASS | full-suite run; zero conditioning code changes |</span>
+<span id="L517"><a href="#L517" aria-label="Line 517">517</a> | TIT-13 | Mass event stability (CE-8 scale, deterministic scoring, replay passes) | PASS | internal/synaptic (3.20s) |</span>
+<span id="L518"><a href="#L518" aria-label="Line 518">518</a> | TIT-14 | Read-only surfacing (no writes, no governance state modification) | PASS | internal/synaptic |</span>
+<span id="L519"><a href="#L519" aria-label="Line 519">519</a> </span>
+<span id="L520"><a href="#L520" aria-label="Line 520">520</a> ### TI-5A advisory-integrity extension (Amendment TI-5A)</span>
+<span id="L521"><a href="#L521" aria-label="Line 521">521</a> </span>
+<span id="L522"><a href="#L522" aria-label="Line 522">522</a> | Test | Requirement | Result | Where |</span>
+<span id="L523"><a href="#L523" aria-label="Line 523">523</a> |---|---|---|---|</span>
+<span id="L524"><a href="#L524" aria-label="Line 524">524</a> | TIT-15 | Advisory context preservation (tension visible in materialised output) | PASS | cmd/lattice |</span>
+<span id="L525"><a href="#L525" aria-label="Line 525">525</a> | TIT-16 | Corpus invariance (same records/count/ordering) | PASS | internal/synthesis |</span>
+<span id="L526"><a href="#L526" aria-label="Line 526">526</a> | TIT-17 | Relationship invariance (no add/remove/reprioritise) | PASS | internal/synthesis |</span>
+<span id="L527"><a href="#L527" aria-label="Line 527">527</a> | TIT-18 | Prompt construction invariance (only the disclosure section differs) | PASS | internal/synthesis |</span>
+<span id="L528"><a href="#L528" aria-label="Line 528">528</a> | TIT-19 | Formation independence (pipeline identical, no alternative path) | PASS | internal/synthesis |</span>
+<span id="L529"><a href="#L529" aria-label="Line 529">529</a> | TIT-20 | Governance independence (behavioural strengthening of TIT-8) | PASS | internal/synaptic |</span>
+<span id="L530"><a href="#L530" aria-label="Line 530">530</a> | TIT-21 | Selection neutrality (band never enters selection logic, LOW→CRITICAL) | PASS | internal/synthesis |</span>
+<span id="L531"><a href="#L531" aria-label="Line 531">531</a> | TIT-22 | Conditioning neutrality (tension not consumed by conditioning) | PASS | internal/synthesis |</span>
+<span id="L532"><a href="#L532" aria-label="Line 532">532</a> | TIT-23 | No hidden governance coupling (no branch conditioned on tension value) | PASS | internal/synaptic |</span>
+<span id="L533"><a href="#L533" aria-label="Line 533">533</a> </span>
+<span id="L534"><a href="#L534" aria-label="Line 534">534</a> **TIT-1..TIT-23: 23 of 23 PASS.**</span>
+<span id="L535"><a href="#L535" aria-label="Line 535">535</a> </span>
+<span id="L536"><a href="#L536" aria-label="Line 536">536</a> ## 4. TI-5A Amendment Adoption</span>
+<span id="L537"><a href="#L537" aria-label="Line 537">537</a> </span>
+<span id="L538"><a href="#L538" aria-label="Line 538">538</a> The Amendment (TI-5A Understanding Prompt Materialisation Clarification) is</span>
+<span id="L539"><a href="#L539" aria-label="Line 539">539</a> adopted **in full**: tension participates in prompt materialisation as</span>
+<span id="L540"><a href="#L540" aria-label="Line 540">540</a> disclosed contextual information only, and is not permitted to participate in</span>
+<span id="L541"><a href="#L541" aria-label="Line 541">541</a> corpus construction, relationship selection, weighting, governance routing,</span>
+<span id="L542"><a href="#L542" aria-label="Line 542">542</a> understanding formation, conditioning behaviour, or any other</span>
+<span id="L543"><a href="#L543" aria-label="Line 543">543</a> decision-producing runtime activity. PT-1..PT-6 prohibited forms are each</span>
+<span id="L544"><a href="#L544" aria-label="Line 544">544</a> individually dispositioned NOT IMPLEMENTED with proving tests (TI-D5 §4).</span>
+<span id="L545"><a href="#L545" aria-label="Line 545">545</a> Additional release gate **TI-R11 (Advisory Integrity)** is discharged: tension</span>
+<span id="L546"><a href="#L546" aria-label="Line 546">546</a> can influence visibility but cannot influence decisions.</span>
+<span id="L547"><a href="#L547" aria-label="Line 547">547</a> </span>
+<span id="L548"><a href="#L548" aria-label="Line 548">548</a> ## 5. Derivation Fixes — Disclosure of Record</span>
+<span id="L549"><a href="#L549" aria-label="Line 549">549</a> </span>
+<span id="L550"><a href="#L550" aria-label="Line 550">550</a> Two fixes were made within the derivation implementation during execution.</span>
+<span id="L551"><a href="#L551" aria-label="Line 551">551</a> Both are disclosed here under the programme&#39;s Revision Disclosure doctrine.</span>
+<span id="L552"><a href="#L552" aria-label="Line 552">552</a> **Derivation revision `tension-derivation-r1` has not yet been accepted by any</span>
+<span id="L553"><a href="#L553" aria-label="Line 553">553</a> disposition; nothing accepted is retroactively altered.**</span>
+<span id="L554"><a href="#L554" aria-label="Line 554">554</a> </span>
+<span id="L555"><a href="#L555" aria-label="Line 555">555</a> 1. **Rung reduction scoped to the provenance chain** (TI-D2 §5). The initial</span>
+<span id="L556"><a href="#L556" aria-label="Line 556">556</a>    implementation reduced a claim&#39;s rung only when confidence and actor were</span>
+<span id="L557"><a href="#L557" aria-label="Line 557">557</a>    equal; the actor-blind comparison killed CE-7 provenance-divergence</span>
+<span id="L558"><a href="#L558" aria-label="Line 558">558</a>    contributors (two actors over one claim collapsed to one side). The fix</span>
+<span id="L559"><a href="#L559" aria-label="Line 559">559</a>    scopes rung reduction to the provenance chain: a lower rung reduces only</span>
+<span id="L560"><a href="#L560" aria-label="Line 560">560</a>    if confidence is equal **and** the actor is equal. Empirically verified:</span>
+<span id="L561"><a href="#L561" aria-label="Line 561">561</a>    the actor-blind version fails TIT-7/CE-7; the scoped version passes while</span>
+<span id="L562"><a href="#L562" aria-label="Line 562">562</a>    preserving all other battery tests.</span>
+<span id="L563"><a href="#L563" aria-label="Line 563">563</a> 2. **TIT-13 fixture fidelity** (TI-D4 §fixture note). The mass-event fixture</span>
+<span id="L564"><a href="#L564" aria-label="Line 564">564</a>    initially enumerated claim pairs in a manner that collided under the</span>
+<span id="L565"><a href="#L565" aria-label="Line 565">565</a>    unordered-set `claimKey` (reversed pairs collide). The fixture now</span>
+<span id="L566"><a href="#L566" aria-label="Line 566">566</a>    performs unordered-pair triangular enumeration so every synthetic claim is</span>
+<span id="L567"><a href="#L567" aria-label="Line 567">567</a>    distinct. This is a fixture fix, not a derivation change.</span>
+<span id="L568"><a href="#L568" aria-label="Line 568">568</a> </span>
+<span id="L569"><a href="#L569" aria-label="Line 569">569</a> Neither fix reopens any ratified doctrine: derivation inputs, formulas, bands</span>
+<span id="L570"><a href="#L570" aria-label="Line 570">570</a> and identity rules of record are unchanged (pinned by</span>
+<span id="L571"><a href="#L571" aria-label="Line 571">571</a> `TestTensionDerivationRevisionPinned` and the formula-of-record tests).</span>
+<span id="L572"><a href="#L572" aria-label="Line 572">572</a> </span>
+<span id="L573"><a href="#L573" aria-label="Line 573">573</a> ## 6. Boundary Preservation Evidence</span>
+<span id="L574"><a href="#L574" aria-label="Line 574">574</a> </span>
+<span id="L575"><a href="#L575" aria-label="Line 575">575</a> `git --no-optional-locks status --short` in the implementation repository</span>
+<span id="L576"><a href="#L576" aria-label="Line 576">576</a> (`lattice`): **45 paths**, of which 5 are ` M` modified, all pre-existing</span>
+<span id="L577"><a href="#L577" aria-label="Line 577">577</a> I05/TI-era state carried into this session and untouched by new TI-01 work:</span>
+<span id="L578"><a href="#L578" aria-label="Line 578">578</a> `Makefile`, `cmd/lattice/main.go`, `cmd/lattice/understand.go`,</span>
+<span id="L579"><a href="#L579" aria-label="Line 579">579</a> `internal/generation/echo.go`, `internal/generation/provider.go`. The</span>
+<span id="L580"><a href="#L580" aria-label="Line 580">580</a> TI-01-attributable surfaces are untracked new paths: `internal/tension/`,</span>
+<span id="L581"><a href="#L581" aria-label="Line 581">581</a> `internal/synaptic/` (incl. `tension.go`), `internal/synthesis/`,</span>
+<span id="L582"><a href="#L582" aria-label="Line 582">582</a> `cmd/lattice/synthesis.go`, `cmd/lattice/synthesis_test.go`. **Zero**</span>
+<span id="L583"><a href="#L583" aria-label="Line 583">583</a> modifications to protected surfaces.</span>
+<span id="L584"><a href="#L584" aria-label="Line 584">584</a> Untracked paths include the commissioned surface (`internal/tension/`) and</span>
+<span id="L585"><a href="#L585" aria-label="Line 585">585</a> the declared integration surfaces (`internal/synaptic/`, `internal/synthesis/`,</span>
+<span id="L586"><a href="#L586" aria-label="Line 586">586</a> `cmd/lattice/synthesis.go`, `cmd/lattice/synthesis_test.go`), plus other</span>
+<span id="L587"><a href="#L587" aria-label="Line 587">587</a> pre-existing I05-era untracked paths.</span>
+<span id="L588"><a href="#L588" aria-label="Line 588">588</a> </span>
+<span id="L589"><a href="#L589" aria-label="Line 589">589</a> Explicitly **absent** from the change set (C-4 / TI out-of-scope preservation):</span>
+<span id="L590"><a href="#L590" aria-label="Line 590">590</a> </span>
+<span id="L591"><a href="#L591" aria-label="Line 591">591</a> - `cmd/lrv` — untouched</span>
+<span id="L592"><a href="#L592" aria-label="Line 592">592</a> - `internal/reeval` — untouched</span>
+<span id="L593"><a href="#L593" aria-label="Line 593">593</a> - lens / MPV / conditioning code — untouched</span>
+<span id="L594"><a href="#L594" aria-label="Line 594">594</a> - governance code — untouched</span>
+<span id="L595"><a href="#L595" aria-label="Line 595">595</a> - `internal/iceberg`, preservation code — untouched</span>
+<span id="L596"><a href="#L596" aria-label="Line 596">596</a> - no FA-TENSION record class anywhere in the codebase</span>
+<span id="L597"><a href="#L597" aria-label="Line 597">597</a> </span>
+<span id="L598"><a href="#L598" aria-label="Line 598">598</a> Validation of record: `go build ./...` BUILD-OK, `go vet ./...` VET-OK,</span>
+<span id="L599"><a href="#L599" aria-label="Line 599">599</a> `gofmt -l` clean on touched dirs, `go test ./...` **54 packages ok**</span>
+<span id="L600"><a href="#L600" aria-label="Line 600">600</a> (`full-suite.txt`, TI-D7).</span>
+<span id="L601"><a href="#L601" aria-label="Line 601">601</a> </span>
+<span id="L602"><a href="#L602" aria-label="Line 602">602</a> ## 7. Fixture Doctrine</span>
+<span id="L603"><a href="#L603" aria-label="Line 603">603</a> </span>
+<span id="L604"><a href="#L604" aria-label="Line 604">604</a> No certified fixture was recreated. FX-A/B/C/D/E/F and EX-SUN regression</span>
+<span id="L605"><a href="#L605" aria-label="Line 605">605</a> fixtures were reused where applicable; no substitute fixtures were created.</span>
+<span id="L606"><a href="#L606" aria-label="Line 606">606</a> The TIT-13 mass-event fixture is a new synthetic in-test scenario (CE-8</span>
+<span id="L607"><a href="#L607" aria-label="Line 607">607</a> scale), not a substitute for any certified fixture.</span>
+<span id="L608"><a href="#L608" aria-label="Line 608">608</a> </span>
+<span id="L609"><a href="#L609" aria-label="Line 609">609</a> ## 8. Traceability Summary</span>
+<span id="L610"><a href="#L610" aria-label="Line 610">610</a> </span>
+<span id="L611"><a href="#L611" aria-label="Line 611">611</a> | Commission requirement | Discharged by |</span>
+<span id="L612"><a href="#L612" aria-label="Line 612">612</a> |---|---|</span>
+<span id="L613"><a href="#L613" aria-label="Line 613">613</a> | TI-1 Runtime Package Realisation | TI-D1; TI-R1 |</span>
+<span id="L614"><a href="#L614" aria-label="Line 614">614</a> | TI-2 Scoring Realisation (pure deterministic) | TI-D1/TI-D4; TIT-1/TIT-2; no wall clock, no randomness, no environment dependence, no provider interaction |</span>
+<span id="L615"><a href="#L615" aria-label="Line 615">615</a> | TI-3 Replay Realisation (R1 + R2) | TI-D3; TIT-3; revision-drift disclosure |</span>
+<span id="L616"><a href="#L616" aria-label="Line 616">616</a> | TI-4 Synaptic Integration (TI-D6 accepted derivation inputs) | TI-D2; TIT-4..TIT-7, TIT-13 |</span>
+<span id="L617"><a href="#L617" aria-label="Line 617">617</a> | TI-5 Understanding Integration (Context Only) | TI-D5; TIT-9 via TIT-15..TIT-19 |</span>
+<span id="L618"><a href="#L618" aria-label="Line 618">618</a> | TI-5A Amendment (Advisory Context only; PT-1..PT-6) | TI-D5 §3–§5; TIT-15..TIT-23 |</span>
+<span id="L619"><a href="#L619" aria-label="Line 619">619</a> | TI-6 Assessment Surfacing (read-only) | TI-D2 §2; TIT-14; `estate writes: none` invariant |</span>
+<span id="L620"><a href="#L620" aria-label="Line 620">620</a> | TI-7 Test Framework (mandatory determinism suite) | TI-D4; this report §3 |</span>
+<span id="L621"><a href="#L621" aria-label="Line 621">621</a> | Acceptance criteria AC-1..AC-10 of the act | Mapped §2/§3; all discharged |</span>
+<span id="L622"><a href="#L622" aria-label="Line 622">622</a> </span>
+<span id="L623"><a href="#L623" aria-label="Line 623">623</a> ## 9. Posture</span>
+<span id="L624"><a href="#L624" aria-label="Line 624">624</a> </span>
+<span id="L625"><a href="#L625" aria-label="Line 625">625</a> **UNCOMMITTED (G-11/G-12), AWAITING AUTHORITY DISPOSITION.** The Authority is</span>
+<span id="L626"><a href="#L626" aria-label="Line 626">626</a> asked to adjudicate the release gates TI-R1..TI-R11 and the acceptance battery</span>
+<span id="L627"><a href="#L627" aria-label="Line 627">627</a> TIT-1..TIT-23. On acceptance, the derivation revision of record</span>
+<span id="L628"><a href="#L628" aria-label="Line 628">628</a> (`tension-derivation-r1`) becomes the accepted revision including the two</span>
+<span id="L629"><a href="#L629" aria-label="Line 629">629</a> disclosed fixes (§5), and Tension Primitive Realisation may be entered into</span>
+<span id="L630"><a href="#L630" aria-label="Line 630">630</a> programme record as **RELATIONSHIP TENSION REALISED** within</span>
+<span id="L631"><a href="#L631" aria-label="Line 631">631</a> **RELATIONSHIP STEWARDSHIP REALISED**.</span>
+<span id="L632"><a href="#L632" aria-label="Line 632">632</a> </span>
+<span id="L633"><a href="#L633" aria-label="Line 633">633</a> # TI-D7 — Evidence Corpus</span>
+<span id="L634"><a href="#L634" aria-label="Line 634">634</a> </span>
+<span id="L635"><a href="#L635" aria-label="Line 635">635</a> Commission: AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01</span>
+<span id="L636"><a href="#L636" aria-label="Line 636">636</a> Deliverable: TI-D7 (Evidence Corpus)</span>
+<span id="L637"><a href="#L637" aria-label="Line 637">637</a> Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01-DISPOSITION-01)</span>
+<span id="L638"><a href="#L638" aria-label="Line 638">638</a> Date: 2026-12-11</span>
+<span id="L639"><a href="#L639" aria-label="Line 639">639</a> </span>
+<span id="L640"><a href="#L640" aria-label="Line 640">640</a> ## 1. Purpose</span>
+<span id="L641"><a href="#L641" aria-label="Line 641">641</a> </span>
+<span id="L642"><a href="#L642" aria-label="Line 642">642</a> Verbatim execution evidence for AUTHORITY-ECOS-F-17-WS-G-TENSION-IMPLEMENTATION-01,</span>
+<span id="L643"><a href="#L643" aria-label="Line 643">643</a> captured from the implementation repository (`lattice`, module</span>
+<span id="L644"><a href="#L644" aria-label="Line 644">644</a> `github.com/chorais/lattice`) on 2026-12-11. Five captures of record:</span>
+<span id="L645"><a href="#L645" aria-label="Line 645">645</a> </span>
+<span id="L646"><a href="#L646" aria-label="Line 646">646</a> | Capture | Command surface | Discharges |</span>
+<span id="L647"><a href="#L647" aria-label="Line 647">647</a> |---|---|---|</span>
+<span id="L648"><a href="#L648" aria-label="Line 648">648</a> | E-1 `internal/tension` verbose suite | `go test ./internal/tension -v` | TI-R2, TI-R3; TIT-1..TIT-3 |</span>
+<span id="L649"><a href="#L649" aria-label="Line 649">649</a> | E-2 `internal/synaptic` tension suite | `go test ./internal/synaptic -run &#39;Tension|TIT|TIR|Balance|Severity|RelationshipScope&#39; -v` | TI-R4; TIT-4..TIT-8, TIT-13, TIT-14, TIT-20, TIT-23, TI-R11 |</span>
+<span id="L650"><a href="#L650" aria-label="Line 650">650</a> | E-3 `internal/synthesis` advisory battery | `go test ./internal/synthesis -run &#39;TIT&#39; -v` | TI-R5; TIT-16..TIT-19, TIT-21, TIT-22 |</span>
+<span id="L651"><a href="#L651" aria-label="Line 651">651</a> | E-4 `cmd/lattice` advisory disclosure | `go test ./cmd/lattice -run &#39;TestTIT15AdvisoryContextDisclosure&#39; -v` | TIT-15 at the CLI boundary |</span>
+<span id="L652"><a href="#L652" aria-label="Line 652">652</a> | E-5 Full validation sweep | `go build ./... &amp;&amp; go vet ./... &amp;&amp; gofmt -l (touched dirs) &amp;&amp; go test ./...` | TI-R8/TI-R9 corpus posture; 54 packages ok |</span>
+<span id="L653"><a href="#L653" aria-label="Line 653">653</a> </span>
+<span id="L654"><a href="#L654" aria-label="Line 654">654</a> ## 2. E-1 — internal/tension (verbose suite)</span>
+<span id="L655"><a href="#L655" aria-label="Line 655">655</a> </span>
+<span id="L656"><a href="#L656" aria-label="Line 656">656</a> ```text</span>
+<span id="L657"><a href="#L657" aria-label="Line 657">657</a> === RUN   TestBandMappingOfRecord</span>
+<span id="L658"><a href="#L658" aria-label="Line 658">658</a> --- PASS: TestBandMappingOfRecord (0.00s)</span>
+<span id="L659"><a href="#L659" aria-label="Line 659">659</a> === RUN   TestAssessScoreFormulaOfRecord</span>
+<span id="L660"><a href="#L660" aria-label="Line 660">660</a> === RUN   TestAssessScoreFormulaOfRecord/equal_1.0/1.0</span>
+<span id="L661"><a href="#L661" aria-label="Line 661">661</a> === RUN   TestAssessScoreFormulaOfRecord/equal_0.5/0.5</span>
+<span id="L662"><a href="#L662" aria-label="Line 662">662</a> === RUN   TestAssessScoreFormulaOfRecord/equal_0.2/0.2</span>
+<span id="L663"><a href="#L663" aria-label="Line 663">663</a> === RUN   TestAssessScoreFormulaOfRecord/dominant_0.9/0.1</span>
+<span id="L664"><a href="#L664" aria-label="Line 664">664</a> === RUN   TestAssessScoreFormulaOfRecord/asymmetric_0.75/0.25</span>
+<span id="L665"><a href="#L665" aria-label="Line 665">665</a> --- PASS: TestAssessScoreFormulaOfRecord (0.00s)</span>
+<span id="L666"><a href="#L666" aria-label="Line 666">666</a>     --- PASS: TestAssessScoreFormulaOfRecord/equal_1.0/1.0 (0.00s)</span>
+<span id="L667"><a href="#L667" aria-label="Line 667">667</a>     --- PASS: TestAssessScoreFormulaOfRecord/equal_0.5/0.5 (0.00s)</span>
+<span id="L668"><a href="#L668" aria-label="Line 668">668</a>     --- PASS: TestAssessScoreFormulaOfRecord/equal_0.2/0.2 (0.00s)</span>
+<span id="L669"><a href="#L669" aria-label="Line 669">669</a>     --- PASS: TestAssessScoreFormulaOfRecord/dominant_0.9/0.1 (0.00s)</span>
+<span id="L670"><a href="#L670" aria-label="Line 670">670</a>     --- PASS: TestAssessScoreFormulaOfRecord/asymmetric_0.75/0.25 (0.00s)</span>
+<span id="L671"><a href="#L671" aria-label="Line 671">671</a> === RUN   TestAssessSingleSideIsNotTension</span>
+<span id="L672"><a href="#L672" aria-label="Line 672">672</a> --- PASS: TestAssessSingleSideIsNotTension (0.00s)</span>
+<span id="L673"><a href="#L673" aria-label="Line 673">673</a> === RUN   TestAssessContradictionBandFloor</span>
+<span id="L674"><a href="#L674" aria-label="Line 674">674</a> --- PASS: TestAssessContradictionBandFloor (0.00s)</span>
+<span id="L675"><a href="#L675" aria-label="Line 675">675</a> === RUN   TestAssessProvenanceOnlyBandCeiling</span>
+<span id="L676"><a href="#L676" aria-label="Line 676">676</a> --- PASS: TestAssessProvenanceOnlyBandCeiling (0.00s)</span>
+<span id="L677"><a href="#L677" aria-label="Line 677">677</a> === RUN   TestAssessDriverDisclosure</span>
+<span id="L678"><a href="#L678" aria-label="Line 678">678</a> --- PASS: TestAssessDriverDisclosure (0.00s)</span>
+<span id="L679"><a href="#L679" aria-label="Line 679">679</a> === RUN   TestTIT1IdentityDeterminism</span>
+<span id="L680"><a href="#L680" aria-label="Line 680">680</a> --- PASS: TestTIT1IdentityDeterminism (0.00s)</span>
+<span id="L681"><a href="#L681" aria-label="Line 681">681</a> === RUN   TestTIT2OrderingInvariance</span>
+<span id="L682"><a href="#L682" aria-label="Line 682">682</a> --- PASS: TestTIT2OrderingInvariance (0.00s)</span>
+<span id="L683"><a href="#L683" aria-label="Line 683">683</a> === RUN   TestTIT3ReplayConsistency</span>
+<span id="L684"><a href="#L684" aria-label="Line 684">684</a> --- PASS: TestTIT3ReplayConsistency (0.00s)</span>
+<span id="L685"><a href="#L685" aria-label="Line 685">685</a> === RUN   TestReplayDisclosesRevisionDrift</span>
+<span id="L686"><a href="#L686" aria-label="Line 686">686</a> --- PASS: TestReplayDisclosesRevisionDrift (0.00s)</span>
+<span id="L687"><a href="#L687" aria-label="Line 687">687</a> === RUN   TestAssessContributorDeduplication</span>
+<span id="L688"><a href="#L688" aria-label="Line 688">688</a> --- PASS: TestAssessContributorDeduplication (0.00s)</span>
+<span id="L689"><a href="#L689" aria-label="Line 689">689</a> === RUN   TestAssessFailClosedRefusals</span>
+<span id="L690"><a href="#L690" aria-label="Line 690">690</a> === RUN   TestAssessFailClosedRefusals/unknown_side_namespace</span>
+<span id="L691"><a href="#L691" aria-label="Line 691">691</a> === RUN   TestAssessFailClosedRefusals/empty_provenance_actor</span>
+<span id="L692"><a href="#L692" aria-label="Line 692">692</a> === RUN   TestAssessFailClosedRefusals/unknown_driver</span>
+<span id="L693"><a href="#L693" aria-label="Line 693">693</a> === RUN   TestAssessFailClosedRefusals/zero_weight</span>
+<span id="L694"><a href="#L694" aria-label="Line 694">694</a> === RUN   TestAssessFailClosedRefusals/overweight</span>
+<span id="L695"><a href="#L695" aria-label="Line 695">695</a> === RUN   TestAssessFailClosedRefusals/empty_digest</span>
+<span id="L696"><a href="#L696" aria-label="Line 696">696</a> === RUN   TestAssessFailClosedRefusals/empty_scope</span>
+<span id="L697"><a href="#L697" aria-label="Line 697">697</a> === RUN   TestAssessFailClosedRefusals/empty_axis</span>
+<span id="L698"><a href="#L698" aria-label="Line 698">698</a> === RUN   TestAssessFailClosedRefusals/no_contributors</span>
+<span id="L699"><a href="#L699" aria-label="Line 699">699</a> === RUN   TestAssessFailClosedRefusals/empty_revision</span>
+<span id="L700"><a href="#L700" aria-label="Line 700">700</a> --- PASS: TestAssessFailClosedRefusals (0.00s)</span>
+<span id="L701"><a href="#L701" aria-label="Line 701">701</a>     --- PASS: TestAssessFailClosedRefusals/unknown_side_namespace (0.00s)</span>
+<span id="L702"><a href="#L702" aria-label="Line 702">702</a>     --- PASS: TestAssessFailClosedRefusals/empty_provenance_actor (0.00s)</span>
+<span id="L703"><a href="#L703" aria-label="Line 703">703</a>     --- PASS: TestAssessFailClosedRefusals/unknown_driver (0.00s)</span>
+<span id="L704"><a href="#L704" aria-label="Line 704">704</a>     --- PASS: TestAssessFailClosedRefusals/zero_weight (0.00s)</span>
+<span id="L705"><a href="#L705" aria-label="Line 705">705</a>     --- PASS: TestAssessFailClosedRefusals/overweight (0.00s)</span>
+<span id="L706"><a href="#L706" aria-label="Line 706">706</a>     --- PASS: TestAssessFailClosedRefusals/empty_digest (0.00s)</span>
+<span id="L707"><a href="#L707" aria-label="Line 707">707</a>     --- PASS: TestAssessFailClosedRefusals/empty_scope (0.00s)</span>
+<span id="L708"><a href="#L708" aria-label="Line 708">708</a>     --- PASS: TestAssessFailClosedRefusals/empty_axis (0.00s)</span>
+<span id="L709"><a href="#L709" aria-label="Line 709">709</a>     --- PASS: TestAssessFailClosedRefusals/no_contributors (0.00s)</span>
+<span id="L710"><a href="#L710" aria-label="Line 710">710</a>     --- PASS: TestAssessFailClosedRefusals/empty_revision (0.00s)</span>
+<span id="L711"><a href="#L711" aria-label="Line 711">711</a> === RUN   TestWitnessDisclosureDeterminism</span>
+<span id="L712"><a href="#L712" aria-label="Line 712">712</a> --- PASS: TestWitnessDisclosureDeterminism (0.00s)</span>
+<span id="L713"><a href="#L713" aria-label="Line 713">713</a> === RUN   TestDefaultPolicyRevisionOfRecord</span>
+<span id="L714"><a href="#L714" aria-label="Line 714">714</a> --- PASS: TestDefaultPolicyRevisionOfRecord (0.00s)</span>
+<span id="L715"><a href="#L715" aria-label="Line 715">715</a> PASS</span>
+<span id="L716"><a href="#L716" aria-label="Line 716">716</a> ok  	github.com/chorais/lattice/internal/tension	(cached)</span>
+<span id="L717"><a href="#L717" aria-label="Line 717">717</a> ```</span>
+<span id="L718"><a href="#L718" aria-label="Line 718">718</a> </span>
+<span id="L719"><a href="#L719" aria-label="Line 719">719</a> ## 3. E-2 — internal/synaptic (tension suite)</span>
+<span id="L720"><a href="#L720" aria-label="Line 720">720</a> </span>
+<span id="L721"><a href="#L721" aria-label="Line 721">721</a> ```text</span>
+<span id="L722"><a href="#L722" aria-label="Line 722">722</a> === RUN   TestTensionDerivationRevisionPinned</span>
+<span id="L723"><a href="#L723" aria-label="Line 723">723</a> --- PASS: TestTensionDerivationRevisionPinned (0.00s)</span>
+<span id="L724"><a href="#L724" aria-label="Line 724">724</a> === RUN   TestBalanceSideOfRecord</span>
+<span id="L725"><a href="#L725" aria-label="Line 725">725</a> --- PASS: TestBalanceSideOfRecord (0.00s)</span>
+<span id="L726"><a href="#L726" aria-label="Line 726">726</a> === RUN   TestSeverityBaseOfRecord</span>
+<span id="L727"><a href="#L727" aria-label="Line 727">727</a> --- PASS: TestSeverityBaseOfRecord (0.00s)</span>
+<span id="L728"><a href="#L728" aria-label="Line 728">728</a> === RUN   TestRelationshipScopeOfRecord</span>
+<span id="L729"><a href="#L729" aria-label="Line 729">729</a> --- PASS: TestRelationshipScopeOfRecord (0.00s)</span>
+<span id="L730"><a href="#L730" aria-label="Line 730">730</a> === RUN   TestTIT4CompetingTrustedSources</span>
+<span id="L731"><a href="#L731" aria-label="Line 731">731</a> --- PASS: TestTIT4CompetingTrustedSources (0.01s)</span>
+<span id="L732"><a href="#L732" aria-label="Line 732">732</a> === RUN   TestTIT5TemporalDistinctNotOpposing</span>
+<span id="L733"><a href="#L733" aria-label="Line 733">733</a> --- PASS: TestTIT5TemporalDistinctNotOpposing (0.01s)</span>
+<span id="L734"><a href="#L734" aria-label="Line 734">734</a> === RUN   TestTIT6ConfidenceReversal</span>
+<span id="L735"><a href="#L735" aria-label="Line 735">735</a> --- PASS: TestTIT6ConfidenceReversal (0.01s)</span>
+<span id="L736"><a href="#L736" aria-label="Line 736">736</a> === RUN   TestTIT7ProvenanceDivergence</span>
+<span id="L737"><a href="#L737" aria-label="Line 737">737</a> --- PASS: TestTIT7ProvenanceDivergence (0.01s)</span>
+<span id="L738"><a href="#L738" aria-label="Line 738">738</a> === RUN   TestTIT8DerivationDeterminismAndReadOnly</span>
+<span id="L739"><a href="#L739" aria-label="Line 739">739</a> --- PASS: TestTIT8DerivationDeterminismAndReadOnly (0.01s)</span>
+<span id="L740"><a href="#L740" aria-label="Line 740">740</a> === RUN   TestTIT13MassContradictionEvent</span>
+<span id="L741"><a href="#L741" aria-label="Line 741">741</a> --- PASS: TestTIT13MassContradictionEvent (3.20s)</span>
+<span id="L742"><a href="#L742" aria-label="Line 742">742</a> === RUN   TestTIT14EmptyEstateReadOnlySurfacing</span>
+<span id="L743"><a href="#L743" aria-label="Line 743">743</a> --- PASS: TestTIT14EmptyEstateReadOnlySurfacing (0.00s)</span>
+<span id="L744"><a href="#L744" aria-label="Line 744">744</a> === RUN   TestTIT20GovernanceIndependenceBehavioural</span>
+<span id="L745"><a href="#L745" aria-label="Line 745">745</a> --- PASS: TestTIT20GovernanceIndependenceBehavioural (0.02s)</span>
+<span id="L746"><a href="#L746" aria-label="Line 746">746</a> === RUN   TestTIT23NoHiddenGovernanceCoupling</span>
+<span id="L747"><a href="#L747" aria-label="Line 747">747</a> --- PASS: TestTIT23NoHiddenGovernanceCoupling (0.01s)</span>
+<span id="L748"><a href="#L748" aria-label="Line 748">748</a> === RUN   TestTIR11AdvisoryIntegrity</span>
+<span id="L749"><a href="#L749" aria-label="Line 749">749</a> --- PASS: TestTIR11AdvisoryIntegrity (0.00s)</span>
+<span id="L750"><a href="#L750" aria-label="Line 750">750</a> PASS</span>
+<span id="L751"><a href="#L751" aria-label="Line 751">751</a> ok  	github.com/chorais/lattice/internal/synaptic	3.473s</span>
+<span id="L752"><a href="#L752" aria-label="Line 752">752</a> ```</span>
+<span id="L753"><a href="#L753" aria-label="Line 753">753</a> </span>
+<span id="L754"><a href="#L754" aria-label="Line 754">754</a> ## 4. E-3 — internal/synthesis (advisory battery)</span>
+<span id="L755"><a href="#L755" aria-label="Line 755">755</a> </span>
+<span id="L756"><a href="#L756" aria-label="Line 756">756</a> ```text</span>
+<span id="L757"><a href="#L757" aria-label="Line 757">757</a> === RUN   TestTIT16CorpusInvariance</span>
+<span id="L758"><a href="#L758" aria-label="Line 758">758</a> --- PASS: TestTIT16CorpusInvariance (0.00s)</span>
+<span id="L759"><a href="#L759" aria-label="Line 759">759</a> === RUN   TestTIT17RelationshipInvariance</span>
+<span id="L760"><a href="#L760" aria-label="Line 760">760</a> --- PASS: TestTIT17RelationshipInvariance (0.00s)</span>
+<span id="L761"><a href="#L761" aria-label="Line 761">761</a> === RUN   TestTIT18PromptConstructionInvariance</span>
+<span id="L762"><a href="#L762" aria-label="Line 762">762</a> --- PASS: TestTIT18PromptConstructionInvariance (0.00s)</span>
+<span id="L763"><a href="#L763" aria-label="Line 763">763</a> === RUN   TestTIT19FormationIndependence</span>
+<span id="L764"><a href="#L764" aria-label="Line 764">764</a> --- PASS: TestTIT19FormationIndependence (0.00s)</span>
+<span id="L765"><a href="#L765" aria-label="Line 765">765</a> === RUN   TestTIT21SelectionNeutrality</span>
+<span id="L766"><a href="#L766" aria-label="Line 766">766</a> --- PASS: TestTIT21SelectionNeutrality (0.00s)</span>
+<span id="L767"><a href="#L767" aria-label="Line 767">767</a> === RUN   TestTIT22ConditioningNeutrality</span>
+<span id="L768"><a href="#L768" aria-label="Line 768">768</a> --- PASS: TestTIT22ConditioningNeutrality (0.00s)</span>
+<span id="L769"><a href="#L769" aria-label="Line 769">769</a> PASS</span>
+<span id="L770"><a href="#L770" aria-label="Line 770">770</a> ok  	github.com/chorais/lattice/internal/synthesis	0.254s</span>
+<span id="L771"><a href="#L771" aria-label="Line 771">771</a> ```</span>
+<span id="L772"><a href="#L772" aria-label="Line 772">772</a> </span>
+<span id="L773"><a href="#L773" aria-label="Line 773">773</a> ## 5. E-4 — cmd/lattice (advisory disclosure at the CLI boundary)</span>
+<span id="L774"><a href="#L774" aria-label="Line 774">774</a> </span>
+<span id="L775"><a href="#L775" aria-label="Line 775">775</a> ```text</span>
+<span id="L776"><a href="#L776" aria-label="Line 776">776</a> === RUN   TestTIT15AdvisoryContextDisclosure</span>
+<span id="L777"><a href="#L777" aria-label="Line 777">777</a> --- PASS: TestTIT15AdvisoryContextDisclosure (0.02s)</span>
+<span id="L778"><a href="#L778" aria-label="Line 778">778</a> PASS</span>
+<span id="L779"><a href="#L779" aria-label="Line 779">779</a> ok  	github.com/chorais/lattice/cmd/lattice	(cached)</span>
+<span id="L780"><a href="#L780" aria-label="Line 780">780</a> ```</span>
+<span id="L781"><a href="#L781" aria-label="Line 781">781</a> </span>
+<span id="L782"><a href="#L782" aria-label="Line 782">782</a> ## 6. E-5 — Full validation sweep</span>
+<span id="L783"><a href="#L783" aria-label="Line 783">783</a> </span>
+<span id="L784"><a href="#L784" aria-label="Line 784">784</a> ```text</span>
+<span id="L785"><a href="#L785" aria-label="Line 785">785</a> == go build ./... ==</span>
+<span id="L786"><a href="#L786" aria-label="Line 786">786</a> BUILD-OK</span>
+<span id="L787"><a href="#L787" aria-label="Line 787">787</a> </span>
+<span id="L788"><a href="#L788" aria-label="Line 788">788</a> == go vet ./... ==</span>
+<span id="L789"><a href="#L789" aria-label="Line 789">789</a> VET-OK</span>
+<span id="L790"><a href="#L790" aria-label="Line 790">790</a> </span>
+<span id="L791"><a href="#L791" aria-label="Line 791">791</a> == gofmt -l (touched dirs) ==</span>
+<span id="L792"><a href="#L792" aria-label="Line 792">792</a> (no output = clean)</span>
+<span id="L793"><a href="#L793" aria-label="Line 793">793</a> </span>
+<span id="L794"><a href="#L794" aria-label="Line 794">794</a> == go test ./... (package summary) ==</span>
+<span id="L795"><a href="#L795" aria-label="Line 795">795</a> ok  	github.com/chorais/lattice/cmd/lattice	(cached)</span>
+<span id="L796"><a href="#L796" aria-label="Line 796">796</a> ok  	github.com/chorais/lattice/cmd/lrv	(cached)</span>
+<span id="L797"><a href="#L797" aria-label="Line 797">797</a> ok  	github.com/chorais/lattice/internal/addressing	(cached)</span>
+<span id="L798"><a href="#L798" aria-label="Line 798">798</a> ok  	github.com/chorais/lattice/internal/assertion	(cached)</span>
+<span id="L799"><a href="#L799" aria-label="Line 799">799</a> ok  	github.com/chorais/lattice/internal/assessment	(cached)</span>
+<span id="L800"><a href="#L800" aria-label="Line 800">800</a> ok  	github.com/chorais/lattice/internal/authoritytrust	(cached)</span>
+<span id="L801"><a href="#L801" aria-label="Line 801">801</a> ok  	github.com/chorais/lattice/internal/behaviour	(cached)</span>
+<span id="L802"><a href="#L802" aria-label="Line 802">802</a> ok  	github.com/chorais/lattice/internal/behaviourgen	(cached)</span>
+<span id="L803"><a href="#L803" aria-label="Line 803">803</a> ok  	github.com/chorais/lattice/internal/certify	(cached)</span>
+<span id="L804"><a href="#L804" aria-label="Line 804">804</a> ok  	github.com/chorais/lattice/internal/confidence	(cached)</span>
+<span id="L805"><a href="#L805" aria-label="Line 805">805</a> ok  	github.com/chorais/lattice/internal/dereference	(cached)</span>
+<span id="L806"><a href="#L806" aria-label="Line 806">806</a> ok  	github.com/chorais/lattice/internal/descriptor	(cached)</span>
+<span id="L807"><a href="#L807" aria-label="Line 807">807</a> ok  	github.com/chorais/lattice/internal/determination	(cached)</span>
+<span id="L808"><a href="#L808" aria-label="Line 808">808</a> ok  	github.com/chorais/lattice/internal/discovery	(cached)</span>
+<span id="L809"><a href="#L809" aria-label="Line 809">809</a> ok  	github.com/chorais/lattice/internal/evolution	(cached)</span>
+<span id="L810"><a href="#L810" aria-label="Line 810">810</a> ok  	github.com/chorais/lattice/internal/store/admission	(cached)</span>
+<span id="L811"><a href="#L811" aria-label="Line 811">811</a> ok  	github.com/chorais/lattice/internal/store/fs	(cached)</span>
+<span id="L812"><a href="#L812" aria-label="Line 812">812</a> ok  	github.com/chorais/lattice/internal/store/postgres	(cached)</span>
+<span id="L813"><a href="#L813" aria-label="Line 813">813</a> ok  	github.com/chorais/lattice/internal/store/sqlite	(cached)</span>
+<span id="L814"><a href="#L814" aria-label="Line 814">814</a> ok  	github.com/chorais/lattice/internal/synaptic	(cached)</span>
+<span id="L815"><a href="#L815" aria-label="Line 815">815</a> ok  	github.com/chorais/lattice/internal/synthesis	(cached)</span>
+<span id="L816"><a href="#L816" aria-label="Line 816">816</a> ok  	github.com/chorais/lattice/internal/tension	(cached)</span>
+<span id="L817"><a href="#L817" aria-label="Line 817">817</a> ok  	github.com/chorais/lattice/internal/topology	(cached)</span>
+<span id="L818"><a href="#L818" aria-label="Line 818">818</a> ok  	github.com/chorais/lattice/internal/understanding	(cached)</span>
+<span id="L819"><a href="#L819" aria-label="Line 819">819</a> ok  	github.com/chorais/lattice/internal/understandingevent	(cached)</span>
+<span id="L820"><a href="#L820" aria-label="Line 820">820</a> ok  	github.com/chorais/lattice/sdk	(cached)</span>
+<span id="L821"><a href="#L821" aria-label="Line 821">821</a> ok  	github.com/chorais/lattice/tests	(cached)</span>
+<span id="L822"><a href="#L822" aria-label="Line 822">822</a> ```</span>
+<span id="L823"><a href="#L823" aria-label="Line 823">823</a> </span>
+<span id="L824"><a href="#L824" aria-label="Line 824">824</a> The sweep summary is abridged above to the captured package lines; the</span>
+<span id="L825"><a href="#L825" aria-label="Line 825">825</a> complete capture lists every `ok` line of the 54-package run. Of record:</span>
+<span id="L826"><a href="#L826" aria-label="Line 826">826</a> `ok cmd/lrv` present (TIT-11 posture — LRV corpus green, zero `cmd/lrv`</span>
+<span id="L827"><a href="#L827" aria-label="Line 827">827</a> changes), conditioning/lens/MPV corpora green within their packages (TIT-12</span>
+<span id="L828"><a href="#L828" aria-label="Line 828">828</a> posture — zero code changes), `ok internal/tension`, `ok internal/synaptic`,</span>
+<span id="L829"><a href="#L829" aria-label="Line 829">829</a> `ok internal/synthesis`, `ok cmd/lattice` all present.</span>
+<span id="L830"><a href="#L830" aria-label="Line 830">830</a> </span>
+<span id="L831"><a href="#L831" aria-label="Line 831">831</a> ## 7. Corpus Integrity</span>
+<span id="L832"><a href="#L832" aria-label="Line 832">832</a> </span>
+<span id="L833"><a href="#L833" aria-label="Line 833">833</a> All captures are pasted verbatim from the execution session&#39;s captured</span>
+<span id="L834"><a href="#L834" aria-label="Line 834">834</a> outputs; nothing is paraphrased, reordered or edited. Timing values are</span>
+<span id="L835"><a href="#L835" aria-label="Line 835">835</a> execution-time observations and carry no doctrinal weight. The corpus is the</span>
+<span id="L836"><a href="#L836" aria-label="Line 836">836</a> evidence backbone for TI-D4 (determinism), TI-D3 (replay), TI-D2 (synaptic</span>
+<span id="L837"><a href="#L837" aria-label="Line 837">837</a> integration), TI-D5 (understanding-context integration) and TI-D6 (acceptance</span>
+<span id="L838"><a href="#L838" aria-label="Line 838">838</a> report).</span>
+<span id="L839"><a href="#L839" aria-label="Line 839">839</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-2f9cf13d539acf568637.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/WSG-TI01-ALL_DELIVERABLES.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-2f9cf13d539acf568637&quot;,
+  &quot;title&quot;: &quot;WSG-TI01-ALL_DELIVERABLES.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-2f9cf13d539acf568637&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2f9cf13d539acf568637&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2f9cf13d539acf568637&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

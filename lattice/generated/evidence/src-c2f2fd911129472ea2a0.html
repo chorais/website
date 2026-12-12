@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. SYN-I05-D1-RUNTIME-DESIGN.md — Draft.">
+<title>SYN-I05-D1-RUNTIME-DESIGN.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-c2f2fd911129472ea2a0","title":"SYN-I05-D1-RUNTIME-DESIGN.md","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-c2f2fd911129472ea2a0"],"source_passages":[{"source_id":"src-c2f2fd911129472ea2a0","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-c2f2fd911129472ea2a0","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">index · Active</p><h1>SYN-I05-D1-RUNTIME-DESIGN.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>a12315d88775a64690dde9d78f2f0469e65e1d2d1da955755e6c04bdf00f7c6d</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">SYN-I05-D1 — Synaptic Runtime Design</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05 · Deliverable D1 (act §&quot;Required Deliverables&quot;)</p><p>Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: T17-W1 (WS-G) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05-DISPOSITION-01)</p><p>Evidence discipline: <strong>Fact</strong> (verified in doctrine, code or run evidence, cited), <strong>Inference</strong> (reasoned from facts), <strong>Assumption</strong> (unverified).</p></blockquote><p class="md-heading md-h2">1. Purpose</p><p>This deliverable specifies the Synaptic runtime as realised in <code>lattice/internal/synaptic</code> (pipeline) and <code>lattice/cmd/lattice</code> (CLI surface <code>lattice synaptic</code>). It realises the ratified Synaptic design (WSG-SYNP1..6, DESIGN-05-DISPOSITION-01) as the authoritative stewardship surface for relationship management within ECOS-F (act §&quot;Authority Statement&quot;).</p><p class="md-heading md-h2">2. Service identity of record (Fact)</p><p>Every <code>lattice synaptic</code> invocation emits the identity block (rendered in run evidence <code>tests/results/ECOS/ECOS-F/Tranche-17-Applications-Trust/WSG-I05-Synaptic/01-relate-auto-accept.txt</code>):</p><p>```</p><p>SYNAPTIC: OK</p><p>stewardship service: Synaptic</p><p>service realisation: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05</p><p>realised chain: WSG-SYNP1..WSG-SYNP6 relationship stewardship chain: candidate -&gt; assertion -&gt; governance review -&gt; promotion -&gt; relationship graph</p><p>policy of record: synaptic-governance-policy-v1</p><p>vocabulary of record: synaptic-vocabulary-v1</p><p>```</p><p>This satisfies the act&#39;s stewardship-chain placement (§&quot;Background&quot;): Synaptic = Relationship Stewardship, distinct from RegistryHub (meaning definition), Pathfinder (discovery), Synthesis (understanding), Governance (admissibility decisions), Lattice (persistence), Iceberg (preservation).</p><p class="md-heading md-h2">3. Surface inventory (Fact)</p><p>Four commands are realised; three future surfaces are explicitly refused:</p><table class="md-table"><thead><tr><th>Surface</th><th>Status</th><th>Realisation</th></tr></thead><tbody><tr><td><code>synaptic relate</code></td><td>REALISED</td><td>single-submission and <code>-batch</code> (mass import, A1 CE-8) admission pipeline</td></tr><tr><td><code>synaptic contradictions</code></td><td>REALISED</td><td>contradiction listing with <code>-impact</code> visibility</td></tr><tr><td><code>synaptic relationship-explain</code></td><td>REALISED</td><td>single-relationship explanation with full provenance</td></tr><tr><td><code>synaptic relationship-trace</code></td><td>REALISED</td><td>promotion-chain reconstruction (AC-11)</td></tr><tr><td><code>supports</code>, <code>corroborates</code>, <code>relationship-impact</code></td><td>REFUSED (exit 2)</td><td>WSG-SYNP5 design candidates only; DESIGN-05-DISPOSITION-01 §11 grants no implementation authority</td></tr></tbody></table><p>Refusal text of record (evidence <code>42-ref-future-supports.txt</code>): *&quot;&#39;synaptic supports&#39; is a future surface candidate classified as a design candidate only (WSG-SYNP5; DESIGN-05 disposition §11) — no definition act authorises its implementation, so it is refused here, never implemented speculatively.&quot;*</p><p class="md-heading md-h2">4. Pipeline architecture (Fact)</p><p><code>internal/synaptic</code> (<code>synaptic.go</code>) realises the five-stage candidacy→review→promotion process of the act&#39;s SYNAPTIC RELATIONSHIP MODEL:</p><ol class="md-list"><li><strong>Stage 1 — Candidate creation.</strong> <code>Submission</code> (subject, subject_class, object, object_class, predicate, evidence, confidence, strength, source, source_actor, trusted, effective_from, effective_to, declared_contradicts) becomes a <code>REL-CANDIDATE</code> record.</li><li><strong>Stage 2 — Normalisation.</strong> Vocabulary governance via <code>NormalisePredicate</code> (<code>vocabulary.go</code>): canonical membership exact-match, declared alias resolution (disclosed, never erased), unknown → vocabulary review, retired spelling → AUTO REJECT (SYNP3-T2/T3).</li><li><strong>Stage 3 — Deduplication.</strong> <code>classifyAgainstGraph</code> (<code>graph.go</code>) compares the submission against the existing graph: participant-set equality, same-claim detection, exact-duplicate (within <code>ExactDuplicateDelta</code> 0.05), confidence reversal (≥ <code>ReversalDelta</code> 0.50), temporal distinction (A1 CE-4), provenance conflict (A1 CE-7), negation/family crossing (A1 CE-2/CE-5), similar match → revision candidate.</li><li><strong>Stage 4 — Governance classification.</strong> <code>classify</code> (<code>synaptic.go</code>) executes the deterministic policy <code>synaptic-governance-policy-v1</code>. Precedence: <strong>escalation &gt; review &gt; acceptance</strong>. Closed outcome set: <code>AUTO ACCEPT / REVIEW REQUIRED / ESCALATION REQUIRED / AUTO REJECT / DUPLICATE RECORDED</code> (ADR-0140 D-6 closed-enum discipline).</li><li><strong>Stage 5 — Promotion.</strong> <code>promote.go</code> persists the governed outcome: candidate, assertion, governance decision (FB-GOVERNANCE-RECORDS) and — for AUTO ACCEPT — the accepted relationship (<code>rel-act-*</code>) into the declared estate. Nothing outside the classification authorises persistence (fail-closed realisation, code comment at <code>cmd/lattice/synaptic.go:81</code>).</li></ol><p class="md-heading md-h2">5. Policy constants of record (Fact)</p><table class="md-table"><thead><tr><th>Constant</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>AcceptanceFloor</code></td><td>0.70</td><td>declared confidence at or above which the auto-accept envelope may close</td></tr><tr><td><code>ReversalDelta</code></td><td>0.50</td><td>declared-confidence delta that escalates as an A1 CE-3 reversal</td></tr><tr><td><code>ExactDuplicateDelta</code></td><td>0.05</td><td>delta below which a resubmission is an exact duplicate (Stage 3)</td></tr><tr><td><code>PolicyOfRecord</code></td><td><code>synaptic-governance-policy-v1</code></td><td>the pinned acceptance policy</td></tr><tr><td><code>VocabularyOfRecord</code></td><td><code>synaptic-vocabulary-v1</code></td><td>the governed relationship vocabulary</td></tr></tbody></table><p><strong>Inference:</strong> the policy is mechanical execution of the declared governance policy (ADR-0118: admissibility is Synaptic&#39;s determination; acceptance policy is governance&#39;s determination) — Synaptic never invents acceptance criteria; it executes the pinned policy verbatim, which preserves the C-3 Governance Boundary (act §&quot;Architectural Constraints&quot;).</p><p class="md-heading md-h2">6. Batch surface (Fact)</p><p><code>RelateBatch</code> (act A1 CE-8) processes a declared submission set with fail-open admission: conflicting submissions surface and escalate without suppressing the remainder; the batch aborts only on typed store error. Verified mass-import run (<code>06-relate-batch-mass-import.txt</code>, 1203 submissions): <code>auto-accepted: 1 · review required: 3 · escalation required: 1 · duplicates recorded: 1198 · conflicts surfaced: 1 · records persisted: 13 · exit=0</code>.</p><p class="md-heading md-h2">7. Exit discipline (Fact)</p><p>Exit 0 = all governed outcomes including AUTO REJECT and DUPLICATE RECORDED (a rejection is a governed verdict, not a failure). Exit 1 = typed <code>LATTICE: FAIL (synaptic …)</code>. Exit 2 = usage-shaped refusal. Verified across evidence legs 01..45.</p><p class="md-heading md-h2">8. Boundary preservation (Fact)</p><ul class="md-list"><li><strong>C-1 Separation:</strong> Synaptic persists relationship lifecycle records only; no understanding, engram, governance-decision or preservation logic exists in <code>internal/synaptic</code>.</li><li><strong>C-2 Synthesis Boundary:</strong> Synthesis consumes relationship records from the shared estate (verified: influence legs 30..34; dereference manifest declares <code>target_class: FA-RELATIONSHIP</code> projection blocks) — there is no service-to-service call and no ownership transfer.</li><li><strong>C-3 Governance Boundary:</strong> governance decisions are recorded as <code>FB-GOVERNANCE-RECORDS</code> decision records with attribution; Synaptic records decisions under the pinned policy, it does not define admissibility doctrine.</li><li><strong>C-4 LRV Protection:</strong> untouched — <code>cmd/lrv</code>, lens behaviour, MPV, conditioning behaviour unmodified (Fact: no edits this realisation; <code>go build ./...</code> and <code>go vet</code> clean).</li></ul><p class="md-heading md-h2">9. Determination</p><p>The Synaptic runtime design is realised as a five-stage, policy-pinned, fail-closed relationship stewardship pipeline with an explicit surface inventory and preserved stewardship boundaries. Determination: <strong>REALISED</strong>.</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # SYN-I05-D1 — Synaptic Runtime Design</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05 · Deliverable D1 (act §&quot;Required Deliverables&quot;)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> &gt; Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: T17-W1 (WS-G) · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05-DISPOSITION-01)</span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> &gt; Evidence discipline: **Fact** (verified in doctrine, code or run evidence, cited), **Inference** (reasoned from facts), **Assumption** (unverified).</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> ## 1. Purpose</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> This deliverable specifies the Synaptic runtime as realised in `lattice/internal/synaptic` (pipeline) and `lattice/cmd/lattice` (CLI surface `lattice synaptic`). It realises the ratified Synaptic design (WSG-SYNP1..6, DESIGN-05-DISPOSITION-01) as the authoritative stewardship surface for relationship management within ECOS-F (act §&quot;Authority Statement&quot;).</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ## 2. Service identity of record (Fact)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> Every `lattice synaptic` invocation emits the identity block (rendered in run evidence `tests/results/ECOS/ECOS-F/Tranche-17-Applications-Trust/WSG-I05-Synaptic/01-relate-auto-accept.txt`):</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> ```</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> SYNAPTIC: OK</span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> stewardship service: Synaptic</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> service realisation: AUTHORITY-ECOS-F-17-WS-G-SERVICE-REALISATION-IMPLEMENTATION-05</span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> realised chain: WSG-SYNP1..WSG-SYNP6 relationship stewardship chain: candidate -&gt; assertion -&gt; governance review -&gt; promotion -&gt; relationship graph</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> policy of record: synaptic-governance-policy-v1</span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> vocabulary of record: synaptic-vocabulary-v1</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> ```</span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> </span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> This satisfies the act&#39;s stewardship-chain placement (§&quot;Background&quot;): Synaptic = Relationship Stewardship, distinct from RegistryHub (meaning definition), Pathfinder (discovery), Synthesis (understanding), Governance (admissibility decisions), Lattice (persistence), Iceberg (preservation).</span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> </span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> ## 3. Surface inventory (Fact)</span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> </span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> Four commands are realised; three future surfaces are explicitly refused:</span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> </span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> | Surface | Status | Realisation |</span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> |---|---|---|</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> | `synaptic relate` | REALISED | single-submission and `-batch` (mass import, A1 CE-8) admission pipeline |</span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> | `synaptic contradictions` | REALISED | contradiction listing with `-impact` visibility |</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> | `synaptic relationship-explain` | REALISED | single-relationship explanation with full provenance |</span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> | `synaptic relationship-trace` | REALISED | promotion-chain reconstruction (AC-11) |</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> | `supports`, `corroborates`, `relationship-impact` | REFUSED (exit 2) | WSG-SYNP5 design candidates only; DESIGN-05-DISPOSITION-01 §11 grants no implementation authority |</span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> </span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> Refusal text of record (evidence `42-ref-future-supports.txt`): *&quot;&#39;synaptic supports&#39; is a future surface candidate classified as a design candidate only (WSG-SYNP5; DESIGN-05 disposition §11) — no definition act authorises its implementation, so it is refused here, never implemented speculatively.&quot;*</span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> </span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> ## 4. Pipeline architecture (Fact)</span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> </span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> `internal/synaptic` (`synaptic.go`) realises the five-stage candidacy→review→promotion process of the act&#39;s SYNAPTIC RELATIONSHIP MODEL:</span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> </span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> 1. **Stage 1 — Candidate creation.** `Submission` (subject, subject_class, object, object_class, predicate, evidence, confidence, strength, source, source_actor, trusted, effective_from, effective_to, declared_contradicts) becomes a `REL-CANDIDATE` record.</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> 2. **Stage 2 — Normalisation.** Vocabulary governance via `NormalisePredicate` (`vocabulary.go`): canonical membership exact-match, declared alias resolution (disclosed, never erased), unknown → vocabulary review, retired spelling → AUTO REJECT (SYNP3-T2/T3).</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> 3. **Stage 3 — Deduplication.** `classifyAgainstGraph` (`graph.go`) compares the submission against the existing graph: participant-set equality, same-claim detection, exact-duplicate (within `ExactDuplicateDelta` 0.05), confidence reversal (≥ `ReversalDelta` 0.50), temporal distinction (A1 CE-4), provenance conflict (A1 CE-7), negation/family crossing (A1 CE-2/CE-5), similar match → revision candidate.</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> 4. **Stage 4 — Governance classification.** `classify` (`synaptic.go`) executes the deterministic policy `synaptic-governance-policy-v1`. Precedence: **escalation &gt; review &gt; acceptance**. Closed outcome set: `AUTO ACCEPT / REVIEW REQUIRED / ESCALATION REQUIRED / AUTO REJECT / DUPLICATE RECORDED` (ADR-0140 D-6 closed-enum discipline).</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> 5. **Stage 5 — Promotion.** `promote.go` persists the governed outcome: candidate, assertion, governance decision (FB-GOVERNANCE-RECORDS) and — for AUTO ACCEPT — the accepted relationship (`rel-act-*`) into the declared estate. Nothing outside the classification authorises persistence (fail-closed realisation, code comment at `cmd/lattice/synaptic.go:81`).</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> </span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> ## 5. Policy constants of record (Fact)</span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> </span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> | Constant | Value | Meaning |</span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> |---|---|---|</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> | `AcceptanceFloor` | 0.70 | declared confidence at or above which the auto-accept envelope may close |</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a> | `ReversalDelta` | 0.50 | declared-confidence delta that escalates as an A1 CE-3 reversal |</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> | `ExactDuplicateDelta` | 0.05 | delta below which a resubmission is an exact duplicate (Stage 3) |</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a> | `PolicyOfRecord` | `synaptic-governance-policy-v1` | the pinned acceptance policy |</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> | `VocabularyOfRecord` | `synaptic-vocabulary-v1` | the governed relationship vocabulary |</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a> </span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a> **Inference:** the policy is mechanical execution of the declared governance policy (ADR-0118: admissibility is Synaptic&#39;s determination; acceptance policy is governance&#39;s determination) — Synaptic never invents acceptance criteria; it executes the pinned policy verbatim, which preserves the C-3 Governance Boundary (act §&quot;Architectural Constraints&quot;).</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> </span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a> ## 6. Batch surface (Fact)</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> </span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> `RelateBatch` (act A1 CE-8) processes a declared submission set with fail-open admission: conflicting submissions surface and escalate without suppressing the remainder; the batch aborts only on typed store error. Verified mass-import run (`06-relate-batch-mass-import.txt`, 1203 submissions): `auto-accepted: 1 · review required: 3 · escalation required: 1 · duplicates recorded: 1198 · conflicts surfaced: 1 · records persisted: 13 · exit=0`.</span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> </span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> ## 7. Exit discipline (Fact)</span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> </span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> Exit 0 = all governed outcomes including AUTO REJECT and DUPLICATE RECORDED (a rejection is a governed verdict, not a failure). Exit 1 = typed `LATTICE: FAIL (synaptic …)`. Exit 2 = usage-shaped refusal. Verified across evidence legs 01..45.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> </span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> ## 8. Boundary preservation (Fact)</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> </span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> - **C-1 Separation:** Synaptic persists relationship lifecycle records only; no understanding, engram, governance-decision or preservation logic exists in `internal/synaptic`.</span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> - **C-2 Synthesis Boundary:** Synthesis consumes relationship records from the shared estate (verified: influence legs 30..34; dereference manifest declares `target_class: FA-RELATIONSHIP` projection blocks) — there is no service-to-service call and no ownership transfer.</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> - **C-3 Governance Boundary:** governance decisions are recorded as `FB-GOVERNANCE-RECORDS` decision records with attribution; Synaptic records decisions under the pinned policy, it does not define admissibility doctrine.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> - **C-4 LRV Protection:** untouched — `cmd/lrv`, lens behaviour, MPV, conditioning behaviour unmodified (Fact: no edits this realisation; `go build ./...` and `go vet` clean).</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> </span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> ## 9. Determination</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> The Synaptic runtime design is realised as a five-stage, policy-pinned, fail-closed relationship stewardship pipeline with an explicit surface inventory and preserved stewardship boundaries. Determination: **REALISED**.</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-c2f2fd911129472ea2a0.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/SYN-I05-D1-RUNTIME-DESIGN.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-c2f2fd911129472ea2a0&quot;,
+  &quot;title&quot;: &quot;SYN-I05-D1-RUNTIME-DESIGN.md&quot;,
+  &quot;page_type&quot;: &quot;index&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-c2f2fd911129472ea2a0&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c2f2fd911129472ea2a0&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-c2f2fd911129472ea2a0&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;index&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>

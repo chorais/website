@@ -4,7 +4,7 @@
 <title>main.go · Lattice</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<script type="application/json" id="page-metadata">{"id":"source:src-248827513e7100db00e1","title":"main.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-248827513e7100db00e1"],"source_passages":[{"source_id":"src-248827513e7100db00e1","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-248827513e7100db00e1","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c","graph_revision":"c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script type="application/json" id="page-metadata">{"id":"source:src-248827513e7100db00e1","title":"main.go","page_type":"index","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-248827513e7100db00e1"],"source_passages":[{"source_id":"src-248827513e7100db00e1","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-248827513e7100db00e1","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"index","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
 <script defer src="../assets/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
 <nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
@@ -15,7 +15,7 @@
 <header><p class="eyebrow">index · Active</p><h1>main.go</h1><span class="badge Draft">Draft</span>
 <p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
 <aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
-    <p>SHA-256: <code>8a0feb3aae67bddeefc82c55391319fecaf99db42a55b526f7ed498f6158e7ef</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Command lattice is the INV-1 entry point of the Scoped Runtime Invocation</span>
+    <p>SHA-256: <code>b67ffe2b35be25c6313cb6eab430a204abbf69cd7a3c68030f268334c97f5691</code></p><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> // Command lattice is the INV-1 entry point of the Scoped Runtime Invocation</span>
 <span id="L2"><a href="#L2" aria-label="Line 2">2</a> // Surface (ECOS-F:6, chartered in ECOS-F:6:0 D-4, substrate in ECOS-F:6:1).</span>
 <span id="L3"><a href="#L3" aria-label="Line 3">3</a> //</span>
 <span id="L4"><a href="#L4" aria-label="Line 4">4</a> // ECOS-F:6:2 realises the discovery (B-8) behaviour over the invocation and</span>
@@ -91,310 +91,320 @@
 <span id="L74"><a href="#L74" aria-label="Line 74">74</a> 		return lifecycleCommand(args[0], args[1:], stdout, stderr)</span>
 <span id="L75"><a href="#L75" aria-label="Line 75">75</a> 	case &quot;discover&quot;:</span>
 <span id="L76"><a href="#L76" aria-label="Line 76">76</a> 		return discoverCommand(args[1:], stdout, stderr)</span>
-<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 	case &quot;lookup&quot;:</span>
-<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 		return lookupCommand(args[1:], stdout, stderr)</span>
-<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 	case &quot;trace&quot;, &quot;verify&quot;, &quot;inspect&quot;, &quot;explain&quot;:</span>
-<span id="L80"><a href="#L80" aria-label="Line 80">80</a> 		return operatorAddressCommand(args[0], args[1:], stdout, stderr)</span>
-<span id="L81"><a href="#L81" aria-label="Line 81">81</a> 	case &quot;validate&quot;:</span>
-<span id="L82"><a href="#L82" aria-label="Line 82">82</a> 		return validateCommand(args[1:], stdout, stderr)</span>
-<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 	case &quot;audit&quot;:</span>
-<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 		return auditCommand(args[1:], stdout, stderr)</span>
-<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 	case &quot;diagnostics&quot;:</span>
-<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 		return diagnosticsCommand(args[1:], stdout, stderr)</span>
-<span id="L87"><a href="#L87" aria-label="Line 87">87</a> 	case &quot;doctor&quot;:</span>
-<span id="L88"><a href="#L88" aria-label="Line 88">88</a> 		return doctorCommand(args[1:], stdout, stderr)</span>
-<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 	case &quot;status&quot;:</span>
-<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 		return statusCommand(args[1:], stdout, stderr)</span>
-<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 	case &quot;export&quot;:</span>
-<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 		return exportCommand(args[1:], stdout, stderr)</span>
-<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 	case &quot;import&quot;:</span>
-<span id="L94"><a href="#L94" aria-label="Line 94">94</a> 		return importCommand(args[1:], stdout, stderr)</span>
-<span id="L95"><a href="#L95" aria-label="Line 95">95</a> 	case &quot;fabric&quot;:</span>
-<span id="L96"><a href="#L96" aria-label="Line 96">96</a> 		return fabricCommand(args[1:], stdout, stderr)</span>
-<span id="L97"><a href="#L97" aria-label="Line 97">97</a> 	case &quot;capabilities&quot;:</span>
-<span id="L98"><a href="#L98" aria-label="Line 98">98</a> 		return capabilitiesCommand(args[1:], stdout, stderr)</span>
-<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 	default:</span>
-<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (usage) — unknown command %q\n&quot;, args[0])</span>
-<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 		return usage(stderr)</span>
-<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 	}</span>
-<span id="L103"><a href="#L103" aria-label="Line 103">103</a> }</span>
-<span id="L104"><a href="#L104" aria-label="Line 104">104</a> </span>
-<span id="L105"><a href="#L105" aria-label="Line 105">105</a> // behaviourCommand opens the invocation runtime and dispatches a behavioural</span>
-<span id="L106"><a href="#L106" aria-label="Line 106">106</a> // kind. The discovery kind hosts the B-8 executor (ECOS-F:6:2); the query</span>
-<span id="L107"><a href="#L107" aria-label="Line 107">107</a> // kind hosts the B-9 executor (ECOS-F:6:3); the assess kind hosts the B-11</span>
-<span id="L108"><a href="#L108" aria-label="Line 108">108</a> // assessment executor (ECOS-F:7:1); the propose and determine kinds host</span>
-<span id="L109"><a href="#L109" aria-label="Line 109">109</a> // the B-11 determination executors (ECOS-F:7:2); the foundation kind hosts</span>
-<span id="L110"><a href="#L110" aria-label="Line 110">110</a> // the re-evaluation foundation executor (ECOS-F:7:3). Any other behavioural kind</span>
-<span id="L111"><a href="#L111" aria-label="Line 111">111</a> // degrades explicitly through ErrNotRealised — the fail-closed posture the</span>
-<span id="L112"><a href="#L112" aria-label="Line 112">112</a> // substrate is contracted to preserve for unrealised behaviour.</span>
-<span id="L113"><a href="#L113" aria-label="Line 113">113</a> func behaviourCommand(kind string, args []string, stdout, stderr io.Writer) int {</span>
-<span id="L114"><a href="#L114" aria-label="Line 114">114</a> 	fs := flag.NewFlagSet(kind, flag.ContinueOnError)</span>
-<span id="L115"><a href="#L115" aria-label="Line 115">115</a> 	fs.SetOutput(stderr)</span>
-<span id="L116"><a href="#L116" aria-label="Line 116">116</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
-<span id="L117"><a href="#L117" aria-label="Line 117">117</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
-<span id="L118"><a href="#L118" aria-label="Line 118">118</a> 	payload := fs.String(&quot;payload&quot;, &quot;&quot;, &quot;optional literal request payload&quot;)</span>
-<span id="L119"><a href="#L119" aria-label="Line 119">119</a> 	file := fs.String(&quot;file&quot;, &quot;&quot;, &quot;optional path to a request payload document&quot;)</span>
-<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 	if err := fs.Parse(args); err != nil {</span>
-<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 		return 2</span>
-<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 	}</span>
-<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
-<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 	if err != nil {</span>
-<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open %s): %v\n&quot;, kind, err)</span>
-<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 		return 1</span>
-<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 	}</span>
-<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 	defer rt.Close()</span>
-<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 	switch kind {</span>
-<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 	case &quot;discovery&quot;:</span>
-<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 		ex, err := discovery.NewExecutor()</span>
-<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 		if err != nil {</span>
-<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (discovery executor): %v\n&quot;, err)</span>
-<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 			return 1</span>
-<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 		}</span>
-<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 		rt.Register(ex)</span>
-<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 	case &quot;query&quot;:</span>
-<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 		ex, err := query.NewExecutor()</span>
-<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 		if err != nil {</span>
-<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (query executor): %v\n&quot;, err)</span>
-<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 			return 1</span>
-<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 		}</span>
-<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 		rt.Register(ex)</span>
-<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 	case &quot;assess&quot;:</span>
-<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 		ex, err := assessment.NewExecutor()</span>
-<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 		if err != nil {</span>
-<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (assess executor): %v\n&quot;, err)</span>
-<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 			return 1</span>
-<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 		}</span>
-<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 		rt.Register(ex)</span>
-<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 	case &quot;propose&quot;:</span>
-<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 		ex, err := determination.NewProposeExecutor()</span>
-<span id="L153"><a href="#L153" aria-label="Line 153">153</a> 		if err != nil {</span>
-<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (propose executor): %v\n&quot;, err)</span>
-<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 			return 1</span>
-<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 		}</span>
-<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 		rt.Register(ex)</span>
-<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 	case &quot;determine&quot;:</span>
-<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 		ex, err := determination.NewDetermineExecutor()</span>
-<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 		if err != nil {</span>
-<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (determine executor): %v\n&quot;, err)</span>
-<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 			return 1</span>
-<span id="L163"><a href="#L163" aria-label="Line 163">163</a> 		}</span>
-<span id="L164"><a href="#L164" aria-label="Line 164">164</a> 		rt.Register(ex)</span>
-<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 	case &quot;foundation&quot;:</span>
-<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 		ex, err := evolution.NewFoundationExecutor()</span>
-<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 		if err != nil {</span>
-<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (foundation executor): %v\n&quot;, err)</span>
-<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 			return 1</span>
-<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 		}</span>
-<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 		rt.Register(ex)</span>
-<span id="L172"><a href="#L172" aria-label="Line 172">172</a> 	}</span>
-<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 	req := invocation.Request{Kind: invocation.Kind(kind)}</span>
-<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 	switch {</span>
-<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 	case *file != &quot;&quot; &amp;&amp; *payload != &quot;&quot;:</span>
-<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — -payload and -file are mutually exclusive&quot;)</span>
-<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 		return 2</span>
-<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 	case *file != &quot;&quot;:</span>
-<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 		data, err := os.ReadFile(*file)</span>
-<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 		if err != nil {</span>
-<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (read %s): %v\n&quot;, *file, err)</span>
-<span id="L182"><a href="#L182" aria-label="Line 182">182</a> 			return 1</span>
-<span id="L183"><a href="#L183" aria-label="Line 183">183</a> 		}</span>
-<span id="L184"><a href="#L184" aria-label="Line 184">184</a> 		req.Payload = data</span>
-<span id="L185"><a href="#L185" aria-label="Line 185">185</a> 	case *payload != &quot;&quot;:</span>
-<span id="L186"><a href="#L186" aria-label="Line 186">186</a> 		req.Payload = []byte(*payload)</span>
-<span id="L187"><a href="#L187" aria-label="Line 187">187</a> 	}</span>
-<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 	resp, err := rt.Dispatch(req)</span>
-<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 	if errors.Is(err, invocation.ErrNotRealised) {</span>
-<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 		fmt.Fprintf(stderr, &quot;LATTICE: NOT REALISED — %s is chartered (ECOS-F:6) but not yet implemented; no behaviour is synthesised\n&quot;, kind)</span>
-<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 		return 1</span>
-<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 	}</span>
-<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 	if err != nil {</span>
-<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (dispatch %s): %v\n&quot;, kind, err)</span>
-<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 		return 1</span>
-<span id="L196"><a href="#L196" aria-label="Line 196">196</a> 	}</span>
-<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 	fmt.Fprintf(stdout, &quot;LATTICE: %s\n%s\n&quot;, resp.Kind, resp.Payload)</span>
-<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 	return 0</span>
-<span id="L199"><a href="#L199" aria-label="Line 199">199</a> }</span>
-<span id="L200"><a href="#L200" aria-label="Line 200">200</a> </span>
-<span id="L201"><a href="#L201" aria-label="Line 201">201</a> // enumerateCommand exercises the realised read-only enumeration surface.</span>
-<span id="L202"><a href="#L202" aria-label="Line 202">202</a> func enumerateCommand(args []string, stdout, stderr io.Writer) int {</span>
-<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 	fs := flag.NewFlagSet(&quot;enumerate&quot;, flag.ContinueOnError)</span>
-<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 	fs.SetOutput(stderr)</span>
-<span id="L205"><a href="#L205" aria-label="Line 205">205</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
-<span id="L206"><a href="#L206" aria-label="Line 206">206</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
-<span id="L207"><a href="#L207" aria-label="Line 207">207</a> 	class := fs.String(&quot;class&quot;, &quot;&quot;, &quot;contract class to enumerate (required)&quot;)</span>
-<span id="L208"><a href="#L208" aria-label="Line 208">208</a> 	if err := fs.Parse(args); err != nil {</span>
-<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 		return 2</span>
-<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 	}</span>
-<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	if *class == &quot;&quot; {</span>
-<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — enumerate requires -class&quot;)</span>
-<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 		return 2</span>
-<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 	}</span>
-<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
-<span id="L216"><a href="#L216" aria-label="Line 216">216</a> 	if err != nil {</span>
-<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open enumerate): %v\n&quot;, err)</span>
-<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 		return 1</span>
-<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 	}</span>
-<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 	defer rt.Close()</span>
-<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 	refs, err := rt.Store().Enumerate(*class)</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> 	case &quot;pathfinder&quot;:</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> 		return runPathfinder(args[1:], stdout, stderr)</span>
+<span id="L79"><a href="#L79" aria-label="Line 79">79</a> 	case &quot;synthesis&quot;:</span>
+<span id="L80"><a href="#L80" aria-label="Line 80">80</a> 		return runSynthesis(args[1:], stdout, stderr)</span>
+<span id="L81"><a href="#L81" aria-label="Line 81">81</a> 	case &quot;synaptic&quot;:</span>
+<span id="L82"><a href="#L82" aria-label="Line 82">82</a> 		return runSynaptic(args[1:], stdout, stderr)</span>
+<span id="L83"><a href="#L83" aria-label="Line 83">83</a> 	case &quot;lookup&quot;:</span>
+<span id="L84"><a href="#L84" aria-label="Line 84">84</a> 		return lookupCommand(args[1:], stdout, stderr)</span>
+<span id="L85"><a href="#L85" aria-label="Line 85">85</a> 	case &quot;trace&quot;, &quot;verify&quot;, &quot;inspect&quot;, &quot;explain&quot;:</span>
+<span id="L86"><a href="#L86" aria-label="Line 86">86</a> 		return operatorAddressCommand(args[0], args[1:], stdout, stderr)</span>
+<span id="L87"><a href="#L87" aria-label="Line 87">87</a> 	case &quot;validate&quot;:</span>
+<span id="L88"><a href="#L88" aria-label="Line 88">88</a> 		return validateCommand(args[1:], stdout, stderr)</span>
+<span id="L89"><a href="#L89" aria-label="Line 89">89</a> 	case &quot;audit&quot;:</span>
+<span id="L90"><a href="#L90" aria-label="Line 90">90</a> 		return auditCommand(args[1:], stdout, stderr)</span>
+<span id="L91"><a href="#L91" aria-label="Line 91">91</a> 	case &quot;diagnostics&quot;:</span>
+<span id="L92"><a href="#L92" aria-label="Line 92">92</a> 		return diagnosticsCommand(args[1:], stdout, stderr)</span>
+<span id="L93"><a href="#L93" aria-label="Line 93">93</a> 	case &quot;doctor&quot;:</span>
+<span id="L94"><a href="#L94" aria-label="Line 94">94</a> 		return doctorCommand(args[1:], stdout, stderr)</span>
+<span id="L95"><a href="#L95" aria-label="Line 95">95</a> 	case &quot;status&quot;:</span>
+<span id="L96"><a href="#L96" aria-label="Line 96">96</a> 		return statusCommand(args[1:], stdout, stderr)</span>
+<span id="L97"><a href="#L97" aria-label="Line 97">97</a> 	case &quot;export&quot;:</span>
+<span id="L98"><a href="#L98" aria-label="Line 98">98</a> 		return exportCommand(args[1:], stdout, stderr)</span>
+<span id="L99"><a href="#L99" aria-label="Line 99">99</a> 	case &quot;import&quot;:</span>
+<span id="L100"><a href="#L100" aria-label="Line 100">100</a> 		return importCommand(args[1:], stdout, stderr)</span>
+<span id="L101"><a href="#L101" aria-label="Line 101">101</a> 	case &quot;fabric&quot;:</span>
+<span id="L102"><a href="#L102" aria-label="Line 102">102</a> 		return fabricCommand(args[1:], stdout, stderr)</span>
+<span id="L103"><a href="#L103" aria-label="Line 103">103</a> 	case &quot;capabilities&quot;:</span>
+<span id="L104"><a href="#L104" aria-label="Line 104">104</a> 		return capabilitiesCommand(args[1:], stdout, stderr)</span>
+<span id="L105"><a href="#L105" aria-label="Line 105">105</a> 	default:</span>
+<span id="L106"><a href="#L106" aria-label="Line 106">106</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (usage) — unknown command %q\n&quot;, args[0])</span>
+<span id="L107"><a href="#L107" aria-label="Line 107">107</a> 		return usage(stderr)</span>
+<span id="L108"><a href="#L108" aria-label="Line 108">108</a> 	}</span>
+<span id="L109"><a href="#L109" aria-label="Line 109">109</a> }</span>
+<span id="L110"><a href="#L110" aria-label="Line 110">110</a> </span>
+<span id="L111"><a href="#L111" aria-label="Line 111">111</a> // behaviourCommand opens the invocation runtime and dispatches a behavioural</span>
+<span id="L112"><a href="#L112" aria-label="Line 112">112</a> // kind. The discovery kind hosts the B-8 executor (ECOS-F:6:2); the query</span>
+<span id="L113"><a href="#L113" aria-label="Line 113">113</a> // kind hosts the B-9 executor (ECOS-F:6:3); the assess kind hosts the B-11</span>
+<span id="L114"><a href="#L114" aria-label="Line 114">114</a> // assessment executor (ECOS-F:7:1); the propose and determine kinds host</span>
+<span id="L115"><a href="#L115" aria-label="Line 115">115</a> // the B-11 determination executors (ECOS-F:7:2); the foundation kind hosts</span>
+<span id="L116"><a href="#L116" aria-label="Line 116">116</a> // the re-evaluation foundation executor (ECOS-F:7:3). Any other behavioural kind</span>
+<span id="L117"><a href="#L117" aria-label="Line 117">117</a> // degrades explicitly through ErrNotRealised — the fail-closed posture the</span>
+<span id="L118"><a href="#L118" aria-label="Line 118">118</a> // substrate is contracted to preserve for unrealised behaviour.</span>
+<span id="L119"><a href="#L119" aria-label="Line 119">119</a> func behaviourCommand(kind string, args []string, stdout, stderr io.Writer) int {</span>
+<span id="L120"><a href="#L120" aria-label="Line 120">120</a> 	fs := flag.NewFlagSet(kind, flag.ContinueOnError)</span>
+<span id="L121"><a href="#L121" aria-label="Line 121">121</a> 	fs.SetOutput(stderr)</span>
+<span id="L122"><a href="#L122" aria-label="Line 122">122</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
+<span id="L123"><a href="#L123" aria-label="Line 123">123</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
+<span id="L124"><a href="#L124" aria-label="Line 124">124</a> 	payload := fs.String(&quot;payload&quot;, &quot;&quot;, &quot;optional literal request payload&quot;)</span>
+<span id="L125"><a href="#L125" aria-label="Line 125">125</a> 	file := fs.String(&quot;file&quot;, &quot;&quot;, &quot;optional path to a request payload document&quot;)</span>
+<span id="L126"><a href="#L126" aria-label="Line 126">126</a> 	if err := fs.Parse(args); err != nil {</span>
+<span id="L127"><a href="#L127" aria-label="Line 127">127</a> 		return 2</span>
+<span id="L128"><a href="#L128" aria-label="Line 128">128</a> 	}</span>
+<span id="L129"><a href="#L129" aria-label="Line 129">129</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
+<span id="L130"><a href="#L130" aria-label="Line 130">130</a> 	if err != nil {</span>
+<span id="L131"><a href="#L131" aria-label="Line 131">131</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open %s): %v\n&quot;, kind, err)</span>
+<span id="L132"><a href="#L132" aria-label="Line 132">132</a> 		return 1</span>
+<span id="L133"><a href="#L133" aria-label="Line 133">133</a> 	}</span>
+<span id="L134"><a href="#L134" aria-label="Line 134">134</a> 	defer rt.Close()</span>
+<span id="L135"><a href="#L135" aria-label="Line 135">135</a> 	switch kind {</span>
+<span id="L136"><a href="#L136" aria-label="Line 136">136</a> 	case &quot;discovery&quot;:</span>
+<span id="L137"><a href="#L137" aria-label="Line 137">137</a> 		ex, err := discovery.NewExecutor()</span>
+<span id="L138"><a href="#L138" aria-label="Line 138">138</a> 		if err != nil {</span>
+<span id="L139"><a href="#L139" aria-label="Line 139">139</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (discovery executor): %v\n&quot;, err)</span>
+<span id="L140"><a href="#L140" aria-label="Line 140">140</a> 			return 1</span>
+<span id="L141"><a href="#L141" aria-label="Line 141">141</a> 		}</span>
+<span id="L142"><a href="#L142" aria-label="Line 142">142</a> 		rt.Register(ex)</span>
+<span id="L143"><a href="#L143" aria-label="Line 143">143</a> 	case &quot;query&quot;:</span>
+<span id="L144"><a href="#L144" aria-label="Line 144">144</a> 		ex, err := query.NewExecutor()</span>
+<span id="L145"><a href="#L145" aria-label="Line 145">145</a> 		if err != nil {</span>
+<span id="L146"><a href="#L146" aria-label="Line 146">146</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (query executor): %v\n&quot;, err)</span>
+<span id="L147"><a href="#L147" aria-label="Line 147">147</a> 			return 1</span>
+<span id="L148"><a href="#L148" aria-label="Line 148">148</a> 		}</span>
+<span id="L149"><a href="#L149" aria-label="Line 149">149</a> 		rt.Register(ex)</span>
+<span id="L150"><a href="#L150" aria-label="Line 150">150</a> 	case &quot;assess&quot;:</span>
+<span id="L151"><a href="#L151" aria-label="Line 151">151</a> 		ex, err := assessment.NewExecutor()</span>
+<span id="L152"><a href="#L152" aria-label="Line 152">152</a> 		if err != nil {</span>
+<span id="L153"><a href="#L153" aria-label="Line 153">153</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (assess executor): %v\n&quot;, err)</span>
+<span id="L154"><a href="#L154" aria-label="Line 154">154</a> 			return 1</span>
+<span id="L155"><a href="#L155" aria-label="Line 155">155</a> 		}</span>
+<span id="L156"><a href="#L156" aria-label="Line 156">156</a> 		rt.Register(ex)</span>
+<span id="L157"><a href="#L157" aria-label="Line 157">157</a> 	case &quot;propose&quot;:</span>
+<span id="L158"><a href="#L158" aria-label="Line 158">158</a> 		ex, err := determination.NewProposeExecutor()</span>
+<span id="L159"><a href="#L159" aria-label="Line 159">159</a> 		if err != nil {</span>
+<span id="L160"><a href="#L160" aria-label="Line 160">160</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (propose executor): %v\n&quot;, err)</span>
+<span id="L161"><a href="#L161" aria-label="Line 161">161</a> 			return 1</span>
+<span id="L162"><a href="#L162" aria-label="Line 162">162</a> 		}</span>
+<span id="L163"><a href="#L163" aria-label="Line 163">163</a> 		rt.Register(ex)</span>
+<span id="L164"><a href="#L164" aria-label="Line 164">164</a> 	case &quot;determine&quot;:</span>
+<span id="L165"><a href="#L165" aria-label="Line 165">165</a> 		ex, err := determination.NewDetermineExecutor()</span>
+<span id="L166"><a href="#L166" aria-label="Line 166">166</a> 		if err != nil {</span>
+<span id="L167"><a href="#L167" aria-label="Line 167">167</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (determine executor): %v\n&quot;, err)</span>
+<span id="L168"><a href="#L168" aria-label="Line 168">168</a> 			return 1</span>
+<span id="L169"><a href="#L169" aria-label="Line 169">169</a> 		}</span>
+<span id="L170"><a href="#L170" aria-label="Line 170">170</a> 		rt.Register(ex)</span>
+<span id="L171"><a href="#L171" aria-label="Line 171">171</a> 	case &quot;foundation&quot;:</span>
+<span id="L172"><a href="#L172" aria-label="Line 172">172</a> 		ex, err := evolution.NewFoundationExecutor()</span>
+<span id="L173"><a href="#L173" aria-label="Line 173">173</a> 		if err != nil {</span>
+<span id="L174"><a href="#L174" aria-label="Line 174">174</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (foundation executor): %v\n&quot;, err)</span>
+<span id="L175"><a href="#L175" aria-label="Line 175">175</a> 			return 1</span>
+<span id="L176"><a href="#L176" aria-label="Line 176">176</a> 		}</span>
+<span id="L177"><a href="#L177" aria-label="Line 177">177</a> 		rt.Register(ex)</span>
+<span id="L178"><a href="#L178" aria-label="Line 178">178</a> 	}</span>
+<span id="L179"><a href="#L179" aria-label="Line 179">179</a> 	req := invocation.Request{Kind: invocation.Kind(kind)}</span>
+<span id="L180"><a href="#L180" aria-label="Line 180">180</a> 	switch {</span>
+<span id="L181"><a href="#L181" aria-label="Line 181">181</a> 	case *file != &quot;&quot; &amp;&amp; *payload != &quot;&quot;:</span>
+<span id="L182"><a href="#L182" aria-label="Line 182">182</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — -payload and -file are mutually exclusive&quot;)</span>
+<span id="L183"><a href="#L183" aria-label="Line 183">183</a> 		return 2</span>
+<span id="L184"><a href="#L184" aria-label="Line 184">184</a> 	case *file != &quot;&quot;:</span>
+<span id="L185"><a href="#L185" aria-label="Line 185">185</a> 		data, err := os.ReadFile(*file)</span>
+<span id="L186"><a href="#L186" aria-label="Line 186">186</a> 		if err != nil {</span>
+<span id="L187"><a href="#L187" aria-label="Line 187">187</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (read %s): %v\n&quot;, *file, err)</span>
+<span id="L188"><a href="#L188" aria-label="Line 188">188</a> 			return 1</span>
+<span id="L189"><a href="#L189" aria-label="Line 189">189</a> 		}</span>
+<span id="L190"><a href="#L190" aria-label="Line 190">190</a> 		req.Payload = data</span>
+<span id="L191"><a href="#L191" aria-label="Line 191">191</a> 	case *payload != &quot;&quot;:</span>
+<span id="L192"><a href="#L192" aria-label="Line 192">192</a> 		req.Payload = []byte(*payload)</span>
+<span id="L193"><a href="#L193" aria-label="Line 193">193</a> 	}</span>
+<span id="L194"><a href="#L194" aria-label="Line 194">194</a> 	resp, err := rt.Dispatch(req)</span>
+<span id="L195"><a href="#L195" aria-label="Line 195">195</a> 	if errors.Is(err, invocation.ErrNotRealised) {</span>
+<span id="L196"><a href="#L196" aria-label="Line 196">196</a> 		fmt.Fprintf(stderr, &quot;LATTICE: NOT REALISED — %s is chartered (ECOS-F:6) but not yet implemented; no behaviour is synthesised\n&quot;, kind)</span>
+<span id="L197"><a href="#L197" aria-label="Line 197">197</a> 		return 1</span>
+<span id="L198"><a href="#L198" aria-label="Line 198">198</a> 	}</span>
+<span id="L199"><a href="#L199" aria-label="Line 199">199</a> 	if err != nil {</span>
+<span id="L200"><a href="#L200" aria-label="Line 200">200</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (dispatch %s): %v\n&quot;, kind, err)</span>
+<span id="L201"><a href="#L201" aria-label="Line 201">201</a> 		return 1</span>
+<span id="L202"><a href="#L202" aria-label="Line 202">202</a> 	}</span>
+<span id="L203"><a href="#L203" aria-label="Line 203">203</a> 	fmt.Fprintf(stdout, &quot;LATTICE: %s\n%s\n&quot;, resp.Kind, resp.Payload)</span>
+<span id="L204"><a href="#L204" aria-label="Line 204">204</a> 	return 0</span>
+<span id="L205"><a href="#L205" aria-label="Line 205">205</a> }</span>
+<span id="L206"><a href="#L206" aria-label="Line 206">206</a> </span>
+<span id="L207"><a href="#L207" aria-label="Line 207">207</a> // enumerateCommand exercises the realised read-only enumeration surface.</span>
+<span id="L208"><a href="#L208" aria-label="Line 208">208</a> func enumerateCommand(args []string, stdout, stderr io.Writer) int {</span>
+<span id="L209"><a href="#L209" aria-label="Line 209">209</a> 	fs := flag.NewFlagSet(&quot;enumerate&quot;, flag.ContinueOnError)</span>
+<span id="L210"><a href="#L210" aria-label="Line 210">210</a> 	fs.SetOutput(stderr)</span>
+<span id="L211"><a href="#L211" aria-label="Line 211">211</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
+<span id="L212"><a href="#L212" aria-label="Line 212">212</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
+<span id="L213"><a href="#L213" aria-label="Line 213">213</a> 	class := fs.String(&quot;class&quot;, &quot;&quot;, &quot;contract class to enumerate (required)&quot;)</span>
+<span id="L214"><a href="#L214" aria-label="Line 214">214</a> 	if err := fs.Parse(args); err != nil {</span>
+<span id="L215"><a href="#L215" aria-label="Line 215">215</a> 		return 2</span>
+<span id="L216"><a href="#L216" aria-label="Line 216">216</a> 	}</span>
+<span id="L217"><a href="#L217" aria-label="Line 217">217</a> 	if *class == &quot;&quot; {</span>
+<span id="L218"><a href="#L218" aria-label="Line 218">218</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — enumerate requires -class&quot;)</span>
+<span id="L219"><a href="#L219" aria-label="Line 219">219</a> 		return 2</span>
+<span id="L220"><a href="#L220" aria-label="Line 220">220</a> 	}</span>
+<span id="L221"><a href="#L221" aria-label="Line 221">221</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
 <span id="L222"><a href="#L222" aria-label="Line 222">222</a> 	if err != nil {</span>
-<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (enumerate %s): %v\n&quot;, *class, err)</span>
+<span id="L223"><a href="#L223" aria-label="Line 223">223</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open enumerate): %v\n&quot;, err)</span>
 <span id="L224"><a href="#L224" aria-label="Line 224">224</a> 		return 1</span>
 <span id="L225"><a href="#L225" aria-label="Line 225">225</a> 	}</span>
-<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 	for _, r := range refs {</span>
-<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 		fmt.Fprintln(stdout, r.String())</span>
-<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 	}</span>
-<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 	fmt.Fprintf(stdout, &quot;ENUMERATION: %d records\n&quot;, len(refs))</span>
-<span id="L230"><a href="#L230" aria-label="Line 230">230</a> 	return 0</span>
-<span id="L231"><a href="#L231" aria-label="Line 231">231</a> }</span>
-<span id="L232"><a href="#L232" aria-label="Line 232">232</a> </span>
-<span id="L233"><a href="#L233" aria-label="Line 233">233</a> // persistCommand exercises the realised record-persistence surface (Store.</span>
-<span id="L234"><a href="#L234" aria-label="Line 234">234</a> // Persist, IA-01): the document — from -file or -payload — is validated</span>
-<span id="L235"><a href="#L235" aria-label="Line 235">235</a> // against the generated contract layer and, only if conformant, atomically</span>
-<span id="L236"><a href="#L236" aria-label="Line 236">236</a> // persisted. Validation failure, envelope/identity extraction failure and</span>
-<span id="L237"><a href="#L237" aria-label="Line 237">237</a> // duplicate identity are ET-1 fail closed (exit 1); nothing is synthesised</span>
-<span id="L238"><a href="#L238" aria-label="Line 238">238</a> // (ALPHA-DEMO:2 Priority 4: the proven persistence path becomes CLI-reachable).</span>
-<span id="L239"><a href="#L239" aria-label="Line 239">239</a> func persistCommand(args []string, stdout, stderr io.Writer) int {</span>
-<span id="L240"><a href="#L240" aria-label="Line 240">240</a> 	fs := flag.NewFlagSet(&quot;persist&quot;, flag.ContinueOnError)</span>
-<span id="L241"><a href="#L241" aria-label="Line 241">241</a> 	fs.SetOutput(stderr)</span>
-<span id="L242"><a href="#L242" aria-label="Line 242">242</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
-<span id="L243"><a href="#L243" aria-label="Line 243">243</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
-<span id="L244"><a href="#L244" aria-label="Line 244">244</a> 	payload := fs.String(&quot;payload&quot;, &quot;&quot;, &quot;literal lattice document (YAML)&quot;)</span>
-<span id="L245"><a href="#L245" aria-label="Line 245">245</a> 	file := fs.String(&quot;file&quot;, &quot;&quot;, &quot;path to a lattice document (YAML)&quot;)</span>
-<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 	if err := fs.Parse(args); err != nil {</span>
-<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 		return 2</span>
-<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 	}</span>
-<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 	var document []byte</span>
-<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 	switch {</span>
-<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 	case *file != &quot;&quot; &amp;&amp; *payload != &quot;&quot;:</span>
-<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — -payload and -file are mutually exclusive&quot;)</span>
+<span id="L226"><a href="#L226" aria-label="Line 226">226</a> 	defer rt.Close()</span>
+<span id="L227"><a href="#L227" aria-label="Line 227">227</a> 	refs, err := rt.Store().Enumerate(*class)</span>
+<span id="L228"><a href="#L228" aria-label="Line 228">228</a> 	if err != nil {</span>
+<span id="L229"><a href="#L229" aria-label="Line 229">229</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (enumerate %s): %v\n&quot;, *class, err)</span>
+<span id="L230"><a href="#L230" aria-label="Line 230">230</a> 		return 1</span>
+<span id="L231"><a href="#L231" aria-label="Line 231">231</a> 	}</span>
+<span id="L232"><a href="#L232" aria-label="Line 232">232</a> 	for _, r := range refs {</span>
+<span id="L233"><a href="#L233" aria-label="Line 233">233</a> 		fmt.Fprintln(stdout, r.String())</span>
+<span id="L234"><a href="#L234" aria-label="Line 234">234</a> 	}</span>
+<span id="L235"><a href="#L235" aria-label="Line 235">235</a> 	fmt.Fprintf(stdout, &quot;ENUMERATION: %d records\n&quot;, len(refs))</span>
+<span id="L236"><a href="#L236" aria-label="Line 236">236</a> 	return 0</span>
+<span id="L237"><a href="#L237" aria-label="Line 237">237</a> }</span>
+<span id="L238"><a href="#L238" aria-label="Line 238">238</a> </span>
+<span id="L239"><a href="#L239" aria-label="Line 239">239</a> // persistCommand exercises the realised record-persistence surface (Store.</span>
+<span id="L240"><a href="#L240" aria-label="Line 240">240</a> // Persist, IA-01): the document — from -file or -payload — is validated</span>
+<span id="L241"><a href="#L241" aria-label="Line 241">241</a> // against the generated contract layer and, only if conformant, atomically</span>
+<span id="L242"><a href="#L242" aria-label="Line 242">242</a> // persisted. Validation failure, envelope/identity extraction failure and</span>
+<span id="L243"><a href="#L243" aria-label="Line 243">243</a> // duplicate identity are ET-1 fail closed (exit 1); nothing is synthesised</span>
+<span id="L244"><a href="#L244" aria-label="Line 244">244</a> // (ALPHA-DEMO:2 Priority 4: the proven persistence path becomes CLI-reachable).</span>
+<span id="L245"><a href="#L245" aria-label="Line 245">245</a> func persistCommand(args []string, stdout, stderr io.Writer) int {</span>
+<span id="L246"><a href="#L246" aria-label="Line 246">246</a> 	fs := flag.NewFlagSet(&quot;persist&quot;, flag.ContinueOnError)</span>
+<span id="L247"><a href="#L247" aria-label="Line 247">247</a> 	fs.SetOutput(stderr)</span>
+<span id="L248"><a href="#L248" aria-label="Line 248">248</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
+<span id="L249"><a href="#L249" aria-label="Line 249">249</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
+<span id="L250"><a href="#L250" aria-label="Line 250">250</a> 	payload := fs.String(&quot;payload&quot;, &quot;&quot;, &quot;literal lattice document (YAML)&quot;)</span>
+<span id="L251"><a href="#L251" aria-label="Line 251">251</a> 	file := fs.String(&quot;file&quot;, &quot;&quot;, &quot;path to a lattice document (YAML)&quot;)</span>
+<span id="L252"><a href="#L252" aria-label="Line 252">252</a> 	if err := fs.Parse(args); err != nil {</span>
 <span id="L253"><a href="#L253" aria-label="Line 253">253</a> 		return 2</span>
-<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 	case *file != &quot;&quot;:</span>
-<span id="L255"><a href="#L255" aria-label="Line 255">255</a> 		data, err := os.ReadFile(*file)</span>
-<span id="L256"><a href="#L256" aria-label="Line 256">256</a> 		if err != nil {</span>
-<span id="L257"><a href="#L257" aria-label="Line 257">257</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (read %s): %v\n&quot;, *file, err)</span>
-<span id="L258"><a href="#L258" aria-label="Line 258">258</a> 			return 1</span>
-<span id="L259"><a href="#L259" aria-label="Line 259">259</a> 		}</span>
-<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 		document = data</span>
-<span id="L261"><a href="#L261" aria-label="Line 261">261</a> 	case *payload != &quot;&quot;:</span>
-<span id="L262"><a href="#L262" aria-label="Line 262">262</a> 		document = []byte(*payload)</span>
-<span id="L263"><a href="#L263" aria-label="Line 263">263</a> 	default:</span>
-<span id="L264"><a href="#L264" aria-label="Line 264">264</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — persist requires -payload or -file&quot;)</span>
-<span id="L265"><a href="#L265" aria-label="Line 265">265</a> 		return 2</span>
-<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 	}</span>
-<span id="L267"><a href="#L267" aria-label="Line 267">267</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
-<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 	if err != nil {</span>
-<span id="L269"><a href="#L269" aria-label="Line 269">269</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open persist): %v\n&quot;, err)</span>
-<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 		return 1</span>
-<span id="L271"><a href="#L271" aria-label="Line 271">271</a> 	}</span>
-<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 	defer rt.Close()</span>
-<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 	ref, err := rt.Store().Persist(document)</span>
+<span id="L254"><a href="#L254" aria-label="Line 254">254</a> 	}</span>
+<span id="L255"><a href="#L255" aria-label="Line 255">255</a> 	var document []byte</span>
+<span id="L256"><a href="#L256" aria-label="Line 256">256</a> 	switch {</span>
+<span id="L257"><a href="#L257" aria-label="Line 257">257</a> 	case *file != &quot;&quot; &amp;&amp; *payload != &quot;&quot;:</span>
+<span id="L258"><a href="#L258" aria-label="Line 258">258</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — -payload and -file are mutually exclusive&quot;)</span>
+<span id="L259"><a href="#L259" aria-label="Line 259">259</a> 		return 2</span>
+<span id="L260"><a href="#L260" aria-label="Line 260">260</a> 	case *file != &quot;&quot;:</span>
+<span id="L261"><a href="#L261" aria-label="Line 261">261</a> 		data, err := os.ReadFile(*file)</span>
+<span id="L262"><a href="#L262" aria-label="Line 262">262</a> 		if err != nil {</span>
+<span id="L263"><a href="#L263" aria-label="Line 263">263</a> 			fmt.Fprintf(stderr, &quot;LATTICE: FAIL (read %s): %v\n&quot;, *file, err)</span>
+<span id="L264"><a href="#L264" aria-label="Line 264">264</a> 			return 1</span>
+<span id="L265"><a href="#L265" aria-label="Line 265">265</a> 		}</span>
+<span id="L266"><a href="#L266" aria-label="Line 266">266</a> 		document = data</span>
+<span id="L267"><a href="#L267" aria-label="Line 267">267</a> 	case *payload != &quot;&quot;:</span>
+<span id="L268"><a href="#L268" aria-label="Line 268">268</a> 		document = []byte(*payload)</span>
+<span id="L269"><a href="#L269" aria-label="Line 269">269</a> 	default:</span>
+<span id="L270"><a href="#L270" aria-label="Line 270">270</a> 		fmt.Fprintln(stderr, &quot;LATTICE: FAIL (usage) — persist requires -payload or -file&quot;)</span>
+<span id="L271"><a href="#L271" aria-label="Line 271">271</a> 		return 2</span>
+<span id="L272"><a href="#L272" aria-label="Line 272">272</a> 	}</span>
+<span id="L273"><a href="#L273" aria-label="Line 273">273</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
 <span id="L274"><a href="#L274" aria-label="Line 274">274</a> 	if err != nil {</span>
-<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (persist): %v\n&quot;, err)</span>
+<span id="L275"><a href="#L275" aria-label="Line 275">275</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open persist): %v\n&quot;, err)</span>
 <span id="L276"><a href="#L276" aria-label="Line 276">276</a> 		return 1</span>
 <span id="L277"><a href="#L277" aria-label="Line 277">277</a> 	}</span>
-<span id="L278"><a href="#L278" aria-label="Line 278">278</a> 	fmt.Fprintf(stdout, &quot;PERSISTED: %s\n&quot;, ref.String())</span>
-<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 	return 0</span>
-<span id="L280"><a href="#L280" aria-label="Line 280">280</a> }</span>
-<span id="L281"><a href="#L281" aria-label="Line 281">281</a> </span>
-<span id="L282"><a href="#L282" aria-label="Line 282">282</a> // fabricCommand renders the persisted knowledge fabric as a deterministic</span>
-<span id="L283"><a href="#L283" aria-label="Line 283">283</a> // DOT graph over real store surfaces (ALPHA-DEMO:2 AD2-WP4): enumeration,</span>
-<span id="L284"><a href="#L284" aria-label="Line 284">284</a> // revalidating retrieval and the canonical RecordReference encoding, with a</span>
-<span id="L285"><a href="#L285" aria-label="Line 285">285</a> // fail-closed governance overlay (denied retrievals, unresolved references,</span>
-<span id="L286"><a href="#L286" aria-label="Line 286">286</a> // admission-gate legend). Optional -class filters the rendered classes.</span>
-<span id="L287"><a href="#L287" aria-label="Line 287">287</a> func fabricCommand(args []string, stdout, stderr io.Writer) int {</span>
-<span id="L288"><a href="#L288" aria-label="Line 288">288</a> 	fs := flag.NewFlagSet(&quot;fabric&quot;, flag.ContinueOnError)</span>
-<span id="L289"><a href="#L289" aria-label="Line 289">289</a> 	fs.SetOutput(stderr)</span>
-<span id="L290"><a href="#L290" aria-label="Line 290">290</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
-<span id="L291"><a href="#L291" aria-label="Line 291">291</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
-<span id="L292"><a href="#L292" aria-label="Line 292">292</a> 	classes := &amp;repeatedFlag{}</span>
-<span id="L293"><a href="#L293" aria-label="Line 293">293</a> 	fs.Var(classes, &quot;class&quot;, &quot;contract class to render (repeatable; default: all known classes)&quot;)</span>
-<span id="L294"><a href="#L294" aria-label="Line 294">294</a> 	if err := fs.Parse(args); err != nil {</span>
-<span id="L295"><a href="#L295" aria-label="Line 295">295</a> 		return 2</span>
-<span id="L296"><a href="#L296" aria-label="Line 296">296</a> 	}</span>
-<span id="L297"><a href="#L297" aria-label="Line 297">297</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
-<span id="L298"><a href="#L298" aria-label="Line 298">298</a> 	if err != nil {</span>
-<span id="L299"><a href="#L299" aria-label="Line 299">299</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open fabric): %v\n&quot;, err)</span>
-<span id="L300"><a href="#L300" aria-label="Line 300">300</a> 		return 1</span>
-<span id="L301"><a href="#L301" aria-label="Line 301">301</a> 	}</span>
-<span id="L302"><a href="#L302" aria-label="Line 302">302</a> 	defer rt.Close()</span>
-<span id="L303"><a href="#L303" aria-label="Line 303">303</a> 	g, err := fabric.Build(rt.Store(), classes.values)</span>
+<span id="L278"><a href="#L278" aria-label="Line 278">278</a> 	defer rt.Close()</span>
+<span id="L279"><a href="#L279" aria-label="Line 279">279</a> 	ref, err := rt.Store().Persist(document)</span>
+<span id="L280"><a href="#L280" aria-label="Line 280">280</a> 	if err != nil {</span>
+<span id="L281"><a href="#L281" aria-label="Line 281">281</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (persist): %v\n&quot;, err)</span>
+<span id="L282"><a href="#L282" aria-label="Line 282">282</a> 		return 1</span>
+<span id="L283"><a href="#L283" aria-label="Line 283">283</a> 	}</span>
+<span id="L284"><a href="#L284" aria-label="Line 284">284</a> 	fmt.Fprintf(stdout, &quot;PERSISTED: %s\n&quot;, ref.String())</span>
+<span id="L285"><a href="#L285" aria-label="Line 285">285</a> 	return 0</span>
+<span id="L286"><a href="#L286" aria-label="Line 286">286</a> }</span>
+<span id="L287"><a href="#L287" aria-label="Line 287">287</a> </span>
+<span id="L288"><a href="#L288" aria-label="Line 288">288</a> // fabricCommand renders the persisted knowledge fabric as a deterministic</span>
+<span id="L289"><a href="#L289" aria-label="Line 289">289</a> // DOT graph over real store surfaces (ALPHA-DEMO:2 AD2-WP4): enumeration,</span>
+<span id="L290"><a href="#L290" aria-label="Line 290">290</a> // revalidating retrieval and the canonical RecordReference encoding, with a</span>
+<span id="L291"><a href="#L291" aria-label="Line 291">291</a> // fail-closed governance overlay (denied retrievals, unresolved references,</span>
+<span id="L292"><a href="#L292" aria-label="Line 292">292</a> // admission-gate legend). Optional -class filters the rendered classes.</span>
+<span id="L293"><a href="#L293" aria-label="Line 293">293</a> func fabricCommand(args []string, stdout, stderr io.Writer) int {</span>
+<span id="L294"><a href="#L294" aria-label="Line 294">294</a> 	fs := flag.NewFlagSet(&quot;fabric&quot;, flag.ContinueOnError)</span>
+<span id="L295"><a href="#L295" aria-label="Line 295">295</a> 	fs.SetOutput(stderr)</span>
+<span id="L296"><a href="#L296" aria-label="Line 296">296</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
+<span id="L297"><a href="#L297" aria-label="Line 297">297</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
+<span id="L298"><a href="#L298" aria-label="Line 298">298</a> 	classes := &amp;repeatedFlag{}</span>
+<span id="L299"><a href="#L299" aria-label="Line 299">299</a> 	fs.Var(classes, &quot;class&quot;, &quot;contract class to render (repeatable; default: all known classes)&quot;)</span>
+<span id="L300"><a href="#L300" aria-label="Line 300">300</a> 	if err := fs.Parse(args); err != nil {</span>
+<span id="L301"><a href="#L301" aria-label="Line 301">301</a> 		return 2</span>
+<span id="L302"><a href="#L302" aria-label="Line 302">302</a> 	}</span>
+<span id="L303"><a href="#L303" aria-label="Line 303">303</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
 <span id="L304"><a href="#L304" aria-label="Line 304">304</a> 	if err != nil {</span>
-<span id="L305"><a href="#L305" aria-label="Line 305">305</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (fabric): %v\n&quot;, err)</span>
+<span id="L305"><a href="#L305" aria-label="Line 305">305</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open fabric): %v\n&quot;, err)</span>
 <span id="L306"><a href="#L306" aria-label="Line 306">306</a> 		return 1</span>
 <span id="L307"><a href="#L307" aria-label="Line 307">307</a> 	}</span>
-<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 	fmt.Fprint(stdout, g.DOT())</span>
-<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 	return 0</span>
-<span id="L310"><a href="#L310" aria-label="Line 310">310</a> }</span>
-<span id="L311"><a href="#L311" aria-label="Line 311">311</a> </span>
-<span id="L312"><a href="#L312" aria-label="Line 312">312</a> // repeatedFlag collects repeated occurrences of one flag.</span>
-<span id="L313"><a href="#L313" aria-label="Line 313">313</a> type repeatedFlag struct{ values []string }</span>
-<span id="L314"><a href="#L314" aria-label="Line 314">314</a> </span>
-<span id="L315"><a href="#L315" aria-label="Line 315">315</a> func (r *repeatedFlag) String() string { return strings.Join(r.values, &quot;,&quot;) }</span>
-<span id="L316"><a href="#L316" aria-label="Line 316">316</a> func (r *repeatedFlag) Set(v string) error {</span>
-<span id="L317"><a href="#L317" aria-label="Line 317">317</a> 	r.values = append(r.values, v)</span>
-<span id="L318"><a href="#L318" aria-label="Line 318">318</a> 	return nil</span>
-<span id="L319"><a href="#L319" aria-label="Line 319">319</a> }</span>
+<span id="L308"><a href="#L308" aria-label="Line 308">308</a> 	defer rt.Close()</span>
+<span id="L309"><a href="#L309" aria-label="Line 309">309</a> 	g, err := fabric.Build(rt.Store(), classes.values)</span>
+<span id="L310"><a href="#L310" aria-label="Line 310">310</a> 	if err != nil {</span>
+<span id="L311"><a href="#L311" aria-label="Line 311">311</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (fabric): %v\n&quot;, err)</span>
+<span id="L312"><a href="#L312" aria-label="Line 312">312</a> 		return 1</span>
+<span id="L313"><a href="#L313" aria-label="Line 313">313</a> 	}</span>
+<span id="L314"><a href="#L314" aria-label="Line 314">314</a> 	fmt.Fprint(stdout, g.DOT())</span>
+<span id="L315"><a href="#L315" aria-label="Line 315">315</a> 	return 0</span>
+<span id="L316"><a href="#L316" aria-label="Line 316">316</a> }</span>
+<span id="L317"><a href="#L317" aria-label="Line 317">317</a> </span>
+<span id="L318"><a href="#L318" aria-label="Line 318">318</a> // repeatedFlag collects repeated occurrences of one flag.</span>
+<span id="L319"><a href="#L319" aria-label="Line 319">319</a> type repeatedFlag struct{ values []string }</span>
 <span id="L320"><a href="#L320" aria-label="Line 320">320</a> </span>
-<span id="L321"><a href="#L321" aria-label="Line 321">321</a> // capabilitiesCommand prints the declared capability surface of one provider.</span>
-<span id="L322"><a href="#L322" aria-label="Line 322">322</a> func capabilitiesCommand(args []string, stdout, stderr io.Writer) int {</span>
-<span id="L323"><a href="#L323" aria-label="Line 323">323</a> 	fs := flag.NewFlagSet(&quot;capabilities&quot;, flag.ContinueOnError)</span>
-<span id="L324"><a href="#L324" aria-label="Line 324">324</a> 	fs.SetOutput(stderr)</span>
-<span id="L325"><a href="#L325" aria-label="Line 325">325</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
-<span id="L326"><a href="#L326" aria-label="Line 326">326</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
-<span id="L327"><a href="#L327" aria-label="Line 327">327</a> 	if err := fs.Parse(args); err != nil {</span>
-<span id="L328"><a href="#L328" aria-label="Line 328">328</a> 		return 2</span>
-<span id="L329"><a href="#L329" aria-label="Line 329">329</a> 	}</span>
-<span id="L330"><a href="#L330" aria-label="Line 330">330</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
-<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 	if err != nil {</span>
-<span id="L332"><a href="#L332" aria-label="Line 332">332</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open capabilities): %v\n&quot;, err)</span>
-<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 		return 1</span>
-<span id="L334"><a href="#L334" aria-label="Line 334">334</a> 	}</span>
-<span id="L335"><a href="#L335" aria-label="Line 335">335</a> 	defer rt.Close()</span>
-<span id="L336"><a href="#L336" aria-label="Line 336">336</a> 	caps := rt.Store().Capabilities()</span>
-<span id="L337"><a href="#L337" aria-label="Line 337">337</a> 	fmt.Fprintf(stdout, &quot;PROVIDER: %s\n&quot;, *provider)</span>
-<span id="L338"><a href="#L338" aria-label="Line 338">338</a> 	fmt.Fprintf(stdout, &quot;  supports_enumeration: %t\n&quot;, caps.SupportsEnumeration)</span>
-<span id="L339"><a href="#L339" aria-label="Line 339">339</a> 	fmt.Fprintf(stdout, &quot;  supports_transactions: %t\n&quot;, caps.SupportsTransactions)</span>
-<span id="L340"><a href="#L340" aria-label="Line 340">340</a> 	fmt.Fprintf(stdout, &quot;  supports_optimistic_concurrency: %t\n&quot;, caps.SupportsOptimisticConcurrency)</span>
-<span id="L341"><a href="#L341" aria-label="Line 341">341</a> 	return 0</span>
-<span id="L342"><a href="#L342" aria-label="Line 342">342</a> }</span>
-<span id="L343"><a href="#L343" aria-label="Line 343">343</a> </span>
-<span id="L344"><a href="#L344" aria-label="Line 344">344</a> func usage(stderr io.Writer) int {</span>
-<span id="L345"><a href="#L345" aria-label="Line 345">345</a> 	fmt.Fprintln(stderr, `LATTICE: FAIL (usage)</span>
-<span id="L346"><a href="#L346" aria-label="Line 346">346</a> usage:</span>
-<span id="L347"><a href="#L347" aria-label="Line 347">347</a>   lattice discovery  -provider P -location L [-payload TEXT | -file PATH]   (B-8, ECOS-F:6:2)</span>
-<span id="L348"><a href="#L348" aria-label="Line 348">348</a>   lattice query      -provider P -location L [-payload TEXT | -file PATH]   (B-9, ECOS-F:6:3)</span>
-<span id="L349"><a href="#L349" aria-label="Line 349">349</a>   lattice assess     -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:1)</span>
-<span id="L350"><a href="#L350" aria-label="Line 350">350</a>   lattice propose    -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)</span>
-<span id="L351"><a href="#L351" aria-label="Line 351">351</a>   lattice determine  -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)</span>
-<span id="L352"><a href="#L352" aria-label="Line 352">352</a>   lattice foundation -provider P -location L [-payload TEXT | -file PATH]   (re-evaluation foundation, ECOS-F:7:3)</span>
-<span id="L353"><a href="#L353" aria-label="Line 353">353</a>   lattice enumerate  -provider P -location L -class CLASS</span>
-<span id="L354"><a href="#L354" aria-label="Line 354">354</a>   lattice registry   -provider P -location L OPERATION [...]                     (registry surface, ECOS-F:14:1)</span>
-<span id="L355"><a href="#L355" aria-label="Line 355">355</a>   lattice topology   -provider P -location L OPERATION                          (topology surface, ECOS-F:14:2)</span>
-<span id="L356"><a href="#L356" aria-label="Line 356">356</a>   lattice address    -provider P -location L OPERATION                          (addressing surface, ECOS-F:14:2)</span>
-<span id="L357"><a href="#L357" aria-label="Line 357">357</a>   lattice node       -provider P -location L OPERATION                          (node-test surface, ECOS-F:14:2)</span>
-<span id="L358"><a href="#L358" aria-label="Line 358">358</a>   lattice persist    -provider P -location L [-payload TEXT | -file PATH]</span>
-<span id="L359"><a href="#L359" aria-label="Line 359">359</a>   lattice understand -location L -perspective ID -question Q -evidence IDS -confidence VALUES [-lenses IDS]   (understanding execution surface, RL1-O1)</span>
-<span id="L360"><a href="#L360" aria-label="Line 360">360</a>   lattice provider   list|use|show|verify [...]                                      (provider configuration estate, ECOS-F:14:3)</span>
-<span id="L361"><a href="#L361" aria-label="Line 361">361</a>   lattice assertion|perspective|lens|engram create|show|query|list|update|retire|verify|export|import [...]   (object lifecycle, ECOS-F:14:3)</span>
-<span id="L362"><a href="#L362" aria-label="Line 362">362</a>   lattice export     &lt;scheme://id&gt; --out PATH                                        (top-level export, ADDENDUM-05)</span>
-<span id="L363"><a href="#L363" aria-label="Line 363">363</a> 	  lattice import     &lt;scheme&gt; PATH                                                   (top-level import, ADDENDUM-05)</span>
-<span id="L364"><a href="#L364" aria-label="Line 364">364</a> 	  lattice discover   [-class C]... [-collection C]... [-id ID]                       (DM-1 chain operator, BL-X-6)</span>
-<span id="L365"><a href="#L365" aria-label="Line 365">365</a> 	  lattice lookup     [PATTERN] [-class C] [-scheme S]                                (address lookup operator, BL-X-6)</span>
-<span id="L366"><a href="#L366" aria-label="Line 366">366</a> 	  lattice trace      &lt;scheme://id | scheme:id&gt;                                       (resolution trace operator, BL-X-6)</span>
-<span id="L367"><a href="#L367" aria-label="Line 367">367</a> 	  lattice verify     &lt;scheme://id | scheme:id&gt;                                       (address verification operator, BL-X-7)</span>
-<span id="L368"><a href="#L368" aria-label="Line 368">368</a> 	  lattice validate   [-provider P -location L --config F]                            (topology validation operator, BL-X-7)</span>
-<span id="L369"><a href="#L369" aria-label="Line 369">369</a> 	  lattice audit      [-provider P -location L --config F]                            (fidelity walk operator, BL-X-7)</span>
-<span id="L370"><a href="#L370" aria-label="Line 370">370</a> 	  lattice diagnostics                                                                (fidelity + topology + census, BL-X-7)</span>
-<span id="L371"><a href="#L371" aria-label="Line 371">371</a> 	  lattice doctor                                                                     (operator health check, BL-X-8)</span>
-<span id="L372"><a href="#L372" aria-label="Line 372">372</a> 	  lattice inspect    &lt;scheme://id | scheme:id&gt;                                       (object inspection operator, BL-X-8)</span>
-<span id="L373"><a href="#L373" aria-label="Line 373">373</a> 	  lattice status                                                                     (provider posture and estate census, BL-X-8)</span>
-<span id="L374"><a href="#L374" aria-label="Line 374">374</a> 	  lattice explain    &lt;scheme://id | scheme:id&gt;                                       (resolution explanation and legend, BL-X-8)</span>
-<span id="L375"><a href="#L375" aria-label="Line 375">375</a>   lattice query      &lt;scheme://id | scheme:id&gt; [-trace]                              (object query; -file/-payload remains the B-9 executor)</span>
-<span id="L376"><a href="#L376" aria-label="Line 376">376</a>   lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)</span>
-<span id="L377"><a href="#L377" aria-label="Line 377">377</a>   lattice capabilities -provider P -location L`)</span>
-<span id="L378"><a href="#L378" aria-label="Line 378">378</a> 	return 2</span>
-<span id="L379"><a href="#L379" aria-label="Line 379">379</a> }</span>
-<span id="L380"><a href="#L380" aria-label="Line 380">380</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+<span id="L321"><a href="#L321" aria-label="Line 321">321</a> func (r *repeatedFlag) String() string { return strings.Join(r.values, &quot;,&quot;) }</span>
+<span id="L322"><a href="#L322" aria-label="Line 322">322</a> func (r *repeatedFlag) Set(v string) error {</span>
+<span id="L323"><a href="#L323" aria-label="Line 323">323</a> 	r.values = append(r.values, v)</span>
+<span id="L324"><a href="#L324" aria-label="Line 324">324</a> 	return nil</span>
+<span id="L325"><a href="#L325" aria-label="Line 325">325</a> }</span>
+<span id="L326"><a href="#L326" aria-label="Line 326">326</a> </span>
+<span id="L327"><a href="#L327" aria-label="Line 327">327</a> // capabilitiesCommand prints the declared capability surface of one provider.</span>
+<span id="L328"><a href="#L328" aria-label="Line 328">328</a> func capabilitiesCommand(args []string, stdout, stderr io.Writer) int {</span>
+<span id="L329"><a href="#L329" aria-label="Line 329">329</a> 	fs := flag.NewFlagSet(&quot;capabilities&quot;, flag.ContinueOnError)</span>
+<span id="L330"><a href="#L330" aria-label="Line 330">330</a> 	fs.SetOutput(stderr)</span>
+<span id="L331"><a href="#L331" aria-label="Line 331">331</a> 	provider := fs.String(&quot;provider&quot;, &quot;filesystem&quot;, &quot;certified provider (filesystem, sqlite, postgres)&quot;)</span>
+<span id="L332"><a href="#L332" aria-label="Line 332">332</a> 	location := fs.String(&quot;location&quot;, &quot;&quot;, &quot;storage root (filesystem, sqlite) or connection string (postgres)&quot;)</span>
+<span id="L333"><a href="#L333" aria-label="Line 333">333</a> 	if err := fs.Parse(args); err != nil {</span>
+<span id="L334"><a href="#L334" aria-label="Line 334">334</a> 		return 2</span>
+<span id="L335"><a href="#L335" aria-label="Line 335">335</a> 	}</span>
+<span id="L336"><a href="#L336" aria-label="Line 336">336</a> 	rt, err := invocation.Open(invocation.ProviderSpec{Name: *provider, Location: *location})</span>
+<span id="L337"><a href="#L337" aria-label="Line 337">337</a> 	if err != nil {</span>
+<span id="L338"><a href="#L338" aria-label="Line 338">338</a> 		fmt.Fprintf(stderr, &quot;LATTICE: FAIL (open capabilities): %v\n&quot;, err)</span>
+<span id="L339"><a href="#L339" aria-label="Line 339">339</a> 		return 1</span>
+<span id="L340"><a href="#L340" aria-label="Line 340">340</a> 	}</span>
+<span id="L341"><a href="#L341" aria-label="Line 341">341</a> 	defer rt.Close()</span>
+<span id="L342"><a href="#L342" aria-label="Line 342">342</a> 	caps := rt.Store().Capabilities()</span>
+<span id="L343"><a href="#L343" aria-label="Line 343">343</a> 	fmt.Fprintf(stdout, &quot;PROVIDER: %s\n&quot;, *provider)</span>
+<span id="L344"><a href="#L344" aria-label="Line 344">344</a> 	fmt.Fprintf(stdout, &quot;  supports_enumeration: %t\n&quot;, caps.SupportsEnumeration)</span>
+<span id="L345"><a href="#L345" aria-label="Line 345">345</a> 	fmt.Fprintf(stdout, &quot;  supports_transactions: %t\n&quot;, caps.SupportsTransactions)</span>
+<span id="L346"><a href="#L346" aria-label="Line 346">346</a> 	fmt.Fprintf(stdout, &quot;  supports_optimistic_concurrency: %t\n&quot;, caps.SupportsOptimisticConcurrency)</span>
+<span id="L347"><a href="#L347" aria-label="Line 347">347</a> 	return 0</span>
+<span id="L348"><a href="#L348" aria-label="Line 348">348</a> }</span>
+<span id="L349"><a href="#L349" aria-label="Line 349">349</a> </span>
+<span id="L350"><a href="#L350" aria-label="Line 350">350</a> func usage(stderr io.Writer) int {</span>
+<span id="L351"><a href="#L351" aria-label="Line 351">351</a> 	fmt.Fprintln(stderr, `LATTICE: FAIL (usage)</span>
+<span id="L352"><a href="#L352" aria-label="Line 352">352</a> usage:</span>
+<span id="L353"><a href="#L353" aria-label="Line 353">353</a>   lattice discovery  -provider P -location L [-payload TEXT | -file PATH]   (B-8, ECOS-F:6:2)</span>
+<span id="L354"><a href="#L354" aria-label="Line 354">354</a>   lattice query      -provider P -location L [-payload TEXT | -file PATH]   (B-9, ECOS-F:6:3)</span>
+<span id="L355"><a href="#L355" aria-label="Line 355">355</a>   lattice assess     -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:1)</span>
+<span id="L356"><a href="#L356" aria-label="Line 356">356</a>   lattice propose    -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)</span>
+<span id="L357"><a href="#L357" aria-label="Line 357">357</a>   lattice determine  -provider P -location L [-payload TEXT | -file PATH]   (B-11, ECOS-F:7:2)</span>
+<span id="L358"><a href="#L358" aria-label="Line 358">358</a>   lattice foundation -provider P -location L [-payload TEXT | -file PATH]   (re-evaluation foundation, ECOS-F:7:3)</span>
+<span id="L359"><a href="#L359" aria-label="Line 359">359</a>   lattice enumerate  -provider P -location L -class CLASS</span>
+<span id="L360"><a href="#L360" aria-label="Line 360">360</a>   lattice registry   -provider P -location L OPERATION [...]                     (registry surface, ECOS-F:14:1)</span>
+<span id="L361"><a href="#L361" aria-label="Line 361">361</a>   lattice topology   -provider P -location L OPERATION                          (topology surface, ECOS-F:14:2)</span>
+<span id="L362"><a href="#L362" aria-label="Line 362">362</a>   lattice address    -provider P -location L OPERATION                          (addressing surface, ECOS-F:14:2)</span>
+<span id="L363"><a href="#L363" aria-label="Line 363">363</a>   lattice node       -provider P -location L OPERATION                          (node-test surface, ECOS-F:14:2)</span>
+<span id="L364"><a href="#L364" aria-label="Line 364">364</a>   lattice persist    -provider P -location L [-payload TEXT | -file PATH]</span>
+<span id="L365"><a href="#L365" aria-label="Line 365">365</a>   lattice understand -location L -perspective ID -question Q -evidence IDS -confidence VALUES [-lenses IDS]   (understanding execution surface, RL1-O1)</span>
+<span id="L366"><a href="#L366" aria-label="Line 366">366</a>   lattice provider   list|use|show|verify [...]                                      (provider configuration estate, ECOS-F:14:3)</span>
+<span id="L367"><a href="#L367" aria-label="Line 367">367</a>   lattice assertion|perspective|lens|engram create|show|query|list|update|retire|verify|export|import [...]   (object lifecycle, ECOS-F:14:3)</span>
+<span id="L368"><a href="#L368" aria-label="Line 368">368</a>   lattice export     &lt;scheme://id&gt; --out PATH                                        (top-level export, ADDENDUM-05)</span>
+<span id="L369"><a href="#L369" aria-label="Line 369">369</a> 	  lattice import     &lt;scheme&gt; PATH                                                   (top-level import, ADDENDUM-05)</span>
+<span id="L370"><a href="#L370" aria-label="Line 370">370</a> 	  lattice discover   [-class C]... [-collection C]... [-id ID]                       (DM-1 chain operator, BL-X-6)</span>
+<span id="L371"><a href="#L371" aria-label="Line 371">371</a> 	  lattice pathfinder discover|traverse|explore|collections|relationships|explain|differential [...]   (pathfinder discovery-stewardship surface, PF-G-1..G-9)</span>
+<span id="L372"><a href="#L372" aria-label="Line 372">372</a> 	  lattice synthesis run -location L -perspective ID -question Q -evidence IDS -confidence VALUES [-lenses IDS]   (synthesis understanding-stewardship surface, IMPLEMENTATION-03)</span>
+<span id="L373"><a href="#L373" aria-label="Line 373">373</a> 	  lattice synthesis tension -location L [-witness]   (understanding tension advisory disclosure, UT-5)</span>
+<span id="L374"><a href="#L374" aria-label="Line 374">374</a> 	  lattice synaptic relate|contradictions|relationship-explain|relationship-trace [...]   (synaptic relationship-stewardship surface, IMPLEMENTATION-05)</span>
+<span id="L375"><a href="#L375" aria-label="Line 375">375</a> 	  lattice lookup     [PATTERN] [-class C] [-scheme S]                                (address lookup operator, BL-X-6)</span>
+<span id="L376"><a href="#L376" aria-label="Line 376">376</a> 	  lattice trace      &lt;scheme://id | scheme:id&gt;                                       (resolution trace operator, BL-X-6)</span>
+<span id="L377"><a href="#L377" aria-label="Line 377">377</a> 	  lattice verify     &lt;scheme://id | scheme:id&gt;                                       (address verification operator, BL-X-7)</span>
+<span id="L378"><a href="#L378" aria-label="Line 378">378</a> 	  lattice validate   [-provider P -location L --config F]                            (topology validation operator, BL-X-7)</span>
+<span id="L379"><a href="#L379" aria-label="Line 379">379</a> 	  lattice audit      [-provider P -location L --config F]                            (fidelity walk operator, BL-X-7)</span>
+<span id="L380"><a href="#L380" aria-label="Line 380">380</a> 	  lattice diagnostics                                                                (fidelity + topology + census, BL-X-7)</span>
+<span id="L381"><a href="#L381" aria-label="Line 381">381</a> 	  lattice doctor                                                                     (operator health check, BL-X-8)</span>
+<span id="L382"><a href="#L382" aria-label="Line 382">382</a> 	  lattice inspect    &lt;scheme://id | scheme:id&gt;                                       (object inspection operator, BL-X-8)</span>
+<span id="L383"><a href="#L383" aria-label="Line 383">383</a> 	  lattice status                                                                     (provider posture and estate census, BL-X-8)</span>
+<span id="L384"><a href="#L384" aria-label="Line 384">384</a> 	  lattice explain    &lt;scheme://id | scheme:id&gt;                                       (resolution explanation and legend, BL-X-8)</span>
+<span id="L385"><a href="#L385" aria-label="Line 385">385</a>   lattice query      &lt;scheme://id | scheme:id&gt; [-trace]                              (object query; -file/-payload remains the B-9 executor)</span>
+<span id="L386"><a href="#L386" aria-label="Line 386">386</a>   lattice fabric     -provider P -location L [-class CLASS]...            (DOT fabric visualisation, ALPHA-DEMO:2)</span>
+<span id="L387"><a href="#L387" aria-label="Line 387">387</a>   lattice capabilities -provider P -location L`)</span>
+<span id="L388"><a href="#L388" aria-label="Line 388">388</a> 	return 2</span>
+<span id="L389"><a href="#L389" aria-label="Line 389">389</a> }</span>
+<span id="L390"><a href="#L390" aria-label="Line 390">390</a> </span></pre></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
     <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-248827513e7100db00e1.html#L1">lattice/cmd/lattice/main.go:1</a></p></section>
 <details><summary>Page metadata</summary><pre>{
   &quot;id&quot;: &quot;source:src-248827513e7100db00e1&quot;,
@@ -444,8 +454,8 @@
   &quot;schema_version&quot;: &quot;1.0&quot;,
   &quot;generated&quot;: true,
   &quot;generator&quot;: &quot;docs-generate&quot;,
-  &quot;source_revision&quot;: &quot;584aabc655b12b680b9040afb3a28fb57b12603f38e844304e07ade3bc45d95c&quot;,
-  &quot;graph_revision&quot;: &quot;c842d6fec4e2c294b3cc92019f802313df2c28a322aa8b9624ea94e94d04305d&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
   &quot;category&quot;: &quot;index&quot;,
   &quot;audience&quot;: [],
   &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;

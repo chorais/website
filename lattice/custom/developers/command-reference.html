@@ -50,7 +50,7 @@
     <div class="hero-inner hero-content">
       <p class="hero-kicker">Developer guide · 3 of 4</p>
       <h1>The command reference</h1>
-      <p class="sub">Every command in the estate, what it is for, and which kind of contributor needs it. Thirteen commands, three honest groups.</p>
+      <p class="sub">Every command in the estate, what it is for, and which kind of contributor needs it. Fourteen commands, three honest groups.</p>
     </div>
   </section>
 
@@ -59,10 +59,11 @@
       <p>All of Lattice's tooling lives under <code>cmd/</code> and is built by <code>make build</code>. The commands fall into three groups, and the groups answer the question every new contributor asks first: which of these do I actually need?</p>
 
       <h2>Group one: the everyday runtime</h2>
-      <p>These two are what a user of Lattice touches, and if you are here to run examples they may be all you ever need.</p>
+      <p>These three are what a user of Lattice touches, and if you are here to run examples they may be all you ever need.</p>
       <ul>
         <li><code>lattice</code> <span class="state-tag state-tag--covered">Everyone</span> <strong>The runtime command.</strong> The fabric's own command line. It opens a provider location and operates on it: discovery, query, assess, propose, determine and foundation drive the understanding path; <code>persist</code> writes records; <code>enumerate</code> lists them; <code>registry</code>, <code>topology</code>, <code>address</code> and <code>node</code> expose the registry, topology, addressing and node-test surfaces; <code>provider</code> manages which storage provider is in use; and the <code>assertion</code>, <code>perspective</code>, <code>lens</code> and <code>engram</code> families give the full object lifecycle: create, show, query, list, update, retire, verify, export, import. Run it bare and it prints its own usage, which doubles as a guided tour.</li>
         <li><code>lrv</code> <span class="state-tag state-tag--covered">Everyone</span> <strong>The validation harness.</strong> Executes a descriptor from the example corpus and writes a complete, self-verifying evidence journal. Deterministic by default; live-model capable by declaration. This is the command behind every recorded run described on this site, and the subject of the <a href="running-the-example-corpus.html">corpus page</a>.</li>
+              <li><code>lattice-exchange</code> <span class="state-tag state-tag--covered">Everyone</span> <strong>The governed exchange command.</strong> Moves records across a runtime boundary through a declared exchange point. <code>-mode export</code> writes selected contract classes out under a write-once transfer manifest; <code>-mode import</code> reads them into another estate and writes a write-once import report. Every transfer names its steward and agreement reference, provenance is extended and never replaced, and anything the receiving side refuses is recorded in the report as evidence rather than discarded or repaired. This is governed transfer, not federation: the estates stay independent, and nothing crosses without a manifest both sides can audit.</li>
       </ul>
 
       <h2>Group two: the storage-provider estate</h2>
@@ -90,7 +91,7 @@
       <p>The regeneration discipline deserves a sentence of its own, because it is a small pattern with large consequences. Generated files in this repository are never edited by hand. Instead, the generator commands can be run in verify mode, which regenerates everything into a scratch space and demands that the result be identical to what is committed. If a committer changes a source of truth and forgets to regenerate, or edits a generated file directly, the gate fails with a non-empty diff. It is the same fail-closed instinct the runtime applies to governance records, applied to the build itself.</p>
 
       <div class="signal-note">
-        <p><strong>One habit worth remembering:</strong> two commands for everyday use, five for storage work, six for committing. Every command declares which group it belongs to by what it refuses to do quietly.</p>
+        <p><strong>One habit worth remembering:</strong> three commands for everyday use, five for storage work, six for committing. Every command declares which group it belongs to by what it refuses to do quietly.</p>
       </div>
 
       <nav class="pager" aria-label="Developer order">

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Evidence-aware Lattice documentation. OSSD-D2-SERVICE-BOUNDARY-ASSESSMENT.md — Draft.">
+<title>OSSD-D2-SERVICE-BOUNDARY-ASSESSMENT.md · Lattice</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script type="application/json" id="page-metadata">{"id":"source:src-2157399740d5f904c89b","title":"OSSD-D2-SERVICE-BOUNDARY-ASSESSMENT.md","page_type":"review","status":"Draft","lifecycle_state":"Active","authority_status":"Unknown","owner":null,"steward":null,"review_owner":null,"approval_authority":null,"source_documents":["src-2157399740d5f904c89b"],"source_passages":[{"source_id":"src-2157399740d5f904c89b","line":1}],"evidence_strength":"Unknown","related_concepts":[],"parent_concepts":[],"child_concepts":[],"aliases":[],"interview_set":null,"question_ids":[],"closure_record":null,"hold_record":null,"unknowns":[],"missing_evidence":[],"open_questions":[],"future_work":[],"publication_state":"PublishWithWarning","draft_notice":true,"authority_notice":true,"evidence_notice":true,"generated_from":[{"source_id":"src-2157399740d5f904c89b","line":1}],"generator_version":"docs-v1.1","generation_timestamp":"2026-11-30T15:45:48.902+00:00","schema_version":"1.0","generated":true,"generator":"docs-generate","source_revision":"7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10","graph_revision":"42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3","category":"review","audience":[],"generated_at":"2026-11-30T15:45:48.902+00:00"}</script>
+<script defer src="../assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><aside class="sidebar"><a class="brand" href="../../index.html"><img class="brand-logo" src="../assets/lattice-header.png" alt="Lattice"><span>Evidence-aware documentation</span></a>
+<nav aria-label="Main navigation"><ul><li><a href="../index.html">Docs Home</a></li><li><a href="../architecture/index.html">Architecture</a></li><li><a href="../concepts/index.html">Concepts</a></li><li><a href="../lexicon/index.html">Lexicon</a></li><li><a href="../interviews/index.html">Interview Programme</a></li><li><a href="../governance/index.html">Authority &amp; Governance</a></li><li><a href="../questions/index.html">Open Questions</a></li><li><a href="../examples/index.html">Examples &amp; Narratives</a></li><li><a href="index.html">ADR &amp; Evidence Explorer</a></li></ul></nav>
+<p><a href="../publication/index.html">Publication model &amp; regeneration</a></p>
+<p class="small">V1 · Documentation reflects source state. It does not determine it.</p></aside>
+<main id="main"><div class="search"><label for="site-search">Explore the documentation</label><input id="site-search" type="search" placeholder="Search titles, source paths and states" data-index="../search-index.json" data-root="../index.html">
+<label for="status-filter">Publication status</label><select id="status-filter"><option value="">All states</option><option value="Ratified">Ratified</option><option value="WorkingPosition">Working Position</option><option value="Draft">Draft</option><option value="Held">Held</option><option value="MissingEvidence">Missing Evidence</option><option value="Unknown">Unknown</option></select><div id="search-results" aria-live="polite"></div></div>
+<header><p class="eyebrow">review · Active</p><h1>OSSD-D2-SERVICE-BOUNDARY-ASSESSMENT.md</h1><span class="badge Draft">Draft</span>
+<p>Interview / artefact lifecycle: <strong>Active</strong></p></header>
+<aside class="notice">Generated evidence projection, not an authority act. Publication status and interview lifecycle are separate. Missing information has not been supplied by generation.</aside><section><h2>Exact source view</h2><p>Original source status: Not stated in recognised status field. This is a source snapshot; historical statements do not override the controlling interview records.</p>
+    <p>SHA-256: <code>5b170dca4e937356595f1d556995d4c6627a6d96dedc3281a0838cd19e50ade7</code></p><p class="small">Rendered preview of the markdown source; switch to Raw source for line-anchored verification against claim citations.</p><div class="source-views" data-view="preview"><div class="view-toggle" role="group" aria-label="Source display mode"><button type="button" class="view-btn" data-view-target="preview" aria-pressed="true">Preview</button><button type="button" class="view-btn" data-view-target="raw" aria-pressed="false">Raw source</button></div><div class="md-preview"><p class="md-heading md-h1">OSSD-D2 — Service Boundary Assessment</p><blockquote><p>Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</p></blockquote><p class="md-heading md-h2">1. Question of record</p><p>For each realised capability: Library Only, Local Service, Remote Service, or Cluster Service? Each capability is assessed individually, per OSSD-2.</p><p class="md-heading md-h2">2. Capability assessments</p><p class="md-heading md-h3">RegistryHub (internal/registry + internal/repository + store)</p><p><strong>Library Only (now); Local Service (conditional, post-WS-S); Remote/Cluster (rejected for Tranche 17).</strong></p><p>The registry read plane is stateless, deterministic and replayable (SP-2; RR-PD-2/3) — technically the strongest service candidate. But resolution is authoritative *disclosure of registry truth*; a network-exposed Resolve becomes an identity-sensitive trust surface the moment it is reachable by unauthenticated callers. RegistryHub&#39;s own fail-closed doctrine (SP-5) is preserved by refusing to expose it without trust. The governed write plane (SP-3) is trust-dependent by definition.</p><p class="md-heading md-h3">Pathfinder (internal/pathfinder)</p><p><strong>Library Only (now); Remote/Cluster (rejected); Local Service (rejected for Tranche 17).</strong></p><p>Discovery consults per-class authority and runs B-7 visibility evaluation — it is already governance-coupled (rrv7 legs). Network exposure would place governance decisions on an unauthenticated boundary: TR-3 without exception. Additionally, CF-PFR-2 doctrine (<code>Discovery Influence: NOT ESTABLISHED</code>) prescribes that discovery semantics change only under FR-1..FR-4 reopening conditions; introducing a service surface would be a material semantic change requiring explicit Authority act, not a by-product of an exposure programme.</p><p class="md-heading md-h3">Synthesis (internal/synthesis + understand)</p><p><strong>Library Only (now); Local Service (conditional, post-WS-S); Remote/Cluster (rejected for Tranche 17).</strong></p><p>Understanding formation is deterministic and replayable (replay.go; TIT battery) and its TI-5A tension disclosure is advisory-only. A formulation service is a plausible post-WS-S P5 contract (consumer submits question + evidence, receives understanding + disclosed tension context). Premature now: perspective conditioning and corpus selection are trust-relevant once callers are external (which perspective set a caller may invoke is an authorisation question).</p><p class="md-heading md-h3">Synaptic (internal/synaptic)</p><p><strong>Library Only (now); Local Service (conditional, post-WS-S); Remote/Cluster (rejected for Tranche 17).</strong></p><p>Relationship stewardship operates the governed relationship write plane (admission, promotion, vocabulary governance) — the write side is TR-3. The explain/trace read surfaces are strong future P5 explainability contracts, but they disclose relationship lineage and contradiction posture: read-only, non-authoritative — TR-2 locally, TR-3 networked.</p><p class="md-heading md-h3">Tension (internal/tension)</p><p><strong>Library Only — permanently, as a derived primitive; never a standalone service.</strong></p><p>The ratified doctrine (ADR-0160; TDI-PD-5; TI-D5 disposition) holds: Tension is derived, recreatable, non-authoritative, advisory-only; services act as *derivation surfaces*, never owners. A &quot;Tension Service&quot; would imply ownership, persistence posture and a network contract for an advisory signal — a standing invitation to governance coupling (PT-5) and to authoritative reification. Tension is exposed through its derivation surfaces (Synaptic relationship tension via <code>synthesis run -tension</code>; read-only posture disclosure) and that is its correct exposure for the foreseeable programme horizon.</p><p class="md-heading md-h2">3. Boundary matrix</p><table class="md-table"><thead><tr><th>Capability</th><th>Library Only</th><th>Local Service</th><th>Remote Service</th><th>Cluster Service</th></tr></thead><tbody><tr><td>RegistryHub</td><td><strong>Now (realised)</strong></td><td>Conditional, post-WS-S</td><td>Rejected (T17)</td><td>Rejected (T17)</td></tr><tr><td>Pathfinder</td><td><strong>Now (realised)</strong></td><td>Rejected (T17)</td><td>Rejected (T17)</td><td>Rejected (T17)</td></tr><tr><td>Synthesis</td><td><strong>Now (realised)</strong></td><td>Conditional, post-WS-S</td><td>Rejected (T17)</td><td>Rejected (T17)</td></tr><tr><td>Synaptic</td><td><strong>Now (realised)</strong></td><td>Conditional, post-WS-S</td><td>Rejected (T17)</td><td>Rejected (T17)</td></tr><tr><td>Tension</td><td><strong>Permanently</strong></td><td>Rejected (doctrine)</td><td>Rejected (doctrine)</td><td>Rejected (doctrine)</td></tr></tbody></table><p class="md-heading md-h2">4. Determinations</p><p>```text</p><p>OSSD-D2-A  All five capabilities are Library Only today; this is the correct</p><p>           current posture, not a gap.</p><p>OSSD-D2-B  Local services are conditionally justified for RegistryHub,</p><p>           Synthesis and Synaptic read planes — only after WS-S.</p><p>OSSD-D2-C  Pathfinder service exposure is rejected for Tranche 17 on both</p><p>           trust grounds (B-7/authority coupling) and CF-PFR-2 preservation</p><p>           grounds.</p><p>OSSD-D2-D  Tension shall never become a standalone service of any kind;</p><p>           derivation-surface exposure is its terminal form.</p><p>```</p><p class="md-heading md-h2">5. Traceability</p><p>```text</p><p>Finding:      Read planes are deterministic and replayable; write planes are governed.</p><p>Evidence:     RR-PD-2/3; SP-3; rrv6 zero-mutation; TIT determinism battery.</p><p>Determination: Technical service-readiness exists; trust-readiness does not.</p><p>Implication:  The binding constraint on service realisation is trust, not capability — OSSD-D5.</p><p>Finding:      Discovery is already governance-coupled (authority consultation, B-7 visibility).</p><p>Evidence:     rrv7-01/03 governance-filter stage disclosure.</p><p>Determination: Pathfinder network exposure is TR-3 without exception.</p><p>Implication:  Discovery service contracts are WS-S-gated (OSSD-D5).</p><p>```</p></div><pre class="source-lines"><span id="L1"><a href="#L1" aria-label="Line 1">1</a> # OSSD-D2 — Service Boundary Assessment</span>
+<span id="L2"><a href="#L2" aria-label="Line 2">2</a> </span>
+<span id="L3"><a href="#L3" aria-label="Line 3">3</a> &gt; Commission: AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01 · Programme: ECOS-F:17 Applications, Runtime Surfaces &amp; Trust Foundations · Workstream: WS-G · Date: 2026-12-11 · Status: EXECUTED — COMPLETE · ACCEPTED (AUTHORITY-ECOS-F-17-WS-G-OPERATOR-SURFACES-SERVICES-DESIGNANALYSIS-01-DISPOSITION-01)</span>
+<span id="L4"><a href="#L4" aria-label="Line 4">4</a> </span>
+<span id="L5"><a href="#L5" aria-label="Line 5">5</a> ## 1. Question of record</span>
+<span id="L6"><a href="#L6" aria-label="Line 6">6</a> </span>
+<span id="L7"><a href="#L7" aria-label="Line 7">7</a> For each realised capability: Library Only, Local Service, Remote Service, or Cluster Service? Each capability is assessed individually, per OSSD-2.</span>
+<span id="L8"><a href="#L8" aria-label="Line 8">8</a> </span>
+<span id="L9"><a href="#L9" aria-label="Line 9">9</a> ## 2. Capability assessments</span>
+<span id="L10"><a href="#L10" aria-label="Line 10">10</a> </span>
+<span id="L11"><a href="#L11" aria-label="Line 11">11</a> ### RegistryHub (internal/registry + internal/repository + store)</span>
+<span id="L12"><a href="#L12" aria-label="Line 12">12</a> </span>
+<span id="L13"><a href="#L13" aria-label="Line 13">13</a> **Library Only (now); Local Service (conditional, post-WS-S); Remote/Cluster (rejected for Tranche 17).**</span>
+<span id="L14"><a href="#L14" aria-label="Line 14">14</a> </span>
+<span id="L15"><a href="#L15" aria-label="Line 15">15</a> The registry read plane is stateless, deterministic and replayable (SP-2; RR-PD-2/3) — technically the strongest service candidate. But resolution is authoritative *disclosure of registry truth*; a network-exposed Resolve becomes an identity-sensitive trust surface the moment it is reachable by unauthenticated callers. RegistryHub&#39;s own fail-closed doctrine (SP-5) is preserved by refusing to expose it without trust. The governed write plane (SP-3) is trust-dependent by definition.</span>
+<span id="L16"><a href="#L16" aria-label="Line 16">16</a> </span>
+<span id="L17"><a href="#L17" aria-label="Line 17">17</a> ### Pathfinder (internal/pathfinder)</span>
+<span id="L18"><a href="#L18" aria-label="Line 18">18</a> </span>
+<span id="L19"><a href="#L19" aria-label="Line 19">19</a> **Library Only (now); Remote/Cluster (rejected); Local Service (rejected for Tranche 17).**</span>
+<span id="L20"><a href="#L20" aria-label="Line 20">20</a> </span>
+<span id="L21"><a href="#L21" aria-label="Line 21">21</a> Discovery consults per-class authority and runs B-7 visibility evaluation — it is already governance-coupled (rrv7 legs). Network exposure would place governance decisions on an unauthenticated boundary: TR-3 without exception. Additionally, CF-PFR-2 doctrine (`Discovery Influence: NOT ESTABLISHED`) prescribes that discovery semantics change only under FR-1..FR-4 reopening conditions; introducing a service surface would be a material semantic change requiring explicit Authority act, not a by-product of an exposure programme.</span>
+<span id="L22"><a href="#L22" aria-label="Line 22">22</a> </span>
+<span id="L23"><a href="#L23" aria-label="Line 23">23</a> ### Synthesis (internal/synthesis + understand)</span>
+<span id="L24"><a href="#L24" aria-label="Line 24">24</a> </span>
+<span id="L25"><a href="#L25" aria-label="Line 25">25</a> **Library Only (now); Local Service (conditional, post-WS-S); Remote/Cluster (rejected for Tranche 17).**</span>
+<span id="L26"><a href="#L26" aria-label="Line 26">26</a> </span>
+<span id="L27"><a href="#L27" aria-label="Line 27">27</a> Understanding formation is deterministic and replayable (replay.go; TIT battery) and its TI-5A tension disclosure is advisory-only. A formulation service is a plausible post-WS-S P5 contract (consumer submits question + evidence, receives understanding + disclosed tension context). Premature now: perspective conditioning and corpus selection are trust-relevant once callers are external (which perspective set a caller may invoke is an authorisation question).</span>
+<span id="L28"><a href="#L28" aria-label="Line 28">28</a> </span>
+<span id="L29"><a href="#L29" aria-label="Line 29">29</a> ### Synaptic (internal/synaptic)</span>
+<span id="L30"><a href="#L30" aria-label="Line 30">30</a> </span>
+<span id="L31"><a href="#L31" aria-label="Line 31">31</a> **Library Only (now); Local Service (conditional, post-WS-S); Remote/Cluster (rejected for Tranche 17).**</span>
+<span id="L32"><a href="#L32" aria-label="Line 32">32</a> </span>
+<span id="L33"><a href="#L33" aria-label="Line 33">33</a> Relationship stewardship operates the governed relationship write plane (admission, promotion, vocabulary governance) — the write side is TR-3. The explain/trace read surfaces are strong future P5 explainability contracts, but they disclose relationship lineage and contradiction posture: read-only, non-authoritative — TR-2 locally, TR-3 networked.</span>
+<span id="L34"><a href="#L34" aria-label="Line 34">34</a> </span>
+<span id="L35"><a href="#L35" aria-label="Line 35">35</a> ### Tension (internal/tension)</span>
+<span id="L36"><a href="#L36" aria-label="Line 36">36</a> </span>
+<span id="L37"><a href="#L37" aria-label="Line 37">37</a> **Library Only — permanently, as a derived primitive; never a standalone service.**</span>
+<span id="L38"><a href="#L38" aria-label="Line 38">38</a> </span>
+<span id="L39"><a href="#L39" aria-label="Line 39">39</a> The ratified doctrine (ADR-0160; TDI-PD-5; TI-D5 disposition) holds: Tension is derived, recreatable, non-authoritative, advisory-only; services act as *derivation surfaces*, never owners. A &quot;Tension Service&quot; would imply ownership, persistence posture and a network contract for an advisory signal — a standing invitation to governance coupling (PT-5) and to authoritative reification. Tension is exposed through its derivation surfaces (Synaptic relationship tension via `synthesis run -tension`; read-only posture disclosure) and that is its correct exposure for the foreseeable programme horizon.</span>
+<span id="L40"><a href="#L40" aria-label="Line 40">40</a> </span>
+<span id="L41"><a href="#L41" aria-label="Line 41">41</a> ## 3. Boundary matrix</span>
+<span id="L42"><a href="#L42" aria-label="Line 42">42</a> </span>
+<span id="L43"><a href="#L43" aria-label="Line 43">43</a> | Capability | Library Only | Local Service | Remote Service | Cluster Service |</span>
+<span id="L44"><a href="#L44" aria-label="Line 44">44</a> |---|---|---|---|---|</span>
+<span id="L45"><a href="#L45" aria-label="Line 45">45</a> | RegistryHub | **Now (realised)** | Conditional, post-WS-S | Rejected (T17) | Rejected (T17) |</span>
+<span id="L46"><a href="#L46" aria-label="Line 46">46</a> | Pathfinder | **Now (realised)** | Rejected (T17) | Rejected (T17) | Rejected (T17) |</span>
+<span id="L47"><a href="#L47" aria-label="Line 47">47</a> | Synthesis | **Now (realised)** | Conditional, post-WS-S | Rejected (T17) | Rejected (T17) |</span>
+<span id="L48"><a href="#L48" aria-label="Line 48">48</a> | Synaptic | **Now (realised)** | Conditional, post-WS-S | Rejected (T17) | Rejected (T17) |</span>
+<span id="L49"><a href="#L49" aria-label="Line 49">49</a> | Tension | **Permanently** | Rejected (doctrine) | Rejected (doctrine) | Rejected (doctrine) |</span>
+<span id="L50"><a href="#L50" aria-label="Line 50">50</a> </span>
+<span id="L51"><a href="#L51" aria-label="Line 51">51</a> ## 4. Determinations</span>
+<span id="L52"><a href="#L52" aria-label="Line 52">52</a> </span>
+<span id="L53"><a href="#L53" aria-label="Line 53">53</a> ```text</span>
+<span id="L54"><a href="#L54" aria-label="Line 54">54</a> OSSD-D2-A  All five capabilities are Library Only today; this is the correct</span>
+<span id="L55"><a href="#L55" aria-label="Line 55">55</a>            current posture, not a gap.</span>
+<span id="L56"><a href="#L56" aria-label="Line 56">56</a> OSSD-D2-B  Local services are conditionally justified for RegistryHub,</span>
+<span id="L57"><a href="#L57" aria-label="Line 57">57</a>            Synthesis and Synaptic read planes — only after WS-S.</span>
+<span id="L58"><a href="#L58" aria-label="Line 58">58</a> OSSD-D2-C  Pathfinder service exposure is rejected for Tranche 17 on both</span>
+<span id="L59"><a href="#L59" aria-label="Line 59">59</a>            trust grounds (B-7/authority coupling) and CF-PFR-2 preservation</span>
+<span id="L60"><a href="#L60" aria-label="Line 60">60</a>            grounds.</span>
+<span id="L61"><a href="#L61" aria-label="Line 61">61</a> OSSD-D2-D  Tension shall never become a standalone service of any kind;</span>
+<span id="L62"><a href="#L62" aria-label="Line 62">62</a>            derivation-surface exposure is its terminal form.</span>
+<span id="L63"><a href="#L63" aria-label="Line 63">63</a> ```</span>
+<span id="L64"><a href="#L64" aria-label="Line 64">64</a> </span>
+<span id="L65"><a href="#L65" aria-label="Line 65">65</a> ## 5. Traceability</span>
+<span id="L66"><a href="#L66" aria-label="Line 66">66</a> </span>
+<span id="L67"><a href="#L67" aria-label="Line 67">67</a> ```text</span>
+<span id="L68"><a href="#L68" aria-label="Line 68">68</a> Finding:      Read planes are deterministic and replayable; write planes are governed.</span>
+<span id="L69"><a href="#L69" aria-label="Line 69">69</a> Evidence:     RR-PD-2/3; SP-3; rrv6 zero-mutation; TIT determinism battery.</span>
+<span id="L70"><a href="#L70" aria-label="Line 70">70</a> Determination: Technical service-readiness exists; trust-readiness does not.</span>
+<span id="L71"><a href="#L71" aria-label="Line 71">71</a> Implication:  The binding constraint on service realisation is trust, not capability — OSSD-D5.</span>
+<span id="L72"><a href="#L72" aria-label="Line 72">72</a> </span>
+<span id="L73"><a href="#L73" aria-label="Line 73">73</a> Finding:      Discovery is already governance-coupled (authority consultation, B-7 visibility).</span>
+<span id="L74"><a href="#L74" aria-label="Line 74">74</a> Evidence:     rrv7-01/03 governance-filter stage disclosure.</span>
+<span id="L75"><a href="#L75" aria-label="Line 75">75</a> Determination: Pathfinder network exposure is TR-3 without exception.</span>
+<span id="L76"><a href="#L76" aria-label="Line 76">76</a> Implication:  Discovery service contracts are WS-S-gated (OSSD-D5).</span>
+<span id="L77"><a href="#L77" aria-label="Line 77">77</a> ```</span>
+<span id="L78"><a href="#L78" aria-label="Line 78">78</a> </span></pre></div></section><section><h2>Authority and provenance</h2><dl class="authority"><dt>Ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Stewardship</dt><dd>Unknown — no assignment established for this page</dd><dt>Review ownership</dt><dd>Unknown — no assignment established for this page</dd><dt>Approval authority</dt><dd>Unknown — no assignment established for this page</dd></dl>
+    <p>Authority status: Unknown. Evidence strength: Unknown.</p><p><a href="src-2157399740d5f904c89b.html#L1">chorais/.fugue/history/ECOS-ecosystem-expansion/ECOS-F/Tranche-17-Applications-Trust/OSSD-D2-SERVICE-BOUNDARY-ASSESSMENT.md:1</a></p></section>
+<details><summary>Page metadata</summary><pre>{
+  &quot;id&quot;: &quot;source:src-2157399740d5f904c89b&quot;,
+  &quot;title&quot;: &quot;OSSD-D2-SERVICE-BOUNDARY-ASSESSMENT.md&quot;,
+  &quot;page_type&quot;: &quot;review&quot;,
+  &quot;status&quot;: &quot;Draft&quot;,
+  &quot;lifecycle_state&quot;: &quot;Active&quot;,
+  &quot;authority_status&quot;: &quot;Unknown&quot;,
+  &quot;owner&quot;: null,
+  &quot;steward&quot;: null,
+  &quot;review_owner&quot;: null,
+  &quot;approval_authority&quot;: null,
+  &quot;source_documents&quot;: [
+    &quot;src-2157399740d5f904c89b&quot;
+  ],
+  &quot;source_passages&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2157399740d5f904c89b&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;evidence_strength&quot;: &quot;Unknown&quot;,
+  &quot;related_concepts&quot;: [],
+  &quot;parent_concepts&quot;: [],
+  &quot;child_concepts&quot;: [],
+  &quot;aliases&quot;: [],
+  &quot;interview_set&quot;: null,
+  &quot;question_ids&quot;: [],
+  &quot;closure_record&quot;: null,
+  &quot;hold_record&quot;: null,
+  &quot;unknowns&quot;: [],
+  &quot;missing_evidence&quot;: [],
+  &quot;open_questions&quot;: [],
+  &quot;future_work&quot;: [],
+  &quot;publication_state&quot;: &quot;PublishWithWarning&quot;,
+  &quot;draft_notice&quot;: true,
+  &quot;authority_notice&quot;: true,
+  &quot;evidence_notice&quot;: true,
+  &quot;generated_from&quot;: [
+    {
+      &quot;source_id&quot;: &quot;src-2157399740d5f904c89b&quot;,
+      &quot;line&quot;: 1
+    }
+  ],
+  &quot;generator_version&quot;: &quot;docs-v1.1&quot;,
+  &quot;generation_timestamp&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;generated&quot;: true,
+  &quot;generator&quot;: &quot;docs-generate&quot;,
+  &quot;source_revision&quot;: &quot;7519d120f37bc9c4d45893df003f3960e38ec9c036ce9a5fbe446a45dfa97a10&quot;,
+  &quot;graph_revision&quot;: &quot;42bf0863a792e642cc69f3ccfa46e79cc9ce78222164bdd30372a42407842ae3&quot;,
+  &quot;category&quot;: &quot;review&quot;,
+  &quot;audience&quot;: [],
+  &quot;generated_at&quot;: &quot;2026-11-30T15:45:48.902+00:00&quot;
+}</pre></details>
+<footer>Source snapshot timestamp: 2026-11-30T15:45:48.902+00:00 · <a href="../publication/index.html">Regeneration and validation</a><br>Not a semantic approval or production-readiness certification.</footer></main></body></html>
